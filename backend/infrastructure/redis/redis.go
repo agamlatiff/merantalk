@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/tls"
 	"fmt"
+	"os"
 	"strings"
 	"time"
 
@@ -19,16 +20,39 @@ type RedisClient struct {
 func NewRedisClient(ctx context.Context, cfg config.RedisConfig) (*RedisClient, error) {
 	addr := fmt.Sprintf("%s:%s", cfg.Host, cfg.Port)
 
+	isServerless := os.Getenv("VERCEL") == "1"
+	poolSize := 20
+	minIdleConns := 2
+	var connMaxIdleTime time.Duration
+	var connMaxLifetime time.Duration
+	if isServerless {
+		poolSize = 5
+		minIdleConns = 0
+		connMaxIdleTime = 2 * time.Minute
+		connMaxLifetime = 15 * time.Minute
+	}
+	if cfg.PoolSize > 0 {
+		poolSize = cfg.PoolSize
+	}
+	if cfg.MinIdleConns > 0 {
+		minIdleConns = cfg.MinIdleConns
+	}
+	if minIdleConns > poolSize {
+		minIdleConns = poolSize
+	}
+
 	opts := &redis.Options{
-		Addr:         addr,
-		Password:     cfg.Password,
-		DB:           0,
-		PoolSize:     20,
-		MinIdleConns: 2,
-		DialTimeout:  5 * time.Second,
-		ReadTimeout:  1500 * time.Millisecond,
-		WriteTimeout: 1500 * time.Millisecond,
-		MaxRetries:   1,
+		Addr:            addr,
+		Password:        cfg.Password,
+		DB:              0,
+		PoolSize:        poolSize,
+		MinIdleConns:    minIdleConns,
+		ConnMaxIdleTime: connMaxIdleTime,
+		ConnMaxLifetime: connMaxLifetime,
+		DialTimeout:     5 * time.Second,
+		ReadTimeout:     1500 * time.Millisecond,
+		WriteTimeout:    1500 * time.Millisecond,
+		MaxRetries:      1,
 	}
 	if cfg.TLS || strings.HasSuffix(strings.ToLower(cfg.Host), ".upstash.io") {
 		opts.TLSConfig = &tls.Config{

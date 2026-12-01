@@ -1,0 +1,144 @@
+import { describe, it } from 'node:test'
+import assert from 'node:assert/strict'
+
+import {
+  resolveSafeRedirectPath,
+  buildAuthPathWithRedirect,
+  resolveAuthRedirectTarget,
+} from '../src/shared/utils/authRedirect.ts'
+
+import {
+  isUserPro,
+  getRequiredTierForLevel,
+  checkLevelAccess,
+} from '../src/shared/utils/levelAccess.ts'
+
+import {
+  XP_PER_LEVEL,
+  computeXpLevelProgress,
+} from '../src/shared/utils/progression.ts'
+
+describe('authRedirect utilities (AUTH-09)', () => {
+  it('allows safe same-origin relative paths', () => {
+    assert.equal(resolveSafeRedirectPath('/curriculum'), '/curriculum')
+    assert.equal(resolveSafeRedirectPath('/pricing?plan=pro_annual'), '/pricing?plan=pro_annual')
+    assert.equal(resolveSafeRedirectPath('/lessons/lsn_123'), '/lessons/lsn_123')
+  })
+
+  it('rejects open-redirect payloads and external URLs', () => {
+    assert.equal(resolveSafeRedirectPath('https://evil.com'), '/curriculum')
+    assert.equal(resolveSafeRedirectPath('http://evil.com/login'), '/curriculum')
+    assert.equal(resolveSafeRedirectPath('//evil.com'), '/curriculum')
+    assert.equal(resolveSafeRedirectPath('/\\evil.com'), '/curriculum')
+    assert.equal(resolveSafeRedirectPath('javascript:alert(1)'), '/curriculum')
+  })
+
+  it('rejects auth/onboarding loop paths', () => {
+    assert.equal(resolveSafeRedirectPath('/login'), '/curriculum')
+    assert.equal(resolveSafeRedirectPath('/login?redirect=/pricing'), '/curriculum')
+    assert.equal(resolveSafeRedirectPath('/register'), '/curriculum')
+    assert.equal(resolveSafeRedirectPath('/onboarding'), '/curriculum')
+  })
+
+  it('handles empty/nullish inputs with custom fallback', () => {
+    assert.equal(resolveSafeRedirectPath(null, '/fallback'), '/fallback')
+    assert.equal(resolveSafeRedirectPath(undefined, '/fallback'), '/fallback')
+    assert.equal(resolveSafeRedirectPath('   ', '/fallback'), '/fallback')
+  })
+
+  it('builds auth paths with safe redirect and extra query params', () => {
+    assert.equal(
+      buildAuthPathWithRedirect('/login', '/pricing', { from: 'guest' }),
+      '/login?from=guest&redirect=%2Fpricing'
+    )
+    assert.equal(
+      buildAuthPathWithRedirect('/register', 'https://evil.com', { from: 'guest' }),
+      '/register?from=guest'
+    )
+    assert.equal(buildAuthPathWithRedirect('/login', '/'), '/login')
+  })
+
+  it('resolves redirect target from query string safely', () => {
+    assert.equal(resolveAuthRedirectTarget('?redirect=%2Fflashcards'), '/flashcards')
+    assert.equal(resolveAuthRedirectTarget('?redirect=https%3A%2F%2Fevil.com'), '/curriculum')
+    assert.equal(resolveAuthRedirectTarget(''), '/curriculum')
+  })
+})
+
+describe('levelAccess tier-gating SSOT', () => {
+  it('classifies proficiency levels into guest, free, and pro tiers', () => {
+    assert.equal(getRequiredTierForLevel('N5'), 'guest')
+    assert.equal(getRequiredTierForLevel('A1'), 'guest')
+    assert.equal(getRequiredTierForLevel('HSK1'), 'guest')
+    assert.equal(getRequiredTierForLevel('TOPIK1'), 'guest')
+
+    assert.equal(getRequiredTierForLevel('N4'), 'free')
+    assert.equal(getRequiredTierForLevel('N3'), 'free')
+    assert.equal(getRequiredTierForLevel('A2'), 'free')
+    assert.equal(getRequiredTierForLevel('B1'), 'free')
+
+    assert.equal(getRequiredTierForLevel('N2'), 'pro')
+    assert.equal(getRequiredTierForLevel('N1'), 'pro')
+    assert.equal(getRequiredTierForLevel('B2'), 'pro')
+    assert.equal(getRequiredTierForLevel('C1'), 'pro')
+    assert.equal(getRequiredTierForLevel('HSK4'), 'pro')
+    assert.equal(getRequiredTierForLevel('TOPIK4'), 'pro')
+  })
+
+  it('enforces guest/free/pro access accurately', () => {
+    assert.deepEqual(
+      checkLevelAccess('N5', { isAuthenticated: false, isPro: false }),
+      { allowed: true, reason: 'ok', requiredTier: 'guest', normalizedLevel: 'N5' }
+    )
+    assert.deepEqual(
+      checkLevelAccess('N4', { isAuthenticated: false, isPro: false }),
+      { allowed: false, reason: 'login_required', requiredTier: 'free', normalizedLevel: 'N4' }
+    )
+    assert.deepEqual(
+      checkLevelAccess('N4', { isAuthenticated: true, isPro: false }),
+      { allowed: true, reason: 'ok', requiredTier: 'free', normalizedLevel: 'N4' }
+    )
+    assert.deepEqual(
+      checkLevelAccess('N2', { isAuthenticated: true, isPro: false }),
+      { allowed: false, reason: 'pro_required', requiredTier: 'pro', normalizedLevel: 'N2' }
+    )
+    assert.deepEqual(
+      checkLevelAccess('N2', { isAuthenticated: true, isPro: true }),
+      { allowed: true, reason: 'ok', requiredTier: 'pro', normalizedLevel: 'N2' }
+    )
+  })
+
+  it('validates active vs expired Pro subscriptions', () => {
+    assert.equal(isUserPro(null), false)
+    assert.equal(isUserPro({ subscription_tier: 'free', subscription_expires_at: null }), false)
+    assert.equal(isUserPro({ subscription_tier: 'pro', subscription_expires_at: null }), true)
+
+    const future = new Date(Date.now() + 86_400_000).toISOString()
+    const past = new Date(Date.now() - 86_400_000).toISOString()
+    assert.equal(isUserPro({ subscription_tier: 'pro', subscription_expires_at: future }), true)
+    assert.equal(isUserPro({ subscription_tier: 'pro', subscription_expires_at: past }), false)
+  })
+})
+
+describe('progression XP calculation', () => {
+  it('computes level and progress percentage accurately', () => {
+    assert.equal(XP_PER_LEVEL, 100)
+    assert.deepEqual(computeXpLevelProgress(0), {
+      totalXp: 0,
+      level: 1,
+      xpInLevel: 0,
+      xpForNextLevel: 100,
+      xpRemaining: 100,
+      progressPercent: 0,
+    })
+    assert.deepEqual(computeXpLevelProgress(245), {
+      totalXp: 245,
+      level: 3,
+      xpInLevel: 45,
+      xpForNextLevel: 100,
+      xpRemaining: 55,
+      progressPercent: 45,
+    })
+    assert.equal(computeXpLevelProgress(-50).totalXp, 0)
+  })
+})

@@ -37,14 +37,17 @@ jobs:
       - name: Run Go Static Analysis (go vet)
         run: go vet ./...
 
-      - name: Execute Automated Backend Tests
-        run: go test -v -count=1 ./...
+      - name: Execute Automated Backend Tests (with Race Detector)
+        run: go test -race -v -count=1 ./...
+
+      - name: Run Go Vulnerability Check (govulncheck)
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
 
   # ---------------------------------------------------------------------------
-  # 2. Frontend Lint & Production Bundle Verification
+  # 2. Frontend Lint, Tests & Production Bundle Verification
   # ---------------------------------------------------------------------------
   frontend-ci:
-    name: Frontend Lint & Build
+    name: Frontend Lint, Tests & Build
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -56,15 +59,21 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: frontend/package-lock.json
 
       - name: Install Frontend Dependencies
         run: npm ci
 
+      - name: Audit Production Dependencies
+        run: npm audit --omit=dev --audit-level=high
+
       - name: Run ESLint Quality Check
         run: npx eslint .
+
+      - name: Run Frontend Automated Tests
+        run: npm test
 
       - name: Build Production Frontend SPA
         run: npm run build

@@ -1,13 +1,17 @@
 package postgres
 
 import (
-	"merantalk/backend/config"
 	"context"
 	"fmt"
 	"net"
 	"net/url"
+	"os"
+	"strings"
 	"time"
 
+	"merantalk/backend/config"
+
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -33,12 +37,36 @@ func NewPostgresDB(ctx context.Context, cfg config.DatabaseConfig) (*PostgresDB,
 		return nil, fmt.Errorf("failed to parse postgres config: %w", err)
 	}
 
-	// Connection pool tuning parameters & network timeouts
-	poolConfig.MaxConns = 25
-	poolConfig.MinConns = 2
-	poolConfig.MaxConnLifetime = 1 * time.Hour
-	poolConfig.MaxConnIdleTime = 30 * time.Minute
+	// Connection pool tuning parameters & network timeouts (serverless-safe defaults on Vercel)
+	isServerless := os.Getenv("VERCEL") == "1"
+	maxConns := int32(25)
+	minConns := int32(2)
+	maxConnLifetime := 1 * time.Hour
+	maxConnIdleTime := 30 * time.Minute
+	if isServerless {
+		maxConns = 4
+		minConns = 0
+		maxConnLifetime = 15 * time.Minute
+		maxConnIdleTime = 2 * time.Minute
+	}
+	if cfg.MaxConns > 0 {
+		maxConns = cfg.MaxConns
+	}
+	if cfg.MinConns > 0 {
+		minConns = cfg.MinConns
+	}
+	if minConns > maxConns {
+		minConns = maxConns
+	}
+
+	poolConfig.MaxConns = maxConns
+	poolConfig.MinConns = minConns
+	poolConfig.MaxConnLifetime = maxConnLifetime
+	poolConfig.MaxConnIdleTime = maxConnIdleTime
 	poolConfig.ConnConfig.ConnectTimeout = 5 * time.Second
+	if cfg.PgBouncer || strings.Contains(strings.ToLower(cfg.Host), "-pooler.") {
+		poolConfig.ConnConfig.DefaultQueryExecMode = pgx.QueryExecModeSimpleProtocol
+	}
 	if poolConfig.ConnConfig.RuntimeParams == nil {
 		poolConfig.ConnConfig.RuntimeParams = make(map[string]string)
 	}

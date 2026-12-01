@@ -81,7 +81,7 @@ const FEATURE_STORY_ROWS: ReadonlyArray<FeatureStoryRow> = [
     IconComponent: PencilSimple,
     title: 'Kuasai aksara, tanda baca, dan pelafalan',
     description:
-      'Latih urutan goresan Hiragana, Katakana, Kanji, dan Hanzi Mandarin hingga aksen khusus Prancis serta Jerman lengkap dengan audio penutur asli.',
+      'Latih urutan goresan Hiragana, Katakana, dan Kanji lengkap dengan panduan visual & audio penutur asli (ekspansi aksara bahasa lain segera hadir).',
     href: '/kana/hiragana',
     ctaLabel: 'Coba Papan Latihan Aksara',
     blobColor: '#FDECEE',

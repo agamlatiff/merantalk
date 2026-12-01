@@ -1,9 +1,11 @@
 package middleware
 
 import (
+	"context"
 	"fmt"
 	"log"
 	"net/http"
+	"os"
 	"strings"
 	"sync"
 	"time"
@@ -44,6 +46,11 @@ func SecurityHeadersMiddleware() gin.HandlerFunc {
 		c.Header("X-Content-Type-Options", "nosniff")
 		c.Header("X-Frame-Options", "SAMEORIGIN")
 		c.Header("Referrer-Policy", "strict-origin-when-cross-origin")
+		c.Header("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'")
+		env := strings.ToLower(strings.TrimSpace(os.Getenv("ENV")))
+		if env == "production" || env == "staging" {
+			c.Header("Strict-Transport-Security", "max-age=63072000; includeSubDomains")
+		}
 		c.Next()
 	}
 }
@@ -242,7 +249,9 @@ func DistributedUserOrIPRateLimitMiddleware(rdb *redis.Client, keyPrefix string,
 		}
 		key := fmt.Sprintf("rl:%s:%s", keyPrefix, subject)
 
-		vals, err := distributedRateLimitScript.Run(c.Request.Context(), rdb, []string{key}, windowMs).Int64Slice()
+		rlCtx, cancel := context.WithTimeout(c.Request.Context(), 400*time.Millisecond)
+		vals, err := distributedRateLimitScript.Run(rlCtx, rdb, []string{key}, windowMs).Int64Slice()
+		cancel()
 		if err != nil || len(vals) < 2 {
 			if err != nil {
 				log.Printf("middleware: redis rate limit fallback (%s): %v", keyPrefix, err)

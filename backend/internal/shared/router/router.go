@@ -2,6 +2,7 @@ package router
 
 import (
 	"log"
+	"os"
 
 	"merantalk/backend/internal/app/auth"
 	"merantalk/backend/internal/app/curriculum"
@@ -12,6 +13,7 @@ import (
 	"merantalk/backend/internal/app/language"
 	"merantalk/backend/internal/app/leaderboard"
 	"merantalk/backend/internal/app/onboarding"
+	"merantalk/backend/internal/app/payment"
 	"merantalk/backend/internal/shared/middleware"
 	"merantalk/backend/internal/app/user"
 	"github.com/gin-gonic/gin"
@@ -29,6 +31,7 @@ type Config struct {
 	FlashcardHandler       *flashcard.Handler
 	GamificationHandler    *gamification.Handler
 	LeaderboardHandler     *leaderboard.Handler
+	PaymentHandler         *payment.Handler
 	AuthMiddleware         gin.HandlerFunc
 	OptionalAuthMiddleware gin.HandlerFunc
 	CORSAllowedOrigins     []string
@@ -45,7 +48,11 @@ func SetupRouter(cfg *Config) *gin.Engine {
 		log.Printf("router: failed to configure trusted proxies, trusting none: %v", err)
 		_ = r.SetTrustedProxies(nil)
 	}
+	if os.Getenv("VERCEL") == "1" && len(cfg.TrustedProxies) == 0 {
+		r.TrustedPlatform = "X-Vercel-Forwarded-For"
+	}
 
+	r.Use(middleware.RequestIDMiddleware())
 	r.Use(middleware.SecurityHeadersMiddleware())
 	r.Use(middleware.CORSMiddleware(cfg.CORSAllowedOrigins))
 	r.Use(middleware.BodySizeLimitMiddleware(middleware.DefaultMaxBodyBytes))
@@ -82,6 +89,9 @@ func SetupRouter(cfg *Config) *gin.Engine {
 		}
 		if cfg.LeaderboardHandler != nil {
 			cfg.LeaderboardHandler.RegisterRoutes(v1, cfg.AuthMiddleware, cfg.OptionalAuthMiddleware)
+		}
+		if cfg.PaymentHandler != nil {
+			cfg.PaymentHandler.RegisterRoutes(v1, cfg.AuthMiddleware)
 		}
 	}
 	return r

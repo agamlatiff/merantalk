@@ -23,10 +23,10 @@ const TRUST_PILLARS: readonly TrustPillar[] = [
   {
     id: 'pillar-curriculum',
     stickerKind: 'certificate',
-    badge: '6 Jalur Resmi',
+    badge: 'Jepang & Inggris Aktif',
     title: 'Jalur Terstruktur Resmi',
     description:
-      'Mengacu format ujian JLPT N5-N1, IELTS/TOEFL, Goethe A1-C1, HSK, dan DELF.',
+      'Aktif sekarang untuk JLPT N5–N1 & Inggris US CEFR A1–C2 (TOEFL iBT); jalur IELTS UK, Goethe, HSK, dan DELF segera hadir.',
     cardClass: 'border-sky-200 shadow-[0_5px_0_0_#BAE6FD]',
     iconNestClass: 'bg-sky-50/90 border-sky-100',
     badgeClass: 'bg-sky-50 border-sky-200 text-sky-800',
@@ -147,7 +147,7 @@ export const LandingMethodTrustSection = () => {
               </div>
             </div>
 
-            <MeraTimekeeperFigure mood="happy" size={112} badgeText="6 Track" className="shrink-0" />
+            <MeraTimekeeperFigure mood="happy" size={112} badgeText="JP & EN" className="shrink-0" />
           </div>
 
           {/* 3 Tactile Color-Coded 3D Pillar Cards */}

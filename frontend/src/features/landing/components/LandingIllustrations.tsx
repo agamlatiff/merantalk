@@ -68,7 +68,7 @@ interface CurriculumOrbitNode {
   id: CurriculumOrbitId
   mood: MeraShowcaseMood
   badgeText: string
-  flagCode: 'en-gb' | 'de' | 'fr' | 'ja'
+  flagCode: 'en-us' | 'en-gb' | 'de' | 'fr' | 'ja'
   previewTitle: string
   previewNote: string
 }
@@ -78,31 +78,31 @@ const CURRICULUM_ORBIT_NODES: ReadonlyArray<CurriculumOrbitNode> = [
     id: 'intro',
     mood: 'happy',
     badgeText: 'U1',
-    flagCode: 'en-gb',
-    previewTitle: 'Kartu Pengantar · Inggris UK & Jerman',
+    flagCode: 'ja',
+    previewTitle: 'Kartu Pengantar · Jepang & Inggris US',
     previewNote: 'Ringkasan kosakata inti sebelum masuk latihan soal.',
   },
   {
     id: 'greetings',
     mood: 'happy',
     badgeText: '+20',
-    flagCode: 'de',
-    previewTitle: 'Sapaan Harian · Guten Morgen!',
+    flagCode: 'en-us',
+    previewTitle: 'Sapaan Harian · Good Morning!',
     previewNote: 'Latih salam sopan di kelas, kampus, dan tempat kerja.',
   },
   {
     id: 'target',
     mood: 'excited',
     badgeText: '+1',
-    flagCode: 'fr',
-    previewTitle: 'Unit 1 Aktif · Bonjour & Dasar',
-    previewNote: 'Coba pelajaran pertama di semua bahasa tanpa login.',
+    flagCode: 'ja',
+    previewTitle: 'Unit 1 Aktif · Hiragana & Dasar',
+    previewNote: 'Coba pelajaran pertama Jepang & Inggris US tanpa login.',
   },
   {
     id: 'audio',
     mood: 'listening',
     badgeText: 'EN',
-    flagCode: 'en-gb',
+    flagCode: 'en-us',
     previewTitle: 'Latihan Dengar · Audio Native',
     previewNote: 'Dengarkan pengucapan asli lalu pilih respons paling tepat.',
   },
@@ -189,11 +189,11 @@ export const CurriculumPathIllustration = () => {
           <FloatingStickerCard
             kind="book"
             label="Kartu Pengantar"
-            sublabel="Dasar EN & DE"
+            sublabel="Dasar JP & EN"
             active={activeId === 'intro'}
             onClick={() => handleSelectNode('intro')}
             className="-rotate-6"
-            ariaLabel="Kartu Pengantar: Dasar Inggris UK dan Jerman"
+            ariaLabel="Kartu Pengantar: Dasar Jepang dan Inggris US"
           />
         </div>
 

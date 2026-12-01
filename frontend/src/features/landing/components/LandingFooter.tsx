@@ -35,6 +35,7 @@ const FOOTER_COLUMNS: readonly FooterColumn[] = [
   {
     title: 'Akun & Akses',
     links: [
+      { label: 'Paket & Harga', to: '/pricing' },
       { label: 'Masuk', to: '/login' },
       { label: 'Daftar Gratis', to: '/register' },
     ],

@@ -305,7 +305,7 @@ export const LandingPricingSection = () => {
             </ul>
 
             <Link
-              to="/pricing"
+              to={`/pricing?cycle=${selectedCycle}`}
               className="mt-7 w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-5 py-3.5 text-sm font-brand font-black shadow-[0_4px_0_0_#1D4ED8] active:translate-y-0.5 active:shadow-none transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/30"
             >
               <span>Mulai Merantalk Pro</span>
