@@ -22,6 +22,7 @@ import (
 	"merantalk/backend/internal/app/language"
 	"merantalk/backend/internal/app/leaderboard"
 	"merantalk/backend/internal/app/onboarding"
+	"merantalk/backend/internal/app/payment"
 	"merantalk/backend/internal/shared/middleware"
 	"merantalk/backend/internal/shared/router"
 	"merantalk/backend/internal/app/user"
@@ -86,27 +87,39 @@ func main() {
 	leaderboardRepo := leaderboard.NewRepository(pg)
 
 	// 5. Initialize Usecases (Business Logic Services)
+	leaderboardCacheInvalidator := leaderboard.NewCacheInvalidator(rdb)
 	authUsecase := auth.NewUsecase(userRepo, sessionRepo, cfg)
-	userUsecase := user.NewUsecaseWithBadges(userRepo, &userStreakBadgeAdapter{repo: gamificationRepo})
-	onboardingUsecase := onboarding.NewUsecaseWithStore(userRepo, langRepo, curriculumRepo, exerciseRepo, gamificationRepo, curriculumCache, onboarding.NewPostgresStore(pg))
-	langUsecase := language.NewUsecaseFull(langRepo, curriculumCache, gamificationRepo)
+	userUsecase := user.NewUsecaseWithBadges(userRepo, &userStreakBadgeAdapter{repo: gamificationRepo}).
+		WithLeaderboardCache(leaderboardCacheInvalidator)
+	onboardingUsecase := onboarding.NewUsecaseWithStore(userRepo, langRepo, curriculumRepo, exerciseRepo, gamificationRepo, curriculumCache, onboarding.NewPostgresStore(pg)).
+		WithLeaderboardCache(leaderboardCacheInvalidator)
+	langUsecase := language.NewUsecaseFull(langRepo, curriculumCache, gamificationRepo).
+		WithLeaderboardCache(leaderboardCacheInvalidator)
 	curriculumUsecase := curriculum.NewUsecaseWithCache(curriculumRepo, langRepo, exerciseRepo, userRepo, gamificationRepo, curriculumCache)
 	exerciseUsecase := exercise.NewUsecaseFull(exerciseRepo, srsRepo, examRepo, langRepo, userRepo, curriculumRepo, curriculumCache).
 		WithBadgeAwarder(gamificationRepo)
 	flashcardUsecase := flashcard.NewUsecaseWithBadges(flashcardRepo, userRepo, gamificationRepo)
-	gamificationUsecase := gamification.NewUsecase(gamificationRepo)
+	gamificationUsecase := gamification.NewUsecaseWithCaches(gamificationRepo, curriculumCache, leaderboardCacheInvalidator)
 	leaderboardUsecase := leaderboard.NewUsecaseWithCache(leaderboardRepo, rdb)
 
 	// 6. Initialize Handlers & Middlewares
-	healthHandler := health.NewHandler(pg, rdb)
-	authLimiter := middleware.DistributedUserOrIPRateLimitMiddleware(
+	healthLimiter := middleware.DistributedUserOrIPRateLimitMiddleware(
 		rdb.Client,
-		"auth:public",
-		10,
+		"health:check",
+		health.DefaultHealthRateLimit,
 		time.Minute,
-		"terlalu banyak percobaan autentikasi, silakan coba lagi beberapa saat",
+		health.DefaultHealthRateLimitMessage,
 	)
-	authHandler := auth.NewHandlerWithRateLimiter(authUsecase, authLimiter)
+	healthHandler := health.NewHandlerWithRateLimiter(pg, rdb, healthLimiter)
+	authMsg := "terlalu banyak percobaan autentikasi, silakan coba lagi beberapa saat"
+	authHandler := auth.NewHandlerWithRateLimiters(authUsecase, auth.AuthRateLimiters{
+		Login:     middleware.DistributedUserOrIPRateLimitMiddleware(rdb.Client, "auth:login", auth.DefaultLoginRateLimit, time.Minute, authMsg),
+		Register:  middleware.DistributedUserOrIPRateLimitMiddleware(rdb.Client, "auth:register", auth.DefaultRegisterRateLimit, time.Minute, authMsg),
+		Google:    middleware.DistributedUserOrIPRateLimitMiddleware(rdb.Client, "auth:google", auth.DefaultGoogleRateLimit, time.Minute, authMsg),
+		Refresh:   middleware.DistributedUserOrIPRateLimitMiddleware(rdb.Client, "auth:refresh", auth.DefaultRefreshRateLimit, time.Minute, authMsg),
+		Logout:    middleware.DistributedUserOrIPRateLimitMiddleware(rdb.Client, "auth:logout", auth.DefaultLogoutRateLimit, time.Minute, authMsg),
+		LogoutAll: middleware.DistributedUserOrIPRateLimitMiddleware(rdb.Client, "auth:logout_all", auth.DefaultLogoutAllRateLimit, time.Minute, authMsg),
+	})
 	authHandler.SetHelper(auth.NewHelper(cfg.JWT))
 	userProfileLimiter := middleware.DistributedUserOrIPRateLimitMiddleware(
 		rdb.Client,
@@ -139,14 +152,29 @@ func main() {
 		language.DefaultLanguageSwitchMessage,
 	)
 	langHandler := language.NewHandlerWithRateLimiter(langUsecase, langSwitchLimiter)
-	curriculumLimiter := middleware.DistributedUserOrIPRateLimitMiddleware(
-		rdb.Client,
-		"curriculum:complete",
-		30,
-		time.Minute,
-		"terlalu banyak percobaan penyelesaian lesson, silakan tunggu sebentar",
-	)
-	curriculumHandler := curriculum.NewHandlerWithRateLimiter(curriculumUsecase, curriculumLimiter)
+	curriculumHandler := curriculum.NewHandlerWithRateLimiters(curriculumUsecase, curriculum.CurriculumRateLimiters{
+		Complete: middleware.DistributedUserOrIPRateLimitMiddleware(
+			rdb.Client,
+			"curriculum:complete",
+			curriculum.DefaultCurriculumCompleteLimit,
+			time.Minute,
+			curriculum.DefaultCurriculumCompleteMessage,
+		),
+		GrammarCheck: middleware.DistributedUserOrIPRateLimitMiddleware(
+			rdb.Client,
+			"curriculum:grammar_check",
+			curriculum.DefaultGrammarCheckLimit,
+			time.Minute,
+			curriculum.DefaultGrammarCheckMessage,
+		),
+		KanaPractice: middleware.DistributedUserOrIPRateLimitMiddleware(
+			rdb.Client,
+			"curriculum:kana_practice",
+			curriculum.DefaultKanaPracticeLimit,
+			time.Minute,
+			curriculum.DefaultKanaPracticeMessage,
+		),
+	})
 	exerciseSubmitLimiter := middleware.DistributedUserOrIPRateLimitMiddleware(
 		rdb.Client,
 		"exercise:submit",
@@ -191,7 +219,14 @@ func main() {
 		time.Minute,
 		gamification.DefaultGamificationMutationMessage,
 	)
-	gamificationHandler := gamification.NewHandlerWithRateLimiter(gamificationUsecase, gamificationMutationLimiter)
+	gamificationShopLimiter := middleware.DistributedUserOrIPRateLimitMiddleware(
+		rdb.Client,
+		"gamification:shop",
+		gamification.DefaultShopReadLimit,
+		time.Minute,
+		gamification.DefaultShopReadMessage,
+	)
+	gamificationHandler := gamification.NewHandlerWithRateLimiters(gamificationUsecase, gamificationMutationLimiter, gamificationShopLimiter)
 	leaderboardReadLimiter := middleware.DistributedUserOrIPRateLimitMiddleware(
 		rdb.Client,
 		"leaderboard:weekly",
@@ -199,7 +234,25 @@ func main() {
 		time.Minute,
 		leaderboard.DefaultLeaderboardMessage,
 	)
-	leaderboardHandler := leaderboard.NewHandlerWithRateLimiter(leaderboardUsecase, leaderboardReadLimiter)
+	leaderboardClaimLimiter := middleware.DistributedUserOrIPRateLimitMiddleware(
+		rdb.Client,
+		"leaderboard:claim",
+		leaderboard.DefaultLeaderboardClaimLimit,
+		time.Minute,
+		leaderboard.DefaultLeaderboardClaimMessage,
+	)
+	leaderboardHandler := leaderboard.NewHandlerWithRateLimiters(leaderboardUsecase, leaderboardReadLimiter, leaderboardClaimLimiter)
+	paymentRepo := payment.NewRepository(pg)
+	paymentSnapClient := payment.NewSnapClient(cfg.Midtrans.SnapBaseURL(), cfg.Midtrans.ServerKey)
+	paymentUsecase := payment.NewUsecase(paymentRepo, userRepo, paymentSnapClient, curriculumCache, cfg.Midtrans)
+	paymentCheckoutLimiter := middleware.DistributedUserOrIPRateLimitMiddleware(
+		rdb.Client,
+		"payment:checkout",
+		payment.DefaultCheckoutRateLimit,
+		time.Minute,
+		payment.DefaultCheckoutRateMessage,
+	)
+	paymentHandler := payment.NewHandlerWithRateLimiter(paymentUsecase, paymentCheckoutLimiter)
 	authMiddleware := middleware.AuthMiddlewareWithSessionCheck(cfg.JWT.Secret, sessionRepo)
 	optionalAuth := middleware.OptionalAuthMiddlewareWithSessionCheck(cfg.JWT.Secret, sessionRepo)
 
@@ -215,6 +268,7 @@ func main() {
 		FlashcardHandler:       flashcardHandler,
 		GamificationHandler:    gamificationHandler,
 		LeaderboardHandler:     leaderboardHandler,
+		PaymentHandler:         paymentHandler,
 		AuthMiddleware:         authMiddleware,
 		OptionalAuthMiddleware: optionalAuth,
 		CORSAllowedOrigins:     cfg.HTTP.CORSAllowedOrigins,

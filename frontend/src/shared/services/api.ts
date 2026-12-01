@@ -63,6 +63,35 @@ export const FRIENDLY_API_ERROR_BY_CODE: Record<string, string> = {
   DAILY_QUEST_ALREADY_CLAIMED: 'Hadiah ini sudah kamu klaim sebelumnya.',
   MONTHLY_BADGE_ALREADY_CLAIMED: 'Hadiah ini sudah kamu klaim sebelumnya.',
   INSUFFICIENT_GEMS: 'Gems kamu belum cukup untuk menukar item ini.',
+  NO_BROKEN_STREAK: 'Streak kamu masih aman atau sudah melewati batas pemulihan 48 jam.',
+  ITEM_ALREADY_OWNED: 'Item kosmetik ini sudah kamu miliki.',
+  ALREADY_LIFETIME_PRO: 'Akun kamu sudah berstatus Merantalk Pro aktif tanpa batas waktu.',
+  ITEM_UNAVAILABLE: 'Item ini sedang tidak tersedia untuk dibeli.',
+  ITEM_NOT_OWNED: 'Kamu belum memiliki item ini di tas perlengkapan.',
+  ITEM_NOT_ACTIVATABLE: 'Item ini tidak dapat diaktifkan secara manual.',
+  INVALID_COSMETIC_SLOT: 'Slot kosmetik yang dipilih tidak valid.',
+  CHEST_NOT_UNLOCKED: 'Peti hadiah ini belum terbuka. Selesaikan misi harian terlebih dahulu.',
+  DAILY_QUEST_NOT_COMPLETED: 'Misi harian ini belum selesai. Lanjutkan latihanmu dulu ya.',
+  MONTHLY_BADGE_NOT_UNLOCKED: 'Target lencana bulanan belum tercapai.',
+  NO_PENDING_WEEKLY_REWARD: 'Belum ada hadiah liga mingguan yang bisa diklaim.',
+  WEEKLY_REWARD_ALREADY_CLAIMED: 'Hadiah liga mingguan ini sudah kamu klaim.',
+  FLASHCARD_DECK_NOT_FOUND: 'Dek kartu kosakata tidak ditemukan.',
+  FLASHCARD_CARD_NOT_FOUND: 'Kartu kosakata tidak ditemukan.',
+  INVALID_QUALITY_RATING: 'Pilihan penilaian ingatan tidak valid.',
+  INVALID_EXAM_EXERCISE: 'Data soal ujian tidak valid. Silakan muat ulang halaman ujian.',
+  EXAM_QUESTIONS_NOT_FOUND: 'Soal ujian kesiapan untuk level ini belum tersedia.',
+  EXAM_RESULT_NOT_FOUND: 'Hasil ujian kesiapan belum ditemukan.',
+  LANGUAGE_NOT_FOUND: 'Bahasa yang dipilih tidak ditemukan.',
+  LANGUAGE_NOT_ACTIVE: 'Jalur bahasa ini belum aktif dan segera hadir.',
+  LEVEL_NOT_FOUND: 'Level kemahiran tidak ditemukan.',
+  ALREADY_ENROLLED: 'Kamu sudah terdaftar pada jalur bahasa ini.',
+  ENROLLMENT_NOT_FOUND: 'Pendaftaran jalur bahasa tidak ditemukan.',
+  LEVEL_ALREADY_CHANGED: 'Level belajarmu sudah diperbarui. Memuat ulang data terbaru.',
+  USER_NOT_FOUND: 'Akun pengguna tidak ditemukan.',
+  PAYMENT_UNAVAILABLE: 'Pembayaran otomatis sedang tidak tersedia saat ini. Coba lagi beberapa saat ya.',
+  PAYMENT_NOT_FOUND: 'Transaksi pembayaran tidak ditemukan.',
+  INVALID_PLAN_CODE: 'Paket langganan yang dipilih tidak valid.',
+  TOO_MANY_PENDING_ORDERS: 'Kamu masih punya transaksi yang menunggu pembayaran. Selesaikan dulu ya.',
   INTERNAL_ERROR: 'Ada gangguan sementara. Coba lagi sebentar ya.',
   INTERNAL_SERVER_ERROR: 'Ada gangguan sementara. Coba lagi sebentar ya.',
 }
@@ -145,16 +174,45 @@ export const api = axios.create({
   },
 })
 
-api.interceptors.request.use(
-  (config: InternalAxiosRequestConfig) => {
-    const accessToken = authBridge?.getAccessToken() ?? null
-    if (accessToken && config.headers) {
-      config.headers.Authorization = `Bearer ${accessToken}`
-    }
-    return config
-  },
-  (error) => Promise.reject(error)
-)
+const PROACTIVE_REFRESH_BUFFER_MS = 30_000
+
+interface JwtTimestamps {
+  expMs: number
+  iatMs: number | null
+}
+
+const decodeJwtTimestamps = (token: string): JwtTimestamps | null => {
+  try {
+    const parts = token.split('.')
+    if (parts.length !== 3 || !parts[1]) return null
+    const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/')
+    const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, '=')
+    const decoded = JSON.parse(atob(padded)) as { exp?: unknown; iat?: unknown }
+    if (typeof decoded.exp !== 'number' || !Number.isFinite(decoded.exp)) return null
+    const iatMs =
+      typeof decoded.iat === 'number' && Number.isFinite(decoded.iat) ? decoded.iat * 1000 : null
+    return { expMs: decoded.exp * 1000, iatMs }
+  } catch {
+    return null
+  }
+}
+
+let lastRefreshedAccessToken: string | null = null
+let lastRefreshedAtMs = 0
+
+const shouldProactivelyRefreshToken = (token: string): boolean => {
+  const ts = decodeJwtTimestamps(token)
+  if (!ts) return false
+  const now = Date.now()
+  // Clock-skew guard: if this token was just refreshed in this tab, measure expiry relative
+  // to (exp - iat) from receipt time so a fast device clock cannot trigger a refresh loop.
+  if (lastRefreshedAccessToken === token && lastRefreshedAtMs > 0) {
+    const lifetimeMs =
+      ts.iatMs !== null && ts.expMs > ts.iatMs ? ts.expMs - ts.iatMs : 15 * 60 * 1000
+    return now >= lastRefreshedAtMs + lifetimeMs - PROACTIVE_REFRESH_BUFFER_MS
+  }
+  return ts.expMs - now <= PROACTIVE_REFRESH_BUFFER_MS
+}
 
 const isAuthBypassPath = (rawUrl?: string): boolean => {
   if (!rawUrl) return false
@@ -164,8 +222,7 @@ const isAuthBypassPath = (rawUrl?: string): boolean => {
     cleanPath.endsWith('/auth/register') ||
     cleanPath.endsWith('/auth/google') ||
     cleanPath.endsWith('/auth/refresh') ||
-    cleanPath.endsWith('/auth/logout') ||
-    cleanPath.endsWith('/auth/logout-all')
+    cleanPath.endsWith('/auth/logout')
   )
 }
 
@@ -198,6 +255,8 @@ const performLockedTokenRefresh = async (initiatingRefreshToken: string): Promis
   }
 
   const { access_token, refresh_token, user } = data.data
+  lastRefreshedAccessToken = access_token
+  lastRefreshedAtMs = Date.now()
   authBridge.setTokens(access_token, refresh_token)
   if (user) {
     authBridge.updateUser(user)
@@ -228,6 +287,30 @@ const coordinateRefresh = (initiatingRefreshToken: string): Promise<string | nul
   return inFlightRefreshPromise
 }
 
+api.interceptors.request.use(
+  async (config: InternalAxiosRequestConfig) => {
+    let accessToken = authBridge?.getAccessToken() ?? null
+    if (accessToken && !isAuthBypassPath(config.url) && shouldProactivelyRefreshToken(accessToken)) {
+      const refreshToken = authBridge?.getRefreshToken() ?? null
+      if (refreshToken) {
+        try {
+          const refreshed = await coordinateRefresh(refreshToken)
+          if (refreshed) {
+            accessToken = refreshed
+          }
+        } catch {
+          // Fall through with existing token; reactive 401 interceptor remains the safety net.
+        }
+      }
+    }
+    if (accessToken && config.headers) {
+      config.headers.Authorization = `Bearer ${accessToken}`
+    }
+    return config
+  },
+  (error) => Promise.reject(error)
+)
+
 api.interceptors.response.use(
   (response) => response,
   async (error: AxiosError) => {
@@ -243,7 +326,9 @@ api.interceptors.response.use(
     ) {
       const initiatingRefreshToken = authBridge?.getRefreshToken() ?? null
       if (!initiatingRefreshToken) {
-        authBridge?.clearSession()
+        if (authBridge?.getAccessToken()) {
+          authBridge.clearSession()
+        }
         return Promise.reject(error)
       }
 
@@ -287,7 +372,17 @@ api.interceptors.response.use(
         if (isExplicitAuthRejection) {
           authBridge?.clearSession()
           if (typeof window !== 'undefined' && window.location.pathname !== '/login') {
-            window.location.href = '/login'
+            const currentPath = `${window.location.pathname}${window.location.search}`
+            const isSafeTarget =
+              currentPath.startsWith('/') &&
+              !currentPath.startsWith('//') &&
+              currentPath !== '/' &&
+              !currentPath.startsWith('/login') &&
+              !currentPath.startsWith('/register') &&
+              !currentPath.startsWith('/onboarding')
+            window.location.href = isSafeTarget
+              ? `/login?redirect=${encodeURIComponent(currentPath)}`
+              : '/login'
           }
         }
         return Promise.reject(refreshErr)

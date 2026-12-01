@@ -12,6 +12,8 @@ func setHardenedNonDevEnv(t *testing.T, env string) {
 	t.Setenv("DB_PASSWORD", "strong-prod-db-password-999")
 	t.Setenv("DB_SSLMODE", "require")
 	t.Setenv("REDIS_PASSWORD", "strong-prod-redis-password-999")
+	t.Setenv("REDIS_TLS", "true")
+	t.Setenv("CORS_ALLOWED_ORIGINS", "https://merantalk.vercel.app")
 }
 
 func TestLoadConfig_AllowsDefaultsInDevAndTest(t *testing.T) {
@@ -95,6 +97,24 @@ func TestLoadConfig_RejectsWeakOrDefaultCredentialsInNonDev(t *testing.T) {
 			override:  func(t *testing.T) { t.Setenv("REDIS_PASSWORD", defaultDevRedisPassword) },
 			wantInErr: "REDIS_PASSWORD",
 		},
+		{
+			name:      "production_redis_tls_disabled_non_upstash",
+			env:       "production",
+			override:  func(t *testing.T) { t.Setenv("REDIS_TLS", "false"); t.Setenv("REDIS_HOST", "redis.internal") },
+			wantInErr: "REDIS_TLS",
+		},
+		{
+			name:      "production_missing_cors_origins",
+			env:       "production",
+			override:  func(t *testing.T) { t.Setenv("CORS_ALLOWED_ORIGINS", "") },
+			wantInErr: "CORS_ALLOWED_ORIGINS",
+		},
+		{
+			name:      "staging_localhost_cors_origin",
+			env:       "staging",
+			override:  func(t *testing.T) { t.Setenv("CORS_ALLOWED_ORIGINS", "https://merantalk.vercel.app,http://localhost:5173") },
+			wantInErr: "CORS_ALLOWED_ORIGINS",
+		},
 	}
 
 	for _, tc := range cases {
@@ -166,13 +186,19 @@ func TestSubConfigValidation(t *testing.T) {
 		if err := (RedisConfig{Password: ""}).Validate(true); err != nil {
 			t.Fatalf("expected local dev/test to allow empty Redis password, got: %v", err)
 		}
-		if err := (RedisConfig{Password: ""}).Validate(false); err == nil || !strings.Contains(err.Error(), "REDIS_PASSWORD") {
+		if err := (RedisConfig{Password: "", TLS: true}).Validate(false); err == nil || !strings.Contains(err.Error(), "REDIS_PASSWORD") {
 			t.Fatalf("expected REDIS_PASSWORD error for empty password, got: %v", err)
 		}
-		if err := (RedisConfig{Password: defaultDevRedisPassword}).Validate(false); err == nil || !strings.Contains(err.Error(), "REDIS_PASSWORD") {
+		if err := (RedisConfig{Password: defaultDevRedisPassword, TLS: true}).Validate(false); err == nil || !strings.Contains(err.Error(), "REDIS_PASSWORD") {
 			t.Fatalf("expected REDIS_PASSWORD error for default password, got: %v", err)
 		}
-		if err := (RedisConfig{Password: "strong-redis-pass"}).Validate(false); err != nil {
+		if err := (RedisConfig{Password: "strong-redis-pass", Host: "redis.internal", TLS: false}).Validate(false); err == nil || !strings.Contains(err.Error(), "REDIS_TLS") {
+			t.Fatalf("expected REDIS_TLS error for non-Upstash host without TLS, got: %v", err)
+		}
+		if err := (RedisConfig{Password: "strong-redis-pass", Host: "merantalk-123.upstash.io", TLS: false}).Validate(false); err != nil {
+			t.Fatalf("expected Upstash host to pass without explicit REDIS_TLS, got: %v", err)
+		}
+		if err := (RedisConfig{Password: "strong-redis-pass", Host: "redis.internal", TLS: true}).Validate(false); err != nil {
 			t.Fatalf("expected valid hardened Redis config, got: %v", err)
 		}
 	})
@@ -192,11 +218,32 @@ func TestSubConfigValidation(t *testing.T) {
 		}
 	})
 
+	t.Run("OAuthConfig_Validate", func(t *testing.T) {
+		if err := (OAuthConfig{}).Validate(); err != nil {
+			t.Fatalf("expected both-empty OAuthConfig to be valid, got: %v", err)
+		}
+		if err := (OAuthConfig{GoogleClientID: "id", GoogleClientSecret: "secret"}).Validate(); err != nil {
+			t.Fatalf("expected fully configured OAuthConfig to be valid, got: %v", err)
+		}
+		if err := (OAuthConfig{GoogleClientID: "id"}).Validate(); err == nil || !strings.Contains(err.Error(), "GOOGLE_CLIENT_ID") {
+			t.Fatalf("expected error for half-configured OAuthConfig (ID only), got: %v", err)
+		}
+		if err := (OAuthConfig{GoogleClientSecret: "secret"}).Validate(); err == nil || !strings.Contains(err.Error(), "GOOGLE_CLIENT_SECRET") {
+			t.Fatalf("expected error for half-configured OAuthConfig (Secret only), got: %v", err)
+		}
+	})
+
 	t.Run("HTTPConfig_Validate", func(t *testing.T) {
-		if err := (HTTPConfig{CORSAllowedOrigins: []string{"http://localhost:5173", "*"}}).Validate(); err == nil || !strings.Contains(err.Error(), "CORS_ALLOWED_ORIGINS") {
+		if err := (HTTPConfig{CORSAllowedOrigins: []string{"http://localhost:5173", "*"}}).Validate(true); err == nil || !strings.Contains(err.Error(), "CORS_ALLOWED_ORIGINS") {
 			t.Fatalf("expected wildcard CORS error, got: %v", err)
 		}
-		if err := (HTTPConfig{CORSAllowedOrigins: []string{"https://app.merantalk.com"}}).Validate(); err != nil {
+		if err := (HTTPConfig{CORSAllowedOrigins: nil}).Validate(false); err == nil || !strings.Contains(err.Error(), "CORS_ALLOWED_ORIGINS") {
+			t.Fatalf("expected empty CORS origins error in non-dev, got: %v", err)
+		}
+		if err := (HTTPConfig{CORSAllowedOrigins: []string{"http://localhost:5173"}}).Validate(false); err == nil || !strings.Contains(err.Error(), "CORS_ALLOWED_ORIGINS") {
+			t.Fatalf("expected localhost CORS origins error in non-dev, got: %v", err)
+		}
+		if err := (HTTPConfig{CORSAllowedOrigins: []string{"https://app.merantalk.com"}}).Validate(false); err != nil {
 			t.Fatalf("expected valid CORS origins, got: %v", err)
 		}
 	})
@@ -210,6 +257,17 @@ func TestLoadConfig_RejectsWildcardCORSAndParsesSubConfigs(t *testing.T) {
 		_, err := LoadConfig()
 		if err == nil || !strings.Contains(err.Error(), "CORS_ALLOWED_ORIGINS") {
 			t.Fatalf("expected CORS_ALLOWED_ORIGINS error, got: %v", err)
+		}
+	})
+
+	t.Run("rejects_half_configured_google_oauth", func(t *testing.T) {
+		t.Setenv("ENV", "test")
+		t.Setenv("GOOGLE_CLIENT_ID", "only-client-id")
+		t.Setenv("GOOGLE_CLIENT_SECRET", "")
+
+		_, err := LoadConfig()
+		if err == nil || !strings.Contains(err.Error(), "GOOGLE_CLIENT_ID") {
+			t.Fatalf("expected half-configured Google OAuth error, got: %v", err)
 		}
 	})
 

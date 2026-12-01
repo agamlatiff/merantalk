@@ -1,20 +1,33 @@
-import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { buildAuthPathWithRedirect } from '@/shared/utils/authRedirect'
 import {
   ArrowRight,
   Check,
   CheckCircle,
+  CircleNotch,
   Crown,
   LockOpen,
+  Receipt,
   ShieldCheck,
   Sparkle,
-  X,
 } from '@phosphor-icons/react'
 import { AppLeftSidebar } from '@/shared/components/layout/left-sidebar/AppLeftSidebar'
 import { AppTopBar } from '@/shared/components/layout/top-bar/AppTopBar'
 import { Button3D } from '@/shared/components/ui/Button3D'
+import { useAuthStore } from '@/features/auth/store/authStore'
 import { useUser } from '@/features/user/hooks/useUser'
 import { useActiveLanguageCode } from '@/features/exercise/hooks/useActiveSpeechLocale'
+import { CURRICULUM_QUERY_KEY, GRAMMAR_POINTS_QUERY_KEY } from '@/features/curriculum/services/curriculumService'
+import { FLASHCARD_DECKS_QUERY_KEY } from '@/features/flashcard/services/flashcardService'
+import {
+  loadMidtransSnap,
+  PAYMENT_TRANSACTIONS_QUERY_KEY,
+  paymentService,
+} from '@/features/pricing/services/paymentService'
+import { getProfileQueryKey } from '@/shared/constants/queryKeys'
+import { extractApiErrorMessage } from '@/shared/services/api'
 import { isUserPro } from '@/shared/utils/levelAccess'
 import { triggerHaptic } from '@/shared/utils/haptics'
 
@@ -124,24 +137,177 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Metode pembayaran apa saja yang didukung?',
-    a: 'Saat aktivasi pembayaran dibuka penuh, kamu bisa bayar lewat QRIS, Virtual Account (BCA, Mandiri, BRI, BNI), serta e-wallet lokal (GoPay, OVO, DANA, ShopeePay).',
+    a: 'Pembayaran otomatis sudah aktif melalui Midtrans — kamu bisa membayar menggunakan QRIS, Virtual Account (BCA, Mandiri, BRI, BNI), serta e-wallet lokal (GoPay, OVO, DANA, ShopeePay).',
   },
 ]
 
+const STATUS_BADGE_MAP: Record<string, { label: string; className: string }> = {
+  paid: { label: 'Berhasil', className: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
+  pending: { label: 'Menunggu', className: 'bg-amber-100 text-amber-800 border-amber-200' },
+  failed: { label: 'Gagal', className: 'bg-rose-100 text-rose-800 border-rose-200' },
+  expired: { label: 'Kedaluwarsa', className: 'bg-slate-100 text-slate-600 border-slate-200' },
+  cancelled: { label: 'Dibatalkan', className: 'bg-slate-100 text-slate-600 border-slate-200' },
+  refunded: { label: 'Dikembalikan', className: 'bg-indigo-100 text-indigo-800 border-indigo-200' },
+}
+
 export const PricingPage = () => {
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const queryClient = useQueryClient()
+  const updateUser = useAuthStore((s) => s.updateUser)
   const { data: userData } = useUser()
   const activeLanguageCode = useActiveLanguageCode()
   const isAuthenticated = Boolean(userData.isAuthenticated && userData.user)
   const isPro = isUserPro(userData.user)
+  const proExpiresAt = userData.user?.subscription_expires_at ?? null
+  const isLifetimePro = isPro && !proExpiresAt
 
   const isEnglishTrack = activeLanguageCode.startsWith('en')
   const guestEntryLevel = isEnglishTrack ? 'A1' : 'N5'
   const freeNextLevel = isEnglishTrack ? 'A2' : 'N4'
   const proEntryLevel = isEnglishTrack ? 'B2' : 'N2'
 
-  const [selectedCycle, setSelectedCycle] = useState<BillingCycle>('semiannual')
-  const [isReserveModalOpen, setIsReserveModalOpen] = useState(false)
+  const initialCycleParam = searchParams.get('cycle')
+  const initialCycle: BillingCycle =
+    initialCycleParam === 'monthly' ||
+    initialCycleParam === 'semiannual' ||
+    initialCycleParam === 'annual'
+      ? initialCycleParam
+      : 'semiannual'
+
+  const [selectedCycle, setSelectedCycle] = useState<BillingCycle>(initialCycle)
+  const [isCheckingOut, setIsCheckingOut] = useState(false)
+  const [paymentBanner, setPaymentBanner] = useState<{
+    tone: 'info' | 'success' | 'error'
+    text: string
+  } | null>(null)
+  const isMountedRef = useRef(true)
+
+  useEffect(() => {
+    isMountedRef.current = true
+    return () => {
+      isMountedRef.current = false
+    }
+  }, [])
+
+  const { data: transactions = [] } = useQuery({
+    queryKey: [...PAYMENT_TRANSACTIONS_QUERY_KEY, userData.user?.id ?? 'guest'],
+    queryFn: () => paymentService.listTransactions(),
+    enabled: isAuthenticated,
+    staleTime: 30_000,
+  })
+
+  const pollPaymentVerification = useCallback(
+    async (orderId: string) => {
+      setPaymentBanner({
+        tone: 'info',
+        text: 'Memverifikasi pembayaranmu dengan Midtrans...',
+      })
+
+      for (let attempt = 0; attempt < 8; attempt++) {
+        if (!isMountedRef.current) return
+        try {
+          const statusRes = await paymentService.getTransactionStatus(orderId)
+          if (statusRes.transaction.status === 'paid') {
+            updateUser({
+              subscription_tier: statusRes.subscription_tier,
+              subscription_expires_at: statusRes.subscription_expires_at,
+            })
+            await Promise.all([
+              queryClient.invalidateQueries({ queryKey: getProfileQueryKey(userData.user?.id) }),
+              queryClient.invalidateQueries({ queryKey: CURRICULUM_QUERY_KEY }),
+              queryClient.invalidateQueries({ queryKey: GRAMMAR_POINTS_QUERY_KEY }),
+              queryClient.invalidateQueries({ queryKey: FLASHCARD_DECKS_QUERY_KEY }),
+              queryClient.invalidateQueries({ queryKey: PAYMENT_TRANSACTIONS_QUERY_KEY }),
+            ])
+            if (isMountedRef.current) {
+              setPaymentBanner({
+                tone: 'success',
+                text: 'Pembayaran berhasil! Merantalk Pro sudah aktif — seluruh materi lanjutan langsung terbuka.',
+              })
+            }
+            return
+          }
+          if (
+            statusRes.transaction.status === 'failed' ||
+            statusRes.transaction.status === 'expired' ||
+            statusRes.transaction.status === 'cancelled'
+          ) {
+            await queryClient.invalidateQueries({ queryKey: PAYMENT_TRANSACTIONS_QUERY_KEY })
+            if (isMountedRef.current) {
+              setPaymentBanner({
+                tone: 'error',
+                text: 'Transaksi tidak selesai. Kamu bisa mencoba checkout lagi kapan saja.',
+              })
+            }
+            return
+          }
+        } catch {
+          // Continue polling briefly while webhook settles
+        }
+        await new Promise((resolve) => setTimeout(resolve, 2000))
+      }
+
+      await queryClient.invalidateQueries({ queryKey: PAYMENT_TRANSACTIONS_QUERY_KEY })
+      if (isMountedRef.current) {
+        setPaymentBanner({
+          tone: 'info',
+          text: 'Pembayaran sedang diproses. Status Pro akan aktif otomatis begitu konfirmasi Midtrans diterima.',
+        })
+      }
+    },
+    [queryClient, updateUser, userData.user]
+  )
+
+  const handleStartCheckout = useCallback(async () => {
+    triggerHaptic('tap')
+    if (!isAuthenticated) {
+      navigate(buildAuthPathWithRedirect('/login', '/pricing'))
+      return
+    }
+    if (isCheckingOut) return
+
+    setIsCheckingOut(true)
+    setPaymentBanner(null)
+    try {
+      const checkout = await paymentService.createCheckout(selectedCycle)
+      const snapClientKey =
+        checkout.client_key || (import.meta.env.VITE_MIDTRANS_CLIENT_KEY as string | undefined) || ''
+      const snap = await loadMidtransSnap(snapClientKey, checkout.is_production)
+      await queryClient.invalidateQueries({ queryKey: PAYMENT_TRANSACTIONS_QUERY_KEY })
+
+      snap.pay(checkout.snap_token, {
+        onSuccess: () => {
+          void pollPaymentVerification(checkout.order_id)
+        },
+        onPending: () => {
+          setPaymentBanner({
+            tone: 'info',
+            text: `Transaksi ${checkout.order_id} menunggu pembayaran. Selesaikan pembayaran untuk mengaktifkan Pro secara otomatis.`,
+          })
+          void queryClient.invalidateQueries({ queryKey: PAYMENT_TRANSACTIONS_QUERY_KEY })
+        },
+        onError: () => {
+          setPaymentBanner({
+            tone: 'error',
+            text: 'Pembayaran gagal diproses oleh Midtrans. Silakan coba lagi.',
+          })
+        },
+        onClose: () => {
+          void queryClient.invalidateQueries({ queryKey: PAYMENT_TRANSACTIONS_QUERY_KEY })
+        },
+      })
+    } catch (err) {
+      setPaymentBanner({
+        tone: 'error',
+        text: extractApiErrorMessage(err, 'Gagal memulai pembayaran. Coba lagi sebentar ya.'),
+      })
+    } finally {
+      if (isMountedRef.current) {
+        setIsCheckingOut(false)
+      }
+    }
+  }, [isAuthenticated, isCheckingOut, navigate, pollPaymentVerification, queryClient, selectedCycle])
 
   const activePlan =
     PRO_BILLING_OPTIONS.find((item) => item.id === selectedCycle) ?? PRO_BILLING_OPTIONS[1]
@@ -333,7 +499,7 @@ export const PricingPage = () => {
                 fullWidth
                 onClick={() => {
                   triggerHaptic('tap')
-                  navigate('/register')
+                  navigate(buildAuthPathWithRedirect('/register', '/pricing'))
                 }}
               >
                 Daftar Gratis Sekarang
@@ -392,33 +558,91 @@ export const PricingPage = () => {
               </ul>
             </div>
 
-            {isPro ? (
-              <Button3D
-                variant="white"
-                size="sm"
-                fullWidth
-                icon={<ArrowRight weight="bold" className="w-4 h-4 text-blue-700" />}
-                onClick={() => {
-                  triggerHaptic('tap')
-                  navigate(`/curriculum?level=${proEntryLevel}`)
-                }}
-                className="text-blue-700 font-brand font-black"
+            {paymentBanner && (
+              <div
+                role="status"
+                className={`rounded-2xl border px-3.5 py-2.5 text-xs font-semibold leading-relaxed ${
+                  paymentBanner.tone === 'success'
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                    : paymentBanner.tone === 'error'
+                      ? 'bg-rose-50 border-rose-200 text-rose-900'
+                      : 'bg-blue-50 border-blue-200 text-blue-900'
+                }`}
               >
-                {isEnglishTrack ? 'Pro Aktif — Buka CEFR B2' : 'Pro Aktif — Buka JLPT N2'}
-              </Button3D>
+                {paymentBanner.text}
+              </div>
+            )}
+
+            {isPro ? (
+              <div className="space-y-2.5">
+                {proExpiresAt && (
+                  <p className="text-[11px] font-semibold text-blue-100 text-center">
+                    Pro aktif hingga{' '}
+                    {new Date(proExpiresAt).toLocaleDateString('id-ID', {
+                      day: 'numeric',
+                      month: 'short',
+                      year: 'numeric',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    })}
+                  </p>
+                )}
+                {!isLifetimePro && (
+                  <Button3D
+                    variant="white"
+                    size="md"
+                    fullWidth
+                    disabled={isCheckingOut}
+                    icon={
+                      isCheckingOut ? (
+                        <CircleNotch weight="bold" className="w-4 h-4 text-blue-700 animate-spin" />
+                      ) : (
+                        <ArrowRight weight="bold" className="w-4 h-4 text-blue-700" />
+                      )
+                    }
+                    onClick={() => void handleStartCheckout()}
+                    className="text-blue-700 font-brand font-black"
+                  >
+                    {isCheckingOut
+                      ? 'Memproses Pembayaran...'
+                      : `Perpanjang / Langganan Pro (${activePlan.label})`}
+                  </Button3D>
+                )}
+                <Button3D
+                  variant="white"
+                  size="sm"
+                  fullWidth
+                  icon={<ArrowRight weight="bold" className="w-4 h-4 text-blue-700" />}
+                  onClick={() => {
+                    triggerHaptic('tap')
+                    navigate(`/curriculum?level=${proEntryLevel}`)
+                  }}
+                  className="text-blue-700 font-brand font-black"
+                >
+                  {isEnglishTrack ? 'Pro Aktif — Buka CEFR B2' : 'Pro Aktif — Buka JLPT N2'}
+                </Button3D>
+              </div>
             ) : (
               <Button3D
                 variant="white"
                 size="md"
                 fullWidth
-                icon={<ArrowRight weight="bold" className="w-4 h-4 text-blue-700" />}
-                onClick={() => {
-                  triggerHaptic('tap')
-                  setIsReserveModalOpen(true)
-                }}
+                disabled={isCheckingOut}
+                icon={
+                  isCheckingOut ? (
+                    <CircleNotch weight="bold" className="w-4 h-4 text-blue-700 animate-spin" />
+                  ) : (
+                    <ArrowRight weight="bold" className="w-4 h-4 text-blue-700" />
+                  )
+                }
+                onClick={() => void handleStartCheckout()}
                 className="text-blue-700 font-brand font-black"
               >
-                Pilih Paket {activePlan.label}
+                {isCheckingOut
+                  ? 'Membuka Pembayaran...'
+                  : isAuthenticated
+                    ? `Upgrade ke Pro (${activePlan.label})`
+                    : `Masuk & Pilih ${activePlan.label}`}
               </Button3D>
             )}
           </div>
@@ -476,106 +700,80 @@ export const PricingPage = () => {
             ))}
           </div>
         </section>
-      </main>
-
-      {/* Pro Checkout Preview Modal */}
-      {isReserveModalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="pro-reserve-title"
-        >
-          <button
-            type="button"
-            tabIndex={-1}
-            aria-label="Tutup dialog"
-            onClick={() => setIsReserveModalOpen(false)}
-            className="fixed inset-0 bg-slate-900/50 backdrop-blur-[2px] cursor-pointer"
-          />
-          <div className="relative z-10 w-full max-w-md bg-white border-2 border-slate-200 rounded-3xl p-6 space-y-5 shadow-2xl">
-            <div className="flex items-start justify-between gap-3">
-              <div className="inline-flex items-center gap-2 text-amber-950 bg-amber-300 px-3 py-1 rounded-xl text-xs font-brand font-black whitespace-nowrap">
-                <ShieldCheck weight="fill" className="w-4 h-4 text-amber-900 shrink-0" />
-                <span>Merantalk Pro • {activePlan.label}</span>
+        {/* Transaction History & Active Pro Card */}
+        {isAuthenticated && (isPro || transactions.length > 0) && (
+          <section className="min-w-0 bg-white border-2 border-slate-200/90 rounded-3xl overflow-hidden shadow-[0_4px_0_0_#E2E8F0]">
+            <div className="px-5 sm:px-6 py-4 border-b border-slate-100 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Receipt weight="fill" className="w-5 h-5 text-blue-600 shrink-0" />
+                <h2 className="font-brand font-black text-base sm:text-lg text-slate-900">
+                  Riwayat Transaksi &amp; Masa Aktif Pro
+                </h2>
               </div>
-              <button
-                type="button"
-                aria-label="Tutup"
-                onClick={() => setIsReserveModalOpen(false)}
-                className="w-8 h-8 rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-100 flex items-center justify-center cursor-pointer"
-              >
-                <X weight="bold" className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="space-y-2">
-              <h3
-                id="pro-reserve-title"
-                className="font-brand font-black text-xl text-slate-900 leading-tight"
-              >
-                {isAuthenticated
-                  ? 'Pembayaran Otomatis Segera Dibuka'
-                  : 'Daftar Akun Gratis Dulu untuk Mengaktifkan Pro'}
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                {isAuthenticated ? (
-                  <>
-                    Kamu memilih paket <strong>{activePlan.label}</strong> ({activePlan.priceDisplay}
-                    ). Integrasi pembayaran otomatis (QRIS, Virtual Account &amp; E-Wallet) sedang
-                    tahap akhir aktivasi. Sambil menunggu, kamu bisa langsung menyelesaikan materi{' '}
-                    <strong>Jepang N5–N3</strong> &amp; <strong>Inggris US A1–B1</strong> gratis
-                    penuh!
-                  </>
-                ) : (
-                  <>
-                    Buat akun Merantalk gratis dulu untuk melanjutkan aktivasi paket{' '}
-                    <strong>{activePlan.label}</strong> ({activePlan.priceDisplay}) sekaligus
-                    langsung membuka akses penuh <strong>Jepang N4–N3</strong> &amp;{' '}
-                    <strong>Inggris US A2–B1</strong> hari ini.
-                  </>
-                )}
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
-              {isAuthenticated ? (
-                <Button3D
-                  variant="blue"
-                  size="sm"
-                  fullWidth
-                  onClick={() => {
-                    setIsReserveModalOpen(false)
-                    navigate(`/curriculum?level=${freeNextLevel}`)
-                  }}
-                >
-                  {isEnglishTrack ? 'Lanjut Belajar A2–B1 Gratis' : 'Lanjut Belajar N4–N3 Gratis'}
-                </Button3D>
-              ) : (
-                <Button3D
-                  variant="blue"
-                  size="sm"
-                  fullWidth
-                  onClick={() => {
-                    setIsReserveModalOpen(false)
-                    navigate('/register')
-                  }}
-                >
-                  Daftar Akun Gratis
-                </Button3D>
+              {isPro && (
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-brand font-black text-emerald-800">
+                  <ShieldCheck weight="fill" className="w-4 h-4 text-emerald-600" />
+                  {proExpiresAt
+                    ? `Pro aktif s/d ${new Date(proExpiresAt).toLocaleDateString('id-ID', {
+                        day: 'numeric',
+                        month: 'short',
+                        year: 'numeric',
+                      })}`
+                    : 'Merantalk Pro Aktif'}
+                </span>
               )}
-              <Button3D
-                variant="white"
-                size="sm"
-                fullWidth
-                onClick={() => setIsReserveModalOpen(false)}
-              >
-                Tutup
-              </Button3D>
             </div>
-          </div>
-        </div>
-      )}
+            {transactions.length > 0 ? (
+              <div className="divide-y divide-slate-100">
+                {transactions.slice(0, 10).map((tx) => {
+                  const badge = STATUS_BADGE_MAP[tx.status] ?? {
+                    label: tx.status,
+                    className: 'bg-slate-100 text-slate-600 border-slate-200',
+                  }
+                  const planLabel =
+                    PRO_BILLING_OPTIONS.find((p) => p.id === tx.plan_code)?.label ?? tx.plan_code
+                  return (
+                    <div
+                      key={tx.id}
+                      className="px-5 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm"
+                    >
+                      <div className="min-w-0 space-y-0.5">
+                        <p className="font-brand font-black text-slate-900">
+                          Merantalk Pro — {planLabel} ({tx.duration_days} Hari)
+                        </p>
+                        <p className="text-[11px] text-slate-500 font-mono">
+                          {tx.order_id} •{' '}
+                          {new Date(tx.created_at).toLocaleDateString('id-ID', {
+                            day: 'numeric',
+                            month: 'short',
+                            year: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          })}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-3 shrink-0">
+                        <span className="font-brand font-black text-slate-800">
+                          Rp {tx.amount_idr.toLocaleString('id-ID')}
+                        </span>
+                        <span
+                          className={`px-2.5 py-0.5 rounded-full border text-[11px] font-brand font-black ${badge.className}`}
+                        >
+                          {badge.label}
+                        </span>
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            ) : (
+              <div className="px-5 sm:px-6 py-4 text-xs text-slate-500">
+                Belum ada transaksi Midtrans tercatat pada akun ini.
+              </div>
+            )}
+          </section>
+        )}
+      </main>
     </div>
   )
 }

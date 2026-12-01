@@ -2,6 +2,7 @@ package config
 
 import (
 	"fmt"
+	"net/url"
 	"os"
 	"strconv"
 	"strings"
@@ -15,6 +16,7 @@ type Config struct {
 	Redis    RedisConfig
 	JWT      JWTConfig
 	OAuth    OAuthConfig
+	Midtrans MidtransConfig
 	HTTP     HTTPConfig
 }
 
@@ -24,19 +26,24 @@ type AppConfig struct {
 }
 
 type DatabaseConfig struct {
-	Host     string
-	Port     string
-	User     string
-	Password string
-	Name     string
-	SSLMode  string
+	Host      string
+	Port      string
+	User      string
+	Password  string
+	Name      string
+	SSLMode   string
+	MaxConns  int32
+	MinConns  int32
+	PgBouncer bool
 }
 
 type RedisConfig struct {
-	Host     string
-	Port     string
-	Password string
-	TLS      bool
+	Host         string
+	Port         string
+	Password     string
+	TLS          bool
+	PoolSize     int
+	MinIdleConns int
 }
 
 type JWTConfig struct {
@@ -48,6 +55,19 @@ type JWTConfig struct {
 type OAuthConfig struct {
 	GoogleClientID     string
 	GoogleClientSecret string
+}
+
+type MidtransConfig struct {
+	ServerKey    string
+	ClientKey    string
+	IsProduction bool
+}
+
+func (c MidtransConfig) SnapBaseURL() string {
+	if c.IsProduction {
+		return "https://app.midtrans.com/snap/v1/transactions"
+	}
+	return "https://app.sandbox.midtrans.com/snap/v1/transactions"
 }
 
 type HTTPConfig struct {
@@ -107,6 +127,9 @@ func (c RedisConfig) Validate(isLocalDevOrTest bool) error {
 	if password == "" || password == defaultDevRedisPassword {
 		return fmt.Errorf("REDIS_PASSWORD must be set to a non-default value")
 	}
+	if !c.TLS && !strings.HasSuffix(strings.ToLower(strings.TrimSpace(c.Host)), ".upstash.io") {
+		return fmt.Errorf("REDIS_TLS must be enabled for non-Upstash Redis hosts")
+	}
 	return nil
 }
 
@@ -121,11 +144,36 @@ func (c JWTConfig) Validate(isLocalDevOrTest bool) error {
 	return nil
 }
 
-func (c HTTPConfig) Validate() error {
+func (c OAuthConfig) Validate() error {
+	hasID := strings.TrimSpace(c.GoogleClientID) != ""
+	hasSecret := strings.TrimSpace(c.GoogleClientSecret) != ""
+	if hasID != hasSecret {
+		return fmt.Errorf("GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET must both be set or both be empty")
+	}
+	return nil
+}
+
+func isLocalhostOrigin(raw string) bool {
+	u, err := url.Parse(raw)
+	if err != nil {
+		return false
+	}
+	host := strings.ToLower(strings.TrimSpace(u.Hostname()))
+	return host == "localhost" || host == "127.0.0.1" || host == "::1"
+}
+
+func (c HTTPConfig) Validate(isLocalDevOrTest bool) error {
 	for _, origin := range c.CORSAllowedOrigins {
-		if strings.TrimSpace(origin) == "*" {
+		trimmed := strings.TrimSpace(origin)
+		if trimmed == "*" {
 			return fmt.Errorf("CORS_ALLOWED_ORIGINS cannot include wildcard '*' when credentials are enabled")
 		}
+		if !isLocalDevOrTest && isLocalhostOrigin(trimmed) {
+			return fmt.Errorf("CORS_ALLOWED_ORIGINS cannot include localhost origin %q", trimmed)
+		}
+	}
+	if !isLocalDevOrTest && len(c.CORSAllowedOrigins) == 0 {
+		return fmt.Errorf("CORS_ALLOWED_ORIGINS must be explicitly set")
 	}
 	return nil
 }
@@ -148,10 +196,25 @@ func (c *Config) Validate() error {
 	if err := c.Redis.Validate(isLocalDevOrTest); err != nil {
 		return fmt.Errorf("%w in %s", err, c.App.Env)
 	}
-	if err := c.HTTP.Validate(); err != nil {
+	if err := c.OAuth.Validate(); err != nil {
 		return err
 	}
+	if err := c.HTTP.Validate(isLocalDevOrTest); err != nil {
+		return fmt.Errorf("%w in %s", err, c.App.Env)
+	}
 	return nil
+}
+
+func parseOptionalPositiveInt(key string) int {
+	raw := getEnv(key, "")
+	if raw == "" {
+		return 0
+	}
+	val, err := strconv.Atoi(raw)
+	if err != nil || val < 1 {
+		return 0
+	}
+	return val
 }
 
 func LoadConfig() (*Config, error) {
@@ -160,6 +223,7 @@ func LoadConfig() (*Config, error) {
 	}
 
 	env := strings.ToLower(getEnv("ENV", "development"))
+	isLocalDevOrTest := env == "development" || env == "test"
 
 	jwtSecret := getEnv("JWT_SECRET", defaultDevJWTSecret)
 	dbPassword := getEnv("DB_PASSWORD", defaultDevDBPassword)
@@ -176,14 +240,14 @@ func LoadConfig() (*Config, error) {
 		jwtRefreshExpDays = 30
 	}
 
-	corsOriginsStr := getEnv("CORS_ALLOWED_ORIGINS", "http://localhost:5173,http://localhost:3000,http://localhost")
+	corsOriginsStr := getEnv("CORS_ALLOWED_ORIGINS", "")
 	var corsOrigins []string
 	for _, origin := range strings.Split(corsOriginsStr, ",") {
 		if trimmed := strings.TrimRight(strings.TrimSpace(origin), "/"); trimmed != "" {
 			corsOrigins = append(corsOrigins, trimmed)
 		}
 	}
-	if len(corsOrigins) == 0 {
+	if len(corsOrigins) == 0 && isLocalDevOrTest {
 		corsOrigins = []string{"http://localhost:5173", "http://localhost:3000", "http://localhost"}
 	}
 
@@ -201,18 +265,23 @@ func LoadConfig() (*Config, error) {
 			Port: getEnv("PORT", "8080"),
 		},
 		Database: DatabaseConfig{
-			Host:     getEnv("DB_HOST", "localhost"),
-			Port:     getEnv("DB_PORT", "5432"),
-			User:     getEnv("DB_USER", "merantalk"),
-			Password: dbPassword,
-			Name:     getEnv("DB_NAME", "merantalk"),
-			SSLMode:  dbSSLMode,
+			Host:      getEnv("DB_HOST", "localhost"),
+			Port:      getEnv("DB_PORT", "5432"),
+			User:      getEnv("DB_USER", "merantalk"),
+			Password:  dbPassword,
+			Name:      getEnv("DB_NAME", "merantalk"),
+			SSLMode:   dbSSLMode,
+			MaxConns:  int32(parseOptionalPositiveInt("DB_MAX_CONNS")),
+			MinConns:  int32(parseOptionalPositiveInt("DB_MIN_CONNS")),
+			PgBouncer: strings.EqualFold(getEnv("DB_PGBOUNCER", "false"), "true"),
 		},
 		Redis: RedisConfig{
-			Host:     getEnv("REDIS_HOST", "localhost"),
-			Port:     getEnv("REDIS_PORT", "6379"),
-			Password: redisPassword,
-			TLS:      strings.EqualFold(getEnv("REDIS_TLS", "false"), "true"),
+			Host:         getEnv("REDIS_HOST", "localhost"),
+			Port:         getEnv("REDIS_PORT", "6379"),
+			Password:     redisPassword,
+			TLS:          strings.EqualFold(getEnv("REDIS_TLS", "false"), "true"),
+			PoolSize:     parseOptionalPositiveInt("REDIS_POOL_SIZE"),
+			MinIdleConns: parseOptionalPositiveInt("REDIS_MIN_IDLE_CONNS"),
 		},
 		JWT: JWTConfig{
 			Secret:                  jwtSecret,
@@ -222,6 +291,11 @@ func LoadConfig() (*Config, error) {
 		OAuth: OAuthConfig{
 			GoogleClientID:     getEnv("GOOGLE_CLIENT_ID", ""),
 			GoogleClientSecret: getEnv("GOOGLE_CLIENT_SECRET", ""),
+		},
+		Midtrans: MidtransConfig{
+			ServerKey:    getEnv("MIDTRANS_SERVER_KEY", ""),
+			ClientKey:    getEnv("MIDTRANS_CLIENT_KEY", ""),
+			IsProduction: strings.EqualFold(getEnv("MIDTRANS_IS_PRODUCTION", "false"), "true"),
 		},
 		HTTP: HTTPConfig{
 			CORSAllowedOrigins: corsOrigins,
