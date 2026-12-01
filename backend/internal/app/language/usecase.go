@@ -21,25 +21,37 @@ type BadgeAwarder interface {
 	AwardBadge(ctx context.Context, userID string, badgeCode string, xpBonus int) (*gamification.UserBadge, error)
 }
 
+// LeaderboardCacheInvalidator clears cached weekly leaderboard standings when enrollment awards XP/badges.
+type LeaderboardCacheInvalidator interface {
+	InvalidateWeeklyLeaderboard(ctx context.Context)
+}
+
 type usecase struct {
 	langRepo         Repository
 	helper           *Helper
 	cacheInvalidator CurriculumCacheInvalidator
+	leaderboardCache LeaderboardCacheInvalidator
 	badgeAwarder     BadgeAwarder
 }
 
+// WithLeaderboardCache attaches an optional weekly leaderboard cache invalidator.
+func (u *usecase) WithLeaderboardCache(inv LeaderboardCacheInvalidator) *usecase {
+	u.leaderboardCache = inv
+	return u
+}
+
 // NewUsecase creates a new Language Usecase instance
-func NewUsecase(langRepo Repository) Usecase {
+func NewUsecase(langRepo Repository) *usecase {
 	return NewUsecaseFull(langRepo, nil, nil)
 }
 
 // NewUsecaseWithCache creates a Language Usecase wired with curriculum cache invalidation.
-func NewUsecaseWithCache(langRepo Repository, cacheInvalidator CurriculumCacheInvalidator) Usecase {
+func NewUsecaseWithCache(langRepo Repository, cacheInvalidator CurriculumCacheInvalidator) *usecase {
 	return NewUsecaseFull(langRepo, cacheInvalidator, nil)
 }
 
 // NewUsecaseFull creates a Language Usecase wired with curriculum cache invalidation and badge awarding.
-func NewUsecaseFull(langRepo Repository, cacheInvalidator CurriculumCacheInvalidator, badgeAwarder BadgeAwarder) Usecase {
+func NewUsecaseFull(langRepo Repository, cacheInvalidator CurriculumCacheInvalidator, badgeAwarder BadgeAwarder) *usecase {
 	return &usecase{
 		langRepo:         langRepo,
 		helper:           NewHelper(),
@@ -180,6 +192,10 @@ func (u *usecase) EnrollLanguage(ctx context.Context, userID string, languageID 
 		if _, err := u.badgeAwarder.AwardBadge(ctx, userID, "multilingual_explorer", 0); err != nil {
 			log.Printf("language: failed to award multilingual_explorer badge for user %s: %v", userID, err)
 		}
+	}
+
+	if u.leaderboardCache != nil {
+		u.leaderboardCache.InvalidateWeeklyLeaderboard(ctx)
 	}
 
 	return u.langRepo.GetActiveEnrollment(ctx, userID, languageID)

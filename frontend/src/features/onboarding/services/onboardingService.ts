@@ -45,7 +45,9 @@ export const onboardingService = {
         user_id: userId,
         is_onboarded: resData.profile?.is_onboarded ?? true,
         xp: resData.gamification_stats?.xp ?? 0,
+        current_level: resData.gamification_stats?.current_level ?? 1,
         streak: resData.gamification_stats?.streak ?? 0,
+        gems: resData.gamification_stats?.gems ?? 0,
         daily_goal_minutes: resData.profile?.daily_goal_minutes ?? payload.daily_goal_minutes,
         initial_placement_type:
           resData.enrollment?.initial_placement_type ?? payload.initial_placement_type,

@@ -13,6 +13,8 @@ import (
 
 func TestGetProfile_Success(t *testing.T) {
 	repo := user.NewMockRepository()
+	frameID := "frame-sakura"
+	titleID := "title-polyglot"
 	repo.Users["user-123"] = &user.User{
 		UserAccount: user.UserAccount{
 			ID:    "user-123",
@@ -21,6 +23,8 @@ func TestGetProfile_Success(t *testing.T) {
 		UserProfile: user.UserProfile{
 			Name:             "Merantalk Learner",
 			Username:         "learner123",
+			ActiveFrameID:    &frameID,
+			ActiveTitleID:    &titleID,
 			DailyGoalMinutes: 15,
 		},
 	}
@@ -35,6 +39,12 @@ func TestGetProfile_Success(t *testing.T) {
 	}
 	if res.DailyGoalMinutes != 15 {
 		t.Errorf("expected daily goal 15, got %d", res.DailyGoalMinutes)
+	}
+	if res.ActiveFrameID == nil || *res.ActiveFrameID != frameID {
+		t.Errorf("expected active_frame_id %q, got %v", frameID, res.ActiveFrameID)
+	}
+	if res.ActiveTitleID == nil || *res.ActiveTitleID != titleID {
+		t.Errorf("expected active_title_id %q, got %v", titleID, res.ActiveTitleID)
 	}
 }
 

@@ -1,20 +1,24 @@
 import { useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import axios from 'axios'
 import { z } from 'zod'
 import { useAuthStore } from '@/features/auth/store/authStore'
+import { resolveAuthRedirectTarget } from '@/features/auth/utils/redirect'
 import { extractApiErrorMessage } from '@/shared/services/api'
 import {
+  LEADERBOARD_QUERY_KEY,
+  getActivityLogsQueryKey,
   getLanguageEnrollmentsQueryKey,
   getProfileQueryKey,
 } from '@/shared/constants/queryKeys'
+import { GAMIFICATION_BADGES_QUERY_KEY } from '@/features/gamification/services/gamificationService'
 import {
   ONBOARDING_LANGUAGES_QUERY_KEY,
   PLACEMENT_QUESTIONS_QUERY_KEY,
   onboardingService,
 } from '../services/onboardingService'
-import { useOnboardingStore } from '../store/onboardingStore'
+import { useOnboardingStore, type InitialPlacementType } from '../store/onboardingStore'
 import type { OnboardingPayload, OnboardingProfileResponse } from '../types/onboarding'
 
 const onboardingSubmitSchema = z.object({
@@ -34,6 +38,7 @@ function extractErrorCode(error: unknown): string | undefined {
 
 export function useOnboardingWizard() {
   const navigate = useNavigate()
+  const location = useLocation()
   const queryClient = useQueryClient()
   const user = useAuthStore((s) => s.user)
   const updateUser = useAuthStore((s) => s.updateUser)
@@ -95,7 +100,9 @@ export function useOnboardingWizard() {
       updateUser({
         is_onboarded: true,
         xp: result.xp ?? user?.xp ?? 0,
+        current_level: result.current_level ?? user?.current_level ?? 1,
         streak: result.streak ?? user?.streak ?? 0,
+        gems: result.gems ?? user?.gems ?? 0,
         daily_goal_minutes: result.daily_goal_minutes ?? form.dailyGoalMinutes,
       })
       const profileKey = getProfileQueryKey(user?.id)
@@ -105,8 +112,11 @@ export function useOnboardingWizard() {
       void queryClient.invalidateQueries({ queryKey: profileKey })
       void queryClient.invalidateQueries({ queryKey: ['curriculum'] })
       void queryClient.invalidateQueries({ queryKey: getLanguageEnrollmentsQueryKey(user?.id) })
+      void queryClient.invalidateQueries({ queryKey: LEADERBOARD_QUERY_KEY })
+      void queryClient.invalidateQueries({ queryKey: getActivityLogsQueryKey(user?.id) })
+      void queryClient.invalidateQueries({ queryKey: GAMIFICATION_BADGES_QUERY_KEY })
       reset()
-      navigate('/curriculum', { replace: true })
+      navigate(resolveAuthRedirectTarget(location.search), { replace: true })
     },
     onError: (error: unknown) => {
       const code = extractErrorCode(error)
@@ -116,7 +126,7 @@ export function useOnboardingWizard() {
           old && typeof old === 'object' ? { ...old, is_onboarded: true } : old
         )
         reset()
-        navigate('/curriculum', { replace: true })
+        navigate(resolveAuthRedirectTarget(location.search), { replace: true })
         return
       }
       setErrorMessage(
@@ -125,13 +135,14 @@ export function useOnboardingWizard() {
     },
   })
 
-  const submitOnboarding = () => {
+  const submitOnboarding = (overridePlacementType?: InitialPlacementType) => {
     if (completeMutation.isPending) return
     setErrorMessage(null)
+    const placementType = overridePlacementType ?? form.initialPlacementType
     const parsed = onboardingSubmitSchema.safeParse({
       language_id: form.languageId,
       daily_goal_minutes: form.dailyGoalMinutes,
-      initial_placement_type: form.initialPlacementType,
+      initial_placement_type: placementType,
     })
     if (!parsed.success) {
       setErrorMessage(parsed.error.issues[0]?.message || 'Lengkapi pilihan awal belajarmu dulu ya.')
@@ -139,7 +150,7 @@ export function useOnboardingWizard() {
     }
 
     const placementAnswers =
-      form.initialPlacementType === 'placement_test'
+      placementType === 'placement_test'
         ? Object.entries(form.placementAnswers)
             .filter(([, value]) => value.trim().length > 0)
             .map(([exercise_id, user_answer]) => ({
@@ -151,7 +162,7 @@ export function useOnboardingWizard() {
     completeMutation.mutate({
       language_id: form.languageId,
       daily_goal_minutes: form.dailyGoalMinutes,
-      initial_placement_type: form.initialPlacementType,
+      initial_placement_type: placementType,
       placement_answers: placementAnswers,
     })
   }

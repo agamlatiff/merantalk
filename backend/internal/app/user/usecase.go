@@ -10,19 +10,31 @@ import (
 	"merantalk/backend/internal/shared/apperror"
 )
 
+// LeaderboardCacheInvalidator clears cached weekly leaderboard standings when profile or XP changes.
+type LeaderboardCacheInvalidator interface {
+	InvalidateWeeklyLeaderboard(ctx context.Context)
+}
+
 type usecase struct {
-	userRepo     Repository
-	badgeAwarder StreakBadgeAwarder
-	helper       *Helper
+	userRepo         Repository
+	badgeAwarder     StreakBadgeAwarder
+	leaderboardCache LeaderboardCacheInvalidator
+	helper           *Helper
+}
+
+// WithLeaderboardCache attaches an optional weekly leaderboard cache invalidator.
+func (u *usecase) WithLeaderboardCache(inv LeaderboardCacheInvalidator) *usecase {
+	u.leaderboardCache = inv
+	return u
 }
 
 // NewUsecase creates a new User Usecase instance
-func NewUsecase(userRepo Repository) Usecase {
+func NewUsecase(userRepo Repository) *usecase {
 	return NewUsecaseWithBadges(userRepo, nil)
 }
 
 // NewUsecaseWithBadges creates a User Usecase instance that also evaluates streak milestone badges on reward claims.
-func NewUsecaseWithBadges(userRepo Repository, badgeAwarder StreakBadgeAwarder) Usecase {
+func NewUsecaseWithBadges(userRepo Repository, badgeAwarder StreakBadgeAwarder) *usecase {
 	return &usecase{
 		userRepo:     userRepo,
 		badgeAwarder: badgeAwarder,
@@ -54,7 +66,14 @@ func (u *usecase) UpdateProfile(ctx context.Context, userID string, req *UpdateP
 	if err := u.helper.ValidateAndNormalizeUpdateProfile(req); err != nil {
 		return nil, err
 	}
-	return u.userRepo.UpdateProfile(ctx, userID, req)
+	updated, err := u.userRepo.UpdateProfile(ctx, userID, req)
+	if err != nil {
+		return nil, err
+	}
+	if u.leaderboardCache != nil {
+		u.leaderboardCache.InvalidateWeeklyLeaderboard(ctx)
+	}
+	return updated, nil
 }
 
 // GetActivityLogs orchestrates daily attendance verification, streak updates, and 7-day consistency summary assembly
@@ -144,6 +163,9 @@ func (u *usecase) ClaimDailyReward(ctx context.Context, userID string, rewardTyp
 				res.CurrentLevel = refreshed.CurrentLevel
 			}
 		}
+	}
+	if u.leaderboardCache != nil {
+		u.leaderboardCache.InvalidateWeeklyLeaderboard(ctx)
 	}
 	return res, nil
 }

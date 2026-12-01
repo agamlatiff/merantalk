@@ -2,10 +2,15 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useAuthStore } from "@/features/auth/store/authStore"
 import { userService } from "@/features/user/services/userService"
 import {
+  LEADERBOARD_QUERY_KEY,
   getProfileQueryKey,
   getDailyRewardsQueryKey,
   getActivityLogsQueryKey,
 } from "@/shared/constants/queryKeys"
+import {
+  GAMIFICATION_BADGES_QUERY_KEY,
+  GAMIFICATION_STATUS_QUERY_KEY,
+} from "@/features/gamification/services/gamificationService"
 import type { DailyRewardsStatusResponse, DailyRewardClaimResponse } from "@/shared/types/user"
 
 /**
@@ -47,6 +52,9 @@ export const useDailyRewards = () => {
       void queryClient.invalidateQueries({ queryKey: getProfileQueryKey(user?.id) })
       void queryClient.invalidateQueries({ queryKey: getDailyRewardsQueryKey(user?.id) })
       void queryClient.invalidateQueries({ queryKey: getActivityLogsQueryKey(user?.id) })
+      void queryClient.invalidateQueries({ queryKey: LEADERBOARD_QUERY_KEY })
+      void queryClient.invalidateQueries({ queryKey: GAMIFICATION_BADGES_QUERY_KEY })
+      void queryClient.invalidateQueries({ queryKey: GAMIFICATION_STATUS_QUERY_KEY })
     },
   })
 

@@ -17,6 +17,11 @@ import (
 	"merantalk/backend/internal/app/user"
 )
 
+// LeaderboardCacheInvalidator clears cached weekly leaderboard standings when onboarding grants XP.
+type LeaderboardCacheInvalidator interface {
+	InvalidateWeeklyLeaderboard(ctx context.Context)
+}
+
 type usecase struct {
 	userRepo         user.Repository
 	langRepo         language.Repository
@@ -24,8 +29,15 @@ type usecase struct {
 	exerciseRepo     exercise.Repository
 	gamificationRepo gamification.Repository
 	cacheRepo        curriculum.CurriculumCacheRepository
+	leaderboardCache LeaderboardCacheInvalidator
 	store            Store
 	helper           *Helper
+}
+
+// WithLeaderboardCache attaches an optional weekly leaderboard cache invalidator.
+func (u *usecase) WithLeaderboardCache(inv LeaderboardCacheInvalidator) *usecase {
+	u.leaderboardCache = inv
+	return u
 }
 
 // NewUsecase creates a new Onboarding Usecase instance
@@ -35,7 +47,7 @@ func NewUsecase(
 	curriculumRepo curriculum.Repository,
 	exerciseRepo exercise.Repository,
 	gamificationRepo gamification.Repository,
-) Usecase {
+) *usecase {
 	return NewUsecaseWithStore(userRepo, langRepo, curriculumRepo, exerciseRepo, gamificationRepo, nil, nil)
 }
 
@@ -47,7 +59,7 @@ func NewUsecaseWithCache(
 	exerciseRepo exercise.Repository,
 	gamificationRepo gamification.Repository,
 	cacheRepo curriculum.CurriculumCacheRepository,
-) Usecase {
+) *usecase {
 	return NewUsecaseWithStore(userRepo, langRepo, curriculumRepo, exerciseRepo, gamificationRepo, cacheRepo, nil)
 }
 
@@ -60,7 +72,7 @@ func NewUsecaseWithStore(
 	gamificationRepo gamification.Repository,
 	cacheRepo curriculum.CurriculumCacheRepository,
 	store Store,
-) Usecase {
+) *usecase {
 	return &usecase{
 		userRepo:         userRepo,
 		langRepo:         langRepo,
@@ -110,6 +122,9 @@ func (u *usecase) GetPlacementQuestions(ctx context.Context, languageID string) 
 	}
 	if lang == nil {
 		return nil, language.ErrLanguageNotFound
+	}
+	if !lang.IsActive {
+		return nil, language.ErrLanguageNotActive
 	}
 	if qErr != nil {
 		return nil, fmt.Errorf("failed to query placement questions: %w", qErr)
@@ -185,7 +200,10 @@ func (u *usecase) CompleteOnboarding(ctx context.Context, userID string, req *On
 	if !lang.IsActive {
 		return nil, language.ErrLanguageNotActive
 	}
-	if lvlErr != nil || len(levels) == 0 {
+	if lvlErr != nil {
+		return nil, fmt.Errorf("failed to fetch proficiency levels: %w", lvlErr)
+	}
+	if len(levels) == 0 {
 		return nil, language.ErrProficiencyLevelNotFound
 	}
 
@@ -261,6 +279,9 @@ func (u *usecase) CompleteOnboarding(ctx context.Context, userID string, req *On
 			if invErr := u.cacheRepo.InvalidateCurriculum(ctx, userID); invErr != nil {
 				log.Printf("onboarding: failed to invalidate curriculum cache for user %s: %v", userID, invErr)
 			}
+		}
+		if u.leaderboardCache != nil {
+			u.leaderboardCache.InvalidateWeeklyLeaderboard(ctx)
 		}
 		return res, nil
 	}
@@ -339,22 +360,40 @@ func (u *usecase) CompleteOnboarding(ctx context.Context, userID string, req *On
 		}
 	}
 
+	if u.leaderboardCache != nil {
+		u.leaderboardCache.InvalidateWeeklyLeaderboard(ctx)
+	}
+
+	usrAccount := usr.UserAccount
+	if usrAccount.SubscriptionTier == "" {
+		usrAccount.SubscriptionTier = "free"
+	}
+
 	return &OnboardingResultResponse{
-		User: usr.UserAccount,
+		User: usrAccount,
 		Profile: user.UserProfile{
 			Name:               usr.Name,
 			Username:           usr.Username,
 			Bio:                usr.Bio,
 			AvatarURL:          usr.AvatarURL,
+			ActiveFrameID:      usr.ActiveFrameID,
+			ActiveTitleID:      usr.ActiveTitleID,
 			DailyGoalMinutes:   req.DailyGoalMinutes,
 			IsOnboarded:        true,
 			HasSeenRoadmapTour: usr.HasSeenRoadmapTour,
 		},
-		Enrollment:        *enrollment,
-		AssignedLevel:     *assignedLevel,
-		PlacementScore:    placementScore,
-		GamificationStats: user.UserGamificationStats{XP: newXP, CurrentLevel: newLevel, Streak: streak, Gems: usr.Gems, LastActiveAt: &now},
-		AwardedBadges:     awardedBadges,
+		Enrollment:     *enrollment,
+		AssignedLevel:  *assignedLevel,
+		PlacementScore: placementScore,
+		GamificationStats: user.UserGamificationStats{
+			XP:                 newXP,
+			CurrentLevel:       newLevel,
+			Streak:             streak,
+			Gems:               usr.Gems,
+			LastActiveAt:       &now,
+			XPBoosterExpiresAt: usr.XPBoosterExpiresAt,
+		},
+		AwardedBadges: awardedBadges,
 	}, nil
 }
 

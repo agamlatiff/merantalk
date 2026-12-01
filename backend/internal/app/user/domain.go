@@ -58,13 +58,15 @@ func (u UserAccount) IsPro() bool {
 
 // UserProfile represents Pillar 2: Profile & Learning Goals (user_profiles table)
 type UserProfile struct {
-	Name                 string  `json:"name"`
-	Username             string  `json:"username"`
-	Bio                  *string `json:"bio"`
-	AvatarURL            *string `json:"avatar_url,omitempty"`
-	DailyGoalMinutes     int     `json:"daily_goal_minutes"`
-	IsOnboarded        bool `json:"is_onboarded"`
-	HasSeenRoadmapTour bool `json:"has_seen_roadmap_tour"`
+	Name               string  `json:"name"`
+	Username           string  `json:"username"`
+	Bio                *string `json:"bio"`
+	AvatarURL          *string `json:"avatar_url,omitempty"`
+	ActiveFrameID      *string `json:"active_frame_id,omitempty"`
+	ActiveTitleID      *string `json:"active_title_id,omitempty"`
+	DailyGoalMinutes   int     `json:"daily_goal_minutes"`
+	IsOnboarded        bool    `json:"is_onboarded"`
+	HasSeenRoadmapTour bool    `json:"has_seen_roadmap_tour"`
 }
 
 // UserGamificationStats represents Pillar 3: High-Concurrency Game Loop Stats (user_gamification table)

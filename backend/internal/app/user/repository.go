@@ -35,6 +35,8 @@ const userSelectColumns = `
 	u.subscription_expires_at,
 	up.bio, 
 	up.avatar_url,
+	up.active_frame_id,
+	up.active_title_id,
 	up.daily_goal_minutes,
 	up.is_onboarded,
 	up.has_seen_roadmap_tour,
@@ -66,6 +68,8 @@ func scanUser(row pgx.Row, u *User) error {
 		&u.SubscriptionExpiresAt,
 		&u.Bio,
 		&u.AvatarURL,
+		&u.ActiveFrameID,
+		&u.ActiveTitleID,
 		&u.DailyGoalMinutes,
 		&u.IsOnboarded,
 		&u.HasSeenRoadmapTour,
@@ -121,9 +125,9 @@ func (r *PostgresRepository) Create(ctx context.Context, u *User) error {
 		var pgErr *pgconn.PgError
 		if errors.As(err, &pgErr) && pgErr.Code == "23505" {
 			switch pgErr.ConstraintName {
-			case "users_email_key":
+			case "users_email_key", "uq_users_email_lower":
 				return ErrEmailAlreadyExists
-			case "user_profiles_username_key":
+			case "user_profiles_username_key", "uq_user_profiles_username_lower":
 				return ErrUsernameTaken
 			}
 		}
@@ -134,7 +138,7 @@ func (r *PostgresRepository) Create(ctx context.Context, u *User) error {
 
 // GetByEmail retrieves a user by their unique email address across all 3 pillars
 func (r *PostgresRepository) GetByEmail(ctx context.Context, email string) (*User, error) {
-	query := `SELECT ` + userSelectColumns + userFromClause + ` WHERE u.email = $1`
+	query := `SELECT ` + userSelectColumns + userFromClause + ` WHERE LOWER(u.email) = LOWER($1)`
 	var u User
 	err := scanUser(r.db.Pool.QueryRow(ctx, query, email), &u)
 	if err != nil {
@@ -148,7 +152,7 @@ func (r *PostgresRepository) GetByEmail(ctx context.Context, email string) (*Use
 
 // GetByUsername retrieves a user by their unique username handle across all 3 pillars
 func (r *PostgresRepository) GetByUsername(ctx context.Context, username string) (*User, error) {
-	query := `SELECT ` + userSelectColumns + userFromClause + ` WHERE up.username = $1`
+	query := `SELECT ` + userSelectColumns + userFromClause + ` WHERE LOWER(up.username) = LOWER($1)`
 	var u User
 	err := scanUser(r.db.Pool.QueryRow(ctx, query, username), &u)
 	if err != nil {
@@ -244,9 +248,9 @@ func (r *PostgresRepository) CreateWithOAuth(ctx context.Context, u *User, oauth
 		var pgErr *pgconn.PgError
 		if errors.As(err, &pgErr) && pgErr.Code == "23505" {
 			switch pgErr.ConstraintName {
-			case "users_email_key":
+			case "users_email_key", "uq_users_email_lower":
 				return ErrEmailAlreadyExists
-			case "user_profiles_username_key":
+			case "user_profiles_username_key", "uq_user_profiles_username_lower":
 				return ErrUsernameTaken
 			case "uq_user_oauth_provider_uid", "uq_user_oauth_user_provider":
 				return ErrOAuthAccountConflict
@@ -336,7 +340,7 @@ func (r *PostgresRepository) UpdateProfile(ctx context.Context, userID string, r
 			    has_seen_roadmap_tour = COALESCE($6, has_seen_roadmap_tour),
 			    updated_at = NOW()
 			WHERE user_id = $1::uuid
-			RETURNING user_id, name, username, bio, avatar_url, daily_goal_minutes, is_onboarded, has_seen_roadmap_tour
+			RETURNING user_id, name, username, bio, avatar_url, active_frame_id, active_title_id, daily_goal_minutes, is_onboarded, has_seen_roadmap_tour
 		)
 		SELECT
 			u.id,
@@ -345,8 +349,12 @@ func (r *PostgresRepository) UpdateProfile(ctx context.Context, userID string, r
 			u.email,
 			COALESCE(u.password_hash, ''),
 			u.email_verified,
+			COALESCE(u.subscription_tier, 'free'),
+			u.subscription_expires_at,
 			up.bio,
 			up.avatar_url,
+			up.active_frame_id,
+			up.active_title_id,
 			up.daily_goal_minutes,
 			up.is_onboarded,
 			up.has_seen_roadmap_tour,
@@ -470,7 +478,7 @@ func consumeStreakFreezeAndComputeTx(
 	currentStreak int,
 	lastActiveAt *time.Time,
 	now time.Time,
-) (int, error) {
+) (int, bool, error) {
 	var availableFreezes int
 	err := tx.QueryRow(
 		ctx,
@@ -481,18 +489,18 @@ func consumeStreakFreezeAndComputeTx(
 		if errors.Is(err, pgx.ErrNoRows) {
 			availableFreezes = 0
 		} else {
-			return 0, fmt.Errorf("failed to inspect streak-freeze inventory: %w", err)
+			return 0, false, fmt.Errorf("failed to inspect streak-freeze inventory: %w", err)
 		}
 	}
 
-	newStreak, _, freezesUsed := progression.EvaluateDailyStreakWithFreeze(lastActiveAt, currentStreak, availableFreezes, now)
+	newStreak, _, freezesUsed, streakBroken := progression.EvaluateDailyStreakDetailed(lastActiveAt, currentStreak, availableFreezes, now)
 	if freezesUsed > 0 {
 		if _, err := tx.Exec(
 			ctx,
 			`UPDATE user_inventories SET quantity = quantity - $2, updated_at = NOW() WHERE user_id = $1::uuid AND item_id = 'streak-freeze' AND quantity >= $2`,
 			userID, freezesUsed,
 		); err != nil {
-			return 0, fmt.Errorf("failed to consume streak-freeze: %w", err)
+			return 0, false, fmt.Errorf("failed to consume streak-freeze: %w", err)
 		}
 		if _, err := tx.Exec(
 			ctx,
@@ -500,10 +508,10 @@ func consumeStreakFreezeAndComputeTx(
 			 VALUES ($1::uuid, 'streak_freeze_consumed', 0, jsonb_build_object('freezes_used', $2::int), NOW())`,
 			userID, freezesUsed,
 		); err != nil {
-			return 0, fmt.Errorf("failed to log streak freeze consumption: %w", err)
+			return 0, false, fmt.Errorf("failed to log streak freeze consumption: %w", err)
 		}
 	}
-	return newStreak, nil
+	return newStreak, streakBroken, nil
 }
 
 // LogActivity inserts a user activity event and atomically updates streak & last_active_at (WIB),
@@ -544,14 +552,20 @@ func (r *PostgresRepository) LogActivity(ctx context.Context, log *UserActivityL
 	}
 
 	if hasGamificationRow {
-		newStreak, err := consumeStreakFreezeAndComputeTx(ctx, tx, log.UserID, currentStreak, lastActiveAt, dbNow)
+		newStreak, streakBroken, err := consumeStreakFreezeAndComputeTx(ctx, tx, log.UserID, currentStreak, lastActiveAt, dbNow)
 		if err != nil {
 			return err
 		}
 		if _, err := tx.Exec(
 			ctx,
-			`UPDATE user_gamification SET streak = $2, last_active_at = NOW(), updated_at = NOW() WHERE user_id = $1::uuid`,
-			log.UserID, newStreak,
+			`UPDATE user_gamification
+			 SET streak = $2,
+			     previous_streak = CASE WHEN $3 THEN $4 ELSE previous_streak END,
+			     streak_broken_at = CASE WHEN $3 THEN NOW() ELSE streak_broken_at END,
+			     last_active_at = NOW(),
+			     updated_at = NOW()
+			 WHERE user_id = $1::uuid`,
+			log.UserID, newStreak, streakBroken, currentStreak,
 		); err != nil {
 			return fmt.Errorf("failed to update streak on activity log: %w", err)
 		}
@@ -608,7 +622,8 @@ func RecordXPActivityTx(
 		boosterApplied = true
 	}
 
-	newStreak, err = consumeStreakFreezeAndComputeTx(ctx, tx, userID, currentStreak, lastActiveAt, dbNow)
+	var streakBroken bool
+	newStreak, streakBroken, err = consumeStreakFreezeAndComputeTx(ctx, tx, userID, currentStreak, lastActiveAt, dbNow)
 	if err != nil {
 		return 0, 0, 0, 0, err
 	}
@@ -625,10 +640,12 @@ func RecordXPActivityTx(
 		 SET xp = $2,
 		     current_level = $3,
 		     streak = $4,
+		     previous_streak = CASE WHEN $5 THEN $6 ELSE previous_streak END,
+		     streak_broken_at = CASE WHEN $5 THEN NOW() ELSE streak_broken_at END,
 		     last_active_at = NOW(),
 		     updated_at = NOW()
 		 WHERE user_id = $1::uuid`,
-		userID, newXP, newLevel, newStreak,
+		userID, newXP, newLevel, newStreak, streakBroken, currentStreak,
 	); err != nil {
 		return 0, 0, 0, 0, fmt.Errorf("failed to update user gamification atomically: %w", err)
 	}
@@ -766,14 +783,20 @@ func (r *PostgresRepository) EnsureDailyLogin(
 		return false, fmt.Errorf("failed to lock user gamification for daily login: %w", err)
 	}
 	if err == nil {
-		newStreak, err := consumeStreakFreezeAndComputeTx(ctx, tx, userID, currentStreak, lastActiveAt, dbNow)
+		newStreak, streakBroken, err := consumeStreakFreezeAndComputeTx(ctx, tx, userID, currentStreak, lastActiveAt, dbNow)
 		if err != nil {
 			return false, err
 		}
 		if _, err := tx.Exec(
 			ctx,
-			`UPDATE user_gamification SET streak = $2, last_active_at = NOW(), updated_at = NOW() WHERE user_id = $1::uuid`,
-			userID, newStreak,
+			`UPDATE user_gamification
+			 SET streak = $2,
+			     previous_streak = CASE WHEN $3 THEN $4 ELSE previous_streak END,
+			     streak_broken_at = CASE WHEN $3 THEN NOW() ELSE streak_broken_at END,
+			     last_active_at = NOW(),
+			     updated_at = NOW()
+			 WHERE user_id = $1::uuid`,
+			userID, newStreak, streakBroken, currentStreak,
 		); err != nil {
 			return false, fmt.Errorf("failed to update streak on daily login: %w", err)
 		}
@@ -941,7 +964,7 @@ func (r *PostgresRepository) ClaimDailyReward(
 		}
 	}
 
-	newStreak, err := consumeStreakFreezeAndComputeTx(ctx, tx, userID, streak, lastActiveAt, dbNow)
+	newStreak, streakBroken, err := consumeStreakFreezeAndComputeTx(ctx, tx, userID, streak, lastActiveAt, dbNow)
 	if err != nil {
 		return nil, err
 	}
@@ -965,6 +988,8 @@ func (r *PostgresRepository) ClaimDailyReward(
 			    current_level = $3,
 			    gems = GREATEST(0, gems + $4),
 			    streak = $7,
+			    previous_streak = CASE WHEN $8 THEN $9 ELSE previous_streak END,
+			    streak_broken_at = CASE WHEN $8 THEN NOW() ELSE streak_broken_at END,
 			    last_active_at = NOW(),
 			    updated_at = NOW()
 			WHERE user_id = $1::uuid
@@ -982,7 +1007,7 @@ func (r *PostgresRepository) ClaimDailyReward(
 	`
 	var updatedXP, updatedLevel, updatedGems, currentStreak int
 	var claimedAt time.Time
-	err = tx.QueryRow(ctx, updateQuery, userID, xpAwarded, newLevel, gemsAwarded, activityType, metaJSON, newStreak).
+	err = tx.QueryRow(ctx, updateQuery, userID, xpAwarded, newLevel, gemsAwarded, activityType, metaJSON, newStreak, streakBroken, streak).
 		Scan(&updatedXP, &updatedLevel, &updatedGems, &currentStreak, &claimedAt)
 	if err != nil {
 		return nil, fmt.Errorf("failed to execute atomic daily reward claim: %w", err)
@@ -1056,5 +1081,24 @@ func (r *PostgresRepository) GetDailyRewardsStatus(ctx context.Context, userID s
 	status.VocabQuestTarget = VocabQuestDailyFlashcardThreshold
 	status.VocabQuestUnlocked = status.TodayFlashcardsReviewed >= VocabQuestDailyFlashcardThreshold
 	return &status, nil
+}
+
+// UpdatePasswordHash updates the bcrypt password hash for an authenticated user (AUTH-13).
+func (r *PostgresRepository) UpdatePasswordHash(ctx context.Context, userID string, passwordHash string) error {
+	if err := apperror.ValidateUserUUID(userID); err != nil {
+		return err
+	}
+	tag, err := r.db.Pool.Exec(
+		ctx,
+		`UPDATE users SET password_hash = $2, updated_at = NOW() WHERE id = $1::uuid`,
+		userID, passwordHash,
+	)
+	if err != nil {
+		return fmt.Errorf("update user password hash: %w", err)
+	}
+	if tag.RowsAffected() == 0 {
+		return ErrUserNotFound
+	}
+	return nil
 }
 

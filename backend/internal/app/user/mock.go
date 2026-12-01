@@ -547,3 +547,15 @@ func (m *MockRepository) GetDailyRewardsStatus(ctx context.Context, userID strin
 	return &cp, nil
 }
 
+func (m *MockRepository) UpdatePasswordHash(_ context.Context, userID string, passwordHash string) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	usr, ok := m.Users[userID]
+	if !ok {
+		return ErrUserNotFound
+	}
+	usr.PasswordHash = passwordHash
+	usr.UpdatedAt = time.Now().UTC()
+	return nil
+}
+

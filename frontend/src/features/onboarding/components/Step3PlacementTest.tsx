@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CheckCircle, ArrowLeft, ArrowRight, SpeakerHigh, Trash } from '@phosphor-icons/react'
 import type { PlacementQuestionItem, PlacementQuestionOption } from '@/features/onboarding/types/onboarding'
+import type { InitialPlacementType } from '@/features/onboarding/store/onboardingStore'
 import {
   SKILL_PILLAR_LABELS,
   shuffleDeterministically,
@@ -24,7 +25,7 @@ interface Step3PlacementTestProps {
   onRetry?: () => void
   answers: Record<string, string>
   onAnswerChange: (exerciseId: string, answer: string) => void
-  onSubmit: () => void
+  onSubmit: (overridePlacementType?: InitialPlacementType) => void
   isSubmitting: boolean
 }
 
@@ -286,7 +287,7 @@ export const Step3PlacementTest = ({
             size="sm"
             loading={isSubmitting}
             loadingText="Menyimpan..."
-            onClick={onSubmit}
+            onClick={() => onSubmit('zero_beginner')}
             disabled={isRetrying}
           >
             Mulai dari Nol Saja
@@ -305,7 +306,7 @@ export const Step3PlacementTest = ({
         <Button3D
           variant="blue"
           size="md"
-          onClick={onSubmit}
+          onClick={() => onSubmit('zero_beginner')}
           loading={isSubmitting}
           loadingText="Menyimpan..."
         >

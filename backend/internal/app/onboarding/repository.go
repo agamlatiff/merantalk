@@ -55,10 +55,11 @@ func (s *PostgresStore) CompleteOnboardingTx(ctx context.Context, params *Comple
 
 	var usr user.User
 	lockQuery := `
-		SELECT u.id, u.email, u.email_verified, u.created_at, u.updated_at,
-		       up.name, up.username, up.bio, up.avatar_url, up.daily_goal_minutes,
-		       up.is_onboarded, up.has_seen_roadmap_tour,
-		       ug.xp, ug.current_level, ug.streak, ug.gems, ug.last_active_at
+		SELECT u.id, u.email, u.email_verified, COALESCE(u.subscription_tier, 'free'), u.subscription_expires_at,
+		       u.created_at, u.updated_at,
+		       up.name, up.username, up.bio, up.avatar_url, up.active_frame_id, up.active_title_id,
+		       up.daily_goal_minutes, up.is_onboarded, up.has_seen_roadmap_tour,
+		       ug.xp, ug.current_level, ug.streak, ug.gems, ug.last_active_at, ug.xp_booster_expires_at
 		FROM users u
 		JOIN user_profiles up ON up.user_id = u.id
 		JOIN user_gamification ug ON ug.user_id = u.id
@@ -66,10 +67,11 @@ func (s *PostgresStore) CompleteOnboardingTx(ctx context.Context, params *Comple
 		FOR UPDATE OF up, ug
 	`
 	err = tx.QueryRow(ctx, lockQuery, params.UserID).Scan(
-		&usr.ID, &usr.Email, &usr.EmailVerified, &usr.CreatedAt, &usr.UpdatedAt,
-		&usr.Name, &usr.Username, &usr.Bio, &usr.AvatarURL, &usr.DailyGoalMinutes,
-		&usr.IsOnboarded, &usr.HasSeenRoadmapTour,
-		&usr.XP, &usr.CurrentLevel, &usr.Streak, &usr.Gems, &usr.LastActiveAt,
+		&usr.ID, &usr.Email, &usr.EmailVerified, &usr.SubscriptionTier, &usr.SubscriptionExpiresAt,
+		&usr.CreatedAt, &usr.UpdatedAt,
+		&usr.Name, &usr.Username, &usr.Bio, &usr.AvatarURL, &usr.ActiveFrameID, &usr.ActiveTitleID,
+		&usr.DailyGoalMinutes, &usr.IsOnboarded, &usr.HasSeenRoadmapTour,
+		&usr.XP, &usr.CurrentLevel, &usr.Streak, &usr.Gems, &usr.LastActiveAt, &usr.XPBoosterExpiresAt,
 	)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
@@ -79,6 +81,10 @@ func (s *PostgresStore) CompleteOnboardingTx(ctx context.Context, params *Comple
 	}
 	if usr.IsOnboarded {
 		return nil, ErrAlreadyOnboarded
+	}
+
+	if _, err := tx.Exec(ctx, `SELECT pg_advisory_xact_lock(hashtextextended('lang_enroll:' || $1, 0))`, params.UserID); err != nil {
+		return nil, fmt.Errorf("failed to lock user enrollments: %w", err)
 	}
 
 	if _, err := tx.Exec(ctx, `UPDATE user_language_enrollments SET is_active = false WHERE user_id = $1::uuid`, params.UserID); err != nil {
@@ -100,6 +106,11 @@ func (s *PostgresStore) CompleteOnboardingTx(ctx context.Context, params *Comple
 		INSERT INTO user_language_enrollments (
 			user_id, language_id, current_level_id, initial_placement_type, placement_score_percent, is_active, enrolled_at
 		) VALUES ($1::uuid, $2::uuid, $3::uuid, $4, $5, true, NOW())
+		ON CONFLICT (user_id, language_id) DO UPDATE SET
+			current_level_id = EXCLUDED.current_level_id,
+			initial_placement_type = EXCLUDED.initial_placement_type,
+			placement_score_percent = EXCLUDED.placement_score_percent,
+			is_active = true
 		RETURNING id, enrolled_at
 	`
 	err = tx.QueryRow(
@@ -220,14 +231,23 @@ func (s *PostgresStore) CompleteOnboardingTx(ctx context.Context, params *Comple
 			Username:           usr.Username,
 			Bio:                usr.Bio,
 			AvatarURL:          usr.AvatarURL,
+			ActiveFrameID:      usr.ActiveFrameID,
+			ActiveTitleID:      usr.ActiveTitleID,
 			DailyGoalMinutes:   params.DailyGoalMinutes,
 			IsOnboarded:        true,
 			HasSeenRoadmapTour: usr.HasSeenRoadmapTour,
 		},
-		Enrollment:        enrollment,
-		AssignedLevel:     *params.AssignedLevel,
-		PlacementScore:    params.PlacementScorePercent,
-		GamificationStats: user.UserGamificationStats{XP: newXP, CurrentLevel: newLevel, Streak: newStreak, Gems: usr.Gems, LastActiveAt: &lastActive},
-		AwardedBadges:     awardedBadges,
+		Enrollment:     enrollment,
+		AssignedLevel:  *params.AssignedLevel,
+		PlacementScore: params.PlacementScorePercent,
+		GamificationStats: user.UserGamificationStats{
+			XP:                 newXP,
+			CurrentLevel:       newLevel,
+			Streak:             newStreak,
+			Gems:               usr.Gems,
+			LastActiveAt:       &lastActive,
+			XPBoosterExpiresAt: usr.XPBoosterExpiresAt,
+		},
+		AwardedBadges: awardedBadges,
 	}, nil
 }
