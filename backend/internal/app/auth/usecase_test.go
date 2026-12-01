@@ -1316,13 +1316,177 @@ func TestGoogleAuth_HandlesUsernameCollisionAndValidationErrors(t *testing.T) {
 		t.Fatalf("expected ErrGoogleEmailNotVerified, got: %v", err)
 	}
 
-	// Unconfigured verifier must return ErrGoogleOAuthNotConfigured.
+	// Unconfigured verifier must return ErrGoogleOAuthNotConfigured (503 Service Unavailable).
 	unconfiguredUc, _, _ := setupGoogleTestUsecase(nil)
 	_, err = unconfiguredUc.GoogleAuth(ctx, &auth.GoogleAuthRequest{Code: "some-code"})
-	if !errors.Is(err, auth.ErrGoogleOAuthNotConfigured) {
-		t.Fatalf("expected ErrGoogleOAuthNotConfigured, got: %v", err)
+	if !errors.Is(err, auth.ErrGoogleOAuthNotConfigured) || !errors.Is(err, apperror.ErrServiceUnavailable) {
+		t.Fatalf("expected ErrGoogleOAuthNotConfigured (ErrServiceUnavailable), got: %v", err)
 	}
 }
+
+func TestRefreshToken_ReuseDetection_RevokesAllUserSessions(t *testing.T) {
+	authUc, userRepo, sessionRepo := setupTestUsecase()
+	ctx := context.Background()
+
+	password := "Password123!"
+	hashedPassword, _ := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
+	u := &user.User{
+		UserAccount: user.UserAccount{
+			ID:           "usr_reuse_all",
+			Email:        "reuseall@example.com",
+			PasswordHash: string(hashedPassword),
+		},
+		UserProfile: user.UserProfile{
+			Name:     "Reuse All User",
+			Username: "reuseall",
+		},
+	}
+	_ = userRepo.Create(ctx, u)
+
+	dev1, err := authUc.Login(ctx, &auth.LoginRequest{Email: u.Email, Password: password})
+	if err != nil {
+		t.Fatalf("dev1 login failed: %v", err)
+	}
+	dev2, err := authUc.Login(ctx, &auth.LoginRequest{Email: u.Email, Password: password})
+	if err != nil {
+		t.Fatalf("dev2 login failed: %v", err)
+	}
+	if len(sessionRepo.Sessions) != 2 {
+		t.Fatalf("expected 2 sessions, got %d", len(sessionRepo.Sessions))
+	}
+
+	// Rotate dev1 refresh token once
+	if _, err := authUc.RefreshToken(ctx, dev1.RefreshToken); err != nil {
+		t.Fatalf("dev1 refresh failed: %v", err)
+	}
+
+	// Replay stale dev1 refresh token -> triggers reuse detection -> revokes ALL sessions (including dev2)
+	if _, err := authUc.RefreshToken(ctx, dev1.RefreshToken); !errors.Is(err, auth.ErrTokenExpired) {
+		t.Fatalf("expected ErrTokenExpired on replay, got: %v", err)
+	}
+	if len(sessionRepo.Sessions) != 0 {
+		t.Fatalf("expected all user sessions to be revoked on reuse detection, remaining: %d", len(sessionRepo.Sessions))
+	}
+	if _, err := authUc.RefreshToken(ctx, dev2.RefreshToken); !errors.Is(err, auth.ErrTokenExpired) {
+		t.Fatalf("expected dev2 session to also be revoked after reuse detection, got: %v", err)
+	}
+}
+
+func TestHelper_JWT_HS256PinningAndIssuer(t *testing.T) {
+	jwtCfg := config.JWTConfig{
+		Secret:                  "test-secret-at-least-32-chars-long-key-12345",
+		AccessExpirationMinutes: 15,
+		RefreshExpirationDays:   30,
+	}
+	helper := auth.NewHelper(jwtCfg)
+	u := &user.User{
+		UserAccount: user.UserAccount{ID: "usr_iss", Email: "iss@example.com"},
+		UserProfile: user.UserProfile{Username: "issuser"},
+	}
+
+	accessTok, refreshTok, err := helper.GenerateTokenPair(u, "sess_iss", 24*time.Hour, false)
+	if err != nil {
+		t.Fatalf("GenerateTokenPair failed: %v", err)
+	}
+
+	parsedAccess, err := jwt.ParseWithClaims(accessTok, &auth.JWTClaims{}, func(token *jwt.Token) (interface{}, error) {
+		return []byte(jwtCfg.Secret), nil
+	})
+	if err != nil || !parsedAccess.Valid {
+		t.Fatalf("expected valid access token, got err=%v", err)
+	}
+	if got := parsedAccess.Claims.(*auth.JWTClaims).Issuer; got != auth.TokenIssuer {
+		t.Fatalf("expected access token Issuer=%q, got %q", auth.TokenIssuer, got)
+	}
+
+	refreshClaims, err := helper.ParseRefreshToken(refreshTok)
+	if err != nil {
+		t.Fatalf("ParseRefreshToken failed: %v", err)
+	}
+	if refreshClaims.Issuer != auth.TokenIssuer {
+		t.Fatalf("expected refresh token Issuer=%q, got %q", auth.TokenIssuer, refreshClaims.Issuer)
+	}
+
+	// HS384 and HS512 tokens must be rejected by HS256-pinned ParseRefreshToken
+	for _, method := range []*jwt.SigningMethodHMAC{jwt.SigningMethodHS384, jwt.SigningMethodHS512} {
+		tok, signErr := jwt.NewWithClaims(method, &auth.JWTClaims{
+			UserID:    u.ID,
+			SessionID: "sess_alg",
+			TokenType: auth.TokenTypeRefresh,
+			RegisteredClaims: jwt.RegisteredClaims{
+				Issuer:    auth.TokenIssuer,
+				ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour)),
+			},
+		}).SignedString([]byte(jwtCfg.Secret))
+		if signErr != nil {
+			t.Fatalf("failed to sign %s token: %v", method.Alg(), signErr)
+		}
+		if _, parseErr := helper.ParseRefreshToken(tok); !errors.Is(parseErr, auth.ErrTokenExpired) {
+			t.Fatalf("expected ParseRefreshToken to reject %s token, got: %v", method.Alg(), parseErr)
+		}
+	}
+}
+
+func TestChangePassword_SuccessAndWrongCurrent(t *testing.T) {
+	authUc, _, sessionRepo := setupTestUsecase()
+	ctx := context.Background()
+
+	regRes, err := authUc.Register(ctx, &auth.RegisterRequest{
+		Name:     "Pwd User",
+		Username: "pwduser",
+		Email:    "pwduser@example.com",
+		Password: "OldPassword123!",
+	})
+	if err != nil {
+		t.Fatalf("register failed: %v", err)
+	}
+
+	pwdUc, ok := authUc.(interface {
+		ChangePassword(ctx context.Context, userID string, req *auth.ChangePasswordRequest) error
+	})
+	if !ok {
+		t.Fatal("expected authUc to implement ChangePassword")
+	}
+
+	// Wrong current password must fail with ErrInvalidCredentials
+	err = pwdUc.ChangePassword(ctx, regRes.User.ID, &auth.ChangePasswordRequest{
+		CurrentPassword: "WrongPassword999!",
+		NewPassword:     "NewPassword123!",
+	})
+	if !errors.Is(err, auth.ErrInvalidCredentials) {
+		t.Fatalf("expected ErrInvalidCredentials for wrong current password, got: %v", err)
+	}
+
+	// Same password must fail with a bad-request error
+	err = pwdUc.ChangePassword(ctx, regRes.User.ID, &auth.ChangePasswordRequest{
+		CurrentPassword: "OldPassword123!",
+		NewPassword:     "OldPassword123!",
+	})
+	if err == nil {
+		t.Fatalf("expected error when new password matches current password, got nil")
+	}
+
+	// Valid change succeeds and revokes all sessions
+	err = pwdUc.ChangePassword(ctx, regRes.User.ID, &auth.ChangePasswordRequest{
+		CurrentPassword: "OldPassword123!",
+		NewPassword:     "NewPassword456!",
+	})
+	if err != nil {
+		t.Fatalf("expected ChangePassword to succeed, got: %v", err)
+	}
+	if len(sessionRepo.Sessions) != 0 {
+		t.Fatalf("expected existing sessions to be revoked after password change, got: %d", len(sessionRepo.Sessions))
+	}
+
+	// Login with old password fails, login with new password succeeds
+	if _, err := authUc.Login(ctx, &auth.LoginRequest{Email: "pwduser@example.com", Password: "OldPassword123!"}); !errors.Is(err, auth.ErrInvalidCredentials) {
+		t.Fatalf("expected old password to be rejected, got: %v", err)
+	}
+	if _, err := authUc.Login(ctx, &auth.LoginRequest{Email: "pwduser@example.com", Password: "NewPassword456!"}); err != nil {
+		t.Fatalf("expected new password to succeed, got: %v", err)
+	}
+}
+
 
 
 

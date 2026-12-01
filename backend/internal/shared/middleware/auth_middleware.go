@@ -21,6 +21,7 @@ type SessionChecker interface {
 var (
 	errInvalidAuthHeaderFormat = errors.New("authorization header format must be Bearer {token}")
 	errInvalidOrExpiredToken   = errors.New("invalid or expired token")
+	errSessionUnavailable      = errors.New("session store unavailable")
 )
 
 func parseBearerToken(authHeader string, jwtSecret string) (*auth.JWTClaims, error) {
@@ -34,11 +35,11 @@ func parseBearerToken(authHeader string, jwtSecret string) (*auth.JWTClaims, err
 	}
 
 	token, err := jwt.ParseWithClaims(tokenString, &auth.JWTClaims{}, func(token *jwt.Token) (interface{}, error) {
-		if _, ok := token.Method.(*jwt.SigningMethodHMAC); !ok {
+		if token.Method != jwt.SigningMethodHS256 {
 			return nil, fmt.Errorf("unexpected signing method: %v", token.Header["alg"])
 		}
 		return []byte(jwtSecret), nil
-	})
+	}, jwt.WithValidMethods([]string{jwt.SigningMethodHS256.Alg()}))
 	if err != nil || !token.Valid {
 		return nil, errInvalidOrExpiredToken
 	}
@@ -53,20 +54,21 @@ func parseBearerToken(authHeader string, jwtSecret string) (*auth.JWTClaims, err
 	return claims, nil
 }
 
-func verifySessionActive(c *gin.Context, checker SessionChecker, claims *auth.JWTClaims) bool {
+func verifySessionActive(c *gin.Context, checker SessionChecker, claims *auth.JWTClaims) error {
 	if checker == nil || claims == nil {
-		return true
+		return nil
 	}
 	if strings.TrimSpace(claims.SessionID) == "" {
-		return false
+		return errInvalidOrExpiredToken
 	}
 	if _, err := checker.GetSession(c.Request.Context(), claims.UserID, claims.SessionID); err != nil {
-		if !errors.Is(err, auth.ErrTokenExpired) {
-			log.Printf("auth_middleware: session verification failed for user %s: %v", claims.UserID, err)
+		if errors.Is(err, auth.ErrTokenExpired) {
+			return errInvalidOrExpiredToken
 		}
-		return false
+		log.Printf("auth_middleware: session verification failed for user %s: %v", claims.UserID, err)
+		return errSessionUnavailable
 	}
-	return true
+	return nil
 }
 
 func injectClaimsIntoContext(c *gin.Context, claims *auth.JWTClaims) {
@@ -95,7 +97,24 @@ func AuthMiddlewareWithSessionCheck(jwtSecret string, checker SessionChecker) gi
 		}
 
 		claims, err := parseBearerToken(authHeader, jwtSecret)
-		if err != nil || !verifySessionActive(c, checker, claims) {
+		if err != nil {
+			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
+				"success": false,
+				"error":   "invalid or expired authorization token",
+				"code":    "UNAUTHORIZED",
+			})
+			return
+		}
+
+		if sessionErr := verifySessionActive(c, checker, claims); sessionErr != nil {
+			if errors.Is(sessionErr, errSessionUnavailable) {
+				c.AbortWithStatusJSON(http.StatusServiceUnavailable, gin.H{
+					"success": false,
+					"error":   "authentication service temporarily unavailable",
+					"code":    "SERVICE_UNAVAILABLE",
+				})
+				return
+			}
 			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
 				"success": false,
 				"error":   "invalid or expired authorization token",
@@ -119,7 +138,7 @@ func OptionalAuthMiddlewareWithSessionCheck(jwtSecret string, checker SessionChe
 	return func(c *gin.Context) {
 		authHeader := c.GetHeader("Authorization")
 		if authHeader != "" {
-			if claims, err := parseBearerToken(authHeader, jwtSecret); err == nil && verifySessionActive(c, checker, claims) {
+			if claims, err := parseBearerToken(authHeader, jwtSecret); err == nil && verifySessionActive(c, checker, claims) == nil {
 				injectClaimsIntoContext(c, claims)
 			}
 		}

@@ -1,4 +1,4 @@
-import type { FC } from 'react'
+import { useState, type FC } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AccessibleModal } from '@/shared/components/ui/AccessibleModal'
 import {
@@ -14,12 +14,16 @@ import {
   Compass,
   SignOut,
   Clock,
+  LockKey,
+  CaretDown,
 } from '@phosphor-icons/react'
 import { Button3D } from "@/shared/components/ui/Button3D"
 import { UserAvatar } from './UserAvatar'
 import { triggerHaptic } from "@/shared/utils/haptics"
 import { useAudioStore } from "@/shared/store/audioStore"
 import { computeXpLevelProgress } from "@/shared/utils/progression"
+import { sanitizeAxiosErrorMessage } from "@/shared/services/api"
+import { authService } from "@/features/auth/services/authService"
 import {
   DAILY_GOAL_MINUTES_OPTIONS,
   useSettingsModal,
@@ -55,6 +59,46 @@ export const SettingsModal: FC<SettingsModalProps> = (props) => {
   } = useSettingsModal(props)
 
   const { audioMode, setAudioMode, autoPlayVoice, toggleAutoPlayVoice } = useAudioStore()
+
+  // Collapsible Change Password state (AUTH-13 Phase 1)
+  const [isPasswordOpen, setIsPasswordOpen] = useState(false)
+  const [currentPassword, setCurrentPassword] = useState('')
+  const [newPassword, setNewPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+  const [isChangingPassword, setIsChangingPassword] = useState(false)
+  const [passwordError, setPasswordError] = useState<string | null>(null)
+  const [passwordSuccess, setPasswordSuccess] = useState(false)
+
+  const handlePasswordSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setPasswordError(null)
+    setPasswordSuccess(false)
+
+    if (newPassword.length < 8) {
+      setPasswordError('Kata sandi baru minimal 8 karakter.')
+      return
+    }
+    if (newPassword !== confirmPassword) {
+      setPasswordError('Konfirmasi kata sandi baru tidak cocok.')
+      return
+    }
+
+    setIsChangingPassword(true)
+    try {
+      await authService.changePassword({
+        current_password: currentPassword,
+        new_password: newPassword,
+      })
+      setCurrentPassword('')
+      setNewPassword('')
+      setConfirmPassword('')
+      setPasswordSuccess(true)
+    } catch (err: unknown) {
+      setPasswordError(sanitizeAxiosErrorMessage(err) || 'Gagal memperbarui kata sandi. Periksa kata sandi saat ini.')
+    } finally {
+      setIsChangingPassword(false)
+    }
+  }
 
   if (!isOpen) return null
 
@@ -233,15 +277,16 @@ export const SettingsModal: FC<SettingsModalProps> = (props) => {
                   <button
                     key={mins}
                     type="button"
+                    disabled={isSubmitting}
                     aria-pressed={isSelected}
                     onClick={() => {
                       triggerHaptic('tap')
                       setDailyGoalMinutes(mins)
                     }}
-                    className={`py-2 px-2 rounded-xl border-2 text-center transition-all cursor-pointer ${
+                    className={`py-2 px-2 rounded-xl border-2 text-center transition-all cursor-pointer disabled:cursor-not-allowed disabled:opacity-55 ${
                       isSelected
                         ? 'border-blue-600 bg-blue-50 text-blue-700 shadow-xs'
-                        : 'border-slate-200 bg-white text-slate-700 hover:border-blue-300'
+                        : 'border-slate-200 bg-white text-slate-700 enabled:hover:border-blue-300'
                     }`}
                   >
                     <span className="block font-brand font-black text-sm leading-tight">
@@ -264,8 +309,9 @@ export const SettingsModal: FC<SettingsModalProps> = (props) => {
               </p>
               <button
                 type="button"
+                disabled={isSubmitting}
                 onClick={shuffleAvatarOptions}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-[11px] font-brand font-bold text-slate-600 hover:text-blue-600 border border-slate-200 hover:border-blue-200 transition-colors cursor-pointer select-none"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 enabled:hover:bg-blue-50 text-[11px] font-brand font-bold text-slate-600 enabled:hover:text-blue-600 border border-slate-200 enabled:hover:border-blue-200 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-55 select-none"
               >
                 <Shuffle weight="bold" className="w-3.5 h-3.5" />
                 <span>Acak Pilihan</span>
@@ -278,13 +324,14 @@ export const SettingsModal: FC<SettingsModalProps> = (props) => {
                   <button
                     key={url}
                     type="button"
+                    disabled={isSubmitting}
                     onClick={() => handleSelectAvatarUrl(url)}
                     aria-label={`Pilih avatar ${idx + 1}`}
                     aria-pressed={isSelected}
-                    className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full p-0.5 transition-all cursor-pointer relative flex items-center justify-center bg-white select-none ${
+                    className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full p-0.5 transition-all cursor-pointer disabled:cursor-not-allowed disabled:opacity-55 relative flex items-center justify-center bg-white select-none ${
                       isSelected
                         ? 'ring-2 ring-[#2563EB] ring-offset-2 shadow-sm'
-                        : 'ring-1 ring-slate-200 hover:ring-blue-300'
+                        : 'ring-1 ring-slate-200 enabled:hover:ring-blue-300'
                     }`}
                   >
                     <img
@@ -470,6 +517,117 @@ export const SettingsModal: FC<SettingsModalProps> = (props) => {
             </Button3D>
           </div>
         </form>
+
+        {/* ── 4. KEAMANAN AKUN: GANTI KATA SANDI (COLLAPSIBLE) ── */}
+        <div className="pt-3 border-t border-slate-200/80 space-y-3">
+          <button
+            type="button"
+            aria-expanded={isPasswordOpen}
+            onClick={() => {
+              triggerHaptic('tap')
+              setIsPasswordOpen((prev) => !prev)
+              setPasswordError(null)
+              setPasswordSuccess(false)
+            }}
+            className="w-full flex items-center justify-between gap-2 text-left py-1.5 px-2 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer"
+          >
+            <span className="flex items-center gap-2 text-xs font-brand font-black uppercase text-slate-700 tracking-wider">
+              <LockKey weight="bold" className="w-4 h-4 text-slate-500" />
+              <span>Keamanan &amp; Ganti Kata Sandi</span>
+            </span>
+            <CaretDown
+              weight="bold"
+              className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${
+                isPasswordOpen ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+
+          {isPasswordOpen && (
+            <form onSubmit={handlePasswordSubmit} className="space-y-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+              {passwordError && (
+                <div className="p-2.5 bg-rose-50 border border-rose-200 rounded-xl text-rose-700 text-xs font-bold">
+                  {passwordError}
+                </div>
+              )}
+              {passwordSuccess && (
+                <div className="p-2.5 bg-emerald-50 border border-emerald-300 rounded-xl text-emerald-800 text-xs font-bold flex items-center gap-2">
+                  <Check weight="bold" className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Kata sandi berhasil diperbarui! Sesi perangkat lain telah dicabut.</span>
+                </div>
+              )}
+
+              <div className="space-y-1">
+                <label htmlFor="settings-current-password" className="text-xs font-brand font-bold text-slate-700 block">
+                  Kata Sandi Saat Ini <span className="text-slate-400 font-normal">(kosongkan jika daftar via Google)</span>
+                </label>
+                <input
+                  id="settings-current-password"
+                  type="password"
+                  autoComplete="current-password"
+                  disabled={isChangingPassword}
+                  value={currentPassword}
+                  onChange={(e) => setCurrentPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full bg-white text-xs font-medium px-3 py-2 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none text-slate-900 disabled:bg-slate-100"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="space-y-1">
+                  <label htmlFor="settings-new-password" className="text-xs font-brand font-bold text-slate-700 block">
+                    Kata Sandi Baru
+                  </label>
+                  <input
+                    id="settings-new-password"
+                    type="password"
+                    required
+                    minLength={8}
+                    maxLength={72}
+                    autoComplete="new-password"
+                    disabled={isChangingPassword}
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    placeholder="Minimal 8 karakter"
+                    className="w-full bg-white text-xs font-medium px-3 py-2 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none text-slate-900 disabled:bg-slate-100"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label htmlFor="settings-confirm-password" className="text-xs font-brand font-bold text-slate-700 block">
+                    Konfirmasi Kata Sandi Baru
+                  </label>
+                  <input
+                    id="settings-confirm-password"
+                    type="password"
+                    required
+                    minLength={8}
+                    maxLength={72}
+                    autoComplete="new-password"
+                    disabled={isChangingPassword}
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    placeholder="Ulangi kata sandi baru"
+                    className="w-full bg-white text-xs font-medium px-3 py-2 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none text-slate-900 disabled:bg-slate-100"
+                  />
+                </div>
+              </div>
+
+              <div className="flex justify-end">
+                <Button3D
+                  type="submit"
+                  variant="blue"
+                  size="sm"
+                  loading={isChangingPassword}
+                  loadingText="MEMPROSES..."
+                  disabled={isChangingPassword}
+                  className="px-4 py-1.5 text-xs"
+                >
+                  PERBARUI KATA SANDI
+                </Button3D>
+              </div>
+            </form>
+          )}
+        </div>
       </div>
     </AccessibleModal>
   )

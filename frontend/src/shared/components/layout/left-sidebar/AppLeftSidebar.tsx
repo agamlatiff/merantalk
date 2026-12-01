@@ -1,5 +1,6 @@
 import { useState, type MouseEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
+import { buildAuthPathWithRedirect } from '@/shared/utils/authRedirect'
 import { useIsMutating } from '@tanstack/react-query'
 import {
   CircleNotch,
@@ -21,6 +22,8 @@ import { SettingsModal } from './SettingsModal'
  * Powered 1:1 by useAppLeftSidebar.
  */
 export const AppLeftSidebar = () => {
+  const location = useLocation()
+  const currentRedirectTarget = `${location.pathname}${location.search}`
   const {
     user,
     navItems,
@@ -173,7 +176,7 @@ export const AppLeftSidebar = () => {
             </>
           ) : (
             <Link
-              to="/login?from=guest"
+              to={buildAuthPathWithRedirect('/login', currentRedirectTarget, { from: 'guest' })}
               onClick={() => triggerHaptic('tap')}
               className="w-10 h-10 rounded-2xl border-2 border-blue-200 bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white shadow-[0_2px_0_0_#93C5FD] active:shadow-none active:translate-y-0.5 flex items-center justify-center transition-all cursor-pointer group relative"
               title="Masuk atau Daftar Gratis"

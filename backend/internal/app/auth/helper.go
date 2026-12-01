@@ -296,6 +296,7 @@ func (h *Helper) GenerateTokenPair(u *user.User, sessionID string, refreshDurati
 		TokenType: TokenTypeAccess,
 		RegisteredClaims: jwt.RegisteredClaims{
 			ID:        h.GenerateSessionID(),
+			Issuer:    TokenIssuer,
 			ExpiresAt: jwt.NewNumericDate(now.Add(time.Duration(h.jwtCfg.AccessExpirationMinutes) * time.Minute)),
 			IssuedAt:  jwt.NewNumericDate(now),
 			NotBefore: jwt.NewNumericDate(now),
@@ -318,6 +319,7 @@ func (h *Helper) GenerateTokenPair(u *user.User, sessionID string, refreshDurati
 		RememberMe: rememberMe,
 		RegisteredClaims: jwt.RegisteredClaims{
 			ID:        h.GenerateSessionID(),
+			Issuer:    TokenIssuer,
 			ExpiresAt: jwt.NewNumericDate(now.Add(refreshDuration)),
 			IssuedAt:  jwt.NewNumericDate(now),
 			NotBefore: jwt.NewNumericDate(now),
@@ -340,11 +342,11 @@ func (h *Helper) ParseRefreshToken(refreshToken string) (*JWTClaims, error) {
 		return nil, ErrTokenExpired
 	}
 	token, err := jwt.ParseWithClaims(refreshToken, &JWTClaims{}, func(token *jwt.Token) (interface{}, error) {
-		if _, ok := token.Method.(*jwt.SigningMethodHMAC); !ok {
+		if token.Method != jwt.SigningMethodHS256 {
 			return nil, fmt.Errorf("unexpected signing method: %v", token.Header["alg"])
 		}
 		return []byte(h.jwtCfg.Secret), nil
-	})
+	}, jwt.WithValidMethods([]string{jwt.SigningMethodHS256.Alg()}))
 
 	if err != nil || !token.Valid {
 		return nil, ErrTokenExpired

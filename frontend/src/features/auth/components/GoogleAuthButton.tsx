@@ -2,6 +2,7 @@ import { useEffect, useState, type FC } from 'react'
 import { CircleNotch } from '@phosphor-icons/react'
 import { GOOGLE_CLIENT_ID } from '@/features/auth/hooks/authHelpers'
 import { useGoogleAuth } from '@/features/auth/hooks/useGoogleAuth'
+import { savePendingAuthRedirect } from '@/features/auth/utils/redirect'
 import { triggerHaptic } from '@/shared/utils/haptics'
 
 const GOOGLE_OAUTH_STATE_KEY = 'merantalk_google_oauth_state_v1'
@@ -37,7 +38,6 @@ interface GoogleButtonShellProps {
   mode: 'login' | 'register'
   loading?: boolean
   disabled?: boolean
-  scriptError?: boolean
   onClick: () => void
 }
 
@@ -70,7 +70,6 @@ const GoogleAuthButtonShell: FC<GoogleButtonShellProps> = ({
   mode,
   loading = false,
   disabled = false,
-  scriptError = false,
   onClick,
 }) => (
   <div>
@@ -96,15 +95,6 @@ const GoogleAuthButtonShell: FC<GoogleButtonShellProps> = ({
         </>
       )}
     </button>
-
-    {scriptError && (
-      <p
-        role="status"
-        className="mt-2 text-center text-[11px] font-medium text-amber-700 leading-snug"
-      >
-        Layanan Google Sign-In gagal dimuat. Periksa koneksi atau nonaktifkan pemblokir skrip, lalu muat ulang halaman.
-      </p>
-    )}
 
     <div className="relative my-3.5 sm:my-4 flex items-center" aria-hidden="true">
       <div className="flex-1 border-t border-slate-200/90" />
@@ -182,21 +172,40 @@ const GoogleAuthConfiguredButton: FC<GoogleAuthButtonProps> = ({
     lastHandledOAuthCode = code
 
     let savedRememberMe = rememberMe
+    let raw: string | null
     try {
-      const raw = window.sessionStorage.getItem(GOOGLE_OAUTH_STATE_KEY)
+      raw = window.sessionStorage.getItem(GOOGLE_OAUTH_STATE_KEY)
       window.sessionStorage.removeItem(GOOGLE_OAUTH_STATE_KEY)
-      if (raw) {
-        const parsed = JSON.parse(raw) as { state?: string; rememberMe?: boolean }
-        if (parsed.state && returnedState && parsed.state !== returnedState) {
-          onError('Sesi verifikasi Google tidak valid. Silakan coba lagi.')
-          return
-        }
-        if (typeof parsed.rememberMe === 'boolean') {
-          savedRememberMe = parsed.rememberMe
-        }
+    } catch {
+      onError(
+        'Sesi verifikasi Google tidak dapat divalidasi karena penyimpanan sesi browser diblokir. Aktifkan cookie/sessionStorage lalu coba lagi.'
+      )
+      return
+    }
+
+    if (!raw || !returnedState) {
+      onError(
+        'Sesi verifikasi Google tidak valid atau sudah kedaluwarsa. Pastikan penyimpanan sesi browser aktif lalu coba masuk kembali.'
+      )
+      return
+    }
+
+    try {
+      const parsed = JSON.parse(raw) as { state?: string; rememberMe?: boolean }
+      if (!parsed.state || parsed.state !== returnedState) {
+        onError(
+          'Sesi verifikasi Google tidak valid atau sudah kedaluwarsa. Silakan coba masuk kembali.'
+        )
+        return
+      }
+      if (typeof parsed.rememberMe === 'boolean') {
+        savedRememberMe = parsed.rememberMe
       }
     } catch {
-      // Proceed if sessionStorage is unavailable in restricted browser contexts
+      onError(
+        'Sesi verifikasi Google tidak valid atau sudah kedaluwarsa. Silakan coba masuk kembali.'
+      )
+      return
     }
 
     onError(null)
@@ -217,8 +226,15 @@ const GoogleAuthConfiguredButton: FC<GoogleAuthButtonProps> = ({
         GOOGLE_OAUTH_STATE_KEY,
         JSON.stringify({ state, rememberMe })
       )
+      const currentRedirect = new URLSearchParams(window.location.search).get('redirect')
+      if (currentRedirect) {
+        savePendingAuthRedirect(currentRedirect)
+      }
     } catch {
-      // Continue even if sessionStorage is restricted
+      onError(
+        'Penyimpanan sesi browser (sessionStorage) diblokir sehingga verifikasi Google tidak dapat dilanjutkan. Aktifkan penyimpanan sesi lalu coba lagi.'
+      )
+      return
     }
 
     const authUrl = new URL('https://accounts.google.com/o/oauth2/v2/auth')
@@ -252,9 +268,12 @@ export const GoogleAuthButton: FC<GoogleAuthButtonProps> = (props) => {
         onClick={() => {
           triggerHaptic('tap')
           props.onStart?.()
-          props.onError(
-            'Masuk dengan Google belum dikonfigurasi. Isi VITE_GOOGLE_CLIENT_ID di file .env terlebih dahulu.'
-          )
+          if (import.meta.env.DEV) {
+            console.warn(
+              '[GoogleAuthButton] VITE_GOOGLE_CLIENT_ID belum dikonfigurasi di file .env.'
+            )
+          }
+          props.onError('Masuk dengan Google sedang tidak tersedia saat ini.')
         }}
       />
     )

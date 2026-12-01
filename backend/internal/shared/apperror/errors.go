@@ -33,20 +33,22 @@ var (
 	ErrNotFound     = errors.New("resource not found")
 	ErrConflict     = errors.New("resource already exists")
 	ErrUnauthorized = errors.New("unauthorized")
-	ErrBadRequest   = errors.New("bad request")
-	ErrForbidden    = errors.New("forbidden")
-	ErrInternal     = errors.New("internal server error")
+	ErrBadRequest         = errors.New("bad request")
+	ErrForbidden          = errors.New("forbidden")
+	ErrServiceUnavailable = errors.New("service unavailable")
+	ErrInternal           = errors.New("internal server error")
 )
 
 type ErrorType string
 
 const (
-	ErrorTypeNotFound     ErrorType = "NOT_FOUND"
-	ErrorTypeBadRequest   ErrorType = "BAD_REQUEST"
-	ErrorTypeConflict     ErrorType = "CONFLICT"
-	ErrorTypeUnauthorized ErrorType = "UNAUTHORIZED"
-	ErrorTypeForbidden    ErrorType = "FORBIDDEN"
-	ErrorTypeInternal     ErrorType = "INTERNAL_ERROR"
+	ErrorTypeNotFound           ErrorType = "NOT_FOUND"
+	ErrorTypeBadRequest         ErrorType = "BAD_REQUEST"
+	ErrorTypeConflict           ErrorType = "CONFLICT"
+	ErrorTypeUnauthorized       ErrorType = "UNAUTHORIZED"
+	ErrorTypeForbidden          ErrorType = "FORBIDDEN"
+	ErrorTypeServiceUnavailable ErrorType = "SERVICE_UNAVAILABLE"
+	ErrorTypeInternal           ErrorType = "INTERNAL_ERROR"
 )
 
 type DomainError struct {
@@ -73,6 +75,8 @@ func sentinelForType(t ErrorType) error {
 		return ErrForbidden
 	case ErrorTypeBadRequest:
 		return ErrBadRequest
+	case ErrorTypeServiceUnavailable:
+		return ErrServiceUnavailable
 	default:
 		return ErrInternal
 	}
@@ -125,5 +129,9 @@ func NewUnauthorizedError(code, message string) *DomainError {
 
 func NewForbiddenError(code, message string, details map[string]any) *DomainError {
 	return &DomainError{Type: ErrorTypeForbidden, Code: code, Message: message, Details: details}
+}
+
+func NewServiceUnavailableError(code, message string) *DomainError {
+	return &DomainError{Type: ErrorTypeServiceUnavailable, Code: code, Message: message}
 }
 

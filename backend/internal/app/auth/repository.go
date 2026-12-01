@@ -2,8 +2,11 @@ package auth
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"fmt"
+	"strings"
 	"time"
 
 	infraRedis "merantalk/backend/infrastructure/redis"
@@ -46,6 +49,34 @@ if setTTL < newTTL then
 	redis.call("PEXPIRE", KEYS[2], newTTL)
 end
 return 1
+`)
+
+var deleteSessionIfHashMatchesScript = redis.NewScript(`
+local current = redis.call("GET", KEYS[1])
+if not current then
+	redis.call("ZREM", KEYS[2], ARGV[2])
+	return 0
+end
+if current ~= ARGV[1] then
+	return -1
+end
+redis.call("DEL", KEYS[1])
+redis.call("ZREM", KEYS[2], ARGV[2])
+return 1
+`)
+
+var loginEmailRateLimitScript = redis.NewScript(`
+local current = redis.call("INCR", KEYS[1])
+if current == 1 then
+	redis.call("PEXPIRE", KEYS[1], ARGV[1])
+else
+	local ttl = redis.call("PTTL", KEYS[1])
+	if ttl < 0 then
+		redis.call("PEXPIRE", KEYS[1], ARGV[1])
+	end
+end
+local pttl = redis.call("PTTL", KEYS[1])
+return {current, pttl}
 `)
 
 var deleteAllSessionsScript = redis.NewScript(`
@@ -152,6 +183,9 @@ func (s *redisSessionRepository) RotateSession(
 	if err != nil {
 		return fmt.Errorf("failed to rotate session in redis: %w", err)
 	}
+	if res == -1 {
+		return ErrRefreshTokenReused
+	}
 	if res != 1 {
 		return ErrTokenExpired
 	}
@@ -167,6 +201,55 @@ func (s *redisSessionRepository) DeleteSession(ctx context.Context, userID strin
 	pipe.ZRem(ctx, userSessionsKey(userID), sessionID)
 	_, err := pipe.Exec(ctx)
 	return err
+}
+
+func (s *redisSessionRepository) DeleteSessionIfHashMatches(ctx context.Context, userID string, sessionID string, expectedTokenHash string) error {
+	if err := s.ensureClient(); err != nil {
+		return err
+	}
+	res, err := deleteSessionIfHashMatchesScript.Run(
+		ctx,
+		s.rdb.Client,
+		[]string{sessionKey(userID, sessionID), userSessionsKey(userID)},
+		expectedTokenHash,
+		sessionID,
+	).Int64()
+	if err != nil {
+		return fmt.Errorf("failed to delete session in redis: %w", err)
+	}
+	if res != 1 {
+		return ErrTokenExpired
+	}
+	return nil
+}
+
+func (s *redisSessionRepository) AllowLoginAttempt(ctx context.Context, normalizedEmail string, maxAttempts int, window time.Duration) (bool, int, error) {
+	if err := s.ensureClient(); err != nil {
+		return true, 0, err
+	}
+	email := strings.ToLower(strings.TrimSpace(normalizedEmail))
+	if email == "" || maxAttempts <= 0 {
+		return true, 0, nil
+	}
+	sum := sha256.Sum256([]byte(email))
+	key := fmt.Sprintf("rl:auth:login:email:%s", hex.EncodeToString(sum[:]))
+	vals, err := loginEmailRateLimitScript.Run(ctx, s.rdb.Client, []string{key}, ttlMillis(window)).Int64Slice()
+	if err != nil || len(vals) < 2 {
+		if err != nil {
+			return true, 0, fmt.Errorf("failed to check login email rate limit: %w", err)
+		}
+		return true, 0, nil
+	}
+	count := int(vals[0])
+	pttlMs := vals[1]
+	if count > maxAttempts {
+		retryAfter := int((pttlMs + 999) / 1000)
+		if retryAfter < 1 {
+			retryAfter = 1
+		}
+		return false, retryAfter, nil
+	}
+	return true, 0, nil
 }
 
 func (s *redisSessionRepository) DeleteAllSessions(ctx context.Context, userID string) error {

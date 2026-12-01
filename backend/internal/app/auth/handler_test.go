@@ -418,5 +418,263 @@ func TestHTTP_Logout_InvalidRefreshToken_Unauthorized(t *testing.T) {
 	}
 }
 
+func TestHTTP_Logout_ViaStaleRotatedRefreshToken_Rejected(t *testing.T) {
+	router, _, sessionRepo := setupAuthTestRouter()
+	ctx := context.Background()
+
+	// 1. Register user to obtain initial refresh token
+	regBody, _ := json.Marshal(auth.RegisterRequest{
+		Name:     "Stale Logout User",
+		Username: "stalelogout",
+		Email:    "stalelogout@example.com",
+		Password: "Password123!",
+	})
+	regReq, _ := http.NewRequest(http.MethodPost, "/api/v1/auth/register", bytes.NewBuffer(regBody))
+	regReq.Header.Set("Content-Type", "application/json")
+	regW := httptest.NewRecorder()
+	router.ServeHTTP(regW, regReq)
+	if regW.Code != http.StatusCreated {
+		t.Fatalf("register failed: %d %s", regW.Code, regW.Body.String())
+	}
+	var regResp struct {
+		Data struct {
+			RefreshToken string `json:"refresh_token"`
+			User         struct {
+				ID string `json:"id"`
+			} `json:"user"`
+		} `json:"data"`
+	}
+	if err := json.Unmarshal(regW.Body.Bytes(), &regResp); err != nil {
+		t.Fatalf("decode register resp: %v", err)
+	}
+
+	// 2. Rotate refresh token
+	refBody, _ := json.Marshal(auth.RefreshTokenRequest{RefreshToken: regResp.Data.RefreshToken})
+	refReq, _ := http.NewRequest(http.MethodPost, "/api/v1/auth/refresh", bytes.NewBuffer(refBody))
+	refReq.Header.Set("Content-Type", "application/json")
+	refW := httptest.NewRecorder()
+	router.ServeHTTP(refW, refReq)
+	if refW.Code != http.StatusOK {
+		t.Fatalf("refresh failed: %d %s", refW.Code, refW.Body.String())
+	}
+	var refResp struct {
+		Data struct {
+			RefreshToken string `json:"refresh_token"`
+		} `json:"data"`
+	}
+	if err := json.Unmarshal(refW.Body.Bytes(), &refResp); err != nil {
+		t.Fatalf("decode refresh resp: %v", err)
+	}
+
+	// 3. Attempt logout with STALE rotated refresh token -> must return 401 and preserve active session
+	staleLogoutBody, _ := json.Marshal(auth.LogoutRequest{RefreshToken: regResp.Data.RefreshToken})
+	staleReq, _ := http.NewRequest(http.MethodPost, "/api/v1/auth/logout", bytes.NewBuffer(staleLogoutBody))
+	staleReq.Header.Set("Content-Type", "application/json")
+	staleW := httptest.NewRecorder()
+	router.ServeHTTP(staleW, staleReq)
+	if staleW.Code != http.StatusUnauthorized {
+		t.Fatalf("expected 401 Unauthorized for stale refresh token logout, got: %d, body: %s", staleW.Code, staleW.Body.String())
+	}
+	if len(sessionRepo.Sessions) != 1 {
+		t.Fatalf("expected active session to remain intact after stale logout attempt, got %d sessions", len(sessionRepo.Sessions))
+	}
+
+	// 4. Logout with CURRENT active refresh token -> must succeed and revoke session
+	activeLogoutBody, _ := json.Marshal(auth.LogoutRequest{RefreshToken: refResp.Data.RefreshToken})
+	activeReq, _ := http.NewRequest(http.MethodPost, "/api/v1/auth/logout", bytes.NewBuffer(activeLogoutBody))
+	activeReq.Header.Set("Content-Type", "application/json")
+	activeW := httptest.NewRecorder()
+	router.ServeHTTP(activeW, activeReq)
+	if activeW.Code != http.StatusOK {
+		t.Fatalf("expected 200 OK for active refresh token logout, got: %d, body: %s", activeW.Code, activeW.Body.String())
+	}
+	if len(sessionRepo.Sessions) != 0 {
+		t.Fatalf("expected session to be revoked, remaining: %d", len(sessionRepo.Sessions))
+	}
+	_ = ctx
+}
+
+func TestHTTP_GoogleAuth_NotConfigured_Returns503(t *testing.T) {
+	router := setupGoogleAuthTestRouter(nil)
+
+	body, _ := json.Marshal(auth.GoogleAuthRequest{Code: "some-code"})
+	req, _ := http.NewRequest(http.MethodPost, "/api/v1/auth/google", bytes.NewBuffer(body))
+	req.Header.Set("Content-Type", "application/json")
+	w := httptest.NewRecorder()
+	router.ServeHTTP(w, req)
+
+	if w.Code != http.StatusServiceUnavailable {
+		t.Fatalf("expected 503 Service Unavailable when Google OAuth is not configured, got: %d, body: %s", w.Code, w.Body.String())
+	}
+	var errResp struct {
+		Code string `json:"code"`
+	}
+	if err := json.Unmarshal(w.Body.Bytes(), &errResp); err != nil {
+		t.Fatalf("failed to decode error response: %v", err)
+	}
+	if errResp.Code != "GOOGLE_OAUTH_NOT_CONFIGURED" {
+		t.Fatalf("expected code GOOGLE_OAUTH_NOT_CONFIGURED, got %q", errResp.Code)
+	}
+}
+
+func TestHTTP_Login_PerEmailRateLimit_Returns429(t *testing.T) {
+	router, _, _ := setupAuthTestRouter()
+
+	for i := 0; i < auth.DefaultLoginEmailLimit; i++ {
+		body, _ := json.Marshal(auth.LoginRequest{
+			Email:    "victim@example.com",
+			Password: "WrongPassword123!",
+		})
+		req, _ := http.NewRequest(http.MethodPost, "/api/v1/auth/login", bytes.NewBuffer(body))
+		req.Header.Set("Content-Type", "application/json")
+		w := httptest.NewRecorder()
+		router.ServeHTTP(w, req)
+		if w.Code != http.StatusUnauthorized {
+			t.Fatalf("attempt %d: expected 401 Unauthorized, got %d body=%s", i+1, w.Code, w.Body.String())
+		}
+	}
+
+	// Next attempt for same email (even with different casing/whitespace) must be 429
+	body, _ := json.Marshal(auth.LoginRequest{
+		Email:    "VICTIM@example.com",
+		Password: "WrongPassword123!",
+	})
+	req, _ := http.NewRequest(http.MethodPost, "/api/v1/auth/login", bytes.NewBuffer(body))
+	req.Header.Set("Content-Type", "application/json")
+	w := httptest.NewRecorder()
+	router.ServeHTTP(w, req)
+	if w.Code != http.StatusTooManyRequests {
+		t.Fatalf("expected 429 Too Many Requests after %d attempts, got %d body=%s", auth.DefaultLoginEmailLimit, w.Code, w.Body.String())
+	}
+	if w.Header().Get("Retry-After") == "" {
+		t.Fatal("expected Retry-After header on 429 response")
+	}
+
+	// Different email is NOT affected by victim's per-email bucket
+	otherBody, _ := json.Marshal(auth.LoginRequest{
+		Email:    "other@example.com",
+		Password: "WrongPassword123!",
+	})
+	otherReq, _ := http.NewRequest(http.MethodPost, "/api/v1/auth/login", bytes.NewBuffer(otherBody))
+	otherReq.Header.Set("Content-Type", "application/json")
+	otherW := httptest.NewRecorder()
+	router.ServeHTTP(otherW, otherReq)
+	if otherW.Code != http.StatusUnauthorized {
+		t.Fatalf("expected 401 for unaffected email, got %d body=%s", otherW.Code, otherW.Body.String())
+	}
+}
+
+func TestHTTP_Auth_SeparateRateLimiters_And_LogoutMiddlewareOrder(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	jwtCfg := config.JWTConfig{
+		Secret:                  "test-secret-at-least-32-chars-long-key-12345",
+		AccessExpirationMinutes: 15,
+		RefreshExpirationDays:   30,
+	}
+	userRepo := user.NewMockRepository()
+	sessionRepo := auth.NewMockSessionRepository()
+	authUc := auth.NewUsecase(userRepo, sessionRepo, &config.Config{JWT: jwtCfg})
+
+	var logoutLimiterSeenUserID string
+	var logoutAllLimiterSeenUserID string
+	loginBlocked := false
+
+	limiters := auth.AuthRateLimiters{
+		Login: func(c *gin.Context) {
+			if loginBlocked {
+				c.AbortWithStatusJSON(http.StatusTooManyRequests, gin.H{"code": "TOO_MANY_REQUESTS"})
+				return
+			}
+			c.Next()
+		},
+		Refresh: func(c *gin.Context) {
+			c.Next()
+		},
+		Logout: func(c *gin.Context) {
+			logoutLimiterSeenUserID = c.GetString("userID")
+			c.Next()
+		},
+		LogoutAll: func(c *gin.Context) {
+			logoutAllLimiterSeenUserID = c.GetString("userID")
+			c.Next()
+		},
+	}
+
+	h := auth.NewHandlerWithRateLimiters(authUc, limiters)
+	authMiddleware := middleware.AuthMiddleware(jwtCfg.Secret)
+	optionalAuth := middleware.OptionalAuthMiddleware(jwtCfg.Secret)
+
+	r := gin.New()
+	h.RegisterRoutes(r.Group("/api/v1"), authMiddleware, optionalAuth)
+
+	// 1. Register user to obtain valid tokens
+	regBody, _ := json.Marshal(auth.RegisterRequest{
+		Name:     "Order User",
+		Username: "orderuser",
+		Email:    "orderuser@example.com",
+		Password: "Password123!",
+	})
+	regReq, _ := http.NewRequest(http.MethodPost, "/api/v1/auth/register", bytes.NewBuffer(regBody))
+	regReq.Header.Set("Content-Type", "application/json")
+	regW := httptest.NewRecorder()
+	r.ServeHTTP(regW, regReq)
+	if regW.Code != http.StatusCreated {
+		t.Fatalf("register failed: %d", regW.Code)
+	}
+	var regResp struct {
+		Data struct {
+			AccessToken  string `json:"access_token"`
+			RefreshToken string `json:"refresh_token"`
+			User         struct {
+				ID string `json:"id"`
+			} `json:"user"`
+		} `json:"data"`
+	}
+	_ = json.Unmarshal(regW.Body.Bytes(), &regResp)
+
+	// 2. Blocking login limiter must NOT block /refresh
+	loginBlocked = true
+	loginReq, _ := http.NewRequest(http.MethodPost, "/api/v1/auth/login", bytes.NewBufferString(`{"email":"orderuser@example.com","password":"Password123!"}`))
+	loginReq.Header.Set("Content-Type", "application/json")
+	loginW := httptest.NewRecorder()
+	r.ServeHTTP(loginW, loginReq)
+	if loginW.Code != http.StatusTooManyRequests {
+		t.Fatalf("expected 429 on blocked login limiter, got %d", loginW.Code)
+	}
+
+	refBody, _ := json.Marshal(auth.RefreshTokenRequest{RefreshToken: regResp.Data.RefreshToken})
+	refReq, _ := http.NewRequest(http.MethodPost, "/api/v1/auth/refresh", bytes.NewBuffer(refBody))
+	refReq.Header.Set("Content-Type", "application/json")
+	refW := httptest.NewRecorder()
+	r.ServeHTTP(refW, refReq)
+	if refW.Code != http.StatusOK {
+		t.Fatalf("expected /refresh to remain unblocked by /login limiter, got %d body=%s", refW.Code, refW.Body.String())
+	}
+
+	// 3. Logout limiter must run AFTER optAuth so userID is populated
+	logoutReq, _ := http.NewRequest(http.MethodPost, "/api/v1/auth/logout", nil)
+	logoutReq.Header.Set("Authorization", "Bearer "+regResp.Data.AccessToken)
+	logoutW := httptest.NewRecorder()
+	r.ServeHTTP(logoutW, logoutReq)
+	if logoutW.Code != http.StatusOK {
+		t.Fatalf("expected 200 on logout, got %d body=%s", logoutW.Code, logoutW.Body.String())
+	}
+	if logoutLimiterSeenUserID != regResp.Data.User.ID {
+		t.Fatalf("expected Logout rate limiter to see userID=%q from optAuth, got %q", regResp.Data.User.ID, logoutLimiterSeenUserID)
+	}
+
+	// 4. LogoutAll limiter must run AFTER authMiddleware so userID is populated
+	logoutAllReq, _ := http.NewRequest(http.MethodPost, "/api/v1/auth/logout-all", nil)
+	logoutAllReq.Header.Set("Authorization", "Bearer "+regResp.Data.AccessToken)
+	logoutAllW := httptest.NewRecorder()
+	r.ServeHTTP(logoutAllW, logoutAllReq)
+	if logoutAllW.Code != http.StatusOK {
+		t.Fatalf("expected 200 on logout-all, got %d body=%s", logoutAllW.Code, logoutAllW.Body.String())
+	}
+	if logoutAllLimiterSeenUserID != regResp.Data.User.ID {
+		t.Fatalf("expected LogoutAll rate limiter to see userID=%q from authMiddleware, got %q", regResp.Data.User.ID, logoutAllLimiterSeenUserID)
+	}
+}
+
 
 

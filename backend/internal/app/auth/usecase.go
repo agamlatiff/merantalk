@@ -149,6 +149,15 @@ func (u *usecase) Login(ctx context.Context, req *LoginRequest) (*AuthResponse, 
 		return nil, ErrInvalidCredentials
 	}
 
+	if limiter, ok := u.sessionRepo.(LoginRateLimiter); ok {
+		allowed, retryAfter, limitErr := limiter.AllowLoginAttempt(ctx, req.Email, DefaultLoginEmailLimit, time.Minute)
+		if limitErr != nil {
+			log.Printf("[WARN] [auth.Login] per-email rate limit check failed: %v", limitErr)
+		} else if !allowed {
+			return nil, &LoginRateLimitError{RetryAfter: retryAfter}
+		}
+	}
+
 	usr, err := u.userRepo.GetByEmail(ctx, req.Email)
 	if err != nil {
 		return nil, fmt.Errorf("failed to lookup user: %w", err)
@@ -379,6 +388,13 @@ func (u *usecase) RefreshToken(ctx context.Context, refreshToken string) (*AuthR
 
 	newHash := u.helper.HashToken(newRefreshToken)
 	if err := u.sessionRepo.RotateSession(ctx, usr.ID, claims.SessionID, expectedHash, newHash, sessionTTL); err != nil {
+		if errors.Is(err, ErrRefreshTokenReused) {
+			log.Printf("[SECURITY] refresh token reuse detected for user=%s session=%s", usr.ID, claims.SessionID)
+			if delErr := u.sessionRepo.DeleteAllSessions(ctx, usr.ID); delErr != nil {
+				log.Printf("[WARN] [auth.RefreshToken] failed to revoke all sessions after reuse for user=%s: %v", usr.ID, delErr)
+			}
+			return nil, ErrTokenExpired
+		}
 		if errors.Is(err, ErrTokenExpired) {
 			return nil, ErrTokenExpired
 		}
@@ -400,10 +416,109 @@ func (u *usecase) Logout(ctx context.Context, userID string, sessionID string) e
 	return u.sessionRepo.DeleteSession(ctx, userID, sessionID)
 }
 
+// LogoutWithRefreshToken validates a refresh token and invalidates the session only if its hash matches the active session in Redis.
+func (u *usecase) LogoutWithRefreshToken(ctx context.Context, refreshToken string) error {
+	trimmed := strings.TrimSpace(refreshToken)
+	if trimmed == "" {
+		return apperror.ErrUnauthorized
+	}
+	claims, err := u.helper.ParseRefreshToken(trimmed)
+	if err != nil {
+		return err
+	}
+	tokenHash := u.helper.HashToken(trimmed)
+	return u.sessionRepo.DeleteSessionIfHashMatches(ctx, claims.UserID, claims.SessionID, tokenHash)
+}
+
 // LogoutAll invalidates all active device sessions for the given user in Redis
 func (u *usecase) LogoutAll(ctx context.Context, userID string) error {
 	if strings.TrimSpace(userID) == "" {
 		return apperror.ErrUnauthorized
 	}
 	return u.sessionRepo.DeleteAllSessions(ctx, userID)
+}
+
+type passwordHashUpdater interface {
+	UpdatePasswordHash(ctx context.Context, userID string, passwordHash string) error
+}
+
+// ChangePassword rotates or sets a password for an authenticated user and revokes active sessions (AUTH-13).
+func (u *usecase) ChangePassword(ctx context.Context, userID string, req *ChangePasswordRequest) error {
+	if strings.TrimSpace(userID) == "" {
+		return apperror.ErrUnauthorized
+	}
+	if req == nil {
+		return apperror.ErrBadRequest
+	}
+	if err := u.helper.ValidatePassword(req.NewPassword); err != nil {
+		return err
+	}
+
+	usr, err := u.userRepo.GetByID(ctx, userID)
+	if err != nil {
+		return err
+	}
+	if usr == nil {
+		return apperror.ErrUnauthorized
+	}
+
+	// If account already has a local password, require current_password verification.
+	if usr.PasswordHash != "" {
+		if req.CurrentPassword == "" || u.helper.VerifyPassword(usr.PasswordHash, req.CurrentPassword) != nil {
+			return ErrInvalidCredentials
+		}
+		if u.helper.VerifyPassword(usr.PasswordHash, req.NewPassword) == nil {
+			return apperror.NewBadRequestError("SAME_PASSWORD", "new password must be different from current password", nil)
+		}
+	}
+
+	updater, ok := u.userRepo.(passwordHashUpdater)
+	if !ok {
+		return fmt.Errorf("user repository does not support password updates: %w", apperror.ErrInternal)
+	}
+
+	newHash, err := u.helper.HashPassword(req.NewPassword)
+	if err != nil {
+		return fmt.Errorf("failed to hash new password: %w", err)
+	}
+	if err := updater.UpdatePasswordHash(ctx, userID, newHash); err != nil {
+		return err
+	}
+	// Revoke all existing sessions so stolen tokens cannot persist after a password rotation.
+	if u.sessionRepo != nil {
+		_ = u.sessionRepo.DeleteAllSessions(ctx, userID)
+	}
+	return nil
+}
+
+// LinkGoogleAccount links a verified Google identity to an already authenticated user (AUTH-13).
+func (u *usecase) LinkGoogleAccount(ctx context.Context, userID string, req *LinkGoogleRequest) error {
+	if strings.TrimSpace(userID) == "" {
+		return apperror.ErrUnauthorized
+	}
+	if req == nil || strings.TrimSpace(req.Code) == "" {
+		return apperror.ErrBadRequest
+	}
+	if u.googleVerifier == nil {
+		return ErrGoogleOAuthNotConfigured
+	}
+
+	identity, err := u.googleVerifier.ExchangeAndVerify(ctx, strings.TrimSpace(req.Code), req.RedirectURI)
+	if err != nil {
+		return err
+	}
+	if identity == nil || strings.TrimSpace(identity.Subject) == "" || strings.TrimSpace(identity.Email) == "" {
+		return ErrGoogleAuthFailed
+	}
+	if !identity.EmailVerified {
+		return ErrGoogleEmailNotVerified
+	}
+
+	oauthRecord := &user.OAuthAccount{
+		UserID:         userID,
+		Provider:       OAuthProviderGoogle,
+		ProviderUserID: strings.TrimSpace(identity.Subject),
+		Email:          strings.ToLower(strings.TrimSpace(identity.Email)),
+	}
+	return u.userRepo.LinkOAuthAccount(ctx, oauthRecord)
 }

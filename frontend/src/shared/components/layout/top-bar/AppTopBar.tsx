@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
+import { buildAuthPathWithRedirect } from '@/shared/utils/authRedirect'
 import { useQuery, useQueryClient, useIsMutating } from '@tanstack/react-query'
 import {
   CaretDown,
@@ -62,6 +63,8 @@ export const AppTopBar = ({
   breadcrumbs,
   breadcrumbRightSlot,
 }: AppTopBarProps) => {
+  const location = useLocation()
+  const currentRedirectTarget = `${location.pathname}${location.search}`
   const {
     activeUser,
     rawXp,
@@ -317,7 +320,7 @@ export const AppTopBar = ({
               )}
 
               <Link
-                to="/login"
+                to={buildAuthPathWithRedirect('/login', currentRedirectTarget)}
                 onClick={() => triggerHaptic('tap')}
                 className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-2xl bg-white hover:bg-slate-50 border-2 border-slate-200/90 text-slate-700 font-brand font-black text-[11px] sm:text-xs shadow-[0_2px_0_0_#CBD5E1] active:translate-y-0.5 active:shadow-none transition-all"
               >
@@ -326,7 +329,7 @@ export const AppTopBar = ({
               </Link>
 
               <Link
-                to="/register?from=guest"
+                to={buildAuthPathWithRedirect('/register', currentRedirectTarget, { from: 'guest' })}
                 onClick={() => triggerHaptic('tap')}
                 className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-2xl bg-blue-600 hover:bg-blue-700 border-2 border-blue-700 text-white font-brand font-black text-[11px] sm:text-xs shadow-[0_2px_0_0_#1D4ED8] active:translate-y-0.5 active:shadow-none transition-all"
               >
@@ -390,6 +393,11 @@ export const AppTopBar = ({
                       <p className="text-xs font-brand font-black text-slate-900 truncate">
                         {activeUser.name || activeUser.username || 'Pembelajar'}
                       </p>
+                      {activeUser.active_title_id === 'title-polyglot' && (
+                        <span className="mt-1 inline-flex items-center px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-[10px] font-brand font-black text-indigo-700">
+                          Penjelajah Bahasa
+                        </span>
+                      )}
                       <p className="text-[11px] text-slate-500 truncate">
                         {activeUser.email}
                       </p>

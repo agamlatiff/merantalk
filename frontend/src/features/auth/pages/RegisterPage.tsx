@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useWatch } from 'react-hook-form'
 import { useRegister } from "@/features/auth/hooks/useRegister"
 import { AuthLayout } from "@/features/auth/components/AuthLayout"
 import { GoogleAuthButton } from "@/features/auth/components/GoogleAuthButton"
+import { buildAuthPathWithRedirect } from '@/features/auth/utils/redirect'
 import { Input } from "@/shared/components/ui/Input"
 import { PasswordStrengthMeter } from "@/features/auth/components/PasswordStrengthMeter"
 import { Button3D } from "@/shared/components/ui/Button3D"
@@ -11,10 +12,12 @@ import { User, At, EnvelopeSimple, LockSimple } from '@phosphor-icons/react'
 
 export const RegisterPage = () => {
   const { register, control, errors, status, actions } = useRegister()
+  const [searchParams] = useSearchParams()
   const [googleError, setGoogleError] = useState<string | null>(null)
   const [googleLoading, setGoogleLoading] = useState(false)
   const password = useWatch({ control, name: 'password', defaultValue: '' }) ?? ''
   const isBusy = status.loading || googleLoading
+  const loginLinkPath = buildAuthPathWithRedirect('/login', searchParams.get('redirect'))
 
   const handleSubmit = (event: FormEvent) => {
     if (isBusy) {
@@ -122,7 +125,7 @@ export const RegisterPage = () => {
       <div className="mt-3.5 sm:mt-4 text-center text-xs text-slate-500 font-normal">
         Sudah punya akun?{' '}
         <Link
-          to="/login"
+          to={loginLinkPath}
           aria-disabled={isBusy || undefined}
           tabIndex={isBusy ? -1 : undefined}
           className={`text-blue-600 font-semibold hover:underline ${

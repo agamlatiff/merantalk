@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
+import { buildAuthPathWithRedirect } from '@/shared/utils/authRedirect'
 import {
   CheckCircle,
   Fire,
@@ -22,6 +23,8 @@ const CONVERSION_HIGHLIGHTS = [
  * account-only Streak, Quests, Mistake Review, and Daily Vocab widgets (prevents unnecessary 401 queries).
  */
 export const GuestConversionSidebarCard = () => {
+  const location = useLocation()
+  const currentRedirectTarget = `${location.pathname}${location.search}`
   const completedLessons = useGuestTrialStore((s) => s.completedLessons)
   const guestXp = getGuestTotalXp(completedLessons)
   const completedCount = completedLessons.length
@@ -86,14 +89,14 @@ export const GuestConversionSidebarCard = () => {
 
         <div className="space-y-2 pt-1">
           <Link
-            to="/register?from=guest"
+            to={buildAuthPathWithRedirect('/register', currentRedirectTarget, { from: 'guest' })}
             className={`w-full ${BUTTON_3D_TOKENS.base} ${BUTTON_3D_TOKENS.variants.blue} ${BUTTON_3D_TOKENS.sizes.md}`}
           >
             <UserPlus weight="bold" className="w-4 h-4 shrink-0" />
             <span>{guestXp > 0 ? `Daftar & Klaim +${guestXp} XP` : 'Daftar Gratis (10 Detik)'}</span>
           </Link>
           <Link
-            to="/login?from=guest"
+            to={buildAuthPathWithRedirect('/login', currentRedirectTarget, { from: 'guest' })}
             className={`w-full ${BUTTON_3D_TOKENS.base} ${BUTTON_3D_TOKENS.variants.white} ${BUTTON_3D_TOKENS.sizes.sm}`}
           >
             <SignIn weight="bold" className="w-4 h-4 shrink-0" />

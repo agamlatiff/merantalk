@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -8,6 +8,10 @@ import { authService } from "@/features/auth/services/authService"
 import { loginSchema, type LoginPayload } from "@/features/auth/types/auth"
 import { useAuthStore } from "@/features/auth/store/authStore"
 import { getProfileQueryKey } from "@/shared/constants/queryKeys"
+import {
+  resolveAuthRedirectTarget,
+  savePendingAuthRedirect,
+} from '@/features/auth/utils/redirect'
 import {
   resolveLoginErrorMessage,
   resolvePostAuthPath,
@@ -18,6 +22,7 @@ import {
  */
 export const useLogin = () => {
   const navigate = useNavigate()
+  const location = useLocation()
   const queryClient = useQueryClient()
   const setAuth = useAuthStore((state) => state.setAuth)
   const [generalError, setGeneralError] = useState<string | null>(null)
@@ -44,9 +49,13 @@ export const useLogin = () => {
     mutationFn: (payload: LoginPayload) => authService.login(payload),
     onSuccess: (data, variables) => {
       queryClient.clear()
+      const redirectTarget = resolveAuthRedirectTarget(location.search, '')
+      if (!data.user.is_onboarded && redirectTarget) {
+        savePendingAuthRedirect(redirectTarget)
+      }
       setAuth(data.user, data.access_token, data.refresh_token, variables.remember_me)
       queryClient.setQueryData(getProfileQueryKey(data.user.id), data.user)
-      navigate(resolvePostAuthPath(data.user), { replace: true })
+      navigate(resolvePostAuthPath(data.user, redirectTarget), { replace: true })
     },
     onError: (err: unknown) => {
       setGeneralError(resolveLoginErrorMessage(err))

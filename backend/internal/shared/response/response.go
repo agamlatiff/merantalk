@@ -75,6 +75,8 @@ func Error(c *gin.Context, err error) {
 			status = http.StatusUnauthorized
 		case apperror.ErrorTypeForbidden:
 			status = http.StatusForbidden
+		case apperror.ErrorTypeServiceUnavailable:
+			status = http.StatusServiceUnavailable
 		}
 		c.JSON(status, ErrorResponse{
 			Success: false,
@@ -115,6 +117,12 @@ func Error(c *gin.Context, err error) {
 			Success: false,
 			Error:   "bad request",
 			Code:    "BAD_REQUEST",
+		})
+	case errors.Is(err, apperror.ErrServiceUnavailable):
+		c.JSON(http.StatusServiceUnavailable, ErrorResponse{
+			Success: false,
+			Error:   "service unavailable",
+			Code:    "SERVICE_UNAVAILABLE",
 		})
 	default:
 		log.Printf("[ERROR 500] %v", err)

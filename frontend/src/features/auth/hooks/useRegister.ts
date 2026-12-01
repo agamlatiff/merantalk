@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -8,6 +8,11 @@ import { authService } from "@/features/auth/services/authService"
 import { registerSchema, type RegisterPayload } from "@/features/auth/types/auth"
 import { useAuthStore } from "@/features/auth/store/authStore"
 import { getProfileQueryKey } from "@/shared/constants/queryKeys"
+import {
+  buildAuthPathWithRedirect,
+  resolveAuthRedirectTarget,
+  savePendingAuthRedirect,
+} from '@/features/auth/utils/redirect'
 import {
   resolveRegisterErrorMessage,
   resolvePostAuthPath,
@@ -18,6 +23,7 @@ import {
  */
 export const useRegister = () => {
   const navigate = useNavigate()
+  const location = useLocation()
   const queryClient = useQueryClient()
   const setAuth = useAuthStore((state) => state.setAuth)
   const [generalError, setGeneralError] = useState<string | null>(null)
@@ -46,14 +52,21 @@ export const useRegister = () => {
     mutationFn: (payload: RegisterPayload) => authService.register(payload),
     onSuccess: (data) => {
       queryClient.clear()
+      const redirectTarget = resolveAuthRedirectTarget(location.search, '')
       if (!data.access_token) {
-        navigate('/login', { replace: true })
+        navigate(
+          buildAuthPathWithRedirect('/login', redirectTarget, { registered: '1' }),
+          { replace: true }
+        )
         return
+      }
+      if (!data.user.is_onboarded && redirectTarget) {
+        savePendingAuthRedirect(redirectTarget)
       }
       // Automatically authenticate on successful registration (default persistent session)
       setAuth(data.user, data.access_token, data.refresh_token, true)
       queryClient.setQueryData(getProfileQueryKey(data.user.id), data.user)
-      navigate(resolvePostAuthPath(data.user), { replace: true })
+      navigate(resolvePostAuthPath(data.user, redirectTarget), { replace: true })
     },
     onError: (err: unknown) => {
       const errorResult = resolveRegisterErrorMessage(err)

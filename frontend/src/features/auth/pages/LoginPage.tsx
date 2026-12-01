@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useWatch } from 'react-hook-form'
 import { useLogin } from "@/features/auth/hooks/useLogin"
 import { AuthLayout } from "@/features/auth/components/AuthLayout"
 import { GoogleAuthButton } from "@/features/auth/components/GoogleAuthButton"
+import { buildAuthPathWithRedirect } from '@/features/auth/utils/redirect'
 import { Input } from "@/shared/components/ui/Input"
 import { AuthCheckbox } from "@/features/auth/components/AuthCheckbox"
 import { Button3D } from "@/shared/components/ui/Button3D"
@@ -11,10 +12,13 @@ import { EnvelopeSimple, LockSimple } from '@phosphor-icons/react'
 
 export const LoginPage = () => {
   const { register, control, errors, status, actions } = useLogin()
+  const [searchParams] = useSearchParams()
   const [googleError, setGoogleError] = useState<string | null>(null)
   const [googleLoading, setGoogleLoading] = useState(false)
   const rememberMe = useWatch({ control, name: 'remember_me', defaultValue: false }) ?? false
   const isBusy = status.loading || googleLoading
+  const showRegisteredSuccess = searchParams.get('registered') === '1'
+  const registerLinkPath = buildAuthPathWithRedirect('/register', searchParams.get('redirect'))
 
   const handleSubmit = (event: FormEvent) => {
     if (isBusy) {
@@ -33,7 +37,16 @@ export const LoginPage = () => {
       heroTitle="Lanjutkan Progres Bahasamu"
       heroSubtitle="Pantau streak harian, kartu kosakata, dan target sertifikasi global bersama Mera."
       speechBubble="Halo! Siap lanjutkan latihan bahasamu hari ini?"
-      helperBanner="Progres belajar, kosakata, dan jadwal latihan ulang tersimpan otomatis di akunmu."
+      successBanner={
+        showRegisteredSuccess
+          ? 'Akun berhasil dibuat! Silakan masuk untuk mulai belajar.'
+          : null
+      }
+      helperBanner={
+        showRegisteredSuccess
+          ? undefined
+          : 'Progres belajar, kosakata, dan jadwal latihan ulang tersimpan otomatis di akunmu.'
+      }
       isBusy={isBusy}
       busyLabel={googleLoading ? 'Memverifikasi akun Google kamu...' : null}
       error={status.error || googleError}
@@ -103,7 +116,7 @@ export const LoginPage = () => {
       <div className="mt-4 sm:mt-5 text-center text-xs text-slate-500 font-normal">
         Belum punya akun?{' '}
         <Link
-          to="/register"
+          to={registerLinkPath}
           aria-disabled={isBusy || undefined}
           tabIndex={isBusy ? -1 : undefined}
           className={`text-blue-600 font-semibold hover:underline ${

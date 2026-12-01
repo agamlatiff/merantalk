@@ -1,15 +1,9 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { GoogleOAuthProvider } from '@react-oauth/google'
 import axios from 'axios'
 import './index.css'
 import App from './App.tsx'
-import {
-  GOOGLE_CLIENT_ID,
-  reportGoogleScriptLoadError,
-  resetGoogleScriptLoadError,
-} from '@/features/auth/hooks/authHelpers'
 import { registerQueryCacheResetHandler } from '@/shared/services/sessionCleanup'
 import '@/features/auth/store/authStore'
 import '@/features/auth/store/guestTrialStore'
@@ -40,17 +34,7 @@ registerQueryCacheResetHandler(() => {
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      {GOOGLE_CLIENT_ID ? (
-        <GoogleOAuthProvider
-          clientId={GOOGLE_CLIENT_ID}
-          onScriptLoadSuccess={resetGoogleScriptLoadError}
-          onScriptLoadError={reportGoogleScriptLoadError}
-        >
-          <App />
-        </GoogleOAuthProvider>
-      ) : (
-        <App />
-      )}
+      <App />
     </QueryClientProvider>
   </StrictMode>,
 )

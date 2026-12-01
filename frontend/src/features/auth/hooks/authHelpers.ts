@@ -1,5 +1,6 @@
 import { isAxiosError } from 'axios'
 import type { User } from "@/features/user/types/user"
+import { resolveSafeRedirectPath } from '@/features/auth/utils/redirect'
 
 /**
  * Shared pure helpers for auth custom hooks (login, register, logout).
@@ -42,9 +43,21 @@ export const parseAuthError = (err: unknown): ParsedAuthError => {
 export const rateLimitMessage = (action: 'masuk' | 'pendaftaran') =>
   `Terlalu banyak percobaan ${action}. Demi keamanan, mohon tunggu 1 menit sebelum mencoba lagi.`
 
-/** Resolves the post-auth landing route based on onboarding status. */
-export const resolvePostAuthPath = (user: Pick<User, 'is_onboarded'>) =>
-  user.is_onboarded ? '/curriculum' : '/onboarding'
+/** Resolves the post-auth landing route based on onboarding status and optional safe redirect target. */
+export const resolvePostAuthPath = (
+  user: Pick<User, 'is_onboarded'>,
+  redirectTarget?: string | null
+): string => {
+  const safeRedirect = resolveSafeRedirectPath(redirectTarget, '')
+  if (!user.is_onboarded) {
+    if (safeRedirect && safeRedirect !== '/') {
+      const params = new URLSearchParams({ redirect: safeRedirect })
+      return `/onboarding?${params.toString()}`
+    }
+    return '/onboarding'
+  }
+  return safeRedirect && safeRedirect !== '/' ? safeRedirect : '/curriculum'
+}
 
 /**
  * O(1) Hash Map lookup dictionary for login error codes.
@@ -183,11 +196,12 @@ export const resolveGoogleAuthErrorMessage = (err: unknown): string => {
   if (isNetworkError) return NETWORK_ERROR_MESSAGE
   if (status === 429) return rateLimitMessage('masuk')
   if (status === 413) return PAYLOAD_TOO_LARGE_MESSAGE
-  if (status !== undefined && status >= 500) return SERVER_ERROR_MESSAGE
 
   if (code && GOOGLE_AUTH_ERROR_MAP[code]) {
     return GOOGLE_AUTH_ERROR_MAP[code]
   }
+
+  if (status !== undefined && status >= 500) return SERVER_ERROR_MESSAGE
 
   if (rawError.includes('verified')) {
     return GOOGLE_AUTH_ERROR_MAP.GOOGLE_EMAIL_NOT_VERIFIED
@@ -197,28 +211,4 @@ export const resolveGoogleAuthErrorMessage = (err: unknown): string => {
   }
 
   return 'Gagal masuk dengan Google. Silakan coba beberapa saat lagi.'
-}
-
-let googleScriptLoadFailed = false
-const googleScriptListeners = new Set<() => void>()
-
-export const reportGoogleScriptLoadError = (): void => {
-  if (googleScriptLoadFailed) return
-  googleScriptLoadFailed = true
-  googleScriptListeners.forEach((listener) => listener())
-}
-
-export const resetGoogleScriptLoadError = (): void => {
-  if (!googleScriptLoadFailed) return
-  googleScriptLoadFailed = false
-  googleScriptListeners.forEach((listener) => listener())
-}
-
-export const getGoogleScriptLoadError = (): boolean => googleScriptLoadFailed
-
-export const subscribeGoogleScriptLoadError = (listener: () => void): (() => void) => {
-  googleScriptListeners.add(listener)
-  return () => {
-    googleScriptListeners.delete(listener)
-  }
 }

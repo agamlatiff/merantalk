@@ -75,11 +75,12 @@ func (c *googleOAuthClient) resolveRedirectURL(raw string) (string, bool) {
 	if u.Path != "/login" && u.Path != "/register" {
 		return "", false
 	}
+	if len(c.allowedOrigins) == 0 {
+		return "", false
+	}
 	origin := strings.ToLower(u.Scheme + "://" + u.Host)
-	if len(c.allowedOrigins) > 0 {
-		if _, ok := c.allowedOrigins[origin]; !ok {
-			return "", false
-		}
+	if _, ok := c.allowedOrigins[origin]; !ok {
+		return "", false
 	}
 	return u.Scheme + "://" + u.Host + u.Path, true
 }

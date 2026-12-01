@@ -31,6 +31,9 @@ const persistedUserSchema = z.object({
   streak: z.number().optional().default(0),
   gems: z.number().nullable().optional(),
   last_active_at: z.string().nullable().optional(),
+  xp_booster_expires_at: z.string().nullable().optional(),
+  active_frame_id: z.string().nullable().optional(),
+  active_title_id: z.string().nullable().optional(),
 })
 
 const persistedSessionSchema = z.object({
@@ -202,6 +205,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
   setTokens: (accessToken, refreshToken) => {
     const state = get()
+    if (!state.user) return
     const sessionData: AuthSessionData = {
       user: state.user,
       accessToken,

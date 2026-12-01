@@ -1,8 +1,12 @@
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { authService } from '@/features/auth/services/authService'
 import { useAuthStore } from '@/features/auth/store/authStore'
 import { getProfileQueryKey } from '@/shared/constants/queryKeys'
+import {
+  resolveAuthRedirectTarget,
+  savePendingAuthRedirect,
+} from '@/features/auth/utils/redirect'
 import {
   resolveGoogleAuthErrorMessage,
   resolvePostAuthPath,
@@ -18,6 +22,7 @@ export interface UseGoogleAuthOptions {
  */
 export const useGoogleAuth = (options?: UseGoogleAuthOptions) => {
   const navigate = useNavigate()
+  const location = useLocation()
   const queryClient = useQueryClient()
   const setAuth = useAuthStore((state) => state.setAuth)
   const rememberMe = options?.rememberMe ?? false
@@ -36,9 +41,13 @@ export const useGoogleAuth = (options?: UseGoogleAuthOptions) => {
         return
       }
       const persist = variables.rememberMe ?? rememberMe
+      const redirectTarget = resolveAuthRedirectTarget(location.search, '')
+      if (!data.user.is_onboarded && redirectTarget) {
+        savePendingAuthRedirect(redirectTarget)
+      }
       setAuth(data.user, data.access_token, data.refresh_token, persist)
       queryClient.setQueryData(getProfileQueryKey(data.user.id), data.user)
-      navigate(resolvePostAuthPath(data.user), { replace: true })
+      navigate(resolvePostAuthPath(data.user, redirectTarget), { replace: true })
     },
     onError: (err: unknown) => {
       options?.onError?.(resolveGoogleAuthErrorMessage(err))

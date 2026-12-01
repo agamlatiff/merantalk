@@ -1,10 +1,12 @@
 package auth
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"io"
 	"net/http"
+	"strconv"
 	"strings"
 
 	"merantalk/backend/internal/shared/apperror"
@@ -12,23 +14,58 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+// Default per-operation rate limits (requests per minute) for auth endpoints.
+const (
+	DefaultLoginRateLimit     = 10
+	DefaultLoginEmailLimit    = 5
+	DefaultRegisterRateLimit  = 5
+	DefaultGoogleRateLimit    = 15
+	DefaultRefreshRateLimit   = 30
+	DefaultLogoutRateLimit    = 20
+	DefaultLogoutAllRateLimit = 20
+)
+
+// AuthRateLimiters holds per-operation rate limiter middlewares for /auth endpoints.
+// Any nil limiter is safely skipped (e.g. in unit tests).
+type AuthRateLimiters struct {
+	Login     gin.HandlerFunc
+	Register  gin.HandlerFunc
+	Google    gin.HandlerFunc
+	Refresh   gin.HandlerFunc
+	Logout    gin.HandlerFunc
+	LogoutAll gin.HandlerFunc
+}
+
 // Handler handles HTTP requests for user authentication and session management
 type Handler struct {
-	authUsecase Usecase
-	rateLimiter gin.HandlerFunc
-	helper      *Helper
+	authUsecase  Usecase
+	rateLimiters AuthRateLimiters
+	helper       *Helper
 }
 
 // NewHandler creates a new Auth Handler instance without built-in middleware wiring
 func NewHandler(authUsecase Usecase) *Handler {
-	return NewHandlerWithRateLimiter(authUsecase, nil)
+	return NewHandlerWithRateLimiters(authUsecase, AuthRateLimiters{})
 }
 
-// NewHandlerWithRateLimiter creates a new Auth Handler instance with a custom rate limiter middleware
+// NewHandlerWithRateLimiter creates a new Auth Handler instance applying a single rate limiter to all auth operations.
+// Prefer NewHandlerWithRateLimiters to isolate rate-limit buckets per operation.
 func NewHandlerWithRateLimiter(authUsecase Usecase, rateLimiter gin.HandlerFunc) *Handler {
+	return NewHandlerWithRateLimiters(authUsecase, AuthRateLimiters{
+		Login:     rateLimiter,
+		Register:  rateLimiter,
+		Google:    rateLimiter,
+		Refresh:   rateLimiter,
+		Logout:    rateLimiter,
+		LogoutAll: rateLimiter,
+	})
+}
+
+// NewHandlerWithRateLimiters creates a new Auth Handler instance with per-operation rate limiters.
+func NewHandlerWithRateLimiters(authUsecase Usecase, rateLimiters AuthRateLimiters) *Handler {
 	return &Handler{
-		authUsecase: authUsecase,
-		rateLimiter: rateLimiter,
+		authUsecase:  authUsecase,
+		rateLimiters: rateLimiters,
 	}
 }
 
@@ -88,6 +125,18 @@ func (h *Handler) Login(c *gin.Context) {
 
 	res, err := h.authUsecase.Login(c.Request.Context(), &req)
 	if err != nil {
+		var rateLimitErr *LoginRateLimitError
+		if errors.As(err, &rateLimitErr) {
+			if rateLimitErr.RetryAfter > 0 {
+				c.Header("Retry-After", strconv.Itoa(rateLimitErr.RetryAfter))
+			}
+			c.JSON(http.StatusTooManyRequests, response.ErrorResponse{
+				Success: false,
+				Error:   rateLimitErr.Error(),
+				Code:    "TOO_MANY_REQUESTS",
+			})
+			return
+		}
 		response.Error(c, err)
 		return
 	}
@@ -136,8 +185,17 @@ func (h *Handler) Logout(c *gin.Context) {
 	userID := c.GetString("userID")
 	sessionID := c.GetString("sessionID")
 
-	// If missing from Bearer claim (e.g. access token was expired), parse from optional refresh_token body
-	if (userID == "" || sessionID == "") && h.helper != nil && c.Request != nil && c.Request.Body != nil && c.Request.Body != http.NoBody {
+	if userID != "" && sessionID != "" {
+		if err := h.authUsecase.Logout(c.Request.Context(), userID, sessionID); err != nil {
+			response.Error(c, err)
+			return
+		}
+		response.Success(c, http.StatusOK, "user logged out successfully", nil)
+		return
+	}
+
+	// If missing from Bearer claim (e.g. access token was expired), validate and revoke via refresh_token hash match
+	if c.Request != nil && c.Request.Body != nil && c.Request.Body != http.NoBody {
 		var req LogoutRequest
 		if bindErr := c.ShouldBindJSON(&req); bindErr != nil && !errors.Is(bindErr, io.EOF) {
 			var maxBytesErr *http.MaxBytesError
@@ -153,27 +211,16 @@ func (h *Handler) Logout(c *gin.Context) {
 			return
 		}
 		if strings.TrimSpace(req.RefreshToken) != "" {
-			claims, parseErr := h.helper.ParseRefreshToken(strings.TrimSpace(req.RefreshToken))
-			if parseErr != nil {
-				response.Error(c, parseErr)
+			if err := h.authUsecase.LogoutWithRefreshToken(c.Request.Context(), req.RefreshToken); err != nil {
+				response.Error(c, err)
 				return
 			}
-			userID = claims.UserID
-			sessionID = claims.SessionID
+			response.Success(c, http.StatusOK, "user logged out successfully", nil)
+			return
 		}
 	}
 
-	if userID == "" || sessionID == "" {
-		response.Error(c, apperror.ErrUnauthorized)
-		return
-	}
-
-	if err := h.authUsecase.Logout(c.Request.Context(), userID, sessionID); err != nil {
-		response.Error(c, err)
-		return
-	}
-
-	response.Success(c, http.StatusOK, "user logged out successfully", nil)
+	response.Error(c, apperror.ErrUnauthorized)
 }
 
 // LogoutAll handles POST /api/v1/auth/logout-all (terminates all active device sessions for this user)
@@ -192,7 +239,68 @@ func (h *Handler) LogoutAll(c *gin.Context) {
 	response.Success(c, http.StatusOK, "all user device sessions terminated successfully", nil)
 }
 
-// RegisterRoutes registers public and protected /auth routes with rate limiting on login, register, refresh, and logout
+type accountSecurityUsecase interface {
+	ChangePassword(ctx context.Context, userID string, req *ChangePasswordRequest) error
+	LinkGoogleAccount(ctx context.Context, userID string, req *LinkGoogleRequest) error
+}
+
+// ChangePassword handles POST /api/v1/auth/change-password
+func (h *Handler) ChangePassword(c *gin.Context) {
+	userID := c.GetString("userID")
+	if userID == "" {
+		response.Error(c, apperror.ErrUnauthorized)
+		return
+	}
+	secUC, ok := h.authUsecase.(accountSecurityUsecase)
+	if !ok {
+		response.Error(c, apperror.ErrInternal)
+		return
+	}
+	var req ChangePasswordRequest
+	if !response.BindJSON(c, &req) {
+		return
+	}
+	if err := secUC.ChangePassword(c.Request.Context(), userID, &req); err != nil {
+		response.Error(c, err)
+		return
+	}
+	response.Success(c, http.StatusOK, "password updated successfully", nil)
+}
+
+// LinkGoogleAccount handles POST /api/v1/auth/link-google
+func (h *Handler) LinkGoogleAccount(c *gin.Context) {
+	userID := c.GetString("userID")
+	if userID == "" {
+		response.Error(c, apperror.ErrUnauthorized)
+		return
+	}
+	secUC, ok := h.authUsecase.(accountSecurityUsecase)
+	if !ok {
+		response.Error(c, apperror.ErrInternal)
+		return
+	}
+	var req LinkGoogleRequest
+	if !response.BindJSON(c, &req) {
+		return
+	}
+	if err := secUC.LinkGoogleAccount(c.Request.Context(), userID, &req); err != nil {
+		response.Error(c, err)
+		return
+	}
+	response.Success(c, http.StatusOK, "google account linked successfully", nil)
+}
+
+func appendNonNilHandlers(handlers ...gin.HandlerFunc) []gin.HandlerFunc {
+	out := make([]gin.HandlerFunc, 0, len(handlers))
+	for _, h := range handlers {
+		if h != nil {
+			out = append(out, h)
+		}
+	}
+	return out
+}
+
+// RegisterRoutes registers public and protected /auth routes with isolated per-operation rate limiting
 func (h *Handler) RegisterRoutes(rg *gin.RouterGroup, authMiddleware gin.HandlerFunc, optionalAuthMiddleware ...gin.HandlerFunc) {
 	if authMiddleware == nil {
 		panic("auth handler requires non-nil authMiddleware")
@@ -200,29 +308,19 @@ func (h *Handler) RegisterRoutes(rg *gin.RouterGroup, authMiddleware gin.Handler
 
 	authPublic := rg.Group("/auth")
 	{
-		if h.rateLimiter != nil {
-			authPublic.POST("/register", h.rateLimiter, h.Register)
-			authPublic.POST("/login", h.rateLimiter, h.Login)
-			authPublic.POST("/google", h.rateLimiter, h.GoogleAuth)
-			authPublic.POST("/refresh", h.rateLimiter, h.RefreshToken)
-		} else {
-			authPublic.POST("/register", h.Register)
-			authPublic.POST("/login", h.Login)
-			authPublic.POST("/google", h.GoogleAuth)
-			authPublic.POST("/refresh", h.RefreshToken)
-		}
+		authPublic.POST("/register", appendNonNilHandlers(h.rateLimiters.Register, h.Register)...)
+		authPublic.POST("/login", appendNonNilHandlers(h.rateLimiters.Login, h.Login)...)
+		authPublic.POST("/google", appendNonNilHandlers(h.rateLimiters.Google, h.GoogleAuth)...)
+		authPublic.POST("/refresh", appendNonNilHandlers(h.rateLimiters.Refresh, h.RefreshToken)...)
 
-		// Allow Logout with optional bearer auth so clients with expired access token can logout using refresh_token in body
+		// Allow Logout with optional bearer auth so clients with expired access token can logout using refresh_token in body.
+		// Mount optAuth BEFORE rateLimiters.Logout so userID is populated in context for user-scoped rate limiting.
 		var optAuth gin.HandlerFunc
 		if len(optionalAuthMiddleware) > 0 && optionalAuthMiddleware[0] != nil {
 			optAuth = optionalAuthMiddleware[0]
 		}
 		if optAuth != nil {
-			if h.rateLimiter != nil {
-				authPublic.POST("/logout", h.rateLimiter, optAuth, h.Logout)
-			} else {
-				authPublic.POST("/logout", optAuth, h.Logout)
-			}
+			authPublic.POST("/logout", appendNonNilHandlers(optAuth, h.rateLimiters.Logout, h.Logout)...)
 		}
 	}
 
@@ -230,16 +328,10 @@ func (h *Handler) RegisterRoutes(rg *gin.RouterGroup, authMiddleware gin.Handler
 	authProtected.Use(authMiddleware)
 	{
 		if len(optionalAuthMiddleware) == 0 || optionalAuthMiddleware[0] == nil {
-			if h.rateLimiter != nil {
-				authProtected.POST("/logout", h.rateLimiter, h.Logout)
-			} else {
-				authProtected.POST("/logout", h.Logout)
-			}
+			authProtected.POST("/logout", appendNonNilHandlers(h.rateLimiters.Logout, h.Logout)...)
 		}
-		if h.rateLimiter != nil {
-			authProtected.POST("/logout-all", h.rateLimiter, h.LogoutAll)
-		} else {
-			authProtected.POST("/logout-all", h.LogoutAll)
-		}
+		authProtected.POST("/logout-all", appendNonNilHandlers(h.rateLimiters.LogoutAll, h.LogoutAll)...)
+		authProtected.POST("/change-password", appendNonNilHandlers(h.rateLimiters.Login, h.ChangePassword)...)
+		authProtected.POST("/link-google", appendNonNilHandlers(h.rateLimiters.Google, h.LinkGoogleAccount)...)
 	}
 }

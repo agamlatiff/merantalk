@@ -1,5 +1,6 @@
 import type { FC } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { buildAuthPathWithRedirect } from '@/shared/utils/authRedirect'
 import {
   ArrowRight,
   CheckCircle,
@@ -32,6 +33,8 @@ export const TierUpgradeBanner: FC<TierUpgradeBannerProps> = ({
   onSelectFreeLevel,
 }) => {
   const navigate = useNavigate()
+  const location = useLocation()
+  const currentRedirectTarget = `${location.pathname}${location.search}`
   const normalized = levelCode.trim().toUpperCase()
   const isCefrTrack = /^(A1|A2|B1|B2|C1|C2)$/.test(normalized)
   const examPrefix = isCefrTrack ? 'CEFR' : 'JLPT'
@@ -93,13 +96,13 @@ export const TierUpgradeBanner: FC<TierUpgradeBannerProps> = ({
             icon={<UserPlus weight="bold" className="w-4 h-4" />}
             onClick={() => {
               triggerHaptic('tap')
-              navigate('/register')
+              navigate(buildAuthPathWithRedirect('/register', currentRedirectTarget))
             }}
           >
             Daftar Gratis Sekarang
           </Button3D>
           <Link
-            to="/login"
+            to={buildAuthPathWithRedirect('/login', currentRedirectTarget)}
             onClick={() => triggerHaptic('tap')}
             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border-2 border-slate-200 hover:border-blue-300 text-xs sm:text-sm font-brand font-black text-slate-700 hover:text-blue-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           >

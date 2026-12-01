@@ -1,7 +1,9 @@
 package middleware_test
 
 import (
+	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -202,6 +204,110 @@ func TestOptionalAuthMiddleware(t *testing.T) {
 			}
 			if body["user_id"] != tc.wantUserID {
 				t.Fatalf("expected user_id=%q, got %q", tc.wantUserID, body["user_id"])
+			}
+		})
+	}
+}
+
+type stubSessionChecker struct {
+	err error
+}
+
+func (s *stubSessionChecker) GetSession(_ context.Context, _ string, _ string) (string, error) {
+	if s.err != nil {
+		return "", s.err
+	}
+	return "active_hash", nil
+}
+
+func TestAuthMiddlewareWithSessionCheck_ExpiredVsTransientInfraError(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	secret := "test-secret-with-at-least-32-characters"
+
+	validTok := signTestToken(t, secret, auth.JWTClaims{
+		UserID:    "usr-1",
+		SessionID: "sess-1",
+		TokenType: auth.TokenTypeAccess,
+		RegisteredClaims: jwt.RegisteredClaims{
+			Issuer:    auth.TokenIssuer,
+			ExpiresAt: jwt.NewNumericDate(time.Now().Add(15 * time.Minute)),
+		},
+	})
+
+	t.Run("expired_session_returns_401", func(t *testing.T) {
+		r := gin.New()
+		r.GET("/protected", middleware.AuthMiddlewareWithSessionCheck(secret, &stubSessionChecker{err: auth.ErrTokenExpired}), func(c *gin.Context) {
+			c.Status(http.StatusOK)
+		})
+
+		req := httptest.NewRequest(http.MethodGet, "/protected", nil)
+		req.Header.Set("Authorization", "Bearer "+validTok)
+		w := httptest.NewRecorder()
+		r.ServeHTTP(w, req)
+
+		if w.Code != http.StatusUnauthorized {
+			t.Fatalf("expected 401 Unauthorized for expired session, got %d body=%s", w.Code, w.Body.String())
+		}
+		var body map[string]any
+		_ = json.Unmarshal(w.Body.Bytes(), &body)
+		if body["code"] != "UNAUTHORIZED" {
+			t.Fatalf("expected code=UNAUTHORIZED, got %v", body["code"])
+		}
+	})
+
+	t.Run("transient_redis_error_returns_503", func(t *testing.T) {
+		r := gin.New()
+		r.GET("/protected", middleware.AuthMiddlewareWithSessionCheck(secret, &stubSessionChecker{err: errors.New("redis: i/o timeout")}), func(c *gin.Context) {
+			c.Status(http.StatusOK)
+		})
+
+		req := httptest.NewRequest(http.MethodGet, "/protected", nil)
+		req.Header.Set("Authorization", "Bearer "+validTok)
+		w := httptest.NewRecorder()
+		r.ServeHTTP(w, req)
+
+		if w.Code != http.StatusServiceUnavailable {
+			t.Fatalf("expected 503 Service Unavailable for transient Redis error, got %d body=%s", w.Code, w.Body.String())
+		}
+		var body map[string]any
+		_ = json.Unmarshal(w.Body.Bytes(), &body)
+		if body["code"] != "SERVICE_UNAVAILABLE" {
+			t.Fatalf("expected code=SERVICE_UNAVAILABLE, got %v", body["code"])
+		}
+	})
+}
+
+func TestAuthMiddleware_RejectsNonHS256Algorithms(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	secret := "test-secret-with-at-least-32-characters"
+
+	r := gin.New()
+	r.GET("/protected", middleware.AuthMiddleware(secret), func(c *gin.Context) {
+		c.Status(http.StatusOK)
+	})
+
+	for _, method := range []*jwt.SigningMethodHMAC{jwt.SigningMethodHS384, jwt.SigningMethodHS512} {
+		t.Run(method.Alg(), func(t *testing.T) {
+			tok, err := jwt.NewWithClaims(method, auth.JWTClaims{
+				UserID:    "usr-1",
+				SessionID: "sess-1",
+				TokenType: auth.TokenTypeAccess,
+				RegisteredClaims: jwt.RegisteredClaims{
+					Issuer:    auth.TokenIssuer,
+					ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour)),
+				},
+			}).SignedString([]byte(secret))
+			if err != nil {
+				t.Fatalf("failed to sign %s token: %v", method.Alg(), err)
+			}
+
+			req := httptest.NewRequest(http.MethodGet, "/protected", nil)
+			req.Header.Set("Authorization", "Bearer "+tok)
+			w := httptest.NewRecorder()
+			r.ServeHTTP(w, req)
+
+			if w.Code != http.StatusUnauthorized {
+				t.Fatalf("expected 401 Unauthorized for %s token, got %d body=%s", method.Alg(), w.Code, w.Body.String())
 			}
 		})
 	}

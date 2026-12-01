@@ -61,14 +61,23 @@ export const authService = {
 
   /**
    * Terminates all active device sessions for this user on the backend.
+   * Propagates errors so callers can surface failures if remote revocation fails.
    */
   async logoutAll(): Promise<void> {
-    try {
-      await api.post('/auth/logout-all', undefined, { timeout: 3500 })
-    } catch (err: unknown) {
-      if (import.meta.env.DEV) {
-        console.warn('[authService.logoutAll] Gagal mencabut semua sesi di server:', sanitizeAxiosErrorMessage(err))
-      }
-    }
+    await api.post('/auth/logout-all', undefined, { timeout: 5000 })
+  },
+
+  /**
+   * Updates the authenticated user's password after verifying their current password.
+   */
+  async changePassword(payload: { current_password: string; new_password: string }): Promise<void> {
+    await api.post('/auth/change-password', payload)
+  },
+
+  /**
+   * Links a verified Google OAuth account to the currently authenticated user.
+   */
+  async linkGoogleAccount(payload: GoogleAuthPayload): Promise<void> {
+    await api.post('/auth/link-google', payload)
   },
 }

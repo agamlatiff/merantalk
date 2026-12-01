@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import {
   CheckCircle,
   Lightning,
@@ -8,6 +8,7 @@ import {
   UserPlus,
   X,
 } from '@phosphor-icons/react'
+import { buildAuthPathWithRedirect } from '@/features/auth/utils/redirect'
 import { AccessibleModal } from '@/shared/components/ui/AccessibleModal'
 import { Button3D } from '@/shared/components/ui/Button3D'
 import { KodiCharacter } from '@/shared/components/ui/KodiCharacter'
@@ -117,18 +118,20 @@ export const GuestLoginPromptModal = ({
   pendingXp = 0,
 }: GuestLoginPromptModalProps) => {
   const navigate = useNavigate()
+  const location = useLocation()
   const copy = PROMPT_COPY_BY_REASON[reason]
+  const currentPath = `${location.pathname}${location.search}`
 
   const handleRegister = () => {
     triggerHaptic('success')
     onClose()
-    navigate('/register?from=guest')
+    navigate(buildAuthPathWithRedirect('/register', currentPath, { from: 'guest' }))
   }
 
   const handleLogin = () => {
     triggerHaptic('tap')
     onClose()
-    navigate('/login?from=guest')
+    navigate(buildAuthPathWithRedirect('/login', currentPath, { from: 'guest' }))
   }
 
   return (

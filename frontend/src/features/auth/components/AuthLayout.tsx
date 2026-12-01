@@ -16,6 +16,7 @@ import {
   MeraPolyglotFigure,
   type MeraShowcaseMood,
 } from '@/shared/components/ui/MeraShowcaseFigures'
+import { buildAuthPathWithRedirect } from '@/features/auth/utils/redirect'
 
 export interface AuthLayoutProps {
   title: string
@@ -33,6 +34,7 @@ export interface AuthLayoutProps {
   heroDescription?: string
   mode?: 'login' | 'register'
   helperBanner?: string
+  successBanner?: string | null
   isBusy?: boolean
   busyLabel?: string | null
 }
@@ -68,17 +70,21 @@ export const AuthLayout: FC<AuthLayoutProps> = ({
   heroDescription,
   mode,
   helperBanner,
+  successBanner = null,
   isBusy = false,
   busyLabel = null,
 }) => {
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
   const shouldReduceMotion = Boolean(useReducedMotion())
   const resolvedEmotion = kodiEmotion ?? heroEmotion
   const resolvedSpeech = kodiSpeech ?? speechBubble
   const resolvedDescription = heroDescription ?? heroSubtitle
   const activeMode: 'login' | 'register' = mode ?? (pathname === '/register' ? 'register' : 'login')
   const meraMood = mapEmotionToMeraMood(resolvedEmotion)
-  const meraBadgeText = activeMode === 'register' ? '6+' : 'HI'
+  const meraBadgeText = activeMode === 'register' ? 'EN/JP' : 'HI'
+  const redirectParam = new URLSearchParams(search).get('redirect')
+  const loginTabPath = buildAuthPathWithRedirect('/login', redirectParam)
+  const registerTabPath = buildAuthPathWithRedirect('/register', redirectParam)
 
   return (
     <MotionConfig reducedMotion="user">
@@ -164,7 +170,7 @@ export const AuthLayout: FC<AuthLayoutProps> = ({
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1.5 text-[11px] font-brand font-bold text-blue-50">
               <GlobeHemisphereWest weight="fill" className="w-3.5 h-3.5 text-sky-200" />
-              <span>6 Jalur Bahasa</span>
+              <span>Jepang &amp; Inggris AS</span>
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1.5 text-[11px] font-brand font-bold text-blue-50">
               <Repeat weight="bold" className="w-3.5 h-3.5 text-emerald-300" />
@@ -239,7 +245,7 @@ export const AuthLayout: FC<AuthLayoutProps> = ({
                 }`}
               >
                 <Link
-                  to="/login"
+                  to={loginTabPath}
                   aria-disabled={isBusy || undefined}
                   tabIndex={isBusy ? -1 : undefined}
                   aria-current={activeMode === 'login' ? 'page' : undefined}
@@ -252,7 +258,7 @@ export const AuthLayout: FC<AuthLayoutProps> = ({
                   Masuk
                 </Link>
                 <Link
-                  to="/register"
+                  to={registerTabPath}
                   aria-disabled={isBusy || undefined}
                   tabIndex={isBusy ? -1 : undefined}
                   aria-current={activeMode === 'register' ? 'page' : undefined}
@@ -276,6 +282,17 @@ export const AuthLayout: FC<AuthLayoutProps> = ({
                   </p>
                 )}
               </div>
+
+              {successBanner && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="mb-3.5 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2.5 text-xs text-emerald-700 font-semibold flex items-start gap-2 leading-snug"
+                >
+                  <CheckCircle weight="fill" className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <span>{successBanner}</span>
+                </div>
+              )}
 
               {helperBanner && (
                 <div className="mb-3.5 rounded-xl bg-[#EFF6FF] border border-blue-200/80 px-3 py-2 text-[11px] sm:text-xs text-[#1E40AF] font-medium flex items-start gap-2 leading-snug">
