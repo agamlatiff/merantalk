@@ -144,7 +144,17 @@ func (u *usecase) GetExercisesByLesson(ctx context.Context, userID string, lesso
 		return nil, err
 	}
 
-	exercises, err := u.exerciseRepo.GetExercisesByLessonID(ctx, lessonID)
+	var (
+		exercises []Exercise
+		err       error
+	)
+	if rawReader, ok := u.exerciseRepo.(interface {
+		GetRawExercisesByLessonID(ctx context.Context, lessonID string) ([]Exercise, error)
+	}); ok {
+		exercises, err = rawReader.GetRawExercisesByLessonID(ctx, lessonID)
+	} else {
+		exercises, err = u.exerciseRepo.GetExercisesByLessonID(ctx, lessonID)
+	}
 	if err != nil {
 		return nil, err
 	}
@@ -255,6 +265,8 @@ func (u *usecase) SubmitAnswer(ctx context.Context, userID string, req *SubmitEx
 			due := updatedCard.NextReviewAt
 			nextDue = &due
 		}
+	} else if isCorrect && !req.SkipSRSSchedule {
+		u.invalidateCurriculumSafely(ctx, userID)
 	}
 
 	return &SubmitExerciseAnswerResponse{
@@ -512,19 +524,26 @@ func (u *usecase) verifyLevelExamAccess(ctx context.Context, userID string, leve
 		}
 		return nil, nil, err
 	}
-	if enrollment == nil || enrollment.CurrentLevel == nil || lvl.OrderIndex > enrollment.CurrentLevel.OrderIndex {
+	if enrollment == nil || enrollment.CurrentLevel == nil {
 		return nil, nil, apperror.ErrForbidden
 	}
 
 	// Enforce Free vs. Pro tier gating while allowing test-out exam attempts
-	// for any accessible proficiency level without requiring 100% prior lesson completion.
-	if isProRequiredExamLevel(lvl.Code) && u.userRepo != nil {
+	// for any accessible proficiency level permitted by the user's tier.
+	if isProRequiredExamLevel(lvl.Code) {
+		normalizedCode := strings.ToUpper(strings.TrimSpace(lvl.Code))
+		if u.userRepo == nil {
+			return nil, nil, apperror.NewForbiddenError(
+				"PRO_REQUIRED_FOR_LEVEL",
+				fmt.Sprintf("Upgrade ke Merantalk Pro untuk mengikuti ujian kesiapan level %s.", normalizedCode),
+				map[string]any{"required_tier": "pro", "level_code": normalizedCode},
+			)
+		}
 		usr, uErr := u.userRepo.GetByID(ctx, userID)
 		if uErr != nil {
 			return nil, nil, fmt.Errorf("failed to verify user subscription tier: %w", uErr)
 		}
 		if usr == nil || !usr.IsPro() {
-			normalizedCode := strings.ToUpper(strings.TrimSpace(lvl.Code))
 			return nil, nil, apperror.NewForbiddenError(
 				"PRO_REQUIRED_FOR_LEVEL",
 				fmt.Sprintf("Upgrade ke Merantalk Pro untuk mengikuti ujian kesiapan level %s.", normalizedCode),
@@ -689,10 +708,11 @@ func (u *usecase) gradeExamSubmission(
 
 func (u *usecase) resolveNextLevelTarget(
 	ctx context.Context,
+	userID string,
 	lvl *language.ProficiencyLevel,
 	enrollment *language.UserLanguageEnrollment,
 ) (enrollmentID, expectedLevelID, nextLevelID string, err error) {
-	if enrollment == nil || enrollment.CurrentLevel == nil || enrollment.CurrentLevel.ID != lvl.ID {
+	if enrollment == nil || enrollment.CurrentLevel == nil || lvl.OrderIndex < enrollment.CurrentLevel.OrderIndex {
 		return "", "", "", nil
 	}
 	levels, lvErr := u.langRepo.GetLevelsByLanguageID(ctx, lvl.LanguageID)
@@ -707,6 +727,15 @@ func (u *usecase) resolveNextLevelTarget(
 	})
 	for _, nextLvl := range levels {
 		if nextLvl.OrderIndex > lvl.OrderIndex {
+			if isProRequiredExamLevel(nextLvl.Code) {
+				if u.userRepo == nil {
+					return "", "", "", nil
+				}
+				usr, uErr := u.userRepo.GetByID(ctx, userID)
+				if uErr != nil || usr == nil || !usr.IsPro() {
+					return "", "", "", nil
+				}
+			}
 			nextExamExercises, exErr := u.exerciseRepo.GetReadinessExamExercises(ctx, nextLvl.ID)
 			if exErr != nil {
 				return "", "", "", fmt.Errorf("failed to verify readiness exam exercises for next level: %w", exErr)
@@ -714,7 +743,7 @@ func (u *usecase) resolveNextLevelTarget(
 			if len(nextExamExercises) == 0 {
 				return "", "", "", nil
 			}
-			return enrollment.ID, lvl.ID, nextLvl.ID, nil
+			return enrollment.ID, enrollment.CurrentLevel.ID, nextLvl.ID, nil
 		}
 	}
 	return "", "", "", nil
@@ -969,25 +998,31 @@ func (u *usecase) SubmitExam(ctx context.Context, userID string, req *SubmitRead
 		return nil, err
 	}
 
+	var assessedPillars []string
+	if rawPillars, ok := graded.analysisReport["assessed_pillars"].([]string); ok {
+		assessedPillars = rawPillars
+	}
+
 	now := time.Now().UTC()
 	attempt := &ReadinessExamAttempt{
-		UserID:         userID,
-		LevelID:        levelID,
-		ReadingScore:   graded.readingScore,
-		ListeningScore: graded.listeningScore,
-		WritingScore:   graded.writingScore,
-		SpeakingScore:  graded.speakingScore,
-		OverallScore:   graded.scorePercent,
-		MaxScore:       graded.maxScore,
-		ScorePercent:   graded.scorePercent,
-		IsPassed:       graded.isPassed,
-		AnalysisReport: graded.analysisReport,
-		AttemptedAt:    now,
+		UserID:          userID,
+		LevelID:         levelID,
+		ReadingScore:    graded.readingScore,
+		ListeningScore:  graded.listeningScore,
+		WritingScore:    graded.writingScore,
+		SpeakingScore:   graded.speakingScore,
+		OverallScore:    graded.scorePercent,
+		MaxScore:        graded.maxScore,
+		ScorePercent:    graded.scorePercent,
+		IsPassed:        graded.isPassed,
+		AssessedPillars: assessedPillars,
+		AnalysisReport:  graded.analysisReport,
+		AttemptedAt:     now,
 	}
 
 	var enrollmentID, expectedLevelID, nextLevelID string
 	if graded.isPassed {
-		enrollmentID, expectedLevelID, nextLevelID, err = u.resolveNextLevelTarget(ctx, lvl, enrollment)
+		enrollmentID, expectedLevelID, nextLevelID, err = u.resolveNextLevelTarget(ctx, userID, lvl, enrollment)
 		if err != nil {
 			return nil, err
 		}

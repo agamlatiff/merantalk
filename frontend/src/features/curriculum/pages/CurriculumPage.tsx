@@ -1,5 +1,18 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Certificate, CheckCircle, Crown, LockSimple, Sparkle, UserPlus, WarningCircle, X } from '@phosphor-icons/react'
+import {
+  BookOpen,
+  Certificate,
+  CheckCircle,
+  Crown,
+  LockSimple,
+  Play,
+  Sparkle,
+  Translate,
+  UserPlus,
+  WarningCircle,
+  X,
+} from '@phosphor-icons/react'
 import { AppLeftSidebar } from "@/shared/components/layout/left-sidebar/AppLeftSidebar"
 import { AppTopBar } from "@/shared/components/layout/top-bar/AppTopBar"
 import { AppRightSidebar } from "@/shared/components/layout/right-sidebar/AppRightSidebar"
@@ -100,6 +113,28 @@ const LEVEL_TRACK_SUBLABELS: Record<string, string> = {
   C2: 'Mastery · Pro',
 }
 
+const ZERO_BEGINNER_DISMISSED_STORAGE_KEY = 'merantalk_zero_beginner_card_dismissed_v1'
+
+function loadDismissedZeroBeginnerLevels(): Record<string, boolean> {
+  try {
+    const raw = window.localStorage.getItem(ZERO_BEGINNER_DISMISSED_STORAGE_KEY)
+    if (!raw) return {}
+    const parsed: unknown = JSON.parse(raw)
+    if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+      return {}
+    }
+    const result: Record<string, boolean> = {}
+    for (const [key, value] of Object.entries(parsed)) {
+      if (value === true) {
+        result[key] = true
+      }
+    }
+    return result
+  } catch {
+    return {}
+  }
+}
+
 /**
  * CurriculumPage (SSOT Master Language Learning Screen)
  * Declarative learning hub hosting the Interactive Peta Belajar Map View,
@@ -108,6 +143,37 @@ const LEVEL_TRACK_SUBLABELS: Record<string, string> = {
 export const CurriculumPage = () => {
   const { curriculum, status, modals, actions } = useCurriculumPage()
   const activeLanguage = curriculum.data?.language
+  const [dismissedZeroBeginnerLevels, setDismissedZeroBeginnerLevels] = useState<
+    Record<string, boolean>
+  >(loadDismissedZeroBeginnerLevels)
+
+  const selectedLevelCode = curriculum.selectedLevelCode
+  const isZeroBeginnerLevel = selectedLevelCode === 'N5' || selectedLevelCode === 'A1'
+  const showZeroBeginnerCard =
+    !status.isLoading &&
+    curriculum.levelAccess.allowed &&
+    isZeroBeginnerLevel &&
+    curriculum.metrics.completedLessonsCount === 0 &&
+    !dismissedZeroBeginnerLevels[selectedLevelCode]
+
+  const firstLessonNode = curriculum.data?.units?.[0]?.lessons?.[0]
+  const firstLessonRoute = firstLessonNode
+    ? `/learn/${encodeURIComponent(firstLessonNode.slug || firstLessonNode.id)}`
+    : selectedLevelCode === 'A1'
+      ? '/learn/en-a1-u1-kosakata'
+      : '/learn/n5-vokal-utama-hiragana'
+
+  const handleDismissZeroBeginnerCard = () => {
+    setDismissedZeroBeginnerLevels((prev) => {
+      const next = { ...prev, [selectedLevelCode]: true }
+      try {
+        window.localStorage.setItem(ZERO_BEGINNER_DISMISSED_STORAGE_KEY, JSON.stringify(next))
+      } catch {
+        // Ignore storage quota/privacy mode errors
+      }
+      return next
+    })
+  }
 
   return (
     <div className="min-h-screen w-full overflow-x-clip bg-[#FAFAF9] text-slate-900 font-sans flex selection:bg-blue-600/20">
@@ -355,6 +421,71 @@ export const CurriculumPage = () => {
                 </Link>
               </div>
             )}
+
+          {/* ── ZERO-BEGINNER WELCOME CARD ("BARU MULAI DARI 0?") ── */}
+          {showZeroBeginnerCard && (
+            <section
+              aria-label="Panduan baru mulai dari nol"
+              className="bg-gradient-to-r from-emerald-50/95 via-white to-sky-50/75 border-2 border-emerald-200/90 rounded-2xl p-4 sm:p-5 flex flex-col gap-3 shadow-[0_3px_0_0_#A7F3D0]"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-start gap-2.5 min-w-0">
+                  <div className="w-9 h-9 rounded-xl bg-emerald-100 border border-emerald-300/80 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                    <Sparkle weight="fill" className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0 space-y-1">
+                    <p className="font-brand font-black text-sm sm:text-base text-slate-900 leading-tight">
+                      Baru Mulai dari 0?
+                    </p>
+                    <p className="text-xs sm:text-sm font-medium text-slate-600 leading-relaxed">
+                      {selectedLevelCode === 'N5'
+                        ? 'Kenali dulu bentuk dan bunyi huruf Hiragana serta latihan menulis goresan dasar sebelum masuk ke pelajaran pertama.'
+                        : 'Mulai santai dari sapaan sehari-hari atau intip dulu panduan pola kalimat dasar biar makin percaya diri.'}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleDismissZeroBeginnerCard}
+                  aria-label="Tutup kartu panduan mulai dari nol"
+                  className="w-8 h-8 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-500 flex items-center justify-center shrink-0 cursor-pointer"
+                >
+                  <X weight="bold" className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 sm:pl-11">
+                {selectedLevelCode === 'N5' ? (
+                  <Link
+                    to="/kana"
+                    className={`${BUTTON_3D_TOKENS.base} ${BUTTON_3D_TOKENS.variants.emerald} ${BUTTON_3D_TOKENS.sizes.sm} text-xs`}
+                  >
+                    <Translate weight="bold" className="w-4 h-4 shrink-0" />
+                    <span>Buka Papan Huruf &amp; Latihan Menulis</span>
+                  </Link>
+                ) : (
+                  <>
+                    <Button3D
+                      variant="emerald"
+                      size="sm"
+                      onClick={() => actions.handleStartLesson(firstLessonRoute)}
+                      className="text-xs"
+                    >
+                      <Play weight="fill" className="w-4 h-4 shrink-0" />
+                      <span>Mulai Pelajaran Pertama</span>
+                    </Button3D>
+                    <Link
+                      to="/grammar"
+                      className={`${BUTTON_3D_TOKENS.base} ${BUTTON_3D_TOKENS.variants.blue} ${BUTTON_3D_TOKENS.sizes.sm} text-xs`}
+                    >
+                      <BookOpen weight="bold" className="w-4 h-4 shrink-0" />
+                      <span>Lihat Panduan Dasar</span>
+                    </Link>
+                  </>
+                )}
+              </div>
+            </section>
+          )}
 
           {/* ── PETA BELAJAR OR TIER GATE ── */}
           {!curriculum.levelAccess.allowed && curriculum.levelAccess.reason !== 'ok' ? (

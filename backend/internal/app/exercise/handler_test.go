@@ -424,9 +424,9 @@ func TestHTTP_GetExamQuestions_ForbiddenAndConflict(t *testing.T) {
 	lvlN4ID := "55555555-5555-5555-5555-555555555555"
 
 	lvlN5 := &language.ProficiencyLevel{ID: lvlN5ID, LanguageID: langID, Code: "N5", OrderIndex: 1}
-	lvlN4 := &language.ProficiencyLevel{ID: lvlN4ID, LanguageID: langID, Code: "N4", OrderIndex: 2}
+	lvlN2 := &language.ProficiencyLevel{ID: lvlN4ID, LanguageID: langID, Code: "N2", OrderIndex: 4}
 	langRepo.Levels[lvlN5ID] = lvlN5
-	langRepo.Levels[lvlN4ID] = lvlN4
+	langRepo.Levels[lvlN4ID] = lvlN2
 	langRepo.Enrollments["enr-1"] = &language.UserLanguageEnrollment{
 		ID:             "enr-1",
 		UserID:         "usr-123",
@@ -436,7 +436,7 @@ func TestHTTP_GetExamQuestions_ForbiddenAndConflict(t *testing.T) {
 		CurrentLevel:   lvlN5,
 	}
 	exerciseRepo.ReadinessExamExercises[lvlN5ID] = []exercise.Exercise{{ID: "q-n5", SkillPillar: "reading"}}
-	exerciseRepo.ReadinessExamExercises[lvlN4ID] = []exercise.Exercise{{ID: "q-n4", SkillPillar: "reading"}}
+	exerciseRepo.ReadinessExamExercises[lvlN4ID] = []exercise.Exercise{{ID: "q-n2", SkillPillar: "reading"}}
 
 	uc := exercise.NewUsecaseWithAccessChecker(exerciseRepo, srsRepo, examRepo, langRepo, userRepo, exercise.NewMockLessonAccessChecker(true))
 	h := exercise.NewHandler(uc, uc, uc)
@@ -448,12 +448,12 @@ func TestHTTP_GetExamQuestions_ForbiddenAndConflict(t *testing.T) {
 		c.Next()
 	})
 
-	// Locked higher level (N4 while enrolled at N5) -> 403 Forbidden
+	// Pro level (N2 for Free user) -> 403 Forbidden (PRO_REQUIRED_FOR_LEVEL)
 	reqForbidden, _ := http.NewRequest(http.MethodGet, "/api/v1/exams/questions/"+lvlN4ID, nil)
 	wForbidden := httptest.NewRecorder()
 	r.ServeHTTP(wForbidden, reqForbidden)
 	if wForbidden.Code != http.StatusForbidden {
-		t.Fatalf("expected 403 Forbidden for locked level exam questions, got: %d, body: %s", wForbidden.Code, wForbidden.Body.String())
+		t.Fatalf("expected 403 Forbidden for Pro level exam questions, got: %d, body: %s", wForbidden.Code, wForbidden.Body.String())
 	}
 
 	// Already passed current level (N5) -> 409 Conflict

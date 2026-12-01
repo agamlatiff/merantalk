@@ -93,8 +93,9 @@ export const useLessonCompletePage = () => {
   const currentLevel =
     completionResult?.gamification?.current_level ?? user?.current_level ?? 1
   const accuracyPercent =
-    completionResult?.progress?.score ??
+    completionResult?.session_score ??
     state?.accuracyPercent ??
+    completionResult?.progress?.score ??
     guestFallback?.accuracyPercent ??
     lesson?.score ??
     0

@@ -4,6 +4,32 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
   'en-a1-u1-kosakata': {
     headline: 'Selamat Datang! Kenali Sapaan Ramah Khas Amerika',
     subtitle: 'Di kampus dan kantor AS, orang menyapa dengan hangat namun ringkas. Pelajari ungkapan pembuka paling alami sebelum mulai latihan interaktif pertamamu!',
+    zeroBeginnerGuide: {
+      title: 'Baru Belajar Bahasa Inggris dari 0? Pahami 3 Hal Ini Dulu',
+      cards: [
+        {
+          badge: 'Dasar 1',
+          heading: 'Bunyi & Kontraksi Alami',
+          description:
+            'Dalam percakapan sehari-hari di AS, dua kata sering digabung singkat agar terdengar alami.',
+          example: 'I am → I\'m • You are → You\'re',
+        },
+        {
+          badge: 'Dasar 2',
+          heading: 'Pola Kalimat Dasar',
+          description:
+            'Selalu gunakan Subjek + Kata Kerja, dan jangan lupa am/is/are untuk kata sifat atau profesi.',
+          example: 'I work • She lives • I am a student',
+        },
+        {
+          badge: 'Dasar 3',
+          heading: 'Fokus Dengar & Tiru',
+          description:
+            'Klik tombol audio 0.6x Pelan kapan saja jika penutur terdengar cepat, lalu tirukan pelan-pelan.',
+          example: 'Putar Normal → 0.6x Pelan → Tirukan lantang',
+        },
+      ],
+    },
     items: [
       {
         symbol: 'Hi, I\'m...',

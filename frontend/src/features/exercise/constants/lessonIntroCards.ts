@@ -38,6 +38,18 @@ export interface LessonIntroGrammarSummary {
   examples?: GrammarExample[]
 }
 
+export interface ZeroBeginnerGuideCard {
+  badge: string
+  heading: string
+  description: string
+  example: string
+}
+
+export interface ZeroBeginnerGuide {
+  title: string
+  cards: ZeroBeginnerGuideCard[]
+}
+
 export interface LessonIntroDeck {
   headline: string
   subtitle: string
@@ -45,6 +57,7 @@ export interface LessonIntroDeck {
   items: LessonIntroItem[]
   grammarSummary?: LessonIntroGrammarSummary
   contrastiveTip?: string
+  zeroBeginnerGuide?: ZeroBeginnerGuide
 }
 
 const LESSON_INTRO_DECKS: Record<string, LessonIntroDeck> = {
@@ -53,6 +66,32 @@ const LESSON_INTRO_DECKS: Record<string, LessonIntroDeck> = {
     subtitle:
       'Semua kata dalam bahasa Jepang berawal dari 5 bunyi dasar ini. Dengarkan suaranya dan perhatikan bentuk tiap huruf sebelum mulai latihan.',
     kanaLinkScript: 'hiragana',
+    zeroBeginnerGuide: {
+      title: 'Baru Belajar Bahasa Jepang dari 0? Pahami 3 Hal Ini Dulu',
+      cards: [
+        {
+          badge: 'Dasar 1',
+          heading: '3 Tulisan Jepang',
+          description:
+            'Hiragana untuk kata asli & tata bahasa, Katakana untuk kata serapan asing, dan Kanji untuk makna inti.',
+          example: 'Hiragana: ありがとう • Katakana: コーヒー • Kanji: 日本',
+        },
+        {
+          badge: 'Dasar 2',
+          heading: '3 Aturan Menulis Goresan',
+          description:
+            'Selalu mulai dari atas ke bawah, kiri ke kanan, dan tarik garis mendatar dulu baru garis tegak.',
+          example: 'Atas → Bawah • Kiri → Kanan • Mendatar → Tegak',
+        },
+        {
+          badge: 'Dasar 3',
+          heading: '5 Bunyi Vokal Tetap',
+          description:
+            'Bunyi a, i, u, e, o selalu dibaca persis seperti bahasa Indonesia dan tidak berubah-ubah.',
+          example: 'あ (a) • い (i) • う (u) • え (e) • お (o)',
+        },
+      ],
+    },
     items: [
       {
         symbol: 'あ',
@@ -400,6 +439,16 @@ export const buildInterleavedStudyBatches = (
 
   const placed: Array<{ triggerExerciseIndex: number; items: LessonIntroItem[] }> = []
 
+  const mergeIntoEligibleBatch = (item: LessonIntroItem, firstIdx: number) => {
+    for (let j = placed.length - 1; j >= 0; j--) {
+      if (placed[j].triggerExerciseIndex <= firstIdx) {
+        placed[j].items.push(item)
+        return
+      }
+    }
+    placed[0].items.push(item)
+  }
+
   for (let b = 0; b < rawChunks.length; b++) {
     const chunk = rawChunks[b]
     if (b === 0) {
@@ -409,7 +458,25 @@ export const buildInterleavedStudyBatches = (
 
     const prevTrigger = placed[placed.length - 1].triggerExerciseIndex
     const idealSlot = Math.round((b * totalExercises) / rawChunks.length)
-    const explicitIndices = chunk
+
+    // Anti-skip invariant: every item with firstExerciseIndex = k MUST appear in a batch
+    // with triggerExerciseIndex <= k. Merge any item with firstExerciseIndex <= prevTrigger
+    // into an eligible preceding batch instead of deferring it past its first exercise.
+    const remaining: LessonIntroItem[] = []
+    for (const item of chunk) {
+      const idx = item.firstExerciseIndex
+      if (typeof idx === 'number' && idx >= 0 && idx <= prevTrigger) {
+        mergeIntoEligibleBatch(item, idx)
+      } else {
+        remaining.push(item)
+      }
+    }
+
+    if (remaining.length === 0) {
+      continue
+    }
+
+    const explicitIndices = remaining
       .map((item) => item.firstExerciseIndex)
       .filter((idx): idx is number => typeof idx === 'number' && idx >= 0 && idx < totalExercises)
     const earliestExplicit =
@@ -419,9 +486,9 @@ export const buildInterleavedStudyBatches = (
     const candidateSlot = Math.max(prevTrigger + 1, desiredSlot)
 
     if (candidateSlot < totalExercises) {
-      placed.push({ triggerExerciseIndex: candidateSlot, items: [...chunk] })
+      placed.push({ triggerExerciseIndex: candidateSlot, items: remaining })
     } else {
-      placed[placed.length - 1].items.push(...chunk)
+      placed[placed.length - 1].items.push(...remaining)
     }
   }
 
@@ -523,6 +590,13 @@ export const buildClientFallbackHint = (
   }
 }
 
+const JAPANESE_ONLY_PATTERN = /^[\u3040-\u30ff\u4e00-\u9faf]+$/
+
+/**
+ * Returns all lesson slugs that have a curated static intro deck.
+ */
+export const getStaticLessonIntroSlugs = (): string[] => Object.keys(LESSON_INTRO_DECKS)
+
 /**
  * Returns a Learn-Before-Quiz intro deck for foundational beginner lessons (matched by slug),
  * or null if the lesson proceeds straight to interactive exercises.
@@ -559,15 +633,62 @@ export const buildDynamicLessonIntroDeck = (
 
   if (staticDeck) {
     const serverIndexBySymbol = new Map<string, number>()
+    const normalizedStudyItems: Array<{ key: string; firstExerciseIndex: number }> = []
     for (const st of lesson.study_items ?? []) {
-      serverIndexBySymbol.set(normalizeStudySymbolKey(st.symbol), st.first_exercise_index)
+      const normalized = normalizeStudySymbolKey(st.symbol)
+      if (!normalized) continue
+      normalizedStudyItems.push({
+        key: normalized,
+        firstExerciseIndex: st.first_exercise_index,
+      })
+      const existing = serverIndexBySymbol.get(normalized)
+      if (existing === undefined || st.first_exercise_index < existing) {
+        serverIndexBySymbol.set(normalized, st.first_exercise_index)
+      }
     }
-    const enrichedItems = staticDeck.items.map((item) => ({
-      ...item,
-      firstExerciseIndex:
-        item.firstExerciseIndex ??
-        serverIndexBySymbol.get(normalizeStudySymbolKey(item.symbol)),
-    }))
+
+    const enrichedItems = staticDeck.items
+      .map((item, originalIndex) => {
+        const key = normalizeStudySymbolKey(item.symbol)
+        let matchedIndex = key ? serverIndexBySymbol.get(key) : undefined
+
+        // If an earlier exercise tests combined Japanese material (e.g. あいうえお at idx=0),
+        // ensure every constituent kana/kanji card inherits that earliest exercise index.
+        if (key && JAPANESE_ONLY_PATTERN.test(key)) {
+          for (const st of normalizedStudyItems) {
+            if (st.key.length > key.length && st.key.includes(key)) {
+              if (matchedIndex === undefined || st.firstExerciseIndex < matchedIndex) {
+                matchedIndex = st.firstExerciseIndex
+              }
+            }
+          }
+        }
+
+        const resolvedIndex =
+          typeof matchedIndex === 'number' ? matchedIndex : item.firstExerciseIndex
+
+        return {
+          item: {
+            ...item,
+            firstExerciseIndex: resolvedIndex,
+          },
+          originalIndex,
+        }
+      })
+      .sort((a, b) => {
+        const aIdx =
+          typeof a.item.firstExerciseIndex === 'number'
+            ? a.item.firstExerciseIndex
+            : Number.POSITIVE_INFINITY
+        const bIdx =
+          typeof b.item.firstExerciseIndex === 'number'
+            ? b.item.firstExerciseIndex
+            : Number.POSITIVE_INFINITY
+        if (aIdx !== bIdx) return aIdx - bIdx
+        return a.originalIndex - b.originalIndex
+      })
+      .map(({ item }) => item)
+
     return {
       ...staticDeck,
       items: enrichedItems,
@@ -575,7 +696,7 @@ export const buildDynamicLessonIntroDeck = (
       contrastiveTip:
         staticDeck.contrastiveTip ??
         (isEnglishLesson
-          ? 'Perhatikan perubahan waktu kata kerja (tense), kolokasi preposisi, dan intonasi kata kunci sebelum menjawab.'
+          ? 'Perhatikan perubahan waktu kata kerja (tense), pasangan kata yang lazim, dan intonasi kata kunci sebelum menjawab.'
           : 'Perhatikan bentuk huruf kembar & fungsi partikel sebelum memilih jawaban di kuis.'),
     }
   }
@@ -588,7 +709,7 @@ export const buildDynamicLessonIntroDeck = (
   return {
     headline: `Pahami Materi Dulu: ${lesson.short_title || lesson.title}`,
     subtitle: isEnglishLesson
-      ? 'Pelajari kosakata kunci, pelafalan IPA Amerika, rumus kalimat, dan jebakan umum sebelum masuk ke kuis interaktif.'
+      ? 'Pelajari kosakata kunci, pengucapan alami Amerika, rumus kalimat, dan jebakan umum sebelum masuk ke kuis interaktif.'
       : 'Pelajari aksara, kosakata kunci, rumus pola kalimat, dan jebakan umum sebelum masuk ke sesi kuis interaktif.',
     kanaLinkScript: detectScriptHint(lesson),
     items,

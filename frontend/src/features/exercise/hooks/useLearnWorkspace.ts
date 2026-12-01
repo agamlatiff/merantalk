@@ -635,6 +635,10 @@ export const useLearnWorkspace = (id?: string) => {
     isError: lessonQuery.isError,
     isRetryingLesson: lessonQuery.isError && lessonQuery.isFetching,
     isGuest,
+    lessonErrorCode:
+      lessonQuery.isError && isAxiosError<ApiResponse<unknown>>(lessonQuery.error)
+        ? (lessonQuery.error.response?.data?.code ?? null)
+        : null,
     isLessonLockedError: Boolean(
       lessonQuery.isError &&
         isAxiosError<ApiResponse<unknown>>(lessonQuery.error) &&

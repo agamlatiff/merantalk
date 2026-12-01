@@ -42,29 +42,73 @@ type grammarCheckUsecase interface {
 	SubmitGrammarCheck(ctx context.Context, userID string, grammarPointIDOrCode string, req *SubmitGrammarCheckRequest) (*SubmitGrammarCheckResponse, error)
 }
 
+const (
+	DefaultCurriculumCompleteLimit   = 30
+	DefaultCurriculumCompleteMessage = "terlalu banyak percobaan penyelesaian lesson, silakan tunggu sebentar"
+	DefaultGrammarCheckLimit         = 60
+	DefaultGrammarCheckMessage       = "terlalu banyak percobaan kuis tata bahasa, silakan tunggu sebentar"
+	DefaultKanaPracticeLimit         = 60
+	DefaultKanaPracticeMessage       = "terlalu banyak percobaan latihan kana, silakan tunggu sebentar"
+)
+
+// CurriculumRateLimiters groups independent rate-limiter middlewares for curriculum mutation endpoints.
+type CurriculumRateLimiters struct {
+	Complete     gin.HandlerFunc
+	GrammarCheck gin.HandlerFunc
+	KanaPractice gin.HandlerFunc
+}
+
 // Handler handles HTTP requests for curriculum navigation and lesson completion
 type Handler struct {
-	curriculumUsecase   Usecase
-	completeRateLimiter gin.HandlerFunc
+	curriculumUsecase       Usecase
+	completeRateLimiter     gin.HandlerFunc
+	grammarCheckRateLimiter gin.HandlerFunc
+	kanaPracticeRateLimiter gin.HandlerFunc
 }
 
 // NewHandler creates a new Curriculum Handler instance
 func NewHandler(curriculumUsecase Usecase) *Handler {
-	return NewHandlerWithRateLimiter(curriculumUsecase, nil)
+	return NewHandlerWithRateLimiters(curriculumUsecase, CurriculumRateLimiters{})
 }
 
 // NewHandlerWithRateLimiter creates a new Curriculum Handler instance with a custom lesson-completion rate limiter
 func NewHandlerWithRateLimiter(curriculumUsecase Usecase, completeRateLimiter gin.HandlerFunc) *Handler {
+	return NewHandlerWithRateLimiters(curriculumUsecase, CurriculumRateLimiters{
+		Complete: completeRateLimiter,
+	})
+}
+
+// NewHandlerWithRateLimiters creates a new Curriculum Handler instance with independent per-endpoint rate limiters.
+func NewHandlerWithRateLimiters(curriculumUsecase Usecase, limiters CurriculumRateLimiters) *Handler {
+	completeRateLimiter := limiters.Complete
 	if completeRateLimiter == nil {
 		completeRateLimiter = middleware.UserOrIPRateLimitMiddleware(
-			30,
+			DefaultCurriculumCompleteLimit,
 			time.Minute,
-			"terlalu banyak percobaan penyelesaian lesson, silakan tunggu sebentar",
+			DefaultCurriculumCompleteMessage,
+		)
+	}
+	grammarCheckRateLimiter := limiters.GrammarCheck
+	if grammarCheckRateLimiter == nil {
+		grammarCheckRateLimiter = middleware.UserOrIPRateLimitMiddleware(
+			DefaultGrammarCheckLimit,
+			time.Minute,
+			DefaultGrammarCheckMessage,
+		)
+	}
+	kanaPracticeRateLimiter := limiters.KanaPractice
+	if kanaPracticeRateLimiter == nil {
+		kanaPracticeRateLimiter = middleware.UserOrIPRateLimitMiddleware(
+			DefaultKanaPracticeLimit,
+			time.Minute,
+			DefaultKanaPracticeMessage,
 		)
 	}
 	return &Handler{
-		curriculumUsecase:   curriculumUsecase,
-		completeRateLimiter: completeRateLimiter,
+		curriculumUsecase:       curriculumUsecase,
+		completeRateLimiter:     completeRateLimiter,
+		grammarCheckRateLimiter: grammarCheckRateLimiter,
+		kanaPracticeRateLimiter: kanaPracticeRateLimiter,
 	}
 }
 
@@ -303,9 +347,25 @@ func (h *Handler) RegisterRoutes(rg *gin.RouterGroup, authMiddleware gin.Handler
 	completeRateLimiter := h.completeRateLimiter
 	if completeRateLimiter == nil {
 		completeRateLimiter = middleware.UserOrIPRateLimitMiddleware(
-			30,
+			DefaultCurriculumCompleteLimit,
 			time.Minute,
-			"terlalu banyak percobaan penyelesaian lesson, silakan tunggu sebentar",
+			DefaultCurriculumCompleteMessage,
+		)
+	}
+	grammarCheckRateLimiter := h.grammarCheckRateLimiter
+	if grammarCheckRateLimiter == nil {
+		grammarCheckRateLimiter = middleware.UserOrIPRateLimitMiddleware(
+			DefaultGrammarCheckLimit,
+			time.Minute,
+			DefaultGrammarCheckMessage,
+		)
+	}
+	kanaPracticeRateLimiter := h.kanaPracticeRateLimiter
+	if kanaPracticeRateLimiter == nil {
+		kanaPracticeRateLimiter = middleware.UserOrIPRateLimitMiddleware(
+			DefaultKanaPracticeLimit,
+			time.Minute,
+			DefaultKanaPracticeMessage,
 		)
 	}
 
@@ -327,8 +387,8 @@ func (h *Handler) RegisterRoutes(rg *gin.RouterGroup, authMiddleware gin.Handler
 	curriculumProtected.Use(authMiddleware)
 	{
 		curriculumProtected.POST("/lessons/:id/complete", completeRateLimiter, h.CompleteLesson)
-		curriculumProtected.POST("/grammar-points/:id/check", completeRateLimiter, h.SubmitGrammarCheck)
-		curriculumProtected.POST("/kana/practice", completeRateLimiter, h.SubmitKanaPractice)
+		curriculumProtected.POST("/grammar-points/:id/check", grammarCheckRateLimiter, h.SubmitGrammarCheck)
+		curriculumProtected.POST("/kana/practice", kanaPracticeRateLimiter, h.SubmitKanaPractice)
 	}
 }
 

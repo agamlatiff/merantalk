@@ -401,12 +401,17 @@ func TestGetExamQuestions_SanitizesAndChecksLevelAccess(t *testing.T) {
 	eRepo.ReadinessExamExercises["lvl-n4"] = []exercise.Exercise{
 		{ID: "q-n4", SkillPillar: "reading", CorrectAnswer: "B"},
 	}
+	eRepo.ReadinessExamExercises["lvl-n2"] = []exercise.Exercise{
+		{ID: "q-n2", SkillPillar: "reading", CorrectAnswer: "C"},
+	}
 
 	langRepo := language.NewMockRepository()
 	lvlN5 := &language.ProficiencyLevel{ID: "lvl-n5", LanguageID: "lang-ja", Code: "N5", OrderIndex: 1}
 	lvlN4 := &language.ProficiencyLevel{ID: "lvl-n4", LanguageID: "lang-ja", Code: "N4", OrderIndex: 2}
+	lvlN2 := &language.ProficiencyLevel{ID: "lvl-n2", LanguageID: "lang-ja", Code: "N2", OrderIndex: 4}
 	langRepo.Levels["lvl-n5"] = lvlN5
 	langRepo.Levels["lvl-n4"] = lvlN4
+	langRepo.Levels["lvl-n2"] = lvlN2
 	langRepo.Enrollments["enr-1"] = &language.UserLanguageEnrollment{
 		ID:             "enr-1",
 		UserID:         "user-1",
@@ -418,9 +423,14 @@ func TestGetExamQuestions_SanitizesAndChecksLevelAccess(t *testing.T) {
 
 	uc := exercise.NewUsecase(eRepo, exercise.NewMockSRSRepository(), exercise.NewMockReadinessExamRepository(), langRepo, user.NewMockRepository())
 
-	// Locked higher level (N4 while enrolled at N5) must return Forbidden
-	if _, err := uc.GetExamQuestions(context.Background(), "user-1", "lvl-n4"); !errors.Is(err, apperror.ErrForbidden) {
-		t.Fatalf("expected ErrForbidden for locked level exam, got %v", err)
+	// Pro level (N2 for Free user) must return Forbidden (PRO_REQUIRED_FOR_LEVEL)
+	if _, err := uc.GetExamQuestions(context.Background(), "user-1", "lvl-n2"); !errors.Is(err, apperror.ErrForbidden) {
+		t.Fatalf("expected ErrForbidden for Pro level exam, got %v", err)
+	}
+
+	// Free tier test-out on N4 while enrolled at N5 must succeed
+	if _, err := uc.GetExamQuestions(context.Background(), "user-1", "lvl-n4"); err != nil {
+		t.Fatalf("expected N4 test-out exam questions to succeed for enrolled user, got %v", err)
 	}
 
 	// Enrolled N5 succeeds with sanitized answers

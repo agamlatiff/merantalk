@@ -459,7 +459,8 @@ const targetCurriculumLessonCTESQL = `
 			u.order_index AS unit_order,
 			l.order_index AS lesson_order,
 			pl.language_id,
-			pl.order_index AS level_order
+			pl.order_index AS level_order,
+			pl.code AS level_code
 		FROM lessons l
 		JOIN units u ON l.unit_id = u.id
 		JOIN proficiency_levels pl ON u.level_id = pl.id
@@ -482,22 +483,25 @@ const curriculumUnlockPredicateSQL = `
 				  AND u_pro.subscription_tier = 'pro'
 				  AND (u_pro.subscription_expires_at IS NULL OR u_pro.subscription_expires_at > NOW())
 			)
-			OR NOT EXISTS (
-				SELECT 1
-				FROM lessons prev_l
-				JOIN units prev_u ON prev_l.unit_id = prev_u.id
-				LEFT JOIN user_lesson_progress prev_ulp
-				  ON prev_l.id = prev_ulp.lesson_id AND prev_ulp.user_id = $2::uuid
-				WHERE prev_u.level_id = tl.level_id
-				  AND prev_u.unit_type = 'curriculum'
-				  AND COALESCE(prev_ulp.is_completed, false) = false
-				  AND (
-					(prev_u.order_index, prev_u.id) < (tl.unit_order, tl.unit_id)
-					OR (
-						prev_u.id = tl.unit_id
-						AND (prev_l.order_index, prev_l.id) < (tl.lesson_order, tl.id)
-					)
-				  )
+			OR (
+				UPPER(TRIM(COALESCE(tl.level_code, ''))) NOT IN ('N2', 'N1', 'B2', 'C1', 'C2', 'HSK4', 'HSK5', 'HSK6', 'TOPIK4', 'TOPIK5', 'TOPIK6')
+				AND NOT EXISTS (
+					SELECT 1
+					FROM lessons prev_l
+					JOIN units prev_u ON prev_l.unit_id = prev_u.id
+					LEFT JOIN user_lesson_progress prev_ulp
+					  ON prev_l.id = prev_ulp.lesson_id AND prev_ulp.user_id = $2::uuid
+					WHERE prev_u.level_id = tl.level_id
+					  AND prev_u.unit_type = 'curriculum'
+					  AND COALESCE(prev_ulp.is_completed, false) = false
+					  AND (
+						(prev_u.order_index, prev_u.id) < (tl.unit_order, tl.unit_id)
+						OR (
+							prev_u.id = tl.unit_id
+							AND (prev_l.order_index, prev_l.id) < (tl.lesson_order, tl.id)
+						)
+					  )
+				)
 			)
 		  )
 	)
@@ -524,34 +528,44 @@ const guestTrialLessonPredicateSQL = `
 `
 
 // IsLessonUnlocked verifies whether a learner has sequentially unlocked a target lesson node
-// and enforces that the lesson belongs to a proficiency level <= the user's enrolled level in that language.
+// and enforces that the lesson belongs to a proficiency level permitted by the user's tier.
 // For unauthenticated guests (userID == ""), only Unit 1 of the lowest proficiency level in an active language is unlocked.
 func (r *PostgresRepository) IsLessonUnlocked(ctx context.Context, userID string, lessonID string) (bool, error) {
 	if err := apperror.ValidateEntityUUID(lessonID); err != nil {
 		return false, err
 	}
-	var (
-		query string
-		args  []any
-	)
 	if userID == "" {
-		query = targetCurriculumLessonCTESQL + `
+		query := targetCurriculumLessonCTESQL + `
 			SELECT COALESCE((SELECT ` + guestTrialLessonPredicateSQL + ` FROM target_lesson tl), false) AS is_unlocked
 		`
-		args = []any{lessonID}
-	} else {
-		if err := apperror.ValidateUserUUID(userID); err != nil {
-			return false, err
+		var isUnlocked bool
+		if err := r.db.Pool.QueryRow(ctx, query, lessonID).Scan(&isUnlocked); err != nil {
+			return false, fmt.Errorf("failed to verify lesson unlock invariant: %w", err)
 		}
-		query = targetCurriculumLessonCTESQL + `
-			SELECT COALESCE((SELECT ` + curriculumUnlockPredicateSQL + ` FROM target_lesson tl), false) AS is_unlocked
-		`
-		args = []any{lessonID, userID}
+		return isUnlocked, nil
 	}
-	var isUnlocked bool
-	err := r.db.Pool.QueryRow(ctx, query, args...).Scan(&isUnlocked)
-	if err != nil {
+	if err := apperror.ValidateUserUUID(userID); err != nil {
+		return false, err
+	}
+	query := targetCurriculumLessonCTESQL + `
+		SELECT
+			COALESCE((SELECT ` + curriculumUnlockPredicateSQL + ` FROM target_lesson tl), false) AS is_unlocked,
+			COALESCE((SELECT tl.level_code FROM target_lesson tl), '') AS level_code,
+			EXISTS (
+				SELECT 1
+				FROM users u_pro
+				WHERE u_pro.id = $2::uuid
+				  AND u_pro.subscription_tier = 'pro'
+				  AND (u_pro.subscription_expires_at IS NULL OR u_pro.subscription_expires_at > NOW())
+			) AS is_pro
+	`
+	var isUnlocked, isPro bool
+	var levelCode string
+	if err := r.db.Pool.QueryRow(ctx, query, lessonID, userID).Scan(&isUnlocked, &levelCode, &isPro); err != nil {
 		return false, fmt.Errorf("failed to verify lesson unlock invariant: %w", err)
+	}
+	if !isUnlocked && requiredTierForLevel(levelCode) == "pro" && !isPro {
+		return false, newProRequiredForLevelError(levelCode)
 	}
 	return isUnlocked, nil
 }
@@ -664,26 +678,39 @@ func (r *PostgresRepository) RecordLessonCompletionTx(ctx context.Context, paylo
 	dbNow = dbNow.UTC()
 	payload.LastActiveAt = dbNow
 
-	// 1c. Verify curriculum eligibility, active enrollment progression, and sequential prerequisite inside TX before mutating state
-	var canonicalLessonID, lessonUnitID, lessonLevelID string
+	// 1c. Verify curriculum eligibility, active enrollment progression, Pro tier access, and sequential prerequisite inside TX before mutating state
+	var canonicalLessonID, lessonUnitID, lessonLevelID, lessonLevelCode string
 	var lessonXPReward int
-	var isEligible bool
+	var isEligible, isProUser bool
 	eligibilityQuery := targetCurriculumLessonCTESQL + `
 		SELECT
 			tl.id::text,
 			tl.unit_id::text,
 			tl.level_id::text,
+			COALESCE(tl.level_code, ''),
 			tl.xp_reward,
-			` + curriculumUnlockPredicateSQL + `
+			` + curriculumUnlockPredicateSQL + `,
+			EXISTS (
+				SELECT 1
+				FROM users u_pro
+				WHERE u_pro.id = $2::uuid
+				  AND u_pro.subscription_tier = 'pro'
+				  AND (u_pro.subscription_expires_at IS NULL OR u_pro.subscription_expires_at > NOW())
+			)
 		FROM target_lesson tl
 	`
-	if err = tx.QueryRow(ctx, eligibilityQuery, payload.Progress.LessonID, payload.Progress.UserID).Scan(&canonicalLessonID, &lessonUnitID, &lessonLevelID, &lessonXPReward, &isEligible); err != nil {
+	if err = tx.QueryRow(ctx, eligibilityQuery, payload.Progress.LessonID, payload.Progress.UserID).Scan(
+		&canonicalLessonID, &lessonUnitID, &lessonLevelID, &lessonLevelCode, &lessonXPReward, &isEligible, &isProUser,
+	); err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return ErrLessonNotFound
 		}
 		return fmt.Errorf("failed to verify lesson eligibility in tx: %w", err)
 	}
 	if !isEligible {
+		if requiredTierForLevel(lessonLevelCode) == "pro" && !isProUser {
+			return newProRequiredForLevelError(lessonLevelCode)
+		}
 		return ErrLessonLocked
 	}
 	payload.Progress.LessonID = canonicalLessonID
@@ -823,7 +850,7 @@ func (r *PostgresRepository) RecordLessonCompletionTx(ctx context.Context, paylo
 		}
 	}
 
-	newStreak, _, freezesUsed := progression.EvaluateDailyStreakWithFreeze(
+	newStreak, _, freezesUsed, streakBroken := progression.EvaluateDailyStreakDetailed(
 		lockedLastActiveAt, lockedStreak, availableFreezes, payload.LastActiveAt,
 	)
 	if freezesUsed > 0 {
@@ -843,6 +870,8 @@ func (r *PostgresRepository) RecordLessonCompletionTx(ctx context.Context, paylo
 		SET xp = xp + $2,
 			current_level = $3,
 			streak = $4,
+			previous_streak = CASE WHEN $6 THEN $7 ELSE previous_streak END,
+			streak_broken_at = CASE WHEN $6 THEN NOW() ELSE streak_broken_at END,
 			last_active_at = $5,
 			updated_at = NOW()
 		WHERE user_id = $1::uuid
@@ -850,7 +879,7 @@ func (r *PostgresRepository) RecordLessonCompletionTx(ctx context.Context, paylo
 	`
 	err = tx.QueryRow(
 		ctx, updateGamificationQuery,
-		payload.Progress.UserID, payload.XPEarned, newLevel, newStreak, payload.LastActiveAt,
+		payload.Progress.UserID, payload.XPEarned, newLevel, newStreak, payload.LastActiveAt, streakBroken, lockedStreak,
 	).Scan(&payload.NewXP, &payload.NewLevel, &payload.NewStreak, &payload.NewGems)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {

@@ -32,9 +32,18 @@ export const ExamResultSummary = ({
     { key: 'writing', label: 'Menulis', score: attempt.writing_score, tone: 'bg-indigo-50 border-indigo-200 text-indigo-900' },
     { key: 'speaking', label: 'Berbicara', score: attempt.speaking_score, tone: 'bg-emerald-50 border-emerald-200 text-emerald-900' },
   ]
-  const assessedSet =
+  const reportPillars = Array.isArray(attempt.analysis_report?.assessed_pillars)
+    ? (attempt.analysis_report?.assessed_pillars as unknown[]).filter(
+        (p): p is string => typeof p === 'string'
+      )
+    : []
+  const rawAssessedPillars =
     Array.isArray(attempt.assessed_pillars) && attempt.assessed_pillars.length > 0
-      ? new Set(attempt.assessed_pillars.map((p) => p.toLowerCase()))
+      ? attempt.assessed_pillars
+      : reportPillars
+  const assessedSet =
+    rawAssessedPillars.length > 0
+      ? new Set(rawAssessedPillars.map((p) => p.toLowerCase()))
       : null
   const pillars = assessedSet
     ? allPillars.filter((pillar) => assessedSet.has(pillar.key))

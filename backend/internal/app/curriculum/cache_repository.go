@@ -73,6 +73,9 @@ func jitteredCurriculumTTL(ttl time.Duration) time.Duration {
 	if ttl <= 0 {
 		ttl = curriculumCacheBaseTTL
 	}
+	if ttl < curriculumCacheBaseTTL {
+		return ttl
+	}
 	return ttl + time.Duration(rand.IntN(curriculumCacheJitterMs))*time.Millisecond
 }
 

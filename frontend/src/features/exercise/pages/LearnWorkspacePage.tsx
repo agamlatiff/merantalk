@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
+import { buildAuthPathWithRedirect } from '@/shared/utils/authRedirect'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { useAuthStore } from '@/features/auth/store/authStore'
 import { useLearnWorkspace } from '@/features/exercise/hooks/useLearnWorkspace'
@@ -37,6 +38,8 @@ const SPEAKABLE_TEXT_REGEX = /[\p{L}\p{N}]/u
 
 const LearnWorkspaceContent = ({ lessonId }: { lessonId?: string }) => {
   const navigate = useNavigate()
+  const location = useLocation()
+  const currentRedirectTarget = `${location.pathname}${location.search}`
   const speechLocale = useActiveSpeechLocale()
   const [isExitConfirmOpen, setIsExitConfirmOpen] = useState(false)
   const {
@@ -74,6 +77,7 @@ const LearnWorkspaceContent = ({ lessonId }: { lessonId?: string }) => {
     isError,
     isRetryingLesson,
     isGuest,
+    lessonErrorCode,
     isLessonLockedError,
     lessonErrorMessage,
     isChecking,
@@ -224,17 +228,36 @@ const LearnWorkspaceContent = ({ lessonId }: { lessonId?: string }) => {
   }
 
   if (isError || !lesson) {
-    if (isGuest && isLessonLockedError) {
+    if (lessonErrorCode === 'PRO_REQUIRED_FOR_LEVEL') {
       return (
         <ExerciseSessionStatusView
           mode="status"
           emotion="thinking"
-          title="Unit Lanjutan Membutuhkan Akun Gratis"
-          message="Di Mode Coba Tanpa Login, kamu bisa mengerjakan seluruh pelajaran Unit 1. Buat akun gratis dalam 10 detik untuk membuka seluruh unit lanjutan dan menyimpan progresmu."
-          primaryLabel="Daftar Gratis & Buka Semua Unit"
-          onPrimary={() => navigate('/register?from=guest')}
-          secondaryLabel="Kembali ke Unit 1"
+          title="Materi Khusus Merantalk Pro"
+          message="Pelajaran level lanjutan ini tersedia untuk pelanggan Merantalk Pro. Upgrade sekarang untuk membuka seluruh level mahir dan bebas lompat unit."
+          primaryLabel="Lihat Paket Merantalk Pro"
+          onPrimary={() => navigate('/pricing')}
+          secondaryLabel="Kembali ke Kurikulum"
           onSecondary={handleExitToCurriculum}
+        />
+      )
+    }
+
+    if (lessonErrorCode === 'LOGIN_REQUIRED_FOR_LEVEL' || (isGuest && isLessonLockedError)) {
+      return (
+        <ExerciseSessionStatusView
+          mode="status"
+          emotion="thinking"
+          title="Materi Lanjutan Membutuhkan Akun Gratis"
+          message="Di Mode Coba Tanpa Login, kamu bisa mengerjakan seluruh pelajaran Unit 1 pemula. Buat akun gratis dalam 10 detik untuk membuka materi lanjutan dan menyimpan progresmu."
+          primaryLabel="Daftar Gratis & Buka Materi"
+          onPrimary={() =>
+            navigate(buildAuthPathWithRedirect('/register', currentRedirectTarget, { from: 'guest' }))
+          }
+          secondaryLabel="Masuk Akun"
+          onSecondary={() =>
+            navigate(buildAuthPathWithRedirect('/login', currentRedirectTarget, { from: 'guest' }))
+          }
         />
       )
     }

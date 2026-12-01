@@ -2,6 +2,8 @@ package curriculum
 
 import (
 	"context"
+	"fmt"
+	"strings"
 	"time"
 
 	"merantalk/backend/internal/app/exercise"
@@ -17,6 +19,15 @@ var (
 	ErrLessonNotFound = apperror.NewNotFoundError("LESSON_NOT_FOUND", "lesson node not found")
 	ErrLessonLocked   = apperror.NewForbiddenError("LESSON_LOCKED", "previous lesson nodes must be completed first", nil)
 )
+
+func newProRequiredForLevelError(levelCode string) *apperror.DomainError {
+	normalizedCode := strings.ToUpper(strings.TrimSpace(levelCode))
+	return apperror.NewForbiddenError(
+		"PRO_REQUIRED_FOR_LEVEL",
+		fmt.Sprintf("Upgrade ke Merantalk Pro untuk membuka materi level %s.", normalizedCode),
+		map[string]any{"required_tier": "pro", "level_code": normalizedCode},
+	)
+}
 
 // ============================================================================
 // 1. PURE DOMAIN ENTITIES (1:1 with Master Database Schema / ERD)

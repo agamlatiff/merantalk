@@ -940,14 +940,19 @@ func TestGetGrammarPoints_ActiveLanguagePolicyAnd404(t *testing.T) {
 		t.Errorf("expected ErrLanguageNotActive for inactive language via lang filter, got %v", err)
 	}
 
-	// Active language grammar reference (N5..N1) is consistently readable across both modes
+	// Active language grammar reference enforces backend tier-gating (CURR-07):
+	// Authenticated Free user can access N4; guest is rejected with LOGIN_REQUIRED_FOR_LEVEL.
 	ptsByLevel, err := uc.GetGrammarPoints(context.Background(), "user-1", "lvl-n4")
 	if err != nil || len(ptsByLevel) != 1 {
-		t.Errorf("expected open active-language grammar reference for authenticated user, got %v len=%d", err, len(ptsByLevel))
+		t.Errorf("expected active-language N4 grammar reference for authenticated user, got %v len=%d", err, len(ptsByLevel))
 	}
-	ptsByFilter, err := filterUC.GetGrammarPointsByLevelFilter(context.Background(), "", "ja", "N4")
-	if err != nil || len(ptsByFilter) != 1 {
-		t.Errorf("expected open active-language grammar reference for guest filter, got %v len=%d", err, len(ptsByFilter))
+	if _, err := filterUC.GetGrammarPointsByLevelFilter(context.Background(), "", "ja", "N4"); err == nil {
+		t.Errorf("expected guest filter for N4 grammar to be blocked by tier-gating, got nil")
+	} else {
+		var domErr *apperror.DomainError
+		if !errors.As(err, &domErr) || domErr.Code != "LOGIN_REQUIRED_FOR_LEVEL" {
+			t.Errorf("expected LOGIN_REQUIRED_FOR_LEVEL for guest N4 grammar filter, got %v", err)
+		}
 	}
 }
 

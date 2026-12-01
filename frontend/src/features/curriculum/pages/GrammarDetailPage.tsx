@@ -179,6 +179,15 @@ export const GrammarDetailPage = () => {
     return (found?.level_code ?? defaultBeginnerLevel).toUpperCase()
   }, [defaultBeginnerLevel, grammarPoints, targetId])
 
+  const pointLevelAccess = useMemo(
+    () =>
+      checkLevelAccess(pointLevelHint, {
+        isAuthenticated,
+        isPro: isUserPro(userData.user),
+      }),
+    [pointLevelHint, isAuthenticated, userData.user]
+  )
+
   // Fetch active curriculum tree for the matching level so linked lesson unlock is accurate
   const guestLanguageOverride = !isAuthenticated ? activeLanguageId : undefined
   const { data: curriculumData, isLoading: isCurriculumLoading } = useQuery({
@@ -190,7 +199,7 @@ export const GrammarDetailPage = () => {
     ],
     queryFn: ({ signal }) =>
       curriculumService.getCurriculum(guestLanguageOverride, { signal }, pointLevelHint),
-    enabled: grammarPoints.length > 0,
+    enabled: grammarPoints.length > 0 && pointLevelAccess.allowed,
     staleTime: 1000 * 60 * 5,
   })
 

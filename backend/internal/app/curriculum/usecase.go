@@ -372,9 +372,9 @@ func (u *usecase) getCurriculumInternal(ctx context.Context, userID string, lang
 		if !matched {
 			return nil, language.ErrProficiencyLevelNotFound
 		}
-		if accessErr := u.checkLevelAccess(ctx, userID, selectedLevel.Code); accessErr != nil {
-			return nil, accessErr
-		}
+	}
+	if accessErr := u.checkLevelAccess(ctx, userID, selectedLevel.Code); accessErr != nil {
+		return nil, accessErr
 	}
 
 	// Lookup cached curriculum for active tracks only; preserve the pre-DB cacheVer on miss.
@@ -489,10 +489,23 @@ func (u *usecase) getCurriculumInternal(ctx context.Context, userID string, lang
 
 	// Cache curriculum response only if version lookup succeeded and epoch has not advanced during DB read
 	if u.cacheRepo != nil && canCache {
-		if setErr := u.cacheRepo.SetCurriculumIfVersion(ctx, userID, enrollment.Language.ID, cacheVer, res, 15*time.Minute); setErr != nil {
-			log.Printf("curriculum: failed to cache curriculum for user %s: %v", userID, setErr)
-		} else if activeCache != nil {
-			_ = activeCache.SetActiveLanguage(ctx, userID, enrollment.Language.ID, 15*time.Minute)
+		cacheTTL := 15 * time.Minute
+		if u.userRepo != nil {
+			if usr, uErr := u.userRepo.GetByID(ctx, userID); uErr == nil && usr != nil && usr.SubscriptionExpiresAt != nil {
+				remaining := time.Until(*usr.SubscriptionExpiresAt)
+				if remaining <= 0 {
+					cacheTTL = 0
+				} else if remaining < cacheTTL {
+					cacheTTL = remaining
+				}
+			}
+		}
+		if cacheTTL > 0 {
+			if setErr := u.cacheRepo.SetCurriculumIfVersion(ctx, userID, enrollment.Language.ID, cacheVer, res, cacheTTL); setErr != nil {
+				log.Printf("curriculum: failed to cache curriculum for user %s: %v", userID, setErr)
+			} else if activeCache != nil {
+				_ = activeCache.SetActiveLanguage(ctx, userID, enrollment.Language.ID, cacheTTL)
+			}
 		}
 	}
 
@@ -553,7 +566,11 @@ func (u *usecase) GetLessonDetail(ctx context.Context, userID string, lessonID s
 
 	// Enforce tier access (N5 guest, N4-N3 free login, N2-N1 Pro) on direct lesson URLs
 	if lesson.LevelID != "" && u.langRepo != nil {
-		if lvl, lvlErr := u.langRepo.GetLevelByID(ctx, lesson.LevelID); lvlErr == nil && lvl != nil {
+		lvl, lvlErr := u.langRepo.GetLevelByID(ctx, lesson.LevelID)
+		if lvlErr != nil && !errors.Is(lvlErr, language.ErrProficiencyLevelNotFound) {
+			return nil, fmt.Errorf("failed to resolve lesson proficiency level: %w", lvlErr)
+		}
+		if lvl != nil {
 			if accessErr := u.checkLevelAccess(ctx, userID, lvl.Code); accessErr != nil {
 				return nil, accessErr
 			}
@@ -563,6 +580,10 @@ func (u *usecase) GetLessonDetail(ctx context.Context, userID string, lessonID s
 	if !lesson.IsUnlocked {
 		unlocked, err := u.curriculumRepo.IsLessonUnlocked(ctx, userID, canonicalLessonID)
 		if err != nil {
+			var domErr *apperror.DomainError
+			if errors.As(err, &domErr) {
+				return nil, err
+			}
 			return nil, fmt.Errorf("failed to verify lesson unlock status: %w", err)
 		}
 		if !unlocked && !u.isUserPro(ctx, userID) {
@@ -583,11 +604,9 @@ func (u *usecase) GetLessonDetail(ctx context.Context, userID string, lessonID s
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			if !isCheckpointLessonSlug(lesson.Slug) {
-				if rawReader, ok := u.exerciseRepo.(rawLessonExerciseReader); ok {
-					exercises, exErr = rawReader.GetRawExercisesByLessonID(ctx, canonicalLessonID)
-					return
-				}
+			if rawReader, ok := u.exerciseRepo.(rawLessonExerciseReader); ok {
+				exercises, exErr = rawReader.GetRawExercisesByLessonID(ctx, canonicalLessonID)
+				return
 			}
 			exercises, exErr = u.exerciseRepo.GetExercisesByLessonID(ctx, canonicalLessonID)
 		}()
@@ -879,6 +898,9 @@ func (u *usecase) maybeAdvanceEnrollmentLevel(ctx context.Context, userID string
 		if lvl.ID == levelID {
 			if i+1 < len(sortedLevels) {
 				nextLevel := sortedLevels[i+1]
+				if requiredTierForLevel(nextLevel.Code) == "pro" && !u.isUserPro(ctx, userID) {
+					return nil
+				}
 				nextLessons, lErr := u.curriculumRepo.GetLessonsByLevelID(ctx, nextLevel.ID, userID)
 				if lErr != nil || len(nextLessons) == 0 {
 					return nil
@@ -924,6 +946,9 @@ func (u *usecase) GetGrammarPoints(ctx context.Context, userID string, levelID s
 	if !lang.IsActive {
 		return nil, language.ErrLanguageNotActive
 	}
+	if accessErr := u.checkLevelAccess(ctx, userID, lvl.Code); accessErr != nil {
+		return nil, accessErr
+	}
 
 	points, err := u.curriculumRepo.GetGrammarPointsByLevelID(ctx, levelID)
 	if err != nil {
@@ -963,6 +988,12 @@ func (u *usecase) GetGrammarPointsByLevelFilter(ctx context.Context, userID stri
 		}
 	}
 
+	if strings.TrimSpace(levelCode) != "" {
+		if accessErr := u.checkLevelAccess(ctx, userID, levelCode); accessErr != nil {
+			return nil, accessErr
+		}
+	}
+
 	filterRepo, ok := u.curriculumRepo.(grammarLevelFilterRepository)
 	if !ok {
 		return []GrammarPoint{}, nil
@@ -973,6 +1004,17 @@ func (u *usecase) GetGrammarPointsByLevelFilter(ctx context.Context, userID stri
 	}
 	if points == nil {
 		points = []GrammarPoint{}
+	}
+	if strings.TrimSpace(levelCode) == "" && len(points) > 0 {
+		isPro := userID != "" && u.isUserPro(ctx, userID)
+		filtered := make([]GrammarPoint, 0, len(points))
+		for i := range points {
+			tier := requiredTierForLevel(points[i].LevelCode)
+			if tier == "guest" || (tier == "free" && userID != "") || (tier == "pro" && isPro) {
+				filtered = append(filtered, points[i])
+			}
+		}
+		points = filtered
 	}
 	return u.enrichGrammarPointsWithUserProgress(ctx, userID, points), nil
 }
@@ -1058,7 +1100,7 @@ func (u *usecase) GetKanaChart(ctx context.Context, userID string, script string
 	}, nil
 }
 
-const maxKanaPracticeBatch = 200
+const maxKanaPracticeBatch = 50
 
 // SubmitKanaPractice saves one or more Kana tracing or row-drill practice results.
 func (u *usecase) SubmitKanaPractice(ctx context.Context, userID string, req *KanaPracticeRequest) (*KanaPracticeResponse, error) {
@@ -1071,7 +1113,7 @@ func (u *usecase) SubmitKanaPractice(ctx context.Context, userID string, req *Ka
 	if len(req.Results) > maxKanaPracticeBatch {
 		return nil, apperror.NewBadRequestError(
 			"KANA_PRACTICE_BATCH_TOO_LARGE",
-			"jumlah hasil latihan kana maksimal 200 item per permintaan",
+			"jumlah hasil latihan kana maksimal 50 item per permintaan",
 			nil,
 		)
 	}

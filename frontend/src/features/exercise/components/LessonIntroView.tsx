@@ -121,6 +121,58 @@ export const LessonIntroView: FC<LessonIntroViewProps> = ({
   const leadSpeakText = displayedItems[0]?.speakText ?? ''
   const secondSpeakText = displayedItems[1]?.speakText ?? ''
 
+  const renderZeroBeginnerGuide = () => {
+    if (
+      batchNumber !== 1 ||
+      !deck.zeroBeginnerGuide ||
+      deck.zeroBeginnerGuide.cards.length === 0
+    ) {
+      return null
+    }
+
+    const guide = deck.zeroBeginnerGuide
+    return (
+      <section
+        aria-label={guide.title}
+        className="bg-gradient-to-br from-emerald-50/90 via-white to-sky-50/70 rounded-3xl border-2 border-emerald-200/90 p-4 sm:p-5 shadow-xs space-y-3"
+      >
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 border border-emerald-200 text-[10px] font-brand font-black uppercase tracking-wider text-emerald-800">
+            <Sparkle weight="fill" className="w-3 h-3" />
+            Mulai dari 0
+          </span>
+          <h2 className="text-sm sm:text-base font-brand font-black text-slate-900">
+            {guide.title}
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {guide.cards.map((card, idx) => (
+            <div
+              key={`${card.badge}-${idx}`}
+              className="bg-white rounded-2xl border border-emerald-200/80 p-3.5 shadow-[0_2px_0_0_rgba(16,185,129,0.08)] flex flex-col justify-between gap-2.5"
+            >
+              <div className="space-y-1.5">
+                <span className="inline-block px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[10px] font-brand font-black uppercase tracking-wide text-emerald-700">
+                  {card.badge}
+                </span>
+                <h3 className="text-xs sm:text-sm font-brand font-black text-slate-900 leading-snug">
+                  {card.heading}
+                </h3>
+                <p className="text-[11px] sm:text-xs font-medium text-slate-600 leading-relaxed">
+                  {card.description}
+                </p>
+              </div>
+              <p className="rounded-xl bg-slate-50 border border-slate-200/90 px-2.5 py-1.5 text-[11px] font-bold text-slate-800 leading-snug break-words">
+                {card.example}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
   // Auto-play card 1 then card 2 sequentially when a study batch opens
   useEffect(() => {
     manualInteractedRef.current = false
@@ -225,6 +277,9 @@ export const LessonIntroView: FC<LessonIntroViewProps> = ({
                 </p>
               </div>
             </div>
+
+            {/* Zero-Beginner Opening Guide (Batch 1 Only) */}
+            {renderZeroBeginnerGuide()}
 
             {/* 2-Card Focused Study Grid */}
             {displayedItems.length > 0 && (
@@ -510,6 +565,7 @@ export const LessonIntroView: FC<LessonIntroViewProps> = ({
 
           {activeSlide === 'vocab' && (
             <div className="space-y-4">
+              {renderZeroBeginnerGuide()}
               {deck.items.length > 0 ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {deck.items.map((item, idx) => {

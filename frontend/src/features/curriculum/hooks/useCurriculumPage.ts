@@ -1,6 +1,7 @@
 import { useState, useCallback, useRef, useEffect, useMemo } from 'react'
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom'
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { isAxiosError } from 'axios'
 import { extractApiErrorMessage } from "@/shared/services/api"
 import {
   getProfileQueryKey,
@@ -9,7 +10,13 @@ import {
   DAILY_VOCABULARIES_QUERY_KEY,
   SRS_DUE_QUERY_KEY,
   SWITCH_LANGUAGE_MUTATION_KEY,
+  LEADERBOARD_QUERY_KEY,
 } from "@/shared/constants/queryKeys"
+import {
+  FLASHCARD_DECKS_QUERY_KEY,
+  FLASHCARD_DUE_QUERY_KEY,
+} from "@/features/flashcard/services/flashcardService"
+import { GAMIFICATION_BADGES_QUERY_KEY } from "@/features/gamification/services/gamificationService"
 import { useAuthStore } from "@/features/auth/store/authStore"
 import {
   getGuestTotalXp,
@@ -376,9 +383,21 @@ export const useCurriculumPage = (explicitLanguageId?: string) => {
     mutationFn: async (nextLanguageId: string) => {
       const isEnrolled = enrollments.some((e) => e.language_id === nextLanguageId)
       if (!isEnrolled) {
-        await languageService.enrollLanguage(nextLanguageId)
+        try {
+          await languageService.enrollLanguage(nextLanguageId)
+        } catch (err) {
+          const code = isAxiosError(err)
+            ? (err.response?.data as { code?: string } | undefined)?.code
+            : undefined
+          if (code === 'ALREADY_ENROLLED') {
+            await languageService.switchActiveLanguage(nextLanguageId)
+          } else {
+            throw err
+          }
+        }
+      } else {
+        await languageService.switchActiveLanguage(nextLanguageId)
       }
-      await languageService.switchActiveLanguage(nextLanguageId)
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: CURRICULUM_QUERY_KEY }),
         queryClient.invalidateQueries({ queryKey: LANGUAGE_ENROLLMENTS_QUERY_KEY }),
@@ -386,6 +405,10 @@ export const useCurriculumPage = (explicitLanguageId?: string) => {
         queryClient.invalidateQueries({ queryKey: getProfileQueryKey(userIdKey) }),
         queryClient.invalidateQueries({ queryKey: DAILY_VOCABULARIES_QUERY_KEY }),
         queryClient.invalidateQueries({ queryKey: SRS_DUE_QUERY_KEY }),
+        queryClient.invalidateQueries({ queryKey: FLASHCARD_DECKS_QUERY_KEY }),
+        queryClient.invalidateQueries({ queryKey: FLASHCARD_DUE_QUERY_KEY }),
+        queryClient.invalidateQueries({ queryKey: GAMIFICATION_BADGES_QUERY_KEY }),
+        ...(!isEnrolled ? [queryClient.invalidateQueries({ queryKey: LEADERBOARD_QUERY_KEY })] : []),
       ])
     },
   })

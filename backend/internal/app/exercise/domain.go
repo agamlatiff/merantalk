@@ -133,8 +133,9 @@ type ReadinessExamAttempt struct {
 	OverallScore   int                        `json:"overall_score"`
 	MaxScore       int                        `json:"max_score,omitempty"`
 	ScorePercent   int                        `json:"score_percent"`
-	IsPassed       bool                       `json:"is_passed"`
-	AnalysisReport map[string]any             `json:"analysis_report,omitempty"`
+	IsPassed        bool                       `json:"is_passed"`
+	AssessedPillars []string                   `json:"assessed_pillars,omitempty"`
+	AnalysisReport  map[string]any             `json:"analysis_report,omitempty"`
 	AttemptedAt    time.Time                  `json:"attempted_at"`
 	Level          *language.ProficiencyLevel `json:"level,omitempty"`
 }
