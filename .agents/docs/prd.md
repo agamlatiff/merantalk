@@ -288,7 +288,7 @@ Merantalk menjalankan dua mesin **Jadwal Latihan Ulang Adaptif** yang menyesuaik
 3. **Lencana Kehormatan Bulanan (`user_monthly_badge_claims`) & Pencapaian (`badge_definitions`, `user_badges`):**
    * Menyelesaikan **25** misi & pelajaran dalam satu bulan kalender membuka klaim Lencana Bulanan berhadiah **+150 XP**.
 4. **Toko Gems & Inventaris (`shop_items` & `user_inventories`):**
-   * Pengguna membelanjakan Blue Gems untuk membeli dan mengaktifkan item seperti **Streak Freeze** (melindungi api streak saat absen) dan **2x XP Booster** (pengganda XP aktif selama 15 menit via `xp_booster_expires_at`).
+   * Pengguna membelanjakan Blue Gems untuk 10 item otomatis lintas 4 kategori (`protection`, `booster`, `access`, `cosmetic`): **Streak Freeze** (1x & paket 3x), **Pulihkan Streak** (batas 48 jam), **XP Booster 2x** (15/30/60 menit via `xp_booster_expires_at`), **Tiket Coba Pro 24 Jam**, serta kosmetik permanen (**Bingkai Sakura Emas**, **Bingkai Bintang Biru**, **Gelar "Penjelajah Bahasa"**).
 5. **Liga Mingguan (`leaderboard_weekly_rewards`):**
    * 4 divisi kompetitif lintas bahasa berdasarkan XP mingguan: **Bronze** (`0–299 XP`), **Silver** (`300–799 XP`), **Gold** (`800–1.499 XP`), dan **Diamond** (`1.500+ XP`), lengkap dengan indikator zona promosi/aman/degradasi serta klaim hadiah Gems bagi podium **Top 3** setiap pekan ISO.
 6. **Standar Visual Desain 3D Taktil Merantalk & Zero Raw Emoji Policy:**
@@ -314,7 +314,7 @@ Merantalk menjalankan dua mesin **Jadwal Latihan Ulang Adaptif** yang menyesuaik
 * **v1.5 (Asian & Romance Expansion):** Aktivasi jalur **Mandarin (`zh` • HSK 1–6)** dan **Prancis (`fr` • DELF/DALF A1–C2)**.
 
 ### 5.3 Explicit Out-of-Scope
-* **Kelas Privat Tatap Muka / Live Video Classroom:** Platform berfokus pada *self-paced mastery* interaktif, AI coaching terstruktur, dan review asinkron (`coaching_submissions`), bukan layanan live video streaming antar-pengguna.
+* **Kelas Privat Tatap Muka / Live Video Classroom:** Platform berfokus pada *self-paced mastery* interaktif 100% otomatis, bukan layanan live video streaming atau bimbingan manual antar-pengguna.
 * **Forum Diskusi Bebas Tanpa Moderasi:** Interaksi sosial dibatasi pada Liga Mingguan dan profil pencapaian untuk menjaga fokus belajar serta mencegah spam.
 * **Mode Offline Penuh (SQLite Native):** Aplikasi web membutuhkan koneksi jaringan untuk sinkronisasi progres dan leaderboard (dengan penyangga lokal sementara untuk sesi tamu via `guestTrialStore`).
 
@@ -346,7 +346,7 @@ Seluruh aturan gerbang akses (*Single Source of Truth*) ditegakkan secara konsis
 | **Navigasi Unit** | Berurutan dari Unit 1 | Berurutan per unit & checkpoint | **Bebas lompat ke unit mana pun** tanpa harus berurutan |
 | **Grammar Studio & Kartu Kosakata** | Materi & dek tingkat pemula (`N5` / `A1`) + Papan Kana | Penuh untuk `N5–N3` & `A1–B1` + Papan Kana | Penuh seluruh level termasuk materi bisnis, berita & akademik `N2–N1` & `B2–C2` |
 | **Readiness Mock Exam** | Pratinjau pemula | Ujian kesiapan `N5–N3` & `A1–B1` | Seluruh ujian simulasi kesiapan termasuk tingkat lanjut `N2–N1` & `B2–C2` |
-| **Progres, Gamifikasi & Karier** | Simpan lokal (`guestTrialStore` + `preferredLanguageId`), auto-sync saat daftar (`useGuestTrialSync`) | Sinkronisasi akun penuh, Misi Harian WIB, 3 Peti Harian, Lencana Bulanan, Pengingat Ulang Otomatis (Anti Lupa), Kartu Kosakata, Toko Gems & Liga Mingguan (`Bronze`–`Diamond`) | Seluruh fitur Akun Gratis + akses fitur karier & coaching (`coaching_submissions`: CV review & mock interview) |
+| **Progres & Gamifikasi** | Simpan lokal (`guestTrialStore` + `preferredLanguageId`), auto-sync saat daftar (`useGuestTrialSync`) | Sinkronisasi akun penuh, Misi Harian WIB, 3 Peti Harian, Lencana Bulanan, Pengingat Ulang Otomatis (Anti Lupa), Kartu Kosakata, Toko Gems (10 item otomatis) & Liga Mingguan (`Bronze`–`Diamond`) | Seluruh fitur Akun Gratis + akses penuh materi mahir (`N2–N1`, `B2–C2`) & bebas lompat unit tanpa batas |
 
 > **Roadmap Integrasi Pembayaran:** Integrasi payment gateway **Midtrans** (QRIS, E-Wallet lokal GoPay/OVO/DANA/ShopeePay, dan Virtual Account Bank BCA/Mandiri/BRI/BNI) dijadwalkan pada rilis berikutnya untuk mengotomatisasi aktivasi dan perpanjangan `subscription_tier = 'pro'`.
 
@@ -360,13 +360,13 @@ Seluruh aturan gerbang akses (*Single Source of Truth*) ditegakkan secara konsis
 | **Audio & Speech Engine** | Procedural Web Audio API (`audioService.ts`, 13 SFX + 2 ambient soundscapes) + Web Speech API (`useActiveSpeechLocale`) | Sintesis audio zero-MP3 bebas latensi jaringan + pengucapan/pengenalan multi-locale BCP-47 (`ja-JP`, `en-US`, dll.) |
 | **Backend REST API** | Go 1.25+, Gin Web Framework | **Modular Clean Architecture** (`internal/app/<module>/{domain,repository,usecase,handler,helper}.go` + `internal/shared/{apperror,middleware,progression,response,router}`) |
 | **Database & Caching** | **Neon Serverless PostgreSQL 16** (`pgx/v5`, `pgcrypto`) + **Upstash Redis TLS** | 32 tabel relasional ternormalisasi + payload `JSONB` (17 migrasi `000001`–`000017`); Redis TLS untuk rotated refresh tokens, rate limiting, dan cache kurikulum |
-| **Cloud Deployment** | Vercel Serverless Go Function (`backend/api/index.go`, region **`sin1` Singapura**) + Vercel Static SPA CDN | Live production di `https://merantalk.vercel.app`, terhubung langsung ke Neon PostgreSQL & Upstash Redis |
+| **Cloud Deployment** | Vercel Serverless Go Function (`backend/cmd/api/main.go`, `framework: "go"`, region **`sin1` Singapura**) + Vercel Static SPA CDN | Live production di `https://merantalk.vercel.app`, terhubung langsung ke Neon PostgreSQL & Upstash Redis |
 
 ---
 
 ## 9. Cross-References & Contract Documents
 
 Seluruh implementasi basis data dan kontrak antarmuka REST API harus tetap selaras 100% dengan dokumen sumber kebenaran berikut:
-* **Database Schema, DBML & Migration Inventory (v3.2 — 32 Tables, `000001`–`000017`):** [`.agents/docs/erd.md`](file:///c:/Projects/codeabroad/.agents/docs/erd.md)
-* **REST API OpenAPI 3.0.3 Specification (v3.2.0):** [`docs/api/openapi.yaml`](file:///c:/Projects/codeabroad/docs/api/openapi.yaml)
-* **Engineering & Repository Overview (v3.2):** [`README.md`](file:///c:/Projects/codeabroad/README.md)
+* **Database Schema, DBML & Migration Inventory:** [`.agents/docs/erd.md`](file:///c:/Projects/merantalk/.agents/docs/erd.md)
+* **REST API OpenAPI 3.0.3 Specification:** [`docs/api/openapi.yaml`](file:///c:/Projects/merantalk/docs/api/openapi.yaml)
+* **Engineering & Repository Overview:** [`README.md`](file:///c:/Projects/merantalk/README.md)

@@ -106,16 +106,18 @@ paths:
   /health:
     get:
       tags: [System Health]
-      summary: Check system connectivity and health status
+      summary: Check system connectivity and health status (IP rate-limited, 4s cached; minimal public status unless X-Health-Token matches)
       responses:
         "200":
-          description: System is operational
+          description: "System is operational (`{ status: \"healthy\" }`)"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/SuccessResponse"
+        "429":
+          $ref: "#/components/responses/TooManyRequestsError"
         "503":
-          description: One or more backing dependencies (PostgreSQL or Redis) are degraded
+          description: "System is degraded (`code: \"SERVICE_UNAVAILABLE\"`, `{ status: \"degraded\" }`)"
           content:
             application/json:
               schema:
@@ -231,7 +233,13 @@ paths:
               schema:
                 $ref: "#/components/schemas/SuccessResponse"
         "400":
-          description: "Invalid payload or Google OAuth not configured on server (`GOOGLE_OAUTH_NOT_CONFIGURED`)"
+          description: "Invalid payload (`INVALID_PAYLOAD`)"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: "Google OAuth not configured on server (`GOOGLE_OAUTH_NOT_CONFIGURED`)"
           content:
             application/json:
               schema:
@@ -326,6 +334,83 @@ paths:
         "429":
           $ref: "#/components/responses/TooManyRequestsError"
 
+  /auth/change-password:
+    post:
+      tags: [Authentication]
+      security: [{ BearerAuth: [] }]
+      summary: Change authenticated user's password (or set initial password for Google-only accounts) and revoke active sessions
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [new_password]
+              properties:
+                current_password:
+                  type: string
+                  description: Required if the account already has a password; optional for Google-only accounts
+                new_password:
+                  type: string
+                  minLength: 8
+                  maxLength: 72
+      responses:
+        "200":
+          description: Password updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "429":
+          $ref: "#/components/responses/TooManyRequestsError"
+
+  /auth/link-google:
+    post:
+      tags: [Authentication]
+      security: [{ BearerAuth: [] }]
+      summary: Link a verified Google OAuth 2.0 account to the currently authenticated user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [code]
+              properties:
+                code:
+                  type: string
+                redirect_uri:
+                  type: string
+      responses:
+        "200":
+          description: Google account linked successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "409":
+          description: "Google account already linked to another user (`OAUTH_ACCOUNT_CONFLICT`)"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          $ref: "#/components/responses/TooManyRequestsError"
+        "503":
+          description: "Google OAuth not configured (`GOOGLE_OAUTH_NOT_CONFIGURED`)"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
   # ==========================================
   # USERS
   # ==========================================
@@ -336,7 +421,7 @@ paths:
       summary: Get authenticated user profile, subscription tier, and gamification stats
       responses:
         "200":
-          description: "User profile retrieved (3-pillar aggregate including subscription_tier, subscription_expires_at, xp_booster_expires_at, profile, and gamification stats)"
+          description: "User profile retrieved (3-pillar aggregate including subscription_tier, subscription_expires_at, xp_booster_expires_at, active_frame_id, active_title_id, profile, and gamification stats)"
           content:
             application/json:
               schema:
@@ -1183,7 +1268,7 @@ paths:
         "401":
           $ref: "#/components/responses/UnauthorizedError"
         "403":
-          description: "Level locked, unenrolled, or curriculum incomplete (`LEVEL_CURRICULUM_INCOMPLETE`)"
+          description: "Unenrolled or Pro subscription required for this level (`PRO_REQUIRED_FOR_LEVEL`)"
           content:
             application/json:
               schema:
@@ -1272,7 +1357,7 @@ paths:
         "401":
           $ref: "#/components/responses/UnauthorizedError"
         "403":
-          description: "Level locked, unenrolled, or curriculum incomplete (`LEVEL_CURRICULUM_INCOMPLETE`)"
+          description: "Unenrolled or Pro subscription required for this level (`PRO_REQUIRED_FOR_LEVEL`)"
           content:
             application/json:
               schema:
@@ -1478,17 +1563,44 @@ paths:
   /gamification/shop:
     get:
       tags: [Gamification]
-      security: [{ BearerAuth: [] }]
-      summary: List available shop items
+      summary: List available shop items with keyset cursor pagination (public, IP rate-limited)
+      parameters:
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: ["", protection, booster, access, cosmetic]
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 20
+            default: 4
+        - name: cursor
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 256
+            description: "Base64url-encoded keyset cursor (`{\"s\": sort_order, \"id\": id}`)"
       responses:
         "200":
-          description: Shop items retrieved
+          description: Shop catalog page retrieved (`items`, `next_cursor`, `has_more`, `total_count`)
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/SuccessResponse"
-        "401":
-          $ref: "#/components/responses/UnauthorizedError"
+        "400":
+          description: "Invalid category (`INVALID_SHOP_CATEGORY`) or malformed cursor (`INVALID_CURSOR`)"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          $ref: "#/components/responses/TooManyRequestsError"
 
   /gamification/shop/buy:
     post:
@@ -1514,7 +1626,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/SuccessResponse"
         "400":
-          description: "Invalid payload, insufficient gems (`INSUFFICIENT_GEMS`), or item unavailable (`ITEM_UNAVAILABLE`)"
+          description: "Invalid payload, insufficient gems (`INSUFFICIENT_GEMS`), item unavailable (`ITEM_UNAVAILABLE`), or no eligible broken streak (`NO_BROKEN_STREAK`)"
           content:
             application/json:
               schema:
@@ -1523,6 +1635,12 @@ paths:
           $ref: "#/components/responses/UnauthorizedError"
         "404":
           $ref: "#/components/responses/NotFoundError"
+        "409":
+          description: "Cosmetic already owned (`ITEM_ALREADY_OWNED`) or account already has lifetime Pro (`ALREADY_LIFETIME_PRO`)"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
         "429":
           $ref: "#/components/responses/TooManyRequestsError"
 
@@ -1530,7 +1648,7 @@ paths:
     post:
       tags: [Gamification]
       security: [{ BearerAuth: [] }]
-      summary: "Activate an owned consumable shop item (currently `xp-booster`, extending 2x XP window by 15 minutes)"
+      summary: "Activate an owned consumable XP booster (`xp-booster` 15m, `xp-booster-30` 30m, `xp-booster-60` 60m)"
       requestBody:
         required: true
         content:
@@ -1707,55 +1825,35 @@ paths:
         "429":
           $ref: "#/components/responses/TooManyRequestsError"
 
-  /gamification/coaching:
+  /gamification/cosmetics/equip:
     post:
       tags: [Gamification]
       security: [{ BearerAuth: [] }]
-      summary: "Submit mentorship coaching request (`cv-review` requires `target_role` & `resume_url`; `mock-interview` requires `discord_handle` & `focus_topic`)"
+      summary: "Equip or unequip an owned cosmetic item (`frame` or `title` slot)"
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
-              required: [type]
+              required: [slot]
               properties:
-                type:
+                slot:
                   type: string
-                  enum: [cv-review, mock-interview]
-                target_role:
+                  enum: [frame, title]
+                item_id:
                   type: string
-                  maxLength: 120
-                github_url:
-                  type: string
-                  maxLength: 500
-                resume_url:
-                  type: string
-                  maxLength: 500
-                discord_handle:
-                  type: string
-                  maxLength: 100
-                interview_language:
-                  type: string
-                  maxLength: 50
-                focus_topic:
-                  type: string
-                  maxLength: 120
-                preferred_time:
-                  type: string
-                  maxLength: 120
-                notes:
-                  type: string
-                  maxLength: 2000
+                  nullable: true
+                  description: "Owned cosmetic item ID matching slot (`frame-*` or `title-*`), or `null` to unequip"
       responses:
-        "201":
-          description: Coaching submitted (`submission`, updated `status`)
+        "200":
+          description: Cosmetic updated and refreshed gamification status returned
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/SuccessResponse"
         "400":
-          description: "Invalid coaching fields (`INVALID_COACHING_PAYLOAD`) or missing coaching coupon (`INSUFFICIENT_COUPONS`)"
+          description: "Invalid slot/item combination (`INVALID_COSMETIC_SLOT`) or item not owned (`ITEM_NOT_OWNED`)"
           content:
             application/json:
               schema:
@@ -1822,3 +1920,147 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
         "429":
           $ref: "#/components/responses/TooManyRequestsError"
+
+  # ==========================================
+  # PAYMENTS (MIDTRANS SNAP PRO SUBSCRIPTION)
+  # ==========================================
+  /payments/checkout:
+    post:
+      tags: [Payments]
+      security: [{ BearerAuth: [] }]
+      summary: Create or reuse a pending Midtrans Snap checkout session for Merantalk Pro (`pro_monthly` or `pro_annual`)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [plan_code]
+              properties:
+                plan_code:
+                  type: string
+                  enum: [pro_monthly, pro_annual]
+      responses:
+        "200":
+          description: Snap checkout token & order_id returned
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+        "400":
+          description: "Invalid plan code (`INVALID_PLAN_CODE`)"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "429":
+          $ref: "#/components/responses/TooManyRequestsError"
+        "503":
+          description: "Midtrans payment gateway not configured (`PAYMENT_UNAVAILABLE`)"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /payments/midtrans/webhook:
+    post:
+      tags: [Payments]
+      summary: Midtrans server-to-server payment notification webhook (verified via SHA-512 signature_key)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [order_id, status_code, gross_amount, signature_key, transaction_status]
+              properties:
+                order_id:
+                  type: string
+                status_code:
+                  type: string
+                gross_amount:
+                  type: string
+                signature_key:
+                  type: string
+                transaction_status:
+                  type: string
+                fraud_status:
+                  type: string
+                payment_type:
+                  type: string
+                transaction_id:
+                  type: string
+      responses:
+        "200":
+          description: Webhook verified and processed idempotently
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "403":
+          description: "Invalid Midtrans signature_key or tampered gross_amount (`INVALID_WEBHOOK_SIGNATURE`)"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: "Midtrans payment gateway not configured (`PAYMENT_UNAVAILABLE`)"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /payments/transactions:
+    get:
+      tags: [Payments]
+      security: [{ BearerAuth: [] }]
+      summary: List the authenticated user's payment transaction history (newest first)
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 20
+      responses:
+        "200":
+          description: User payment transactions retrieved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+
+  /payments/transactions/{order_id}:
+    get:
+      tags: [Payments]
+      security: [{ BearerAuth: [] }]
+      summary: Retrieve status of a specific payment order owned by the authenticated user
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Payment transaction status retrieved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "404":
+          description: "Transaction not found or owned by another user (`PAYMENT_NOT_FOUND`)"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"

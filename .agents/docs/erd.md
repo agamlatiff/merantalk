@@ -2,7 +2,7 @@
 **Version:** 3.2 (Multi-Language Mastery Platform: JLPT N5–N1 & CEFR A1–C2 / TOEFL iBT, Pengingat Ulang Otomatis Anti Lupa & Diagnostic Exam Engine)  
 **Last Updated:** 2026-11-27  
 **Database:** PostgreSQL 16 (`pgcrypto`) on Neon Serverless + Upstash Redis (TLS)  
-**Migrations:** `backend/migrations/000001_schema_ddl` through `000017_seed_english_us_curriculum_b2_c2` (**32 Active Tables**)
+**Migrations:** `backend/migrations/000001_schema_ddl` through `000024_add_payment_transactions_and_cleanup_indexes` (**33 Active Tables**)
 
 ---
 
@@ -30,7 +30,6 @@ Merantalk mengadopsi skema relasional ternormalisasi (**32 tabel aktif**) yang m
 └─────────────────────┘                              │ • user_daily_chest_...  │
                                                      │ • user_monthly_badge_...│
                                                      │ • leaderboard_weekly_...│
-                                                     │ • coaching_submissions  │
                                                      │ • user_activity_logs    │
                                                      └─────────────────────────┘
 
@@ -106,12 +105,14 @@ Merantalk mengadopsi skema relasional ternormalisasi (**32 tabel aktif**) yang m
 | `daily_goal_minutes` | INTEGER | NOT NULL, DEFAULT `15`, CHECK IN (`5, 15, 30, 45`) | Daily study pace target |
 | `is_onboarded` | BOOLEAN | NOT NULL, DEFAULT `false` | Onboarding completion flag |
 | `has_seen_roadmap_tour` | BOOLEAN | NOT NULL, DEFAULT `false` | Interactive spotlight tour flag |
+| `active_frame_id` | VARCHAR(50) | NULLABLE, FK → `shop_items.id` ON DELETE SET NULL | Equipped avatar cosmetic frame (`frame-sakura`, `frame-global-star`) |
+| `active_title_id` | VARCHAR(50) | NULLABLE, FK → `shop_items.id` ON DELETE SET NULL | Equipped cosmetic title (`title-polyglot`) |
 | `created_at` | TIMESTAMPTZ | NOT NULL, DEFAULT `now()` | Creation timestamp |
 | `updated_at` | TIMESTAMPTZ | NOT NULL, DEFAULT `now()` | Update timestamp |
 
 ---
 
-### 2.3 Gamification, Quests, Shop, Coaching & League Domain (Pillar 3)
+### 2.3 Gamification, Quests, Shop & League Domain (Pillar 3)
 
 #### `user_gamification` (1-to-1 with `users`)
 | Column | Type | Constraints | Description |
@@ -121,6 +122,8 @@ Merantalk mengadopsi skema relasional ternormalisasi (**32 tabel aktif**) yang m
 | `xp` | INTEGER | NOT NULL, DEFAULT `0`, CHECK (`xp >= 0`) | Cumulative XP |
 | `current_level` | INTEGER | NOT NULL, DEFAULT `1`, CHECK (`current_level >= 1`) | Learner gamification level |
 | `streak` | INTEGER | NOT NULL, DEFAULT `0`, CHECK (`streak >= 0`) | Consecutive active WIB days |
+| `previous_streak` | INTEGER | NOT NULL, DEFAULT `0`, CHECK (`previous_streak >= 0`) | Prior streak saved when a streak > 1 breaks (for 48h Streak Repair) |
+| `streak_broken_at` | TIMESTAMPTZ | NULLABLE | Timestamp when streak broke (evaluated against PostgreSQL `NOW()`) |
 | `gems` | INTEGER | NOT NULL, DEFAULT `0`, CHECK (`gems >= 0`) | Virtual currency balance |
 | `xp_booster_expires_at` | TIMESTAMPTZ | NULLABLE | Active 2x XP booster expiration |
 | `last_active_at` | TIMESTAMPTZ | NULLABLE | Last qualifying learning activity |
@@ -132,7 +135,7 @@ Merantalk mengadopsi skema relasional ternormalisasi (**32 tabel aktif**) yang m
 - `user_badges`: `id UUID PK`, `user_id UUID FK → users.id`, `badge_key VARCHAR(100) FK → badge_definitions.id`, `awarded_at TIMESTAMPTZ`, UNIQUE(`user_id`, `badge_key`).
 
 #### `shop_items` & `user_inventories`
-- `shop_items`: `id VARCHAR(50) PK` (`streak-freeze`, `xp-booster`, etc.), `title VARCHAR(100)`, `subtitle TEXT`, `price_gems INT (>= 0)`, `category VARCHAR(50)`, `badge VARCHAR(50)`, `is_active BOOLEAN`, `created_at TIMESTAMPTZ`.
+- `shop_items`: `id VARCHAR(50) PK` (10 automated items across `protection`, `booster`, `access`, `cosmetic`), `title VARCHAR(100)`, `subtitle TEXT`, `price_gems INT (>= 0)`, `category VARCHAR(50)`, `badge VARCHAR(50)`, `sort_order INT NOT NULL DEFAULT 0`, `item_type VARCHAR(24) CHECK IN ('consumable','instant','cosmetic')`, `is_active BOOLEAN`, `created_at TIMESTAMPTZ`. Indexed by `idx_shop_items_cursor (is_active, category, sort_order ASC, id ASC)`.
 - `user_inventories`: `id UUID PK`, `user_id UUID FK → users.id`, `item_id VARCHAR(50) FK → shop_items.id`, `quantity INT (>= 0)`, `created_at TIMESTAMPTZ`, `updated_at TIMESTAMPTZ`, UNIQUE(`user_id`, `item_id`).
 
 #### `daily_quest_templates`, `user_daily_quest_claims`, `user_daily_chest_claims`, `user_monthly_badge_claims`
@@ -141,10 +144,9 @@ Merantalk mengadopsi skema relasional ternormalisasi (**32 tabel aktif**) yang m
 - `user_daily_chest_claims`: Milestone chest claims (`id UUID PK`, `user_id UUID`, `claim_date DATE`, `tier INT CHECK IN (1, 2, 3)`, `gems_awarded INT`, `xp_awarded INT`, `created_at TIMESTAMPTZ`, UNIQUE(`user_id`, `claim_date`, `tier`)).
 - `user_monthly_badge_claims`: Monthly 25-quest honor badge (`id UUID PK`, `user_id UUID`, `month_key VARCHAR(7)`, `badge_key VARCHAR(64)`, `completed_count INT`, `xp_awarded INT DEFAULT 150`, `claimed_at TIMESTAMPTZ`, UNIQUE(`user_id`, `month_key`)).
 
-#### `leaderboard_weekly_rewards`, `coaching_submissions`, `user_activity_logs`
+#### `leaderboard_weekly_rewards` & `user_activity_logs`
 - `leaderboard_weekly_rewards`: ISO-week Top-3 podium Gem rewards (`id UUID PK`, `user_id UUID`, `season_year INT`, `season_week INT`, `division VARCHAR(32) CHECK IN ('bronze','silver','gold','diamond')`, `rank INT CHECK (1..3)`, `weekly_xp INT`, `gems_awarded INT (> 0)`, `claimed_at TIMESTAMPTZ`, UNIQUE(`user_id`, `season_year`, `season_week`)).
-- `coaching_submissions`: Career coaching & mock interview check-ins (`id UUID PK`, `user_id UUID`, `type VARCHAR(50)`, `target_role`, `github_url`, `resume_url`, `discord_handle`, `interview_language`, `focus_topic`, `preferred_time`, `notes`, `status VARCHAR(30) DEFAULT 'pending'`, `created_at`, `updated_at`).
-- `user_activity_logs`: Append-only XP & streak ledger (`id UUID PK`, `user_id UUID`, `activity_type VARCHAR(50)` in `daily_login | lesson_completed | srs_review_completed | readiness_exam_completed | daily_golden_chest_claim | daily_chest_claimed | quest_completed | daily_vocab_quest_claim | onboarding_completed | badge_unlocked | streak_freeze_consumed | leaderboard_reward_claimed | xp_booster_activated | monthly_badge_claimed`, `xp_earned INT`, `metadata JSONB`, `created_at TIMESTAMPTZ`).
+- `user_activity_logs`: Append-only XP & streak ledger (`id UUID PK`, `user_id UUID`, `activity_type VARCHAR(50)` in `daily_login | lesson_completed | srs_review_completed | readiness_exam_completed | daily_golden_chest_claim | daily_chest_claimed | quest_completed | daily_vocab_quest_claim | onboarding_completed | badge_unlocked | streak_freeze_consumed | leaderboard_reward_claimed | xp_booster_activated | monthly_badge_claimed | streak_repaired | pro_trial_activated`, `xp_earned INT`, `metadata JSONB`, `created_at TIMESTAMPTZ`).
 
 ---
 
@@ -276,6 +278,8 @@ Table user_profiles {
   daily_goal_minutes integer [not null, default: 15, note: '5 | 15 | 30 | 45']
   is_onboarded boolean [not null, default: false]
   has_seen_roadmap_tour boolean [not null, default: false]
+  active_frame_id varchar(50) [null]
+  active_title_id varchar(50) [null]
   created_at timestamptz [not null, default: `now()`]
   updated_at timestamptz [not null, default: `now()`]
 }
@@ -286,6 +290,8 @@ Table user_gamification {
   xp integer [not null, default: 0]
   current_level integer [not null, default: 1]
   streak integer [not null, default: 0]
+  previous_streak integer [not null, default: 0]
+  streak_broken_at timestamptz [null]
   gems integer [not null, default: 0]
   xp_booster_expires_at timestamptz [null]
   last_active_at timestamptz [null]
@@ -321,6 +327,8 @@ Table shop_items {
   price_gems integer [not null]
   category varchar(50) [not null]
   badge varchar(50)
+  sort_order integer [not null, default: 0]
+  item_type varchar(24) [not null, default: 'consumable', note: 'consumable | instant | cosmetic']
   is_active boolean [not null, default: true]
   created_at timestamptz [not null, default: `now()`]
 }
@@ -409,23 +417,6 @@ Table leaderboard_weekly_rewards {
   indexes {
     (user_id, season_year, season_week) [unique]
   }
-}
-
-Table coaching_submissions {
-  id uuid [pk, default: `gen_random_uuid()`]
-  user_id uuid [not null]
-  type varchar(50) [not null, note: 'cv-review | mock-interview']
-  target_role varchar(120)
-  github_url varchar(500)
-  resume_url varchar(500)
-  discord_handle varchar(100)
-  interview_language varchar(50)
-  focus_topic varchar(120)
-  preferred_time varchar(120)
-  notes text
-  status varchar(30) [not null, default: 'pending']
-  created_at timestamptz [not null, default: `now()`]
-  updated_at timestamptz [not null, default: `now()`]
 }
 
 Table user_activity_logs {
@@ -693,7 +684,8 @@ Ref: user_daily_quest_claims.quest_template_id > daily_quest_templates.id [delet
 Ref: user_daily_chest_claims.user_id > users.id [delete: cascade]
 Ref: user_monthly_badge_claims.user_id > users.id [delete: cascade]
 Ref: leaderboard_weekly_rewards.user_id > users.id [delete: cascade]
-Ref: coaching_submissions.user_id > users.id [delete: cascade]
+Ref: user_profiles.active_frame_id > shop_items.id [delete: set null]
+Ref: user_profiles.active_title_id > shop_items.id [delete: set null]
 Ref: user_activity_logs.user_id > users.id [delete: cascade]
 
 Ref: proficiency_levels.language_id > languages.id [delete: cascade]
@@ -720,11 +712,35 @@ Ref: user_grammar_progress.grammar_point_id > grammar_points.id [delete: cascade
 Ref: user_kana_progress.user_id > users.id [delete: cascade]
 Ref: readiness_exam_attempts.user_id > users.id [delete: cascade]
 Ref: readiness_exam_attempts.level_id > proficiency_levels.id [delete: cascade]
+
+Table payment_transactions {
+  id uuid [pk, default: `gen_random_uuid()`]
+  order_id varchar(64) [unique, not null]
+  user_id uuid [not null]
+  plan_code varchar(32) [not null, note: 'pro_monthly | pro_annual']
+  gross_amount integer [not null]
+  currency varchar(8) [not null, default: 'IDR']
+  status varchar(24) [not null, default: 'pending', note: 'pending | settlement | expire | cancel | deny | refund | chargeback']
+  payment_type varchar(64)
+  snap_token text
+  snap_redirect_url text
+  midtrans_transaction_id varchar(128)
+  raw_notification jsonb
+  paid_at timestamptz
+  created_at timestamptz [not null, default: `now()`]
+  updated_at timestamptz [not null, default: `now()`]
+
+  indexes {
+    (user_id, created_at) [name: 'idx_payment_transactions_user_created']
+  }
+}
+
+Ref: payment_transactions.user_id > users.id [delete: cascade]
 ```
 
 ---
 
-## 4. Sequential Migration Inventory (`000001` – `000017`)
+## 4. Sequential Migration Inventory (`000001` – `000024`)
 
 | Migration | Scope & Seed Counts |
 | :--- | :--- |
@@ -742,3 +758,8 @@ Ref: readiness_exam_attempts.level_id > proficiency_levels.id [delete: cascade]
 | `000015_seed_english_us_flashcards` | **60** American English (`A1–C2`) flashcard decks / **900** adaptive vocabulary review cards (`daily`, `work_study`, `phrasal_idioms`, `academic_toefl`) |
 | `000016_seed_english_us_curriculum_a1_b1` | **34** `en-us` `A1–B1` units (1 Placement + 30 Curriculum + 3 Readiness Exams), **124** lessons, **1,023** exercises |
 | `000017_seed_english_us_curriculum_b2_c2` | **33** `en-us` `B2–C2` units (30 Curriculum + 3 Readiness Exams), **123** lessons, **1,008** exercises |
+| `000018` – `000020` | Kana/curriculum quality & gamification refinements |
+| `000021_align_lesson_exercise_order_and_zero_beginner` | Aligns lesson exercise order with intro-card batching & zero-beginner N5 scaffolding |
+| `000022_revamp_gamification_shop_10_items` | Revamps shop to 10 automated items (`consumable`, `instant`, `cosmetic`) + `active_frame_id` / `active_title_id` on `user_profiles` |
+| `000023_add_case_insensitive_email_username_indexes` | Adds case-insensitive unique functional indexes on `LOWER(email)` & `LOWER(username)` |
+| `000024_add_payment_transactions_and_cleanup_indexes` | Creates `payment_transactions` (table #33) for Midtrans Snap Pro subscriptions and drops duplicate `idx_user_flashcard_progress_due` |
