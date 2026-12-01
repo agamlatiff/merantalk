@@ -6,6 +6,7 @@ export interface AvatarUser {
   avatar_url?: string | null
   username?: string
   name?: string
+  active_frame_id?: string | null
 }
 
 export const isSafeAvatarUrl = (url?: string | null): url is string => {

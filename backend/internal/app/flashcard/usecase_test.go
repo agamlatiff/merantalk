@@ -16,6 +16,7 @@ type stubFlashcardRepo struct {
 	lastFilter    DeckListFilter
 	decks         []Deck
 	cardExists    bool
+	cardDeckLevel string
 	masteredCount int
 }
 
@@ -81,6 +82,16 @@ func (s *stubFlashcardRepo) ListDueCards(_ context.Context, _ string, _ string, 
 
 func (s *stubFlashcardRepo) CardExists(_ context.Context, _ string) (bool, error) {
 	return s.cardExists, nil
+}
+
+func (s *stubFlashcardRepo) GetCardDeckLevel(_ context.Context, _ string) (string, error) {
+	if !s.cardExists {
+		return "", ErrCardNotFound
+	}
+	if s.cardDeckLevel != "" {
+		return s.cardDeckLevel, nil
+	}
+	return "N5", nil
 }
 
 func (s *stubFlashcardRepo) GetCardProgress(_ context.Context, _ string, _ string) (*CardProgress, error) {

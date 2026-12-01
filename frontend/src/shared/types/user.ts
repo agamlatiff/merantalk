@@ -20,6 +20,8 @@ export interface UserProfile {
   daily_goal_minutes?: number
   has_seen_roadmap_tour?: boolean
   avatar_url?: string | null
+  active_frame_id?: string | null
+  active_title_id?: string | null
 }
 
 export interface UserGamificationStats {
@@ -28,6 +30,7 @@ export interface UserGamificationStats {
   streak: number
   gems?: number | null
   last_active_at?: string | null
+  xp_booster_expires_at?: string | null
 }
 
 export interface User extends UserAccount, UserProfile, UserGamificationStats {}

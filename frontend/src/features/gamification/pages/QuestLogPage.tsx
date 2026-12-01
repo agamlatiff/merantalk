@@ -6,13 +6,17 @@ import { TrackSwitcherModal } from "@/shared/components/layout/top-bar/TrackSwit
 import { ChestRewardModal } from "@/features/gamification/components/ChestRewardModal"
 import { MonthlyBadgeModal } from "@/features/gamification/components/MonthlyBadgeModal"
 import { MonthlyBadgeEmblem } from "@/features/gamification/components/MonthlyBadgeEmblem"
-import { CVReviewSubmissionModal } from "@/features/gamification/components/CVReviewSubmissionModal"
-import { MockInterviewScheduleModal } from "@/features/gamification/components/MockInterviewScheduleModal"
 import { DailyQuestsSection } from "@/features/gamification/components/DailyQuestsSection"
 import { MilestonesAndBadgesSection } from "@/features/gamification/components/MilestonesAndBadgesSection"
 import { AkihabaraShopSection } from "@/features/gamification/components/AkihabaraShopSection"
 import { useQuests } from "@/features/gamification/hooks/useQuests"
-import type { QuestPageTab } from "@/features/gamification/constants/gamificationCatalog"
+import {
+  SHOP_ITEM_META_BY_ID,
+  getBoosterDurationMinutes,
+  getCosmeticSlot,
+  isBoosterItem,
+  type QuestPageTab,
+} from "@/features/gamification/constants/gamificationCatalog"
 import { Button3D } from "@/shared/components/ui/Button3D"
 import { KodiCharacter } from "@/shared/components/ui/KodiCharacter"
 import { triggerHaptic } from "@/shared/utils/haptics"
@@ -28,6 +32,7 @@ import {
   Storefront,
   Snowflake,
   Backpack,
+  Flask,
 } from '@phosphor-icons/react'
 
 export type { QuestPageTab }
@@ -57,24 +62,31 @@ export const QuestLogPage = () => {
     setIsChestModalOpen,
     isMonthlyBadgeModalOpen,
     setIsMonthlyBadgeModalOpen,
-    isCVModalOpen,
-    setIsCVModalOpen,
-    isMockModalOpen,
-    setIsMockModalOpen,
     isPurchasingItemId,
     isActivatingItemId,
+    isEquippingItemId,
     isClaimingChest,
     isClaimingMonthlyBadge,
     xpBoosterActive,
     xpBoosterExpiresAt,
+    activeFrameId,
+    activeTitleId,
+    canRepairStreak,
+    isProActive,
+    isLifetimePro,
     toastMessage,
     setToastMessage,
     floatingReward,
     userGems,
     inventory,
+    inventoryItems,
     claimedDailyChests,
-    shopItems,
     filteredShopItems,
+    shopTotalCount,
+    isShopLoading,
+    isFetchingNextShopPage,
+    hasNextShopPage,
+    fetchNextShopPage,
     dailyQuests,
     levelExamSummary,
     achievementBadges,
@@ -102,14 +114,30 @@ export const QuestLogPage = () => {
     handleConfirmClaimChest,
     handlePurchaseShopItem,
     handleActivateShopItem,
+    handleEquipCosmetic,
     handleClaimMonthlyBadge,
-    handleCVSubmitted,
-    handleMockScheduled,
   } = useQuests()
 
   const streakFreezeOwned = inventory['streak-freeze'] || 0
   const isMonthlyUnlocked = isMonthlyBadgeClaimed || monthlyCompletedCount >= monthlyTargetCount
   const tabTargetDenominator = totalDailyTarget > 0 ? totalDailyTarget : 3
+
+  const ownedBagEntries =
+    inventoryItems.length > 0
+      ? inventoryItems
+          .filter((entry) => entry.quantity > 0)
+          .map((entry) => ({
+            itemId: entry.item_id,
+            quantity: entry.quantity,
+            title: entry.item?.title || SHOP_ITEM_META_BY_ID[entry.item_id]?.title || entry.item_id,
+          }))
+      : Object.entries(inventory)
+          .filter(([, qty]) => qty > 0)
+          .map(([itemId, quantity]) => ({
+            itemId,
+            quantity,
+            title: SHOP_ITEM_META_BY_ID[itemId]?.title || itemId,
+          }))
 
   return (
     <div className="min-h-screen bg-[#FAFAF9] text-slate-900 font-sans flex selection:bg-blue-600/20">
@@ -182,7 +210,7 @@ export const QuestLogPage = () => {
                     {
                       id: 'shop' as QuestPageTab,
                       label: 'Toko Hadiah',
-                      badge: `${shopItems.length}`,
+                      badge: `${shopTotalCount}`,
                       Icon: Storefront,
                     },
                   ].map((tab) => {
@@ -279,16 +307,19 @@ export const QuestLogPage = () => {
                   isPurchasingItemId={isPurchasingItemId}
                   xpBoosterActive={xpBoosterActive}
                   xpBoosterExpiresAt={xpBoosterExpiresAt}
+                  activeFrameId={activeFrameId}
+                  activeTitleId={activeTitleId}
+                  canRepairStreak={canRepairStreak}
+                  isProActive={isProActive}
+                  isLifetimePro={isLifetimePro}
                   isActivatingItemId={isActivatingItemId}
+                  isEquippingItemId={isEquippingItemId}
+                  isLoading={isShopLoading}
+                  isFetchingNextPage={isFetchingNextShopPage}
+                  hasNextPage={hasNextShopPage}
+                  onLoadMore={() => void fetchNextShopPage()}
                   onActivateItem={(itemId) => void handleActivateShopItem(itemId)}
-                  onOpenCVModal={() => {
-                    triggerHaptic('tap')
-                    setIsCVModalOpen(true)
-                  }}
-                  onOpenMockModal={() => {
-                    triggerHaptic('tap')
-                    setIsMockModalOpen(true)
-                  }}
+                  onEquipCosmetic={(itemId, slot) => void handleEquipCosmetic(itemId, slot)}
                   onPurchaseItem={(item) => void handlePurchaseShopItem(item)}
                 />
               )}
@@ -436,12 +467,12 @@ export const QuestLogPage = () => {
                 </div>
               </section>
 
-              {/* ── 2. COMPACT TAS ITEM AKTIF CARD ── */}
+              {/* ── 2. COMPACT TAS PERLENGKAPAN CARD ── */}
               <section className="bg-white border-2 border-slate-200/90 rounded-3xl p-4 sm:p-5 space-y-3 shadow-2xs">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-brand font-black text-sm text-slate-900 inline-flex items-center gap-2">
                     <Backpack weight="fill" className="w-4 h-4 text-blue-600" />
-                    <span>Tas Item Aktif</span>
+                    <span>Tas Perlengkapan</span>
                   </h3>
                   {activeTab !== 'shop' && (
                     <button
@@ -458,80 +489,120 @@ export const QuestLogPage = () => {
                   )}
                 </div>
 
-                <div className="grid grid-cols-2 gap-2">
-                  {shopItems.map((item) => {
-                    const ItemIcon = item.icon
-                    const ownedCount = inventory[item.id] || 0
-                    const canTriggerAction =
-                      ownedCount > 0 &&
-                      (item.id === 'cv-review' ||
-                        item.id === 'mock-interview' ||
-                        item.id === 'xp-booster')
+                {ownedBagEntries.length === 0 ? (
+                  <div className="rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/70 p-4 text-center space-y-2.5">
+                    <p className="text-xs font-medium text-slate-600">
+                      Tas perlengkapanmu masih kosong. Tukarkan Gems untuk proteksi streak, XP Booster, atau kosmetik profil!
+                    </p>
+                    <Button3D
+                      variant="blue"
+                      size="sm"
+                      fullWidth
+                      onClick={() => {
+                        triggerHaptic('tap')
+                        setActiveTab('shop')
+                      }}
+                      className="text-xs py-2"
+                    >
+                      <span className="inline-flex items-center gap-1.5">
+                        <Storefront weight="fill" className="w-3.5 h-3.5" />
+                        <span>Buka Toko Hadiah</span>
+                      </span>
+                    </Button3D>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-2 gap-2">
+                    {ownedBagEntries.map((entry) => {
+                      const meta = SHOP_ITEM_META_BY_ID[entry.itemId]
+                      const ItemIcon = meta?.icon ?? Flask
+                      const iconBg =
+                        meta?.iconBg ??
+                        'bg-gradient-to-b from-blue-500 to-indigo-600 shadow-[0_3px_0_0_#1E3A8A]'
+                      const iconColor = meta?.iconColor ?? 'text-white'
+                      const boosterMinutes = getBoosterDurationMinutes(entry.itemId)
+                      const isBooster = isBoosterItem(entry.itemId) && boosterMinutes !== null
+                      const cosmeticSlot = getCosmeticSlot(entry.itemId)
+                      const isCosmetic = cosmeticSlot !== null
+                      const isEquipped =
+                        cosmeticSlot === 'frame'
+                          ? activeFrameId === entry.itemId
+                          : cosmeticSlot === 'title'
+                            ? activeTitleId === entry.itemId
+                            : false
+                      const isActivatingThis = isActivatingItemId === entry.itemId
+                      const isEquippingThis =
+                        isEquippingItemId === entry.itemId ||
+                        (cosmeticSlot !== null &&
+                          isEquippingItemId === `unequip-${cosmeticSlot}` &&
+                          isEquipped)
+                      const isInventoryActionBusy =
+                        Boolean(isActivatingItemId) ||
+                        Boolean(isPurchasingItemId) ||
+                        Boolean(isEquippingItemId)
 
-                    const isActivatingThis = isActivatingItemId === item.id
-                    const isInventoryActionBusy =
-                      Boolean(isActivatingItemId) || Boolean(isPurchasingItemId)
+                      let statusText = `${entry.quantity}x Siap`
+                      let statusColorClass = 'text-blue-700'
 
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        disabled={isInventoryActionBusy}
-                        onClick={() => {
-                          triggerHaptic('tap')
-                          if (ownedCount > 0 && item.id === 'cv-review') {
-                            setIsCVModalOpen(true)
-                          } else if (ownedCount > 0 && item.id === 'mock-interview') {
-                            setIsMockModalOpen(true)
-                          } else if (ownedCount > 0 && item.id === 'xp-booster') {
-                            void handleActivateShopItem('xp-booster')
-                          } else {
-                            setActiveTab('shop')
-                          }
-                        }}
-                        className={`p-2.5 rounded-2xl border-2 text-left flex items-center gap-2.5 transition-all cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 ${
-                          ownedCount > 0
-                            ? 'bg-blue-50/40 border-blue-200/90 enabled:hover:border-blue-300'
-                            : 'bg-slate-50/70 border-slate-200/80 enabled:hover:border-slate-300'
-                        }`}
-                      >
-                        <div
-                          className={`w-8 h-8 rounded-xl ${item.iconBg} ${item.iconColor} flex items-center justify-center shrink-0`}
+                      if (isActivatingThis) {
+                        statusText = 'Mengaktifkan...'
+                        statusColorClass = 'text-emerald-700'
+                      } else if (isEquippingThis) {
+                        statusText = 'Memproses...'
+                        statusColorClass = 'text-emerald-700'
+                      } else if (isBooster) {
+                        statusText = xpBoosterActive
+                          ? `2x XP · +${boosterMinutes}m (${entry.quantity}x)`
+                          : `${entry.quantity}x · Aktifkan +${boosterMinutes}m`
+                        statusColorClass = xpBoosterActive ? 'text-purple-700' : 'text-emerald-700'
+                      } else if (isCosmetic) {
+                        statusText = isEquipped ? 'Sedang Dipakai (Lepas)' : 'Dimiliki · Pakai'
+                        statusColorClass = isEquipped ? 'text-emerald-700' : 'text-blue-700'
+                      }
+
+                      return (
+                        <button
+                          key={entry.itemId}
+                          type="button"
+                          disabled={isInventoryActionBusy}
+                          onClick={() => {
+                            triggerHaptic('tap')
+                            if (isBooster) {
+                              void handleActivateShopItem(entry.itemId)
+                            } else if (cosmeticSlot) {
+                              void handleEquipCosmetic(
+                                isEquipped ? null : entry.itemId,
+                                cosmeticSlot
+                              )
+                            } else {
+                              setActiveTab('shop')
+                            }
+                          }}
+                          className={`p-2.5 rounded-2xl border-2 text-left flex items-center gap-2.5 transition-all cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 ${
+                            isEquipped
+                              ? 'bg-emerald-50/60 border-emerald-300 enabled:hover:border-emerald-400'
+                              : 'bg-blue-50/40 border-blue-200/90 enabled:hover:border-blue-300'
+                          }`}
                         >
-                          <ItemIcon weight="fill" className="w-4 h-4" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <span className="text-[11px] font-black text-slate-800 block truncate leading-tight">
-                            {item.title}
-                          </span>
-                          <span
-                            className={`text-[10px] font-mono font-bold block ${
-                              item.id === 'xp-booster' && xpBoosterActive
-                                ? 'text-purple-700'
-                                : canTriggerAction
-                                  ? 'text-emerald-700'
-                                  : ownedCount > 0
-                                    ? 'text-blue-700'
-                                    : 'text-slate-500'
-                            }`}
+                          <div
+                            className={`w-8 h-8 rounded-xl ${iconBg} ${iconColor} flex items-center justify-center shrink-0`}
                           >
-                            {isActivatingThis
-                              ? 'Mengaktifkan...'
-                              : item.id === 'xp-booster' && xpBoosterActive
-                                ? ownedCount > 0
-                                  ? `2x XP Aktif · +${ownedCount}x`
-                                  : '2x XP Aktif'
-                                : canTriggerAction
-                                  ? `${ownedCount}x · ${item.id === 'xp-booster' ? 'Aktifkan' : 'Pakai'}`
-                                  : ownedCount > 0
-                                    ? `${ownedCount}x Dimiliki`
-                                    : '0 Dimiliki'}
-                          </span>
-                        </div>
-                      </button>
-                    )
-                  })}
-                </div>
+                            <ItemIcon weight="fill" className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <span className="text-[11px] font-black text-slate-800 block truncate leading-tight">
+                              {entry.title}
+                            </span>
+                            <span
+                              className={`text-[10px] font-mono font-bold block truncate ${statusColorClass}`}
+                            >
+                              {statusText}
+                            </span>
+                          </div>
+                        </button>
+                      )
+                    })}
+                  </div>
+                )}
               </section>
             </aside>
           </div>
@@ -576,18 +647,6 @@ export const QuestLogPage = () => {
         isClaimed={isMonthlyBadgeClaimed}
         isClaiming={isClaimingMonthlyBadge}
         onClaim={() => void handleClaimMonthlyBadge()}
-      />
-
-      <CVReviewSubmissionModal
-        isOpen={isCVModalOpen}
-        onClose={() => setIsCVModalOpen(false)}
-        onSubmitted={handleCVSubmitted}
-      />
-
-      <MockInterviewScheduleModal
-        isOpen={isMockModalOpen}
-        onClose={() => setIsMockModalOpen(false)}
-        onScheduled={handleMockScheduled}
       />
     </div>
   )

@@ -42,6 +42,42 @@ func NewUsecaseWithCache(leaderboardRepo Repository, rdb *infraRedis.RedisClient
 	}
 }
 
+// CacheInvalidator deletes cached weekly leaderboard division standings from Redis.
+type CacheInvalidator struct {
+	rdb *infraRedis.RedisClient
+}
+
+// NewCacheInvalidator creates a weekly leaderboard cache invalidator backed by Redis.
+func NewCacheInvalidator(rdb *infraRedis.RedisClient) *CacheInvalidator {
+	return &CacheInvalidator{rdb: rdb}
+}
+
+// InvalidateWeeklyLeaderboard deletes the 4 current-week division keys in Redis.
+func (c *CacheInvalidator) InvalidateWeeklyLeaderboard(ctx context.Context) {
+	if c == nil {
+		return
+	}
+	InvalidateWeeklyLeaderboardCache(ctx, c.rdb)
+}
+
+// InvalidateWeeklyLeaderboardCache deletes the 4 current-week division keys in Redis.
+func InvalidateWeeklyLeaderboardCache(ctx context.Context, rdb *infraRedis.RedisClient) {
+	if rdb == nil || rdb.Client == nil {
+		return
+	}
+	wibNow := time.Now().UTC().In(progression.WIBLocation)
+	_, seasonWeek := wibNow.ISOWeek()
+	keys := []string{
+		fmt.Sprintf("leaderboard:weekly:v1:%s:%d", DivisionBronze, seasonWeek),
+		fmt.Sprintf("leaderboard:weekly:v1:%s:%d", DivisionSilver, seasonWeek),
+		fmt.Sprintf("leaderboard:weekly:v1:%s:%d", DivisionGold, seasonWeek),
+		fmt.Sprintf("leaderboard:weekly:v1:%s:%d", DivisionDiamond, seasonWeek),
+	}
+	if err := rdb.Client.Del(ctx, keys...).Err(); err != nil {
+		log.Printf("leaderboard: failed to invalidate weekly cache keys: %v", err)
+	}
+}
+
 func (u *usecase) loadDivisionStandings(ctx context.Context, cfg DivisionConfig, seasonWeek int) ([]LeaderboardEntry, int, error) {
 	cacheKey := fmt.Sprintf("leaderboard:weekly:v1:%s:%d", cfg.Division, seasonWeek)
 	if u.rdb != nil && u.rdb.Client != nil {

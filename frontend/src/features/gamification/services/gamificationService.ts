@@ -6,15 +6,20 @@ import type {
   ClaimChestResponse,
   ClaimDailyQuestApiResponse,
   ClaimMonthlyBadgeResponse,
-  CoachingSubmissionRequest,
-  CoachingSubmissionResponse,
   DailyQuestApiItem,
+  EquipCosmeticRequest,
   GamificationStatus,
-  ShopItem,
+  ShopCatalogPage,
   UserBadge,
 } from "@/features/gamification/types/gamification"
 
 export type * from "@/features/gamification/types/gamification"
+
+export interface GetShopItemsParams {
+  category?: string
+  limit?: number
+  cursor?: string
+}
 
 export const GAMIFICATION_STATUS_QUERY_KEY = ['gamification', 'status'] as const
 export const GAMIFICATION_SHOP_QUERY_KEY = ['gamification', 'shop'] as const
@@ -29,8 +34,22 @@ export const gamificationService = {
     return unwrapApiResponse(response, 'Gagal memuat status gamifikasi.')
   },
 
-  async listShopItems(options?: RequestOptions): Promise<ShopItem[]> {
-    const response = await api.get<ApiResponse<ShopItem[]>>('/gamification/shop', {
+  async getShopItems(
+    params?: GetShopItemsParams,
+    options?: RequestOptions
+  ): Promise<ShopCatalogPage> {
+    const queryParams: Record<string, string | number> = {}
+    if (params?.category && params.category !== 'all') {
+      queryParams.category = params.category
+    }
+    if (typeof params?.limit === 'number') {
+      queryParams.limit = params.limit
+    }
+    if (params?.cursor) {
+      queryParams.cursor = params.cursor
+    }
+    const response = await api.get<ApiResponse<ShopCatalogPage>>('/gamification/shop', {
+      params: queryParams,
       signal: options?.signal,
     })
     return unwrapApiResponse(response, 'Gagal memuat katalog toko hadiah.')
@@ -75,12 +94,13 @@ export const gamificationService = {
     return unwrapApiResponse(response, 'Gagal mengklaim lencana bulanan.')
   },
 
-  async submitCoaching(req: CoachingSubmissionRequest): Promise<CoachingSubmissionResponse> {
-    const response = await api.post<ApiResponse<CoachingSubmissionResponse>>(
-      '/gamification/coaching',
-      req
+  async equipCosmetic(payload: EquipCosmeticRequest): Promise<GamificationStatus> {
+    const response = await api.post<ApiResponse<{ status: GamificationStatus } | GamificationStatus>>(
+      '/gamification/cosmetics/equip',
+      payload
     )
-    return unwrapApiResponse(response, 'Gagal mengirim pengajuan mentoring.')
+    const data = unwrapApiResponse(response, 'Gagal mengubah perlengkapan kosmetik.')
+    return 'status' in data ? data.status : data
   },
 
   async getDailyQuests(options?: RequestOptions): Promise<DailyQuestApiItem[]> {

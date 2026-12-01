@@ -47,7 +47,7 @@ func scanUserInventoryRows(rows pgx.Rows) ([]UserInventoryItem, map[string]int, 
 		var si ShopItem
 		if err := rows.Scan(
 			&inv.ID, &inv.UserID, &inv.ItemID, &inv.Quantity, &inv.CreatedAt, &inv.UpdatedAt,
-			&si.ID, &si.Title, &si.Subtitle, &si.Category, &si.PriceGems, &si.Badge, &si.IsActive, &si.CreatedAt,
+			&si.ID, &si.Title, &si.Subtitle, &si.Category, &si.PriceGems, &si.Badge, &si.IsActive, &si.SortOrder, &si.ItemType, &si.CreatedAt,
 		); err != nil {
 			return nil, nil, fmt.Errorf("failed to scan user inventory row: %w", err)
 		}
@@ -99,9 +99,37 @@ func (r *PostgresRepository) GetStatus(ctx context.Context, userID string) (*Gam
 	var boosterExpiresAt *time.Time
 	err := r.db.Pool.QueryRow(
 		ctx,
-		`SELECT xp, current_level, streak, gems, xp_booster_expires_at FROM user_gamification WHERE user_id = $1`,
+		`SELECT
+			ug.xp,
+			ug.current_level,
+			ug.streak,
+			ug.gems,
+			ug.xp_booster_expires_at,
+			up.active_frame_id,
+			up.active_title_id,
+			(
+				(ug.previous_streak > 1 AND ug.streak_broken_at IS NOT NULL AND ug.streak_broken_at >= NOW() - INTERVAL '48 hours')
+				OR (
+					ug.streak > 1
+					AND ug.last_active_at IS NOT NULL
+					AND ((NOW() AT TIME ZONE 'Asia/Jakarta')::date - (ug.last_active_at AT TIME ZONE 'Asia/Jakarta')::date) >= 2
+					AND ug.last_active_at >= NOW() - INTERVAL '48 hours'
+				)
+			) AS can_repair_streak
+		 FROM user_gamification ug
+		 JOIN user_profiles up ON up.user_id = ug.user_id
+		 WHERE ug.user_id = $1::uuid`,
 		userID,
-	).Scan(&status.XP, &status.CurrentLevel, &status.Streak, &status.Gems, &boosterExpiresAt)
+	).Scan(
+		&status.XP,
+		&status.CurrentLevel,
+		&status.Streak,
+		&status.Gems,
+		&boosterExpiresAt,
+		&status.ActiveFrameID,
+		&status.ActiveTitleID,
+		&status.CanRepairStreak,
+	)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return nil, user.ErrUserNotFound
@@ -129,11 +157,11 @@ func (r *PostgresRepository) GetStatus(ctx context.Context, userID string) (*Gam
 		invRows, qErr := r.db.Pool.Query(
 			ctx,
 			`SELECT ui.id, ui.user_id, ui.item_id, ui.quantity, ui.created_at, ui.updated_at,
-			        si.id, si.title, si.subtitle, si.category, si.price_gems, si.badge, si.is_active, si.created_at
+			        si.id, si.title, si.subtitle, si.category, si.price_gems, si.badge, si.is_active, si.sort_order, si.item_type, si.created_at
 			 FROM user_inventories ui
 			 JOIN shop_items si ON ui.item_id = si.id
 			 WHERE ui.user_id = $1
-			 ORDER BY si.price_gems ASC, si.id ASC`,
+			 ORDER BY si.sort_order ASC, si.id ASC`,
 			userID,
 		)
 		if qErr != nil {
@@ -330,21 +358,21 @@ func (r *PostgresRepository) AddXPAndGems(ctx context.Context, userID string, xp
 	return &stats, nil
 }
 
-// GetShopItems retrieves items from the Akihabara arcade catalog
+// GetShopItems retrieves items from the gamification shop catalog
 func (r *PostgresRepository) GetShopItems(ctx context.Context, onlyAvailable bool) ([]ShopItem, error) {
 	var query string
 	if onlyAvailable {
 		query = `
-			SELECT id, title, subtitle, category, price_gems, badge, is_active, created_at
+			SELECT id, title, subtitle, category, price_gems, badge, is_active, sort_order, item_type, created_at
 			FROM shop_items
 			WHERE is_active = true
-			ORDER BY price_gems ASC, id ASC
+			ORDER BY sort_order ASC, id ASC
 		`
 	} else {
 		query = `
-			SELECT id, title, subtitle, category, price_gems, badge, is_active, created_at
+			SELECT id, title, subtitle, category, price_gems, badge, is_active, sort_order, item_type, created_at
 			FROM shop_items
-			ORDER BY price_gems ASC, id ASC
+			ORDER BY sort_order ASC, id ASC
 		`
 	}
 	rows, err := r.db.Pool.Query(ctx, query)
@@ -358,7 +386,7 @@ func (r *PostgresRepository) GetShopItems(ctx context.Context, onlyAvailable boo
 		var item ShopItem
 		if err := rows.Scan(
 			&item.ID, &item.Title, &item.Subtitle, &item.Category,
-			&item.PriceGems, &item.Badge, &item.IsActive, &item.CreatedAt,
+			&item.PriceGems, &item.Badge, &item.IsActive, &item.SortOrder, &item.ItemType, &item.CreatedAt,
 		); err != nil {
 			return nil, fmt.Errorf("failed to scan shop item: %w", err)
 		}
@@ -371,17 +399,86 @@ func (r *PostgresRepository) GetShopItems(ctx context.Context, onlyAvailable boo
 	return items, nil
 }
 
+// GetShopCatalogPage retrieves up to limit+1 active shop items using keyset pagination (0 OFFSET) along with total_count.
+func (r *PostgresRepository) GetShopCatalogPage(
+	ctx context.Context,
+	category string,
+	afterSortOrder int,
+	afterID string,
+	hasCursor bool,
+	limit int,
+) ([]ShopItem, int, error) {
+	var totalCount int
+	countQuery := `
+		SELECT COUNT(*)::int
+		FROM shop_items
+		WHERE is_active = true
+		  AND ($1 = '' OR category = $1)
+	`
+	if err := r.db.Pool.QueryRow(ctx, countQuery, category).Scan(&totalCount); err != nil {
+		return nil, 0, fmt.Errorf("failed to count shop items: %w", err)
+	}
+
+	var (
+		rows pgx.Rows
+		err  error
+	)
+	if hasCursor {
+		pageQuery := `
+			SELECT id, title, subtitle, category, price_gems, badge, is_active, sort_order, item_type, created_at
+			FROM shop_items
+			WHERE is_active = true
+			  AND ($1 = '' OR category = $1)
+			  AND (sort_order > $2 OR (sort_order = $2 AND id > $3))
+			ORDER BY sort_order ASC, id ASC
+			LIMIT $4
+		`
+		rows, err = r.db.Pool.Query(ctx, pageQuery, category, afterSortOrder, afterID, limit+1)
+	} else {
+		pageQuery := `
+			SELECT id, title, subtitle, category, price_gems, badge, is_active, sort_order, item_type, created_at
+			FROM shop_items
+			WHERE is_active = true
+			  AND ($1 = '' OR category = $1)
+			ORDER BY sort_order ASC, id ASC
+			LIMIT $2
+		`
+		rows, err = r.db.Pool.Query(ctx, pageQuery, category, limit+1)
+	}
+	if err != nil {
+		return nil, 0, fmt.Errorf("failed to query shop catalog page: %w", err)
+	}
+	defer rows.Close()
+
+	items := make([]ShopItem, 0, limit+1)
+	for rows.Next() {
+		var item ShopItem
+		if err := rows.Scan(
+			&item.ID, &item.Title, &item.Subtitle, &item.Category,
+			&item.PriceGems, &item.Badge, &item.IsActive, &item.SortOrder, &item.ItemType, &item.CreatedAt,
+		); err != nil {
+			return nil, 0, fmt.Errorf("failed to scan shop catalog item: %w", err)
+		}
+		normalizeShopItem(&item)
+		items = append(items, item)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, 0, fmt.Errorf("rows iteration error in shop catalog page: %w", err)
+	}
+	return items, totalCount, nil
+}
+
 // GetShopItemByID retrieves a single shop item by ID
 func (r *PostgresRepository) GetShopItemByID(ctx context.Context, itemID string) (*ShopItem, error) {
 	query := `
-		SELECT id, title, subtitle, category, price_gems, badge, is_active, created_at
+		SELECT id, title, subtitle, category, price_gems, badge, is_active, sort_order, item_type, created_at
 		FROM shop_items
 		WHERE id = $1
 	`
 	var item ShopItem
 	err := r.db.Pool.QueryRow(ctx, query, itemID).Scan(
 		&item.ID, &item.Title, &item.Subtitle, &item.Category,
-		&item.PriceGems, &item.Badge, &item.IsActive, &item.CreatedAt,
+		&item.PriceGems, &item.Badge, &item.IsActive, &item.SortOrder, &item.ItemType, &item.CreatedAt,
 	)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
@@ -400,11 +497,11 @@ func (r *PostgresRepository) GetUserInventory(ctx context.Context, userID string
 	}
 	query := `
 		SELECT ui.id, ui.user_id, ui.item_id, ui.quantity, ui.created_at, ui.updated_at,
-		       si.id, si.title, si.subtitle, si.category, si.price_gems, si.badge, si.is_active, si.created_at
+		       si.id, si.title, si.subtitle, si.category, si.price_gems, si.badge, si.is_active, si.sort_order, si.item_type, si.created_at
 		FROM user_inventories ui
 		JOIN shop_items si ON ui.item_id = si.id
 		WHERE ui.user_id = $1
-		ORDER BY si.price_gems ASC, ui.id ASC
+		ORDER BY si.sort_order ASC, ui.id ASC
 	`
 	rows, err := r.db.Pool.Query(ctx, query, userID)
 	if err != nil {
@@ -419,7 +516,7 @@ func (r *PostgresRepository) GetUserInventory(ctx context.Context, userID string
 	return items, nil
 }
 
-// BuyShopItem handles an atomic transaction verifying availability, locking user gems, deducting gems, and incrementing user inventory
+// BuyShopItem handles an atomic transaction verifying availability, locking user gems, deducting gems, and applying item effects.
 func (r *PostgresRepository) BuyShopItem(ctx context.Context, userID string, itemID string, _ int) (*UserInventoryItem, int, error) {
 	if err := validateUserUUID(userID); err != nil {
 		return nil, 0, err
@@ -428,15 +525,16 @@ func (r *PostgresRepository) BuyShopItem(ctx context.Context, userID string, ite
 	if err != nil {
 		return nil, 0, fmt.Errorf("failed to begin shop transaction: %w", err)
 	}
-	defer tx.Rollback(ctx)
+	defer progression.RollbackTx(ctx, tx, "gamification.BuyShopItem")
 
 	var priceGems int
 	var isActive bool
+	var itemType string
 	err = tx.QueryRow(
 		ctx,
-		`SELECT price_gems, is_active FROM shop_items WHERE id = $1 FOR SHARE`,
+		`SELECT price_gems, is_active, item_type FROM shop_items WHERE id = $1 FOR SHARE`,
 		itemID,
-	).Scan(&priceGems, &isActive)
+	).Scan(&priceGems, &isActive, &itemType)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return nil, 0, ErrShopItemNotFound
@@ -447,12 +545,33 @@ func (r *PostgresRepository) BuyShopItem(ctx context.Context, userID string, ite
 		return nil, 0, ErrItemUnavailable
 	}
 
-	var currentGems int
+	var (
+		currentGems      int
+		currentStreak    int
+		previousStreak   int
+		dbNow            time.Time
+		canRepairBroken  bool
+		canRepairPending bool
+	)
 	err = tx.QueryRow(
 		ctx,
-		`SELECT gems FROM user_gamification WHERE user_id = $1 FOR UPDATE`,
+		`SELECT
+			gems,
+			streak,
+			previous_streak,
+			NOW(),
+			(previous_streak > 1 AND streak_broken_at IS NOT NULL AND streak_broken_at >= NOW() - INTERVAL '48 hours') AS can_repair_broken,
+			(
+				streak > 1
+				AND last_active_at IS NOT NULL
+				AND ((NOW() AT TIME ZONE 'Asia/Jakarta')::date - (last_active_at AT TIME ZONE 'Asia/Jakarta')::date) >= 2
+				AND last_active_at >= NOW() - INTERVAL '48 hours'
+			) AS can_repair_pending
+		 FROM user_gamification
+		 WHERE user_id = $1::uuid
+		 FOR UPDATE`,
 		userID,
-	).Scan(&currentGems)
+	).Scan(&currentGems, &currentStreak, &previousStreak, &dbNow, &canRepairBroken, &canRepairPending)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return nil, 0, user.ErrUserNotFound
@@ -463,46 +582,236 @@ func (r *PostgresRepository) BuyShopItem(ctx context.Context, userID string, ite
 		return nil, 0, ErrInsufficientGems
 	}
 
-	var remainingGems int
-	err = tx.QueryRow(
-		ctx,
-		`UPDATE user_gamification SET gems = gems - $2, updated_at = NOW() WHERE user_id = $1 RETURNING gems`,
-		userID, priceGems,
-	).Scan(&remainingGems)
-	if err != nil {
-		return nil, 0, fmt.Errorf("failed to deduct gems: %w", err)
-	}
+	switch {
+	case itemID == "streak-repair":
+		var remainingGems int
+		var restoredStreak int
+		var repairMode string
+		switch {
+		case canRepairBroken:
+			restoredStreak = previousStreak
+			repairMode = "broken"
+			err = tx.QueryRow(
+				ctx,
+				`UPDATE user_gamification
+				 SET gems = gems - $2,
+				     streak = previous_streak,
+				     previous_streak = 0,
+				     streak_broken_at = NULL,
+				     last_active_at = NOW(),
+				     updated_at = NOW()
+				 WHERE user_id = $1::uuid AND gems >= $2
+				 RETURNING gems`,
+				userID, priceGems,
+			).Scan(&remainingGems)
+		case canRepairPending:
+			restoredStreak = currentStreak
+			repairMode = "pending"
+			err = tx.QueryRow(
+				ctx,
+				`UPDATE user_gamification
+				 SET gems = gems - $2,
+				     last_active_at = NOW(),
+				     updated_at = NOW()
+				 WHERE user_id = $1::uuid AND gems >= $2
+				 RETURNING gems`,
+				userID, priceGems,
+			).Scan(&remainingGems)
+		default:
+			return nil, 0, ErrNoBrokenStreak
+		}
+		if err != nil {
+			if errors.Is(err, pgx.ErrNoRows) {
+				return nil, 0, ErrInsufficientGems
+			}
+			return nil, 0, fmt.Errorf("failed to apply streak repair: %w", err)
+		}
+		if _, err := tx.Exec(
+			ctx,
+			`INSERT INTO user_activity_logs (user_id, activity_type, xp_earned, metadata, created_at)
+			 VALUES ($1::uuid, 'streak_repaired', 0, jsonb_build_object('restored_streak', $2::int, 'repair_mode', $3::text), NOW())`,
+			userID, restoredStreak, repairMode,
+		); err != nil {
+			return nil, 0, fmt.Errorf("failed to log streak repair: %w", err)
+		}
+		if err := tx.Commit(ctx); err != nil {
+			return nil, 0, fmt.Errorf("failed to commit streak repair tx: %w", err)
+		}
+		nowUTC := dbNow.UTC()
+		return &UserInventoryItem{
+			UserID:    userID,
+			ItemID:    itemID,
+			Quantity:  0,
+			CreatedAt: nowUTC,
+			UpdatedAt: nowUTC,
+		}, remainingGems, nil
 
-	invQuery := `
-		INSERT INTO user_inventories (user_id, item_id, quantity, created_at, updated_at)
-		VALUES ($1, $2, 1, NOW(), NOW())
-		ON CONFLICT (user_id, item_id)
-		DO UPDATE SET quantity = user_inventories.quantity + 1, updated_at = NOW()
-		RETURNING id, user_id, item_id, quantity, created_at, updated_at
-	`
-	var inv UserInventoryItem
-	err = tx.QueryRow(ctx, invQuery, userID, itemID).Scan(
-		&inv.ID, &inv.UserID, &inv.ItemID, &inv.Quantity, &inv.CreatedAt, &inv.UpdatedAt,
-	)
-	if err != nil {
-		return nil, 0, fmt.Errorf("failed to increment user inventory: %w", err)
-	}
+	case itemID == "pro-trial-pass":
+		var subTier string
+		var subExpiresAt *time.Time
+		err = tx.QueryRow(
+			ctx,
+			`SELECT COALESCE(subscription_tier, 'free'), subscription_expires_at FROM users WHERE id = $1::uuid FOR UPDATE`,
+			userID,
+		).Scan(&subTier, &subExpiresAt)
+		if err != nil {
+			if errors.Is(err, pgx.ErrNoRows) {
+				return nil, 0, user.ErrUserNotFound
+			}
+			return nil, 0, fmt.Errorf("failed to lock user subscription for pro trial: %w", err)
+		}
+		if subTier == "pro" && subExpiresAt == nil {
+			return nil, 0, ErrAlreadyLifetimePro
+		}
 
-	if err := tx.Commit(ctx); err != nil {
-		return nil, 0, fmt.Errorf("failed to commit shop purchase tx: %w", err)
-	}
+		var remainingGems int
+		err = tx.QueryRow(
+			ctx,
+			`UPDATE user_gamification SET gems = gems - $2, updated_at = NOW() WHERE user_id = $1::uuid AND gems >= $2 RETURNING gems`,
+			userID, priceGems,
+		).Scan(&remainingGems)
+		if err != nil {
+			if errors.Is(err, pgx.ErrNoRows) {
+				return nil, 0, ErrInsufficientGems
+			}
+			return nil, 0, fmt.Errorf("failed to deduct gems for pro trial: %w", err)
+		}
 
-	return &inv, remainingGems, nil
+		var newExpiresAt time.Time
+		err = tx.QueryRow(
+			ctx,
+			`UPDATE users
+			 SET subscription_tier = 'pro',
+			     subscription_expires_at = GREATEST(COALESCE(subscription_expires_at, NOW()), NOW()) + INTERVAL '24 hours',
+			     updated_at = NOW()
+			 WHERE id = $1::uuid
+			 RETURNING subscription_expires_at`,
+			userID,
+		).Scan(&newExpiresAt)
+		if err != nil {
+			return nil, 0, fmt.Errorf("failed to activate pro trial pass: %w", err)
+		}
+
+		if _, err := tx.Exec(
+			ctx,
+			`INSERT INTO user_activity_logs (user_id, activity_type, xp_earned, metadata, created_at)
+			 VALUES ($1::uuid, 'pro_trial_activated', 0, jsonb_build_object('item_id', 'pro-trial-pass', 'expires_at', $2::timestamptz), NOW())`,
+			userID, newExpiresAt,
+		); err != nil {
+			return nil, 0, fmt.Errorf("failed to log pro trial activation: %w", err)
+		}
+
+		if err := tx.Commit(ctx); err != nil {
+			return nil, 0, fmt.Errorf("failed to commit pro trial tx: %w", err)
+		}
+		nowUTC := dbNow.UTC()
+		return &UserInventoryItem{
+			UserID:    userID,
+			ItemID:    itemID,
+			Quantity:  0,
+			CreatedAt: nowUTC,
+			UpdatedAt: nowUTC,
+		}, remainingGems, nil
+
+	case itemType == "cosmetic":
+		var existingQty int
+		qtyErr := tx.QueryRow(
+			ctx,
+			`SELECT quantity FROM user_inventories WHERE user_id = $1::uuid AND item_id = $2 FOR UPDATE`,
+			userID, itemID,
+		).Scan(&existingQty)
+		if qtyErr == nil && existingQty >= 1 {
+			return nil, 0, ErrItemAlreadyOwned
+		}
+		if qtyErr != nil && !errors.Is(qtyErr, pgx.ErrNoRows) {
+			return nil, 0, fmt.Errorf("failed to check cosmetic ownership: %w", qtyErr)
+		}
+
+		var remainingGems int
+		err = tx.QueryRow(
+			ctx,
+			`UPDATE user_gamification SET gems = gems - $2, updated_at = NOW() WHERE user_id = $1::uuid AND gems >= $2 RETURNING gems`,
+			userID, priceGems,
+		).Scan(&remainingGems)
+		if err != nil {
+			if errors.Is(err, pgx.ErrNoRows) {
+				return nil, 0, ErrInsufficientGems
+			}
+			return nil, 0, fmt.Errorf("failed to deduct gems for cosmetic: %w", err)
+		}
+
+		invQuery := `
+			INSERT INTO user_inventories (user_id, item_id, quantity, created_at, updated_at)
+			VALUES ($1::uuid, $2, 1, NOW(), NOW())
+			ON CONFLICT (user_id, item_id)
+			DO UPDATE SET quantity = 1, updated_at = NOW()
+			RETURNING id, user_id, item_id, quantity, created_at, updated_at
+		`
+		var inv UserInventoryItem
+		err = tx.QueryRow(ctx, invQuery, userID, itemID).Scan(
+			&inv.ID, &inv.UserID, &inv.ItemID, &inv.Quantity, &inv.CreatedAt, &inv.UpdatedAt,
+		)
+		if err != nil {
+			return nil, 0, fmt.Errorf("failed to grant cosmetic item: %w", err)
+		}
+		if err := tx.Commit(ctx); err != nil {
+			return nil, 0, fmt.Errorf("failed to commit cosmetic purchase tx: %w", err)
+		}
+		return &inv, remainingGems, nil
+
+	default:
+		var remainingGems int
+		err = tx.QueryRow(
+			ctx,
+			`UPDATE user_gamification SET gems = gems - $2, updated_at = NOW() WHERE user_id = $1::uuid AND gems >= $2 RETURNING gems`,
+			userID, priceGems,
+		).Scan(&remainingGems)
+		if err != nil {
+			if errors.Is(err, pgx.ErrNoRows) {
+				return nil, 0, ErrInsufficientGems
+			}
+			return nil, 0, fmt.Errorf("failed to deduct gems: %w", err)
+		}
+
+		targetItemID := itemID
+		creditQty := 1
+		if itemID == "streak-freeze-pack" {
+			targetItemID = "streak-freeze"
+			creditQty = 3
+		}
+
+		invQuery := `
+			INSERT INTO user_inventories (user_id, item_id, quantity, created_at, updated_at)
+			VALUES ($1::uuid, $2, $3, NOW(), NOW())
+			ON CONFLICT (user_id, item_id)
+			DO UPDATE SET quantity = user_inventories.quantity + $3, updated_at = NOW()
+			RETURNING id, user_id, item_id, quantity, created_at, updated_at
+		`
+		var inv UserInventoryItem
+		err = tx.QueryRow(ctx, invQuery, userID, targetItemID, creditQty).Scan(
+			&inv.ID, &inv.UserID, &inv.ItemID, &inv.Quantity, &inv.CreatedAt, &inv.UpdatedAt,
+		)
+		if err != nil {
+			return nil, 0, fmt.Errorf("failed to increment user inventory: %w", err)
+		}
+
+		if err := tx.Commit(ctx); err != nil {
+			return nil, 0, fmt.Errorf("failed to commit shop purchase tx: %w", err)
+		}
+		return &inv, remainingGems, nil
+	}
 }
 
-// ActivateShopItem consumes 1 unit of an activatable item (e.g. xp-booster) and activates or extends its duration atomically.
+// ActivateShopItem consumes 1 unit of an activatable booster item (15m/30m/60m) and extends its 2x XP window atomically.
 func (r *PostgresRepository) ActivateShopItem(ctx context.Context, userID string, itemID string) (*time.Time, error) {
 	if err := validateUserUUID(userID); err != nil {
 		return nil, err
 	}
-	if itemID != "xp-booster" {
+	duration, ok := ResolveXPBoosterDuration(itemID)
+	if !ok {
 		return nil, ErrItemNotActivatable
 	}
+	durationMinutes := int(duration / time.Minute)
 
 	tx, err := r.db.Pool.Begin(ctx)
 	if err != nil {
@@ -538,11 +847,11 @@ func (r *PostgresRepository) ActivateShopItem(ctx context.Context, userID string
 	err = tx.QueryRow(
 		ctx,
 		`UPDATE user_gamification
-		 SET xp_booster_expires_at = GREATEST(COALESCE(xp_booster_expires_at, NOW()), NOW()) + INTERVAL '15 minutes',
+		 SET xp_booster_expires_at = GREATEST(COALESCE(xp_booster_expires_at, NOW()), NOW()) + ($2::int * INTERVAL '1 minute'),
 		     updated_at = NOW()
 		 WHERE user_id = $1::uuid
 		 RETURNING xp_booster_expires_at`,
-		userID,
+		userID, durationMinutes,
 	).Scan(&expiresAt)
 	if err != nil {
 		return nil, fmt.Errorf("failed to update xp booster expiration: %w", err)
@@ -551,8 +860,8 @@ func (r *PostgresRepository) ActivateShopItem(ctx context.Context, userID string
 	if _, err := tx.Exec(
 		ctx,
 		`INSERT INTO user_activity_logs (user_id, activity_type, xp_earned, metadata, created_at)
-		 VALUES ($1::uuid, 'xp_booster_activated', 0, jsonb_build_object('item_id', $2::text, 'expires_at', $3::timestamptz), NOW())`,
-		userID, itemID, expiresAt,
+		 VALUES ($1::uuid, 'xp_booster_activated', 0, jsonb_build_object('item_id', $2::text, 'duration_minutes', $3::int, 'expires_at', $4::timestamptz), NOW())`,
+		userID, itemID, durationMinutes, expiresAt,
 	); err != nil {
 		return nil, fmt.Errorf("failed to log item activation: %w", err)
 	}
@@ -562,6 +871,75 @@ func (r *PostgresRepository) ActivateShopItem(ctx context.Context, userID string
 	}
 	expiresUTC := expiresAt.UTC()
 	return &expiresUTC, nil
+}
+
+// EquipCosmetic atomically verifies cosmetic definition, slot match, and ownership before updating user_profiles.
+func (r *PostgresRepository) EquipCosmetic(ctx context.Context, userID string, slot string, itemID *string) error {
+	if err := validateUserUUID(userID); err != nil {
+		return err
+	}
+	cleanSlot, cleanItemID, err := ValidateCosmeticSlot(slot, itemID)
+	if err != nil {
+		return err
+	}
+
+	tx, err := r.db.Pool.Begin(ctx)
+	if err != nil {
+		return fmt.Errorf("failed to begin equip cosmetic tx: %w", err)
+	}
+	defer progression.RollbackTx(ctx, tx, "gamification.EquipCosmetic")
+
+	if cleanItemID != nil {
+		var itemType string
+		if err := tx.QueryRow(
+			ctx,
+			`SELECT item_type FROM shop_items WHERE id = $1`,
+			*cleanItemID,
+		).Scan(&itemType); err != nil {
+			if errors.Is(err, pgx.ErrNoRows) {
+				return ErrShopItemNotFound
+			}
+			return fmt.Errorf("failed to verify cosmetic shop item: %w", err)
+		}
+		if itemType != "cosmetic" {
+			return ErrInvalidCosmeticSlot
+		}
+
+		var qty int
+		if err := tx.QueryRow(
+			ctx,
+			`SELECT quantity FROM user_inventories WHERE user_id = $1::uuid AND item_id = $2 FOR SHARE`,
+			userID, *cleanItemID,
+		).Scan(&qty); err != nil {
+			if errors.Is(err, pgx.ErrNoRows) {
+				return ErrItemNotOwned
+			}
+			return fmt.Errorf("failed to verify cosmetic inventory ownership: %w", err)
+		}
+		if qty < 1 {
+			return ErrItemNotOwned
+		}
+	}
+
+	var updateQuery string
+	if cleanSlot == "frame" {
+		updateQuery = `UPDATE user_profiles SET active_frame_id = $2, updated_at = NOW() WHERE user_id = $1::uuid`
+	} else {
+		updateQuery = `UPDATE user_profiles SET active_title_id = $2, updated_at = NOW() WHERE user_id = $1::uuid`
+	}
+
+	tag, err := tx.Exec(ctx, updateQuery, userID, cleanItemID)
+	if err != nil {
+		return fmt.Errorf("failed to update equipped cosmetic: %w", err)
+	}
+	if tag.RowsAffected() == 0 {
+		return user.ErrUserNotFound
+	}
+
+	if err := tx.Commit(ctx); err != nil {
+		return fmt.Errorf("failed to commit equip cosmetic tx: %w", err)
+	}
+	return nil
 }
 
 // GetBadges retrieves all registered earnable achievement badges
@@ -744,7 +1122,7 @@ func evaluateAndConsumeStreakTx(
 	currentStreak int,
 	lastActiveAt *time.Time,
 	now time.Time,
-) (int, error) {
+) (int, bool, error) {
 	var availableFreezes int
 	freezeErr := tx.QueryRow(
 		ctx,
@@ -755,11 +1133,11 @@ func evaluateAndConsumeStreakTx(
 		if errors.Is(freezeErr, pgx.ErrNoRows) {
 			availableFreezes = 0
 		} else {
-			return 0, fmt.Errorf("failed to inspect streak-freeze inventory: %w", freezeErr)
+			return 0, false, fmt.Errorf("failed to inspect streak-freeze inventory: %w", freezeErr)
 		}
 	}
 
-	newStreak, streakChanged, freezesUsed := progression.EvaluateDailyStreakWithFreeze(lastActiveAt, currentStreak, availableFreezes, now)
+	newStreak, streakChanged, freezesUsed, streakBroken := progression.EvaluateDailyStreakDetailed(lastActiveAt, currentStreak, availableFreezes, now)
 	if !streakChanged {
 		newStreak = currentStreak
 	}
@@ -769,7 +1147,7 @@ func evaluateAndConsumeStreakTx(
 			`UPDATE user_inventories SET quantity = quantity - $2, updated_at = NOW() WHERE user_id = $1::uuid AND item_id = 'streak-freeze' AND quantity >= $2`,
 			userID, freezesUsed,
 		); err != nil {
-			return 0, fmt.Errorf("failed to consume streak-freeze: %w", err)
+			return 0, false, fmt.Errorf("failed to consume streak-freeze: %w", err)
 		}
 		if _, err := tx.Exec(
 			ctx,
@@ -777,10 +1155,10 @@ func evaluateAndConsumeStreakTx(
 			 VALUES ($1::uuid, 'streak_freeze_consumed', 0, jsonb_build_object('freezes_used', $2::int), NOW())`,
 			userID, freezesUsed,
 		); err != nil {
-			return 0, fmt.Errorf("failed to log streak freeze consumption: %w", err)
+			return 0, false, fmt.Errorf("failed to log streak freeze consumption: %w", err)
 		}
 	}
-	return newStreak, nil
+	return newStreak, streakBroken, nil
 }
 
 // ClaimDailyChest records a milestone chest reward and awards XP/gems atomically using Asia/Jakarta date
@@ -860,7 +1238,7 @@ func (r *PostgresRepository) ClaimDailyChest(ctx context.Context, claim *DailyCh
 		return fmt.Errorf("failed to record daily chest claim: %w", err)
 	}
 
-	newStreak, err := evaluateAndConsumeStreakTx(ctx, tx, claim.UserID, currentStreak, lastActive, dbNow)
+	newStreak, streakBroken, err := evaluateAndConsumeStreakTx(ctx, tx, claim.UserID, currentStreak, lastActive, dbNow)
 	if err != nil {
 		return err
 	}
@@ -877,11 +1255,13 @@ func (r *PostgresRepository) ClaimDailyChest(ctx context.Context, claim *DailyCh
 		    current_level = $3,
 		    gems = GREATEST(0, gems + $4),
 		    streak = $5,
+		    previous_streak = CASE WHEN $6 THEN $7 ELSE previous_streak END,
+		    streak_broken_at = CASE WHEN $6 THEN NOW() ELSE streak_broken_at END,
 		    last_active_at = NOW(),
 		    updated_at = NOW()
 		WHERE user_id = $1::uuid
 	`
-	tag, err := tx.Exec(ctx, updateQuery, claim.UserID, newXP, newLevel, claim.GemsAwarded, newStreak)
+	tag, err := tx.Exec(ctx, updateQuery, claim.UserID, newXP, newLevel, claim.GemsAwarded, newStreak, streakBroken, currentStreak)
 	if err != nil {
 		return fmt.Errorf("failed to update gamification stats for chest: %w", err)
 	}
@@ -1143,7 +1523,7 @@ func (r *PostgresRepository) ClaimDailyQuest(ctx context.Context, userID string,
 
 	newXP := currentXP + xpReward
 	newLevel := progression.CalculateLevel(newXP)
-	newStreak, err := evaluateAndConsumeStreakTx(ctx, tx, userID, currentStreak, lastActive, dbNow)
+	newStreak, streakBroken, err := evaluateAndConsumeStreakTx(ctx, tx, userID, currentStreak, lastActive, dbNow)
 	if err != nil {
 		return nil, err
 	}
@@ -1153,11 +1533,13 @@ func (r *PostgresRepository) ClaimDailyQuest(ctx context.Context, userID string,
 		SET xp = $2,
 		    current_level = $3,
 		    streak = $4,
+		    previous_streak = CASE WHEN $5 THEN $6 ELSE previous_streak END,
+		    streak_broken_at = CASE WHEN $5 THEN NOW() ELSE streak_broken_at END,
 		    last_active_at = NOW(),
 		    updated_at = NOW()
 		WHERE user_id = $1::uuid
 	`
-	if _, err := tx.Exec(ctx, updateStatsQuery, userID, newXP, newLevel, newStreak); err != nil {
+	if _, err := tx.Exec(ctx, updateStatsQuery, userID, newXP, newLevel, newStreak, streakBroken, currentStreak); err != nil {
 		return nil, fmt.Errorf("failed to update gamification stats for daily quest: %w", err)
 	}
 
@@ -1281,53 +1663,4 @@ func (r *PostgresRepository) ClaimMonthlyBadge(ctx context.Context, userID strin
 		return nil, fmt.Errorf("failed to commit monthly badge claim: %w", err)
 	}
 	return &claim, nil
-}
-
-// CreateCoachingSubmission atomically consumes the required coaching coupon from user_inventories
-// and records a mentorship or CV review request.
-func (r *PostgresRepository) CreateCoachingSubmission(ctx context.Context, sub *CoachingSubmission) error {
-	if err := validateUserUUID(sub.UserID); err != nil {
-		return err
-	}
-	tx, err := r.db.Pool.Begin(ctx)
-	if err != nil {
-		return fmt.Errorf("failed to begin coaching submission tx: %w", err)
-	}
-	defer tx.Rollback(ctx)
-
-	var remainingQty int
-	err = tx.QueryRow(
-		ctx,
-		`UPDATE user_inventories
-		 SET quantity = quantity - 1, updated_at = NOW()
-		 WHERE user_id = $1 AND item_id = $2 AND quantity > 0
-		 RETURNING quantity`,
-		sub.UserID, sub.Type,
-	).Scan(&remainingQty)
-	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
-			return ErrInsufficientCoupons
-		}
-		return fmt.Errorf("failed to consume coaching coupon: %w", err)
-	}
-
-	query := `
-		INSERT INTO coaching_submissions (
-			user_id, type, target_role, github_url, resume_url, discord_handle, interview_language, focus_topic, preferred_time, notes, status, created_at, updated_at
-		) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, NOW(), NOW())
-		RETURNING id, created_at, updated_at
-	`
-	if sub.Status == "" {
-		sub.Status = "pending"
-	}
-
-	err = tx.QueryRow(
-		ctx, query,
-		sub.UserID, sub.Type, sub.TargetRole, sub.GitHubURL, sub.ResumeURL,
-		sub.DiscordHandle, sub.InterviewLanguage, sub.FocusTopic, sub.PreferredTime, sub.Notes, sub.Status,
-	).Scan(&sub.ID, &sub.CreatedAt, &sub.UpdatedAt)
-	if err != nil {
-		return fmt.Errorf("failed to create coaching submission: %w", err)
-	}
-	return tx.Commit(ctx)
 }

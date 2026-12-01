@@ -38,7 +38,7 @@ func (r *PostgresRepository) GetDivisionStandings(ctx context.Context, minXP int
 // GetDivisionStandingsWithTotal queries top division standings alongside total competitors in that division.
 func (r *PostgresRepository) GetDivisionStandingsWithTotal(ctx context.Context, minXP int, maxXP int, limit int) ([]LeaderboardEntry, int, error) {
 	query := `
-		SELECT u.id, up.name, up.username, up.avatar_url, ug.xp, ug.current_level, ug.streak,
+		SELECT u.id, up.name, up.username, up.avatar_url, up.active_frame_id, up.active_title_id, ug.xp, ug.current_level, ug.streak,
 		       COALESCE(weekly.week_xp, 0) AS week_xp,
 		       COUNT(*) OVER() AS total_competitors
 		FROM users u
@@ -75,6 +75,8 @@ func (r *PostgresRepository) GetDivisionStandingsWithTotal(ctx context.Context, 
 			&e.Name,
 			&e.Username,
 			&e.AvatarURL,
+			&e.ActiveFrameID,
+			&e.ActiveTitleID,
 			&e.TotalXP,
 			&e.CurrentLevel,
 			&e.Streak,
@@ -100,7 +102,7 @@ func (r *PostgresRepository) GetUserStanding(ctx context.Context, userID string)
 
 	query := `
 		WITH target AS (
-			SELECT u.id, up.name, up.username, up.avatar_url, ug.xp, ug.current_level, ug.streak,
+			SELECT u.id, up.name, up.username, up.avatar_url, up.active_frame_id, up.active_title_id, ug.xp, ug.current_level, ug.streak,
 			       COALESCE((
 			           SELECT SUM(xp_earned)
 			           FROM user_activity_logs
@@ -140,7 +142,7 @@ func (r *PostgresRepository) GetUserStanding(ctx context.Context, userID string)
 			) weekly ON weekly.user_id = u.id
 			WHERE ug.xp >= db.min_xp AND ug.xp < db.max_xp
 		)
-		SELECT t.id, t.name, t.username, t.avatar_url, t.xp, t.current_level, t.streak, t.week_xp,
+		SELECT t.id, t.name, t.username, t.avatar_url, t.active_frame_id, t.active_title_id, t.xp, t.current_level, t.streak, t.week_xp,
 		       1 + (
 		           SELECT COUNT(*)
 		           FROM peers p
@@ -155,6 +157,8 @@ func (r *PostgresRepository) GetUserStanding(ctx context.Context, userID string)
 		&e.Name,
 		&e.Username,
 		&e.AvatarURL,
+		&e.ActiveFrameID,
+		&e.ActiveTitleID,
 		&e.TotalXP,
 		&e.CurrentLevel,
 		&e.Streak,
@@ -171,8 +175,16 @@ func (r *PostgresRepository) GetUserStanding(ctx context.Context, userID string)
 }
 
 const previousWeekStandingQuery = `
-	WITH target AS (
-		SELECT u.id, ug.xp, ug.streak,
+	WITH current_week_xp AS (
+		SELECT user_id, COALESCE(SUM(xp_earned), 0)::int AS xp
+		FROM user_activity_logs
+		WHERE created_at >= ` + wibWeekStartExpr + `
+		GROUP BY user_id
+	),
+	target AS (
+		SELECT u.id,
+		       GREATEST(0, ug.xp - COALESCE(cw.xp, 0))::int AS prev_total_xp,
+		       ug.streak,
 		       COALESCE((
 		           SELECT SUM(xp_earned)
 		           FROM user_activity_logs
@@ -182,34 +194,38 @@ const previousWeekStandingQuery = `
 		       ), 0)::int AS week_xp
 		FROM users u
 		JOIN user_gamification ug ON u.id = ug.user_id
+		LEFT JOIN current_week_xp cw ON cw.user_id = u.id
 		WHERE u.id = $1::uuid
 	),
 	div_bounds AS (
 		SELECT CASE
-			WHEN xp >= 1500 THEN 1500
-			WHEN xp >= 800 THEN 800
-			WHEN xp >= 300 THEN 300
+			WHEN prev_total_xp >= 1500 THEN 1500
+			WHEN prev_total_xp >= 800 THEN 800
+			WHEN prev_total_xp >= 300 THEN 300
 			ELSE 0
 		END AS min_xp,
 		CASE
-			WHEN xp >= 1500 THEN 2147483647
-			WHEN xp >= 800 THEN 1500
-			WHEN xp >= 300 THEN 800
+			WHEN prev_total_xp >= 1500 THEN 2147483647
+			WHEN prev_total_xp >= 800 THEN 1500
+			WHEN prev_total_xp >= 300 THEN 800
 			ELSE 300
 		END AS max_xp,
 		CASE
-			WHEN xp >= 1500 THEN 'diamond'
-			WHEN xp >= 800 THEN 'gold'
-			WHEN xp >= 300 THEN 'silver'
+			WHEN prev_total_xp >= 1500 THEN 'diamond'
+			WHEN prev_total_xp >= 800 THEN 'gold'
+			WHEN prev_total_xp >= 300 THEN 'silver'
 			ELSE 'bronze'
 		END AS division
 		FROM target
 	),
 	peers AS (
-		SELECT u.id, ug.xp, ug.streak,
+		SELECT u.id,
+		       GREATEST(0, ug.xp - COALESCE(cw.xp, 0))::int AS prev_total_xp,
+		       ug.streak,
 		       COALESCE(weekly.week_xp, 0)::int AS week_xp
 		FROM users u
 		JOIN user_gamification ug ON u.id = ug.user_id
+		LEFT JOIN current_week_xp cw ON cw.user_id = u.id
 		CROSS JOIN div_bounds db
 		LEFT JOIN (
 			SELECT user_id, COALESCE(SUM(xp_earned), 0) AS week_xp
@@ -218,14 +234,15 @@ const previousWeekStandingQuery = `
 			  AND created_at < ` + wibWeekStartExpr + `
 			GROUP BY user_id
 		) weekly ON weekly.user_id = u.id
-		WHERE ug.xp >= db.min_xp AND ug.xp < db.max_xp
+		WHERE GREATEST(0, ug.xp - COALESCE(cw.xp, 0)) >= db.min_xp
+		  AND GREATEST(0, ug.xp - COALESCE(cw.xp, 0)) < db.max_xp
 	)
 	SELECT db.division, t.week_xp,
 	       1 + (
 	           SELECT COUNT(*)
 	           FROM peers p
-	           WHERE (p.week_xp, p.streak, p.xp) > (t.week_xp, t.streak, t.xp)
-	              OR ((p.week_xp, p.streak, p.xp) = (t.week_xp, t.streak, t.xp) AND p.id < t.id)
+	           WHERE (p.week_xp, p.streak, p.prev_total_xp) > (t.week_xp, t.streak, t.prev_total_xp)
+	              OR ((p.week_xp, p.streak, p.prev_total_xp) = (t.week_xp, t.streak, t.prev_total_xp) AND p.id < t.id)
 	       )::int AS division_rank
 	FROM target t
 	CROSS JOIN div_bounds db

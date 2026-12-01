@@ -37,6 +37,7 @@ export const MonthlyBadgeModal = ({
   const resolvedMonthShort = (monthShort || monthYearName.slice(0, 3) || 'BLN').toUpperCase()
 
   const handleClaim = () => {
+    if (isClaiming) return
     triggerHaptic('success')
     audioEngine.playSuccess()
     onClaim()
@@ -45,7 +46,7 @@ export const MonthlyBadgeModal = ({
   return (
     <Modal3D
       isOpen={isOpen}
-      onClose={onClose}
+      onClose={isClaiming ? () => undefined : onClose}
       maxWidth="md"
       className="text-center"
     >

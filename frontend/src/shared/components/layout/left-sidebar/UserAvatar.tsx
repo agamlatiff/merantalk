@@ -53,9 +53,16 @@ export const UserAvatar: FC<UserAvatarProps> = ({
 
   const { container: containerSize, text: textSize, badge: badgeSize } = sizeClasses[size]
 
+  const frameRingClass =
+    user?.active_frame_id === 'frame-sakura'
+      ? 'p-[2.5px] bg-gradient-to-tr from-amber-400 via-pink-400 to-rose-400 ring-2 ring-pink-200/80 shadow-[0_0_12px_rgba(244,114,182,0.45)]'
+      : user?.active_frame_id === 'frame-global-star'
+        ? 'p-[2.5px] bg-gradient-to-tr from-blue-600 via-sky-400 to-cyan-300 ring-2 ring-sky-200/80 shadow-[0_0_12px_rgba(56,189,248,0.45)]'
+        : ''
+
   return (
     <div
-      className={`relative inline-flex items-center justify-center shrink-0 rounded-full select-none shadow-sm transition-transform duration-200 hover:scale-105 ${containerSize} ${className}`}
+      className={`relative inline-flex items-center justify-center shrink-0 rounded-full select-none shadow-sm transition-transform duration-200 hover:scale-105 ${containerSize} ${frameRingClass} ${className}`}
       title={user?.name || user?.username || 'Profil Pengguna'}
     >
       {!imageError ? (

@@ -38,6 +38,8 @@ type LeaderboardEntry struct {
 	Username      string         `json:"username"`
 	Name          string         `json:"name"`
 	AvatarURL     *string        `json:"avatar_url"`
+	ActiveFrameID *string        `json:"active_frame_id,omitempty"`
+	ActiveTitleID *string        `json:"active_title_id,omitempty"`
 	WeeklyXP      int            `json:"weekly_xp"`
 	TotalXP       int            `json:"-"`
 	Streak        int            `json:"streak"`

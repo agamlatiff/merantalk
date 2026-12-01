@@ -10,8 +10,10 @@ import (
 
 func TestGetWeeklyLeaderboard_Success(t *testing.T) {
 	repo := leaderboard.NewMockRepository()
+	frameID := "frame-sakura"
+	titleID := "title-polyglot"
 	repo.Standings = []leaderboard.LeaderboardEntry{
-		{UserID: "user-1", Name: "Kenji", WeeklyXP: 250},
+		{UserID: "user-1", Name: "Kenji", WeeklyXP: 250, ActiveFrameID: &frameID, ActiveTitleID: &titleID},
 		{UserID: "user-2", Name: "Yuki", WeeklyXP: 180},
 	}
 
@@ -32,6 +34,12 @@ func TestGetWeeklyLeaderboard_Success(t *testing.T) {
 	}
 	if res.Entries[0].UserID != "user-1" {
 		t.Errorf("expected self entry UserID 'user-1', got %q", res.Entries[0].UserID)
+	}
+	if res.Entries[0].ActiveFrameID == nil || *res.Entries[0].ActiveFrameID != frameID {
+		t.Errorf("expected ActiveFrameID %q, got %v", frameID, res.Entries[0].ActiveFrameID)
+	}
+	if res.Entries[0].ActiveTitleID == nil || *res.Entries[0].ActiveTitleID != titleID {
+		t.Errorf("expected ActiveTitleID %q, got %v", titleID, res.Entries[0].ActiveTitleID)
 	}
 	if res.Entries[1].UserID != "" {
 		t.Errorf("expected non-self entry UserID to be redacted, got %q", res.Entries[1].UserID)

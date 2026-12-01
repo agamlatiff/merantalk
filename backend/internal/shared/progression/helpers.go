@@ -60,11 +60,23 @@ func EvaluateDailyStreakWithFreeze(
 	availableFreezes int,
 	now time.Time,
 ) (newStreak int, changed bool, freezesUsed int) {
+	newStreak, changed, freezesUsed, _ = EvaluateDailyStreakDetailed(lastActiveAt, currentStreak, availableFreezes, now)
+	return newStreak, changed, freezesUsed
+}
+
+// EvaluateDailyStreakDetailed computes the next streak state in WIB, consumes streak-freeze items
+// when available, and reports streakBroken=true when a streak > 1 resets back to 1.
+func EvaluateDailyStreakDetailed(
+	lastActiveAt *time.Time,
+	currentStreak int,
+	availableFreezes int,
+	now time.Time,
+) (newStreak int, changed bool, freezesUsed int, streakBroken bool) {
 	if lastActiveAt == nil {
 		if currentStreak < 1 {
-			return 1, true, 0
+			return 1, true, 0, false
 		}
-		return currentStreak, false, 0
+		return currentStreak, false, 0, false
 	}
 
 	wibNow := now.In(WIBLocation)
@@ -77,24 +89,24 @@ func EvaluateDailyStreakWithFreeze(
 
 	if daysGap <= 0 {
 		if currentStreak < 1 {
-			return 1, true, 0
+			return 1, true, 0, false
 		}
-		return currentStreak, false, 0
+		return currentStreak, false, 0, false
 	}
 
 	if daysGap == 1 {
 		if currentStreak < 0 {
-			return 1, true, 0
+			return 1, true, 0, false
 		}
-		return currentStreak + 1, true, 0
+		return currentStreak + 1, true, 0, false
 	}
 
 	missedDays := daysGap - 1
 	if currentStreak > 0 && availableFreezes >= missedDays {
-		return currentStreak + 1, true, missedDays
+		return currentStreak + 1, true, missedDays, false
 	}
 
-	return 1, currentStreak != 1, 0
+	return 1, currentStreak != 1, 0, currentStreak > 1
 }
 
 // RollbackTx safely rolls back a transaction and logs unexpected rollback errors (ignoring ErrTxClosed).

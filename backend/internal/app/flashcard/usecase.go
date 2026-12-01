@@ -2,6 +2,7 @@ package flashcard
 
 import (
 	"context"
+	"fmt"
 	"strings"
 	"time"
 
@@ -127,23 +128,60 @@ func (u *usecase) ListDecksPaginated(ctx context.Context, userID string, filter 
 		res.Items = []Deck{}
 	}
 	if res.LevelCounts == nil {
-		res.LevelCounts = map[string]int{
-			"ALL": 0,
-			"N5":  0,
-			"N4":  0,
-			"N3":  0,
-			"N2":  0,
-			"N1":  0,
-		}
+		res.LevelCounts = defaultDeckLevelCounts(normalized.LanguageCode)
 	}
 	return res, nil
+}
+
+func requiredTierForFlashcardLevel(levelCode string) string {
+	switch strings.ToUpper(strings.TrimSpace(levelCode)) {
+	case "", "N5", "A1", "HSK1", "TOPIK1":
+		return "guest"
+	case "N4", "N3", "A2", "B1", "HSK2", "HSK3", "TOPIK2", "TOPIK3":
+		return "free"
+	default:
+		return "pro"
+	}
+}
+
+func (u *usecase) checkFlashcardLevelAccess(ctx context.Context, userID string, levelCode string) error {
+	tier := requiredTierForFlashcardLevel(levelCode)
+	if tier == "guest" {
+		return nil
+	}
+	if strings.TrimSpace(userID) == "" {
+		return apperror.NewUnauthorizedError("LOGIN_REQUIRED_FOR_LEVEL", "masuk atau daftar akun gratis untuk membuka level ini")
+	}
+	if tier == "free" {
+		return nil
+	}
+	if u.userRepo == nil {
+		return apperror.NewForbiddenError("PRO_REQUIRED_FOR_LEVEL", "level ini tersedia di paket Merantalk Pro", map[string]any{"level_code": levelCode})
+	}
+	usr, err := u.userRepo.GetByID(ctx, userID)
+	if err != nil {
+		return fmt.Errorf("verify user subscription for flashcard level: %w", err)
+	}
+	if usr == nil || !usr.IsPro() {
+		return apperror.NewForbiddenError("PRO_REQUIRED_FOR_LEVEL", "level ini tersedia di paket Merantalk Pro", map[string]any{"level_code": levelCode})
+	}
+	return nil
 }
 
 func (u *usecase) GetDeck(ctx context.Context, userID string, deckID string) (*DeckDetailResponse, error) {
 	if strings.TrimSpace(deckID) == "" {
 		return nil, apperror.ErrBadRequest
 	}
-	return u.repo.GetDeckWithCards(ctx, userID, strings.TrimSpace(deckID))
+	detail, err := u.repo.GetDeckWithCards(ctx, userID, strings.TrimSpace(deckID))
+	if err != nil {
+		return nil, err
+	}
+	if detail != nil {
+		if accessErr := u.checkFlashcardLevelAccess(ctx, userID, detail.Deck.JLPTLevel); accessErr != nil {
+			return nil, accessErr
+		}
+	}
+	return detail, nil
 }
 
 func (u *usecase) GetDueQueue(ctx context.Context, userID string, languageCode string, limit int) (*DueQueueResponse, error) {
@@ -168,6 +206,14 @@ func (u *usecase) ReviewCard(ctx context.Context, userID string, cardID string, 
 	}
 	if quality < 0 || quality > 5 {
 		return nil, ErrInvalidQualityRating
+	}
+
+	deckLevel, err := u.repo.GetCardDeckLevel(ctx, trimmedCardID)
+	if err != nil {
+		return nil, err
+	}
+	if accessErr := u.checkFlashcardLevelAccess(ctx, userID, deckLevel); accessErr != nil {
+		return nil, accessErr
 	}
 
 	now := time.Now().UTC()
@@ -232,7 +278,11 @@ func (u *usecase) ReviewCard(ctx context.Context, userID string, cardID string, 
 			return nil, err
 		}
 
-		if u.userRepo != nil {
+		if !IsReviewEligibleForXP(prev, quality, now) {
+			xpAwarded = 0
+		}
+
+		if u.userRepo != nil && xpAwarded > 0 {
 			if recorder, ok := u.userRepo.(atomicXPActivityRecorder); ok {
 				awarded, newXP, lvl, streak, recErr := recorder.RecordXPActivity(ctx, userID, "srs_review_completed", xpAwarded, true, meta)
 				if recErr != nil {

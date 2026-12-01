@@ -11,29 +11,41 @@ import (
 )
 
 const (
-	DefaultLeaderboardLimit   = 60
-	DefaultLeaderboardMessage = "terlalu banyak permintaan papan peringkat, silakan tunggu sebentar"
+	DefaultLeaderboardLimit        = 60
+	DefaultLeaderboardMessage      = "terlalu banyak permintaan papan peringkat, silakan tunggu sebentar"
+	DefaultLeaderboardClaimLimit   = 10
+	DefaultLeaderboardClaimMessage = "terlalu banyak percobaan klaim hadiah liga, silakan tunggu sebentar"
 )
 
 // Handler handles HTTP requests for weekly league rankings
 type Handler struct {
 	leaderboardUsecase Usecase
 	readLimiter        gin.HandlerFunc
+	claimLimiter       gin.HandlerFunc
 }
 
 // NewHandler creates a new Leaderboard Handler instance
 func NewHandler(leaderboardUsecase Usecase) *Handler {
-	return NewHandlerWithRateLimiter(leaderboardUsecase, nil)
+	return NewHandlerWithRateLimiters(leaderboardUsecase, nil, nil)
 }
 
-// NewHandlerWithRateLimiter creates a Leaderboard Handler with custom rate limiting.
+// NewHandlerWithRateLimiter creates a Leaderboard Handler with custom read rate limiting.
 func NewHandlerWithRateLimiter(leaderboardUsecase Usecase, readLimiter gin.HandlerFunc) *Handler {
+	return NewHandlerWithRateLimiters(leaderboardUsecase, readLimiter, nil)
+}
+
+// NewHandlerWithRateLimiters creates a Leaderboard Handler with separate read and claim rate limiters.
+func NewHandlerWithRateLimiters(leaderboardUsecase Usecase, readLimiter gin.HandlerFunc, claimLimiter gin.HandlerFunc) *Handler {
 	if readLimiter == nil {
 		readLimiter = middleware.UserOrIPRateLimitMiddleware(DefaultLeaderboardLimit, time.Minute, DefaultLeaderboardMessage)
+	}
+	if claimLimiter == nil {
+		claimLimiter = middleware.UserOrIPRateLimitMiddleware(DefaultLeaderboardClaimLimit, time.Minute, DefaultLeaderboardClaimMessage)
 	}
 	return &Handler{
 		leaderboardUsecase: leaderboardUsecase,
 		readLimiter:        readLimiter,
+		claimLimiter:       claimLimiter,
 	}
 }
 
@@ -77,6 +89,10 @@ func (h *Handler) RegisterRoutes(rg *gin.RouterGroup, authMiddleware gin.Handler
 	if limiter == nil {
 		limiter = middleware.UserOrIPRateLimitMiddleware(DefaultLeaderboardLimit, time.Minute, DefaultLeaderboardMessage)
 	}
+	claimLimiter := h.claimLimiter
+	if claimLimiter == nil {
+		claimLimiter = middleware.UserOrIPRateLimitMiddleware(DefaultLeaderboardClaimLimit, time.Minute, DefaultLeaderboardClaimMessage)
+	}
 	leaderboard := rg.Group("/leaderboard")
 	{
 		if optionalAuth != nil {
@@ -84,7 +100,7 @@ func (h *Handler) RegisterRoutes(rg *gin.RouterGroup, authMiddleware gin.Handler
 		} else {
 			leaderboard.GET("/weekly", limiter, h.GetWeeklyLeaderboard)
 		}
-		leaderboard.POST("/weekly/claim", authMiddleware, limiter, h.ClaimWeeklyReward)
+		leaderboard.POST("/weekly/claim", authMiddleware, claimLimiter, h.ClaimWeeklyReward)
 	}
 }
 

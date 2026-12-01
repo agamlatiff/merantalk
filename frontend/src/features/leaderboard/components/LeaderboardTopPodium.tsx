@@ -1,5 +1,5 @@
 import { useEffect, useState, type FC } from 'react'
-import { Crown, Flame } from '@phosphor-icons/react'
+import { Compass, Crown, Flame } from '@phosphor-icons/react'
 import { UserAvatar } from '@/shared/components/layout/left-sidebar/UserAvatar'
 import type { LeaderboardEntry } from '@/features/leaderboard/types/leaderboard'
 import { LeaderboardGemIcon, LeaderboardRankMedalIcon } from './LeaderboardDivisionEmblem'
@@ -122,6 +122,7 @@ export const LeaderboardTopPodium: FC<LeaderboardTopPodiumProps> = ({ topThree }
                     name: entry.name,
                     username: entry.username,
                     avatar_url: entry.avatar_url,
+                    active_frame_id: entry.active_frame_id,
                   }}
                   size={isFirst ? 'lg' : 'md'}
                 />
@@ -143,6 +144,14 @@ export const LeaderboardTopPodium: FC<LeaderboardTopPodiumProps> = ({ topThree }
                   </span>
                 )}
               </div>
+              {entry.active_title_id === 'title-polyglot' && (
+                <div className="flex items-center justify-center">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-100/90 border border-amber-300/90 text-amber-900 text-[9px] font-brand font-black px-2 py-0.5">
+                    <Compass weight="fill" className="w-2.5 h-2.5 text-amber-600 shrink-0" />
+                    <span>Penjelajah Bahasa</span>
+                  </span>
+                </div>
+              )}
               <div className="flex items-center justify-center gap-2 text-[10px] font-mono font-bold text-slate-500">
                 <span>Lv. {entry.current_level}</span>
                 <span>•</span>

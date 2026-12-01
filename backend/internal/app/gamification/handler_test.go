@@ -23,11 +23,25 @@ func setupGamificationTestRouter() (*gin.Engine, *gamification.MockRepository) {
 		Gems:         300,
 	}
 	gamificationRepo.DailyQuestsDone["usr-123"] = 3
-	itemID := "item-freeze"
+	itemID := "streak-freeze"
 	gamificationRepo.ShopItems[itemID] = &gamification.ShopItem{
 		ID:          itemID,
-		Name:        "Streak Freeze",
-		PriceGems:   200,
+		Title:       "Streak Freeze (1 Hari)",
+		Category:    "protection",
+		ItemType:    "consumable",
+		SortOrder:   1,
+		PriceGems:   20,
+		IsActive:    true,
+		IsAvailable: true,
+	}
+	gamificationRepo.ShopItems["frame-sakura"] = &gamification.ShopItem{
+		ID:          "frame-sakura",
+		Title:       "Bingkai Sakura Emas",
+		Category:    "cosmetic",
+		ItemType:    "cosmetic",
+		SortOrder:   8,
+		PriceGems:   80,
+		IsActive:    true,
 		IsAvailable: true,
 	}
 
@@ -58,22 +72,83 @@ func TestHTTP_GetStatus(t *testing.T) {
 	}
 }
 
-func TestHTTP_ListShopItems(t *testing.T) {
-	r, _ := setupGamificationTestRouter()
+func TestHTTP_ListShopItems_PublicWithoutAuthAndPagination(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	repo := gamification.NewMockRepository()
+	repo.ShopItems["streak-freeze"] = &gamification.ShopItem{
+		ID: "streak-freeze", Title: "Streak Freeze", Category: "protection", ItemType: "consumable", SortOrder: 1, PriceGems: 20, IsActive: true, IsAvailable: true,
+	}
+	repo.ShopItems["frame-sakura"] = &gamification.ShopItem{
+		ID: "frame-sakura", Title: "Bingkai Sakura", Category: "cosmetic", ItemType: "cosmetic", SortOrder: 8, PriceGems: 80, IsActive: true, IsAvailable: true,
+	}
 
-	req, _ := http.NewRequest(http.MethodGet, "/api/v1/gamification/shop", nil)
+	shopLimiterHit := false
+	shopLimiter := func(c *gin.Context) {
+		shopLimiterHit = true
+		c.Next()
+	}
+	rejectAuth := func(c *gin.Context) {
+		c.AbortWithStatus(http.StatusUnauthorized)
+	}
+
+	uc := gamification.NewUsecase(repo)
+	h := gamification.NewHandlerWithRateLimiters(uc, nil, shopLimiter)
+	r := gin.New()
+	h.RegisterRoutes(r.Group("/api/v1"), rejectAuth)
+
+	// Public GET /shop succeeds even when authMiddleware rejects all requests!
+	req, _ := http.NewRequest(http.MethodGet, "/api/v1/gamification/shop?limit=1", nil)
 	w := httptest.NewRecorder()
 	r.ServeHTTP(w, req)
 
 	if w.Code != http.StatusOK {
-		t.Fatalf("expected 200 OK, got: %d, body: %s", w.Code, w.Body.String())
+		t.Fatalf("expected 200 OK for public shop, got: %d, body: %s", w.Code, w.Body.String())
+	}
+	if !shopLimiterHit {
+		t.Fatalf("expected shopRateLimiter to execute on public GET /shop")
+	}
+
+	var parsed struct {
+		Success bool                         `json:"success"`
+		Data    gamification.ShopCatalogPage `json:"data"`
+	}
+	if err := json.Unmarshal(w.Body.Bytes(), &parsed); err != nil {
+		t.Fatalf("failed to decode shop page: %v", err)
+	}
+	if len(parsed.Data.Items) != 1 || !parsed.Data.HasMore || parsed.Data.TotalCount != 2 || parsed.Data.NextCursor == "" {
+		t.Fatalf("unexpected shop page payload: %+v", parsed.Data)
+	}
+
+	// Malformed cursor -> 400
+	badCursorReq, _ := http.NewRequest(http.MethodGet, "/api/v1/gamification/shop?cursor=!!!bad!!!", nil)
+	badCursorW := httptest.NewRecorder()
+	r.ServeHTTP(badCursorW, badCursorReq)
+	if badCursorW.Code != http.StatusBadRequest {
+		t.Fatalf("expected 400 for malformed cursor, got %d: %s", badCursorW.Code, badCursorW.Body.String())
+	}
+
+	// Invalid category -> 400
+	badCatReq, _ := http.NewRequest(http.MethodGet, "/api/v1/gamification/shop?category=invalid", nil)
+	badCatW := httptest.NewRecorder()
+	r.ServeHTTP(badCatW, badCatReq)
+	if badCatW.Code != http.StatusBadRequest {
+		t.Fatalf("expected 400 for invalid category, got %d: %s", badCatW.Code, badCatW.Body.String())
+	}
+
+	// Protected mutation still requires auth -> 401
+	buyReq, _ := http.NewRequest(http.MethodPost, "/api/v1/gamification/shop/buy", bytes.NewBufferString(`{"item_id":"streak-freeze"}`))
+	buyReq.Header.Set("Content-Type", "application/json")
+	buyW := httptest.NewRecorder()
+	r.ServeHTTP(buyW, buyReq)
+	if buyW.Code != http.StatusUnauthorized {
+		t.Fatalf("expected 401 for unauthenticated POST /shop/buy, got %d", buyW.Code)
 	}
 }
 
 func TestHTTP_BuyShopItem(t *testing.T) {
 	r, _ := setupGamificationTestRouter()
 
-	body, _ := json.Marshal(gamification.ShopBuyRequest{ItemID: "item-freeze"})
+	body, _ := json.Marshal(gamification.ShopBuyRequest{ItemID: "streak-freeze"})
 	req, _ := http.NewRequest(http.MethodPost, "/api/v1/gamification/shop/buy", bytes.NewBuffer(body))
 	req.Header.Set("Content-Type", "application/json")
 	w := httptest.NewRecorder()
@@ -106,30 +181,8 @@ func TestHTTP_ClaimDailyChest_ConflictOnDuplicate(t *testing.T) {
 	}
 }
 
-func TestHTTP_SubmitCoaching(t *testing.T) {
+func TestHTTP_ListBadges_And_EquipCosmetic(t *testing.T) {
 	r, repo := setupGamificationTestRouter()
-	repo.Inventory["usr-123"] = []gamification.UserInventoryItem{
-		{UserID: "usr-123", ItemID: "mock-interview", Quantity: 1},
-	}
-
-	body, _ := json.Marshal(gamification.CoachingSubmissionRequest{
-		Type:              "mock-interview",
-		DiscordHandle:     "mera#1234",
-		InterviewLanguage: "nihongo",
-		FocusTopic:        "Japanese Business Culture",
-	})
-	req, _ := http.NewRequest(http.MethodPost, "/api/v1/gamification/coaching", bytes.NewBuffer(body))
-	req.Header.Set("Content-Type", "application/json")
-	w := httptest.NewRecorder()
-	r.ServeHTTP(w, req)
-
-	if w.Code != http.StatusCreated {
-		t.Fatalf("expected 201 Created, got: %d, body: %s", w.Code, w.Body.String())
-	}
-}
-
-func TestHTTP_ListBadges_And_SubmitCoachingWithoutCoupon(t *testing.T) {
-	r, _ := setupGamificationTestRouter()
 
 	badgesReq, _ := http.NewRequest(http.MethodGet, "/api/v1/gamification/badges", nil)
 	badgesW := httptest.NewRecorder()
@@ -138,18 +191,27 @@ func TestHTTP_ListBadges_And_SubmitCoachingWithoutCoupon(t *testing.T) {
 		t.Fatalf("expected 200 OK for GET /badges, got %d: %s", badgesW.Code, badgesW.Body.String())
 	}
 
-	body, _ := json.Marshal(gamification.CoachingSubmissionRequest{
-		Type:       "cv-review",
-		TargetRole: "Persiapan Kerja Jepang",
-		ResumeURL:  "https://drive.google.com/file/d/abc",
-	})
-	req, _ := http.NewRequest(http.MethodPost, "/api/v1/gamification/coaching", bytes.NewBuffer(body))
-	req.Header.Set("Content-Type", "application/json")
-	w := httptest.NewRecorder()
-	r.ServeHTTP(w, req)
+	// Mismatched slot -> 400
+	badBody, _ := json.Marshal(map[string]any{"slot": "frame", "item_id": "title-polyglot"})
+	badReq, _ := http.NewRequest(http.MethodPost, "/api/v1/gamification/cosmetics/equip", bytes.NewBuffer(badBody))
+	badReq.Header.Set("Content-Type", "application/json")
+	badW := httptest.NewRecorder()
+	r.ServeHTTP(badW, badReq)
+	if badW.Code != http.StatusBadRequest {
+		t.Fatalf("expected 400 for mismatched cosmetic slot, got %d: %s", badW.Code, badW.Body.String())
+	}
 
-	if w.Code != http.StatusBadRequest {
-		t.Fatalf("expected 400 Bad Request when user lacks cv-review coupon, got %d: %s", w.Code, w.Body.String())
+	// Owned frame -> 200
+	repo.Inventory["usr-123"] = []gamification.UserInventoryItem{
+		{UserID: "usr-123", ItemID: "frame-sakura", Quantity: 1},
+	}
+	okBody, _ := json.Marshal(map[string]any{"slot": "frame", "item_id": "frame-sakura"})
+	okReq, _ := http.NewRequest(http.MethodPost, "/api/v1/gamification/cosmetics/equip", bytes.NewBuffer(okBody))
+	okReq.Header.Set("Content-Type", "application/json")
+	okW := httptest.NewRecorder()
+	r.ServeHTTP(okW, okReq)
+	if okW.Code != http.StatusOK {
+		t.Fatalf("expected 200 OK for equip cosmetic, got %d: %s", okW.Code, okW.Body.String())
 	}
 }
 

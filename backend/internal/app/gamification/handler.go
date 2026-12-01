@@ -2,16 +2,19 @@ package gamification
 
 import (
 	"net/http"
+	"strconv"
+	"strings"
 
 	"merantalk/backend/internal/shared/apperror"
 	"merantalk/backend/internal/shared/response"
 	"github.com/gin-gonic/gin"
 )
 
-// Handler handles HTTP requests for Akihabara arcade shop, chests, badges, and mentorship coaching
+// Handler handles HTTP requests for the gamification shop, chests, cosmetics, quests, and badges
 type Handler struct {
 	gamificationUsecase Usecase
 	mutationLimiter     gin.HandlerFunc
+	shopRateLimiter     gin.HandlerFunc
 }
 
 // NewHandler creates a new Gamification Handler instance
@@ -24,6 +27,19 @@ func NewHandlerWithRateLimiter(gamificationUsecase Usecase, mutationLimiter gin.
 	return &Handler{
 		gamificationUsecase: gamificationUsecase,
 		mutationLimiter:     mutationLimiter,
+	}
+}
+
+// NewHandlerWithRateLimiters creates a Gamification Handler with rate limiters for both mutations and public shop reads
+func NewHandlerWithRateLimiters(
+	gamificationUsecase Usecase,
+	mutationLimiter gin.HandlerFunc,
+	shopRateLimiter gin.HandlerFunc,
+) *Handler {
+	return &Handler{
+		gamificationUsecase: gamificationUsecase,
+		mutationLimiter:     mutationLimiter,
+		shopRateLimiter:     shopRateLimiter,
 	}
 }
 
@@ -44,15 +60,29 @@ func (h *Handler) GetStatus(c *gin.Context) {
 	response.Success(c, http.StatusOK, "gamification status retrieved successfully", status)
 }
 
-// ListShopItems handles GET /api/v1/gamification/shop
+// ListShopItems handles public GET /api/v1/gamification/shop?category=&limit=&cursor=
 func (h *Handler) ListShopItems(c *gin.Context) {
-	items, err := h.gamificationUsecase.ListShopItems(c.Request.Context())
+	limit := 0
+	if limitRaw := strings.TrimSpace(c.Query("limit")); limitRaw != "" {
+		parsed, err := strconv.Atoi(limitRaw)
+		if err != nil || parsed < 1 {
+			response.Error(c, apperror.NewBadRequestError("INVALID_LIMIT", "parameter limit harus berupa angka positif", nil))
+			return
+		}
+		limit = parsed
+	}
+
+	page, err := h.gamificationUsecase.ListShopItems(c.Request.Context(), ShopCatalogFilter{
+		Category: c.Query("category"),
+		Limit:    limit,
+		Cursor:   c.Query("cursor"),
+	})
 	if err != nil {
 		response.Error(c, err)
 		return
 	}
 
-	response.Success(c, http.StatusOK, "shop items retrieved successfully", items)
+	response.Success(c, http.StatusOK, "shop items retrieved successfully", page)
 }
 
 // BuyShopItem handles POST /api/v1/gamification/shop/buy
@@ -204,57 +234,63 @@ func (h *Handler) ClaimMonthlyBadge(c *gin.Context) {
 	})
 }
 
-// SubmitCoaching handles POST /api/v1/gamification/coaching
-func (h *Handler) SubmitCoaching(c *gin.Context) {
+// EquipCosmetic handles POST /api/v1/gamification/cosmetics/equip
+func (h *Handler) EquipCosmetic(c *gin.Context) {
 	userID := c.GetString("userID")
 	if userID == "" {
 		response.Error(c, apperror.ErrUnauthorized)
 		return
 	}
 
-	var req CoachingSubmissionRequest
+	var req EquipCosmeticRequest
 	if !response.BindJSON(c, &req) {
 		return
 	}
 
-	submission, status, err := h.gamificationUsecase.SubmitCoaching(c.Request.Context(), userID, &req)
+	status, err := h.gamificationUsecase.EquipCosmetic(c.Request.Context(), userID, &req)
 	if err != nil {
 		response.Error(c, err)
 		return
 	}
 
-	response.Success(c, http.StatusCreated, "coaching submission received successfully", gin.H{
-		"submission": submission,
-		"status":     status,
+	response.Success(c, http.StatusOK, "cosmetic updated successfully", gin.H{
+		"status": status,
 	})
 }
 
-// RegisterRoutes registers gamification endpoints under the protected group
+// RegisterRoutes registers public shop reads and protected gamification endpoints
 func (h *Handler) RegisterRoutes(rg *gin.RouterGroup, authMiddleware gin.HandlerFunc) {
 	if authMiddleware == nil {
 		panic("gamification.Handler.RegisterRoutes requires non-nil authMiddleware")
 	}
+
+	publicGroup := rg.Group("/gamification")
+	if h.shopRateLimiter != nil {
+		publicGroup.GET("/shop", h.shopRateLimiter, h.ListShopItems)
+	} else {
+		publicGroup.GET("/shop", h.ListShopItems)
+	}
+
 	group := rg.Group("/gamification")
 	group.Use(authMiddleware)
 
 	group.GET("/status", h.GetStatus)
-	group.GET("/shop", h.ListShopItems)
 	group.GET("/badges", h.ListBadges)
 	group.GET("/daily-quests", h.GetDailyQuests)
 
 	if h.mutationLimiter != nil {
 		group.POST("/shop/buy", h.mutationLimiter, h.BuyShopItem)
 		group.POST("/shop/activate", h.mutationLimiter, h.ActivateShopItem)
+		group.POST("/cosmetics/equip", h.mutationLimiter, h.EquipCosmetic)
 		group.POST("/chests/claim", h.mutationLimiter, h.ClaimDailyChest)
 		group.POST("/daily-quests/:id/claim", h.mutationLimiter, h.ClaimDailyQuest)
 		group.POST("/monthly-badge/claim", h.mutationLimiter, h.ClaimMonthlyBadge)
-		group.POST("/coaching", h.mutationLimiter, h.SubmitCoaching)
 	} else {
 		group.POST("/shop/buy", h.BuyShopItem)
 		group.POST("/shop/activate", h.ActivateShopItem)
+		group.POST("/cosmetics/equip", h.EquipCosmetic)
 		group.POST("/chests/claim", h.ClaimDailyChest)
 		group.POST("/daily-quests/:id/claim", h.ClaimDailyQuest)
 		group.POST("/monthly-badge/claim", h.ClaimMonthlyBadge)
-		group.POST("/coaching", h.SubmitCoaching)
 	}
 }

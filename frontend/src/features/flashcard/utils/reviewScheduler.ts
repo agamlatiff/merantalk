@@ -21,19 +21,25 @@ export function formatReviewIntervalDays(days: number): string {
   return `${Math.max(1, days)} hr`
 }
 
+const MAX_SM2_INTERVAL_DAYS = 3650
+const MAX_SM2_EASE_FACTOR = 3.5
+
 /**
  * Mirrors backend adaptive review interval scheduling to display live next-interval
  * previews on the 4 self-rating buttons before the user submits a card review.
  */
 export function previewReviewIntervals(card: FlashcardCard): ReviewIntervalPreviews {
   const prevReps = card.repetitions ?? 0
-  const prevInterval = card.interval_days ?? 0
-  const prevEase = (card.ease_factor ?? 0) < 1.3 ? 2.5 : card.ease_factor
+  const prevInterval = Math.min(MAX_SM2_INTERVAL_DAYS, Math.max(0, card.interval_days ?? 0))
+  const rawEase = card.ease_factor ?? 0
+  const prevEase = rawEase < 1.3 ? 2.5 : Math.min(MAX_SM2_EASE_FACTOR, rawEase)
 
   const hard =
     prevReps === 0
       ? '10 mnt'
-      : formatReviewIntervalDays(Math.max(1, Math.round(Math.max(1, prevInterval) * 1.2)))
+      : formatReviewIntervalDays(
+          Math.min(MAX_SM2_INTERVAL_DAYS, Math.max(1, Math.round(Math.max(1, prevInterval) * 1.2)))
+        )
 
   const nextGoodReps = prevReps + 1
   const goodDays =
@@ -41,10 +47,12 @@ export function previewReviewIntervals(card: FlashcardCard): ReviewIntervalPrevi
       ? 1
       : nextGoodReps === 2
         ? 3
-        : Math.max(4, Math.round(prevInterval * prevEase))
+        : Math.min(MAX_SM2_INTERVAL_DAYS, Math.max(4, Math.round(prevInterval * prevEase)))
 
   const easyDays =
-    prevReps === 0 ? 4 : Math.max(4, Math.round(prevInterval * prevEase * 1.3))
+    prevReps === 0
+      ? 4
+      : Math.min(MAX_SM2_INTERVAL_DAYS, Math.max(4, Math.round(prevInterval * prevEase * 1.3)))
 
   return {
     again: '1 mnt',

@@ -1,9 +1,12 @@
 package gamification
 
 import (
+	"bytes"
+	"encoding/base64"
+	"encoding/json"
 	"fmt"
-	"net/url"
 	"strings"
+	"time"
 
 	"merantalk/backend/internal/shared/apperror"
 )
@@ -48,16 +51,80 @@ func (h *Helper) ResolveChestReward(tier int) (gems int, xp int, err error) {
 	}
 }
 
-// ValidateHTTPURL verifies that a non-empty URL uses http or https with a valid host.
-func (h *Helper) ValidateHTTPURL(raw string) bool {
+type shopCursorPayload struct {
+	SortOrder int    `json:"s"`
+	ID        string `json:"id"`
+}
+
+// ValidateShopCategory enforces the strict public shop category whitelist.
+func (h *Helper) ValidateShopCategory(raw string) (string, error) {
+	cat := strings.TrimSpace(raw)
+	switch cat {
+	case "", "protection", "booster", "access", "cosmetic":
+		return cat, nil
+	default:
+		return "", ErrInvalidShopCategory
+	}
+}
+
+// EncodeShopCursor encodes a (sort_order, id) keyset position as base64url JSON.
+func (h *Helper) EncodeShopCursor(sortOrder int, id string) string {
+	b, err := json.Marshal(shopCursorPayload{SortOrder: sortOrder, ID: id})
+	if err != nil {
+		return ""
+	}
+	return base64.RawURLEncoding.EncodeToString(b)
+}
+
+// DecodeShopCursor validates and decodes a base64url JSON keyset cursor.
+func (h *Helper) DecodeShopCursor(raw string) (sortOrder int, id string, hasCursor bool, err error) {
 	trimmed := strings.TrimSpace(raw)
 	if trimmed == "" {
-		return false
+		return 0, "", false, nil
 	}
-	parsed, err := url.ParseRequestURI(trimmed)
-	if err != nil {
-		return false
+	if len(trimmed) > MaxShopCursorLength {
+		return 0, "", false, ErrInvalidCursor
 	}
-	scheme := strings.ToLower(parsed.Scheme)
-	return (scheme == "http" || scheme == "https") && parsed.Host != ""
+	decoded, decErr := base64.RawURLEncoding.DecodeString(strings.TrimRight(trimmed, "="))
+	if decErr != nil || len(decoded) == 0 {
+		return 0, "", false, ErrInvalidCursor
+	}
+	dec := json.NewDecoder(bytes.NewReader(decoded))
+	dec.DisallowUnknownFields()
+	var payload shopCursorPayload
+	if err := dec.Decode(&payload); err != nil {
+		return 0, "", false, ErrInvalidCursor
+	}
+	if payload.ID == "" || payload.SortOrder < 0 {
+		return 0, "", false, ErrInvalidCursor
+	}
+	return payload.SortOrder, payload.ID, true, nil
+}
+
+// ResolveXPBoosterDuration returns the 2x XP duration for an activatable booster item ID.
+func ResolveXPBoosterDuration(itemID string) (time.Duration, bool) {
+	d, ok := XPBoosterDurations[itemID]
+	return d, ok
+}
+
+// ValidateCosmeticSlot enforces the strict cosmetic slot whitelist and item_id prefix match.
+func ValidateCosmeticSlot(slot string, itemID *string) (string, *string, error) {
+	cleanSlot := strings.TrimSpace(slot)
+	if cleanSlot != "frame" && cleanSlot != "title" {
+		return "", nil, ErrInvalidCosmeticSlot
+	}
+	if itemID == nil {
+		return cleanSlot, nil, nil
+	}
+	cleanItem := strings.TrimSpace(*itemID)
+	if cleanItem == "" {
+		return cleanSlot, nil, nil
+	}
+	if cleanSlot == "frame" && !strings.HasPrefix(cleanItem, "frame-") {
+		return "", nil, ErrInvalidCosmeticSlot
+	}
+	if cleanSlot == "title" && !strings.HasPrefix(cleanItem, "title-") {
+		return "", nil, ErrInvalidCosmeticSlot
+	}
+	return cleanSlot, &cleanItem, nil
 }

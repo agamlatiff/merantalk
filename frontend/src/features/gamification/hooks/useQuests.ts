@@ -1,10 +1,23 @@
-import { useState, useMemo, useCallback, useEffect, useRef } from 'react'
+import {
+  useState,
+  useMemo,
+  useCallback,
+  useEffect,
+  useRef,
+} from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import {
+  useQuery,
+  useInfiniteQuery,
+  useMutation,
+  useQueryClient,
+  type InfiniteData,
+} from '@tanstack/react-query'
 import { isAxiosError } from 'axios'
 import { useAuthStore } from '@/features/auth/store/authStore'
 import { useGuestTrialStore } from '@/features/auth/store/guestTrialStore'
 import { useUser } from '@/features/user/hooks/useUser'
+import { userService } from '@/features/user/services/userService'
 import { languageService } from '@/features/curriculum/services/languageService'
 import {
   curriculumService,
@@ -19,6 +32,7 @@ import type { CurriculumResponse, LessonNodeResponse } from '@/features/curricul
 import {
   flashcardService,
   FLASHCARD_DECKS_QUERY_KEY,
+  FLASHCARD_DUE_QUERY_KEY,
 } from '@/features/flashcard/services/flashcardService'
 import {
   exerciseService,
@@ -32,6 +46,8 @@ import {
 } from '@/features/gamification/services/gamificationService'
 import {
   SHOP_ITEMS,
+  SHOP_ITEM_META_BY_ID,
+  getBoosterDurationMinutes,
   type AchievementBadgeViewItem,
   type BadgeFilterTab,
   type DailyChestItem,
@@ -40,7 +56,13 @@ import {
   type QuestPageTab,
   type ShopCategoryFilter,
   type ShopItem,
+  type ShopItemCategory,
 } from '@/features/gamification/constants/gamificationCatalog'
+import type {
+  CosmeticSlot,
+  ShopCatalogPage,
+  ShopItemType,
+} from '@/features/gamification/types/gamification'
 import {
   getProfileQueryKey,
   getActivityLogsQueryKey,
@@ -59,13 +81,12 @@ import { triggerHaptic } from '@/shared/utils/haptics'
 import { audioEngine } from '@/shared/utils/audio'
 import { BookOpen, Cards, Flask, Lightning, Target, Translate } from '@phosphor-icons/react'
 import type { KodiEmotion } from '@/shared/components/ui/KodiCharacter'
-import type { CVReviewSubmissionPayload } from '@/features/gamification/components/CVReviewSubmissionModal'
-import type { MockInterviewSchedulePayload } from '@/features/gamification/components/MockInterviewScheduleModal'
 
 export type QuestTab = 'all' | 'daily' | 'main' | 'side'
 
 const VALID_QUEST_TABS: ReadonlySet<QuestPageTab> = new Set(['daily', 'milestones', 'shop'])
 const URGENT_RESET_THRESHOLD_MS = 2 * 60 * 60 * 1000
+const SHOP_PAGE_LIMIT = 4
 
 const KODI_QUEST_TIPS: ReadonlyArray<{ emotion: KodiEmotion; speech: string }> = [
   {
@@ -78,7 +99,7 @@ const KODI_QUEST_TIPS: ReadonlyArray<{ emotion: KodiEmotion; speech: string }> =
   },
   {
     emotion: 'curious',
-    speech: 'Kumpulkan Gems dari Peti Harian untuk ditukar Streak Freeze atau Review CV di Toko Hadiah.',
+    speech: 'Kumpulkan Gems dari Peti Harian untuk ditukar Streak Freeze, XP Booster, atau Kosmetik di Toko Hadiah.',
   },
   {
     emotion: 'clock',
@@ -205,9 +226,9 @@ export const useQuests = () => {
   const [selectedChestForModal, setSelectedChestForModal] = useState<DailyChestItem | null>(null)
   const [isChestModalOpen, setIsChestModalOpen] = useState(false)
   const [isMonthlyBadgeModalOpen, setIsMonthlyBadgeModalOpen] = useState(false)
-  const [isCVModalOpen, setIsCVModalOpen] = useState(false)
-  const [isMockModalOpen, setIsMockModalOpen] = useState(false)
   const [isPurchasingItemId, setIsPurchasingItemId] = useState<string | null>(null)
+  const [isEquippingItemId, setIsEquippingItemId] = useState<string | null>(null)
+  const [mountNowMs] = useState<number>(() => Date.now())
   const [toastMessage, setToastMessage] = useState<string | null>(null)
   const [floatingReward, setFloatingReward] = useState<string | null>(null)
 
@@ -245,11 +266,35 @@ export const useQuests = () => {
     staleTime: 60_000,
   })
 
-  const shopQuery = useQuery({
-    queryKey: GAMIFICATION_SHOP_QUERY_KEY,
-    queryFn: ({ signal }) => gamificationService.listShopItems({ signal }),
+  const shopInfiniteQuery = useInfiniteQuery({
+    queryKey: [...GAMIFICATION_SHOP_QUERY_KEY, shopCategory],
+    initialPageParam: '',
+    queryFn: ({ pageParam, signal }) =>
+      gamificationService.getShopItems(
+        {
+          category: shopCategory === 'all' ? undefined : shopCategory,
+          limit: SHOP_PAGE_LIMIT,
+          cursor: pageParam || undefined,
+        },
+        { signal }
+      ),
+    getNextPageParam: (lastPage) =>
+      lastPage.has_more && lastPage.next_cursor ? lastPage.next_cursor : undefined,
     staleTime: 300_000,
   })
+
+  const cachedAllShopData = queryClient.getQueryData<InfiniteData<ShopCatalogPage>>([
+    ...GAMIFICATION_SHOP_QUERY_KEY,
+    'all',
+  ])
+  const allCatalogTotalCount =
+    shopCategory === 'all'
+      ? shopInfiniteQuery.data?.pages[0]?.total_count
+      : cachedAllShopData?.pages[0]?.total_count
+  const shopTotalCount =
+    typeof allCatalogTotalCount === 'number' && allCatalogTotalCount > 0
+      ? allCatalogTotalCount
+      : SHOP_ITEMS.length
 
   const badgesQuery = useQuery({
     queryKey: [...GAMIFICATION_BADGES_QUERY_KEY, userId],
@@ -350,11 +395,27 @@ export const useQuests = () => {
       ...(typeof gamificationStatus.streak === 'number'
         ? { streak: gamificationStatus.streak }
         : {}),
+      active_frame_id: gamificationStatus.active_frame_id ?? null,
+      active_title_id: gamificationStatus.active_title_id ?? null,
+      xp_booster_expires_at: gamificationStatus.xp_booster_expires_at ?? null,
     })
   }, [gamificationStatus, updateUser])
 
   const userGems = gamificationStatus?.gems ?? user?.gems ?? 0
   const inventory = gamificationStatus?.inventory ?? {}
+  const inventoryItems = gamificationStatus?.inventory_items ?? []
+  const activeFrameId = gamificationStatus?.active_frame_id ?? null
+  const activeTitleId = gamificationStatus?.active_title_id ?? null
+  const canRepairStreak = Boolean(gamificationStatus?.can_repair_streak)
+  const subscriptionTier = user?.subscription_tier
+  const subscriptionExpiresAt = user?.subscription_expires_at ?? null
+  const isLifetimePro = subscriptionTier === 'pro' && !subscriptionExpiresAt
+  const isProActive = useMemo(() => {
+    if (subscriptionTier !== 'pro') return false
+    if (!subscriptionExpiresAt) return true
+    const expiresMs = new Date(subscriptionExpiresAt).getTime()
+    return Number.isFinite(expiresMs) && expiresMs > mountNowMs
+  }, [mountNowMs, subscriptionExpiresAt, subscriptionTier])
 
   const claimedDailyChests = useMemo<Record<number, boolean>>(() => {
     const map: Record<number, boolean> = {}
@@ -365,12 +426,33 @@ export const useQuests = () => {
   }, [gamificationStatus?.claimed_chests])
 
   const shopItems = useMemo<ShopItem[]>(() => {
-    const remoteItems = shopQuery.data ?? []
-    if (remoteItems.length === 0) return SHOP_ITEMS
-    const fallbackById = new Map(SHOP_ITEMS.map((item) => [item.id, item]))
-    return remoteItems.map((remote) => {
-      const fallback = fallbackById.get(remote.id)
-      return {
+    const pages = shopInfiniteQuery.data?.pages ?? []
+    const remoteItems = pages.flatMap((page) => page.items ?? [])
+    if (remoteItems.length === 0) {
+      if (shopInfiniteQuery.isLoading) return []
+      return shopCategory === 'all'
+        ? SHOP_ITEMS
+        : SHOP_ITEMS.filter((item) => item.category === shopCategory)
+    }
+    const seen = new Set<string>()
+    const mapped: ShopItem[] = []
+    for (const remote of remoteItems) {
+      if (seen.has(remote.id)) continue
+      seen.add(remote.id)
+      const fallback = SHOP_ITEM_META_BY_ID[remote.id]
+      const normalizedCategory: ShopItemCategory =
+        remote.category === 'booster' || remote.category === 'boost'
+          ? 'booster'
+          : remote.category === 'access'
+            ? 'access'
+            : remote.category === 'cosmetic'
+              ? 'cosmetic'
+              : 'protection'
+      const normalizedItemType: ShopItemType =
+        remote.item_type === 'instant' || remote.item_type === 'cosmetic'
+          ? remote.item_type
+          : fallback?.itemType ?? 'consumable'
+      mapped.push({
         id: remote.id,
         title: remote.title || fallback?.title || remote.id,
         subtitle: remote.subtitle || fallback?.subtitle || '',
@@ -382,20 +464,15 @@ export const useQuests = () => {
           fallback?.iconBg ||
           'bg-gradient-to-b from-blue-500 to-indigo-600 shadow-[0_3px_0_0_#1E3A8A]',
         iconColor: fallback?.iconColor || 'text-white',
-        category:
-          remote.category === 'booster' || remote.category === 'boost'
-            ? 'booster'
-            : remote.category === 'career'
-              ? 'career'
-              : 'protection',
-      }
-    })
-  }, [shopQuery.data])
+        category: normalizedCategory,
+        itemType: normalizedItemType,
+        sortOrder: typeof remote.sort_order === 'number' ? remote.sort_order : fallback?.sortOrder ?? 99,
+      })
+    }
+    return mapped
+  }, [shopCategory, shopInfiniteQuery.data?.pages, shopInfiniteQuery.isLoading])
 
-  const filteredShopItems = useMemo(() => {
-    if (shopCategory === 'all') return shopItems
-    return shopItems.filter((item) => item.category === shopCategory)
-  }, [shopItems, shopCategory])
+  const filteredShopItems = shopItems
 
   // Pure UTC+7 WIB calendar calculations
   const todayDateKey = useMemo(() => getWibDateKey(), [])
@@ -740,7 +817,7 @@ export const useQuests = () => {
         emotion: 'idea' as KodiEmotion,
         badge: 'Toko Hadiah',
         badgeBg: 'bg-blue-100 text-blue-900 border-blue-300',
-        speech: `Saldo kamu ${userGems} Gems, ${userFirstName}! Pilih proteksi streak atau kupon karier di Toko Hadiah.`,
+        speech: `Saldo kamu ${userGems} Gems, ${userFirstName}! Pilih proteksi streak, XP Booster, atau kosmetik di Toko Hadiah.`,
       }
     }
 
@@ -833,6 +910,7 @@ export const useQuests = () => {
   const claimingChestLockRef = useRef(false)
   const purchasingLockRef = useRef(false)
   const activatingLockRef = useRef(false)
+  const equippingLockRef = useRef(false)
   const claimingBadgeLockRef = useRef(false)
 
   const handleClaimDailyQuest = useCallback(
@@ -876,6 +954,11 @@ export const useQuests = () => {
     mutationFn: (itemId: string) => gamificationService.activateShopItem(itemId),
   })
 
+  const equipCosmeticMutation = useMutation({
+    mutationFn: (payload: { item_id: string | null; slot: CosmeticSlot }) =>
+      gamificationService.equipCosmetic(payload),
+  })
+
   const claimMonthlyBadgeMutation = useMutation({
     mutationFn: () => gamificationService.claimMonthlyBadge(),
   })
@@ -887,9 +970,21 @@ export const useQuests = () => {
         (enrollment) => enrollment.language_id === languageId
       )
       if (!isAlreadyEnrolled) {
-        await languageService.enrollLanguage(languageId)
+        try {
+          await languageService.enrollLanguage(languageId)
+        } catch (err) {
+          const code = isAxiosError(err)
+            ? (err.response?.data as { code?: string } | undefined)?.code
+            : undefined
+          if (code === 'ALREADY_ENROLLED') {
+            await languageService.switchActiveLanguage(languageId)
+          } else {
+            throw err
+          }
+        }
+      } else {
+        await languageService.switchActiveLanguage(languageId)
       }
-      await languageService.switchActiveLanguage(languageId)
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: getLanguageEnrollmentsQueryKey(userId) }),
         queryClient.invalidateQueries({ queryKey: getProfileQueryKey(userId) }),
@@ -900,6 +995,7 @@ export const useQuests = () => {
         queryClient.invalidateQueries({ queryKey: [...GAMIFICATION_BADGES_QUERY_KEY, userId] }),
         queryClient.invalidateQueries({ queryKey: [...GAMIFICATION_STATUS_QUERY_KEY, userId] }),
         queryClient.invalidateQueries({ queryKey: FLASHCARD_DECKS_QUERY_KEY }),
+        queryClient.invalidateQueries({ queryKey: FLASHCARD_DUE_QUERY_KEY }),
       ])
       return { isAlreadyEnrolled }
     },
@@ -1012,9 +1108,39 @@ export const useQuests = () => {
         const updatedStatus = await buyItemMutation.mutateAsync(item.id)
         triggerHaptic('success')
         audioEngine.playCoinJingle()
-        updateUser({ gems: updatedStatus.gems })
+        updateUser({
+          gems: updatedStatus.gems,
+          ...(typeof updatedStatus.streak === 'number' ? { streak: updatedStatus.streak } : {}),
+        })
+
+        if (item.id === 'pro-trial-pass') {
+          await Promise.all([
+            queryClient.invalidateQueries({ queryKey: getProfileQueryKey(userId) }),
+            queryClient.invalidateQueries({ queryKey: CURRICULUM_QUERY_KEY }),
+            queryClient.invalidateQueries({ queryKey: GRAMMAR_POINTS_QUERY_KEY }),
+            queryClient.invalidateQueries({ queryKey: FLASHCARD_DECKS_QUERY_KEY }),
+          ])
+          try {
+            const freshProfile = await userService.getProfile()
+            updateUser(freshProfile)
+          } catch {
+            // Profile query invalidation above will still sync when refetched.
+          }
+        }
+
         await invalidateGamificationCaches()
-        showToast(`Berhasil menukar ${item.title}! Sisa Saldo: ${updatedStatus.gems} Gems.`)
+
+        if (item.id === 'pro-trial-pass') {
+          showToast('Tiket Coba Pro 24 Jam aktif! Semua materi Pro kini terbuka untukmu.')
+        } else if (item.id === 'streak-repair') {
+          showToast('Streak berhasil dipulihkan! Semangat lanjutkan belajarmu.')
+        } else if (item.id === 'streak-freeze-pack') {
+          showToast(`Paket 3x Streak Freeze berhasil dibeli! +3 stok Freeze masuk ke tas.`)
+        } else if (item.itemType === 'cosmetic') {
+          showToast(`Berhasil memiliki ${item.title}! Klik "Pakai" untuk memasangnya.`)
+        } else {
+          showToast(`Berhasil menukar ${item.title}! Sisa Saldo: ${updatedStatus.gems} Gems.`)
+        }
       } catch (err: unknown) {
         triggerHaptic('error')
         audioEngine.playError()
@@ -1024,7 +1150,16 @@ export const useQuests = () => {
         setIsPurchasingItemId(null)
       }
     },
-    [buyItemMutation, invalidateGamificationCaches, isPurchasingItemId, showToast, updateUser, userGems]
+    [
+      buyItemMutation,
+      invalidateGamificationCaches,
+      isPurchasingItemId,
+      queryClient,
+      showToast,
+      updateUser,
+      userGems,
+      userId,
+    ]
   )
 
   const handleActivateShopItem = useCallback(
@@ -1037,7 +1172,10 @@ export const useQuests = () => {
         triggerHaptic('success')
         audioEngine.playRewardClaim()
         await invalidateGamificationCaches()
-        showToast('Bonus 2x XP aktif selama 15 menit! Semua pelajaran & flashcard mendapat XP ganda.')
+        const durationMinutes = getBoosterDurationMinutes(itemId) ?? 15
+        showToast(
+          `Bonus 2x XP aktif selama ${durationMinutes} menit! Semua pelajaran & flashcard mendapat XP ganda.`
+        )
       } catch (err: unknown) {
         triggerHaptic('error')
         audioEngine.playError()
@@ -1048,6 +1186,54 @@ export const useQuests = () => {
       }
     },
     [activateItemMutation, invalidateGamificationCaches, isActivatingItemId, showToast]
+  )
+
+  const handleEquipCosmetic = useCallback(
+    async (itemId: string | null, slot: CosmeticSlot) => {
+      if (isEquippingItemId || equipCosmeticMutation.isPending || equippingLockRef.current) return
+      equippingLockRef.current = true
+      const busyKey = itemId ?? `unequip-${slot}`
+      setIsEquippingItemId(busyKey)
+      try {
+        const updatedStatus = await equipCosmeticMutation.mutateAsync({ item_id: itemId, slot })
+        triggerHaptic('success')
+        audioEngine.playPop()
+        updateUser({
+          ...(slot === 'frame'
+            ? { active_frame_id: updatedStatus.active_frame_id ?? itemId }
+            : {}),
+          ...(slot === 'title'
+            ? { active_title_id: updatedStatus.active_title_id ?? itemId }
+            : {}),
+        })
+        await Promise.all([
+          queryClient.invalidateQueries({ queryKey: getProfileQueryKey(userId) }),
+          queryClient.invalidateQueries({ queryKey: LEADERBOARD_QUERY_KEY }),
+          invalidateGamificationCaches(),
+        ])
+        if (slot === 'frame') {
+          showToast(itemId ? 'Bingkai profil berhasil dipasang!' : 'Bingkai profil dilepas.')
+        } else {
+          showToast(itemId ? 'Gelar profil berhasil dipasang!' : 'Gelar profil dilepas.')
+        }
+      } catch (err: unknown) {
+        triggerHaptic('error')
+        audioEngine.playError()
+        showToast(extractApiErrorMessage(err, 'Gagal mengubah perlengkapan kosmetik.'))
+      } finally {
+        equippingLockRef.current = false
+        setIsEquippingItemId(null)
+      }
+    },
+    [
+      equipCosmeticMutation,
+      invalidateGamificationCaches,
+      isEquippingItemId,
+      queryClient,
+      showToast,
+      updateUser,
+      userId,
+    ]
   )
 
   const handleClaimMonthlyBadge = useCallback(async () => {
@@ -1075,38 +1261,6 @@ export const useQuests = () => {
       claimingBadgeLockRef.current = false
     }
   }, [claimMonthlyBadgeMutation, invalidateGamificationCaches, showToast, triggerFloatingReward, updateUser])
-
-  const handleCVSubmitted = useCallback(
-    async (data: CVReviewSubmissionPayload) => {
-      const res = await gamificationService.submitCoaching({
-        type: 'cv-review',
-        github_url: data.githubUrl || undefined,
-        resume_url: data.resumeUrl,
-        target_role: data.targetRole,
-        notes: data.notes || undefined,
-      })
-      updateUser({ gems: res.status.gems })
-      await invalidateGamificationCaches()
-      showToast('Kupon Review CV berhasil digunakan. Mentor akan memeriksa berkasmu!')
-    },
-    [invalidateGamificationCaches, showToast, updateUser]
-  )
-
-  const handleMockScheduled = useCallback(
-    async (data: MockInterviewSchedulePayload) => {
-      const res = await gamificationService.submitCoaching({
-        type: 'mock-interview',
-        discord_handle: data.discordHandle,
-        interview_language: data.language,
-        focus_topic: data.focusTopic,
-        preferred_time: data.preferredTime,
-      })
-      updateUser({ gems: res.status.gems })
-      await invalidateGamificationCaches()
-      showToast('Pengajuan Simulasi Wawancara berhasil dikirim! Silakan cek Discord-mu.')
-    },
-    [invalidateGamificationCaches, showToast, updateUser]
-  )
 
   const dailyProgressPercent =
     totalDailyTarget > 0 ? Math.min(100, Math.round((dailyDoneCount / totalDailyTarget) * 100)) : 0
@@ -1147,24 +1301,32 @@ export const useQuests = () => {
     setIsChestModalOpen,
     isMonthlyBadgeModalOpen,
     setIsMonthlyBadgeModalOpen,
-    isCVModalOpen,
-    setIsCVModalOpen,
-    isMockModalOpen,
-    setIsMockModalOpen,
     isPurchasingItemId,
     isActivatingItemId,
+    isEquippingItemId,
     isClaimingChest: claimChestMutation.isPending,
     isClaimingMonthlyBadge: claimMonthlyBadgeMutation.isPending,
     xpBoosterActive,
     xpBoosterExpiresAt,
+    activeFrameId,
+    activeTitleId,
+    canRepairStreak,
+    isProActive,
+    isLifetimePro,
     toastMessage,
     setToastMessage,
     floatingReward,
     userGems,
     inventory,
+    inventoryItems,
     claimedDailyChests,
     shopItems,
     filteredShopItems,
+    shopTotalCount,
+    isShopLoading: shopInfiniteQuery.isLoading,
+    isFetchingNextShopPage: shopInfiniteQuery.isFetchingNextPage,
+    hasNextShopPage: Boolean(shopInfiniteQuery.hasNextPage),
+    fetchNextShopPage: shopInfiniteQuery.fetchNextPage,
     dailyQuests,
     levelExamSummary,
     achievementBadges,
@@ -1197,8 +1359,7 @@ export const useQuests = () => {
     handleConfirmClaimChest,
     handlePurchaseShopItem,
     handleActivateShopItem,
+    handleEquipCosmetic,
     handleClaimMonthlyBadge,
-    handleCVSubmitted,
-    handleMockScheduled,
   }
 }

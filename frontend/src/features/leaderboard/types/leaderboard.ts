@@ -6,6 +6,8 @@ export interface LeaderboardEntry {
   username: string
   name: string
   avatar_url?: string | null
+  active_frame_id?: string | null
+  active_title_id?: string | null
   weekly_xp: number
   streak: number
   current_level: number

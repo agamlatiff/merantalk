@@ -12,13 +12,26 @@ import (
 type usecase struct {
 	gamificationRepo Repository
 	helper           *Helper
+	curriculumCache  CurriculumCacheInvalidator
+	leaderboardCache LeaderboardCacheInvalidator
 }
 
 // NewUsecase creates a new Gamification Usecase instance
 func NewUsecase(gamificationRepo Repository) Usecase {
+	return NewUsecaseWithCaches(gamificationRepo, nil, nil)
+}
+
+// NewUsecaseWithCaches creates a Gamification Usecase wired with optional curriculum & leaderboard cache invalidators.
+func NewUsecaseWithCaches(
+	gamificationRepo Repository,
+	curriculumCache CurriculumCacheInvalidator,
+	leaderboardCache LeaderboardCacheInvalidator,
+) Usecase {
 	return &usecase{
 		gamificationRepo: gamificationRepo,
 		helper:           NewHelper(),
+		curriculumCache:  curriculumCache,
+		leaderboardCache: leaderboardCache,
 	}
 }
 
@@ -30,12 +43,53 @@ func (u *usecase) GetStatus(ctx context.Context, userID string) (*GamificationSt
 	return u.gamificationRepo.GetStatus(ctx, userID)
 }
 
-// ListShopItems returns catalog items available in the Akihabara arcade
-func (u *usecase) ListShopItems(ctx context.Context) ([]ShopItem, error) {
-	return u.gamificationRepo.GetShopItems(ctx, true)
+// ListShopItems returns a keyset-paginated slice of active shop items filtered by optional category.
+func (u *usecase) ListShopItems(ctx context.Context, filter ShopCatalogFilter) (*ShopCatalogPage, error) {
+	category, err := u.helper.ValidateShopCategory(filter.Category)
+	if err != nil {
+		return nil, err
+	}
+	afterSortOrder, afterID, hasCursor, err := u.helper.DecodeShopCursor(filter.Cursor)
+	if err != nil {
+		return nil, err
+	}
+
+	limit := filter.Limit
+	if limit <= 0 {
+		limit = DefaultShopPageLimit
+	}
+	if limit > MaxShopPageLimit {
+		limit = MaxShopPageLimit
+	}
+
+	rows, totalCount, err := u.gamificationRepo.GetShopCatalogPage(ctx, category, afterSortOrder, afterID, hasCursor, limit)
+	if err != nil {
+		return nil, err
+	}
+
+	hasMore := len(rows) > limit
+	if hasMore {
+		rows = rows[:limit]
+	}
+	if rows == nil {
+		rows = []ShopItem{}
+	}
+
+	nextCursor := ""
+	if hasMore && len(rows) > 0 {
+		last := rows[len(rows)-1]
+		nextCursor = u.helper.EncodeShopCursor(last.SortOrder, last.ID)
+	}
+
+	return &ShopCatalogPage{
+		Items:      rows,
+		NextCursor: nextCursor,
+		HasMore:    hasMore,
+		TotalCount: totalCount,
+	}, nil
 }
 
-// BuyShopItem purchases an arcade consumable or cosmetic item using earned gems
+// BuyShopItem purchases an automated shop item using earned gems
 func (u *usecase) BuyShopItem(ctx context.Context, userID string, itemID string) (*UserInventoryItem, *GamificationStatus, error) {
 	if userID == "" {
 		return nil, nil, apperror.ErrUnauthorized
@@ -58,6 +112,10 @@ func (u *usecase) BuyShopItem(ctx context.Context, userID string, itemID string)
 		return nil, nil, err
 	}
 
+	if trimmedItemID == "pro-trial-pass" && u.curriculumCache != nil {
+		_ = u.curriculumCache.InvalidateCurriculum(ctx, userID)
+	}
+
 	status, err := u.gamificationRepo.GetStatus(ctx, userID)
 	if err != nil {
 		return nil, nil, fmt.Errorf("failed to fetch updated status: %w", err)
@@ -66,7 +124,7 @@ func (u *usecase) BuyShopItem(ctx context.Context, userID string, itemID string)
 	return inv, status, nil
 }
 
-// ActivateShopItem consumes 1 unit of an activatable item (e.g. xp-booster) and activates its bonus window.
+// ActivateShopItem consumes 1 unit of an activatable booster item (15m / 30m / 60m) and extends the 2x XP window.
 func (u *usecase) ActivateShopItem(ctx context.Context, userID string, itemID string) (*GamificationStatus, error) {
 	if userID == "" {
 		return nil, apperror.ErrUnauthorized
@@ -75,12 +133,40 @@ func (u *usecase) ActivateShopItem(ctx context.Context, userID string, itemID st
 	if trimmedItemID == "" {
 		return nil, apperror.ErrBadRequest
 	}
-	if trimmedItemID != "xp-booster" {
+	if _, ok := ResolveXPBoosterDuration(trimmedItemID); !ok {
 		return nil, ErrItemNotActivatable
 	}
 
 	if _, err := u.gamificationRepo.ActivateShopItem(ctx, userID, trimmedItemID); err != nil {
 		return nil, err
+	}
+
+	status, err := u.gamificationRepo.GetStatus(ctx, userID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to fetch updated status: %w", err)
+	}
+	return status, nil
+}
+
+// EquipCosmetic equips or unequips an owned cosmetic frame or title and invalidates weekly leaderboard caches.
+func (u *usecase) EquipCosmetic(ctx context.Context, userID string, req *EquipCosmeticRequest) (*GamificationStatus, error) {
+	if userID == "" {
+		return nil, apperror.ErrUnauthorized
+	}
+	if req == nil {
+		return nil, apperror.ErrBadRequest
+	}
+	slot, itemID, err := ValidateCosmeticSlot(req.Slot, req.ItemID)
+	if err != nil {
+		return nil, err
+	}
+
+	if err := u.gamificationRepo.EquipCosmetic(ctx, userID, slot, itemID); err != nil {
+		return nil, err
+	}
+
+	if u.leaderboardCache != nil {
+		u.leaderboardCache.InvalidateWeeklyLeaderboard(ctx)
 	}
 
 	status, err := u.gamificationRepo.GetStatus(ctx, userID)
@@ -171,6 +257,10 @@ func (u *usecase) ClaimDailyChest(ctx context.Context, userID string, tier int) 
 		}
 	}
 
+	if u.leaderboardCache != nil {
+		u.leaderboardCache.InvalidateWeeklyLeaderboard(ctx)
+	}
+
 	return claim, status, nil
 }
 
@@ -208,6 +298,9 @@ func (u *usecase) ClaimDailyQuest(ctx context.Context, userID string, questID st
 			res.CurrentLevel = stats.CurrentLevel
 		}
 	}
+	if u.leaderboardCache != nil {
+		u.leaderboardCache.InvalidateWeeklyLeaderboard(ctx)
+	}
 	return res, nil
 }
 
@@ -226,69 +319,8 @@ func (u *usecase) ClaimMonthlyBadge(ctx context.Context, userID string) (*Monthl
 	if err != nil {
 		return nil, nil, fmt.Errorf("failed to fetch updated status: %w", err)
 	}
+	if u.leaderboardCache != nil {
+		u.leaderboardCache.InvalidateWeeklyLeaderboard(ctx)
+	}
 	return claim, status, nil
-}
-
-// SubmitCoaching creates a mentorship review submission
-func (u *usecase) SubmitCoaching(ctx context.Context, userID string, req *CoachingSubmissionRequest) (*CoachingSubmission, *GamificationStatus, error) {
-	if userID == "" {
-		return nil, nil, apperror.ErrUnauthorized
-	}
-	if req == nil || req.Type == "" {
-		return nil, nil, apperror.ErrBadRequest
-	}
-
-	targetRole := strings.TrimSpace(req.TargetRole)
-	githubURL := strings.TrimSpace(req.GitHubURL)
-	resumeURL := strings.TrimSpace(req.ResumeURL)
-	discordHandle := strings.TrimSpace(req.DiscordHandle)
-	interviewLanguage := strings.TrimSpace(req.InterviewLanguage)
-	focusTopic := strings.TrimSpace(req.FocusTopic)
-	preferredTime := strings.TrimSpace(req.PreferredTime)
-	notes := strings.TrimSpace(req.Notes)
-
-	if githubURL != "" && !u.helper.ValidateHTTPURL(githubURL) {
-		return nil, nil, ErrInvalidCoachingPayload
-	}
-	if resumeURL != "" && !u.helper.ValidateHTTPURL(resumeURL) {
-		return nil, nil, ErrInvalidCoachingPayload
-	}
-
-	switch req.Type {
-	case "cv-review":
-		if targetRole == "" || resumeURL == "" {
-			return nil, nil, ErrInvalidCoachingPayload
-		}
-	case "mock-interview":
-		if discordHandle == "" || focusTopic == "" {
-			return nil, nil, ErrInvalidCoachingPayload
-		}
-	default:
-		return nil, nil, ErrInvalidCoachingPayload
-	}
-
-	sub := &CoachingSubmission{
-		UserID:            userID,
-		Type:              req.Type,
-		TargetRole:        targetRole,
-		GitHubURL:         githubURL,
-		ResumeURL:         resumeURL,
-		DiscordHandle:     discordHandle,
-		InterviewLanguage: interviewLanguage,
-		FocusTopic:        focusTopic,
-		PreferredTime:     preferredTime,
-		Notes:             notes,
-		Status:            "pending",
-	}
-
-	if err := u.gamificationRepo.CreateCoachingSubmission(ctx, sub); err != nil {
-		return nil, nil, fmt.Errorf("failed to record coaching submission: %w", err)
-	}
-
-	status, err := u.gamificationRepo.GetStatus(ctx, userID)
-	if err != nil {
-		return nil, nil, fmt.Errorf("failed to fetch status: %w", err)
-	}
-
-	return sub, status, nil
 }

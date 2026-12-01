@@ -3,28 +3,35 @@ package gamification
 import (
 	"context"
 	"fmt"
+	"sort"
 	"strings"
 	"sync"
 	"time"
 
 	"merantalk/backend/internal/app/user"
+	"merantalk/backend/internal/shared/progression"
 )
 
 // MockRepository implements Repository for unit testing
 type MockRepository struct {
-	mu                  sync.Mutex
-	Stats               map[string]*user.UserGamificationStats
-	ShopItems           map[string]*ShopItem
-	Inventory           map[string][]UserInventoryItem
-	Badges              map[string]*BadgeDefinition
-	UserBadges          map[string][]UserBadge
-	ChestClaims         map[string][]DailyChestClaim
-	DailyQuests         map[string][]DailyQuestItem
-	DailyQuestsDone     map[string]int
-	BoosterExpiresAt    map[string]*time.Time
-	MonthlyCompleted    map[string]int
-	MonthlyClaims       map[string]map[string]MonthlyBadgeClaim
-	CoachingSubmissions []CoachingSubmission
+	mu                    sync.Mutex
+	Stats                 map[string]*user.UserGamificationStats
+	ShopItems             map[string]*ShopItem
+	Inventory             map[string][]UserInventoryItem
+	Badges                map[string]*BadgeDefinition
+	UserBadges            map[string][]UserBadge
+	ChestClaims           map[string][]DailyChestClaim
+	DailyQuests           map[string][]DailyQuestItem
+	DailyQuestsDone       map[string]int
+	BoosterExpiresAt      map[string]*time.Time
+	MonthlyCompleted      map[string]int
+	MonthlyClaims         map[string]map[string]MonthlyBadgeClaim
+	PreviousStreak        map[string]int
+	StreakBrokenAt        map[string]*time.Time
+	SubscriptionTier      map[string]string
+	SubscriptionExpiresAt map[string]*time.Time
+	ActiveFrameID         map[string]*string
+	ActiveTitleID         map[string]*string
 
 	GetStatusErr         error
 	GetStatsErr          error
@@ -35,6 +42,7 @@ type MockRepository struct {
 	GetUserInventoryErr  error
 	BuyShopItemErr       error
 	ActivateShopItemErr  error
+	EquipCosmeticErr     error
 	GetBadgesErr         error
 	GetUserBadgesErr     error
 	AwardBadgeErr        error
@@ -43,27 +51,51 @@ type MockRepository struct {
 	GetDailyQuestsErr    error
 	ClaimDailyQuestErr   error
 	ClaimMonthlyBadgeErr error
-	CreateCoachingErr    error
 }
 
 // NewMockRepository creates an in-memory mock gamification Repository
 func NewMockRepository() *MockRepository {
 	return &MockRepository{
-		Stats:            make(map[string]*user.UserGamificationStats),
-		ShopItems:        make(map[string]*ShopItem),
-		Inventory:        make(map[string][]UserInventoryItem),
-		Badges:           make(map[string]*BadgeDefinition),
-		UserBadges:       make(map[string][]UserBadge),
-		ChestClaims:      make(map[string][]DailyChestClaim),
-		DailyQuests:      make(map[string][]DailyQuestItem),
-		DailyQuestsDone:  make(map[string]int),
-		BoosterExpiresAt: make(map[string]*time.Time),
-		MonthlyCompleted: make(map[string]int),
-		MonthlyClaims:    make(map[string]map[string]MonthlyBadgeClaim),
+		Stats:                 make(map[string]*user.UserGamificationStats),
+		ShopItems:             make(map[string]*ShopItem),
+		Inventory:             make(map[string][]UserInventoryItem),
+		Badges:                make(map[string]*BadgeDefinition),
+		UserBadges:            make(map[string][]UserBadge),
+		ChestClaims:           make(map[string][]DailyChestClaim),
+		DailyQuests:           make(map[string][]DailyQuestItem),
+		DailyQuestsDone:       make(map[string]int),
+		BoosterExpiresAt:      make(map[string]*time.Time),
+		MonthlyCompleted:      make(map[string]int),
+		MonthlyClaims:         make(map[string]map[string]MonthlyBadgeClaim),
+		PreviousStreak:        make(map[string]int),
+		StreakBrokenAt:        make(map[string]*time.Time),
+		SubscriptionTier:      make(map[string]string),
+		SubscriptionExpiresAt: make(map[string]*time.Time),
+		ActiveFrameID:         make(map[string]*string),
+		ActiveTitleID:         make(map[string]*string),
 	}
 }
 
 var _ Repository = (*MockRepository)(nil)
+
+func (m *MockRepository) evalStreakRepairLocked(userID string, now time.Time) (canBroken bool, canPending bool) {
+	if prev := m.PreviousStreak[userID]; prev > 1 {
+		if brokenAt := m.StreakBrokenAt[userID]; brokenAt != nil && !brokenAt.Before(now.Add(-48*time.Hour)) {
+			canBroken = true
+		}
+	}
+	if st := m.Stats[userID]; st != nil && st.Streak > 1 && st.LastActiveAt != nil {
+		wibNow := now.In(progression.WIBLocation)
+		wibLast := st.LastActiveAt.In(progression.WIBLocation)
+		todayDate := time.Date(wibNow.Year(), wibNow.Month(), wibNow.Day(), 0, 0, 0, 0, time.UTC)
+		lastDate := time.Date(wibLast.Year(), wibLast.Month(), wibLast.Day(), 0, 0, 0, 0, time.UTC)
+		daysGap := int(todayDate.Sub(lastDate) / (24 * time.Hour))
+		if daysGap >= 2 && !st.LastActiveAt.Before(now.Add(-48*time.Hour)) {
+			canPending = true
+		}
+	}
+	return canBroken, canPending
+}
 
 func (m *MockRepository) GetStatus(ctx context.Context, userID string) (*GamificationStatus, error) {
 	m.mu.Lock()
@@ -100,6 +132,7 @@ func (m *MockRepository) GetStatus(ctx context.Context, userID string) (*Gamific
 	boosterActive := boosterExp != nil && boosterExp.After(nowUTC)
 	monthKey := time.Now().In(wibLocation).Format("2006-01")
 	_, monthlyClaimed := m.MonthlyClaims[userID][monthKey]
+	canBroken, canPending := m.evalStreakRepairLocked(userID, nowUTC)
 
 	return &GamificationStatus{
 		XP:                    xp,
@@ -108,6 +141,9 @@ func (m *MockRepository) GetStatus(ctx context.Context, userID string) (*Gamific
 		Gems:                  gems,
 		XPBoosterExpiresAt:    boosterExp,
 		XPBoosterActive:       boosterActive,
+		ActiveFrameID:         m.ActiveFrameID[userID],
+		ActiveTitleID:         m.ActiveTitleID[userID],
+		CanRepairStreak:       canBroken || canPending,
 		Inventory:             invMap,
 		InventoryItems:        invItems,
 		ClaimedChests:         claimedChests,
@@ -221,6 +257,74 @@ func (m *MockRepository) GetShopItems(ctx context.Context, onlyAvailable bool) (
 	return res, nil
 }
 
+func (m *MockRepository) GetShopCatalogPage(
+	ctx context.Context,
+	category string,
+	afterSortOrder int,
+	afterID string,
+	hasCursor bool,
+	limit int,
+) ([]ShopItem, int, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+
+	if m.GetShopItemsErr != nil {
+		return nil, 0, m.GetShopItemsErr
+	}
+
+	all := make([]ShopItem, 0, len(m.ShopItems))
+	for _, it := range m.ShopItems {
+		item := *it
+		if item.Title == "" {
+			item.Title = item.Name
+		}
+		if item.Name == "" {
+			item.Name = item.Title
+		}
+		if item.Subtitle == "" {
+			item.Subtitle = item.Description
+		}
+		if item.Description == "" {
+			item.Description = item.Subtitle
+		}
+		if item.Badge == "" {
+			item.Badge = item.Icon
+		}
+		if item.Icon == "" {
+			item.Icon = item.Badge
+		}
+		if !(item.IsAvailable || item.IsActive) {
+			continue
+		}
+		if category != "" && item.Category != category {
+			continue
+		}
+		all = append(all, item)
+	}
+
+	sort.Slice(all, func(i, j int) bool {
+		if all[i].SortOrder != all[j].SortOrder {
+			return all[i].SortOrder < all[j].SortOrder
+		}
+		return all[i].ID < all[j].ID
+	})
+
+	totalCount := len(all)
+	res := make([]ShopItem, 0, limit+1)
+	for _, item := range all {
+		if hasCursor {
+			if item.SortOrder < afterSortOrder || (item.SortOrder == afterSortOrder && item.ID <= afterID) {
+				continue
+			}
+		}
+		res = append(res, item)
+		if len(res) >= limit+1 {
+			break
+		}
+	}
+	return res, totalCount, nil
+}
+
 func (m *MockRepository) GetShopItemByID(ctx context.Context, itemID string) (*ShopItem, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
@@ -275,27 +379,100 @@ func (m *MockRepository) BuyShopItem(ctx context.Context, userID string, itemID 
 	if !ok || st.Gems < priceGems {
 		return nil, 0, ErrInsufficientGems
 	}
-	st.Gems -= priceGems
 
-	invList := m.Inventory[userID]
-	for i, it := range invList {
-		if it.ItemID == itemID {
-			invList[i].Quantity++
-			m.Inventory[userID] = invList
-			return &invList[i], st.Gems, nil
+	nowUTC := time.Now().UTC()
+	var itemType string
+	if def, exists := m.ShopItems[itemID]; exists && def != nil {
+		itemType = def.ItemType
+	}
+
+	switch {
+	case itemID == "streak-repair":
+		canBroken, canPending := m.evalStreakRepairLocked(userID, nowUTC)
+		if canBroken {
+			st.Streak = m.PreviousStreak[userID]
+			m.PreviousStreak[userID] = 0
+			m.StreakBrokenAt[userID] = nil
+			st.LastActiveAt = &nowUTC
+		} else if canPending {
+			st.LastActiveAt = &nowUTC
+		} else {
+			return nil, 0, ErrNoBrokenStreak
 		}
-	}
+		st.Gems -= priceGems
+		return &UserInventoryItem{
+			UserID:    userID,
+			ItemID:    itemID,
+			Quantity:  0,
+			CreatedAt: nowUTC,
+			UpdatedAt: nowUTC,
+		}, st.Gems, nil
 
-	newItem := UserInventoryItem{
-		ID:        fmt.Sprintf("inv_%d", len(invList)+1),
-		UserID:    userID,
-		ItemID:    itemID,
-		Quantity:  1,
-		CreatedAt: time.Now(),
-		UpdatedAt: time.Now(),
+	case itemID == "pro-trial-pass":
+		if m.SubscriptionTier[userID] == "pro" && m.SubscriptionExpiresAt[userID] == nil {
+			return nil, 0, ErrAlreadyLifetimePro
+		}
+		st.Gems -= priceGems
+		m.SubscriptionTier[userID] = "pro"
+		base := nowUTC
+		if prev := m.SubscriptionExpiresAt[userID]; prev != nil && prev.After(base) {
+			base = *prev
+		}
+		exp := base.Add(24 * time.Hour)
+		m.SubscriptionExpiresAt[userID] = &exp
+		return &UserInventoryItem{
+			UserID:    userID,
+			ItemID:    itemID,
+			Quantity:  0,
+			CreatedAt: nowUTC,
+			UpdatedAt: nowUTC,
+		}, st.Gems, nil
+
+	case itemType == "cosmetic":
+		for _, it := range m.Inventory[userID] {
+			if it.ItemID == itemID && it.Quantity >= 1 {
+				return nil, 0, ErrItemAlreadyOwned
+			}
+		}
+		st.Gems -= priceGems
+		newItem := UserInventoryItem{
+			ID:        fmt.Sprintf("inv_%d", len(m.Inventory[userID])+1),
+			UserID:    userID,
+			ItemID:    itemID,
+			Quantity:  1,
+			CreatedAt: nowUTC,
+			UpdatedAt: nowUTC,
+		}
+		m.Inventory[userID] = append(m.Inventory[userID], newItem)
+		return &newItem, st.Gems, nil
+
+	default:
+		st.Gems -= priceGems
+		targetItemID := itemID
+		creditQty := 1
+		if itemID == "streak-freeze-pack" {
+			targetItemID = "streak-freeze"
+			creditQty = 3
+		}
+		invList := m.Inventory[userID]
+		for i, it := range invList {
+			if it.ItemID == targetItemID {
+				invList[i].Quantity += creditQty
+				m.Inventory[userID] = invList
+				return &invList[i], st.Gems, nil
+			}
+		}
+		newItem := UserInventoryItem{
+			ID:        fmt.Sprintf("inv_%d", len(invList)+1),
+			UserID:    userID,
+			ItemID:    targetItemID,
+			Quantity:  creditQty,
+			CreatedAt: nowUTC,
+			UpdatedAt: nowUTC,
+		}
+		m.Inventory[userID] = append(m.Inventory[userID], newItem)
+		return &newItem, st.Gems, nil
 	}
-	m.Inventory[userID] = append(m.Inventory[userID], newItem)
-	return &newItem, st.Gems, nil
 }
 
 func (m *MockRepository) ActivateShopItem(ctx context.Context, userID string, itemID string) (*time.Time, error) {
@@ -305,7 +482,8 @@ func (m *MockRepository) ActivateShopItem(ctx context.Context, userID string, it
 	if m.ActivateShopItemErr != nil {
 		return nil, m.ActivateShopItemErr
 	}
-	if itemID != "xp-booster" {
+	duration, ok := ResolveXPBoosterDuration(itemID)
+	if !ok {
 		return nil, ErrItemNotActivatable
 	}
 	consumed := false
@@ -326,10 +504,50 @@ func (m *MockRepository) ActivateShopItem(ctx context.Context, userID string, it
 	if prev := m.BoosterExpiresAt[userID]; prev != nil && prev.After(base) {
 		base = *prev
 	}
-	exp := base.Add(XPBoosterDuration)
+	exp := base.Add(duration)
 	m.BoosterExpiresAt[userID] = &exp
 	cp := exp
 	return &cp, nil
+}
+
+func (m *MockRepository) EquipCosmetic(ctx context.Context, userID string, slot string, itemID *string) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+
+	if m.EquipCosmeticErr != nil {
+		return m.EquipCosmeticErr
+	}
+	cleanSlot, cleanItemID, err := ValidateCosmeticSlot(slot, itemID)
+	if err != nil {
+		return err
+	}
+
+	if cleanItemID != nil {
+		def, exists := m.ShopItems[*cleanItemID]
+		if !exists || def == nil {
+			return ErrShopItemNotFound
+		}
+		if def.ItemType != "cosmetic" {
+			return ErrInvalidCosmeticSlot
+		}
+		owned := false
+		for _, it := range m.Inventory[userID] {
+			if it.ItemID == *cleanItemID && it.Quantity >= 1 {
+				owned = true
+				break
+			}
+		}
+		if !owned {
+			return ErrItemNotOwned
+		}
+	}
+
+	if cleanSlot == "frame" {
+		m.ActiveFrameID[userID] = cleanItemID
+	} else {
+		m.ActiveTitleID[userID] = cleanItemID
+	}
+	return nil
 }
 
 func (m *MockRepository) GetBadges(ctx context.Context) ([]BadgeDefinition, error) {
@@ -471,38 +689,6 @@ func (m *MockRepository) ClaimDailyChest(ctx context.Context, claim *DailyChestC
 	st.Gems += claim.GemsAwarded
 	st.XP += claim.XPAwarded
 	st.CurrentLevel = (st.XP / 100) + 1
-	return nil
-}
-
-func (m *MockRepository) CreateCoachingSubmission(ctx context.Context, sub *CoachingSubmission) error {
-	m.mu.Lock()
-	defer m.mu.Unlock()
-
-	if m.CreateCoachingErr != nil {
-		return m.CreateCoachingErr
-	}
-	consumed := false
-	invList := m.Inventory[sub.UserID]
-	for i := range invList {
-		if invList[i].ItemID == sub.Type && invList[i].Quantity > 0 {
-			invList[i].Quantity--
-			consumed = true
-			break
-		}
-	}
-	if !consumed {
-		return ErrInsufficientCoupons
-	}
-	m.Inventory[sub.UserID] = invList
-
-	if sub.ID == "" {
-		sub.ID = fmt.Sprintf("coach_%d", len(m.CoachingSubmissions)+1)
-	}
-	if sub.CreatedAt.IsZero() {
-		sub.CreatedAt = time.Now()
-		sub.UpdatedAt = time.Now()
-	}
-	m.CoachingSubmissions = append(m.CoachingSubmissions, *sub)
 	return nil
 }
 

@@ -126,10 +126,61 @@ type SM2Result struct {
 	NextReviewAt time.Time
 }
 
+const (
+	maxSM2IntervalDays = 3650
+	maxSM2EaseFactor   = 3.5
+	againXPCooldown    = 60 * time.Second
+)
+
+// IsReviewEligibleForXP returns true when a flashcard review should award XP:
+// the card is genuinely new (prev == nil), currently due (!prev.NextReviewAt.After(now)),
+// or a failed recall (quality < 3) at least 60 seconds after the previous review.
+func IsReviewEligibleForXP(prev *CardProgress, quality int, now time.Time) bool {
+	if prev == nil {
+		return true
+	}
+	if !prev.NextReviewAt.After(now) {
+		return true
+	}
+	if quality < 3 && !prev.LastReviewedAt.IsZero() && now.Sub(prev.LastReviewedAt) >= againXPCooldown {
+		return true
+	}
+	return false
+}
+
+func defaultDeckLevelCounts(languageCode string) map[string]int {
+	if strings.HasPrefix(strings.ToLower(strings.TrimSpace(languageCode)), "en") {
+		return map[string]int{
+			"ALL": 0,
+			"A1":  0,
+			"A2":  0,
+			"B1":  0,
+			"B2":  0,
+			"C1":  0,
+			"C2":  0,
+		}
+	}
+	return map[string]int{
+		"ALL": 0,
+		"N5":  0,
+		"N4":  0,
+		"N3":  0,
+		"N2":  0,
+		"N1":  0,
+	}
+}
+
 // CalculateSM2 computes the next adaptive review schedule for a flashcard.
 func CalculateSM2(quality int, prevReps int, prevInterval int, prevEase float64, now time.Time) SM2Result {
 	if prevEase < 1.3 {
 		prevEase = 2.5
+	} else if prevEase > maxSM2EaseFactor {
+		prevEase = maxSM2EaseFactor
+	}
+	if prevInterval < 0 {
+		prevInterval = 0
+	} else if prevInterval > maxSM2IntervalDays {
+		prevInterval = maxSM2IntervalDays
 	}
 
 	var reps int
@@ -159,6 +210,8 @@ func CalculateSM2(quality int, prevReps int, prevInterval int, prevEase float64,
 			interval = int(math.Round(float64(baseInterval) * 1.2))
 			if interval < 1 {
 				interval = 1
+			} else if interval > maxSM2IntervalDays {
+				interval = maxSM2IntervalDays
 			}
 			nextReviewAt = now.Add(time.Duration(interval) * 24 * time.Hour)
 		}
@@ -175,6 +228,8 @@ func CalculateSM2(quality int, prevReps int, prevInterval int, prevEase float64,
 			interval = int(math.Round(float64(prevInterval) * prevEase))
 			if interval < 4 {
 				interval = 4
+			} else if interval > maxSM2IntervalDays {
+				interval = maxSM2IntervalDays
 			}
 		}
 		nextReviewAt = now.Add(time.Duration(interval) * 24 * time.Hour)
@@ -187,6 +242,8 @@ func CalculateSM2(quality int, prevReps int, prevInterval int, prevEase float64,
 			interval = int(math.Round(float64(prevInterval) * prevEase * 1.3))
 			if interval < 4 {
 				interval = 4
+			} else if interval > maxSM2IntervalDays {
+				interval = maxSM2IntervalDays
 			}
 		}
 		ease = prevEase + 0.15
@@ -195,6 +252,8 @@ func CalculateSM2(quality int, prevReps int, prevInterval int, prevEase float64,
 
 	if ease < 1.3 {
 		ease = 1.3
+	} else if ease > maxSM2EaseFactor {
+		ease = maxSM2EaseFactor
 	}
 	ease = math.Round(ease*100) / 100
 
@@ -262,6 +321,7 @@ type Repository interface {
 	GetDeckWithCards(ctx context.Context, userID string, deckID string) (*DeckDetailResponse, error)
 	ListDueCards(ctx context.Context, userID string, languageCode string, limit int) (*DueQueueResponse, error)
 	CardExists(ctx context.Context, cardID string) (bool, error)
+	GetCardDeckLevel(ctx context.Context, cardID string) (string, error)
 	GetCardProgress(ctx context.Context, userID string, cardID string) (*CardProgress, error)
 	UpsertCardProgress(ctx context.Context, progress *CardProgress) error
 	CountMasteredCards(ctx context.Context, userID string) (int, error)

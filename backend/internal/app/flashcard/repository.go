@@ -173,14 +173,7 @@ func appendDeckCategoryAndSearchClauses(clauses []string, args []any, filter Dec
 }
 
 func (r *postgresRepository) queryDeckLevelCounts(ctx context.Context, filter DeckListFilter) (map[string]int, error) {
-	counts := map[string]int{
-		"ALL": 0,
-		"N5":  0,
-		"N4":  0,
-		"N3":  0,
-		"N2":  0,
-		"N1":  0,
-	}
+	counts := defaultDeckLevelCounts(filter.LanguageCode)
 
 	clauses := []string{"d.language_code = $1"}
 	args := []any{filter.LanguageCode}
@@ -693,6 +686,7 @@ func (r *postgresRepository) ReviewCardTx(
 	prevInterval := 0
 	prevEase := 2.5
 	var p CardProgress
+	var prevPtr *CardProgress
 	err = tx.QueryRow(
 		ctx,
 		`SELECT user_id::text, card_id::text, ease_factor, interval_days, repetitions, next_review_at, COALESCE(last_reviewed_at, NOW())
@@ -706,6 +700,7 @@ func (r *postgresRepository) ReviewCardTx(
 			return nil, fmt.Errorf("lock flashcard progress: %w", err)
 		}
 	} else {
+		prevPtr = &p
 		prevReps = p.Repetitions
 		prevInterval = p.IntervalDays
 		prevEase = p.EaseFactor
@@ -724,11 +719,12 @@ func (r *postgresRepository) ReviewCardTx(
 		return nil, err
 	}
 
+	xpEligible := IsReviewEligibleForXP(prevPtr, quality, now)
 	res := &ReviewCardTxResult{
 		SM2:       sm2,
-		XPAwarded: baseXP,
+		XPAwarded: 0,
 	}
-	if recordXP {
+	if recordXP && xpEligible {
 		awarded, newXP, lvl, streak, xpErr := user.RecordXPActivityTx(ctx, tx, userID, "srs_review_completed", baseXP, true, meta)
 		if xpErr != nil {
 			return nil, xpErr
@@ -743,6 +739,28 @@ func (r *postgresRepository) ReviewCardTx(
 		return nil, fmt.Errorf("commit flashcard review tx: %w", err)
 	}
 	return res, nil
+}
+
+func (r *postgresRepository) GetCardDeckLevel(ctx context.Context, cardID string) (string, error) {
+	if err := apperror.ValidateEntityUUID(cardID); err != nil {
+		return "", err
+	}
+	var level string
+	err := r.db.Pool.QueryRow(
+		ctx,
+		`SELECT d.jlpt_level
+		 FROM flashcard_cards c
+		 JOIN flashcard_decks d ON c.deck_id = d.id
+		 WHERE c.id = $1::uuid`,
+		cardID,
+	).Scan(&level)
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return "", ErrCardNotFound
+		}
+		return "", fmt.Errorf("get flashcard deck level: %w", err)
+	}
+	return level, nil
 }
 
 func (r *postgresRepository) CountMasteredCards(ctx context.Context, userID string) (int, error) {

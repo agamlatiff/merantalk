@@ -526,6 +526,25 @@ export const FlashcardPage = () => {
       .then((detail) => {
         if (cancelled) return
         setLoadingSession(false)
+        const deckAccess = checkLevelAccess(detail.deck.jlpt_level, {
+          isAuthenticated,
+          isPro,
+        })
+        if (!deckAccess.allowed) {
+          handledDeckParamRef.current = null
+          const targetLevel = detail.deck.jlpt_level.toUpperCase()
+          setLobbyLevelMemory(targetLevel)
+          setSearchParams(
+            (prev) => {
+              const next = new URLSearchParams(prev)
+              next.delete('deck')
+              next.set('level', targetLevel)
+              return next
+            },
+            { replace: true }
+          )
+          return
+        }
         const canonicalSlug = getFlashcardDeckSlug(detail.deck)
         if (detail.cards.length === 0) {
           handledDeckParamRef.current = null
@@ -570,7 +589,7 @@ export const FlashcardPage = () => {
         setLoadingSession(false)
       }
     }
-  }, [initSessionQueue, searchParams, setSearchParams])
+  }, [initSessionQueue, isAuthenticated, isPro, searchParams, setSearchParams])
 
   // Deep-link handler: /flashcards?mode=review starts due queue automatically if available
   useEffect(() => {
