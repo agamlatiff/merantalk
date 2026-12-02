@@ -52,6 +52,10 @@ func TestPronounce_UnconfiguredReturns503UnlessCached(t *testing.T) {
 	uc := audio.NewUsecase(repo, nil, nil, config.AudioConfig{})
 	ctx := context.Background()
 
+	if uc.IsCloudEnabled() {
+		t.Fatal("expected IsCloudEnabled to be false when TTS/storage unconfigured")
+	}
+
 	_, err := uc.Pronounce(ctx, "おはようございます", "ja-JP")
 	var domErr *apperror.DomainError
 	if !errors.As(err, &domErr) || domErr.Code != "AUDIO_TTS_UNAVAILABLE" {

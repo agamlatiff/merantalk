@@ -23,6 +23,10 @@ import {
   selectBestSpeechVoice,
 } from '../src/shared/utils/speechUtils.ts'
 
+import {
+  resolveDefaultGuestLanguage,
+} from '../src/shared/constants/languageCatalog.ts'
+
 describe('authRedirect utilities (AUTH-09)', () => {
   it('allows safe same-origin relative paths', () => {
     assert.equal(resolveSafeRedirectPath('/curriculum'), '/curriculum')
@@ -170,5 +174,23 @@ describe('speechUtils Web Speech helpers (AUD-01)', () => {
     assert.equal(sanitizeTextForSpeech('B：東京(とうきょう)へ行きます。', 'ja-JP'), '東京へ行きます。')
     assert.equal(sanitizeTextForSpeech('い', 'ja-JP'), 'い')
     assert.equal(sanitizeTextForSpeech('Speaker: Hello there!', 'en-US'), 'Hello there!')
+  })
+})
+
+describe('resolveDefaultGuestLanguage SSOT sync', () => {
+  it('defaults guests to active Japanese even when en-us precedes ja in API order', () => {
+    const langs = [
+      { id: 'id-en-us', code: 'en-us', is_active: true },
+      { id: 'id-en-gb', code: 'en-gb', is_active: false },
+      { id: 'id-ja', code: 'ja', is_active: true },
+    ]
+    assert.equal(resolveDefaultGuestLanguage(langs)?.code, 'ja')
+    assert.equal(resolveDefaultGuestLanguage(langs, 'en-us')?.code, 'en-us')
+    assert.equal(resolveDefaultGuestLanguage(langs, 'id-en-us')?.code, 'en-us')
+    assert.equal(
+      resolveDefaultGuestLanguage([{ id: 'id-en-us', code: 'en-us', is_active: true }])?.code,
+      'en-us'
+    )
+    assert.equal(resolveDefaultGuestLanguage([]), null)
   })
 })

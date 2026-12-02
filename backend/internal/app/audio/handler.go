@@ -32,6 +32,14 @@ func NewHandlerWithRateLimiter(audioUsecase Usecase, pronounceLimiter gin.Handle
 	}
 }
 
+// Status handles GET /api/v1/audio/status
+func (h *Handler) Status(c *gin.Context) {
+	c.Header("Cache-Control", "public, max-age=60")
+	response.Success(c, http.StatusOK, "audio status retrieved", gin.H{
+		"enabled": h.audioUsecase.IsCloudEnabled(),
+	})
+}
+
 // Pronounce handles GET /api/v1/audio/pronounce?text=...&lang=...
 func (h *Handler) Pronounce(c *gin.Context) {
 	text := c.Query("text")
@@ -52,5 +60,6 @@ func (h *Handler) RegisterRoutes(rg *gin.RouterGroup, optionalAuthMiddleware gin
 	if optionalAuthMiddleware != nil {
 		audioGroup.Use(optionalAuthMiddleware)
 	}
+	audioGroup.GET("/status", h.Status)
 	audioGroup.GET("/pronounce", h.pronounceLimiter, h.Pronounce)
 }

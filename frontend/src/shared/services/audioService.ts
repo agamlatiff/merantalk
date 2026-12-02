@@ -165,6 +165,7 @@ class AudioService {
   private activeUtterance: SpeechSynthesisUtterance | null = null
   private activeHtmlAudio: HTMLAudioElement | null = null
   private resolvedAudioUrlCache = new Map<string, string>()
+  private cloudTtsEnabled: boolean | null = null
   private cloudTtsUnavailableUntil: number = 0
   private speechSequenceId: number = 0
   private speechDispatchTimer: ReturnType<typeof setTimeout> | null = null
@@ -174,6 +175,23 @@ class AudioService {
     this.setupAutoUnlock()
     this.setupVisibilityPause()
     this.warmUpSpeechVoices()
+    this.warmUpCloudAudioStatus()
+  }
+
+  private warmUpCloudAudioStatus(): void {
+    if (typeof window === 'undefined') return
+    void api
+      .get<ApiResponse<{ enabled?: boolean }>>('/audio/status', { timeout: 2500 })
+      .then((res) => {
+        const enabled = Boolean(res.data?.data?.enabled)
+        this.cloudTtsEnabled = enabled
+        if (!enabled) {
+          this.cloudTtsUnavailableUntil = Date.now() + 5 * 60_000
+        }
+      })
+      .catch(() => {
+        // Keep null so dynamic lookup only pauses if /pronounce returns 503
+      })
   }
 
   private warmUpSpeechVoices(): void {
@@ -645,7 +663,7 @@ class AudioService {
       return
     }
 
-    if (spokenText && Date.now() >= this.cloudTtsUnavailableUntil) {
+    if (spokenText && this.cloudTtsEnabled === true && Date.now() >= this.cloudTtsUnavailableUntil) {
       void this.fetchCloudPronunciationURL(spokenText, lang).then((resolvedURL) => {
         if (seq !== this.speechSequenceId) return
         if (resolvedURL) {
@@ -694,6 +712,16 @@ class AudioService {
         }
 
         const matchedVoice = selectBestSpeechVoice(voices, lang)
+        // If browser already loaded voices and lacks any voice for this language,
+        // Chromium falls back to the English/OS default voice and outputs silence for non-Latin text.
+        if (voices.length > 0 && !matchedVoice) {
+          onError?.('missing_voice')
+          return
+        }
+        if (voices.length === 0) {
+          onError?.('missing_voice')
+          return
+        }
         const utterance = new SpeechSynthesisUtterance(spokenText)
         utterance.lang = lang
         utterance.rate = rate

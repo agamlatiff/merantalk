@@ -27,9 +27,11 @@ export const FlashcardFlipCard: FC<FlashcardFlipCardProps> = ({
   onToggleFlip,
 }) => {
   const [shownIpaCardId, setShownIpaCardId] = useState<string | null>(null)
+  const [audioWarningByCard, setAudioWarningByCard] = useState<{ id: string; msg: string } | null>(null)
   const isCharacterCard = card.part_of_speech.toLowerCase().includes('huruf')
   const readingIsIpa = isIpaText(card.reading)
   const isIpaVisible = shownIpaCardId === card.id
+  const activeAudioWarning = audioWarningByCard?.id === card.id ? audioWarningByCard.msg : null
 
   const handleFlip = () => {
     if (disabled) return
@@ -41,7 +43,22 @@ export const FlashcardFlipCard: FC<FlashcardFlipCardProps> = ({
   const handleSpeak = (e: MouseEvent<HTMLButtonElement>, text: string, rate?: number) => {
     e.stopPropagation()
     triggerHaptic('tap')
-    audioService.speakLanguage(text, speechLocale, undefined, undefined, rate)
+    setAudioWarningByCard(null)
+    audioService.speakLanguage(
+      text,
+      speechLocale,
+      undefined,
+      (reason) => {
+        setAudioWarningByCard({
+          id: card.id,
+          msg:
+            reason === 'missing_voice'
+              ? 'Browser/OS belum memiliki paket suara bahasa ini. Gunakan Edge atau instal paket suara bahasa target.'
+              : 'Suara gagal diputar pada perangkat ini.',
+        })
+      },
+      rate
+    )
   }
 
   return (
@@ -128,6 +145,12 @@ export const FlashcardFlipCard: FC<FlashcardFlipCardProps> = ({
                 </h2>
               )}
             </div>
+
+            {activeAudioWarning && (
+              <p className="relative z-10 text-center text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5 pointer-events-none">
+                {activeAudioWarning}
+              </p>
+            )}
 
             <div className="relative z-10 flex items-center justify-center gap-1.5 text-xs font-brand font-bold text-slate-500 pointer-events-none">
               <ArrowsClockwise weight="bold" className="w-3.5 h-3.5" />

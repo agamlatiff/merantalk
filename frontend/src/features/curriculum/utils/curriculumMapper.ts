@@ -3,7 +3,10 @@ import type {
   CareerTrackOption,
   UserLanguageEnrollment,
 } from "@/features/curriculum/types/curriculum"
-import { getLanguageCatalogMeta } from "@/shared/constants/languageCatalog"
+import {
+  getLanguageCatalogMeta,
+  resolveDefaultGuestLanguage,
+} from "@/shared/constants/languageCatalog"
 
 /**
  * Maps active catalog languages into selectable preview options for unauthenticated guests.
@@ -13,14 +16,11 @@ export const mapGuestLanguagesToTrackOptions = (
   activeTrack = ''
 ): CareerTrackOption[] => {
   const activeLanguages = catalogLanguages.filter((lang) => lang.is_active)
-  const normalizedTrack = activeTrack.trim().toLowerCase()
+  const selectedLang = resolveDefaultGuestLanguage(activeLanguages, activeTrack)
 
-  return activeLanguages.map((lang, index) => {
+  return activeLanguages.map((lang) => {
     const meta = getLanguageCatalogMeta(lang.code, lang.name)
-    const isSelected = normalizedTrack
-      ? lang.id.toLowerCase() === normalizedTrack ||
-        lang.code.toLowerCase() === normalizedTrack
-      : index === 0
+    const isSelected = selectedLang?.id === lang.id
 
     return {
       id: lang.id,

@@ -2068,6 +2068,18 @@ paths:
   # ==========================================
   # AUDIO / NEURAL TTS PRONUNCIATION
   # ==========================================
+  /audio/status:
+    get:
+      tags: [Audio]
+      summary: Check whether cloud Neural TTS + CDN storage is enabled on the server
+      responses:
+        "200":
+          description: Cloud audio availability status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
   /audio/pronounce:
     get:
       tags: [Audio]

@@ -12,6 +12,7 @@ import (
 
 // Usecase handles audio pronunciation resolution, deduplicated synthesis, and CDN caching.
 type Usecase interface {
+	IsCloudEnabled() bool
 	Pronounce(ctx context.Context, rawText, rawLocale string) (*PronounceResponse, error)
 }
 
@@ -37,6 +38,10 @@ func NewUsecase(repo Repository, provider TTSProvider, storage ObjectStorage, cf
 		storage:  storage,
 		cfg:      cfg,
 	}
+}
+
+func (u *usecase) IsCloudEnabled() bool {
+	return u.provider.IsConfigured() && u.storage.IsConfigured()
 }
 
 func (u *usecase) Pronounce(ctx context.Context, rawText, rawLocale string) (*PronounceResponse, error) {

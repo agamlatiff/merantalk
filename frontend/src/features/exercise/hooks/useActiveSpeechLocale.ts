@@ -9,6 +9,7 @@ import {
   getLanguageEnrollmentsQueryKey,
 } from '@/shared/constants/queryKeys'
 import { resolveSpeechLocale } from '@/features/exercise/utils/exerciseHelpers'
+import { resolveDefaultGuestLanguage } from '@/shared/constants/languageCatalog'
 
 /**
  * Resolves the learner's active language ISO code dynamically for both authenticated learners
@@ -45,13 +46,7 @@ export const useActiveLanguageCode = (): string => {
 
     const languages = languagesQuery.data ?? []
     const requested = (routeLanguageId || guestPreferredLanguageId || '').trim().toLowerCase()
-    const matched = requested
-      ? languages.find(
-          (lang) =>
-            lang.id.toLowerCase() === requested || lang.code.toLowerCase() === requested
-        )
-      : undefined
-    const target = matched ?? languages.find((lang) => lang.is_active) ?? languages[0]
+    const target = resolveDefaultGuestLanguage(languages, requested)
     return target?.code?.trim().toLowerCase() || 'ja'
   }, [enrollmentsQuery.data, guestPreferredLanguageId, isGuest, languagesQuery.data, routeLanguageId])
 }
@@ -90,13 +85,7 @@ export const useActiveLanguageId = (): string | undefined => {
 
     const languages = languagesQuery.data ?? []
     const requested = (routeLanguageId || guestPreferredLanguageId || '').trim().toLowerCase()
-    const matched = requested
-      ? languages.find(
-          (lang) =>
-            lang.id.toLowerCase() === requested || lang.code.toLowerCase() === requested
-        )
-      : undefined
-    const target = matched ?? languages.find((lang) => lang.is_active) ?? languages[0]
+    const target = resolveDefaultGuestLanguage(languages, requested)
     return target?.id
   }, [enrollmentsQuery.data, guestPreferredLanguageId, isGuest, languagesQuery.data, routeLanguageId])
 }

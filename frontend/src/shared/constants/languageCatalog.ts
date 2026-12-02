@@ -152,6 +152,31 @@ export function supportsKanaBoard(code?: string): boolean {
   return code?.trim().toLowerCase() === 'ja'
 }
 
+/**
+ * Resolves the canonical guest default language matching backend `/curriculum` SSOT:
+ * explicit request (UUID or code) -> active Japanese (`ja`) -> first active language.
+ */
+export function resolveDefaultGuestLanguage<
+  T extends { id: string; code: string; is_active?: boolean },
+>(languages: readonly T[], requested?: string): T | null {
+  if (!languages.length) return null
+  const normalized = (requested ?? '').trim().toLowerCase()
+  if (normalized) {
+    const matched = languages.find(
+      (lang) =>
+        lang.id.trim().toLowerCase() === normalized ||
+        lang.code.trim().toLowerCase() === normalized
+    )
+    if (matched) return matched
+  }
+  return (
+    languages.find((lang) => lang.is_active !== false && lang.code.trim().toLowerCase() === 'ja') ??
+    languages.find((lang) => lang.is_active !== false) ??
+    languages[0] ??
+    null
+  )
+}
+
 export function getLanguageLevelsForFilter(code?: string): string[] {
   const normalized = code?.trim().toLowerCase() ?? 'ja'
   if (normalized === 'ja' || normalized.includes('jp')) {

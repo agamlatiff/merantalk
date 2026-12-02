@@ -6,7 +6,10 @@ import {
   LANGUAGES_QUERY_KEY,
   getLanguageEnrollmentsQueryKey,
 } from '@/shared/constants/queryKeys'
-import { getLanguageCatalogMeta } from '@/shared/constants/languageCatalog'
+import {
+  getLanguageCatalogMeta,
+  resolveDefaultGuestLanguage,
+} from '@/shared/constants/languageCatalog'
 import type { CareerTrackOption } from '@/features/curriculum/types/curriculum'
 import {
   mapEnrollmentsToTrackOptions,
@@ -57,15 +60,10 @@ export const useAppTopBar = (activeTrack: string) => {
     trackOptions.find((t) => t.isActive) ??
     (() => {
       const normalizedActive = effectiveTrack.trim().toLowerCase()
-      const fallbackLang =
-        languages.find(
-          (l) =>
-            l.is_active &&
-            (l.id.toLowerCase() === normalizedActive ||
-              l.code.toLowerCase() === normalizedActive)
-        ) ??
-        languages.find((l) => l.is_active) ??
-        null
+      const fallbackLang = resolveDefaultGuestLanguage(
+        languages.filter((l) => l.is_active),
+        normalizedActive
+      ) ?? resolveDefaultGuestLanguage(languages, normalizedActive)
 
       if (fallbackLang) {
         const meta = getLanguageCatalogMeta(fallbackLang.code, fallbackLang.name)
