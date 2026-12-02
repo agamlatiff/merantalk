@@ -2064,3 +2064,51 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+
+  # ==========================================
+  # AUDIO / NEURAL TTS PRONUNCIATION
+  # ==========================================
+  /audio/pronounce:
+    get:
+      tags: [Audio]
+      security:
+        - BearerAuth: []
+        - {}
+      summary: Resolve or synthesize a deterministic SHA-256 CDN MP3 pronunciation URL for target language text
+      parameters:
+        - name: text
+          in: query
+          required: true
+          description: Text to pronounce (1 to 300 characters after whitespace normalization)
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 300
+        - name: lang
+          in: query
+          required: false
+          description: BCP-47 language locale (`ja-JP`, `en-US`, `en-GB`, `de-DE`, `zh-CN`, `fr-FR`, `ko-KR`)
+          schema:
+            type: string
+            default: ja-JP
+      responses:
+        "200":
+          description: Deterministic CDN audio URL resolved (`audio_url`, `content_hash`, `locale`, `cached`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+        "400":
+          description: "Invalid/overlong text (`INVALID_AUDIO_TEXT`) or unsupported locale (`UNSUPPORTED_AUDIO_LOCALE`)"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          $ref: "#/components/responses/TooManyRequestsError"
+        "503":
+          description: "Cloud TTS provider or object storage not configured (`AUDIO_TTS_UNAVAILABLE`)"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"

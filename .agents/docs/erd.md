@@ -2,7 +2,7 @@
 **Version:** 3.2 (Multi-Language Mastery Platform: JLPT N5–N1 & CEFR A1–C2 / TOEFL iBT, Pengingat Ulang Otomatis Anti Lupa & Diagnostic Exam Engine)  
 **Last Updated:** 2026-11-27  
 **Database:** PostgreSQL 16 (`pgcrypto`) on Neon Serverless + Upstash Redis (TLS)  
-**Migrations:** `backend/migrations/000001_schema_ddl` through `000024_add_payment_transactions_and_cleanup_indexes` (**33 Active Tables**)
+**Migrations:** `backend/migrations/000001_schema_ddl` through `000025_add_tts_audio_assets_and_audio_urls` (**34 Active Tables**)
 
 ---
 
@@ -736,11 +736,26 @@ Table payment_transactions {
 }
 
 Ref: payment_transactions.user_id > users.id [delete: cascade]
+
+Table tts_audio_assets {
+  id uuid [pk, default: `gen_random_uuid()`]
+  content_hash varchar(64) [unique, not null]
+  locale varchar(16) [not null]
+  voice_id varchar(64) [not null]
+  text_preview varchar(160) [not null]
+  audio_url text [not null]
+  byte_size integer [not null, default: 0]
+  created_at timestamptz [not null, default: `now()`]
+
+  indexes {
+    (locale, created_at) [name: 'idx_tts_audio_assets_locale_created']
+  }
+}
 ```
 
 ---
 
-## 4. Sequential Migration Inventory (`000001` – `000024`)
+## 4. Sequential Migration Inventory (`000001` – `000025`)
 
 | Migration | Scope & Seed Counts |
 | :--- | :--- |
@@ -763,3 +778,4 @@ Ref: payment_transactions.user_id > users.id [delete: cascade]
 | `000022_revamp_gamification_shop_10_items` | Revamps shop to 10 automated items (`consumable`, `instant`, `cosmetic`) + `active_frame_id` / `active_title_id` on `user_profiles` |
 | `000023_add_case_insensitive_email_username_indexes` | Adds case-insensitive unique functional indexes on `LOWER(email)` & `LOWER(username)` |
 | `000024_add_payment_transactions_and_cleanup_indexes` | Creates `payment_transactions` (table #33) for Midtrans Snap Pro subscriptions and drops duplicate `idx_user_flashcard_progress_due` |
+| `000025_add_tts_audio_assets_and_audio_urls` | Creates `tts_audio_assets` (table #34) for Neural TTS CDN cache & adds `audio_url` on `kana_characters` and `flashcard_cards` |
