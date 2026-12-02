@@ -4,6 +4,7 @@ import (
 	"log"
 	"os"
 
+	"merantalk/backend/internal/app/audio"
 	"merantalk/backend/internal/app/auth"
 	"merantalk/backend/internal/app/curriculum"
 	"merantalk/backend/internal/app/exercise"
@@ -32,6 +33,7 @@ type Config struct {
 	GamificationHandler    *gamification.Handler
 	LeaderboardHandler     *leaderboard.Handler
 	PaymentHandler         *payment.Handler
+	AudioHandler           *audio.Handler
 	AuthMiddleware         gin.HandlerFunc
 	OptionalAuthMiddleware gin.HandlerFunc
 	CORSAllowedOrigins     []string
@@ -92,6 +94,9 @@ func SetupRouter(cfg *Config) *gin.Engine {
 		}
 		if cfg.PaymentHandler != nil {
 			cfg.PaymentHandler.RegisterRoutes(v1, cfg.AuthMiddleware)
+		}
+		if cfg.AudioHandler != nil {
+			cfg.AudioHandler.RegisterRoutes(v1, cfg.OptionalAuthMiddleware)
 		}
 	}
 	return r

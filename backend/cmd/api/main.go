@@ -10,6 +10,7 @@ import (
 	"syscall"
 	"time"
 
+	"merantalk/backend/internal/app/audio"
 	"merantalk/backend/internal/app/auth"
 	"merantalk/backend/config"
 	"merantalk/backend/internal/app/curriculum"
@@ -253,6 +254,18 @@ func main() {
 		payment.DefaultCheckoutRateMessage,
 	)
 	paymentHandler := payment.NewHandlerWithRateLimiter(paymentUsecase, paymentCheckoutLimiter)
+	audioRepo := audio.NewRepository(pg, rdb)
+	audioProvider := audio.NewTTSProvider(cfg.Audio)
+	audioStorage := audio.NewObjectStorage(cfg.Audio)
+	audioUsecase := audio.NewUsecase(audioRepo, audioProvider, audioStorage, cfg.Audio)
+	audioPronounceLimiter := middleware.DistributedUserOrIPRateLimitMiddleware(
+		rdb.Client,
+		"audio:pronounce",
+		audio.DefaultPronounceRateLimit,
+		time.Minute,
+		audio.DefaultPronounceMessage,
+	)
+	audioHandler := audio.NewHandlerWithRateLimiter(audioUsecase, audioPronounceLimiter)
 	authMiddleware := middleware.AuthMiddlewareWithSessionCheck(cfg.JWT.Secret, sessionRepo)
 	optionalAuth := middleware.OptionalAuthMiddlewareWithSessionCheck(cfg.JWT.Secret, sessionRepo)
 
@@ -269,6 +282,7 @@ func main() {
 		GamificationHandler:    gamificationHandler,
 		LeaderboardHandler:     leaderboardHandler,
 		PaymentHandler:         paymentHandler,
+		AudioHandler:           audioHandler,
 		AuthMiddleware:         authMiddleware,
 		OptionalAuthMiddleware: optionalAuth,
 		CORSAllowedOrigins:     cfg.HTTP.CORSAllowedOrigins,

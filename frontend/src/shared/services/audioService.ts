@@ -5,6 +5,9 @@
  * and Merantalk tactile sound effects without requiring any external MP3 files.
  */
 
+import axios from "axios"
+import { api } from "@/shared/services/api"
+import type { ApiResponse } from "@/shared/types/api"
 import {
   SOUND_PRESETS,
   DEFAULT_MASTER_VOLUME,
@@ -15,7 +18,13 @@ import {
   type SoundscapeTrack,
   type AudioPlaybackMode,
 } from "@/shared/tokens/soundTokens"
+import {
+  sanitizeTextForSpeech,
+  selectBestSpeechVoice,
+  type SpeechFailureReason,
+} from "@/shared/utils/speechUtils"
 
+export { sanitizeTextForSpeech, type SpeechFailureReason }
 export type { SoundEffectType, SoundscapeTrack, AudioPlaybackMode }
 
 /**
@@ -153,10 +162,41 @@ class AudioService {
   private activeSoundscapeTrack: SoundscapeTrack = 'universal'
   private isUnlocked: boolean = false
   private isBgmActive: boolean = false
+  private activeUtterance: SpeechSynthesisUtterance | null = null
+  private activeHtmlAudio: HTMLAudioElement | null = null
+  private resolvedAudioUrlCache = new Map<string, string>()
+  private cloudTtsUnavailableUntil: number = 0
+  private speechSequenceId: number = 0
+  private speechDispatchTimer: ReturnType<typeof setTimeout> | null = null
+  private speechWatchdogTimer: ReturnType<typeof setTimeout> | null = null
 
   constructor() {
     this.setupAutoUnlock()
     this.setupVisibilityPause()
+    this.warmUpSpeechVoices()
+  }
+
+  private warmUpSpeechVoices(): void {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
+    try {
+      window.speechSynthesis.getVoices()
+      window.speechSynthesis.addEventListener?.('voiceschanged', () => {
+        window.speechSynthesis.getVoices()
+      })
+    } catch {
+      // Ignore browser restrictions on speechSynthesis
+    }
+  }
+
+  private clearSpeechTimers(): void {
+    if (this.speechDispatchTimer !== null) {
+      clearTimeout(this.speechDispatchTimer)
+      this.speechDispatchTimer = null
+    }
+    if (this.speechWatchdogTimer !== null) {
+      clearTimeout(this.speechWatchdogTimer)
+      this.speechWatchdogTimer = null
+    }
   }
 
   private isAuthRoute(): boolean {
@@ -469,23 +509,117 @@ class AudioService {
     this.playNoiseSweep(0.075, 1350, 2600, 0.085)
   }
 
+  private stopActiveHtmlAudio(): void {
+    const htmlAudio = this.activeHtmlAudio
+    if (htmlAudio) {
+      htmlAudio.onended = null
+      htmlAudio.onerror = null
+      htmlAudio.pause()
+      this.activeHtmlAudio = null
+    }
+  }
+
+  private playResolvedAudioURL(
+    url: string,
+    rate: number,
+    seq: number,
+    onEnd?: () => void,
+    onFallback?: () => void
+  ): void {
+    if (typeof Audio === 'undefined' || seq !== this.speechSequenceId) {
+      onFallback?.()
+      return
+    }
+    this.stopActiveHtmlAudio()
+    const audio = new Audio(url)
+    audio.volume = Math.max(0, Math.min(1, this.masterVolume))
+    if (rate > 0) {
+      audio.playbackRate = rate
+      audio.preservesPitch = true
+    }
+    this.activeHtmlAudio = audio
+
+    let fallbackCalled = false
+    const triggerFallback = () => {
+      if (fallbackCalled || seq !== this.speechSequenceId) return
+      fallbackCalled = true
+      if (this.activeHtmlAudio === audio) {
+        this.activeHtmlAudio = null
+      }
+      onFallback?.()
+    }
+
+    audio.onended = () => {
+      if (this.activeHtmlAudio === audio) {
+        this.activeHtmlAudio = null
+      }
+      if (seq === this.speechSequenceId && !fallbackCalled) {
+        onEnd?.()
+      }
+    }
+    audio.onerror = triggerFallback
+    void audio.play().catch(triggerFallback)
+  }
+
+  private async fetchCloudPronunciationURL(text: string, lang: string): Promise<string | null> {
+    if (Date.now() < this.cloudTtsUnavailableUntil) {
+      return null
+    }
+    const cacheKey = `${lang.toLowerCase()}|${text}`
+    const cached = this.resolvedAudioUrlCache.get(cacheKey)
+    if (cached) {
+      return cached
+    }
+    try {
+      const res = await api.get<ApiResponse<{ audio_url?: string }>>('/audio/pronounce', {
+        params: { text, lang },
+        timeout: 2500,
+      })
+      const audioURL = res.data?.data?.audio_url?.trim()
+      if (res.data?.success && audioURL) {
+        if (this.resolvedAudioUrlCache.size >= 500) {
+          const oldestKey = this.resolvedAudioUrlCache.keys().next().value
+          if (oldestKey !== undefined) {
+            this.resolvedAudioUrlCache.delete(oldestKey)
+          }
+        }
+        this.resolvedAudioUrlCache.set(cacheKey, audioURL)
+        return audioURL
+      }
+      return null
+    } catch (err: unknown) {
+      if (axios.isAxiosError(err)) {
+        const status = err.response?.status
+        const code = (err.response?.data as { error?: { code?: string } } | undefined)?.error?.code
+        if (status === 503 || code === 'AUDIO_TTS_UNAVAILABLE') {
+          this.cloudTtsUnavailableUntil = Date.now() + 5 * 60_000
+        }
+      }
+      return null
+    }
+  }
+
   /**
-   * Synthesizes language pronunciation via Web Speech API.
+   * Synthesizes language pronunciation via CDN audio first (pre-seeded URL or /api/v1/audio/pronounce),
+   * falling back seamlessly to hardened Web Speech API with Chromium quirks & missing-voice detection.
    */
   public speakLanguage(
     text: string,
     lang = 'ja-JP',
     onEnd?: () => void,
-    onError?: () => void,
-    rate = 0.88
+    onError?: (reason?: SpeechFailureReason) => void,
+    rate = 0.88,
+    audioUrl?: string
   ): void {
+    this.clearSpeechTimers()
+    this.speechSequenceId += 1
+    const seq = this.speechSequenceId
+    this.activeUtterance = null
+    this.stopActiveHtmlAudio()
+
     const spokenText = sanitizeTextForSpeech(text, lang)
-    if (!spokenText) {
+    if (!spokenText && !audioUrl) {
       onEnd?.()
-      return
-    }
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-      onError?.()
       return
     }
     if (this.mode === 'muted') {
@@ -493,40 +627,181 @@ class AudioService {
       return
     }
 
-    try {
-      window.speechSynthesis.cancel()
-      const utterance = new SpeechSynthesisUtterance(spokenText)
-      utterance.lang = lang
-      utterance.rate = rate
-      utterance.pitch = 1.05
-
-      const voices = window.speechSynthesis.getVoices()
-      const langPrefix = lang.split('-')[0].toLowerCase()
-      const matchedVoice = voices.find(
-        (v) =>
-          v.lang.toLowerCase().startsWith(langPrefix) ||
-          v.lang.toLowerCase().includes(lang.toLowerCase())
-      )
-      if (matchedVoice) {
-        utterance.voice = matchedVoice
+    const startWebSpeechFallback = () => {
+      if (seq !== this.speechSequenceId) return
+      if (!spokenText) {
+        onError?.('playback_error')
+        return
       }
+      this.speakViaWebSpeech(spokenText, lang, seq, rate, onEnd, onError)
+    }
 
-      utterance.onend = () => onEnd?.()
-      utterance.onerror = (event) => {
-        if (event.error === 'canceled' || event.error === 'interrupted') {
-          onEnd?.()
+    const directOrCachedURL =
+      audioUrl?.trim() ||
+      (spokenText ? this.resolvedAudioUrlCache.get(`${lang.toLowerCase()}|${spokenText}`) : undefined)
+
+    if (directOrCachedURL) {
+      this.playResolvedAudioURL(directOrCachedURL, rate, seq, onEnd, startWebSpeechFallback)
+      return
+    }
+
+    if (spokenText && Date.now() >= this.cloudTtsUnavailableUntil) {
+      void this.fetchCloudPronunciationURL(spokenText, lang).then((resolvedURL) => {
+        if (seq !== this.speechSequenceId) return
+        if (resolvedURL) {
+          this.playResolvedAudioURL(resolvedURL, rate, seq, onEnd, startWebSpeechFallback)
           return
         }
-        onError?.()
-      }
-
-      window.speechSynthesis.speak(utterance)
-    } catch {
-      onError?.()
+        startWebSpeechFallback()
+      })
+      return
     }
+
+    startWebSpeechFallback()
   }
 
-  public speakJapanese(text: string, onEnd?: () => void, onError?: () => void): void {
+  private speakViaWebSpeech(
+    spokenText: string,
+    lang: string,
+    seq: number,
+    rate: number,
+    onEnd?: () => void,
+    onError?: (reason?: SpeechFailureReason) => void
+  ): void {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      onError?.('unsupported')
+      return
+    }
+
+    const synth = window.speechSynthesis
+
+    const dispatchSpeak = (waitedForVoices: boolean) => {
+      if (seq !== this.speechSequenceId) return
+
+      try {
+        const voices = synth.getVoices()
+        if (voices.length === 0 && !waitedForVoices) {
+          let resolved = false
+          const retryOnce = () => {
+            if (resolved) return
+            resolved = true
+            synth.removeEventListener?.('voiceschanged', retryOnce)
+            dispatchSpeak(true)
+          }
+          synth.addEventListener?.('voiceschanged', retryOnce)
+          this.speechDispatchTimer = setTimeout(retryOnce, 220)
+          return
+        }
+
+        const matchedVoice = selectBestSpeechVoice(voices, lang)
+        const utterance = new SpeechSynthesisUtterance(spokenText)
+        utterance.lang = lang
+        utterance.rate = rate
+        utterance.pitch = 1.05
+        utterance.volume = Math.max(0, Math.min(1, this.masterVolume))
+        if (matchedVoice) {
+          utterance.voice = matchedVoice
+        }
+
+        // Retain reference on instance so Chromium GC does not drop callbacks mid-speech
+        this.activeUtterance = utterance
+
+        let didStart = false
+        let settled = false
+        let dispatchedAt = Date.now()
+
+        const settleSuccess = () => {
+          if (settled) return
+          settled = true
+          this.clearSpeechTimers()
+          if (this.activeUtterance === utterance) {
+            this.activeUtterance = null
+          }
+          onEnd?.()
+        }
+
+        const settleFailure = (reason: SpeechFailureReason) => {
+          if (settled) return
+          settled = true
+          this.clearSpeechTimers()
+          if (this.activeUtterance === utterance) {
+            this.activeUtterance = null
+          }
+          onError?.(reason)
+        }
+
+        utterance.onstart = () => {
+          if (seq !== this.speechSequenceId) return
+          didStart = true
+          dispatchedAt = Date.now()
+          if (this.speechWatchdogTimer !== null) {
+            clearTimeout(this.speechWatchdogTimer)
+            this.speechWatchdogTimer = null
+          }
+        }
+
+        utterance.onend = () => {
+          if (seq !== this.speechSequenceId || settled) return
+          // Chromium/Edge often finishes an unvoiced utterance immediately without firing onerror
+          if (!didStart && !matchedVoice && Date.now() - dispatchedAt < 80) {
+            settleFailure('missing_voice')
+            return
+          }
+          settleSuccess()
+        }
+
+        utterance.onerror = (event) => {
+          if (seq !== this.speechSequenceId || settled) return
+          if (event.error === 'canceled' || event.error === 'interrupted') {
+            settleSuccess()
+            return
+          }
+          settleFailure(matchedVoice ? 'playback_error' : 'missing_voice')
+        }
+
+        if (!matchedVoice) {
+          this.speechWatchdogTimer = setTimeout(() => {
+            if (seq !== this.speechSequenceId || settled || didStart) return
+            if (!synth.speaking) {
+              try {
+                synth.cancel()
+              } catch {
+                // Ignore cancel errors on unsupported browsers
+              }
+              settleFailure('missing_voice')
+            }
+          }, 900)
+        }
+
+        if (synth.paused) {
+          synth.resume()
+        }
+        dispatchedAt = Date.now()
+        synth.speak(utterance)
+      } catch {
+        settleFallback(onError)
+      }
+    }
+
+    // Chromium can drop a newly spoken utterance if invoked in the same tick as cancel()
+    if (synth.speaking || synth.pending || synth.paused) {
+      try {
+        synth.cancel()
+      } catch {
+        // Ignore cancel errors
+      }
+      this.speechDispatchTimer = setTimeout(() => dispatchSpeak(false), 50)
+      return
+    }
+
+    dispatchSpeak(false)
+  }
+
+  public speakJapanese(
+    text: string,
+    onEnd?: () => void,
+    onError?: (reason?: SpeechFailureReason) => void
+  ): void {
     this.speakLanguage(text, 'ja-JP', onEnd, onError)
   }
 
@@ -535,34 +810,22 @@ class AudioService {
   }
 
   public stopSpeech(): void {
+    this.speechSequenceId += 1
+    this.clearSpeechTimers()
+    this.activeUtterance = null
+    this.stopActiveHtmlAudio()
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel()
+      try {
+        window.speechSynthesis.cancel()
+      } catch {
+        // Ignore browser errors during cleanup
+      }
     }
   }
 }
 
-/**
- * Strips parenthetical furigana readings and line-leading speaker labels (e.g. "A:", "B:")
- * from Japanese TTS strings so speech synthesizers do not read the same word twice.
- */
-export function sanitizeTextForSpeech(text: string, lang = 'ja-JP'): string {
-  const trimmed = text.trim()
-  if (!trimmed) return ''
-  if (!lang.toLowerCase().startsWith('ja')) {
-    return trimmed
-      .replace(/(^|\n)\s*[A-Za-z][A-Za-z0-9 ]{0,10}\s*[:：]\s*/g, '$1')
-      .replace(/[ \t]{2,}/g, ' ')
-      .trim()
-  }
-  const cleaned = trimmed
-    .replace(/(^|\n)\s*[A-Za-z]\s*[:：]\s*/g, '$1')
-    .replace(/([\u3005\u3040-\u30FF\u4E00-\u9FFF])\s*（[^）]*）/g, '$1')
-    .replace(/([\u3005\u3040-\u30FF\u4E00-\u9FFF])\s*\([^)]*\)/g, '$1')
-    .replace(/([。！？.!?])\s*\n+/g, '$1 ')
-    .replace(/\n+/g, '。 ')
-    .replace(/[ \t]{2,}/g, ' ')
-    .trim()
-  return cleaned || trimmed
+function settleFallback(onError?: (reason?: SpeechFailureReason) => void): void {
+  onError?.('playback_error')
 }
 
 export const audioService = new AudioService()

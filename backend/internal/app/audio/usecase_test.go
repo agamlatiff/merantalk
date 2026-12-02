@@ -1,0 +1,134 @@
+package audio_test
+
+import (
+	"context"
+	"errors"
+	"net/http"
+	"net/http/httptest"
+	"sync/atomic"
+	"testing"
+
+	"merantalk/backend/config"
+	"merantalk/backend/internal/app/audio"
+	"merantalk/backend/internal/shared/apperror"
+
+	"github.com/gin-gonic/gin"
+)
+
+type stubTTSProvider struct {
+	configured bool
+	calls      atomic.Int32
+	mp3        []byte
+	err        error
+}
+
+func (s *stubTTSProvider) IsConfigured() bool { return s.configured }
+func (s *stubTTSProvider) SynthesizeMP3(_ context.Context, _, _, _ string) ([]byte, error) {
+	s.calls.Add(1)
+	if s.err != nil {
+		return nil, s.err
+	}
+	return s.mp3, nil
+}
+
+type stubObjectStorage struct {
+	configured bool
+	calls      atomic.Int32
+	urlPrefix  string
+	err        error
+}
+
+func (s *stubObjectStorage) IsConfigured() bool { return s.configured }
+func (s *stubObjectStorage) PutPublicMP3(_ context.Context, objectKey string, _ []byte) (string, error) {
+	s.calls.Add(1)
+	if s.err != nil {
+		return "", s.err
+	}
+	return s.urlPrefix + "/" + objectKey, nil
+}
+
+func TestPronounce_UnconfiguredReturns503UnlessCached(t *testing.T) {
+	repo := audio.NewMockRepository()
+	uc := audio.NewUsecase(repo, nil, nil, config.AudioConfig{})
+	ctx := context.Background()
+
+	_, err := uc.Pronounce(ctx, "おはようございます", "ja-JP")
+	var domErr *apperror.DomainError
+	if !errors.As(err, &domErr) || domErr.Code != "AUDIO_TTS_UNAVAILABLE" {
+		t.Fatalf("expected AUDIO_TTS_UNAVAILABLE, got %v", err)
+	}
+
+	// Pre-populated CDN entry must still resolve cleanly even when runtime synthesis keys are absent
+	voiceID := audio.ResolveVoiceID("ja-JP", config.AudioConfig{})
+	hash := audio.ComputeContentHash("ja-JP", voiceID, "おはようございます")
+	_, _ = repo.SaveAsset(ctx, &audio.AudioAsset{
+		ContentHash: hash,
+		Locale:      "ja-JP",
+		VoiceID:     voiceID,
+		TextPreview: "おはようございます",
+		AudioURL:    "https://cdn.example.com/tts/v1/ja-jp/" + hash + ".mp3",
+		ByteSize:    1234,
+	})
+
+	res, err := uc.Pronounce(ctx, "おはようございます", "ja")
+	if err != nil {
+		t.Fatalf("expected cached lookup to succeed, got %v", err)
+	}
+	if !res.Cached || res.AudioURL != "https://cdn.example.com/tts/v1/ja-jp/"+hash+".mp3" {
+		t.Fatalf("unexpected cached response: %+v", res)
+	}
+}
+
+func TestPronounce_SynthesizesOnceAndCaches(t *testing.T) {
+	repo := audio.NewMockRepository()
+	provider := &stubTTSProvider{configured: true, mp3: []byte("ID3mockmp3bytes")}
+	storage := &stubObjectStorage{configured: true, urlPrefix: "https://cdn.merantalk.com"}
+	uc := audio.NewUsecase(repo, provider, storage, config.AudioConfig{})
+	ctx := context.Background()
+
+	first, err := uc.Pronounce(ctx, "こんにちは", "ja-JP")
+	if err != nil {
+		t.Fatalf("first synthesize failed: %v", err)
+	}
+	if first.Cached || provider.calls.Load() != 1 || storage.calls.Load() != 1 {
+		t.Fatalf("expected exactly 1 synthesis+upload on cache miss, got cached=%v synth=%d upload=%d",
+			first.Cached, provider.calls.Load(), storage.calls.Load())
+	}
+
+	second, err := uc.Pronounce(ctx, "  こんにちは  ", "ja")
+	if err != nil {
+		t.Fatalf("second cached lookup failed: %v", err)
+	}
+	if !second.Cached || second.AudioURL != first.AudioURL || provider.calls.Load() != 1 {
+		t.Fatalf("expected cached hit without extra synthesis, got cached=%v calls=%d", second.Cached, provider.calls.Load())
+	}
+}
+
+func TestPronounce_ValidationAndHandlerHTTP(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	repo := audio.NewMockRepository()
+	provider := &stubTTSProvider{configured: true, mp3: []byte("mp3")}
+	storage := &stubObjectStorage{configured: true, urlPrefix: "https://cdn.merantalk.com"}
+	uc := audio.NewUsecase(repo, provider, storage, config.AudioConfig{})
+	h := audio.NewHandler(uc)
+
+	r := gin.New()
+	v1 := r.Group("/api/v1")
+	h.RegisterRoutes(v1, nil)
+
+	// Missing text -> 400
+	reqBad := httptest.NewRequest(http.MethodGet, "/api/v1/audio/pronounce?text=&lang=ja-JP", nil)
+	recBad := httptest.NewRecorder()
+	r.ServeHTTP(recBad, reqBad)
+	if recBad.Code != http.StatusBadRequest {
+		t.Fatalf("expected 400 for empty text, got %d", recBad.Code)
+	}
+
+	// Valid text -> 200
+	reqOK := httptest.NewRequest(http.MethodGet, "/api/v1/audio/pronounce?text=Hello&lang=en-US", nil)
+	recOK := httptest.NewRecorder()
+	r.ServeHTTP(recOK, reqOK)
+	if recOK.Code != http.StatusOK {
+		t.Fatalf("expected 200 for valid text, got %d body=%s", recOK.Code, recOK.Body.String())
+	}
+}

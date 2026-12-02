@@ -88,6 +88,8 @@ export const FRIENDLY_API_ERROR_BY_CODE: Record<string, string> = {
   ENROLLMENT_NOT_FOUND: 'Pendaftaran jalur bahasa tidak ditemukan.',
   LEVEL_ALREADY_CHANGED: 'Level belajarmu sudah diperbarui. Memuat ulang data terbaru.',
   USER_NOT_FOUND: 'Akun pengguna tidak ditemukan.',
+  AUDIO_TTS_UNAVAILABLE: 'Audio penutur cloud belum aktif; memakai suara perangkat.',
+  UNSUPPORTED_AUDIO_LOCALE: 'Pelafalan untuk bahasa ini belum tersedia.',
   PAYMENT_UNAVAILABLE: 'Pembayaran otomatis sedang tidak tersedia saat ini. Coba lagi beberapa saat ya.',
   PAYMENT_NOT_FOUND: 'Transaksi pembayaran tidak ditemukan.',
   INVALID_PLAN_CODE: 'Paket langganan yang dipilih tidak valid.',

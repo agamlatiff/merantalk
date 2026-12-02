@@ -4,7 +4,7 @@
  * and useAudioStore (Zustand SSOT).
  */
 
-import { audioService } from "@/shared/services/audioService"
+import { audioService, type SpeechFailureReason } from "@/shared/services/audioService"
 import { useAudioStore } from "@/shared/store/audioStore"
 
 class AudioEngineProxy {
@@ -72,10 +72,11 @@ class AudioEngineProxy {
     text: string,
     lang = 'ja-JP',
     onEnd?: () => void,
-    onError?: () => void,
-    rate?: number
+    onError?: (reason?: SpeechFailureReason) => void,
+    rate?: number,
+    audioUrl?: string
   ): void {
-    audioService.speakLanguage(text, lang, onEnd, onError, rate)
+    audioService.speakLanguage(text, lang, onEnd, onError, rate, audioUrl)
   }
 
   public speakJapanese(text: string, onEnd?: () => void, onError?: () => void): void {

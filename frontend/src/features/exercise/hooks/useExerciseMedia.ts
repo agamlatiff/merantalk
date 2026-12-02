@@ -169,12 +169,14 @@ export const useExerciseMedia = ({
               setIsSpeakingAudio(false)
             }
           },
-          () => {
+          (reason) => {
             if (sessionId !== audioSessionIdRef.current) return
             setIsSpeakingAudio(false)
             if (!isAutoPlay) {
               setAudioPlaybackError(
-                'Suara belum didukung di perangkat ini, baca teksnya langsung ya.'
+                reason === 'missing_voice'
+                  ? 'Perangkat/browser belum memiliki paket suara bahasa ini. Gunakan Chrome/Edge terbaru atau aktifkan suara bahasa target di pengaturan sistem.'
+                  : 'Suara belum didukung di perangkat ini, baca teksnya langsung ya.'
               )
             }
           },
@@ -198,6 +200,7 @@ export const useExerciseMedia = ({
         audio.volume = Math.max(0, Math.min(1, masterVolume))
         if (typeof rate === 'number' && rate > 0) {
           audio.playbackRate = rate
+          audio.preservesPitch = true
         }
         activeHtmlAudioRef.current = audio
         audio.onended = () => {

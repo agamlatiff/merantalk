@@ -18,6 +18,11 @@ import {
   computeXpLevelProgress,
 } from '../src/shared/utils/progression.ts'
 
+import {
+  sanitizeTextForSpeech,
+  selectBestSpeechVoice,
+} from '../src/shared/utils/speechUtils.ts'
+
 describe('authRedirect utilities (AUTH-09)', () => {
   it('allows safe same-origin relative paths', () => {
     assert.equal(resolveSafeRedirectPath('/curriculum'), '/curriculum')
@@ -140,5 +145,30 @@ describe('progression XP calculation', () => {
       progressPercent: 45,
     })
     assert.equal(computeXpLevelProgress(-50).totalXp, 0)
+  })
+})
+
+describe('speechUtils Web Speech helpers (AUD-01)', () => {
+  it('selects exact locale or neural voice before prefix fallback, returning null if missing', () => {
+    const voices = [
+      { name: 'English US Local', lang: 'en-US', localService: true },
+      { name: 'Microsoft Nanami Online (Natural)', lang: 'ja-JP', localService: false },
+      { name: 'Japanese Local', lang: 'ja-JP', localService: true },
+    ]
+    assert.equal(
+      selectBestSpeechVoice(voices, 'ja-JP')?.name,
+      'Microsoft Nanami Online (Natural)'
+    )
+    assert.equal(selectBestSpeechVoice(voices, 'ja_JP')?.lang, 'ja-JP')
+    assert.equal(selectBestSpeechVoice(voices, 'en')?.lang, 'en-US')
+    assert.equal(selectBestSpeechVoice(voices, 'fr-FR'), null)
+    assert.equal(selectBestSpeechVoice([], 'ja-JP'), null)
+  })
+
+  it('sanitizes Japanese furigana and speaker labels cleanly', () => {
+    assert.equal(sanitizeTextForSpeech('A: おはよう（おはよう）', 'ja-JP'), 'おはよう')
+    assert.equal(sanitizeTextForSpeech('B：東京(とうきょう)へ行きます。', 'ja-JP'), '東京へ行きます。')
+    assert.equal(sanitizeTextForSpeech('い', 'ja-JP'), 'い')
+    assert.equal(sanitizeTextForSpeech('Speaker: Hello there!', 'en-US'), 'Hello there!')
   })
 })
