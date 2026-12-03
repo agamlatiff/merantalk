@@ -93,6 +93,14 @@ const ENGLISH_DECK_CATEGORY_OPTIONS: Array<{ value: string; label: string }> = [
   { value: 'academic_toefl', label: 'Akademik & TOEFL' },
 ]
 
+const GERMAN_DECK_CATEGORY_OPTIONS: Array<{ value: string; label: string }> = [
+  { value: 'ALL', label: 'Semua Jenis Dek' },
+  { value: 'daily', label: 'Percakapan Harian' },
+  { value: 'work_study', label: 'Karier & Kampus' },
+  { value: 'phrasal_idioms', label: 'Verba, Idiom & Kolokasi' },
+  { value: 'academic_goethe', label: 'Akademik & Goethe' },
+]
+
 interface RatingOption {
   quality: number
   previewKey: keyof ReviewIntervalPreviews
@@ -168,9 +176,15 @@ export const FlashcardPage = () => {
     [levelCodes]
   )
   const validLevelSet = useMemo(() => new Set(['ALL', ...levelCodes]), [levelCodes])
+  const isGermanTrack = activeLanguageCode === 'de' || activeLanguageCode.startsWith('de-')
   const categoryOptions = useMemo(
-    () => (isJapaneseTrack ? JAPANESE_DECK_CATEGORY_OPTIONS : ENGLISH_DECK_CATEGORY_OPTIONS),
-    [isJapaneseTrack]
+    () =>
+      isJapaneseTrack
+        ? JAPANESE_DECK_CATEGORY_OPTIONS
+        : isGermanTrack
+          ? GERMAN_DECK_CATEGORY_OPTIONS
+          : ENGLISH_DECK_CATEGORY_OPTIONS,
+    [isGermanTrack, isJapaneseTrack]
   )
   const validCategorySet = useMemo(
     () => new Set(categoryOptions.map((opt) => opt.value)),

@@ -23,10 +23,10 @@ const TRUST_PILLARS: readonly TrustPillar[] = [
   {
     id: 'pillar-curriculum',
     stickerKind: 'certificate',
-    badge: 'Jepang & Inggris Aktif',
+    badge: 'Jepang, Inggris & Jerman Aktif',
     title: 'Jalur Terstruktur Resmi',
     description:
-      'Aktif sekarang untuk JLPT N5–N1 & Inggris US CEFR A1–C2 (TOEFL iBT); jalur IELTS UK, Goethe, HSK, dan DELF segera hadir.',
+      'Aktif sekarang untuk JLPT N5–N1, Inggris US CEFR A1–C2 (TOEFL iBT), & Jerman CEFR A1–C2 (Goethe-Zertifikat); jalur IELTS UK, HSK, dan DELF segera hadir.',
     cardClass: 'border-sky-200 shadow-[0_5px_0_0_#BAE6FD]',
     iconNestClass: 'bg-sky-50/90 border-sky-100',
     badgeClass: 'bg-sky-50 border-sky-200 text-sky-800',

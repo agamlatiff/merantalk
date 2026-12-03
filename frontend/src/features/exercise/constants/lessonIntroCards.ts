@@ -10,6 +10,8 @@ import { LESSON_INTRO_DECKS_N2_N1 } from './lessonIntroN2N1'
 import { LESSON_INTRO_DECKS_N4_N1_EXPANSION } from './lessonIntroN4N1Expansion'
 import { LESSON_INTRO_DECKS_EN_A1_B1 } from './lessonIntroEnA1B1'
 import { LESSON_INTRO_DECKS_EN_B2_C2 } from './lessonIntroEnB2C2'
+import { LESSON_INTRO_DECKS_DE_A1_B1 } from './lessonIntroDeA1B1'
+import { LESSON_INTRO_DECKS_DE_B2_C2 } from './lessonIntroDeB2C2'
 
 export interface LessonIntroItem {
   symbol: string
@@ -264,6 +266,8 @@ const LESSON_INTRO_DECKS: Record<string, LessonIntroDeck> = {
   ...LESSON_INTRO_DECKS_N4_N1_EXPANSION,
   ...LESSON_INTRO_DECKS_EN_A1_B1,
   ...LESSON_INTRO_DECKS_EN_B2_C2,
+  ...LESSON_INTRO_DECKS_DE_A1_B1,
+  ...LESSON_INTRO_DECKS_DE_B2_C2,
 }
 
 const CHECKPOINT_SLUG_PATTERN = /checkpoint|spiral-test|musim-dan-suasana-kota|simulasi-akhir|tes-akhir|readiness-mock-exam|readiness-exam/i
@@ -619,7 +623,9 @@ export const buildDynamicLessonIntroDeck = (
 
   const staticDeck = getLessonIntroDeck(lesson.slug)
   const primaryGrammar = lesson.grammar_points?.[0]
-  const isEnglishLesson = Boolean(lesson.slug?.toLowerCase().startsWith('en-'))
+  const lowerSlug = lesson.slug?.toLowerCase() ?? ''
+  const isEnglishLesson = lowerSlug.startsWith('en-')
+  const isGermanLesson = lowerSlug.startsWith('de-')
   const grammarSummary: LessonIntroGrammarSummary | undefined = primaryGrammar
     ? {
         code: primaryGrammar.code,
@@ -697,7 +703,9 @@ export const buildDynamicLessonIntroDeck = (
         staticDeck.contrastiveTip ??
         (isEnglishLesson
           ? 'Perhatikan perubahan waktu kata kerja (tense), pasangan kata yang lazim, dan intonasi kata kunci sebelum menjawab.'
-          : 'Perhatikan bentuk huruf kembar & fungsi partikel sebelum memilih jawaban di kuis.'),
+          : isGermanLesson
+            ? 'Perhatikan artikel gender (der/die/das), posisi kata kerja V2, dan kasus Nominativ/Akkusativ/Dativ sebelum menjawab.'
+            : 'Perhatikan bentuk huruf kembar & fungsi partikel sebelum memilih jawaban di kuis.'),
     }
   }
 
@@ -710,7 +718,9 @@ export const buildDynamicLessonIntroDeck = (
     headline: `Pahami Materi Dulu: ${lesson.short_title || lesson.title}`,
     subtitle: isEnglishLesson
       ? 'Pelajari kosakata kunci, pengucapan alami Amerika, rumus kalimat, dan jebakan umum sebelum masuk ke kuis interaktif.'
-      : 'Pelajari aksara, kosakata kunci, rumus pola kalimat, dan jebakan umum sebelum masuk ke sesi kuis interaktif.',
+      : isGermanLesson
+        ? 'Pelajari kosakata kunci, pelafalan standar Jerman (Hochdeutsch), rumus kalimat, dan jebakan umum sebelum masuk ke kuis interaktif.'
+        : 'Pelajari aksara, kosakata kunci, rumus pola kalimat, dan jebakan umum sebelum masuk ke sesi kuis interaktif.',
     kanaLinkScript: detectScriptHint(lesson),
     items,
     grammarSummary,
@@ -718,6 +728,8 @@ export const buildDynamicLessonIntroDeck = (
       primaryGrammar?.explanation ??
       (isEnglishLesson
         ? 'Perhatikan bentuk subjek-kata kerja, penanda waktu, dan pelafalan kata kunci sebelum menjawab.'
-        : 'Perhatikan bentuk huruf kembar, pelafalan panjang-pendek, serta posisi partikel sebelum menjawab.'),
+        : isGermanLesson
+          ? 'Perhatikan artikel kata benda, konjugasi subjek, dan posisi kata kerja utama sebelum menjawab.'
+          : 'Perhatikan bentuk huruf kembar, pelafalan panjang-pendek, serta posisi partikel sebelum menjawab.'),
   }
 }

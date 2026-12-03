@@ -4,8 +4,8 @@ info:
   description: >
     Official RESTful API documentation for Merantalk — Global Language Mastery Platform,
     Adaptive Smart Review & Diagnostic Exam Engine.
-    Supports active tracks for Japanese (JLPT N5–N1, `ja`) and American English
-    (CEFR A1–C2 / TOEFL iBT, `en-us`), with Guest Trial, Free, and Merantalk Pro tiering,
+    Supports active tracks for Japanese (JLPT N5–N1, `ja`), American English
+    (CEFR A1–C2 / TOEFL iBT, `en-us`), and German (CEFR A1–C2 / Goethe-Zertifikat, `de`), with Guest Trial, Free, and Merantalk Pro tiering,
     Interactive Grammar Guides, Kana & Kanji Mastery Board, Adaptive Scheduled Review for
     Exercises & Vocabulary Flashcards, Readiness Mock Exams, Daily Quests, 3-Tier Chests,
     Monthly Challenge Badges, Arcade Shop & 2x XP Boosters, and Weekly Leagues (anchored to WIB / Asia/Jakarta UTC+7).

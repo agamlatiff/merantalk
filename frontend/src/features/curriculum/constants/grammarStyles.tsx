@@ -205,8 +205,10 @@ export function getGrammarRoleStyle(role?: string): GrammarRoleStyle {
 export function formatCategoryLabel(category?: string, languageCode?: string): string {
   const normalizedCategory = category?.trim() ?? ''
   if (!normalizedCategory) return ''
-  const isEnglish = languageCode?.trim().toLowerCase().startsWith('en') ?? false
-  const labels = isEnglish ? ENGLISH_CATEGORY_LABELS : CATEGORY_LABELS
+  const normalizedLang = languageCode?.trim().toLowerCase() ?? ''
+  const isEuropean =
+    normalizedLang.startsWith('en') || normalizedLang === 'de' || normalizedLang.startsWith('de-')
+  const labels = isEuropean ? ENGLISH_CATEGORY_LABELS : CATEGORY_LABELS
   return labels[normalizedCategory] ?? normalizedCategory.replace(/_/g, ' ')
 }
 

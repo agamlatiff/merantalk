@@ -303,3 +303,15 @@ func TestReviewCard_StreakBadgesAndAtomicXPErrorPropagation(t *testing.T) {
 		t.Fatal("expected ReviewCard to return error when RecordXPActivity fails")
 	}
 }
+
+func TestDefaultDeckLevelCounts_GermanCEFRParity(t *testing.T) {
+	counts := defaultDeckLevelCounts("de")
+	for _, lvl := range []string{"ALL", "A1", "A2", "B1", "B2", "C1", "C2"} {
+		if _, ok := counts[lvl]; !ok {
+			t.Fatalf("expected CEFR level key %q in defaultDeckLevelCounts(\"de\"), got %+v", lvl, counts)
+		}
+	}
+	if _, hasN5 := counts["N5"]; hasN5 {
+		t.Fatalf("did not expect JLPT key N5 in German level counts: %+v", counts)
+	}
+}

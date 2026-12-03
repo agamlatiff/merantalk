@@ -24,6 +24,8 @@ import {
 } from '../src/shared/utils/speechUtils.ts'
 
 import {
+  getLanguageCatalogMeta,
+  getLanguageLevelsForFilter,
   resolveDefaultGuestLanguage,
 } from '../src/shared/constants/languageCatalog.ts'
 
@@ -192,5 +194,13 @@ describe('resolveDefaultGuestLanguage SSOT sync', () => {
       'en-us'
     )
     assert.equal(resolveDefaultGuestLanguage([]), null)
+  })
+
+  it('exposes full CEFR A1-C2 German Goethe parity in languageCatalog', () => {
+    const meta = getLanguageCatalogMeta('de')
+    assert.equal(meta.code, 'de')
+    assert.equal(meta.fallbackActive, true)
+    assert.match(meta.examTag, /A1.*C2/)
+    assert.deepEqual(getLanguageLevelsForFilter('de'), ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'])
   })
 })

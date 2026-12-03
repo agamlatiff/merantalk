@@ -755,7 +755,7 @@ Table tts_audio_assets {
 
 ---
 
-## 4. Sequential Migration Inventory (`000001` – `000025`)
+## 4. Sequential Migration Inventory (`000001` – `000030`)
 
 | Migration | Scope & Seed Counts |
 | :--- | :--- |
@@ -779,3 +779,8 @@ Table tts_audio_assets {
 | `000023_add_case_insensitive_email_username_indexes` | Adds case-insensitive unique functional indexes on `LOWER(email)` & `LOWER(username)` |
 | `000024_add_payment_transactions_and_cleanup_indexes` | Creates `payment_transactions` (table #33) for Midtrans Snap Pro subscriptions and drops duplicate `idx_user_flashcard_progress_due` |
 | `000025_add_tts_audio_assets_and_audio_urls` | Creates `tts_audio_assets` (table #34) for Neural TTS CDN cache & adds `audio_url` on `kana_characters` and `flashcard_cards` |
+| `000026_setup_german_levels` | Activates `de` (**Jerman**) with full 6-level `CEFR A1–C2 / Goethe-Zertifikat` progression (adds `C2` GDS) |
+| `000027_seed_german_grammar` | **60** German (`A1–C2`) grammar points (`GP-DE-A1-001`..`GP-DE-C2-010`) with German IPA & interactive `learning_guide` JSONB |
+| `000028_seed_german_flashcards` | **60** German (`A1–C2`) flashcard decks / **900** adaptive vocabulary cards (`daily`, `work_study`, `phrasal_idioms`, `academic_goethe`) |
+| `000029_seed_german_curriculum_a1_b1` | **34** `de` `A1–B1` units (1 Placement + 30 Curriculum + 3 Readiness Exams), **124** lessons, **1,023** exercises |
+| `000030_seed_german_curriculum_b2_c2` | **33** `de` `B2–C2` units (30 Curriculum + 3 Readiness Exams), **123** lessons, **1,008** exercises |

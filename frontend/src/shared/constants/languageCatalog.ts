@@ -59,14 +59,14 @@ export const GLOBAL_LANGUAGE_CATALOG: ReadonlyArray<LanguageCatalogMeta> = [
     code: 'de',
     name: 'Jerman',
     shortName: 'Jerman',
-    examTag: 'Goethe A1 – C1',
+    examTag: 'CEFR A1 – C2 • Goethe',
     examShort: 'Goethe',
-    countryLabel: 'Jerman • Goethe A1 – C1',
+    countryLabel: 'Jerman • Goethe A1 – C2',
     description:
-      'Persiapan bahasa Jerman standar Goethe untuk studi, riset & karier internasional.',
-    badgeLabel: 'Tersedia',
+      'Bahasa Jerman standar Goethe-Zertifikat A1 hingga C2 untuk studi, riset, Ausbildung & karier global.',
+    badgeLabel: 'Populer',
     hasDedicatedScriptBoard: false,
-    fallbackActive: false,
+    fallbackActive: true,
   },
   {
     code: 'zh',
@@ -185,7 +185,7 @@ export function getLanguageLevelsForFilter(code?: string): string[] {
   if (normalized === 'zh' || normalized.includes('cn')) {
     return ['HSK1', 'HSK2', 'HSK3', 'HSK4', 'HSK5', 'HSK6']
   }
-  if (normalized.startsWith('en')) {
+  if (normalized.startsWith('en') || normalized === 'de' || normalized.startsWith('de-')) {
     return ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
   }
   return ['A1', 'A2', 'B1', 'B2', 'C1']

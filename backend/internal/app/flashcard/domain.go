@@ -149,7 +149,8 @@ func IsReviewEligibleForXP(prev *CardProgress, quality int, now time.Time) bool 
 }
 
 func defaultDeckLevelCounts(languageCode string) map[string]int {
-	if strings.HasPrefix(strings.ToLower(strings.TrimSpace(languageCode)), "en") {
+	normalized := strings.ToLower(strings.TrimSpace(languageCode))
+	if strings.HasPrefix(normalized, "en") || normalized == "de" || strings.HasPrefix(normalized, "de-") {
 		return map[string]int{
 			"ALL": 0,
 			"A1":  0,

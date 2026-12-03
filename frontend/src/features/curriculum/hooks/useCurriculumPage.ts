@@ -518,7 +518,11 @@ export const useCurriculumPage = (explicitLanguageId?: string) => {
   }, [refetch])
 
   const activeLangForLevels = (rawCurriculumData?.language?.code ?? '').toLowerCase()
-  const fallbackBeginnerCode = activeLangForLevels.startsWith('en') ? 'A1' : 'N5'
+  const isCefrLanguage =
+    activeLangForLevels.startsWith('en') ||
+    activeLangForLevels === 'de' ||
+    activeLangForLevels.startsWith('de-')
+  const fallbackBeginnerCode = isCefrLanguage ? 'A1' : 'N5'
   const selectedLevelCode =
     requestedLevelCode ||
     (curriculumData?.level?.code ?? fallbackBeginnerCode).toUpperCase()
@@ -528,7 +532,9 @@ export const useCurriculumPage = (explicitLanguageId?: string) => {
     if (fromApi.length > 0) return fromApi
     const langCode = (rawCurriculumData?.language?.code ?? 'ja').toLowerCase()
     if (langCode === 'ja') return ['N5', 'N4', 'N3', 'N2', 'N1']
-    if (langCode.startsWith('en')) return ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
+    if (langCode.startsWith('en') || langCode === 'de' || langCode.startsWith('de-')) {
+      return ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
+    }
     return [selectedLevelCode]
   }, [rawCurriculumData?.available_levels, rawCurriculumData?.language?.code, selectedLevelCode])
 

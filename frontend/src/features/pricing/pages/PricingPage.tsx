@@ -84,9 +84,9 @@ const COMPARISON_ROWS: Array<{
 }> = [
   {
     feature: 'Kurikulum Interaktif (4 Pilar)',
-    guest: 'Jepang N5 & Inggris US A1',
-    free: 'Jepang N5–N3 & Inggris US A1–B1',
-    pro: 'Semua Level: Jepang N5–N1 & Inggris US A1–C2',
+    guest: 'Jepang N5, Inggris US & Jerman A1',
+    free: 'Jepang N5–N3, Inggris US & Jerman A1–B1',
+    pro: 'Semua Level: Jepang N5–N1, Inggris US & Jerman A1–C2',
   },
   {
     feature: 'Navigasi Unit Kurikulum',
@@ -122,18 +122,18 @@ const COMPARISON_ROWS: Array<{
     feature: 'Materi Bisnis, Akademik & Ujian Lanjutan',
     guest: 'Terkunci',
     free: 'Terkunci',
-    pro: 'Terbuka penuh (N2–N1 & B2–C2 / TOEFL iBT)',
+    pro: 'Terbuka penuh (N2–N1 & B2–C2 / TOEFL iBT & Goethe)',
   },
 ]
 
 const FAQ_ITEMS = [
   {
     q: 'Apakah saya harus bayar untuk belajar dari nol?',
-    a: 'Tidak. Level N5 (Jepang) dan A1 (Inggris US) bisa langsung dicoba tanpa login. Begitu kamu daftar satu akun gratis, level N4–N3 dan A2–B1 langsung terbuka penuh di Kurikulum, Grammar, dan Kartu Kosakata.',
+    a: 'Tidak. Level N5 (Jepang) dan A1 (Inggris US & Jerman) bisa langsung dicoba tanpa login. Begitu kamu daftar satu akun gratis, level N4–N3 dan A2–B1 langsung terbuka penuh di Kurikulum, Grammar, dan Kartu Kosakata.',
   },
   {
     q: 'Apa bedanya paket Bulanan, 6 Bulan, dan Tahunan?',
-    a: 'Semua periode membuka satu langganan Pro untuk seluruh jalur bahasa aktif — Jepang (N5–N1) sekaligus Inggris US (A1–C2 / TOEFL iBT) — plus bebas lompat ke unit mana pun. Bulanan Rp 49.000 (hemat 42%), 6 Bulan Rp 239.000 (~Rp 39.800/bln), dan Tahunan Rp 399.000 (~Rp 33.250/bln).',
+    a: 'Semua periode membuka satu langganan Pro untuk seluruh jalur bahasa aktif — Jepang (N5–N1), Inggris US (A1–C2 / TOEFL iBT), sekaligus Jerman (A1–C2 / Goethe-Zertifikat) — plus bebas lompat ke unit mana pun. Bulanan Rp 49.000 (hemat 42%), 6 Bulan Rp 239.000 (~Rp 39.800/bln), dan Tahunan Rp 399.000 (~Rp 33.250/bln).',
   },
   {
     q: 'Metode pembayaran apa saja yang didukung?',
@@ -162,10 +162,13 @@ export const PricingPage = () => {
   const proExpiresAt = userData.user?.subscription_expires_at ?? null
   const isLifetimePro = isPro && !proExpiresAt
 
-  const isEnglishTrack = activeLanguageCode.startsWith('en')
-  const guestEntryLevel = isEnglishTrack ? 'A1' : 'N5'
-  const freeNextLevel = isEnglishTrack ? 'A2' : 'N4'
-  const proEntryLevel = isEnglishTrack ? 'B2' : 'N2'
+  const isCefrTrack =
+    activeLanguageCode.startsWith('en') ||
+    activeLanguageCode === 'de' ||
+    activeLanguageCode.startsWith('de-')
+  const guestEntryLevel = isCefrTrack ? 'A1' : 'N5'
+  const freeNextLevel = isCefrTrack ? 'A2' : 'N4'
+  const proEntryLevel = isCefrTrack ? 'B2' : 'N2'
 
   const initialCycleParam = searchParams.get('cycle')
   const initialCycle: BillingCycle =
@@ -429,7 +432,7 @@ export const PricingPage = () => {
                 navigate(`/curriculum?level=${guestEntryLevel}`)
               }}
             >
-              {isEnglishTrack ? 'Mulai Belajar A1' : 'Mulai Belajar N5'}
+              {isCefrTrack ? 'Mulai Belajar A1' : 'Mulai Belajar N5'}
             </Button3D>
           </div>
 
@@ -488,7 +491,7 @@ export const PricingPage = () => {
               >
                 {isPro
                   ? 'Termasuk di Paket Pro'
-                  : isEnglishTrack
+                  : isCefrTrack
                     ? 'Lanjut Belajar A2–B1 Gratis'
                     : 'Lanjut Belajar N4–N3 Gratis'}
               </Button3D>
@@ -619,7 +622,7 @@ export const PricingPage = () => {
                   }}
                   className="text-blue-700 font-brand font-black"
                 >
-                  {isEnglishTrack ? 'Pro Aktif — Buka CEFR B2' : 'Pro Aktif — Buka JLPT N2'}
+                  {isCefrTrack ? 'Pro Aktif — Buka CEFR B2' : 'Pro Aktif — Buka JLPT N2'}
                 </Button3D>
               </div>
             ) : (

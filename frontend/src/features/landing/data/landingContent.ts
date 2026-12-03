@@ -173,7 +173,7 @@ export const LANDING_DEMO_PACKS: ReadonlyArray<LandingLanguageDemoPack> = [
     code: 'de',
     label: 'Jerman',
     speechLocale: 'de-DE',
-    examLabel: 'Goethe A1 – C1',
+    examLabel: 'Goethe A1 – C2',
     phraseSubtitle: 'Ungkapan esensial untuk perkuliahan, riset & kerja di Jerman',
     phrases: [
       {

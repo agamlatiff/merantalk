@@ -108,7 +108,7 @@ const LEVEL_TRACK_SUBLABELS: Record<string, string> = {
   A1: 'Pemula',
   A2: 'Dasar',
   B1: 'Menengah',
-  B2: 'TOEFL · Pro',
+  B2: 'Menengah Atas · Pro',
   C1: 'Akademik · Pro',
   C2: 'Mastery · Pro',
 }
@@ -156,11 +156,14 @@ export const CurriculumPage = () => {
     curriculum.metrics.completedLessonsCount === 0 &&
     !dismissedZeroBeginnerLevels[selectedLevelCode]
 
+  const activeLangCode = (activeLanguage?.code ?? '').trim().toLowerCase()
   const firstLessonNode = curriculum.data?.units?.[0]?.lessons?.[0]
   const firstLessonRoute = firstLessonNode
     ? `/learn/${encodeURIComponent(firstLessonNode.slug || firstLessonNode.id)}`
     : selectedLevelCode === 'A1'
-      ? '/learn/en-a1-u1-kosakata'
+      ? activeLangCode === 'de'
+        ? '/learn/de-a1-u1-kosakata'
+        : '/learn/en-a1-u1-kosakata'
       : '/learn/n5-vokal-utama-hiragana'
 
   const handleDismissZeroBeginnerCard = () => {

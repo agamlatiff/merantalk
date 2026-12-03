@@ -84,6 +84,11 @@ func ResolveVoiceID(locale string, cfg config.AudioConfig) string {
 			return strings.TrimSpace(cfg.VoiceENGB)
 		}
 		return "en-GB-Neural2-A"
+	case "de-DE":
+		if strings.TrimSpace(cfg.VoiceDE) != "" {
+			return strings.TrimSpace(cfg.VoiceDE)
+		}
+		return "de-DE-Neural2-B"
 	default:
 		if strings.TrimSpace(cfg.VoiceENUS) != "" {
 			return strings.TrimSpace(cfg.VoiceENUS)

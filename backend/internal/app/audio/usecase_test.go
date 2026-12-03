@@ -136,3 +136,32 @@ func TestPronounce_ValidationAndHandlerHTTP(t *testing.T) {
 		t.Fatalf("expected 200 for valid text, got %d body=%s", recOK.Code, recOK.Body.String())
 	}
 }
+
+func TestResolveVoiceID_GermanDefaultAndOverride(t *testing.T) {
+	if got := audio.ResolveVoiceID("de-DE", config.AudioConfig{}); got != "de-DE-Neural2-B" {
+		t.Fatalf("expected default German voice de-DE-Neural2-B, got %q", got)
+	}
+	if got := audio.ResolveVoiceID("de-DE", config.AudioConfig{VoiceDE: "de-DE-KatjaNeural"}); got != "de-DE-KatjaNeural" {
+		t.Fatalf("expected overridden German voice de-DE-KatjaNeural, got %q", got)
+	}
+
+	repo := audio.NewMockRepository()
+	provider := &stubTTSProvider{configured: true, mp3: []byte("ID3de")}
+	storage := &stubObjectStorage{configured: true, urlPrefix: "https://cdn.merantalk.com"}
+	uc := audio.NewUsecase(repo, provider, storage, config.AudioConfig{VoiceDE: "de-DE-Neural2-B"})
+
+	res, err := uc.Pronounce(context.Background(), "Guten Morgen", "de")
+	if err != nil {
+		t.Fatalf("German pronounce failed: %v", err)
+	}
+	if res.Locale != "de-DE" {
+		t.Fatalf("expected locale de-DE, got %q", res.Locale)
+	}
+	expectedHash := audio.ComputeContentHash("de-DE", "de-DE-Neural2-B", "Guten Morgen")
+	if res.ContentHash != expectedHash {
+		t.Fatalf("expected German content hash %q, got %q", expectedHash, res.ContentHash)
+	}
+	if res.AudioURL != "https://cdn.merantalk.com/tts/v1/de-de/"+expectedHash+".mp3" {
+		t.Fatalf("unexpected German audio URL: %q", res.AudioURL)
+	}
+}

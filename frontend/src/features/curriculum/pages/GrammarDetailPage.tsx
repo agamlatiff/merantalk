@@ -101,11 +101,19 @@ export const GrammarDetailPage = () => {
   const activeLanguageCode = useActiveLanguageCode()
   const activeLanguageId = useActiveLanguageId()
   const speechLocale = useActiveSpeechLocale()
-  const effectiveLanguageCode = targetId.startsWith('en-') ? 'en-us' : activeLanguageCode
-  const isEnglishGrammar = effectiveLanguageCode.startsWith('en')
+  const effectiveLanguageCode =
+    targetId.startsWith('en-') || targetId.startsWith('gp-en-')
+      ? 'en-us'
+      : targetId.startsWith('de-') || targetId.startsWith('gp-de-')
+        ? 'de'
+        : activeLanguageCode
+  const isCefrGrammar =
+    effectiveLanguageCode.startsWith('en') ||
+    effectiveLanguageCode === 'de' ||
+    effectiveLanguageCode.startsWith('de-')
   const defaultBeginnerLevel = getDefaultBeginnerLevel(effectiveLanguageCode)
-  const levelFrameworkLabel = isEnglishGrammar ? 'CEFR' : 'JLPT'
-  const readingToggleLabel = isEnglishGrammar ? 'IPA' : 'Romaji'
+  const levelFrameworkLabel = isCefrGrammar ? 'CEFR' : 'JLPT'
+  const readingToggleLabel = isCefrGrammar ? 'IPA' : 'Romaji'
 
   const [showRomaji, setShowRomaji] = useState(true)
   const [playingExampleKey, setPlayingExampleKey] = useState<string | null>(null)
