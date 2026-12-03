@@ -152,6 +152,10 @@ export function supportsKanaBoard(code?: string): boolean {
   return code?.trim().toLowerCase() === 'ja'
 }
 
+export function supportsGermanAlphabetStudio(code?: string): boolean {
+  return code?.trim().toLowerCase() === 'de'
+}
+
 /**
  * Resolves the canonical guest default language matching backend `/curriculum` SSOT:
  * explicit request (UUID or code) -> active Japanese (`ja`) -> first active language.

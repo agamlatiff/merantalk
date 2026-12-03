@@ -27,7 +27,10 @@ import {
   FLASHCARD_DUE_QUERY_KEY,
 } from '@/features/flashcard/services/flashcardService'
 import { useActiveLanguageCode } from '@/features/exercise/hooks/useActiveSpeechLocale'
-import { supportsKanaBoard } from '@/shared/constants/languageCatalog'
+import {
+  supportsGermanAlphabetStudio,
+  supportsKanaBoard,
+} from '@/shared/constants/languageCatalog'
 import { triggerHaptic } from '@/shared/utils/haptics'
 
 export interface LeftSidebarNavItem {
@@ -110,7 +113,17 @@ export const useAppLeftSidebar = () => {
               tourId: 'nav-kana',
             },
           ]
-        : []),
+        : supportsGermanAlphabetStudio(activeLanguageCode)
+          ? [
+              {
+                label: 'Huruf',
+                tooltip: 'Langkah 1 • Huruf Khusus (Ä, Ö, Ü, ß) & Bunyi Jerman',
+                href: '/alfabet/de',
+                icon: Translate,
+                tourId: 'nav-kana',
+              },
+            ]
+          : []),
       {
         label: 'Flashcard',
         tooltip:
@@ -163,6 +176,8 @@ export const useAppLeftSidebar = () => {
           (location.pathname.startsWith('/curriculum') || location.pathname === '/review')) ||
         (item.href.startsWith('/kana') &&
           location.pathname.startsWith('/kana')) ||
+        (item.href.startsWith('/alfabet') &&
+          location.pathname.startsWith('/alfabet')) ||
         (item.href === '/grammar' &&
           location.pathname.startsWith('/grammar')) ||
         (item.href === '/flashcards' && location.pathname === '/flashcard'),

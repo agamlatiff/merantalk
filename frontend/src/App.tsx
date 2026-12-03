@@ -33,6 +33,11 @@ const CurriculumPage = lazy(() =>
     default: m.CurriculumPage,
   }))
 )
+const GermanAlphabetPage = lazy(() =>
+  import('@/features/curriculum/pages/GermanAlphabetPage').then((m) => ({
+    default: m.GermanAlphabetPage,
+  }))
+)
 const QuestLogPage = lazy(() =>
   import('@/features/gamification/pages/QuestLogPage').then((m) => ({ default: m.QuestLogPage }))
 )
@@ -146,6 +151,7 @@ function App() {
               <Route path="/grammar/:id" element={<GrammarDetailPage />} />
               <Route path="/kana" element={<KanaPage />} />
               <Route path="/kana/:script" element={<KanaPage />} />
+              <Route path="/alfabet/de" element={<GermanAlphabetPage />} />
               <Route path="/pricing" element={<PricingPage />} />
               <Route path="/roadmap" element={<Navigate to="/curriculum" replace />} />
               <Route path="/roadmap/:track" element={<Navigate to="/curriculum" replace />} />

@@ -443,7 +443,9 @@ export const CurriculumPage = () => {
                     <p className="text-xs sm:text-sm font-medium text-slate-600 leading-relaxed">
                       {selectedLevelCode === 'N5'
                         ? 'Kenali dulu bentuk dan bunyi huruf Hiragana serta latihan menulis goresan dasar sebelum masuk ke pelajaran pertama.'
-                        : 'Mulai santai dari sapaan sehari-hari atau intip dulu panduan pola kalimat dasar biar makin percaya diri.'}
+                        : activeLangCode === 'de'
+                          ? 'Kenali dulu 4 huruf khusus Jerman (Ä, Ö, Ü, ß) dan bunyi khasnya (ei, ie, sch, z, w) sebelum mulai pelajaran pertama.'
+                          : 'Mulai santai dari sapaan sehari-hari atau intip dulu panduan pola kalimat dasar biar makin percaya diri.'}
                     </p>
                   </div>
                 </div>
@@ -466,6 +468,25 @@ export const CurriculumPage = () => {
                     <Translate weight="bold" className="w-4 h-4 shrink-0" />
                     <span>Buka Papan Huruf &amp; Latihan Menulis</span>
                   </Link>
+                ) : activeLangCode === 'de' ? (
+                  <>
+                    <Link
+                      to="/alfabet/de"
+                      className={`${BUTTON_3D_TOKENS.base} ${BUTTON_3D_TOKENS.variants.emerald} ${BUTTON_3D_TOKENS.sizes.sm} text-xs`}
+                    >
+                      <Translate weight="bold" className="w-4 h-4 shrink-0" />
+                      <span>Kenali Huruf &amp; Bunyi Jerman (Ä, Ö, Ü, ß)</span>
+                    </Link>
+                    <Button3D
+                      variant="blue"
+                      size="sm"
+                      onClick={() => actions.handleStartLesson(firstLessonRoute)}
+                      className="text-xs"
+                    >
+                      <Play weight="fill" className="w-4 h-4 shrink-0" />
+                      <span>Mulai Pelajaran Pertama</span>
+                    </Button3D>
+                  </>
                 ) : (
                   <>
                     <Button3D

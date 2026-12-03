@@ -433,74 +433,80 @@ export const LessonIntroView: FC<LessonIntroViewProps> = ({
             {/* Zero-Beginner Opening Guide (Batch 1 Only) */}
             {renderZeroBeginnerGuide()}
 
-            {/* 2-Card Focused Study Grid */}
+            {/* 2-Card Focused Study Grid (Equal-height balanced cards) */}
             {displayedItems.length > 0 && (
               <div
                 className={`grid grid-cols-1 ${
                   displayedItems.length > 1 ? 'sm:grid-cols-2' : ''
-                } gap-4`}
+                } gap-4 items-stretch`}
               >
                 {displayedItems.map((item, idx) => {
                   const normalKey = `batch-${batchNumber}-normal-${idx}`
                   const slowKey = `batch-${batchNumber}-slow-${idx}`
+                  const isPlaying = playingKey === normalKey || playingKey === slowKey
 
                   return (
                     <div
                       key={`${item.symbol}-${idx}`}
-                      className={`bg-white rounded-3xl border-2 p-4 sm:p-5 shadow-[0_3px_0_0_rgba(15,23,42,0.05)] space-y-3 transition-all ${
-                        playingKey === normalKey || playingKey === slowKey
-                          ? 'border-blue-400 ring-2 ring-blue-100'
-                          : 'border-slate-200/90'
+                      className={`h-full bg-white rounded-3xl border p-5 shadow-[0_4px_18px_-10px_rgba(15,23,42,0.12)] flex flex-col justify-between gap-4 transition-all ${
+                        isPlaying
+                          ? 'border-blue-400 ring-2 ring-blue-100 -translate-y-0.5'
+                          : 'border-slate-200/90 hover:border-slate-300'
                       }`}
                     >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="min-w-0 space-y-1">
-                          <span className="text-2xl sm:text-3xl font-black text-slate-900 block leading-tight break-words">
+                      {/* Top: Word + Audio buttons + Meaning */}
+                      <div className="space-y-2.5">
+                        <div className="flex items-start justify-between gap-3">
+                          <span className="text-xl sm:text-2xl font-brand font-black text-slate-900 leading-snug tracking-tight break-words">
                             {item.symbol}
                           </span>
-                          {renderReadingChip(item.reading, `batch-${batchNumber}-ipa-${idx}`)}
-                          <p className="text-xs font-bold text-slate-700 pt-0.5">
-                            {item.meaning}
-                          </p>
+
+                          <div className="flex items-center gap-1.5 shrink-0 pt-0.5">
+                            <button
+                              type="button"
+                              onClick={() => handlePlay(normalKey, item.speakText)}
+                              aria-label={`Putar suara ${item.symbol}`}
+                              className={`h-9 px-3 rounded-full text-[11px] font-brand font-black inline-flex items-center gap-1.5 transition-all cursor-pointer ${
+                                playingKey === normalKey
+                                  ? 'bg-blue-600 text-white shadow-sm'
+                                  : 'bg-blue-50 text-blue-700 hover:bg-blue-100'
+                              }`}
+                            >
+                              <SpeakerHigh weight="fill" className="w-3.5 h-3.5" />
+                              Dengar
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handlePlay(slowKey, item.speakText, SLOW_SPEECH_RATE)
+                              }
+                              aria-label={`Putar pelan ${item.symbol}`}
+                              className={`h-9 px-2.5 rounded-full border text-[11px] font-brand font-black transition-all cursor-pointer ${
+                                playingKey === slowKey
+                                  ? 'bg-blue-600 border-blue-600 text-white'
+                                  : 'bg-white border-slate-200 text-slate-600 hover:border-blue-300 hover:text-blue-700'
+                              }`}
+                            >
+                              0.6×
+                            </button>
+                          </div>
                         </div>
 
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          <button
-                            type="button"
-                            onClick={() => handlePlay(normalKey, item.speakText)}
-                            aria-label={`Putar suara ${item.symbol}`}
-                            className={`min-h-[38px] px-2.5 rounded-xl border-2 text-[11px] font-brand font-black inline-flex items-center gap-1 transition-colors cursor-pointer ${
-                              playingKey === normalKey
-                                ? 'bg-blue-600 border-blue-700 text-white'
-                                : 'bg-blue-50 border-blue-200 text-blue-700 hover:bg-blue-100'
-                            }`}
-                          >
-                            <SpeakerHigh weight="fill" className="w-3.5 h-3.5" />
-                            Normal
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handlePlay(slowKey, item.speakText, SLOW_SPEECH_RATE)
-                            }
-                            aria-label={`Putar pelan ${item.symbol}`}
-                            className={`min-h-[38px] px-2 rounded-xl border-2 text-[11px] font-brand font-black transition-colors cursor-pointer ${
-                              playingKey === slowKey
-                                ? 'bg-blue-600 border-blue-700 text-white'
-                                : 'bg-white border-slate-200 text-slate-600 hover:border-blue-300'
-                            }`}
-                          >
-                            0.6x
-                          </button>
+                        <div className="space-y-1.5">
+                          <p className="text-sm font-bold text-slate-700 leading-snug">
+                            {item.meaning}
+                          </p>
+                          {renderReadingChip(item.reading, `batch-${batchNumber}-ipa-${idx}`)}
                         </div>
                       </div>
 
-                      <div className="rounded-2xl bg-amber-50/75 border border-amber-200/80 px-3 py-2 flex items-start gap-2">
+                      {/* Bottom-anchored subtle tip */}
+                      <div className="rounded-2xl bg-amber-50/55 border border-amber-200/60 px-3.5 py-2.5 flex items-start gap-2">
                         <Lightbulb
                           weight="fill"
                           className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5"
                         />
-                        <p className="text-[11px] font-medium text-amber-950 leading-relaxed">
+                        <p className="text-[11px] sm:text-xs font-medium text-amber-950/90 leading-relaxed">
                           {item.mnemonic}
                         </p>
                       </div>
@@ -510,46 +516,70 @@ export const LessonIntroView: FC<LessonIntroViewProps> = ({
               </div>
             )}
 
-            {/* Compact Grammar Formula Card (shown cleanly on first batch when lesson links grammar) */}
+            {/* Clean Light Editorial Grammar Formula Card */}
             {batch.grammarSummary && (
-              <div className="bg-white rounded-3xl border-2 border-blue-200/90 p-5 shadow-xs space-y-3">
+              <div className="bg-white rounded-3xl border border-slate-200/90 p-5 shadow-[0_4px_18px_-10px_rgba(15,23,42,0.1)] space-y-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-[11px] font-brand font-black text-blue-700">
-                    <BookOpen weight="bold" className="w-3.5 h-3.5" />
-                    Rumus Pola • {batch.grammarSummary.title}
-                  </span>
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="w-7 h-7 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                      <BookOpen weight="bold" className="w-4 h-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-brand font-black uppercase tracking-wider text-blue-600 leading-none">
+                        Rumus Pola
+                      </p>
+                      <h2 className="text-xs sm:text-sm font-brand font-black text-slate-900 truncate mt-0.5">
+                        {batch.grammarSummary.title}
+                      </h2>
+                    </div>
+                  </div>
                   <Link
                     to={`/grammar/${batch.grammarSummary.code}`}
-                    className="text-xs font-bold text-blue-600 hover:text-blue-800 hover:underline"
+                    className="text-xs font-brand font-bold text-blue-600 hover:text-blue-700 hover:underline shrink-0"
                   >
                     Detail Lengkap →
                   </Link>
                 </div>
 
-                <div className="rounded-2xl bg-slate-900 text-white px-4 py-3 space-y-0.5">
-                  <p className="text-sm sm:text-base font-black tracking-wide">
+                <div className="rounded-2xl bg-gradient-to-br from-slate-50 via-white to-blue-50/50 border border-slate-200/80 px-4 py-3.5 space-y-2.5">
+                  <p className="text-sm sm:text-base font-brand font-black text-slate-900 tracking-tight leading-relaxed">
                     {batch.grammarSummary.formula}
                   </p>
+
+                  {batch.grammarSummary.examples?.[0] && (
+                    <div className="pt-2 border-t border-slate-200/70 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-xs">
+                      <span className="text-[10px] font-brand font-black uppercase tracking-wider text-emerald-600">
+                        Contoh
+                      </span>
+                      <span className="font-bold text-slate-900">
+                        {batch.grammarSummary.examples[0].jp}
+                      </span>
+                      <span className="text-slate-500">
+                        — {batch.grammarSummary.examples[0].id}
+                      </span>
+                    </div>
+                  )}
+
                   {batch.grammarSummary.formulaReading &&
                     (isIpaText(batch.grammarSummary.formulaReading) ? (
-                      <div className="pt-1 flex flex-wrap items-center gap-2">
+                      <div className="pt-0.5 flex flex-wrap items-center gap-2">
                         {revealedIpaKeys[`batch-${batchNumber}-formula-ipa`] && (
-                          <p className="text-xs font-mono font-semibold text-slate-300">
+                          <p className="text-xs font-mono font-semibold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-lg">
                             {batch.grammarSummary.formulaReading}
                           </p>
                         )}
                         <button
                           type="button"
                           onClick={() => toggleIpaKey(`batch-${batchNumber}-formula-ipa`)}
-                          className="text-[11px] font-brand font-bold text-blue-300 hover:text-blue-200 underline underline-offset-2 cursor-pointer"
+                          className="text-[11px] font-brand font-bold text-slate-500 hover:text-blue-700 underline underline-offset-2 cursor-pointer"
                         >
                           {revealedIpaKeys[`batch-${batchNumber}-formula-ipa`]
                             ? 'Sembunyikan Panduan Baca'
-                            : 'Panduan Baca'}
+                            : 'Lihat Panduan Baca'}
                         </button>
                       </div>
                     ) : (
-                      <p className="text-xs font-semibold text-slate-300">
+                      <p className="text-xs font-semibold text-slate-600">
                         Cara baca: {batch.grammarSummary.formulaReading}
                       </p>
                     ))}
@@ -589,6 +619,14 @@ export const LessonIntroView: FC<LessonIntroViewProps> = ({
                     : deck.kanaLinkScript === 'kanji'
                       ? 'Kanji'
                       : 'Hiragana'}
+                </Link>
+              ) : speechLocale === 'de-DE' ? (
+                <Link
+                  to="/alfabet/de"
+                  className="inline-flex items-center gap-1.5 text-xs font-brand font-black text-blue-700 hover:text-blue-800 px-3 py-2 rounded-xl hover:bg-blue-50 transition-colors"
+                >
+                  <Translate weight="bold" className="w-4 h-4" />
+                  Huruf &amp; Bunyi Jerman (Ä Ö Ü ß)
                 </Link>
               ) : (
                 <span className="text-xs font-semibold text-slate-500">
