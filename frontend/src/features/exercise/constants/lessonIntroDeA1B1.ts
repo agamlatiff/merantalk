@@ -2,8 +2,8 @@ import type { LessonIntroDeck } from './lessonIntroCards'
 
 export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
   "de-a1-u1-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Sapaan & Perkenalan Harian",
-    "subtitle": "Ungkapan dasar menyapa, memperkenalkan nama, asal negara, dan berpamitan sopan di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kata Kerja sein & haben: Identitas & Kepemilikan sebelum latihan.",
+    "headline": "Selamat Datang! Kenali Sapaan & Perkenalan Dasar Jerman",
+    "subtitle": "Ungkapan dasar menyapa, memperkenalkan nama, asal negara, dan berpamitan sopan di Jerman sebelum latihan.",
     "items": [
       {
         "symbol": "Guten Morgen",
@@ -49,45 +49,45 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
       "explanation": "Menghubungkan subjek dengan identitas, profesi, kondisi (sein) atau kepemilikan (haben).",
       "examples": [
         {
-          "jp": "Ich bin Ingenieur und wohne in Berlin.",
-          "reading": "/ɪç bɪn ɪnʒeˈni̯øːɐ̯ ʊnt ˈvoːnə ɪn bɛʁˈliːn/",
-          "id": "Saya seorang insinyur dan tinggal di Berlin."
+          "jp": "Ich bin Student und wohne in Berlin.",
+          "reading": "/ɪç bɪn ʃtuˈdɛnt ʊnt ˈvoːnə ɪn bɛʁˈliːn/",
+          "id": "Saya seorang mahasiswa dan tinggal di Berlin."
         },
         {
-          "jp": "Wir haben heute ein wichtiges Treffen.",
-          "reading": "/viːɐ̯ ˈhaːbn̩ ˈhɔɪ̯tə aɪ̯n ˈvɪçtɪɡəs ˈtʁɛfn̩/",
-          "id": "Kami memiliki pertemuan penting hari ini."
+          "jp": "Wir haben heute viel Zeit zum Lernen.",
+          "reading": "/viːɐ̯ ˈhaːbn̩ ˈhɔɪ̯tə fiːl tsaɪ̯t tsʊm ˈlɛʁnən/",
+          "id": "Kami memiliki banyak waktu hari ini untuk belajar."
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Ich Ingenieur aus Indonesien.'; bentuk baku Jerman adalah 'Ich bin Ingenieur aus Indonesien.' — Kalimat Jerman tidak boleh tanpa kata kerja; subjek 'ich' wajib berpasangan dengan 'bin'.",
+    "contrastiveTip": "Hindari 'Ich Student aus Indonesien.'; bentuk baku Jerman adalah 'Ich bin Student aus Indonesien.' — Kalimat Jerman wajib punya kata kerja ('ich' selalu berpasangan dengan 'bin').",
     "zeroBeginnerGuide": {
       "title": "Baru Belajar Bahasa Jerman dari 0? Pahami 3 Hal Ini Dulu",
       "cards": [
         {
           "badge": "Dasar 1",
-          "heading": "4 Huruf Khusus Jerman (ä, ö, ü, ß)",
-          "description": "Selain A–Z, Jerman memiliki 3 vokal umlaut (ä, ö, ü) dan Eszett (ß = bunyi ss tajam).",
-          "example": "Tschüss • Straße (Strasse) • Guten Morgen"
+          "heading": "4 Huruf Khusus & Bunyi Khas (ä, ö, ü, ß, ei/ie)",
+          "description": "Jerman punya 3 vokal umlaut (ä, ö, ü) dan Eszett (ß = ss tajam). Bunyi 'ei' selalu dibaca 'ai' (heiße), sedangkan 'ie' dibaca 'i' panjang (Wiedersehen).",
+          "example": "heiße (/haɪ̯sə/) • Tschüss (/tʃʏs/) • Straße"
         },
         {
           "badge": "Dasar 2",
-          "heading": "Artikel Gender & Huruf Kapital Benda",
-          "description": "Setiap kata benda Jerman SELALU diawali huruf kapital dan punya artikel der (mask), die (fem), atau das (netral).",
-          "example": "der Bahnhof • die Universität • das Büro"
+          "heading": "Huruf Kapital Wajib untuk Kata Benda",
+          "description": "Semua kata benda Jerman SELALU diawali huruf kapital di mana pun posisinya dalam kalimat, dan memiliki artikel der (mask), die (fem), atau das (netral).",
+          "example": "der Morgen • der Tag • der Abend • das Buch"
         },
         {
           "badge": "Dasar 3",
-          "heading": "Aturan Emas Kata Kerja Posisi 2 (V2)",
-          "description": "Dalam kalimat berita, kata kerja utama selalu berdiri di posisi kedua walau kalimat diawali waktu.",
-          "example": "Ich wohne in Berlin • Heute arbeite ich im Büro"
+          "heading": "Kalimat Wajib Punya Kata Kerja Posisi 2",
+          "description": "Jangan hilangkan 'bin/ist/sind' saat mengenalkan diri. Dalam kalimat berita, kata kerja selalu berada di posisi kedua.",
+          "example": "Ich bin Raka • Ich heiße Nadia • Wir haben Zeit"
         }
       ]
     }
   },
   "de-a1-u1-pola-kalimat": {
     "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Kata Kerja sein & haben: Identitas & Kepemilikan",
-    "subtitle": "Ungkapan dasar menyapa, memperkenalkan nama, asal negara, dan berpamitan sopan di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kata Kerja sein & haben: Identitas & Kepemilikan sebelum latihan.",
+    "subtitle": "Ungkapan dasar menyapa, memperkenalkan nama, asal negara, dan berpamitan sopan di Jerman sebelum latihan.",
     "items": [
       {
         "symbol": "Tschüss",
@@ -133,22 +133,22 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
       "explanation": "Menghubungkan subjek dengan identitas, profesi, kondisi (sein) atau kepemilikan (haben).",
       "examples": [
         {
-          "jp": "Ich bin Ingenieur und wohne in Berlin.",
-          "reading": "/ɪç bɪn ɪnʒeˈni̯øːɐ̯ ʊnt ˈvoːnə ɪn bɛʁˈliːn/",
-          "id": "Saya seorang insinyur dan tinggal di Berlin."
+          "jp": "Ich bin Student und wohne in Berlin.",
+          "reading": "/ɪç bɪn ʃtuˈdɛnt ʊnt ˈvoːnə ɪn bɛʁˈliːn/",
+          "id": "Saya seorang mahasiswa dan tinggal di Berlin."
         },
         {
-          "jp": "Wir haben heute ein wichtiges Treffen.",
-          "reading": "/viːɐ̯ ˈhaːbn̩ ˈhɔɪ̯tə aɪ̯n ˈvɪçtɪɡəs ˈtʁɛfn̩/",
-          "id": "Kami memiliki pertemuan penting hari ini."
+          "jp": "Wir haben heute viel Zeit zum Lernen.",
+          "reading": "/viːɐ̯ ˈhaːbn̩ ˈhɔɪ̯tə fiːl tsaɪ̯t tsʊm ˈlɛʁnən/",
+          "id": "Kami memiliki banyak waktu hari ini untuk belajar."
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Ich Ingenieur aus Indonesien.'; bentuk baku Jerman adalah 'Ich bin Ingenieur aus Indonesien.' — Kalimat Jerman tidak boleh tanpa kata kerja; subjek 'ich' wajib berpasangan dengan 'bin'."
+    "contrastiveTip": "Hindari 'Ich Student aus Indonesien.'; bentuk baku Jerman adalah 'Ich bin Student aus Indonesien.' — Kalimat Jerman wajib punya kata kerja ('ich' selalu berpasangan dengan 'bin')."
   },
   "de-a1-u1-menyimak-bicara": {
     "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe A1: Sapaan & Perkenalan Harian",
-    "subtitle": "Ungkapan dasar menyapa, memperkenalkan nama, asal negara, dan berpamitan sopan di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kata Kerja sein & haben: Identitas & Kepemilikan sebelum latihan.",
+    "subtitle": "Ungkapan dasar menyapa, memperkenalkan nama, asal negara, dan berpamitan sopan di Jerman sebelum latihan.",
     "items": [
       {
         "symbol": "Entschuldigung",
@@ -194,18 +194,18 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
       "explanation": "Menghubungkan subjek dengan identitas, profesi, kondisi (sein) atau kepemilikan (haben).",
       "examples": [
         {
-          "jp": "Ich bin Ingenieur und wohne in Berlin.",
-          "reading": "/ɪç bɪn ɪnʒeˈni̯øːɐ̯ ʊnt ˈvoːnə ɪn bɛʁˈliːn/",
-          "id": "Saya seorang insinyur dan tinggal di Berlin."
+          "jp": "Ich bin Student und wohne in Berlin.",
+          "reading": "/ɪç bɪn ʃtuˈdɛnt ʊnt ˈvoːnə ɪn bɛʁˈliːn/",
+          "id": "Saya seorang mahasiswa dan tinggal di Berlin."
         },
         {
-          "jp": "Wir haben heute ein wichtiges Treffen.",
-          "reading": "/viːɐ̯ ˈhaːbn̩ ˈhɔɪ̯tə aɪ̯n ˈvɪçtɪɡəs ˈtʁɛfn̩/",
-          "id": "Kami memiliki pertemuan penting hari ini."
+          "jp": "Wir haben heute viel Zeit zum Lernen.",
+          "reading": "/viːɐ̯ ˈhaːbn̩ ˈhɔɪ̯tə fiːl tsaɪ̯t tsʊm ˈlɛʁnən/",
+          "id": "Kami memiliki banyak waktu hari ini untuk belajar."
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Ich Ingenieur aus Indonesien.'; bentuk baku Jerman adalah 'Ich bin Ingenieur aus Indonesien.' — Kalimat Jerman tidak boleh tanpa kata kerja; subjek 'ich' wajib berpasangan dengan 'bin'."
+    "contrastiveTip": "Hindari 'Ich Student aus Indonesien.'; bentuk baku Jerman adalah 'Ich bin Student aus Indonesien.' — Kalimat Jerman wajib punya kata kerja ('ich' selalu berpasangan dengan 'bin')."
   },
   "de-a1-u2-kosakata": {
     "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Waktu, Hari & Jadwal Harian",
@@ -269,7 +269,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Heute ich gehe zur Universität.'; bentuk baku Jerman adalah 'Heute gehe ich zur Universität.' — Karena 'Heute' mengisi Posisi 1, kata kerja 'gehe' wajib di Posisi 2 sebelum subjek 'ich'."
   },
   "de-a1-u2-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Aturan Posisi Kata Kerja V2 (Verb-Zweit-Stellun…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Aturan Posisi Kata Kerja V2 (Verb-Zweit-Stellun)",
     "subtitle": "Kosakata jam, hari dalam seminggu, bulan, dan ungkapan waktu untuk rutinitas di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Aturan Posisi Kata Kerja V2 (Verb-Zweit-Stellung) sebelum latihan.",
     "items": [
       {
@@ -452,7 +452,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Das Wohnung ist sehr hell.'; bentuk baku Jerman adalah 'Die Wohnung ist sehr hell.' — Semua kata benda berakhiran '-ung' (seperti Wohnung, Zeitung, Prüfung) selalu bergender feminin ('die')."
   },
   "de-a1-u3-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Artikel Gender Nominativ: der, die, das & ein/e…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Artikel Gender Nominativ: der, die, das & ein/e",
     "subtitle": "Kosakata memesan makanan, minuman, menanyakan harga Euro, dan berbelanja di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Artikel Gender Nominativ: der, die, das & ein/eine sebelum latihan.",
     "items": [
       {
@@ -635,7 +635,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Er sprecht sehr gut Deutsch.'; bentuk baku Jerman adalah 'Er spricht sehr gut Deutsch.' — Kata kerja 'sprechen' mengalami perubahan vokal e → i pada orang kedua/ketiga tunggal ('du sprichst', 'er spricht')."
   },
   "de-a1-u4-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konjugasi Kata Kerja Reguler & Vokal Berubah (P…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konjugasi Kata Kerja Reguler & Vokal Berubah (P)",
     "subtitle": "Kosakata benda kantor, ruangan kerja, dan komunikasi pemula di lingkungan kerja Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjugasi Kata Kerja Reguler & Vokal Berubah (Präsens) sebelum latihan.",
     "items": [
       {
@@ -1001,7 +1001,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich habe nicht Geld dabei.'; bentuk baku Jerman adalah 'Ich habe kein Geld dabei.' — 'Geld' adalah kata benda tanpa artikel tertentu, sehingga penyangkalannya wajib menggunakan 'kein'."
   },
   "de-a1-u6-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Negasi nicht vs. kein: Menyangkal Kalimat & Ben…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Negasi nicht vs. kein: Menyangkal Kalimat & Ben",
     "subtitle": "Kosakata ruang kuliah, instruksi pengajar, dan perlengkapan belajar pemula. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Negasi nicht vs. kein: Menyangkal Kalimat & Benda sebelum latihan.",
     "items": [
       {
@@ -1184,7 +1184,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich kann sprechen ein bisschen Deutsch.'; bentuk baku Jerman adalah 'Ich kann ein bisschen Deutsch sprechen.' — Dengan kata kerja modal 'kann', kata kerja dasar 'sprechen' wajib pindah ke posisi paling akhir kalimat."
   },
   "de-a1-u7-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Kata Kerja Modal Dasar: können, müssen, möchten…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Kata Kerja Modal Dasar: können, müssen, möchten",
     "subtitle": "Kata kerja terpisah (trennbare Verben) paling sering dipakai dari bangun tidur hingga malam. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kata Kerja Modal Dasar: können, müssen, möchten, wollen sebelum latihan.",
     "items": [
       {
@@ -1367,7 +1367,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Der Film anfängt um zwanzig Uhr.'; bentuk baku Jerman adalah 'Der Film fängt um zwanzig Uhr an.' — Awalan 'an-' pada 'anfangen' wajib dipisahkan ke akhir kalimat saat tidak ada kata kerja modal."
   },
   "de-a1-u8-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Kata Kerja Terpisah (Trennbare Verben: anfangen…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Kata Kerja Terpisah (Trennbare Verben: anfangen)",
     "subtitle": "Frasa pendek siap pakai agar percakapan sehari-hari di Jerman mengalir lancar. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kata Kerja Terpisah (Trennbare Verben: anfangen, einkaufen) sebelum latihan.",
     "items": [
       {
@@ -1550,7 +1550,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Kommen bitte Sie morgen um zehn Uhr!'; bentuk baku Jerman adalah 'Kommen Sie bitte morgen um zehn Uhr!' — Pada bentuk Imperativ formal, 'Sie' selalu langsung menempel tepat setelah kata kerja ('Kommen Sie')."
   },
   "de-a1-u9-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Sapaan Formal Sie vs. Akrab du/ihr & Kalimat Pe…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Sapaan Formal Sie vs. Akrab du/ihr & Kalimat Pe",
     "subtitle": "Istilah petunjuk soal Lesen, Hören, Schreiben, dan Sprechen pada ujian Start Deutsch 1. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Sapaan Formal Sie vs. Akrab du/ihr & Kalimat Perintah (Imperativ) sebelum latihan.",
     "items": [
       {
@@ -1733,7 +1733,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich habe gestern nach Berlin gefahren.'; bentuk baku Jerman adalah 'Ich bin gestern nach Berlin gefahren.' — 'fahren' menyatakan perpindahan dari A ke B, sehingga kata bantu Perfekt-nya wajib 'sein' ('bin gefahren')."
   },
   "de-a1-u10-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Waktu Lampau Percakapan: Perfekt (haben / sein…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Waktu Lampau Percakapan: Perfekt (haben / sein)",
     "subtitle": "Kosakata navigasi stasiun kereta (Hauptbahnhof), U-Bahn, dan arah jalan di kota Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Waktu Lampau Percakapan: Perfekt (haben / sein + Partizip II) sebelum latihan.",
     "items": [
       {
@@ -1916,7 +1916,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Kannst du mich bitte helfen?'; bentuk baku Jerman adalah 'Kannst du mir bitte helfen?' — 'helfen' selalu meminta kasus Dativ ('mir'), bukan Akkusativ ('mich')."
   },
   "de-a2-u1-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Kasus Dativ: Objek Tidak Langsung & Artikel (de…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Kasus Dativ: Objek Tidak Langsung & Artikel (de)",
     "subtitle": "Istilah mencari kamar WG, membaca biaya sewa (Warmmiete/Kaltmiete), dan lapor domisili. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kasus Dativ: Objek Tidak Langsung & Artikel (dem / der / den +n) sebelum latihan.",
     "items": [
       {
@@ -2099,7 +2099,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich gehe heute in dem Park.'; bentuk baku Jerman adalah 'Ich gehe heute in den Park.' — 'gehen' menunjukkan arah perpindahan (Wohin?), sehingga 'in' meminta Akkusativ maskulin ('in den Park')."
   },
   "de-a2-u2-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Wechselpräpositionen: Lokasi Statis (Dativ) vs.…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Wechselpräpositionen: Lokasi Statis (Dativ) vs.",
     "subtitle": "Kosakata membuat janji dokter (Hausarzt), menjelaskan gejala, dan membeli obat di apotek. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Wechselpräpositionen: Lokasi Statis (Dativ) vs. Arah Gerak (Akkusativ) sebelum latihan.",
     "items": [
       {
@@ -2282,7 +2282,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich komme später, weil ich habe noch ein Meeting.'; bentuk baku Jerman adalah 'Ich komme später, weil ich noch ein Meeting habe.' — Setelah konjungsi subordinatif 'weil', kata kerja terkonjugasi 'habe' wajib pindah ke paling akhir anak kalimat."
   },
   "de-a2-u3-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Anak Kalimat (Nebensatz): weil, dass, wenn (Kat…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Anak Kalimat (Nebensatz): weil, dass, wenn (Kat)",
     "subtitle": "Kosakata memesan tiket kereta jarak jauh, hotel, dan membahas empat musim di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Anak Kalimat (Nebensatz): weil, dass, wenn (Kata Kerja di Akhir!) sebelum latihan.",
     "items": [
       {
@@ -2465,7 +2465,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Gestern ich musste lange arbeiten.'; bentuk baku Jerman adalah 'Gestern musste ich lange arbeiten.' — Selain memakai bentuk 'musste' (tanpa umlaut), aturan V2 tetap menempatkan 'musste' di posisi kedua setelah 'Gestern'."
   },
   "de-a2-u4-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Präteritum untuk sein, haben & Modalverben (war…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Präteritum untuk sein, haben & Modalverben (war)",
     "subtitle": "Kosakata menulis email formal, mengatur ulang janji, dan mengirim lampiran di kantor Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Präteritum untuk sein, haben & Modalverben (war, hatte, konnte, musste) sebelum latihan.",
     "items": [
       {
@@ -2648,7 +2648,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich interessiere für Datenanalyse.'; bentuk baku Jerman adalah 'Ich interessiere mich für Datenanalyse.' — 'sich interessieren für' adalah verba refleksif wajib; untuk 'ich' harus menyertakan 'mich'."
   },
   "de-a2-u5-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Verba Refleksif (sich freuen, sich bewerben, si…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Verba Refleksif (sich freuen, sich bewerben, si)",
     "subtitle": "Kosakata dasar melamar Ausbildung, Werkstudent, atau pekerjaan awal di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Verba Refleksif (sich freuen, sich bewerben, sich interessieren) sebelum latihan.",
     "items": [
       {
@@ -2831,7 +2831,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Der Zug ist schneller wie der Bus.'; bentuk baku Jerman adalah 'Der Zug ist schneller als der Bus.' — Setelah bentuk lebih (Komparativ '-er'), bahasa Jerman baku wajib memakai 'als', bukan 'wie'."
   },
   "de-a2-u6-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Komparativ & Superlativ: Membandingkan Pilihan…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Komparativ & Superlativ: Membandingkan Pilihan",
     "subtitle": "Kosakata registrasi mahasiswa, kuliah, perpustakaan, dan kantin kampus (Mensa) di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Komparativ & Superlativ: Membandingkan Pilihan (als vs. wie) sebelum latihan.",
     "items": [
       {
@@ -3014,7 +3014,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich brauche ein neu Handy.'; bentuk baku Jerman adalah 'Ich brauche ein neues Handy.' — Kata sifat di depan kata benda wajib berakhiran; 'das Handy' (netral) setelah 'ein' memerlukan akhiran '-es'."
   },
   "de-a2-u7-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Deklinasi Kata Sifat Dasar (Adjektivdeklination…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Deklinasi Kata Sifat Dasar (Adjektivdeklination)",
     "subtitle": "Pasangan verba + preposisi wajib yang menjadi fondasi tata bahasa Goethe A2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Deklinasi Kata Sifat Dasar (Adjektivdeklination setelah der & ein) sebelum latihan.",
     "items": [
       {
@@ -3197,7 +3197,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich habe gern ein Glas Wasser.'; bentuk baku Jerman adalah 'Ich hätte gern ein Glas Wasser.' — 'Ich hätte gern...' (Konjunktiv II) jauh lebih sopan dan alami untuk memesan atau meminta sesuatu."
   },
   "de-a2-u8-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konjunktiv II Sopan: könnten, würden, hätten, w…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konjunktiv II Sopan: könnten, würden, hätten, w",
     "subtitle": "Ekspresi sopan dan santai saat bersosialisasi, menawar bantuan, dan bernegosiasi ringan. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjunktiv II Sopan: könnten, würden, hätten, wären sebelum latihan.",
     "items": [
       {
@@ -3380,7 +3380,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Wissen Sie, wann öffnet die Bibliothek?'; bentuk baku Jerman adalah 'Wissen Sie, wann die Bibliothek öffnet?' — Pada pertanyaan tidak langsung setelah 'wann', kata kerja 'öffnet' wajib berada di posisi paling akhir."
   },
   "de-a2-u9-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Pertanyaan Tidak Langsung (Indirekte Fragen: ob…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Pertanyaan Tidak Langsung (Indirekte Fragen: ob)",
     "subtitle": "Kosakata kunci untuk membaca artikel pendek, email, dan papan informasi ujian Goethe A2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Pertanyaan Tidak Langsung (Indirekte Fragen: ob & W-Fragen) sebelum latihan.",
     "items": [
       {
@@ -3563,7 +3563,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich warte für den Bus seit zehn Minuten.'; bentuk baku Jerman adalah 'Ich warte seit zehn Minuten auf den Bus.' — 'warten' selalu berpasangan dengan preposisi 'auf' + Akkusativ ('auf den Bus')."
   },
   "de-a2-u10-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Kata Kerja dengan Preposisi Tetap & da(r)- / wo…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Kata Kerja dengan Preposisi Tetap & da(r)- / wo",
     "subtitle": "Konektor inti dan kata sifat deskriptif untuk menyusun paragraf yang runtut di level A2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kata Kerja dengan Preposisi Tetap & da(r)- / wo(r)- (warten auf, denken an) sebelum latihan.",
     "items": [
       {
@@ -3746,7 +3746,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Das ist die Stadt, in die ich seit zwei Jahren wohne.'; bentuk baku Jerman adalah 'Das ist die Stadt, in der ich seit zwei Jahren wohne.' — 'wohnen in' menunjukkan lokasi diam (Dativ); 'die Stadt' feminin dalam Dativ menjadi 'der'."
   },
   "de-b1-u1-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Klausa Relatif (Relativsätze: der / die / das /…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Klausa Relatif (Relativsätze: der / die / das /)",
     "subtitle": "Kosakata rekening bank di Jerman, transfer SEPA, Sperrkonto mahasiswa, dan anggaran bulanan. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Klausa Relatif (Relativsätze: der / die / das / denen) sebelum latihan.",
     "items": [
       {
@@ -3869,7 +3869,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
   },
   "de-b1-u2-kosakata": {
     "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Kehidupan Sosial, Budaya & Opini",
-    "subtitle": "Kosakata menyampaikan opini, membahas budaya kerja-hidup (Feierabend), dan isu sosial harian. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Infinitiv mit zu & um ... zu / ohne ... zu / statt ... zu sebelum latihan.",
+    "subtitle": "Kosakata menyampaikan opini, membahas budaya kerja-hidup (Feierabend), dan isu sosial harian. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Infinitiv mit zu & um .. zu / ohne .. zu / statt .. zu sebelum latihan.",
     "items": [
       {
         "symbol": "der Feierabend",
@@ -3929,8 +3929,8 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich rufe dich an, um zu besprechen das Projekt.'; bentuk baku Jerman adalah 'Ich rufe dich an, um das Projekt zu besprechen.' — Objek 'das Projekt' harus diletakkan sebelum 'zu + Infinitiv' di akhir klausa."
   },
   "de-b1-u2-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Infinitiv mit zu & um ... zu / ohne ... zu / st…",
-    "subtitle": "Kosakata menyampaikan opini, membahas budaya kerja-hidup (Feierabend), dan isu sosial harian. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Infinitiv mit zu & um ... zu / ohne ... zu / statt ... zu sebelum latihan.",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Infinitiv mit zu & um .. zu / ohne .. zu / st",
+    "subtitle": "Kosakata menyampaikan opini, membahas budaya kerja-hidup (Feierabend), dan isu sosial harian. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Infinitiv mit zu & um .. zu / ohne .. zu / statt .. zu sebelum latihan.",
     "items": [
       {
         "symbol": "die Gleichberechtigung",
@@ -3991,7 +3991,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
   },
   "de-b1-u2-menyimak-bicara": {
     "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe B1: Kehidupan Sosial, Budaya & Opini",
-    "subtitle": "Kosakata menyampaikan opini, membahas budaya kerja-hidup (Feierabend), dan isu sosial harian. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Infinitiv mit zu & um ... zu / ohne ... zu / statt ... zu sebelum latihan.",
+    "subtitle": "Kosakata menyampaikan opini, membahas budaya kerja-hidup (Feierabend), dan isu sosial harian. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Infinitiv mit zu & um .. zu / ohne .. zu / statt .. zu sebelum latihan.",
     "items": [
       {
         "symbol": "die Rücksicht",
@@ -4112,7 +4112,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Die E-Mail ist gestern von der Firma geschickt.'; bentuk baku Jerman adalah 'Die E-Mail wurde gestern von der Firma geschickt.' — Untuk menyatakan proses tindakan yang terjadi kemarin, gunakan Vorgangspassiv Präteritum 'wurde + Partizip II'."
   },
   "de-b1-u3-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Kalimat Pasif (Vorgangspassiv: werden + Partizi…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Kalimat Pasif (Vorgangspassiv: werden + Partizi)",
     "subtitle": "Kosakata kolaborasi proyek, kerja jarak jauh (Homeoffice), dan koordinasi tim di perusahaan Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kalimat Pasif (Vorgangspassiv: werden + Partizip II) sebelum latihan.",
     "items": [
       {
@@ -4478,7 +4478,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Wenn ich zum ersten Mal in Berlin war, war es Winter.'; bentuk baku Jerman adalah 'Als ich zum ersten Mal in Berlin war, war es Winter.' — Kejadian 'pertama kali' terjadi sekali di masa lampau, sehingga wajib memakai 'Als', bukan 'Wenn'."
   },
   "de-b1-u5-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Plusquamperfekt & Urutan Waktu Lampau (nachdem…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Plusquamperfekt & Urutan Waktu Lampau (nachdem)",
     "subtitle": "Kosakata memaparkan slide, menjelaskan tren naik-turun, dan membuka sesi tanya jawab. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Plusquamperfekt & Urutan Waktu Lampau (nachdem / bevor / als) sebelum latihan.",
     "items": [
       {
@@ -4661,7 +4661,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Trotz dem schlechten Wetter gehen wir wandern.'; bentuk baku Jerman adalah 'Trotz des schlechten Wetters gehen wir wandern.' — Dalam bahasa Jerman tertulis baku (ujian Goethe/akademik), 'trotz' menuntut kasus Genitiv ('des schlechten Wetters')."
   },
   "de-b1-u6-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Kasus Genitiv & Preposisi wegen, trotz, während…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Kasus Genitiv & Preposisi wegen, trotz, während",
     "subtitle": "Kata kerja berawalan (be-, ver-, er-, ab-, ein-) yang sangat produktif di dunia kerja Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kasus Genitiv & Preposisi wegen, trotz, während, innerhalb sebelum latihan.",
     "items": [
       {
@@ -4784,7 +4784,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
   },
   "de-b1-u7-kosakata": {
     "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Partikel Modal & Idiom Harian",
-    "subtitle": "Idiom populer dan frasa berpartikel modal yang sering terdengar di kantor dan kampus Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjungsi Berpasangan (Zweiteilige Konnektoren: sowohl ... als auch, weder ... noch) sebelum latihan.",
+    "subtitle": "Idiom populer dan frasa berpartikel modal yang sering terdengar di kantor dan kampus Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjungsi Berpasangan (Zweiteilige Konnektoren: sowohl .. als auch, weder .. noch) sebelum latihan.",
     "items": [
       {
         "symbol": "auf den Punkt bringen",
@@ -4844,8 +4844,8 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich habe weder Zeit noch kein Geld.'; bentuk baku Jerman adalah 'Ich habe weder Zeit noch Geld.' — 'weder ... noch' sudah bermakna 'tidak ... maupun tidak ...', sehingga tidak boleh digabung dengan 'kein/nicht'."
   },
   "de-b1-u7-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konjungsi Berpasangan (Zweiteilige Konnektoren:…",
-    "subtitle": "Idiom populer dan frasa berpartikel modal yang sering terdengar di kantor dan kampus Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjungsi Berpasangan (Zweiteilige Konnektoren: sowohl ... als auch, weder ... noch) sebelum latihan.",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konjungsi Berpasangan (Zweiteilige Konnektoren:)",
+    "subtitle": "Idiom populer dan frasa berpartikel modal yang sering terdengar di kantor dan kampus Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjungsi Berpasangan (Zweiteilige Konnektoren: sowohl .. als auch, weder .. noch) sebelum latihan.",
     "items": [
       {
         "symbol": "etwas im Blick behalten",
@@ -4906,7 +4906,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
   },
   "de-b1-u7-menyimak-bicara": {
     "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe B1: Partikel Modal & Idiom Harian",
-    "subtitle": "Idiom populer dan frasa berpartikel modal yang sering terdengar di kantor dan kampus Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjungsi Berpasangan (Zweiteilige Konnektoren: sowohl ... als auch, weder ... noch) sebelum latihan.",
+    "subtitle": "Idiom populer dan frasa berpartikel modal yang sering terdengar di kantor dan kampus Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjungsi Berpasangan (Zweiteilige Konnektoren: sowohl .. als auch, weder .. noch) sebelum latihan.",
     "items": [
       {
         "symbol": "unter anderem",
@@ -4967,7 +4967,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
   },
   "de-b1-u8-kosakata": {
     "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Kolokasi Verba + Nomina",
-    "subtitle": "Pasangan kata kerja dan kata benda baku agar bahasa Jermanmu terdengar alami tanpa terjemahan kaku. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjunktiv II untuk Pengandaian (Wenn ich ... hätte/wäre, würde ich ...) sebelum latihan.",
+    "subtitle": "Pasangan kata kerja dan kata benda baku agar bahasa Jermanmu terdengar alami tanpa terjemahan kaku. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjunktiv II untuk Pengandaian (Wenn ich .. hätte/wäre, würde ich ..) sebelum latihan.",
     "items": [
       {
         "symbol": "eine Entscheidung treffen",
@@ -5027,8 +5027,8 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Wenn ich reich bin, würde ich eine Stiftung gründen.'; bentuk baku Jerman adalah 'Wenn ich reich wäre, würde ich eine Stiftung gründen.' — Kedua sisi pengandaian tidak nyata harus konsisten memakai Konjunktiv II ('wäre' + 'würde gründen')."
   },
   "de-b1-u8-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konjunktiv II untuk Pengandaian (Wenn ich ... h…",
-    "subtitle": "Pasangan kata kerja dan kata benda baku agar bahasa Jermanmu terdengar alami tanpa terjemahan kaku. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjunktiv II untuk Pengandaian (Wenn ich ... hätte/wäre, würde ich ...) sebelum latihan.",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konjunktiv II untuk Pengandaian (Wenn ich .. h)",
+    "subtitle": "Pasangan kata kerja dan kata benda baku agar bahasa Jermanmu terdengar alami tanpa terjemahan kaku. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjunktiv II untuk Pengandaian (Wenn ich .. hätte/wäre, würde ich ..) sebelum latihan.",
     "items": [
       {
         "symbol": "Verantwortung übernehmen",
@@ -5089,7 +5089,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
   },
   "de-b1-u8-menyimak-bicara": {
     "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe B1: Kolokasi Verba + Nomina",
-    "subtitle": "Pasangan kata kerja dan kata benda baku agar bahasa Jermanmu terdengar alami tanpa terjemahan kaku. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjunktiv II untuk Pengandaian (Wenn ich ... hätte/wäre, würde ich ...) sebelum latihan.",
+    "subtitle": "Pasangan kata kerja dan kata benda baku agar bahasa Jermanmu terdengar alami tanpa terjemahan kaku. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjunktiv II untuk Pengandaian (Wenn ich .. hätte/wäre, würde ich ..) sebelum latihan.",
     "items": [
       {
         "symbol": "Kontakt aufnehmen",
@@ -5210,7 +5210,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich werde morgen nach Hamburg gefahren.'; bentuk baku Jerman adalah 'Ich werde morgen nach Hamburg fahren.' — Futur I wajib memakai kata kerja bentuk dasar (Infinitiv: 'fahren'), bukan Partizip II ('gefahren')."
   },
   "de-b1-u9-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Futur I (werden + Infinitiv): Prediksi, Janji &…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Futur I (werden + Infinitiv): Prediksi, Janji &",
     "subtitle": "Kosakata khas dialog, wawancara radio, dan pengumuman pada ujian Goethe-Zertifikat B1. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Futur I (werden + Infinitiv): Prediksi, Janji & Niat Tegas sebelum latihan.",
     "items": [
       {
@@ -5393,7 +5393,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Gib mir das Buch! (terlalu keras)'; bentuk baku Jerman adalah 'Gib mir doch bitte mal das Buch!' — Penambahan 'doch bitte mal' mengubah perintah kaku menjadi permintaan santai yang hangat."
   },
   "de-b1-u10-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Partikel Modal Harian (doch, mal, ja, halt, ebe…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Partikel Modal Harian (doch, mal, ja, halt, ebe)",
     "subtitle": "Kata kunci argumen, struktur opini, dan kohesi teks untuk ujian menulis Goethe B1. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Partikel Modal Harian (doch, mal, ja, halt, eben) sebelum latihan.",
     "items": [
       {

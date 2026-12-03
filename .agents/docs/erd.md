@@ -755,7 +755,7 @@ Table tts_audio_assets {
 
 ---
 
-## 4. Sequential Migration Inventory (`000001` – `000030`)
+## 4. Sequential Migration Inventory (`000001` – `000031`)
 
 | Migration | Scope & Seed Counts |
 | :--- | :--- |
@@ -784,3 +784,4 @@ Table tts_audio_assets {
 | `000028_seed_german_flashcards` | **60** German (`A1–C2`) flashcard decks / **900** adaptive vocabulary cards (`daily`, `work_study`, `phrasal_idioms`, `academic_goethe`) |
 | `000029_seed_german_curriculum_a1_b1` | **34** `de` `A1–B1` units (1 Placement + 30 Curriculum + 3 Readiness Exams), **124** lessons, **1,023** exercises |
 | `000030_seed_german_curriculum_b2_c2` | **33** `de` `B2–C2` units (30 Curriculum + 3 Readiness Exams), **123** lessons, **1,008** exercises |
+| `000031_humanize_german_a1_b1` | Humanizes **1,008** `de` `A1–B1` curriculum & readiness exam exercises, fixes truncated unit/lesson titles, and aligns zero-beginner A1 pacing |
