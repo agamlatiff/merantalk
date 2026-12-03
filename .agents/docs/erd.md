@@ -755,7 +755,7 @@ Table tts_audio_assets {
 
 ---
 
-## 4. Sequential Migration Inventory (`000001` – `000031`)
+## 4. Sequential Migration Inventory (`000001` – `000032`)
 
 | Migration | Scope & Seed Counts |
 | :--- | :--- |
@@ -785,3 +785,4 @@ Table tts_audio_assets {
 | `000029_seed_german_curriculum_a1_b1` | **34** `de` `A1–B1` units (1 Placement + 30 Curriculum + 3 Readiness Exams), **124** lessons, **1,023** exercises |
 | `000030_seed_german_curriculum_b2_c2` | **33** `de` `B2–C2` units (30 Curriculum + 3 Readiness Exams), **123** lessons, **1,008** exercises |
 | `000031_humanize_german_a1_b1` | Humanizes **1,008** `de` `A1–B1` curriculum & readiness exam exercises, fixes truncated unit/lesson titles, and aligns zero-beginner A1 pacing |
+| `000032_humanize_german_b2_c2` | Humanizes **1,008** `de` `B2–C2` curriculum & Goethe B2/C1/C2 (GDS) readiness exam exercises with progressive immersion, and fixes all 18 truncated unit titles & 17 truncated lesson titles |

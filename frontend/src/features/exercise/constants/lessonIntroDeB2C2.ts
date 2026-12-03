@@ -63,7 +63,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Wegen es gab einen Streik, kam ich spät.'; bentuk baku Jerman adalah 'Wegen eines Streiks kam ich spät.' — 'wegen' adalah preposisi yang wajib diikuti kata benda (Genitiv), bukan klausa berkali kerja; untuk klausa gunakan 'weil'."
   },
   "de-b2-u1-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Nominalisierung vs. Verbalisierung: Gaya Resmi…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Nominalisierung vs. Verbalisierung: Gaya Resmi & Berita",
     "subtitle": "Kosakata kritis membahas digitalisasi, perlindungan data (Datenschutz), dan media di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Nominalisierung vs. Verbalisierung: Gaya Resmi & Berita sebelum latihan.",
     "items": [
       {
@@ -246,7 +246,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Wenn ich gewusst würde, hätte ich geholfen.'; bentuk baku Jerman adalah 'Wenn ich es gewusst hätte, hätte ich geholfen.' — Konjunktiv II masa lalu dibentuk dengan 'hätte/wäre + Partizip II', bukan 'würde'."
   },
   "de-b2-u2-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konjunktiv II Lampau (hätte / wäre + Partizip I…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konjunktiv II Lampau (hätte / wäre + Partizip II): Evaluasi & Penyesalan",
     "subtitle": "Kosakata imigrasi Jerman (Aufenthaltstitel, Blaue Karte EU), pajak, dan hak pekerja. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjunktiv II Lampau (hätte / wäre + Partizip II): Evaluasi & Penyesalan sebelum latihan.",
     "items": [
       {
@@ -429,7 +429,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Der gestern veröffentlichende Bericht liegt vor.'; bentuk baku Jerman adalah 'Der gestern veröffentlichte Bericht liegt vor.' — Laporan 'diterbitkan' (pasif & sudah selesai kemarin), sehingga wajib memakai Partizip II ('veröffentlichte')."
   },
   "de-b2-u3-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Partizip I & Partizip II sebagai Kata Sifat (Pa…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Partizip I & Partizip II sebagai Kata Sifat (Partizipialattribute)",
     "subtitle": "Kosakata tim teknik, inovasi industri (Industrie 4.0), dan pengelolaan proyek di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Partizip I & Partizip II sebagai Kata Sifat (Partizipialattribute) sebelum latihan.",
     "items": [
       {
@@ -612,7 +612,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Das Gebäude ist letztes Jahr von einem Architekten gebaut.'; bentuk baku Jerman adalah 'Das Gebäude wurde letztes Jahr von einem Architekten gebaut.' — Adanya waktu lampau spesifik dan pelaku ('von einem Architekten') menekankan proses → wajib 'wurde gebaut'."
   },
   "de-b2-u4-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Zustandspassiv vs. Vorgangspassiv (ist geöffnet…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Zustandspassiv vs. Vorgangspassiv (ist geöffnet vs. wird geöffnet)",
     "subtitle": "Kosakata menyusun penawaran bisnis, negosiasi kontrak, dan menangani keluhan klien. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Zustandspassiv vs. Vorgangspassiv (ist geöffnet vs. wird geöffnet) sebelum latihan.",
     "items": [
       {
@@ -795,7 +795,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Das Problem lässt man leicht lösen.'; bentuk baku Jerman adalah 'Das Problem lässt sich leicht lösen.' — Konstruksi alternatif pasif memakai kata kerja refleksif 'sich lassen' + subjek benda ('Das Problem lässt sich...')."
   },
   "de-b2-u5-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Alternatif Pasif (Passiversatzformen: sich lass…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Alternatif Pasif (Passiversatzformen: sich lassen, -bar, sein + zu)",
     "subtitle": "Kosakata penilaian kinerja tahunan (Mitarbeitergespräch), umpan balik konstruktif, dan manajemen tim. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Alternatif Pasif (Passiversatzformen: sich lassen, -bar, sein + zu) sebelum latihan.",
     "items": [
       {
@@ -978,7 +978,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Er soll das Projekt allein geleitet haben (berarti: dia wajib memimpin).'; bentuk baku Jerman adalah 'Er soll das Projekt allein geleitet haben (berarti: kabarnya dia memimpin proyek itu sendiri).' — 'sollen + Infinitiv Perfekt' menyatakan informasi dari pihak lain (hearsay), bukan kewajiban."
   },
   "de-b2-u6-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Penggunaan Subjektif Modalverben (muss, dürfte,…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Penggunaan Subjektif Modalverben (muss, dürfte, könnte, soll, will)",
     "subtitle": "Kolokasi verba-nomina resmi tingkat B2 yang sering diuji dalam Goethe B2 & dunia kerja. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Penggunaan Subjektif Modalverben (muss, dürfte, könnte, soll, will) sebelum latihan.",
     "items": [
       {
@@ -1161,7 +1161,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich schicke dir die Folien, um du sie lesen kannst.'; bentuk baku Jerman adalah 'Ich schicke dir die Folien, damit du sie lesen kannst.' — Karena subjek berubah dari 'ich' menjadi 'du', tidak boleh memakai 'um...zu'; wajib memakai 'damit'."
   },
   "de-b2-u7-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konektor Kausal, Konsekutif & Final (deshalb, s…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konektor Kausal, Konsekutif & Final (deshalb, sodass, damit, infolgedessen)",
     "subtitle": "Idiom khas Jerman yang sering muncul dalam rapat bisnis, berita, dan percakapan profesional. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konektor Kausal, Konsekutif & Final (deshalb, sodass, damit, infolgedessen) sebelum latihan.",
     "items": [
       {
@@ -1344,7 +1344,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich muss heute einen Antrag machen.'; bentuk baku Jerman adalah 'Ich muss heute einen Antrag stellen.' — Kolokasi baku untuk mengajukan permohonan resmi adalah 'einen Antrag stellen'."
   },
   "de-b2-u8-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Funktionsverbgefüge (Kolokasi Verba-Nomina Resm…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Funktionsverbgefüge (Kolokasi Verba-Nomina Resmi: eine Entscheidung treffen)",
     "subtitle": "Kosakata bacaan populer tentang energi terbarukan (Energiewende), iklim, dan riset Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Funktionsverbgefüge (Kolokasi Verba-Nomina Resmi: eine Entscheidung treffen) sebelum latihan.",
     "items": [
       {
@@ -1527,7 +1527,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Je mehr ich lerne, desto ich verstehe mehr.'; bentuk baku Jerman adalah 'Je mehr ich lerne, desto mehr verstehe ich.' — Setelah 'desto', bentuk Komparativ ('mehr') harus langsung diikuti kata kerja terkonjugasi ('verstehe ich')."
   },
   "de-b2-u9-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Kalimat Proporsional & Perbandingan: je ... des…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Kalimat Proporsional & Perbandingan: je ... desto / umso",
     "subtitle": "Kosakata artikel berita ekonomi, pasar tenaga kerja, dan sistem pendidikan Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kalimat Proporsional & Perbandingan: je ... desto / umso sebelum latihan.",
     "items": [
       {
@@ -1649,7 +1649,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Je mehr ich lerne, desto ich verstehe mehr.'; bentuk baku Jerman adalah 'Je mehr ich lerne, desto mehr verstehe ich.' — Setelah 'desto', bentuk Komparativ ('mehr') harus langsung diikuti kata kerja terkonjugasi ('verstehe ich')."
   },
   "de-b2-u10-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Transisi & Argumen Goethe Schreiben/Sprech…",
+    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Transisi & Argumen Goethe Schreiben/Sprechen",
     "subtitle": "Verba pelaporan dan frasa penghubung terstruktur untuk esai forum dan diskusi Goethe B2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Klausa Pengandaian Tanpa wenn & als ob (Irreale Vergleiche) sebelum latihan.",
     "items": [
       {
@@ -1710,7 +1710,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Sollten Sie haben Fragen, schreiben Sie mir.'; bentuk baku Jerman adalah 'Sollten Sie Fragen haben, schreiben Sie mir.' — Pada inversi kondisional tanpa 'wenn', 'Sollten' di Posisi 1 dan Infinitiv 'haben' tetap di ujung klausa syarat."
   },
   "de-b2-u10-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Klausa Pengandaian Tanpa wenn & als ob (Irreale…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Klausa Pengandaian Tanpa wenn & als ob (Irreale Vergleiche)",
     "subtitle": "Verba pelaporan dan frasa penghubung terstruktur untuk esai forum dan diskusi Goethe B2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Klausa Pengandaian Tanpa wenn & als ob (Irreale Vergleiche) sebelum latihan.",
     "items": [
       {
@@ -1771,7 +1771,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Sollten Sie haben Fragen, schreiben Sie mir.'; bentuk baku Jerman adalah 'Sollten Sie Fragen haben, schreiben Sie mir.' — Pada inversi kondisional tanpa 'wenn', 'Sollten' di Posisi 1 dan Infinitiv 'haben' tetap di ujung klausa syarat."
   },
   "de-b2-u10-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe B2: Transisi & Argumen Goethe Schreiben/Sprech…",
+    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe B2: Transisi & Argumen Goethe Schreiben/Sprechen",
     "subtitle": "Verba pelaporan dan frasa penghubung terstruktur untuk esai forum dan diskusi Goethe B2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Klausa Pengandaian Tanpa wenn & als ob (Irreale Vergleiche) sebelum latihan.",
     "items": [
       {
@@ -1893,7 +1893,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Der Autor schreibt, dass die Methode ist effektiv.'; bentuk baku Jerman adalah 'Der Autor schreibt, die Methode sei effektiv.' — Dalam pelaporan akademik C1, gunakan Konjunktiv I ('sei') untuk menjaga jarak objektif dari klaim penulis."
   },
   "de-c1-u1-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konjunktiv I: Kalimat Tidak Langsung & Pelapora…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konjunktiv I: Kalimat Tidak Langsung & Pelaporan Ilmiah/Jurnalistik",
     "subtitle": "Kosakata tingkat lanjut untuk mendiskusikan etika AI, demokrasi, dan dilema kebijakan publik. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjunktiv I: Kalimat Tidak Langsung & Pelaporan Ilmiah/Jurnalistik sebelum latihan.",
     "items": [
       {
@@ -2076,7 +2076,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Die entwickelte von dem Team Software läuft stabil.'; bentuk baku Jerman adalah 'Die von dem Team entwickelte Software läuft stabil.' — Seluruh keterangan ('von dem Team') wajib berada DI DEPAN partisip ('entwickelte'), tepat di antara artikel dan kata benda."
   },
   "de-c1-u2-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Erweiterte Partizipialattribute (Atribut Partis…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Erweiterte Partizipialattribute (Atribut Partisip Diperluas)",
     "subtitle": "Kosakata ekspresif menggambarkan motivasi, bias kognitif, resiliensi, dan perilaku manusia. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Erweiterte Partizipialattribute (Atribut Partisip Diperluas) sebelum latihan.",
     "items": [
       {
@@ -2259,7 +2259,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Die zu angehende Aufgabe ist dringend.'; bentuk baku Jerman adalah 'Die anzugehende Aufgabe ist dringend.' — Pada kata kerja terpisah ('angehen'), 'zu' tetap disisipkan di tengah: 'anzugehende'."
   },
   "de-c1-u3-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Gerundiv (zu + Partizip I): Kewajiban & Kemungk…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Gerundiv (zu + Partizip I): Kewajiban & Kemungkinan dalam Frasa Nomina",
     "subtitle": "Kosakata manajerial senior untuk analisis pasar, efisiensi operasional, dan tata kelola perusahaan. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Gerundiv (zu + Partizip I): Kewajiban & Kemungkinan dalam Frasa Nomina sebelum latihan.",
     "items": [
       {
@@ -2442,7 +2442,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Aufgrund dem Mangel an Zeit wurde der Termin verschoben.'; bentuk baku Jerman adalah 'Aufgrund des Mangels an Zeit wurde der Termin verschoben.' — 'aufgrund' dalam bahasa tulis baku menuntut kasus Genitiv ('des Mangels')."
   },
   "de-c1-u4-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Preposisi Akademik Genitiv & Dativ Lanjutan (au…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Preposisi Akademik Genitiv & Dativ Lanjutan (aufgrund, anhand, angesichts, mittels)",
     "subtitle": "Kosakata berwibawa untuk Motivationsschreiben DAAD, proposal tesis, dan kolokium akademik. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Preposisi Akademik Genitiv & Dativ Lanjutan (aufgrund, anhand, angesichts, mittels) sebelum latihan.",
     "items": [
       {
@@ -2625,7 +2625,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Man verbessert sein Deutsch, indem man liest täglich.'; bentuk baku Jerman adalah 'Man verbessert sein Deutsch, indem man täglich liest.' — 'indem' membentuk Nebensatz sehingga kata kerja terkonjugasi 'liest' wajib di posisi paling akhir."
   },
   "de-c1-u5-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konektor Diskursus Tingkat Lanjut (indem, insof…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konektor Diskursus Tingkat Lanjut (indem, insofern als, wenngleich, zumal)",
     "subtitle": "Kata kerja presisi tinggi yang dipakai akademisi, jurnalis, dan konsultan berbahasa Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konektor Diskursus Tingkat Lanjut (indem, insofern als, wenngleich, zumal) sebelum latihan.",
     "items": [
       {
@@ -2808,7 +2808,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Bis morgen werde ich den Bericht geschrieben.'; bentuk baku Jerman adalah 'Bis morgen werde ich den Bericht geschrieben haben.' — Futur II wajib ditutup oleh kata bantu Infinitiv 'haben' atau 'sein' setelah Partizip II."
   },
   "de-c1-u6-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Futur II: Dugaan Masa Lalu & Penyelesaian di Ma…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Futur II: Dugaan Masa Lalu & Penyelesaian di Masa Depan",
     "subtitle": "Idiom berkelas tinggi dari kolom opini Süddeutsche Zeitung, Zeit, dan rapat direksi. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Futur II: Dugaan Masa Lalu & Penyelesaian di Masa Depan sebelum latihan.",
     "items": [
       {
@@ -2991,7 +2991,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Dass er rechtzeitig kommt, es ist sehr wichtig.'; bentuk baku Jerman adalah 'Dass er rechtzeitig kommt, ist sehr wichtig.' — Ketika klausa subjek 'Dass...' sudah mengisi Posisi 1, korrelat 'es' harus dihapus dan langsung diikuti kata kerja 'ist'."
   },
   "de-c1-u7-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Klausa Subjek & Objek (Subjekt-/Objektsätze & K…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Klausa Subjek & Objek (Subjekt-/Objektsätze & Korrelat 'es' / 'darauf')",
     "subtitle": "Pasangan kata baku jurnal ilmiah Jerman (Wissenschaftssprache) untuk esai Goethe C1. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Klausa Subjek & Objek (Subjekt-/Objektsätze & Korrelat 'es' / 'darauf') sebelum latihan.",
     "items": [
       {
@@ -3174,7 +3174,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Der Arbeitsbedingungen-Vertrag (tidak alami)'; bentuk baku Jerman adalah 'Der Arbeitsvertrag / die Arbeitsbedingungen' — Bahasa Jerman menggabungkan kata benda langsung menjadi satu kata utuh; gender selalu mengikuti kata paling akhir."
   },
   "de-c1-u8-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Wortbildung: Pembentukan Kata Majemuk & Sufiks…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Wortbildung — Kata Majemuk & Sufiks Akademik (-ung, -keit, -fähig)",
     "subtitle": "Kosakata metodologi penelitian, validitas sampel, dan evaluasi argumen pada Goethe C1 & TestDaF. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Wortbildung: Pembentukan Kata Majemuk & Sufiks Akademik (-ung, -keit, -fähig, -los) sebelum latihan.",
     "items": [
       {
@@ -3357,7 +3357,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ihre Idee ist komplett falsch.'; bentuk baku Jerman adalah 'Ihr Ansatz ist in dieser Form leider kaum umsetzbar.' — Hedging profesional ('in dieser Form', 'kaum umsetzbar') mengkritik gagasan secara objektif tanpa menyerang pribadi."
   },
   "de-c1-u9-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Negasi Bertingkat, Litotes & Hedging Akademik (…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Negasi Bertingkat, Litotes & Hedging Akademik (keineswegs, kaum, durchaus)",
     "subtitle": "Kosakata esai budaya, sejarah Eropa, arsitektur, dan sastra pada soal bacaan Goethe C1. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Negasi Bertingkat, Litotes & Hedging Akademik (keineswegs, kaum, durchaus) sebelum latihan.",
     "items": [
       {
@@ -3540,7 +3540,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich fahre nach Berlin mit dem Zug morgen wegen der Arbeit.'; bentuk baku Jerman adalah 'Ich fahre morgen wegen der Arbeit mit dem Zug nach Berlin.' — Urutan alami Te-Ka-Mo-Lo menempatkan Temporal ('morgen') → Kausal ('wegen der Arbeit') → Modal ('mit dem Zug') → Lokal ('nach Berlin')."
   },
   "de-c1-u10-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Urutan Kalimat Lanjut: Tekamolo & Fokus Informa…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Urutan Kalimat Lanjut: Tekamolo & Fokus Informasi (Thema–Rhema)",
     "subtitle": "Kosakata tingkat C1 untuk wacana ekonomi Eropa, keberlanjutan industri, dan kebijakan publik. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Urutan Kalimat Lanjut: Tekamolo & Fokus Informasi (Thema–Rhema) sebelum latihan.",
     "items": [
       {
@@ -3723,7 +3723,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Er hat als alle anderen Bewerber aus der ganzen Region besser abgeschnitten.'; bentuk baku Jerman adalah 'Er hat besser abgeschnitten als alle anderen Bewerber aus der ganzen Region.' — Memindahkan frasa perbandingan panjang ke Nachfeld ('als alle anderen...') membuat kalimat jauh lebih jernih dan idiomatis."
   },
   "de-c2-u1-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Ausklammerung & Nachfeld: Ritme Kalimat Komplek…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Ausklammerung & Nachfeld: Ritme Kalimat Kompleks Gaya Editorial",
     "subtitle": "Kosakata presisi tinggi untuk menangkap sindiran halus, understatement, dan ketajaman sosial C2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Ausklammerung & Nachfeld: Ritme Kalimat Kompleks Gaya Editorial sebelum latihan.",
     "items": [
       {
@@ -3906,7 +3906,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Es ist dahingestellt, ob das stimmt (kurang idiomatis).'; bentuk baku Jerman adalah 'Es sei dahingestellt, ob das zutrifft.' — Ungkapan akademik baku 'Es sei dahingestellt' selalu menggunakan Konjunktiv I 'sei'."
   },
   "de-c2-u2-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konjunktiv I & II Lanjut dalam Diskursus Kritis…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konjunktiv I & II Lanjut dalam Diskursus Kritis & Referat (sei/würde/hätte)",
     "subtitle": "Kosakata literer setara esais Jerman untuk membahas makna hidup, seni, dan perubahan zaman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjunktiv I & II Lanjut dalam Diskursus Kritis & Referat (sei/würde/hätte) sebelum latihan.",
     "items": [
       {
@@ -4089,7 +4089,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Wie gut die Idee auch ist, aber sie kostet zu viel.'; bentuk baku Jerman adalah 'So gut die Idee auch sein mag, sie ist kaum finanzierbar.' — Setelah klausa konsesif 'So ... auch' / 'Wie ... auch', jangan menambahkan 'aber' yang berlebihan di klausa utama."
   },
   "de-c2-u3-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Klausa Konsesif & Kondisional Emfatik (wie ...…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Klausa Konsesif & Kondisional Emfatik (wie ... auch immer, mag ... noch so, sofern)",
     "subtitle": "Kosakata tingkat C-Suite (Vorstand), komunikasi krisis, dan diplomasi pemangku kepentingan. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Klausa Konsesif & Kondisional Emfatik (wie ... auch immer, mag ... noch so, gesetzt den Fall) sebelum latihan.",
     "items": [
       {
@@ -4272,7 +4272,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Der Plan trägt die Risiken Rechnung.'; bentuk baku Jerman adalah 'Der Plan trägt den Risiken Rechnung.' — 'Rechnung tragen' selalu menuntut kasus Dativ ('den Risiken', bukan Akkusativ 'die Risiken')."
   },
   "de-c2-u4-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Funktionsverbgefüge & Idiomatik Tingkat Tinggi…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Funktionsverbgefüge & Idiomatik Tingkat Tinggi (in Abrede stellen, Rechnung tragen)",
     "subtitle": "Kosakata hukum bisnis, kekayaan intelektual, dan perjanjian formal berbahasa Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Funktionsverbgefüge & Idiomatik Tingkat Tinggi (in Abrede stellen, Rechnung tragen) sebelum latihan.",
     "items": [
       {
@@ -4455,7 +4455,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Abgesehen von den Kosten, aber das Konzept überzeugt.'; bentuk baku Jerman adalah 'Abgesehen von den Kosten überzeugt das Konzept vollends.' — Setelah frasa partisip di awal kalimat, langsung lanjutkan dengan kata kerja Posisi 2 tanpa 'aber'."
   },
   "de-c2-u5-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Klausa Partisip Lepas & Konstruksi Absolut (Par…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Klausa Partisip Lepas & Konstruksi Absolut (Partizipialkonstruktionen)",
     "subtitle": "Idiom tajam bernuansa tinggi yang dipakai pimpinan, diplomat, dan komentator politik Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Klausa Partisip Lepas & Konstruksi Absolut (Partizipialkonstruktionen) sebelum latihan.",
     "items": [
       {
@@ -4638,7 +4638,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Das ist sowieso immerhin besser (tumpang tindih partikel).'; bentuk baku Jerman adalah 'Immerhin ist dieser Ansatz deutlich transparenter als der bisherige.' — Pilih satu partikel nuansa yang tepat sasaran sesuai niat pragmatik ('immerhin' = setidaknya ada kemajuan)."
   },
   "de-c2-u6-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Nuansa Modalpartikeln & Abtönungspartikeln Lanj…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Nuansa Modalpartikeln & Abtönungspartikeln Lanjutan (immerhin, ohnehin, schließlich)",
     "subtitle": "Verba berprefiks halus (durch-, über-, um-, unter-) dengan perbedaan makna konkret vs. kiasan. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Nuansa Modalpartikeln & Abtönungspartikeln Lanjutan (immerhin, ohnehin, schließlich, wohl kaum) sebelum latihan.",
     "items": [
       {
@@ -4821,7 +4821,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Er hat die Vorschrift umgegangen.'; bentuk baku Jerman adalah 'Er hat die Vorschrift umgangen.' — 'umgehen' bermakna 'menghindari aturan' adalah untrennbar (tekanan di '-gehen'), sehingga Partizip II-nya tanpa '-ge-': 'umgangen'."
   },
   "de-c2-u7-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Verba Berprefiks Tak Terpisah vs. Terpisah Berm…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Verba Berprefiks Terpisah vs. Tak Terpisah Bermakna Ganda (übersetzen, umgehen)",
     "subtitle": "Pasangan kata berwibawa untuk pidato utama, publikasi akademik, dan tulisan editorial C2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Verba Berprefiks Tak Terpisah vs. Terpisah Bermakna Ganda (übersetzen, umgehen, durchbrechen) sebelum latihan.",
     "items": [
       {
@@ -5004,7 +5004,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Er spricht sehr gut Englisch, geschweige denn Deutsch.'; bentuk baku Jerman adalah 'Er spricht kaum Englisch, geschweige denn Deutsch.' — 'geschweige denn' (apalagi) hanya boleh mengikuti konteks negatif atau sangat terbatas ('nicht / kaum / selten')."
   },
   "de-c2-u8-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Klausa Korrelatif & Pembatas Ruang Lingkup (inw…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Klausa Korrelatif & Pembatas Ruang Lingkup (inwiefern, inwieweit, geschweige denn)",
     "subtitle": "Kosakata puncak Goethe C2 (GDS) untuk membedah struktur argumen, kritik literatur, dan teori. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Klausa Korrelatif & Pembatas Ruang Lingkup (inwiefern, inwieweit, ungeachtet dessen) sebelum latihan.",
     "items": [
       {
@@ -5187,7 +5187,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich bin mir das Risiko bewusst.'; bentuk baku Jerman adalah 'Ich bin mir des Risikos bewusst.' — 'sich (Dat) + [Genitiv] + bewusst sein' menuntut kasus Genitiv ('des Risikos')."
   },
   "de-c2-u9-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Rekcja Adjektiva & Nomina Tingkat Lanjut (sich…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Rekcja Adjektiva & Nomina Tingkat Lanjut (sich bewusst sein + Genitiv, imstande)",
     "subtitle": "Kata sifat dan kata kerja bernilai tinggi untuk soal nuansa makna tersulit pada Goethe C2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Rekcja Adjektiva & Nomina Tingkat Lanjut (sich bewusst sein + Gen, imstande sein + zu) sebelum latihan.",
     "items": [
       {
@@ -5370,7 +5370,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Die Studie ist mega wichtig für die ganze Wissenschaft.'; bentuk baku Jerman adalah 'Die Studie besitzt für die gesamte Fachwelt richtungsweisende Bedeutung.' — Menyelaraskan diksi ('mega wichtig' = kolokial → 'richtungsweisende Bedeutung' = Bildungssprache) adalah kunci C2."
   },
   "de-c2-u10-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Register Stilistik, Retorika Pidato & Kohesi Te…",
+    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Register Stilistik, Retorika Pidato & Kohesi Teks C2 (Bildungssprache)",
     "subtitle": "Kosakata riset interdisipliner tentang kecerdasan buatan, neurosains, bioetika, dan komputasi C2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Register Stilistik, Retorika Pidato & Kohesi Teks C2 (Bildungssprache) sebelum latihan.",
     "items": [
       {
