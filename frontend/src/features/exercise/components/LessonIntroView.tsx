@@ -1,9 +1,12 @@
-import { useEffect, useRef, useState, type FC } from 'react'
+import { useEffect, useRef, useState, type FC, type TouchEvent } from 'react'
 import { Link } from 'react-router-dom'
+import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  CaretLeft,
+  CaretRight,
   CheckCircle,
   Lightbulb,
   SpeakerHigh,
@@ -71,6 +74,10 @@ export const LessonIntroView: FC<LessonIntroViewProps> = ({
   const [activeSlide, setActiveSlide] = useState<IntroSlideId>(
     deck.items.length > 0 ? 'vocab' : 'grammar'
   )
+  const [guideStep, setGuideStep] = useState(0)
+  const [guideDirection, setGuideDirection] = useState(1)
+  const [guideDismissed, setGuideDismissed] = useState(false)
+  const guideTouchStartXRef = useRef<number | null>(null)
   const manualInteractedRef = useRef(false)
   const speechLocale = useActiveSpeechLocale()
 
@@ -131,43 +138,192 @@ export const LessonIntroView: FC<LessonIntroViewProps> = ({
     }
 
     const guide = deck.zeroBeginnerGuide
+    const totalSteps = guide.cards.length
+    const safeStep = Math.min(Math.max(guideStep, 0), totalSteps - 1)
+    const activeCard = guide.cards[safeStep]
+    const isFirstStep = safeStep === 0
+    const isLastStep = safeStep === totalSteps - 1
+
+    const goToStep = (nextIdx: number) => {
+      const clamped = Math.min(Math.max(nextIdx, 0), totalSteps - 1)
+      if (clamped === safeStep) return
+      triggerHaptic('tap')
+      setGuideDirection(clamped > safeStep ? 1 : -1)
+      setGuideStep(clamped)
+    }
+
+    const handleDismissGuide = () => {
+      triggerHaptic('tap')
+      setGuideDismissed(true)
+    }
+
+    const handleReopenGuide = () => {
+      triggerHaptic('tap')
+      setGuideStep(0)
+      setGuideDirection(1)
+      setGuideDismissed(false)
+    }
+
+    const handleTouchStart = (e: TouchEvent<HTMLElement>) => {
+      guideTouchStartXRef.current = e.touches[0]?.clientX ?? null
+    }
+
+    const handleTouchEnd = (e: TouchEvent<HTMLElement>) => {
+      const startX = guideTouchStartXRef.current
+      guideTouchStartXRef.current = null
+      if (startX === null) return
+      const endX = e.changedTouches[0]?.clientX ?? startX
+      const deltaX = endX - startX
+      if (deltaX <= -44 && !isLastStep) {
+        goToStep(safeStep + 1)
+      } else if (deltaX >= 44 && !isFirstStep) {
+        goToStep(safeStep - 1)
+      }
+    }
+
+    if (guideDismissed) {
+      return (
+        <div className="flex items-center justify-between gap-3 rounded-2xl bg-white/80 border border-slate-200/80 px-4 py-2.5">
+          <div className="flex items-center gap-2 min-w-0">
+            <CheckCircle weight="fill" className="w-4 h-4 text-emerald-500 shrink-0" />
+            <span className="text-xs font-bold text-slate-600 truncate">
+              {guide.title}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={handleReopenGuide}
+            className="text-xs font-brand font-black text-blue-600 hover:text-blue-700 shrink-0 cursor-pointer transition-colors"
+          >
+            Lihat lagi
+          </button>
+        </div>
+      )
+    }
+
     return (
       <section
         aria-label={guide.title}
-        className="bg-gradient-to-br from-emerald-50/90 via-white to-sky-50/70 rounded-3xl border-2 border-emerald-200/90 p-4 sm:p-5 shadow-xs space-y-3"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        className="bg-white rounded-3xl border border-slate-200/90 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.12)] overflow-hidden"
       >
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 border border-emerald-200 text-[10px] font-brand font-black uppercase tracking-wider text-emerald-800">
-            <Sparkle weight="fill" className="w-3 h-3" />
-            Mulai dari 0
-          </span>
-          <h2 className="text-sm sm:text-base font-brand font-black text-slate-900">
-            {guide.title}
-          </h2>
+        {/* Top stepper bar */}
+        <div className="flex items-center justify-between gap-3 px-5 pt-4 pb-3 border-b border-slate-100">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-50 text-blue-600 shrink-0">
+              <Sparkle weight="fill" className="w-3.5 h-3.5" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-[10px] font-brand font-black uppercase tracking-wider text-blue-600 leading-none">
+                Mulai dari 0 · Langkah {safeStep + 1} dari {totalSteps}
+              </p>
+              <h2 className="text-xs sm:text-sm font-brand font-extrabold text-slate-800 truncate mt-0.5">
+                {guide.title}
+              </h2>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleDismissGuide}
+            className="text-xs font-bold text-slate-400 hover:text-slate-700 px-2 py-1 rounded-lg hover:bg-slate-100/80 transition-colors shrink-0 cursor-pointer"
+          >
+            Lewati
+          </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {guide.cards.map((card, idx) => (
-            <div
-              key={`${card.badge}-${idx}`}
-              className="bg-white rounded-2xl border border-emerald-200/80 p-3.5 shadow-[0_2px_0_0_rgba(16,185,129,0.08)] flex flex-col justify-between gap-2.5"
+        {/* Single focused slide body */}
+        <div className="px-5 py-4 sm:px-6 sm:py-5 min-h-[152px] flex flex-col justify-center">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={`${activeCard.badge}-${safeStep}`}
+              initial={{ opacity: 0, x: guideDirection * 18 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: guideDirection * -18 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
+              className="space-y-3"
             >
               <div className="space-y-1.5">
-                <span className="inline-block px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[10px] font-brand font-black uppercase tracking-wide text-emerald-700">
-                  {card.badge}
+                <span className="inline-block text-[11px] font-brand font-black uppercase tracking-wider text-emerald-600">
+                  {activeCard.badge}
                 </span>
-                <h3 className="text-xs sm:text-sm font-brand font-black text-slate-900 leading-snug">
-                  {card.heading}
+                <h3 className="text-base sm:text-lg font-brand font-black text-slate-900 leading-snug">
+                  {activeCard.heading}
                 </h3>
-                <p className="text-[11px] sm:text-xs font-medium text-slate-600 leading-relaxed">
-                  {card.description}
+                <p className="text-xs sm:text-sm font-medium text-slate-600 leading-relaxed max-w-2xl">
+                  {activeCard.description}
                 </p>
               </div>
-              <p className="rounded-xl bg-slate-50 border border-slate-200/90 px-2.5 py-1.5 text-[11px] font-bold text-slate-800 leading-snug break-words">
-                {card.example}
-              </p>
-            </div>
-          ))}
+
+              <div className="inline-flex flex-wrap items-center gap-2 rounded-2xl bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-800">
+                <span className="text-[10px] font-brand font-black uppercase tracking-wider text-slate-400">
+                  Contoh
+                </span>
+                <span className="text-slate-900 break-words">{activeCard.example}</span>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* Bottom stepper controls & progress dots */}
+        <div className="flex items-center justify-between gap-3 px-5 py-3 bg-slate-50/70 border-t border-slate-100">
+          <div className="flex items-center gap-1.5" role="tablist" aria-label="Langkah panduan pemula">
+            {guide.cards.map((card, idx) => {
+              const isActive = idx === safeStep
+              const isCompleted = idx < safeStep
+              return (
+                <button
+                  key={`dot-${card.badge}-${idx}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={`Langkah ${idx + 1}: ${card.heading}`}
+                  onClick={() => goToStep(idx)}
+                  className={`h-2 rounded-full transition-all cursor-pointer ${
+                    isActive
+                      ? 'w-7 bg-blue-600'
+                      : isCompleted
+                        ? 'w-2.5 bg-blue-300 hover:bg-blue-400'
+                        : 'w-2.5 bg-slate-200 hover:bg-slate-300'
+                  }`}
+                />
+              )
+            })}
+          </div>
+
+          <div className="flex items-center gap-2">
+            {!isFirstStep && (
+              <button
+                type="button"
+                onClick={() => goToStep(safeStep - 1)}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-brand font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-200/70 transition-colors cursor-pointer"
+              >
+                <CaretLeft weight="bold" className="w-3.5 h-3.5" />
+                Kembali
+              </button>
+            )}
+
+            {isLastStep ? (
+              <button
+                type="button"
+                onClick={handleDismissGuide}
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-brand font-black shadow-xs transition-colors cursor-pointer"
+              >
+                <CheckCircle weight="fill" className="w-4 h-4" />
+                Paham, Lanjut!
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => goToStep(safeStep + 1)}
+                className="inline-flex items-center gap-1 px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-brand font-black shadow-xs transition-colors cursor-pointer"
+              >
+                Lanjut
+                <CaretRight weight="bold" className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
         </div>
       </section>
     )
@@ -247,36 +403,32 @@ export const LessonIntroView: FC<LessonIntroViewProps> = ({
 
         <main className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 sm:py-7">
           <div className="max-w-3xl mx-auto space-y-5 pb-6">
-            {/* Compact Batch Header */}
-            <div className="bg-white rounded-3xl border-2 border-blue-200/90 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center gap-4">
+            {/* Clean Editorial Batch Header (No heavy outer box) */}
+            <header className="flex items-center gap-3.5 sm:gap-4 px-1 pt-0.5">
               <KodiCharacter
                 emotion="studying"
-                size={68}
+                size={56}
                 interactive={false}
-                className="shrink-0 mx-auto sm:mx-0"
+                className="shrink-0"
               />
-              <div className="space-y-1.5 min-w-0 text-center sm:text-left">
-                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[10px] font-brand font-black uppercase tracking-wider text-blue-700">
-                    <Sparkle weight="fill" className="w-3 h-3" />
-                    Tahap Materi {batch.batchNumber}/{batch.totalBatches}
-                  </span>
-                  <span className="text-[11px] font-bold text-slate-500 truncate">
-                    {lessonTitle}
-                  </span>
-                </div>
-                <h1 className="text-lg sm:text-xl font-brand font-black text-slate-900 leading-snug">
+              <div className="space-y-0.5 min-w-0">
+                <p className="text-[11px] font-brand font-extrabold text-blue-600 truncate">
+                  Tahap Materi {batch.batchNumber}/{batch.totalBatches}
+                  <span className="text-slate-300 mx-1.5">·</span>
+                  <span className="text-slate-500 font-bold">{lessonTitle}</span>
+                </p>
+                <h1 className="text-lg sm:text-xl font-brand font-black text-slate-900 leading-tight">
                   {batch.batchNumber === 1
                     ? 'Kenali Dulu Sebelum Latihan'
                     : 'Materi Baru Untuk Soal Berikutnya'}
                 </h1>
-                <p className="text-xs sm:text-sm font-medium text-slate-600 leading-relaxed">
+                <p className="text-xs sm:text-sm font-medium text-slate-500 leading-snug">
                   {displayedItems.length > 0
-                    ? 'Dengarkan pelafalannya (Normal atau 0.6x) lalu langsung praktik pada beberapa soal berikutnya.'
+                    ? 'Dengarkan pelafalannya (Normal atau 0.6×) lalu langsung praktik.'
                     : 'Pahami pola kalimat kunci berikut sebelum langsung mengerjakan soal latihan.'}
                 </p>
               </div>
-            </div>
+            </header>
 
             {/* Zero-Beginner Opening Guide (Batch 1 Only) */}
             {renderZeroBeginnerGuide()}
