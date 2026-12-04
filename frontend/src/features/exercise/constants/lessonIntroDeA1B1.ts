@@ -1926,6 +1926,1104 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     },
     "contrastiveTip": "Hindari 'Ich habe gestern nach Berlin gefahren.'; bentuk baku Jerman adalah 'Ich bin gestern nach Berlin gefahren.' — 'fahren' menyatakan perpindahan dari A ke B, sehingga kata bantu masa lalunya wajib 'sein' ('bin gefahren')."
   },
+  "de-a1-u11-kosakata": {
+    "headline": "Kosakata: Angka, Usia & Nomor Telepon",
+    "subtitle": "Kuasai angka 0–1.000, cara membaca nomor telepon, kode pos, dan menyebutkan umur dalam bahasa Jerman.",
+    "items": [
+      {
+        "symbol": "eins / zwei / drei",
+        "reading": "/aɪ̯ns / tsvaɪ̯ / dʁaɪ̯/",
+        "meaning": "Satu / dua / tiga",
+        "mnemonic": "Ingat: 'ei' dibaca 'ai' (ains, tsvai, drai). 'eins' dipakai saat berhitung sendirian.",
+        "speakText": "eins"
+      },
+      {
+        "symbol": "einundzwanzig (21)",
+        "reading": "/ˈaɪ̯nʊntˌtsvantsɪç/",
+        "meaning": "Dua puluh satu",
+        "mnemonic": "Di Jerman angka 21–99 dibalik dari belakang: sebut satuannya dulu ('ein') + 'und' + puluhannya ('zwanzig').",
+        "speakText": "einundzwanzig"
+      },
+      {
+        "symbol": "die Telefonnummer",
+        "reading": "/diː teleˈfoːnˌnʊmɐ/",
+        "meaning": "Nomor telepon",
+        "mnemonic": "Di Jerman, nomor HP biasanya disebut per satu angka: 'null-eins-sieben...'",
+        "speakText": "die Telefonnummer"
+      },
+      {
+        "symbol": "die Postleitzahl",
+        "reading": "/diː ˈpɔstlaɪ̯tˌtsaːl/",
+        "meaning": "Kode pos",
+        "mnemonic": "Kode pos di Jerman selalu 5 angka dan wajib diisi di setiap formulir alamat.",
+        "speakText": "die Postleitzahl"
+      },
+      {
+        "symbol": "zwanzig Jahre alt",
+        "reading": "/ˈtsvantsɪç ˈjaːʁə alt/",
+        "meaning": "Berumur dua puluh tahun",
+        "mnemonic": "Gunakan 'Ich bin ... Jahre alt' untuk menyebut usia ('J' dibaca 'y').",
+        "speakText": "zwanzig Jahre alt"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-011",
+      "title": "Kata Tanya W-Fragen & Pertanyaan Ya/Tidak",
+      "formula": "[Kata Tanya W-] + [Kata Kerja di Posisi 2] + [Subjek] + ...?",
+      "formulaReading": "Wer? • Was? • Wo? • Wann? • Wie alt? • Wie viel?",
+      "explanation": "Semua kata tanya Jerman diawali huruf W (Wer, Was, Wo, Wann, Wie) dan kata kerjanya tetap di posisi ke-2. Untuk pertanyaan Ya/Tidak, taruh kata kerjanya langsung di paling depan.",
+      "examples": [
+        {
+          "jp": "Wie alt bist du?",
+          "reading": "/viː alt bɪst duː/",
+          "id": "Berapa umurmu?"
+        },
+        {
+          "jp": "Wann hast du Geburtstag?",
+          "reading": "/van hast duː ɡəˈbʊʁtstaːk/",
+          "id": "Kapan ulang tahunmu?"
+        }
+      ]
+    },
+    "contrastiveTip": "Hati-hati dengan angka puluhan Jerman: 21 dibaca 'einundzwanzig' (satu-dan-dua-puluh, dibalik dari belakang ke depan)!"
+  },
+  "de-a1-u11-pola-kalimat": {
+    "headline": "Pola Kalimat: Kata Tanya W-Fragen & Tanya Ya/Tidak",
+    "subtitle": "Pelajari pola pertanyaan Jerman yang selalu menempatkan kata kerja di posisi 1 atau posisi 2.",
+    "items": [
+      {
+        "symbol": "Wie alt...?",
+        "reading": "/viː alt/",
+        "meaning": "Berapa umur...?",
+        "mnemonic": "Pakai 'Wie alt bist du?' (akrab) atau 'Wie alt sind Sie?' (sopan).",
+        "speakText": "Wie alt...?"
+      },
+      {
+        "symbol": "Wie viel...?",
+        "reading": "/viː fiːl/",
+        "meaning": "Berapa banyak / harga...?",
+        "mnemonic": "'Wie viel kostet das?' adalah kalimat wajib saat belanja.",
+        "speakText": "Wie viel...?"
+      },
+      {
+        "symbol": "Wann...?",
+        "reading": "/van/",
+        "meaning": "Kapan...?",
+        "mnemonic": "Kata tanya waktu: 'Wann beginnt der Kurs?' (Kapan kursusnya mulai?).",
+        "speakText": "Wann...?"
+      },
+      {
+        "symbol": "Wer / Was?",
+        "reading": "/veːɐ̯ / vas/",
+        "meaning": "Siapa / Apa?",
+        "mnemonic": "'Wer' untuk menanyakan orang, 'Was' untuk menanyakan benda atau aktivitas.",
+        "speakText": "Wer"
+      },
+      {
+        "symbol": "der Geburtstag",
+        "reading": "/deːɐ̯ ɡəˈbʊʁtstaːk/",
+        "meaning": "Hari ulang tahun",
+        "mnemonic": "Sebutkan ulang tahun dengan 'Ich habe am ... Geburtstag.'",
+        "speakText": "der Geburtstag"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-011",
+      "title": "Kata Tanya W-Fragen & Pertanyaan Ya/Tidak",
+      "formula": "[Kata Tanya W-] + [Kata Kerja di Posisi 2] + [Subjek] + ...?",
+      "formulaReading": "Wer? • Was? • Wo? • Wann? • Wie alt? • Wie viel?",
+      "explanation": "Semua kata tanya Jerman diawali huruf W (Wer, Was, Wo, Wann, Wie) dan kata kerjanya tetap di posisi ke-2. Untuk pertanyaan Ya/Tidak, taruh kata kerjanya langsung di paling depan.",
+      "examples": [
+        {
+          "jp": "Wie alt bist du?",
+          "reading": "/viː alt bɪst duː/",
+          "id": "Berapa umurmu?"
+        },
+        {
+          "jp": "Wann hast du Geburtstag?",
+          "reading": "/van hast duː ɡəˈbʊʁtstaːk/",
+          "id": "Kapan ulang tahunmu?"
+        }
+      ]
+    },
+    "contrastiveTip": "Hati-hati dengan angka puluhan Jerman: 21 dibaca 'einundzwanzig' (satu-dan-dua-puluh, dibalik dari belakang ke depan)!"
+  },
+  "de-a1-u11-menyimak-bicara": {
+    "headline": "Latihan Dengar & Ucap: Bulan & Tanggal",
+    "subtitle": "Kenali nama bulan serta cara menyebut tanggal lahir dan rentang jadwal.",
+    "items": [
+      {
+        "symbol": "der Januar",
+        "reading": "/deːɐ̯ ˈjanuaːɐ̯/",
+        "meaning": "Bulan Januari",
+        "mnemonic": "Semua nama bulan memakai 'der', dan 'J' di 'Januar/Juni/Juli' dibaca 'y'.",
+        "speakText": "der Januar"
+      },
+      {
+        "symbol": "der März",
+        "reading": "/deːɐ̯ mɛʁts/",
+        "meaning": "Bulan Maret",
+        "mnemonic": "Huruf 'ä' dibaca 'e' terbuka dan 'z' dibaca 'ts' tajam ('merts').",
+        "speakText": "der März"
+      },
+      {
+        "symbol": "der Dezember",
+        "reading": "/deːɐ̯ deˈtsɛmbɐ/",
+        "meaning": "Bulan Desember",
+        "mnemonic": "Bulan ke-12; ingat 'z' dibaca 'ts' ('de-TSEM-ba').",
+        "speakText": "der Dezember"
+      },
+      {
+        "symbol": "das Datum",
+        "reading": "/das ˈdaːtʊm/",
+        "meaning": "Tanggal",
+        "mnemonic": "Tanya tanggal hari ini dengan 'Welches Datum haben wir heute?'",
+        "speakText": "das Datum"
+      },
+      {
+        "symbol": "einhundert (100)",
+        "reading": "/ˈaɪ̯nhʊndɐt/",
+        "meaning": "Seratus",
+        "mnemonic": "Untuk ratusan tinggal gabungkan angka + 'hundert': 'zweihundert' (200), 'dreihundert' (300).",
+        "speakText": "einhundert"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-011",
+      "title": "Kata Tanya W-Fragen & Pertanyaan Ya/Tidak",
+      "formula": "[Kata Tanya W-] + [Kata Kerja di Posisi 2] + [Subjek] + ...?",
+      "formulaReading": "Wer? • Was? • Wo? • Wann? • Wie alt? • Wie viel?",
+      "explanation": "Semua kata tanya Jerman diawali huruf W (Wer, Was, Wo, Wann, Wie) dan kata kerjanya tetap di posisi ke-2. Untuk pertanyaan Ya/Tidak, taruh kata kerjanya langsung di paling depan.",
+      "examples": [
+        {
+          "jp": "Wie alt bist du?",
+          "reading": "/viː alt bɪst duː/",
+          "id": "Berapa umurmu?"
+        },
+        {
+          "jp": "Wann hast du Geburtstag?",
+          "reading": "/van hast duː ɡəˈbʊʁtstaːk/",
+          "id": "Kapan ulang tahunmu?"
+        }
+      ]
+    },
+    "contrastiveTip": "Hati-hati dengan angka puluhan Jerman: 21 dibaca 'einundzwanzig' (satu-dan-dua-puluh, dibalik dari belakang ke depan)!"
+  },
+  "de-a1-u12-kosakata": {
+    "headline": "Kosakata: Keluarga Inti",
+    "subtitle": "Kenali sebutan ayah, ibu, orang tua, saudara, dan anak dalam bahasa Jerman.",
+    "items": [
+      {
+        "symbol": "die Mutter / der Vater",
+        "reading": "/diː ˈmʊtɐ / deːɐ̯ ˈfaːtɐ/",
+        "meaning": "Ibu / Ayah",
+        "mnemonic": "Di rumah sering dipanggil akrab 'Mama' dan 'Papa'. Huruf 'V' di 'Vater' dibaca 'f'.",
+        "speakText": "die Mutter"
+      },
+      {
+        "symbol": "die Eltern",
+        "reading": "/diː ˈɛltɐn/",
+        "meaning": "Orang tua (ayah & ibu)",
+        "mnemonic": "Selalu berbentuk jamak ('die Eltern') dengan kata kerja jamak ('Meine Eltern wohnen...').",
+        "speakText": "die Eltern"
+      },
+      {
+        "symbol": "der Bruder / die Schwester",
+        "reading": "/deːɐ̯ ˈbʁuːdɐ / diː ˈʃvɛstɐ/",
+        "meaning": "Saudara laki-laki / perempuan",
+        "mnemonic": "Ingat: 'sch' di 'Schwester' dibaca 'sy', dan 'w' dibaca 'v'.",
+        "speakText": "der Bruder"
+      },
+      {
+        "symbol": "die Geschwister",
+        "reading": "/diː ɡəˈʃvɪstɐ/",
+        "meaning": "Saudara kandung",
+        "mnemonic": "Dipakai saat menyebut kakak dan adik bersama-sama (bentuk jamak).",
+        "speakText": "die Geschwister"
+      },
+      {
+        "symbol": "das Kind / die Kinder",
+        "reading": "/das kɪnt / diː ˈkɪndɐ/",
+        "meaning": "Anak / Anak-anak",
+        "mnemonic": "Tunggalnya 'das Kind' (satu anak), jamaknya 'die Kinder'.",
+        "speakText": "das Kind"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-012",
+      "title": "Kata Kepemilikan (mein, dein, sein, ihr, unser, Ihr)",
+      "formula": "Untuk 'der/das': mein, dein, sein, ihr  |  Untuk 'die' / Jamak: meine, deine, seine, ihre",
+      "formulaReading": "mein Bruder (mask.) • meine Schwester (fem.) • meine Eltern (jamak)",
+      "explanation": "Akhiran '-e' ditambahkan di belakang mein/dein/sein/ihr khusus jika kata bendanya memakai 'die' (perempuan atau jamak).",
+      "examples": [
+        {
+          "jp": "Das ist mein Vater und das ist meine Mutter.",
+          "reading": "/das ɪst maɪ̯n ˈfaːtɐ ʊnt das ɪst ˈmaɪ̯nə ˈmʊtɐ/",
+          "id": "Ini ayah saya dan ini ibu saya."
+        },
+        {
+          "jp": "Meine Eltern wohnen in Surabaya.",
+          "reading": "/ˈmaɪ̯nə ˈɛltɐn ˈvoːnən ɪn suʁaˈbaja/",
+          "id": "Orang tua saya tinggal di Surabaya."
+        }
+      ]
+    },
+    "contrastiveTip": "Ingat pola simpelnya: 'der Bruder' → 'mein Bruder' (tanpa -e), 'die Schwester' → 'meine Schwester' (pakai -e)!"
+  },
+  "de-a1-u12-pola-kalimat": {
+    "headline": "Pola Kalimat: Kata Kepemilikan (mein, dein, sein, ihr)",
+    "subtitle": "Pelajari cara bilang 'milik saya, milikmu, miliknya' menyesuaikan kata sandang benda.",
+    "items": [
+      {
+        "symbol": "mein / meine",
+        "reading": "/maɪ̯n / ˈmaɪ̯nə/",
+        "meaning": "Milik saya",
+        "mnemonic": "Pakai 'mein' untuk benda 'der/das' ('mein Vater'), dan 'meine' untuk benda 'die' atau jamak ('meine Mutter').",
+        "speakText": "mein"
+      },
+      {
+        "symbol": "dein / deine",
+        "reading": "/daɪ̯n / ˈdaɪ̯nə/",
+        "meaning": "Milikmu (akrab)",
+        "mnemonic": "Sama seperti 'mein': tambahkan '-e' khusus untuk benda 'die' atau jamak.",
+        "speakText": "dein"
+      },
+      {
+        "symbol": "sein / ihr",
+        "reading": "/zaɪ̯n / iːɐ̯/",
+        "meaning": "Miliknya (lk / pr)",
+        "mnemonic": "'sein' = milik dia laki-laki; 'ihr' = milik dia perempuan (atau 'mereka').",
+        "speakText": "sein"
+      },
+      {
+        "symbol": "unser / unsere",
+        "reading": "/ˈʊnzɐ / ˈʊnzəʁə/",
+        "meaning": "Milik kami / kita",
+        "mnemonic": "'unser Haus' (das), 'unsere Familie' (die).",
+        "speakText": "unser"
+      },
+      {
+        "symbol": "Ihr / Ihre",
+        "reading": "/iːɐ̯ / ˈiːʁə/",
+        "meaning": "Milik Anda (sopan)",
+        "mnemonic": "Selalu diawali huruf kapital 'I' saat menyapa orang secara sopan.",
+        "speakText": "Ihr"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-012",
+      "title": "Kata Kepemilikan (mein, dein, sein, ihr, unser, Ihr)",
+      "formula": "Untuk 'der/das': mein, dein, sein, ihr  |  Untuk 'die' / Jamak: meine, deine, seine, ihre",
+      "formulaReading": "mein Bruder (mask.) • meine Schwester (fem.) • meine Eltern (jamak)",
+      "explanation": "Akhiran '-e' ditambahkan di belakang mein/dein/sein/ihr khusus jika kata bendanya memakai 'die' (perempuan atau jamak).",
+      "examples": [
+        {
+          "jp": "Das ist mein Vater und das ist meine Mutter.",
+          "reading": "/das ɪst maɪ̯n ˈfaːtɐ ʊnt das ɪst ˈmaɪ̯nə ˈmʊtɐ/",
+          "id": "Ini ayah saya dan ini ibu saya."
+        },
+        {
+          "jp": "Meine Eltern wohnen in Surabaya.",
+          "reading": "/ˈmaɪ̯nə ˈɛltɐn ˈvoːnən ɪn suʁaˈbaja/",
+          "id": "Orang tua saya tinggal di Surabaya."
+        }
+      ]
+    },
+    "contrastiveTip": "Ingat pola simpelnya: 'der Bruder' → 'mein Bruder' (tanpa -e), 'die Schwester' → 'meine Schwester' (pakai -e)!"
+  },
+  "de-a1-u12-menyimak-bicara": {
+    "headline": "Latihan Dengar & Ucap: Kakek-Nenek & Status",
+    "subtitle": "Kenali anggota keluarga besar serta cara menanyakan status pernikahan.",
+    "items": [
+      {
+        "symbol": "die Großeltern",
+        "reading": "/diː ˈɡʁoːsˌɛltɐn/",
+        "meaning": "Kakek dan nenek",
+        "mnemonic": "Masing-masingnya disebut 'der Großvater' (Opa) dan 'die Großmutter' (Oma).",
+        "speakText": "die Großeltern"
+      },
+      {
+        "symbol": "der Sohn / die Tochter",
+        "reading": "/deːɐ̯ zoːn / diː ˈtɔxtɐ/",
+        "meaning": "Putra / Putri",
+        "mnemonic": "Bunyi 'ch' di 'Tochter' dibaca 'kh' karena berada setelah huruf 'o'.",
+        "speakText": "der Sohn"
+      },
+      {
+        "symbol": "der Onkel / die Tante",
+        "reading": "/deːɐ̯ ˈɔŋkl̩ / diː ˈtantə/",
+        "meaning": "Paman / Bibi",
+        "mnemonic": "Dipakai untuk saudara laki-laki dan perempuan dari orang tua.",
+        "speakText": "der Onkel"
+      },
+      {
+        "symbol": "verheiratet / ledig",
+        "reading": "/fɛɐ̯ˈhaɪ̯ʁaːtət / ˈleːdɪç/",
+        "meaning": "Menikah / Lajang",
+        "mnemonic": "'verheiratet' = sudah menikah; 'ledig' = belum menikah / lajang.",
+        "speakText": "verheiratet"
+      },
+      {
+        "symbol": "der Freund / die Freundin",
+        "reading": "/deːɐ̯ fʁɔɪ̯nt / diː ˈfʁɔɪ̯ndɪn/",
+        "meaning": "Teman / Pacar",
+        "mnemonic": "Dengan 'mein Freund / meine Freundin' sering berarti pacar; 'ein Freund von mir' berarti seorang teman.",
+        "speakText": "der Freund"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-012",
+      "title": "Kata Kepemilikan (mein, dein, sein, ihr, unser, Ihr)",
+      "formula": "Untuk 'der/das': mein, dein, sein, ihr  |  Untuk 'die' / Jamak: meine, deine, seine, ihre",
+      "formulaReading": "mein Bruder (mask.) • meine Schwester (fem.) • meine Eltern (jamak)",
+      "explanation": "Akhiran '-e' ditambahkan di belakang mein/dein/sein/ihr khusus jika kata bendanya memakai 'die' (perempuan atau jamak).",
+      "examples": [
+        {
+          "jp": "Das ist mein Vater und das ist meine Mutter.",
+          "reading": "/das ɪst maɪ̯n ˈfaːtɐ ʊnt das ɪst ˈmaɪ̯nə ˈmʊtɐ/",
+          "id": "Ini ayah saya dan ini ibu saya."
+        },
+        {
+          "jp": "Meine Eltern wohnen in Surabaya.",
+          "reading": "/ˈmaɪ̯nə ˈɛltɐn ˈvoːnən ɪn suʁaˈbaja/",
+          "id": "Orang tua saya tinggal di Surabaya."
+        }
+      ]
+    },
+    "contrastiveTip": "Ingat pola simpelnya: 'der Bruder' → 'mein Bruder' (tanpa -e), 'die Schwester' → 'meine Schwester' (pakai -e)!"
+  },
+  "de-a1-u13-kosakata": {
+    "headline": "Kosakata: Rumah, Apartemen & Ruangan",
+    "subtitle": "Kenali tipe hunian, bagian-bagian rumah, serta istilah biaya sewa dasar di Jerman.",
+    "items": [
+      {
+        "symbol": "die Wohnung",
+        "reading": "/diː ˈvoːnʊŋ/",
+        "meaning": "Apartemen",
+        "mnemonic": "Di kota-kota Jerman, sebagian besar warga tinggal di 'Wohnung', bukan rumah tapak.",
+        "speakText": "die Wohnung"
+      },
+      {
+        "symbol": "das Zimmer",
+        "reading": "/das ˈtsɪmɐ/",
+        "meaning": "Kamar / ruangan",
+        "mnemonic": "Bentuk tunggal dan jamaknya sama persis: 'ein Zimmer' / 'drei Zimmer'.",
+        "speakText": "das Zimmer"
+      },
+      {
+        "symbol": "die Küche",
+        "reading": "/diː ˈkʏçə/",
+        "meaning": "Dapur",
+        "mnemonic": "Latih huruf 'ü' pendek dan 'ch' halus ('KYUE-khe').",
+        "speakText": "die Küche"
+      },
+      {
+        "symbol": "das Bad / die Dusche",
+        "reading": "/das baːt / diː ˈduːʃə/",
+        "meaning": "Kamar mandi / Pancuran",
+        "mnemonic": "'das Bad' adalah singkatan sehari-hari dari 'das Badezimmer'.",
+        "speakText": "das Bad"
+      },
+      {
+        "symbol": "die Miete",
+        "reading": "/diː ˈmiːtə/",
+        "meaning": "Biaya sewa",
+        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang ('MI-te').",
+        "speakText": "die Miete"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-013",
+      "title": "Bentuk Jamak Kata Benda & Ungkapan 'es gibt'",
+      "formula": "Jamak selalu memakai 'die' (die Zimmer, die Bücher, die Wohnungen)  |  Es gibt + [objek]",
+      "formulaReading": "das Zimmer → die Zimmer • der Stuhl → die Stühle • Es gibt einen Tisch.",
+      "explanation": "Di bahasa Jerman ada beberapa akhiran jamak (-e, -er, -en, -s, atau tetap sama), dan semuanya memakai kata sandang 'die'. Untuk bilang 'ada / tersedia', pakai 'es gibt'.",
+      "examples": [
+        {
+          "jp": "In der Wohnung gibt es drei Zimmer.",
+          "reading": "/ɪn deːɐ̯ ˈvoːnʊŋ ɡɪpt ɛs dʁaɪ̯ ˈtsɪmɐ/",
+          "id": "Di apartemen itu ada tiga kamar."
+        },
+        {
+          "jp": "Die Stühle und der Tisch sind neu.",
+          "reading": "/diː ˈʃtyːlə ʊnt deːɐ̯ tɪʃ zɪnt nɔɪ̯/",
+          "id": "Kursi-kursi dan meja itu baru."
+        }
+      ]
+    },
+    "contrastiveTip": "Setelah 'es gibt', kata benda 'der' berubah menjadi 'den / einen' (contoh: 'Hier gibt es einen Balkon')."
+  },
+  "de-a1-u13-pola-kalimat": {
+    "headline": "Pola Kalimat: Bentuk Jamak & 'es gibt'",
+    "subtitle": "Pelajari cara menyebut benda berjumlah banyak serta mengungkapkan 'ada / tersedia'.",
+    "items": [
+      {
+        "symbol": "es gibt...",
+        "reading": "/ɛs ɡɪpt/",
+        "meaning": "Ada / tersedia...",
+        "mnemonic": "Selalu diikuti objek; setelah keterangan tempat, dibalik menjadi '... gibt es ...'.",
+        "speakText": "es gibt..."
+      },
+      {
+        "symbol": "die Stühle (jamak)",
+        "reading": "/diː ˈʃtyːlə/",
+        "meaning": "Kursi-kursi",
+        "mnemonic": "Tunggalnya 'der Stuhl'; semua kata benda jamak memakai kata sandang 'die'.",
+        "speakText": "die Stühle"
+      },
+      {
+        "symbol": "die Bücher (jamak)",
+        "reading": "/diː ˈbyːçɐ/",
+        "meaning": "Buku-buku",
+        "mnemonic": "Tunggalnya 'das Buch'; u berubah jadi ü saat jamak.",
+        "speakText": "die Bücher"
+      },
+      {
+        "symbol": "das Fenster",
+        "reading": "/das ˈfɛnstɐ/",
+        "meaning": "Jendela",
+        "mnemonic": "Bentuk jamaknya tetap 'die Fenster'.",
+        "speakText": "das Fenster"
+      },
+      {
+        "symbol": "der Balkon",
+        "reading": "/deːɐ̯ balˈkɔŋ/",
+        "meaning": "Balkon",
+        "mnemonic": "Setelah 'es gibt', berubah menjadi 'einen Balkon'.",
+        "speakText": "der Balkon"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-013",
+      "title": "Bentuk Jamak Kata Benda & Ungkapan 'es gibt'",
+      "formula": "Jamak selalu memakai 'die' (die Zimmer, die Bücher, die Wohnungen)  |  Es gibt + [objek]",
+      "formulaReading": "das Zimmer → die Zimmer • der Stuhl → die Stühle • Es gibt einen Tisch.",
+      "explanation": "Di bahasa Jerman ada beberapa akhiran jamak (-e, -er, -en, -s, atau tetap sama), dan semuanya memakai kata sandang 'die'. Untuk bilang 'ada / tersedia', pakai 'es gibt'.",
+      "examples": [
+        {
+          "jp": "In der Wohnung gibt es drei Zimmer.",
+          "reading": "/ɪn deːɐ̯ ˈvoːnʊŋ ɡɪpt ɛs dʁaɪ̯ ˈtsɪmɐ/",
+          "id": "Di apartemen itu ada tiga kamar."
+        },
+        {
+          "jp": "Die Stühle und der Tisch sind neu.",
+          "reading": "/diː ˈʃtyːlə ʊnt deːɐ̯ tɪʃ zɪnt nɔɪ̯/",
+          "id": "Kursi-kursi dan meja itu baru."
+        }
+      ]
+    },
+    "contrastiveTip": "Setelah 'es gibt', kata benda 'der' berubah menjadi 'den / einen' (contoh: 'Hier gibt es einen Balkon')."
+  },
+  "de-a1-u13-menyimak-bicara": {
+    "headline": "Latihan Dengar & Ucap: Perabot Rumah",
+    "subtitle": "Kenali nama perabot utama di kamar tidur dan ruang tamu.",
+    "items": [
+      {
+        "symbol": "das Bett",
+        "reading": "/das bɛt/",
+        "meaning": "Tempat tidur",
+        "mnemonic": "Jamaknya bertambah '-en': 'die Betten'.",
+        "speakText": "das Bett"
+      },
+      {
+        "symbol": "der Schrank",
+        "reading": "/deːɐ̯ ʃʁaŋk/",
+        "meaning": "Lemari",
+        "mnemonic": "'sch' dibaca 'sy' lembut ('syrangk'). Jamaknya 'die Schränke'.",
+        "speakText": "der Schrank"
+      },
+      {
+        "symbol": "das Sofa",
+        "reading": "/das ˈzoːfa/",
+        "meaning": "Sofa",
+        "mnemonic": "'S' di awal kata dibaca 'z' lembut ('ZO-fa'). Jamaknya 'die Sofas'.",
+        "speakText": "das Sofa"
+      },
+      {
+        "symbol": "die Lampe",
+        "reading": "/diː ˈlampə/",
+        "meaning": "Lampu",
+        "mnemonic": "Jamaknya bertambah '-n': 'die Lampen'.",
+        "speakText": "die Lampe"
+      },
+      {
+        "symbol": "die Tür",
+        "reading": "/diː tyːɐ̯/",
+        "meaning": "Pintu",
+        "mnemonic": "Huruf 'ü' diikuti 'r' terdengar seperti 'tyuer'.",
+        "speakText": "die Tür"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-013",
+      "title": "Bentuk Jamak Kata Benda & Ungkapan 'es gibt'",
+      "formula": "Jamak selalu memakai 'die' (die Zimmer, die Bücher, die Wohnungen)  |  Es gibt + [objek]",
+      "formulaReading": "das Zimmer → die Zimmer • der Stuhl → die Stühle • Es gibt einen Tisch.",
+      "explanation": "Di bahasa Jerman ada beberapa akhiran jamak (-e, -er, -en, -s, atau tetap sama), dan semuanya memakai kata sandang 'die'. Untuk bilang 'ada / tersedia', pakai 'es gibt'.",
+      "examples": [
+        {
+          "jp": "In der Wohnung gibt es drei Zimmer.",
+          "reading": "/ɪn deːɐ̯ ˈvoːnʊŋ ɡɪpt ɛs dʁaɪ̯ ˈtsɪmɐ/",
+          "id": "Di apartemen itu ada tiga kamar."
+        },
+        {
+          "jp": "Die Stühle und der Tisch sind neu.",
+          "reading": "/diː ˈʃtyːlə ʊnt deːɐ̯ tɪʃ zɪnt nɔɪ̯/",
+          "id": "Kursi-kursi dan meja itu baru."
+        }
+      ]
+    },
+    "contrastiveTip": "Setelah 'es gibt', kata benda 'der' berubah menjadi 'den / einen' (contoh: 'Hier gibt es einen Balkon')."
+  },
+  "de-a1-u14-kosakata": {
+    "headline": "Kosakata: Hobi & Waktu Luang",
+    "subtitle": "Kenali kosakata hobi populer, olahraga, bioskop, dan cara mengisi akhir pekan di Jerman.",
+    "items": [
+      {
+        "symbol": "die Freizeit",
+        "reading": "/diː ˈfʁaɪ̯tsaɪ̯t/",
+        "meaning": "Waktu luang",
+        "mnemonic": "Gabungan 'frei' (bebas) + 'Zeit' (waktu). Dua kali bunyi 'ei' dibaca 'ai'.",
+        "speakText": "die Freizeit"
+      },
+      {
+        "symbol": "Sport treiben",
+        "reading": "/ʃpɔʁt ˈtʁaɪ̯bn̩/",
+        "meaning": "Berolahraga",
+        "mnemonic": "Untuk olahraga secara umum pakai 'Sport treiben' atau 'Sport machen'.",
+        "speakText": "Sport treiben"
+      },
+      {
+        "symbol": "das Kino",
+        "reading": "/das ˈkiːno/",
+        "meaning": "Bioskop",
+        "mnemonic": "Pakai 'ins Kino gehen' saat ingin bilang pergi menonton ke bioskop.",
+        "speakText": "das Kino"
+      },
+      {
+        "symbol": "Musik hören",
+        "reading": "/muˈziːk ˈhøːʁən/",
+        "meaning": "Mendengarkan musik",
+        "mnemonic": "Latih huruf 'ö' di 'hören': bibir bulat 'o', ucapkan 'e'.",
+        "speakText": "Musik hören"
+      },
+      {
+        "symbol": "Fahrrad fahren",
+        "reading": "/ˈfaːɐ̯ʁaːt ˈfaːʁən/",
+        "meaning": "Bersepeda",
+        "mnemonic": "'das Fahrrad' = sepeda; di banyak kota Jerman sepeda adalah transportasi utama.",
+        "speakText": "Fahrrad fahren"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-014",
+      "title": "Menyatakan Suka & Lebih Suka (gern, lieber, am liebsten)",
+      "formula": "[Kata Kerja] + gern (suka) → lieber (lebih suka) → am liebsten (paling suka)",
+      "formulaReading": "Ich lese gern. • Ich höre lieber Musik. • Am liebsten reise ich.",
+      "explanation": "Dalam bahasa Jerman, untuk bilang 'suka melakukan sesuatu', cukup tambahkan kata 'gern' di belakang kata kerjanya. Untuk membandingkan, gunakan 'lieber' (lebih suka) dan 'am liebsten' (paling suka).",
+      "examples": [
+        {
+          "jp": "Ich spiele gern Fußball, aber ich schwimme lieber.",
+          "reading": "/ɪç ˈʃpiːlə ɡɛʁn ˈfuːsbal, ˈaːbɐ ɪç ˈʃvɪmə ˈliːbɐ/",
+          "id": "Saya suka main sepak bola, tapi saya lebih suka berenang."
+        },
+        {
+          "jp": "Am liebsten koche ich am Wochenende mit Freunden.",
+          "reading": "/am ˈliːpstn̩ ˈkɔxə ɪç am ˈvɔxn̩ˌɛndə mɪt ˈfʁɔɪ̯ndn̩/",
+          "id": "Yang paling saya suka adalah memasak bersama teman di akhir pekan."
+        }
+      ]
+    },
+    "contrastiveTip": "Jangan bilang 'Ich mag lesen', melainkan 'Ich lese gern!' (pakai 'gern' bersama kata kerja, dan 'mögen/mag' bersama kata benda seperti 'Ich mag Kaffee')."
+  },
+  "de-a1-u14-pola-kalimat": {
+    "headline": "Pola Kalimat: Menyatakan Suka (gern, lieber, am liebsten)",
+    "subtitle": "Pelajari cara paling alami menyatakan hobi dan perbandingan kesukaan dalam bahasa Jerman.",
+    "items": [
+      {
+        "symbol": "... gern",
+        "reading": "/ɡɛʁn/",
+        "meaning": "Suka (melakukan sesuatu)",
+        "mnemonic": "Taruh 'gern' di belakang kata kerja: 'Ich lese gern' (saya suka membaca).",
+        "speakText": "... gern"
+      },
+      {
+        "symbol": "... lieber",
+        "reading": "/ˈliːbɐ/",
+        "meaning": "Lebih suka",
+        "mnemonic": "Bandingkan dua kegiatan: 'Ich schwimme lieber.'",
+        "speakText": "... lieber"
+      },
+      {
+        "symbol": "am liebsten",
+        "reading": "/am ˈliːpstn̩/",
+        "meaning": "Paling suka",
+        "mnemonic": "Tingkatan paling tinggi: 'Am liebsten koche ich.'",
+        "speakText": "am liebsten"
+      },
+      {
+        "symbol": "mögen (ich mag)",
+        "reading": "/ˈmøːɡn̩ / ɪç maːk/",
+        "meaning": "Suka (benda / makanan)",
+        "mnemonic": "Pakai 'ich mag + benda': 'Ich mag Kaffee', 'Ich mag keine Spinnen'.",
+        "speakText": "mögen"
+      },
+      {
+        "symbol": "reisen / schwimmen",
+        "reading": "/ˈʁaɪ̯zn̩ / ˈʃvɪmən/",
+        "meaning": "Bepergian / berenang",
+        "mnemonic": "Dua hobi liburan paling populer saat musim panas di Eropa.",
+        "speakText": "reisen"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-014",
+      "title": "Menyatakan Suka & Lebih Suka (gern, lieber, am liebsten)",
+      "formula": "[Kata Kerja] + gern (suka) → lieber (lebih suka) → am liebsten (paling suka)",
+      "formulaReading": "Ich lese gern. • Ich höre lieber Musik. • Am liebsten reise ich.",
+      "explanation": "Dalam bahasa Jerman, untuk bilang 'suka melakukan sesuatu', cukup tambahkan kata 'gern' di belakang kata kerjanya. Untuk membandingkan, gunakan 'lieber' (lebih suka) dan 'am liebsten' (paling suka).",
+      "examples": [
+        {
+          "jp": "Ich spiele gern Fußball, aber ich schwimme lieber.",
+          "reading": "/ɪç ˈʃpiːlə ɡɛʁn ˈfuːsbal, ˈaːbɐ ɪç ˈʃvɪmə ˈliːbɐ/",
+          "id": "Saya suka main sepak bola, tapi saya lebih suka berenang."
+        },
+        {
+          "jp": "Am liebsten koche ich am Wochenende mit Freunden.",
+          "reading": "/am ˈliːpstn̩ ˈkɔxə ɪç am ˈvɔxn̩ˌɛndə mɪt ˈfʁɔɪ̯ndn̩/",
+          "id": "Yang paling saya suka adalah memasak bersama teman di akhir pekan."
+        }
+      ]
+    },
+    "contrastiveTip": "Jangan bilang 'Ich mag lesen', melainkan 'Ich lese gern!' (pakai 'gern' bersama kata kerja, dan 'mögen/mag' bersama kata benda seperti 'Ich mag Kaffee')."
+  },
+  "de-a1-u14-menyimak-bicara": {
+    "headline": "Latihan Dengar & Ucap: Mengajak Teman",
+    "subtitle": "Latih kalimat ajakan santai dan cara merespons undangan teman.",
+    "items": [
+      {
+        "symbol": "Hast du Lust...?",
+        "reading": "/hast duː lʊst/",
+        "meaning": "Apakah kamu mau...?",
+        "mnemonic": "Cara paling santai mengajak teman keluar atau melakukan hobi bersama.",
+        "speakText": "Hast du Lust...?"
+      },
+      {
+        "symbol": "spazieren gehen",
+        "reading": "/ʃpaˈtsiːʁən ˈɡeːən/",
+        "meaning": "Jalan-jalan santai",
+        "mnemonic": "Aktivitas sore favorit warga Jerman di taman atau pinggir sungai.",
+        "speakText": "spazieren gehen"
+      },
+      {
+        "symbol": "kochen",
+        "reading": "/ˈkɔxn̩/",
+        "meaning": "Memasak",
+        "mnemonic": "'ch' setelah 'o' dibaca 'kh' dari belakang ('KO-khn').",
+        "speakText": "kochen"
+      },
+      {
+        "symbol": "fotografieren",
+        "reading": "/fotoɡʁaˈfiːʁən/",
+        "meaning": "Memotret / fotografi",
+        "mnemonic": "Semua kata kerja berakhiran '-ieren' mendapat penekanan di '-ie-'.",
+        "speakText": "fotografieren"
+      },
+      {
+        "symbol": "Hast du etwas vor?",
+        "reading": "/hast duː ˈɛtvas foːɐ̯/",
+        "meaning": "Sudah punya rencana?",
+        "mnemonic": "Pertanyaan pembuka sebelum mengajak teman keluar.",
+        "speakText": "Hast du etwas vor?"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-014",
+      "title": "Menyatakan Suka & Lebih Suka (gern, lieber, am liebsten)",
+      "formula": "[Kata Kerja] + gern (suka) → lieber (lebih suka) → am liebsten (paling suka)",
+      "formulaReading": "Ich lese gern. • Ich höre lieber Musik. • Am liebsten reise ich.",
+      "explanation": "Dalam bahasa Jerman, untuk bilang 'suka melakukan sesuatu', cukup tambahkan kata 'gern' di belakang kata kerjanya. Untuk membandingkan, gunakan 'lieber' (lebih suka) dan 'am liebsten' (paling suka).",
+      "examples": [
+        {
+          "jp": "Ich spiele gern Fußball, aber ich schwimme lieber.",
+          "reading": "/ɪç ˈʃpiːlə ɡɛʁn ˈfuːsbal, ˈaːbɐ ɪç ˈʃvɪmə ˈliːbɐ/",
+          "id": "Saya suka main sepak bola, tapi saya lebih suka berenang."
+        },
+        {
+          "jp": "Am liebsten koche ich am Wochenende mit Freunden.",
+          "reading": "/am ˈliːpstn̩ ˈkɔxə ɪç am ˈvɔxn̩ˌɛndə mɪt ˈfʁɔɪ̯ndn̩/",
+          "id": "Yang paling saya suka adalah memasak bersama teman di akhir pekan."
+        }
+      ]
+    },
+    "contrastiveTip": "Jangan bilang 'Ich mag lesen', melainkan 'Ich lese gern!' (pakai 'gern' bersama kata kerja, dan 'mögen/mag' bersama kata benda seperti 'Ich mag Kaffee')."
+  },
+  "de-a1-u15-kosakata": {
+    "headline": "Kosakata: Cuaca & Empat Musim",
+    "subtitle": "Kenali istilah cuaca harian serta keempat musim di negara berbahasa Jerman.",
+    "items": [
+      {
+        "symbol": "das Wetter",
+        "reading": "/das ˈvɛtɐ/",
+        "meaning": "Cuaca",
+        "mnemonic": "Pertanyaan pembuka obrolan favorit: 'Wie ist das Wetter heute?'",
+        "speakText": "das Wetter"
+      },
+      {
+        "symbol": "die Sonne / der Regen",
+        "reading": "/diː ˈzɔnə / deːɐ̯ ˈʁeːɡn̩/",
+        "meaning": "Matahari / Hujan",
+        "mnemonic": "'Die Sonne scheint' (cerah); 'Es regnet' (hujan).",
+        "speakText": "die Sonne"
+      },
+      {
+        "symbol": "der Frühling / der Sommer",
+        "reading": "/deːɐ̯ ˈfʁyːlɪŋ / deːɐ̯ ˈzɔmɐ/",
+        "meaning": "Musim semi / Musim panas",
+        "mnemonic": "Musim semi mulai Maret (bunga mekar); musim panas Juni–Agustus.",
+        "speakText": "der Frühling"
+      },
+      {
+        "symbol": "der Herbst / der Winter",
+        "reading": "/deːɐ̯ hɛʁpst / deːɐ̯ ˈvɪntɐ/",
+        "meaning": "Musim gugur / Musim dingin",
+        "mnemonic": "Musim gugur sering berangin dan hujan; musim dingin bisa turun salju.",
+        "speakText": "der Herbst"
+      },
+      {
+        "symbol": "kalt / warm",
+        "reading": "/kalt / vaʁm/",
+        "meaning": "Dingin / Hangat",
+        "mnemonic": "'Es ist kalt' = cuacanya dingin; 'Es ist warm' = hangat.",
+        "speakText": "kalt"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-015",
+      "title": "Kata Depan Waktu & Tempat (am, um, im, in, nach, aus)",
+      "formula": "um [jam] • am [hari / tanggal] • im [bulan / musim]  |  aus [asal] • nach [arah kota/negara]",
+      "formulaReading": "um 8 Uhr • am Montag • im Winter • nach Berlin • aus Indonesien",
+      "explanation": "Tiga kata depan waktu yang wajib hafal: 'um' untuk jam tepat, 'am' untuk hari dan tanggal, dan 'im' untuk bulan serta 4 musim.",
+      "examples": [
+        {
+          "jp": "Im Winter schneit es und ich trage eine warme Jacke.",
+          "reading": "/ɪm ˈvɪntɐ ʃnaɪ̯t ɛs ʊnt ɪç ˈtʁaːɡə ˈaɪ̯nə ˈvaʁmə ˈjakə/",
+          "id": "Di musim dingin turun salju dan saya memakai jaket hangat."
+        },
+        {
+          "jp": "Am Samstag fahre ich um neun Uhr nach München.",
+          "reading": "/am ˈzamstaːk ˈfaːʁə ɪç ʊm nɔɪ̯n uːɐ̯ naːx ˈmʏnçən/",
+          "id": "Pada hari Sabtu saya berangkat pukul sembilan ke München."
+        }
+      ]
+    },
+    "contrastiveTip": "Untuk kota dan mayoritas negara (tanpa kata sandang), 'ke' memakai 'nach' ('nach Berlin', 'nach Deutschland') — bukan 'in'!"
+  },
+  "de-a1-u15-pola-kalimat": {
+    "headline": "Pola Kalimat: Kata Depan am, um, im, nach, aus",
+    "subtitle": "Kunci memakai kata depan waktu dan tempat paling sering di level A1.",
+    "items": [
+      {
+        "symbol": "um + jam",
+        "reading": "/ʊm/",
+        "meaning": "Pada pukul...",
+        "mnemonic": "Contoh: 'um acht Uhr' (pukul 8 tepat).",
+        "speakText": "um + jam"
+      },
+      {
+        "symbol": "am + hari / tanggal",
+        "reading": "/am/",
+        "meaning": "Pada hari / tanggal...",
+        "mnemonic": "Contoh: 'am Montag', 'am ersten Mai'.",
+        "speakText": "am + hari"
+      },
+      {
+        "symbol": "im + bulan / musim",
+        "reading": "/ɪm/",
+        "meaning": "Pada bulan / musim...",
+        "mnemonic": "Contoh: 'im Januar', 'im Winter'.",
+        "speakText": "im + bulan"
+      },
+      {
+        "symbol": "nach + kota / negara",
+        "reading": "/naːx/",
+        "meaning": "Menuju ke...",
+        "mnemonic": "Contoh: 'Ich fahre nach Berlin' (pergi ke Berlin).",
+        "speakText": "nach + kota"
+      },
+      {
+        "symbol": "aus + asal",
+        "reading": "/aʊ̯s/",
+        "meaning": "Berasal dari...",
+        "mnemonic": "Contoh: 'Ich komme aus Indonesien.'",
+        "speakText": "aus + asal"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-015",
+      "title": "Kata Depan Waktu & Tempat (am, um, im, in, nach, aus)",
+      "formula": "um [jam] • am [hari / tanggal] • im [bulan / musim]  |  aus [asal] • nach [arah kota/negara]",
+      "formulaReading": "um 8 Uhr • am Montag • im Winter • nach Berlin • aus Indonesien",
+      "explanation": "Tiga kata depan waktu yang wajib hafal: 'um' untuk jam tepat, 'am' untuk hari dan tanggal, dan 'im' untuk bulan serta 4 musim.",
+      "examples": [
+        {
+          "jp": "Im Winter schneit es und ich trage eine warme Jacke.",
+          "reading": "/ɪm ˈvɪntɐ ʃnaɪ̯t ɛs ʊnt ɪç ˈtʁaːɡə ˈaɪ̯nə ˈvaʁmə ˈjakə/",
+          "id": "Di musim dingin turun salju dan saya memakai jaket hangat."
+        },
+        {
+          "jp": "Am Samstag fahre ich um neun Uhr nach München.",
+          "reading": "/am ˈzamstaːk ˈfaːʁə ɪç ʊm nɔɪ̯n uːɐ̯ naːx ˈmʏnçən/",
+          "id": "Pada hari Sabtu saya berangkat pukul sembilan ke München."
+        }
+      ]
+    },
+    "contrastiveTip": "Untuk kota dan mayoritas negara (tanpa kata sandang), 'ke' memakai 'nach' ('nach Berlin', 'nach Deutschland') — bukan 'in'!"
+  },
+  "de-a1-u15-menyimak-bicara": {
+    "headline": "Latihan Dengar & Ucap: Warna & Pakaian",
+    "subtitle": "Kenali warna dasar dan jenis pakaian sehari-hari saat berbelanja.",
+    "items": [
+      {
+        "symbol": "die Jacke / der Mantel",
+        "reading": "/diː ˈjakə / deːɐ̯ ˈmantl̩/",
+        "meaning": "Jaket / Mantel",
+        "mnemonic": "Wajib punya saat musim gugur dan dingin di Jerman ('J' dibaca 'y').",
+        "speakText": "die Jacke"
+      },
+      {
+        "symbol": "die Hose / das Hemd",
+        "reading": "/diː ˈhoːzə / das hɛmt/",
+        "meaning": "Celana / Kemeja",
+        "mnemonic": "Pakai kata kerja 'tragen' untuk menyebut pakaian yang sedang dikenakan.",
+        "speakText": "die Hose"
+      },
+      {
+        "symbol": "die Schuhe",
+        "reading": "/diː ˈʃuːə/",
+        "meaning": "Sepatu (jamak)",
+        "mnemonic": "'sch' dibaca 'sy' ('SYU-e'). Tunggalnya 'der Schuh'.",
+        "speakText": "die Schuhe"
+      },
+      {
+        "symbol": "die Größe",
+        "reading": "/diː ˈɡʁøːsə/",
+        "meaning": "Ukuran",
+        "mnemonic": "Latih dua huruf khusus sekaligus: 'ö' dan 'ß' ('GROE-se').",
+        "speakText": "die Größe"
+      },
+      {
+        "symbol": "schwarz / weiß / rot / blau",
+        "reading": "/ʃvaʁts / vaɪ̯s / ʁoːt / blaʊ̯/",
+        "meaning": "Hitam / Putih / Merah / Biru",
+        "mnemonic": "Sebutkan warna setelah 'in': 'in Blau' (berwarna biru).",
+        "speakText": "schwarz"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-015",
+      "title": "Kata Depan Waktu & Tempat (am, um, im, in, nach, aus)",
+      "formula": "um [jam] • am [hari / tanggal] • im [bulan / musim]  |  aus [asal] • nach [arah kota/negara]",
+      "formulaReading": "um 8 Uhr • am Montag • im Winter • nach Berlin • aus Indonesien",
+      "explanation": "Tiga kata depan waktu yang wajib hafal: 'um' untuk jam tepat, 'am' untuk hari dan tanggal, dan 'im' untuk bulan serta 4 musim.",
+      "examples": [
+        {
+          "jp": "Im Winter schneit es und ich trage eine warme Jacke.",
+          "reading": "/ɪm ˈvɪntɐ ʃnaɪ̯t ɛs ʊnt ɪç ˈtʁaːɡə ˈaɪ̯nə ˈvaʁmə ˈjakə/",
+          "id": "Di musim dingin turun salju dan saya memakai jaket hangat."
+        },
+        {
+          "jp": "Am Samstag fahre ich um neun Uhr nach München.",
+          "reading": "/am ˈzamstaːk ˈfaːʁə ɪç ʊm nɔɪ̯n uːɐ̯ naːx ˈmʏnçən/",
+          "id": "Pada hari Sabtu saya berangkat pukul sembilan ke München."
+        }
+      ]
+    },
+    "contrastiveTip": "Untuk kota dan mayoritas negara (tanpa kata sandang), 'ke' memakai 'nach' ('nach Berlin', 'nach Deutschland') — bukan 'in'!"
+  },
+  "de-a1-u16-kosakata": {
+    "headline": "Kosakata: Tubuh & Keluhan Sakit",
+    "subtitle": "Kenali nama bagian tubuh dasar dan cara menyebut rasa sakit saat perlu ke dokter atau apotek.",
+    "items": [
+      {
+        "symbol": "der Kopf / der Bauch",
+        "reading": "/deːɐ̯ kɔpf / deːɐ̯ baʊ̯x/",
+        "meaning": "Kepala / Perut",
+        "mnemonic": "Tambahkan '-schmerzen' di belakangnya untuk bilang sakit: 'Kopfschmerzen', 'Bauchschmerzen'.",
+        "speakText": "der Kopf"
+      },
+      {
+        "symbol": "das Fieber",
+        "reading": "/das ˈfiːbɐ/",
+        "meaning": "Demam",
+        "mnemonic": "'Ich habe Fieber' = saya sedang demam ('ie' dibaca 'i' panjang).",
+        "speakText": "das Fieber"
+      },
+      {
+        "symbol": "krank / gesund",
+        "reading": "/kʁaŋk / ɡəˈzʊnt/",
+        "meaning": "Sakit / Sehat",
+        "mnemonic": "Pasangan kata sifat utama: 'Ich bin krank' vs. 'Ich bin wieder gesund'.",
+        "speakText": "krank"
+      },
+      {
+        "symbol": "die Apotheke",
+        "reading": "/diː apoˈteːkə/",
+        "meaning": "Apotek",
+        "mnemonic": "Huruf 'th' tetap dibaca 't' biasa ('a-po-TE-ke').",
+        "speakText": "die Apotheke"
+      },
+      {
+        "symbol": "Gute Besserung!",
+        "reading": "/ˈɡuːtə ˈbɛsəʁʊŋ/",
+        "meaning": "Semoga cepat sembuh!",
+        "mnemonic": "Ucapan wajib saat teman atau rekan kerja sedang sakit.",
+        "speakText": "Gute Besserung!"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-016",
+      "title": "Bentuk Lampau 'war / hatte' & Keluhan 'weh tun'",
+      "formula": "ich/er/sie war (dulu berada/sakit) • hatte (dulu punya)  |  Mir tut der Kopf weh (kepala saya sakit)",
+      "formulaReading": "Gestern war ich krank. • Ich hatte Fieber. • Mein Bauch tut weh.",
+      "explanation": "Untuk 'sein' dan 'haben', orang Jerman memakai bentuk lampau satu kata yang jauh lebih praktis: 'war' (dulu...) dan 'hatte' (dulu punya). Untuk menyebut bagian tubuh yang sakit, gunakan 'tut ... weh' (tunggal) atau 'tun ... weh' (jamak).",
+      "examples": [
+        {
+          "jp": "Gestern war ich krank und hatte starkes Fieber.",
+          "reading": "/ˈɡɛstɐn vaːɐ̯ ɪç kʁaŋk ʊnt ˈhatə ˈʃtaʁkəs ˈfiːbɐ/",
+          "id": "Kemarin saya sakit dan mengalami demam tinggi."
+        },
+        {
+          "jp": "Mein Kopf tut weh, ich brauche eine Pause.",
+          "reading": "/maɪ̯n kɔpf tuːt veː, ɪç ˈbʁaʊ̯xə ˈaɪ̯nə ˈpaʊ̯zə/",
+          "id": "Kepala saya sakit, saya butuh istirahat."
+        }
+      ]
+    },
+    "contrastiveTip": "Untuk keluhan sakit yang praktis dan simpel di A1, kamu juga boleh bilang 'Ich habe Kopfschmerzen' (saya sakit kepala) atau 'Mein Kopf tut weh'."
+  },
+  "de-a1-u16-pola-kalimat": {
+    "headline": "Pola Kalimat: war, hatte & 'weh tun'",
+    "subtitle": "Pelajari cara singkat bercerita masa lalu dengan 'war/hatte' dan menyebut bagian tubuh yang sakit.",
+    "items": [
+      {
+        "symbol": "ich war / wir waren",
+        "reading": "/ɪç vaːɐ̯ / viːɐ̯ ˈvaːʁən/",
+        "meaning": "Saya dulu / kami dulu",
+        "mnemonic": "Bentuk lampau paling praktis untuk 'sein': 'Gestern war ich zu Hause.'",
+        "speakText": "ich war"
+      },
+      {
+        "symbol": "ich hatte / wir hatten",
+        "reading": "/ɪç ˈhatə / viːɐ̯ ˈhatn̩/",
+        "meaning": "Saya dulu punya",
+        "mnemonic": "Bentuk lampau untuk 'haben': 'Ich hatte keine Zeit.'",
+        "speakText": "ich hatte"
+      },
+      {
+        "symbol": "... tut weh",
+        "reading": "/tuːt veː/",
+        "meaning": "Terasa sakit (1 bagian)",
+        "mnemonic": "Contoh: 'Mein Arm tut weh' (lengan saya sakit).",
+        "speakText": "... tut weh"
+      },
+      {
+        "symbol": "... tun weh",
+        "reading": "/tuːn veː/",
+        "meaning": "Terasa sakit (jamak)",
+        "mnemonic": "Contoh: 'Meine Füße tun weh' (kaki saya sakit).",
+        "speakText": "... tun weh"
+      },
+      {
+        "symbol": "der Zahn / die Zähne",
+        "reading": "/deːɐ̯ tsaːn / diː ˈtsɛːnə/",
+        "meaning": "Gigi",
+        "mnemonic": "'Z' dibaca 'ts' tajam ('tsan'); sakit gigi = 'Zahnschmerzen'.",
+        "speakText": "der Zahn"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-016",
+      "title": "Bentuk Lampau 'war / hatte' & Keluhan 'weh tun'",
+      "formula": "ich/er/sie war (dulu berada/sakit) • hatte (dulu punya)  |  Mir tut der Kopf weh (kepala saya sakit)",
+      "formulaReading": "Gestern war ich krank. • Ich hatte Fieber. • Mein Bauch tut weh.",
+      "explanation": "Untuk 'sein' dan 'haben', orang Jerman memakai bentuk lampau satu kata yang jauh lebih praktis: 'war' (dulu...) dan 'hatte' (dulu punya). Untuk menyebut bagian tubuh yang sakit, gunakan 'tut ... weh' (tunggal) atau 'tun ... weh' (jamak).",
+      "examples": [
+        {
+          "jp": "Gestern war ich krank und hatte starkes Fieber.",
+          "reading": "/ˈɡɛstɐn vaːɐ̯ ɪç kʁaŋk ʊnt ˈhatə ˈʃtaʁkəs ˈfiːbɐ/",
+          "id": "Kemarin saya sakit dan mengalami demam tinggi."
+        },
+        {
+          "jp": "Mein Kopf tut weh, ich brauche eine Pause.",
+          "reading": "/maɪ̯n kɔpf tuːt veː, ɪç ˈbʁaʊ̯xə ˈaɪ̯nə ˈpaʊ̯zə/",
+          "id": "Kepala saya sakit, saya butuh istirahat."
+        }
+      ]
+    },
+    "contrastiveTip": "Untuk keluhan sakit yang praktis dan simpel di A1, kamu juga boleh bilang 'Ich habe Kopfschmerzen' (saya sakit kepala) atau 'Mein Kopf tut weh'."
+  },
+  "de-a1-u16-menyimak-bicara": {
+    "headline": "Latihan Dengar & Ucap: Klinik & Apotek",
+    "subtitle": "Latih dialog telepon membuat atau membatalkan janji temu dokter.",
+    "items": [
+      {
+        "symbol": "das Krankenhaus",
+        "reading": "/das ˈkʁaŋkn̩ˌhaʊ̯s/",
+        "meaning": "Rumah sakit",
+        "mnemonic": "Gabungan 'krank' (sakit) + 'Haus' (rumah).",
+        "speakText": "das Krankenhaus"
+      },
+      {
+        "symbol": "das Rezept",
+        "reading": "/das ʁeˈtsɛpt/",
+        "meaning": "Resep dokter",
+        "mnemonic": "Dibawa dari ruang dokter ke apotek untuk mengambil obat.",
+        "speakText": "das Rezept"
+      },
+      {
+        "symbol": "das Medikament",
+        "reading": "/das medikaˈmɛnt/",
+        "meaning": "Obat",
+        "mnemonic": "Jamaknya 'die Medikamente'.",
+        "speakText": "das Medikament"
+      },
+      {
+        "symbol": "absagen",
+        "reading": "/ˈapˌzaːɡn̩/",
+        "meaning": "Membatalkan (janji)",
+        "mnemonic": "Kata kerja terpisah: 'Ich sage den Termin ab.'",
+        "speakText": "absagen"
+      },
+      {
+        "symbol": "der Husten / der Schnupfen",
+        "reading": "/deːɐ̯ ˈhuːstn̩ / deːɐ̯ ˈʃnʊpfn̩/",
+        "meaning": "Batuk / Pilek",
+        "mnemonic": "Dua keluhan flu paling umum saat musim dingin.",
+        "speakText": "der Husten"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-016",
+      "title": "Bentuk Lampau 'war / hatte' & Keluhan 'weh tun'",
+      "formula": "ich/er/sie war (dulu berada/sakit) • hatte (dulu punya)  |  Mir tut der Kopf weh (kepala saya sakit)",
+      "formulaReading": "Gestern war ich krank. • Ich hatte Fieber. • Mein Bauch tut weh.",
+      "explanation": "Untuk 'sein' dan 'haben', orang Jerman memakai bentuk lampau satu kata yang jauh lebih praktis: 'war' (dulu...) dan 'hatte' (dulu punya). Untuk menyebut bagian tubuh yang sakit, gunakan 'tut ... weh' (tunggal) atau 'tun ... weh' (jamak).",
+      "examples": [
+        {
+          "jp": "Gestern war ich krank und hatte starkes Fieber.",
+          "reading": "/ˈɡɛstɐn vaːɐ̯ ɪç kʁaŋk ʊnt ˈhatə ˈʃtaʁkəs ˈfiːbɐ/",
+          "id": "Kemarin saya sakit dan mengalami demam tinggi."
+        },
+        {
+          "jp": "Mein Kopf tut weh, ich brauche eine Pause.",
+          "reading": "/maɪ̯n kɔpf tuːt veː, ɪç ˈbʁaʊ̯xə ˈaɪ̯nə ˈpaʊ̯zə/",
+          "id": "Kepala saya sakit, saya butuh istirahat."
+        }
+      ]
+    },
+    "contrastiveTip": "Untuk keluhan sakit yang praktis dan simpel di A1, kamu juga boleh bilang 'Ich habe Kopfschmerzen' (saya sakit kepala) atau 'Mein Kopf tut weh'."
+  },
   "de-a2-u1-kosakata": {
     "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Sewa Apartemen, WG & Anmeldung",
     "subtitle": "Istilah mencari kamar WG, membaca biaya sewa (Warmmiete/Kaltmiete), dan lapor domisili. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kasus Dativ: Objek Tidak Langsung & Artikel (dem / der / den +n) sebelum latihan.",

@@ -755,7 +755,7 @@ Table tts_audio_assets {
 
 ---
 
-## 4. Sequential Migration Inventory (`000001` – `000034`)
+## 4. Sequential Migration Inventory (`000001` – `000036`)
 
 | Migration | Scope & Seed Counts |
 | :--- | :--- |
@@ -788,3 +788,5 @@ Table tts_audio_assets {
 | `000032_humanize_german_b2_c2` | Humanizes **1,008** `de` `B2–C2` curriculum & Goethe B2/C1/C2 (GDS) readiness exam exercises with progressive immersion, and fixes all 18 truncated unit titles & 17 truncated lesson titles |
 | `000033_add_german_alphabet_lesson` | Adds German (`de`) A1 opening Unit 0 (`order_index = 0`), Lesson 0 (`de-a1-u0-huruf-bunyi`), and **8** interactive Alphabet & Phonics exercises (`Ä, Ö, Ü, ß, ei/ie, sch, w/v, z`) |
 | `000034_polish_german_a1_beginner_tone` | Removes unnecessary linguistics jargon across German A1 units, `GP-DE-A1-001`..`010`, and **91** A1 exercise prompts/explanations, and aligns Unit 7–8 topic coherence |
+| `000035_expand_german_a1_curriculum` | Expands German (`de`) A1 curriculum with **6** core CEFR A1 units (Units 11–16: Numbers/Dates, Family, Home, Hobbies, Weather/Clothing, Body/Health), **6** grammar points (`GP-DE-A1-011`..`016`), **24** lessons, and **192** beginner-friendly exercises |
+| `000036_expand_german_a1_flashcards` | Adds **4** German (`de`) A1 adaptive flashcard decks / **60** vocabulary cards matching Units 11–16 |
