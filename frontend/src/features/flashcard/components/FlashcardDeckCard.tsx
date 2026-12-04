@@ -42,25 +42,29 @@ function getAdaptiveTermSizeClass(text: string): string {
   return 'text-[9px] leading-tight'
 }
 
-function getThematicDeckKanji(iconName: string): string {
-  switch (iconName) {
-    case 'hand-waving':
-      return '礼'
-    case 'clock':
-      return '時'
-    case 'bowl-food':
-      return '食'
-    case 'person-simple-run':
-      return '動'
-    case 'train':
-      return '旅'
-    case 'sparkle':
-      return '彩'
-    case 'translate':
-      return '字'
-    default:
-      return '語'
+function getThematicDeckWatermark(iconName: string, jlptLevel: string, frontText?: string): string {
+  if (/^N[1-5]$/i.test(jlptLevel)) {
+    switch (iconName) {
+      case 'hand-waving':
+        return '礼'
+      case 'clock':
+        return '時'
+      case 'bowl-food':
+        return '食'
+      case 'person-simple-run':
+        return '動'
+      case 'train':
+        return '旅'
+      case 'sparkle':
+        return '彩'
+      case 'translate':
+        return '字'
+      default:
+        return '語'
+    }
   }
+  const stripped = (frontText ?? '').replace(/^(der|die|das|ein|eine|the|to|a|an)\s+/i, '').trim()
+  return (stripped.charAt(0) || jlptLevel || 'A1').toUpperCase()
 }
 
 const DECK_ACCENT_STYLES: Record<string, DeckAccentStyle> = {
@@ -169,7 +173,6 @@ const FannedDeckCardsPreview = ({
   if (fanCards.length === 0) return null
   const offset = FAN_ARC_TRANSFORMS.length - fanCards.length
   const defaultFrontIdx = fanCards.length - 1
-  const thematicKanji = getThematicDeckKanji(iconName)
 
   return (
     <div
@@ -268,7 +271,7 @@ const FannedDeckCardsPreview = ({
                   aria-hidden="true"
                   className="absolute inset-0 flex items-center justify-center text-slate-200/75 font-brand font-black text-xl pointer-events-none select-none"
                 >
-                  {thematicKanji}
+                  {getThematicDeckWatermark(iconName, jlptLevel, card.front_text)}
                 </span>
                 <span className="absolute bottom-2 right-2 font-brand font-black text-[10px] leading-none text-slate-300 rotate-180 max-w-[54px] truncate">
                   {card.front_text}

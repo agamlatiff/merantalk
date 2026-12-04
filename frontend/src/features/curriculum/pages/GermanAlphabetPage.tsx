@@ -16,6 +16,8 @@ import { Button3D } from '@/shared/components/ui/Button3D'
 import { audioService } from '@/shared/services/audioService'
 import { triggerHaptic } from '@/shared/utils/haptics'
 import {
+  GERMAN_BUCHSTABIEREN_PRESETS,
+  GERMAN_LETTER_SPELLING_MAP,
   GERMAN_PHONICS_ITEMS,
   GERMAN_PHONICS_QUIZ,
   GERMAN_PHONICS_TABS,
@@ -26,9 +28,10 @@ import {
 const SLOW_SPEECH_RATE = 0.58
 
 export const GermanAlphabetPage = () => {
-  const [activeTab, setActiveTab] = useState<GermanPhonicsCategory>('special')
+  const [activeTab, setActiveTab] = useState<GermanPhonicsCategory>('alphabet_az')
   const [selectedId, setSelectedId] = useState<string>(GERMAN_PHONICS_ITEMS[0].id)
   const [playingKey, setPlayingKey] = useState<string | null>(null)
+  const [spellInput, setSpellInput] = useState<string>('BERLIN')
   const [showQuiz, setShowQuiz] = useState(false)
   const [quizIdx, setQuizIdx] = useState(0)
   const [quizSelected, setQuizSelected] = useState<string | null>(null)
@@ -69,6 +72,23 @@ export const GermanAlphabetPage = () => {
   const handleSelectItem = (item: GermanPhonicsItem) => {
     setSelectedId(item.id)
     playGerman(`tile-${item.id}`, item.speakSample)
+  }
+
+  const spelledLetters = useMemo(() => {
+    const chars = Array.from(spellInput.trim().toUpperCase())
+    return chars
+      .map((ch) => {
+        const entry = GERMAN_LETTER_SPELLING_MAP[ch]
+        if (!entry) return null
+        return { char: ch, ...entry }
+      })
+      .filter((x): x is { char: string; name: string; ipa: string; speak: string } => Boolean(x))
+  }, [spellInput])
+
+  const handleSpellAll = () => {
+    if (spelledLetters.length === 0) return
+    const sequence = spelledLetters.map((item) => item.speak).join(', ')
+    playGerman('buchstabieren-all', sequence, 0.72)
   }
 
   const activeQuiz = GERMAN_PHONICS_QUIZ[quizIdx]
@@ -375,7 +395,7 @@ export const GermanAlphabetPage = () => {
                     </div>
                     <div>
                       <p className="text-xs font-brand font-extrabold text-slate-800">
-                        {item.label}
+                        {item.letterName ? `${item.letterName}` : item.label}
                       </p>
                       <p className="text-[11px] font-mono font-semibold text-blue-700 mt-0.5">
                         {item.ipa}
@@ -406,7 +426,23 @@ export const GermanAlphabetPage = () => {
                   </p>
                 </div>
 
-                <div className="flex items-center gap-1.5 shrink-0">
+                <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
+                  {selectedItem.speakLetter && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        playGerman(`letter-${selectedItem.id}`, selectedItem.speakLetter!, 0.75)
+                      }
+                      className={`min-h-[38px] px-3 rounded-xl border-2 text-xs font-brand font-black inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                        playingKey === `letter-${selectedItem.id}`
+                          ? 'bg-emerald-600 border-emerald-700 text-white'
+                          : 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100'
+                      }`}
+                    >
+                      <SpeakerHigh weight="fill" className="w-4 h-4" />
+                      Nama Huruf
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() =>
@@ -419,7 +455,7 @@ export const GermanAlphabetPage = () => {
                     }`}
                   >
                     <SpeakerHigh weight="fill" className="w-4 h-4" />
-                    Normal
+                    Contoh
                   </button>
                   <button
                     type="button"
@@ -490,6 +526,107 @@ export const GermanAlphabetPage = () => {
               </div>
             </aside>
           </div>
+
+          {/* Interactive Buchstabieren (Latihan Mengeja) Studio */}
+          <section
+            aria-label="Latihan Mengeja Buchstabieren"
+            className="rounded-3xl bg-white border-2 border-slate-200/90 p-5 sm:p-6 shadow-[0_4px_0_0_#E2E8F0] space-y-4"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p className="text-[11px] font-brand font-black uppercase tracking-wider text-blue-600">
+                  Latihan Mengeja • Goethe A1 Sprechen Teil 1
+                </p>
+                <h2 className="text-base sm:text-lg font-brand font-black text-slate-900 mt-0.5">
+                  Buchstabieren (Eja Nama &amp; Kata Huruf per Huruf)
+                </h2>
+                <p className="text-xs text-slate-500 font-medium mt-0.5">
+                  Ketik namamu sendiri atau pilih kata Jerman di bawah untuk mendengar cara mengejanya dalam bahasa Jerman.
+                </p>
+              </div>
+              <Button3D
+                variant="blue"
+                size="sm"
+                disabled={spelledLetters.length === 0}
+                onClick={handleSpellAll}
+                icon={<SpeakerHigh weight="fill" className="w-4 h-4" />}
+                className="text-xs shrink-0"
+              >
+                Eja Semua ({spelledLetters.length} Huruf)
+              </Button3D>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+              <input
+                type="text"
+                value={spellInput}
+                maxLength={24}
+                onChange={(e) => setSpellInput(e.target.value)}
+                placeholder="Ketik namamu atau kata Jerman (mis. MÜNCHEN)..."
+                aria-label="Kata untuk dieja"
+                className="flex-1 rounded-2xl border-2 border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm font-brand font-black uppercase tracking-wider text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+              />
+              <div className="flex flex-wrap items-center gap-1.5">
+                {GERMAN_BUCHSTABIEREN_PRESETS.map((preset) => (
+                  <button
+                    key={preset.word}
+                    type="button"
+                    onClick={() => {
+                      setSpellInput(preset.word)
+                      playGerman(`preset-${preset.word}`, preset.word)
+                    }}
+                    title={preset.hint}
+                    className={`px-2.5 py-1.5 rounded-xl text-[11px] font-brand font-black border transition-colors cursor-pointer ${
+                      spellInput.trim().toUpperCase() === preset.word
+                        ? 'bg-blue-600 border-blue-700 text-white'
+                        : 'bg-slate-100 border-slate-200 text-slate-700 hover:border-blue-300 hover:bg-blue-50'
+                    }`}
+                  >
+                    {preset.word}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {spelledLetters.length > 0 && (
+              <div className="flex flex-wrap gap-2 pt-1">
+                {spelledLetters.map((item, idx) => {
+                  const key = `spell-${idx}-${item.char}`
+                  const isPlaying = playingKey === key
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => playGerman(key, item.speak, 0.75)}
+                      className={`min-w-[68px] rounded-2xl border-2 px-3 py-2 text-center transition-all cursor-pointer ${
+                        isPlaying
+                          ? 'bg-blue-600 border-blue-700 text-white -translate-y-0.5'
+                          : 'bg-slate-50/90 border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 text-slate-900'
+                      }`}
+                    >
+                      <span className="block font-brand font-black text-lg leading-none">
+                        {item.char}
+                      </span>
+                      <span
+                        className={`block text-[11px] font-brand font-extrabold mt-1 ${
+                          isPlaying ? 'text-blue-100' : 'text-blue-700'
+                        }`}
+                      >
+                        {item.name}
+                      </span>
+                      <span
+                        className={`block text-[10px] font-mono ${
+                          isPlaying ? 'text-blue-200' : 'text-slate-400'
+                        }`}
+                      >
+                        {item.ipa}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+            )}
+          </section>
         </main>
       </div>
     </div>

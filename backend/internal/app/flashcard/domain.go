@@ -100,6 +100,73 @@ type DueQueueResponse struct {
 	Cards        []Card `json:"cards"`
 }
 
+// ReviewHistoryLogItem represents a single chronological flashcard review event.
+type ReviewHistoryLogItem struct {
+	ID           string    `json:"id"`
+	CardID       string    `json:"card_id"`
+	DeckID       string    `json:"deck_id"`
+	DeckTitle    string    `json:"deck_title"`
+	JLPTLevel    string    `json:"jlpt_level"`
+	FrontText    string    `json:"front_text"`
+	Reading      string    `json:"reading,omitempty"`
+	BackMeaning  string    `json:"back_meaning"`
+	Quality      int       `json:"quality"`
+	IntervalDays int       `json:"interval_days"`
+	EaseFactor   float64   `json:"ease_factor"`
+	NextReviewAt time.Time `json:"next_review_at"`
+	ReviewedAt   time.Time `json:"reviewed_at"`
+}
+
+// ScheduledCardItem represents a learned card and its upcoming SRS review schedule.
+type ScheduledCardItem struct {
+	CardID         string     `json:"card_id"`
+	DeckID         string     `json:"deck_id"`
+	DeckTitle      string     `json:"deck_title"`
+	JLPTLevel      string     `json:"jlpt_level"`
+	FrontText      string     `json:"front_text"`
+	Reading        string     `json:"reading,omitempty"`
+	BackMeaning    string     `json:"back_meaning"`
+	IntervalDays   int        `json:"interval_days"`
+	Repetitions    int        `json:"repetitions"`
+	EaseFactor     float64    `json:"ease_factor"`
+	IsDue          bool       `json:"is_due"`
+	NextReviewAt   time.Time  `json:"next_review_at"`
+	LastReviewedAt *time.Time `json:"last_reviewed_at,omitempty"`
+}
+
+// TroubleCardItem highlights a card frequently rated "Ulangi" (quality < 3).
+type TroubleCardItem struct {
+	CardID         string     `json:"card_id"`
+	DeckID         string     `json:"deck_id"`
+	DeckTitle      string     `json:"deck_title"`
+	JLPTLevel      string     `json:"jlpt_level"`
+	FrontText      string     `json:"front_text"`
+	Reading        string     `json:"reading,omitempty"`
+	BackMeaning    string     `json:"back_meaning"`
+	LapseCount     int        `json:"lapse_count"`
+	TotalReviews   int        `json:"total_reviews"`
+	NextReviewAt   *time.Time `json:"next_review_at,omitempty"`
+	LastReviewedAt time.Time  `json:"last_reviewed_at"`
+}
+
+// ReviewHistorySummary aggregates key SRS retention metrics for a language track.
+type ReviewHistorySummary struct {
+	ReviewedToday     int `json:"reviewed_today"`
+	TotalReviews      int `json:"total_reviews"`
+	RememberedReviews int `json:"remembered_reviews"`
+	AccuracyPercent   int `json:"accuracy_percent"`
+	TotalLearned      int `json:"total_learned"`
+	TotalDue          int `json:"total_due"`
+}
+
+// ReviewHistoryResponse bundles chronological review logs, upcoming schedule, and trouble cards.
+type ReviewHistoryResponse struct {
+	Summary       ReviewHistorySummary   `json:"summary"`
+	RecentLogs    []ReviewHistoryLogItem `json:"recent_logs"`
+	UpcomingCards []ScheduledCardItem    `json:"upcoming_cards"`
+	TroubleCards  []TroubleCardItem      `json:"trouble_cards"`
+}
+
 // ReviewCardRequest represents the user's self-assessed recall quality (0..5).
 type ReviewCardRequest struct {
 	Quality *int `json:"quality"`
@@ -321,6 +388,7 @@ type Repository interface {
 	ListDecksPaginated(ctx context.Context, userID string, filter DeckListFilter) (*PaginatedDecksResponse, error)
 	GetDeckWithCards(ctx context.Context, userID string, deckID string) (*DeckDetailResponse, error)
 	ListDueCards(ctx context.Context, userID string, languageCode string, limit int) (*DueQueueResponse, error)
+	GetReviewHistory(ctx context.Context, userID string, languageCode string, limit int) (*ReviewHistoryResponse, error)
 	CardExists(ctx context.Context, cardID string) (bool, error)
 	GetCardDeckLevel(ctx context.Context, cardID string) (string, error)
 	GetCardProgress(ctx context.Context, userID string, cardID string) (*CardProgress, error)
@@ -334,5 +402,6 @@ type Usecase interface {
 	ListDecksPaginated(ctx context.Context, userID string, filter DeckListFilter) (*PaginatedDecksResponse, error)
 	GetDeck(ctx context.Context, userID string, deckID string) (*DeckDetailResponse, error)
 	GetDueQueue(ctx context.Context, userID string, languageCode string, limit int) (*DueQueueResponse, error)
+	GetReviewHistory(ctx context.Context, userID string, languageCode string, limit int) (*ReviewHistoryResponse, error)
 	ReviewCard(ctx context.Context, userID string, cardID string, quality int) (*ReviewCardResponse, error)
 }

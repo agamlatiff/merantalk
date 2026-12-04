@@ -13,6 +13,7 @@ import {
   Cards,
   CheckCircle,
   CircleNotch,
+  ClockClockwise,
   ClockCountdown,
   X,
   ArrowsClockwise,
@@ -29,6 +30,7 @@ import { Skeleton } from '@/shared/components/ui/Skeleton'
 import { KodiCharacter } from '@/shared/components/ui/KodiCharacter'
 import { FlashcardHeroIllustration } from '@/features/flashcard/components/FlashcardHeroIllustration'
 import { FlashcardDeckCard } from '@/features/flashcard/components/FlashcardDeckCard'
+import { FlashcardHistoryPanel } from '@/features/flashcard/components/FlashcardHistoryPanel'
 import { useUser } from '@/features/user/hooks/useUser'
 import { useAuthStore } from '@/features/auth/store/authStore'
 import {
@@ -50,6 +52,7 @@ import {
   flashcardService,
   FLASHCARD_DECKS_QUERY_KEY,
   FLASHCARD_DUE_QUERY_KEY,
+  FLASHCARD_HISTORY_QUERY_KEY,
 } from '@/features/flashcard/services/flashcardService'
 import {
   getFlashcardDeckSlug,
@@ -308,10 +311,24 @@ export const FlashcardPage = () => {
     staleTime: 1000 * 60,
   })
 
+  const [lobbyTab, setLobbyTab] = useState<'decks' | 'history'>('decks')
+
   const { data: dueQueue, isLoading: dueLoading } = useQuery({
     queryKey: [...FLASHCARD_DUE_QUERY_KEY, userIdKey, activeLanguageCode],
     queryFn: ({ signal }) => flashcardService.getDueQueue(activeLanguageCode, 20, { signal }),
     enabled: Boolean(userData.isAuthenticated && userData.user),
+    staleTime: 1000 * 30,
+  })
+
+  const {
+    data: reviewHistory,
+    isLoading: historyLoading,
+    isError: historyError,
+    refetch: refetchHistory,
+  } = useQuery({
+    queryKey: [...FLASHCARD_HISTORY_QUERY_KEY, userIdKey, activeLanguageCode],
+    queryFn: ({ signal }) => flashcardService.getReviewHistory(activeLanguageCode, 40, { signal }),
+    enabled: Boolean(userData.isAuthenticated && userData.user && lobbyTab === 'history'),
     staleTime: 1000 * 30,
   })
 
@@ -382,6 +399,7 @@ export const FlashcardPage = () => {
       }
       void queryClient.invalidateQueries({ queryKey: FLASHCARD_DECKS_QUERY_KEY })
       void queryClient.invalidateQueries({ queryKey: FLASHCARD_DUE_QUERY_KEY })
+      void queryClient.invalidateQueries({ queryKey: FLASHCARD_HISTORY_QUERY_KEY })
       void queryClient.invalidateQueries({ queryKey: getProfileQueryKey(userIdKey) })
       void queryClient.invalidateQueries({ queryKey: getDailyRewardsQueryKey(userIdKey) })
       void queryClient.invalidateQueries({ queryKey: getActivityLogsQueryKey(userIdKey) })
@@ -1120,7 +1138,9 @@ export const FlashcardPage = () => {
   const examBadgePrefix = isJapaneseTrack ? 'JLPT' : 'CEFR'
   const heroRangeText = isJapaneseTrack
     ? 'JLPT N5 hingga N1'
-    : `CEFR ${levelCodes[0] ?? 'A1'} hingga ${levelCodes[levelCodes.length - 1] ?? 'C2'} (TOEFL iBT)`
+    : isGermanTrack
+      ? `CEFR ${levelCodes[0] ?? 'A1'} hingga ${levelCodes[levelCodes.length - 1] ?? 'C2'} (Goethe-Zertifikat)`
+      : `CEFR ${levelCodes[0] ?? 'A1'} hingga ${levelCodes[levelCodes.length - 1] ?? 'C2'} (TOEFL iBT)`
 
   return (
     <div className="min-h-screen bg-[#FAFAF9] text-slate-900 font-sans flex selection:bg-blue-600/20">
@@ -1261,6 +1281,69 @@ export const FlashcardPage = () => {
           </div>
         )}
 
+        {/* Lobby View Switcher: Decks vs. Review History & Schedule */}
+        <div className="flex items-center gap-2 border-b border-slate-200/80 pb-3">
+          <button
+            type="button"
+            onClick={() => setLobbyTab('decks')}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-2xl text-xs sm:text-sm font-brand font-black transition-all cursor-pointer ${
+              lobbyTab === 'decks'
+                ? 'bg-blue-600 text-white shadow-[0_3px_0_0_#1D4ED8]'
+                : 'bg-white text-slate-600 border-2 border-slate-200 hover:border-blue-300 hover:text-blue-600'
+            }`}
+          >
+            <Cards weight="fill" className="w-4 h-4" />
+            <span>Dek &amp; Ulasan</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setLobbyTab('history')}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-2xl text-xs sm:text-sm font-brand font-black transition-all cursor-pointer ${
+              lobbyTab === 'history'
+                ? 'bg-blue-600 text-white shadow-[0_3px_0_0_#1D4ED8]'
+                : 'bg-white text-slate-600 border-2 border-slate-200 hover:border-blue-300 hover:text-blue-600'
+            }`}
+          >
+            <ClockClockwise weight="fill" className="w-4 h-4" />
+            <span>Riwayat &amp; Jadwal</span>
+            {totalDue > 0 && (
+              <span
+                className={`px-1.5 py-0.5 rounded-full text-[10px] font-black ${
+                  lobbyTab === 'history' ? 'bg-white/20 text-white' : 'bg-amber-100 text-amber-800'
+                }`}
+              >
+                {totalDue}
+              </span>
+            )}
+          </button>
+        </div>
+
+        {lobbyTab === 'history' ? (
+          <FlashcardHistoryPanel
+            isAuthenticated={userData.isAuthenticated}
+            isLoading={historyLoading}
+            isError={historyError}
+            history={reviewHistory}
+            onRetry={() => void refetchHistory()}
+            onStartDueReview={
+              totalDue > 0 && (dueQueue?.cards.length ?? 0) > 0 ? startDueReviewSession : undefined
+            }
+            onOpenDeckById={(deckId) => {
+              setLobbyTab('decks')
+              handledDeckParamRef.current = null
+              setSearchParams(
+                (prev) => {
+                  const next = new URLSearchParams(prev)
+                  next.set('deck', deckId)
+                  return next
+                },
+                { replace: true }
+              )
+            }}
+            onNavigateRegister={() => navigate('/register?from=guest')}
+          />
+        ) : (
+          <>
         {/* Unified 1-Row Filter Toolbar */}
         <FilterToolbar
           levelOptions={levelOptions.map((opt) => ({
@@ -1422,6 +1505,8 @@ export const FlashcardPage = () => {
             </>
           )}
         </section>
+          </>
+        )}
       </main>
     </div>
   )

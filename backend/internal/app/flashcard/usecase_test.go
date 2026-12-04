@@ -80,6 +80,14 @@ func (s *stubFlashcardRepo) ListDueCards(_ context.Context, _ string, _ string, 
 	return &DueQueueResponse{}, nil
 }
 
+func (s *stubFlashcardRepo) GetReviewHistory(_ context.Context, _ string, _ string, _ int) (*ReviewHistoryResponse, error) {
+	return &ReviewHistoryResponse{
+		RecentLogs:    []ReviewHistoryLogItem{},
+		UpcomingCards: []ScheduledCardItem{},
+		TroubleCards:  []TroubleCardItem{},
+	}, nil
+}
+
 func (s *stubFlashcardRepo) CardExists(_ context.Context, _ string) (bool, error) {
 	return s.cardExists, nil
 }

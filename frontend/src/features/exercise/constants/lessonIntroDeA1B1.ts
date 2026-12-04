@@ -6683,5 +6683,1409 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
       ]
     },
     "contrastiveTip": "Hindari 'Gib mir das Buch! (terlalu keras)'; bentuk baku Jerman adalah 'Gib mir doch bitte mal das Buch!' — Penambahan 'doch bitte mal' mengubah perintah kaku menjadi permintaan santai yang hangat."
+  },
+  "de-a1-u0-alfabet-az": {
+    "headline": "26 Huruf A–Z & Latihan Mengeja (Buchstabieren)",
+    "subtitle": "Kenali bunyi 26 huruf A–Z Jerman beserta huruf jebakan (V, W, J, Z) dan cara mengeja nama!",
+    "items": [
+      {
+        "symbol": "V = Fau (/f/)",
+        "reading": "Vater • vier • viel",
+        "meaning": "Huruf V dibaca 'F'",
+        "mnemonic": "Di kata asli Jerman, V dibaca 'F': Vater = Fater, vier = fir.",
+        "speakText": "Vater, vier"
+      },
+      {
+        "symbol": "W = We (/v/)",
+        "reading": "Wasser • woher • wie",
+        "meaning": "Huruf W dibaca 'V'",
+        "mnemonic": "Gigi atas menyentuh bibir bawah: Wasser = Vaser.",
+        "speakText": "Wasser, woher"
+      },
+      {
+        "symbol": "J = Jot (/j/)",
+        "reading": "Ja • Jahr • Jacke",
+        "meaning": "Huruf J dibaca 'Y'",
+        "mnemonic": "Ja = Ya, Juni = Yuni, Jacke = Yake.",
+        "speakText": "Ja, Jacke"
+      },
+      {
+        "symbol": "Z = Zet (/ts/)",
+        "reading": "zwei • Zimmer • Zug",
+        "meaning": "Huruf Z dibaca 'TS'",
+        "mnemonic": "Selalu tajam 'ts': zwei = tsvai, Zimmer = tsimer.",
+        "speakText": "zwei, Zimmer"
+      }
+    ],
+    "grammarSummary": {
+      "code": "U0-ALFABET",
+      "title": "26 Huruf A–Z & Buchstabieren",
+      "formula": "V = /f/ • W = /v/ • J = /y/ • Z = /ts/ • Y = Ypsilon",
+      "formulaReading": "Können Sie das bitte buchstabieren?",
+      "explanation": "Menguasai bunyi 26 huruf A–Z memudahkanmu membaca kata baru dan mengeja nama saat ujian Goethe A1 Sprechen Teil 1.",
+      "examples": [
+        {
+          "jp": "Mein Name ist Anna: A – N – N – A.",
+          "reading": "/aː - ɛn - ɛn - aː/",
+          "id": "Nama saya Anna: A – N – N – A."
+        },
+        {
+          "jp": "Wie schreibt man Ihren Nachnamen?",
+          "reading": "/viː ʃʁaɪ̯pt man ˈiːʁən ˈnaːxnaːmən/",
+          "id": "Bagaimana cara mengeja nama keluarga Anda?"
+        }
+      ]
+    },
+    "contrastiveTip": "Buka Studio Huruf (/alfabet/de) di sidebar 'Huruf' kapan saja untuk mencoba papan 26 huruf lengkap + alat latihan mengeja namamu sendiri!"
+  },
+  "de-a1-u0-gabungan-bunyi": {
+    "headline": "14 Gabungan Bunyi Wajib Jerman",
+    "subtitle": "Kuasai pola ei, ie, eu/äu, au, sch, ch, sp-/st-, pf, ng, ck, tz, chs, -ig, dan -tion.",
+    "items": [
+      {
+        "symbol": "ei vs ie",
+        "reading": "eins (ai) • sieben (ii)",
+        "meaning": "ei = ai | ie = i panjang",
+        "mnemonic": "Trik cepat: lihat huruf keduanya! ei → ai, ie → i panjang.",
+        "speakText": "eins, sieben"
+      },
+      {
+        "symbol": "eu / äu",
+        "reading": "Deutsch • Euro • Häuser",
+        "meaning": "Dibaca 'oi'",
+        "mnemonic": "Keduanya sama persis dibaca 'oi'.",
+        "speakText": "Deutsch, Euro"
+      },
+      {
+        "symbol": "sp- / st-",
+        "reading": "sprechen • Straße • Sport",
+        "meaning": "Dibaca 'syp-' / 'syt-'",
+        "mnemonic": "Di awal kata, S sebelum P/T selalu berubah jadi 'sy'.",
+        "speakText": "sprechen, Straße"
+      },
+      {
+        "symbol": "chs • -ig • -tion",
+        "reading": "sechs • zwanzig • Information",
+        "meaning": "ks • -ikh • -tsion",
+        "mnemonic": "sechs = zeks, zwanzig = tsvantsikh, Information = informatsion.",
+        "speakText": "sechs, zwanzig, Information"
+      }
+    ],
+    "grammarSummary": {
+      "code": "U0-BUNYI",
+      "title": "14 Gabungan Bunyi Wajib Jerman",
+      "formula": "ei=/aɪ̯/ • ie=/iː/ • eu=/ɔɪ̯/ • sch=/ʃ/ • chs=/ks/ • -ig=/ɪç/ • -tion=/tsi̯oːn/",
+      "formulaReading": "Ich spreche Deutsch und lerne zwanzig Wörter.",
+      "explanation": "Bahasa Jerman sangat konsisten: begitu kamu hafal 14 gabungan bunyi ini, kamu bisa membaca hampir semua kata Jerman dengan tepat!",
+      "examples": [
+        {
+          "jp": "Ich spreche Deutsch.",
+          "reading": "/ɪç ˈʃpʁɛçə dɔɪ̯tʃ/",
+          "id": "Saya berbicara bahasa Jerman."
+        },
+        {
+          "jp": "Die Information ist am Gleis sechs.",
+          "reading": "/diː ɪnfɔʁmaˈtsi̯oːn ɪst am ɡlaɪ̯s zɛks/",
+          "id": "Pusat informasi ada di peron enam."
+        }
+      ]
+    },
+    "contrastiveTip": "Jangan tertukar 'ei' (ai) dan 'ie' (ii) — serta ingat '-tion' di Jerman dibaca '-tsion' (bukan '-syen' seperti Inggris)."
+  },
+  "de-a1-u17-kosakata": {
+    "headline": "Kosakata: Buah, Sayur, Daging & Ikan",
+    "subtitle": "Kosakata bahan makanan segar (Obst, Gemüse, Fleisch, Fisch, Milch, Ei, Salz, Zucker) serta pola menyebut bahan tanpa kata sandang saat memasak atau makan.",
+    "items": [
+      {
+        "symbol": "das Obst",
+        "reading": "/das oːpst/",
+        "meaning": "Buah-buahan",
+        "mnemonic": "'das Obst' = buah-buahan (tidak ada bentuk jamak, selalu tunggal).",
+        "speakText": "das Obst"
+      },
+      {
+        "symbol": "das Gemüse",
+        "reading": "/das ɡəˈmyːzə/",
+        "meaning": "Sayur-sayuran",
+        "mnemonic": "'das Gemüse' = sayur-sayuran (huruf ü dibaca bibir bulat 'u' + lidah 'i').",
+        "speakText": "das Gemüse"
+      },
+      {
+        "symbol": "das Fleisch",
+        "reading": "/das flaɪ̯ʃ/",
+        "meaning": "Daging",
+        "mnemonic": "'das Fleisch' = daging (ei dibaca 'ai', sch dibaca 'sy').",
+        "speakText": "das Fleisch"
+      },
+      {
+        "symbol": "der Fisch",
+        "reading": "/deːɐ̯ fɪʃ/",
+        "meaning": "Ikan",
+        "mnemonic": "'der Fisch' = ikan.",
+        "speakText": "der Fisch"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-017",
+      "title": "Bahan Makanan Tanpa Kata Sandang (Nullartikel) & Memasak",
+      "formula": "Ich esse / kaufe / brauche + [Milch / Fleisch / Gemüse / Obst] (tanpa ein/eine)",
+      "formulaReading": "Ich trinke Milch. • Ich brauche Salz und Zucker. • Wir kochen Gemüse.",
+      "explanation": "Untuk makanan dan cairan yang tidak dihitung per buah (Milch, Wasser, Fleisch, Fisch, Obst, Gemüse, Salz, Zucker), bahasa Jerman tidak memakai 'ein/eine' di depannya.",
+      "examples": [
+        {
+          "jp": "Ich kaufe frisches Obst und Gemüse auf dem Markt.",
+          "reading": "/ɪç ˈkaʊ̯fə ˈfʁɪʃəs oːpst ʊnt ɡəˈmyːzə aʊ̯f deːm maʁkt/",
+          "id": "Saya membeli buah dan sayur segar di pasar."
+        },
+        {
+          "jp": "Wir brauchen noch Milch, Eier, Salz und Zucker.",
+          "reading": "/viːɐ̯ ˈbʁaʊ̯xn̩ nɔx mɪlç, ˈaɪ̯ɐ, zalts ʊnt ˈtsʊkɐ/",
+          "id": "Kita masih butuh susu, telur, garam, dan gula."
+        }
+      ]
+    },
+    "contrastiveTip": "Untuk 'tidak ada / bukan' pada bahan makanan tanpa artikel, pakai 'kein / keine' (contoh: 'Ich esse kein Fleisch', 'Ich trinke keine Milch')."
+  },
+  "de-a1-u17-pola-kalimat": {
+    "headline": "Pola Kalimat: Bahan Makanan Tanpa Artikel & kein/keine",
+    "subtitle": "Kosakata bahan makanan segar (Obst, Gemüse, Fleisch, Fisch, Milch, Ei, Salz, Zucker) serta pola menyebut bahan tanpa kata sandang saat memasak atau makan.",
+    "items": [
+      {
+        "symbol": "die Milch",
+        "reading": "/diː mɪlç/",
+        "meaning": "Susu",
+        "mnemonic": "'die Milch' = susu (cairan tanpa artikel saat disebut secara umum).",
+        "speakText": "die Milch"
+      },
+      {
+        "symbol": "das Ei (die Eier)",
+        "reading": "/das aɪ̯ / diː ˈaɪ̯ɐ/",
+        "meaning": "Telur",
+        "mnemonic": "Tunggal 'das Ei', jamak 'die Eier' (telur-telur).",
+        "speakText": "das Ei"
+      },
+      {
+        "symbol": "das Salz",
+        "reading": "/das zalts/",
+        "meaning": "Garam",
+        "mnemonic": "'das Salz' = garam; 's' di depan vokal dibaca 'z', 'z' di belakang dibaca 'ts'.",
+        "speakText": "das Salz"
+      },
+      {
+        "symbol": "der Zucker",
+        "reading": "/deːɐ̯ ˈtsʊkɐ/",
+        "meaning": "Gula",
+        "mnemonic": "'der Zucker' = gula (Z = ts, ck = k tegas).",
+        "speakText": "der Zucker"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-017",
+      "title": "Bahan Makanan Tanpa Kata Sandang (Nullartikel) & Memasak",
+      "formula": "Ich esse / kaufe / brauche + [Milch / Fleisch / Gemüse / Obst] (tanpa ein/eine)",
+      "formulaReading": "Ich trinke Milch. • Ich brauche Salz und Zucker. • Wir kochen Gemüse.",
+      "explanation": "Untuk makanan dan cairan yang tidak dihitung per buah (Milch, Wasser, Fleisch, Fisch, Obst, Gemüse, Salz, Zucker), bahasa Jerman tidak memakai 'ein/eine' di depannya.",
+      "examples": [
+        {
+          "jp": "Ich kaufe frisches Obst und Gemüse auf dem Markt.",
+          "reading": "/ɪç ˈkaʊ̯fə ˈfʁɪʃəs oːpst ʊnt ɡəˈmyːzə aʊ̯f deːm maʁkt/",
+          "id": "Saya membeli buah dan sayur segar di pasar."
+        },
+        {
+          "jp": "Wir brauchen noch Milch, Eier, Salz und Zucker.",
+          "reading": "/viːɐ̯ ˈbʁaʊ̯xn̩ nɔx mɪlç, ˈaɪ̯ɐ, zalts ʊnt ˈtsʊkɐ/",
+          "id": "Kita masih butuh susu, telur, garam, dan gula."
+        }
+      ]
+    },
+    "contrastiveTip": "Untuk 'tidak ada / bukan' pada bahan makanan tanpa artikel, pakai 'kein / keine' (contoh: 'Ich esse kein Fleisch', 'Ich trinke keine Milch')."
+  },
+  "de-a1-u17-menyimak-bicara": {
+    "headline": "Latihan Dengar & Ucap: Bahan Dapur & Memasak",
+    "subtitle": "Kosakata bahan makanan segar (Obst, Gemüse, Fleisch, Fisch, Milch, Ei, Salz, Zucker) serta pola menyebut bahan tanpa kata sandang saat memasak atau makan.",
+    "items": [
+      {
+        "symbol": "das Fleisch",
+        "reading": "/das flaɪ̯ʃ/",
+        "meaning": "Daging",
+        "mnemonic": "'das Fleisch' = daging (ei dibaca 'ai', sch dibaca 'sy').",
+        "speakText": "das Fleisch"
+      },
+      {
+        "symbol": "der Fisch",
+        "reading": "/deːɐ̯ fɪʃ/",
+        "meaning": "Ikan",
+        "mnemonic": "'der Fisch' = ikan.",
+        "speakText": "der Fisch"
+      },
+      {
+        "symbol": "die Milch",
+        "reading": "/diː mɪlç/",
+        "meaning": "Susu",
+        "mnemonic": "'die Milch' = susu (cairan tanpa artikel saat disebut secara umum).",
+        "speakText": "die Milch"
+      },
+      {
+        "symbol": "das Ei (die Eier)",
+        "reading": "/das aɪ̯ / diː ˈaɪ̯ɐ/",
+        "meaning": "Telur",
+        "mnemonic": "Tunggal 'das Ei', jamak 'die Eier' (telur-telur).",
+        "speakText": "das Ei"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-017",
+      "title": "Bahan Makanan Tanpa Kata Sandang (Nullartikel) & Memasak",
+      "formula": "Ich esse / kaufe / brauche + [Milch / Fleisch / Gemüse / Obst] (tanpa ein/eine)",
+      "formulaReading": "Ich trinke Milch. • Ich brauche Salz und Zucker. • Wir kochen Gemüse.",
+      "explanation": "Untuk makanan dan cairan yang tidak dihitung per buah (Milch, Wasser, Fleisch, Fisch, Obst, Gemüse, Salz, Zucker), bahasa Jerman tidak memakai 'ein/eine' di depannya.",
+      "examples": [
+        {
+          "jp": "Ich kaufe frisches Obst und Gemüse auf dem Markt.",
+          "reading": "/ɪç ˈkaʊ̯fə ˈfʁɪʃəs oːpst ʊnt ɡəˈmyːzə aʊ̯f deːm maʁkt/",
+          "id": "Saya membeli buah dan sayur segar di pasar."
+        },
+        {
+          "jp": "Wir brauchen noch Milch, Eier, Salz und Zucker.",
+          "reading": "/viːɐ̯ ˈbʁaʊ̯xn̩ nɔx mɪlç, ˈaɪ̯ɐ, zalts ʊnt ˈtsʊkɐ/",
+          "id": "Kita masih butuh susu, telur, garam, dan gula."
+        }
+      ]
+    },
+    "contrastiveTip": "Untuk 'tidak ada / bukan' pada bahan makanan tanpa artikel, pakai 'kein / keine' (contoh: 'Ich esse kein Fleisch', 'Ich trinke keine Milch')."
+  },
+  "de-a1-u18-kosakata": {
+    "headline": "Kosakata: Takaran & Kemasan (Kilo, Pfund, Liter, Flasche)",
+    "subtitle": "Kosakata belanja harian di supermarket (Kilo, Pfund, Liter, Flasche, Packung, Sonderangebot) serta cara meminta jumlah barang dan menanyakan harga.",
+    "items": [
+      {
+        "symbol": "das Kilo",
+        "reading": "/das ˈkiːlo/",
+        "meaning": "Kilogram",
+        "mnemonic": "Satuan berat 'Kilo' tidak ditambah -s setelah angka (zwei Kilo).",
+        "speakText": "das Kilo"
+      },
+      {
+        "symbol": "das Pfund",
+        "reading": "/das pfʊnt/",
+        "meaning": "Setengah kilo (500 gram)",
+        "mnemonic": "'ein Pfund' di Jerman selalu berarti 500 gram.",
+        "speakText": "das Pfund"
+      },
+      {
+        "symbol": "der Liter",
+        "reading": "/deːɐ̯ ˈliːtɐ/",
+        "meaning": "Liter",
+        "mnemonic": "'der Liter' tetap 'Liter' setelah angka (zwei Liter).",
+        "speakText": "der Liter"
+      },
+      {
+        "symbol": "die Flasche",
+        "reading": "/diː ˈflaʃə/",
+        "meaning": "Botol",
+        "mnemonic": "Tunggal 'eine Flasche', jamak 'zwei Flaschen'.",
+        "speakText": "die Flasche"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-018",
+      "title": "Menyebut Takaran, Kemasan & Harga di Supermarket",
+      "formula": "ein Kilo / ein Pfund / eine Flasche / eine Packung + [Nama Barang]",
+      "formulaReading": "Ich möchte ein Kilo Äpfel und eine Flasche Wasser.",
+      "explanation": "Satuan berat dan ukuran (Kilo, Gramm, Pfund, Liter) tetap berbentuk tunggal setelah angka (zwei Kilo, drei Liter). Sedangkan kemasan (Flasche, Packung, Dose) berubah jamak (zwei Flaschen, zwei Packungen).",
+      "examples": [
+        {
+          "jp": "Ich hätte gern ein Kilo Tomaten und ein Pfund Käse.",
+          "reading": "/ɪç ˈhɛtə ɡɛʁn aɪ̯n ˈkiːlo toˈmaːtn̩ ʊnt aɪ̯n pfʊnt ˈkɛːzə/",
+          "id": "Saya mau satu kilo tomat dan setengah kilo keju."
+        },
+        {
+          "jp": "Die Milch ist heute im Sonderangebot und kostet nur einen Euro.",
+          "reading": "/diː mɪlç ɪst ˈhɔɪ̯tə ɪm ˈzɔndɐˌanɡəboːt/",
+          "id": "Susu hari ini sedang diskon spesial dan harganya hanya satu euro."
+        }
+      ]
+    },
+    "contrastiveTip": "Di Jerman, 'ein Pfund' berarti tepat 500 gram (setengah kilogram) — sangat sering muncul di pasar dan soal ujian Goethe A1!"
+  },
+  "de-a1-u18-pola-kalimat": {
+    "headline": "Pola Kalimat: Satuan Tunggal vs Kemasan Jamak",
+    "subtitle": "Kosakata belanja harian di supermarket (Kilo, Pfund, Liter, Flasche, Packung, Sonderangebot) serta cara meminta jumlah barang dan menanyakan harga.",
+    "items": [
+      {
+        "symbol": "die Packung",
+        "reading": "/diː ˈpakʊŋ/",
+        "meaning": "Kemasan / bungkus kotak",
+        "mnemonic": "'die Packung' (jamak: die Packungen) = kemasan / bungkus.",
+        "speakText": "die Packung"
+      },
+      {
+        "symbol": "das Sonderangebot",
+        "reading": "/das ˈzɔndɐˌanɡəboːt/",
+        "meaning": "Promo / diskon spesial",
+        "mnemonic": "'im Sonderangebot' = sedang diskon spesial di supermarket.",
+        "speakText": "das Sonderangebot"
+      },
+      {
+        "symbol": "die Kasse",
+        "reading": "/diː ˈkasə/",
+        "meaning": "Kasir",
+        "mnemonic": "'an der Kasse bezahlen' = membayar di kasir.",
+        "speakText": "die Kasse"
+      },
+      {
+        "symbol": "die Tüte",
+        "reading": "/diː ˈtyːtə/",
+        "meaning": "Kantong belanja",
+        "mnemonic": "Di Jerman, kasir biasanya bertanya: 'Brauchen Sie eine Tüte?' (berbayar kecil).",
+        "speakText": "die Tüte"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-018",
+      "title": "Menyebut Takaran, Kemasan & Harga di Supermarket",
+      "formula": "ein Kilo / ein Pfund / eine Flasche / eine Packung + [Nama Barang]",
+      "formulaReading": "Ich möchte ein Kilo Äpfel und eine Flasche Wasser.",
+      "explanation": "Satuan berat dan ukuran (Kilo, Gramm, Pfund, Liter) tetap berbentuk tunggal setelah angka (zwei Kilo, drei Liter). Sedangkan kemasan (Flasche, Packung, Dose) berubah jamak (zwei Flaschen, zwei Packungen).",
+      "examples": [
+        {
+          "jp": "Ich hätte gern ein Kilo Tomaten und ein Pfund Käse.",
+          "reading": "/ɪç ˈhɛtə ɡɛʁn aɪ̯n ˈkiːlo toˈmaːtn̩ ʊnt aɪ̯n pfʊnt ˈkɛːzə/",
+          "id": "Saya mau satu kilo tomat dan setengah kilo keju."
+        },
+        {
+          "jp": "Die Milch ist heute im Sonderangebot und kostet nur einen Euro.",
+          "reading": "/diː mɪlç ɪst ˈhɔɪ̯tə ɪm ˈzɔndɐˌanɡəboːt/",
+          "id": "Susu hari ini sedang diskon spesial dan harganya hanya satu euro."
+        }
+      ]
+    },
+    "contrastiveTip": "Di Jerman, 'ein Pfund' berarti tepat 500 gram (setengah kilogram) — sangat sering muncul di pasar dan soal ujian Goethe A1!"
+  },
+  "de-a1-u18-menyimak-bicara": {
+    "headline": "Latihan Dengar & Ucap: Belanja & Diskon di Supermarket",
+    "subtitle": "Kosakata belanja harian di supermarket (Kilo, Pfund, Liter, Flasche, Packung, Sonderangebot) serta cara meminta jumlah barang dan menanyakan harga.",
+    "items": [
+      {
+        "symbol": "der Liter",
+        "reading": "/deːɐ̯ ˈliːtɐ/",
+        "meaning": "Liter",
+        "mnemonic": "'der Liter' tetap 'Liter' setelah angka (zwei Liter).",
+        "speakText": "der Liter"
+      },
+      {
+        "symbol": "die Flasche",
+        "reading": "/diː ˈflaʃə/",
+        "meaning": "Botol",
+        "mnemonic": "Tunggal 'eine Flasche', jamak 'zwei Flaschen'.",
+        "speakText": "die Flasche"
+      },
+      {
+        "symbol": "die Packung",
+        "reading": "/diː ˈpakʊŋ/",
+        "meaning": "Kemasan / bungkus kotak",
+        "mnemonic": "'die Packung' (jamak: die Packungen) = kemasan / bungkus.",
+        "speakText": "die Packung"
+      },
+      {
+        "symbol": "das Sonderangebot",
+        "reading": "/das ˈzɔndɐˌanɡəboːt/",
+        "meaning": "Promo / diskon spesial",
+        "mnemonic": "'im Sonderangebot' = sedang diskon spesial di supermarket.",
+        "speakText": "das Sonderangebot"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-018",
+      "title": "Menyebut Takaran, Kemasan & Harga di Supermarket",
+      "formula": "ein Kilo / ein Pfund / eine Flasche / eine Packung + [Nama Barang]",
+      "formulaReading": "Ich möchte ein Kilo Äpfel und eine Flasche Wasser.",
+      "explanation": "Satuan berat dan ukuran (Kilo, Gramm, Pfund, Liter) tetap berbentuk tunggal setelah angka (zwei Kilo, drei Liter). Sedangkan kemasan (Flasche, Packung, Dose) berubah jamak (zwei Flaschen, zwei Packungen).",
+      "examples": [
+        {
+          "jp": "Ich hätte gern ein Kilo Tomaten und ein Pfund Käse.",
+          "reading": "/ɪç ˈhɛtə ɡɛʁn aɪ̯n ˈkiːlo toˈmaːtn̩ ʊnt aɪ̯n pfʊnt ˈkɛːzə/",
+          "id": "Saya mau satu kilo tomat dan setengah kilo keju."
+        },
+        {
+          "jp": "Die Milch ist heute im Sonderangebot und kostet nur einen Euro.",
+          "reading": "/diː mɪlç ɪst ˈhɔɪ̯tə ɪm ˈzɔndɐˌanɡəboːt/",
+          "id": "Susu hari ini sedang diskon spesial dan harganya hanya satu euro."
+        }
+      ]
+    },
+    "contrastiveTip": "Di Jerman, 'ein Pfund' berarti tepat 500 gram (setengah kilogram) — sangat sering muncul di pasar dan soal ujian Goethe A1!"
+  },
+  "de-a1-u19-kosakata": {
+    "headline": "Kosakata: Negara-Negara D-A-CH & Dunia",
+    "subtitle": "Kosakata negara (Deutschland, Indonesien, Österreich, Schweiz), bahasa (Deutsch, Englisch, Indonesisch), serta aturan kata depan aus / in / nach.",
+    "items": [
+      {
+        "symbol": "Deutschland",
+        "reading": "/ˈdɔɪ̯tʃlant/",
+        "meaning": "Jerman",
+        "mnemonic": "'Deutschland' tidak memakai artikel: in Deutschland / nach Deutschland.",
+        "speakText": "Deutschland"
+      },
+      {
+        "symbol": "Indonesien",
+        "reading": "/ɪndoˈneːziən/",
+        "meaning": "Indonesia",
+        "mnemonic": "'Indonesien' dibaca 'in-do-NE-zi-en'.",
+        "speakText": "Indonesien"
+      },
+      {
+        "symbol": "Österreich",
+        "reading": "/ˈøːstəʁaɪ̯ç/",
+        "meaning": "Austria",
+        "mnemonic": "'Österreich' memakai huruf Ö dan tanpa artikel.",
+        "speakText": "Österreich"
+      },
+      {
+        "symbol": "die Schweiz",
+        "reading": "/diː ʃvaɪ̯ts/",
+        "meaning": "Swiss (memakai artikel 'die')",
+        "mnemonic": "Karena 'die Schweiz' berartikel, 'di Swiss' menjadi 'in der Schweiz'.",
+        "speakText": "die Schweiz"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-019",
+      "title": "Nama Negara dengan & Tanpa Artikel (aus / in / nach)",
+      "formula": "Tanpa artikel: aus/in/nach Deutschland, Indonesien  |  Dengan artikel: aus der Schweiz, in der Schweiz, in die Schweiz",
+      "formulaReading": "Ich komme aus Indonesien. • Er wohnt in der Schweiz. • Wir sprechen Deutsch.",
+      "explanation": "Mayoritas nama negara di Jerman (Deutschland, Indonesien, Österreich, Japan) tidak memakai artikel. Namun beberapa negara WAJIB memakai artikel, terutama 'die Schweiz' (Swiss), 'die Türkei' (Turki), dan 'die USA' (jamak).",
+      "examples": [
+        {
+          "jp": "Ich komme aus Indonesien, aber ich lebe jetzt in Deutschland.",
+          "reading": "/ɪç ˈkɔmə aʊ̯s ɪndoˈneːziən, ˈaːbɐ ɪç ˈleːbə jɛtst ɪn ˈdɔɪ̯tʃlant/",
+          "id": "Saya berasal dari Indonesia, tetapi sekarang tinggal di Jerman."
+        },
+        {
+          "jp": "In Österreich und in der Schweiz spricht man auch Deutsch.",
+          "reading": "/ɪn ˈøːstəʁaɪ̯ç ʊnt ɪn deːɐ̯ ʃvaɪ̯ts ʃpʁɪçt man aʊ̯x dɔɪ̯tʃ/",
+          "id": "Di Austria dan di Swiss orang juga berbicara bahasa Jerman."
+        }
+      ]
+    },
+    "contrastiveTip": "Hafalkan pasangan 'die Schweiz': berasal dari = 'aus der Schweiz', tinggal di = 'in der Schweiz', pergi ke = 'in die Schweiz'!"
+  },
+  "de-a1-u19-pola-kalimat": {
+    "headline": "Pola Kalimat: Negara Tanpa Artikel vs die Schweiz",
+    "subtitle": "Kosakata negara (Deutschland, Indonesien, Österreich, Schweiz), bahasa (Deutsch, Englisch, Indonesisch), serta aturan kata depan aus / in / nach.",
+    "items": [
+      {
+        "symbol": "Deutsch",
+        "reading": "/dɔɪ̯tʃ/",
+        "meaning": "Bahasa Jerman",
+        "mnemonic": "Nama bahasa di Jerman selalu diawali huruf kapital (Deutsch, Englisch).",
+        "speakText": "Deutsch"
+      },
+      {
+        "symbol": "Englisch",
+        "reading": "/ˈɛŋlɪʃ/",
+        "meaning": "Bahasa Inggris",
+        "mnemonic": "'Englisch' = bahasa Inggris.",
+        "speakText": "Englisch"
+      },
+      {
+        "symbol": "die Muttersprache",
+        "reading": "/diː ˈmʊtɐˌʃpʁaːxə/",
+        "meaning": "Bahasa ibu",
+        "mnemonic": "'die Muttersprache' = bahasa ibu; 'die Fremdsprache' = bahasa asing.",
+        "speakText": "die Muttersprache"
+      },
+      {
+        "symbol": "die Hauptstadt",
+        "reading": "/diː ˈhaʊ̯ptʃtat/",
+        "meaning": "Ibu kota",
+        "mnemonic": "'die Hauptstadt' = ibu kota.",
+        "speakText": "die Hauptstadt"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-019",
+      "title": "Nama Negara dengan & Tanpa Artikel (aus / in / nach)",
+      "formula": "Tanpa artikel: aus/in/nach Deutschland, Indonesien  |  Dengan artikel: aus der Schweiz, in der Schweiz, in die Schweiz",
+      "formulaReading": "Ich komme aus Indonesien. • Er wohnt in der Schweiz. • Wir sprechen Deutsch.",
+      "explanation": "Mayoritas nama negara di Jerman (Deutschland, Indonesien, Österreich, Japan) tidak memakai artikel. Namun beberapa negara WAJIB memakai artikel, terutama 'die Schweiz' (Swiss), 'die Türkei' (Turki), dan 'die USA' (jamak).",
+      "examples": [
+        {
+          "jp": "Ich komme aus Indonesien, aber ich lebe jetzt in Deutschland.",
+          "reading": "/ɪç ˈkɔmə aʊ̯s ɪndoˈneːziən, ˈaːbɐ ɪç ˈleːbə jɛtst ɪn ˈdɔɪ̯tʃlant/",
+          "id": "Saya berasal dari Indonesia, tetapi sekarang tinggal di Jerman."
+        },
+        {
+          "jp": "In Österreich und in der Schweiz spricht man auch Deutsch.",
+          "reading": "/ɪn ˈøːstəʁaɪ̯ç ʊnt ɪn deːɐ̯ ʃvaɪ̯ts ʃpʁɪçt man aʊ̯x dɔɪ̯tʃ/",
+          "id": "Di Austria dan di Swiss orang juga berbicara bahasa Jerman."
+        }
+      ]
+    },
+    "contrastiveTip": "Hafalkan pasangan 'die Schweiz': berasal dari = 'aus der Schweiz', tinggal di = 'in der Schweiz', pergi ke = 'in die Schweiz'!"
+  },
+  "de-a1-u19-menyimak-bicara": {
+    "headline": "Latihan Dengar & Ucap: Kebangsaan & Bahasa yang Dikuasai",
+    "subtitle": "Kosakata negara (Deutschland, Indonesien, Österreich, Schweiz), bahasa (Deutsch, Englisch, Indonesisch), serta aturan kata depan aus / in / nach.",
+    "items": [
+      {
+        "symbol": "Österreich",
+        "reading": "/ˈøːstəʁaɪ̯ç/",
+        "meaning": "Austria",
+        "mnemonic": "'Österreich' memakai huruf Ö dan tanpa artikel.",
+        "speakText": "Österreich"
+      },
+      {
+        "symbol": "die Schweiz",
+        "reading": "/diː ʃvaɪ̯ts/",
+        "meaning": "Swiss (memakai artikel 'die')",
+        "mnemonic": "Karena 'die Schweiz' berartikel, 'di Swiss' menjadi 'in der Schweiz'.",
+        "speakText": "die Schweiz"
+      },
+      {
+        "symbol": "Deutsch",
+        "reading": "/dɔɪ̯tʃ/",
+        "meaning": "Bahasa Jerman",
+        "mnemonic": "Nama bahasa di Jerman selalu diawali huruf kapital (Deutsch, Englisch).",
+        "speakText": "Deutsch"
+      },
+      {
+        "symbol": "Englisch",
+        "reading": "/ˈɛŋlɪʃ/",
+        "meaning": "Bahasa Inggris",
+        "mnemonic": "'Englisch' = bahasa Inggris.",
+        "speakText": "Englisch"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-019",
+      "title": "Nama Negara dengan & Tanpa Artikel (aus / in / nach)",
+      "formula": "Tanpa artikel: aus/in/nach Deutschland, Indonesien  |  Dengan artikel: aus der Schweiz, in der Schweiz, in die Schweiz",
+      "formulaReading": "Ich komme aus Indonesien. • Er wohnt in der Schweiz. • Wir sprechen Deutsch.",
+      "explanation": "Mayoritas nama negara di Jerman (Deutschland, Indonesien, Österreich, Japan) tidak memakai artikel. Namun beberapa negara WAJIB memakai artikel, terutama 'die Schweiz' (Swiss), 'die Türkei' (Turki), dan 'die USA' (jamak).",
+      "examples": [
+        {
+          "jp": "Ich komme aus Indonesien, aber ich lebe jetzt in Deutschland.",
+          "reading": "/ɪç ˈkɔmə aʊ̯s ɪndoˈneːziən, ˈaːbɐ ɪç ˈleːbə jɛtst ɪn ˈdɔɪ̯tʃlant/",
+          "id": "Saya berasal dari Indonesia, tetapi sekarang tinggal di Jerman."
+        },
+        {
+          "jp": "In Österreich und in der Schweiz spricht man auch Deutsch.",
+          "reading": "/ɪn ˈøːstəʁaɪ̯ç ʊnt ɪn deːɐ̯ ʃvaɪ̯ts ʃpʁɪçt man aʊ̯x dɔɪ̯tʃ/",
+          "id": "Di Austria dan di Swiss orang juga berbicara bahasa Jerman."
+        }
+      ]
+    },
+    "contrastiveTip": "Hafalkan pasangan 'die Schweiz': berasal dari = 'aus der Schweiz', tinggal di = 'in der Schweiz', pergi ke = 'in die Schweiz'!"
+  },
+  "de-a1-u20-kosakata": {
+    "headline": "Kosakata: Alat Dapur & Kunci (Kühlschrank, Herd, Schlüssel)",
+    "subtitle": "Kosakata alat rumah tangga (Kühlschrank, Herd, Schlüssel, putzen, waschen, aufräumen) dan pola kata kerja terpisah (Trennbare Verben) di rumah.",
+    "items": [
+      {
+        "symbol": "der Kühlschrank",
+        "reading": "/deːɐ̯ ˈkyːlʃʁaŋk/",
+        "meaning": "Kulkas / lemari es",
+        "mnemonic": "'der Kühlschrank' secara harfiah = lemari pendingin (kulkas).",
+        "speakText": "der Kühlschrank"
+      },
+      {
+        "symbol": "der Herd",
+        "reading": "/deːɐ̯ heːɐ̯t/",
+        "meaning": "Kompor",
+        "mnemonic": "'der Herd' = kompor masak.",
+        "speakText": "der Herd"
+      },
+      {
+        "symbol": "der Schlüssel",
+        "reading": "/deːɐ̯ ˈʃlʏsl̩/",
+        "meaning": "Kunci",
+        "mnemonic": "'der Schlüssel' = kunci (sch = sy, ü = u-umlaut).",
+        "speakText": "der Schlüssel"
+      },
+      {
+        "symbol": "putzen",
+        "reading": "/ˈpʊtsn̩/",
+        "meaning": "Membersihkan / mengelap",
+        "mnemonic": "'putzen' = membersihkan (kamar mandi, jendela, gigi).",
+        "speakText": "putzen"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-020",
+      "title": "Kata Kerja Terpisah (aufräumen, abwaschen, zumachen)",
+      "formula": "[Subjek] + [Kata Kerja Inti di Posisi 2] + ... + [Awalan di Paling Belakang]",
+      "formulaReading": "Ich räume das Zimmer auf. • Mach bitte das Fenster zu!",
+      "explanation": "Banyak kata kerja aktivitas rumah punya awalan yang lepas ke ujung kalimat saat dipakai di kalimat biasa: 'aufräumen' → 'Ich räume ... auf', 'abwaschen' → 'Ich wasche ... ab', 'zumachen' → 'Ich mache ... zu'.",
+      "examples": [
+        {
+          "jp": "Am Samstag räume ich meine Wohnung auf und putze das Bad.",
+          "reading": "/am ˈzamstaːk ˈʁɔɪ̯mə ɪç ˈmaɪ̯nə ˈvoːnʊŋ aʊ̯f/",
+          "id": "Pada hari Sabtu saya merapikan apartemen dan membersihkan kamar mandi."
+        },
+        {
+          "jp": "Wo ist mein Schlüssel? Ich mache die Tür zu.",
+          "reading": "/voː ɪst maɪ̯n ˈʃlʏsl̩? ɪç ˈmaxə diː tyːɐ̯ tsuː/",
+          "id": "Di mana kunci saya? Saya menutup pintunya."
+        }
+      ]
+    },
+    "contrastiveTip": "Jangan kaget jika awalan kecil seperti 'auf', 'ab', 'an', 'aus', atau 'zu' tiba-tiba muncul di akhir kalimat — baca sampai titik untuk tahu arti lengkap kata kerjanya!"
+  },
+  "de-a1-u20-pola-kalimat": {
+    "headline": "Pola Kalimat: Kata Kerja Terpisah (aufräumen, zumachen)",
+    "subtitle": "Kosakata alat rumah tangga (Kühlschrank, Herd, Schlüssel, putzen, waschen, aufräumen) dan pola kata kerja terpisah (Trennbare Verben) di rumah.",
+    "items": [
+      {
+        "symbol": "waschen",
+        "reading": "/ˈvaʃn̩/",
+        "meaning": "Mencuci",
+        "mnemonic": "'waschen' = mencuci (Wäsche waschen = mencuci baju, Hände waschen = cuci tangan).",
+        "speakText": "waschen"
+      },
+      {
+        "symbol": "aufräumen",
+        "reading": "/ˈaʊ̯fˌʁɔɪ̯mən/",
+        "meaning": "Merapikan",
+        "mnemonic": "'aufräumen' terpisah menjadi 'räume ... auf'.",
+        "speakText": "aufräumen"
+      },
+      {
+        "symbol": "die Waschmaschine",
+        "reading": "/diː ˈvaʃmaˌʃiːnə/",
+        "meaning": "Mesin cuci",
+        "mnemonic": "'die Waschmaschine' = mesin cuci.",
+        "speakText": "die Waschmaschine"
+      },
+      {
+        "symbol": "der Müll",
+        "reading": "/deːɐ̯ mʏl/",
+        "meaning": "Sampah",
+        "mnemonic": "'der Müll' = sampah (Mülltrennung = pemilahan sampah di Jerman).",
+        "speakText": "der Müll"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-020",
+      "title": "Kata Kerja Terpisah (aufräumen, abwaschen, zumachen)",
+      "formula": "[Subjek] + [Kata Kerja Inti di Posisi 2] + ... + [Awalan di Paling Belakang]",
+      "formulaReading": "Ich räume das Zimmer auf. • Mach bitte das Fenster zu!",
+      "explanation": "Banyak kata kerja aktivitas rumah punya awalan yang lepas ke ujung kalimat saat dipakai di kalimat biasa: 'aufräumen' → 'Ich räume ... auf', 'abwaschen' → 'Ich wasche ... ab', 'zumachen' → 'Ich mache ... zu'.",
+      "examples": [
+        {
+          "jp": "Am Samstag räume ich meine Wohnung auf und putze das Bad.",
+          "reading": "/am ˈzamstaːk ˈʁɔɪ̯mə ɪç ˈmaɪ̯nə ˈvoːnʊŋ aʊ̯f/",
+          "id": "Pada hari Sabtu saya merapikan apartemen dan membersihkan kamar mandi."
+        },
+        {
+          "jp": "Wo ist mein Schlüssel? Ich mache die Tür zu.",
+          "reading": "/voː ɪst maɪ̯n ˈʃlʏsl̩? ɪç ˈmaxə diː tyːɐ̯ tsuː/",
+          "id": "Di mana kunci saya? Saya menutup pintunya."
+        }
+      ]
+    },
+    "contrastiveTip": "Jangan kaget jika awalan kecil seperti 'auf', 'ab', 'an', 'aus', atau 'zu' tiba-tiba muncul di akhir kalimat — baca sampai titik untuk tahu arti lengkap kata kerjanya!"
+  },
+  "de-a1-u20-menyimak-bicara": {
+    "headline": "Latihan Dengar & Ucap: Membersihkan & Merapikan Rumah",
+    "subtitle": "Kosakata alat rumah tangga (Kühlschrank, Herd, Schlüssel, putzen, waschen, aufräumen) dan pola kata kerja terpisah (Trennbare Verben) di rumah.",
+    "items": [
+      {
+        "symbol": "der Schlüssel",
+        "reading": "/deːɐ̯ ˈʃlʏsl̩/",
+        "meaning": "Kunci",
+        "mnemonic": "'der Schlüssel' = kunci (sch = sy, ü = u-umlaut).",
+        "speakText": "der Schlüssel"
+      },
+      {
+        "symbol": "putzen",
+        "reading": "/ˈpʊtsn̩/",
+        "meaning": "Membersihkan / mengelap",
+        "mnemonic": "'putzen' = membersihkan (kamar mandi, jendela, gigi).",
+        "speakText": "putzen"
+      },
+      {
+        "symbol": "waschen",
+        "reading": "/ˈvaʃn̩/",
+        "meaning": "Mencuci",
+        "mnemonic": "'waschen' = mencuci (Wäsche waschen = mencuci baju, Hände waschen = cuci tangan).",
+        "speakText": "waschen"
+      },
+      {
+        "symbol": "aufräumen",
+        "reading": "/ˈaʊ̯fˌʁɔɪ̯mən/",
+        "meaning": "Merapikan",
+        "mnemonic": "'aufräumen' terpisah menjadi 'räume ... auf'.",
+        "speakText": "aufräumen"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-020",
+      "title": "Kata Kerja Terpisah (aufräumen, abwaschen, zumachen)",
+      "formula": "[Subjek] + [Kata Kerja Inti di Posisi 2] + ... + [Awalan di Paling Belakang]",
+      "formulaReading": "Ich räume das Zimmer auf. • Mach bitte das Fenster zu!",
+      "explanation": "Banyak kata kerja aktivitas rumah punya awalan yang lepas ke ujung kalimat saat dipakai di kalimat biasa: 'aufräumen' → 'Ich räume ... auf', 'abwaschen' → 'Ich wasche ... ab', 'zumachen' → 'Ich mache ... zu'.",
+      "examples": [
+        {
+          "jp": "Am Samstag räume ich meine Wohnung auf und putze das Bad.",
+          "reading": "/am ˈzamstaːk ˈʁɔɪ̯mə ɪç ˈmaɪ̯nə ˈvoːnʊŋ aʊ̯f/",
+          "id": "Pada hari Sabtu saya merapikan apartemen dan membersihkan kamar mandi."
+        },
+        {
+          "jp": "Wo ist mein Schlüssel? Ich mache die Tür zu.",
+          "reading": "/voː ɪst maɪ̯n ˈʃlʏsl̩? ɪç ˈmaxə diː tyːɐ̯ tsuː/",
+          "id": "Di mana kunci saya? Saya menutup pintunya."
+        }
+      ]
+    },
+    "contrastiveTip": "Jangan kaget jika awalan kecil seperti 'auf', 'ab', 'an', 'aus', atau 'zu' tiba-tiba muncul di akhir kalimat — baca sampai titik untuk tahu arti lengkap kata kerjanya!"
+  },
+  "de-a1-u21-kosakata": {
+    "headline": "Kosakata: Undangan, Hadiah & Ucapan (Einladung, Geschenk)",
+    "subtitle": "Format menulis pesan, undangan pesta, dan email singkat standar Goethe-Zertifikat A1 Schreiben Teil 1 & 2 (Einladung, Geschenk, gratulieren, Betreff, Liebe Grüße).",
+    "items": [
+      {
+        "symbol": "die Einladung",
+        "reading": "/diː ˈaɪ̯nˌlaːdʊŋ/",
+        "meaning": "Undangan",
+        "mnemonic": "'die Einladung' = undangan (dari kata kerja 'einladen').",
+        "speakText": "die Einladung"
+      },
+      {
+        "symbol": "das Geschenk",
+        "reading": "/das ɡəˈʃɛŋk/",
+        "meaning": "Hadiah / kado",
+        "mnemonic": "'das Geschenk' = hadiah / kado.",
+        "speakText": "das Geschenk"
+      },
+      {
+        "symbol": "gratulieren",
+        "reading": "/ɡʁatuˈliːʁən/",
+        "meaning": "Mengucapkan selamat",
+        "mnemonic": "'gratulieren' = mengucapkan selamat.",
+        "speakText": "gratulieren"
+      },
+      {
+        "symbol": "der Betreff",
+        "reading": "/deːɐ̯ bəˈtʁɛf/",
+        "meaning": "Subjek / perihal email",
+        "mnemonic": "'der Betreff' = subjek/judul email atau surat.",
+        "speakText": "der Betreff"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-021",
+      "title": "Format Email & Pesan Singkat A1 (Salam Pembuka & Penutup)",
+      "formula": "Santai: Liebe Anna / Lieber Tom ... Liebe Grüße  |  Resmi: Sehr geehrte Damen und Herren ... Mit freundlichen Grüßen",
+      "formulaReading": "Liebe Anna, ich lade dich ein! • Mit freundlichen Grüßen, Budi",
+      "explanation": "Di ujian Goethe A1 Schreiben Teil 2, kamu wajib memakai salam pembuka dan penutup yang cocok: 'Lieber' untuk teman laki-laki, 'Liebe' untuk teman perempuan, dan 'Sehr geehrte Damen und Herren' + 'Mit freundlichen Grüßen' untuk kantor/hotel/guru.",
+      "examples": [
+        {
+          "jp": "Liebe Mia, ich lade dich herzlich zu meiner Geburtstagsparty ein!",
+          "reading": "/ˈliːbə ˈmiːa, ɪç ˈlaːdə dɪç ˈhɛʁtslɪç aɪ̯n/",
+          "id": "Mia tersayang, saya mengundangmu dengan hangat ke pesta ulang tahunku!"
+        },
+        {
+          "jp": "Sehr geehrte Damen und Herren, ich habe eine Frage zum Kurs.",
+          "reading": "/zeːɐ̯ ɡəˈeːɐ̯tə ˈdaːmən ʊnt ˈhɛʁən/",
+          "id": "Bapak/Ibu yang terhormat, saya punya pertanyaan mengenai kursus."
+        }
+      ]
+    },
+    "contrastiveTip": "Perhatikan huruf kapital setelah koma di email Jerman: setelah 'Liebe Anna,' baris berikutnya dimulai huruf KECIL (kecuali 'Ich' tetap kecil 'ich', dan kata benda tetap kapital)!"
+  },
+  "de-a1-u21-pola-kalimat": {
+    "headline": "Pola Kalimat: Salam Pembuka & Penutup Santai vs Resmi",
+    "subtitle": "Format menulis pesan, undangan pesta, dan email singkat standar Goethe-Zertifikat A1 Schreiben Teil 1 & 2 (Einladung, Geschenk, gratulieren, Betreff, Liebe Grüße).",
+    "items": [
+      {
+        "symbol": "Liebe Grüße",
+        "reading": "/ˈliːbə ˈɡʁyːsə/",
+        "meaning": "Salam hangat (untuk teman)",
+        "mnemonic": "'Liebe Grüße' (disingkat LG) dipakai untuk teman atau keluarga.",
+        "speakText": "Liebe Grüße"
+      },
+      {
+        "symbol": "Mit freundlichen Grüßen",
+        "reading": "/mɪt ˈfʁɔɪ̯ntlɪçn̩ ˈɡʁyːsn̩/",
+        "meaning": "Hormat saya (resmi)",
+        "mnemonic": "Wajib hafal untuk ujian Goethe A1 Schreiben surat resmi!",
+        "speakText": "Mit freundlichen Grüßen"
+      },
+      {
+        "symbol": "Herzlichen Glückwunsch",
+        "reading": "/ˈhɛʁtslɪçn̩ ˈɡlʏkvʊnʃ/",
+        "meaning": "Selamat! (ulang tahun/kelulusan)",
+        "mnemonic": "'Herzlichen Glückwunsch zum Geburtstag!' = Selamat ulang tahun!",
+        "speakText": "Herzlichen Glückwunsch"
+      },
+      {
+        "symbol": "einladen",
+        "reading": "/ˈaɪ̯nˌlaːdn̩/",
+        "meaning": "Mengundang",
+        "mnemonic": "'einladen' terpisah menjadi 'lade ... ein'.",
+        "speakText": "einladen"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-021",
+      "title": "Format Email & Pesan Singkat A1 (Salam Pembuka & Penutup)",
+      "formula": "Santai: Liebe Anna / Lieber Tom ... Liebe Grüße  |  Resmi: Sehr geehrte Damen und Herren ... Mit freundlichen Grüßen",
+      "formulaReading": "Liebe Anna, ich lade dich ein! • Mit freundlichen Grüßen, Budi",
+      "explanation": "Di ujian Goethe A1 Schreiben Teil 2, kamu wajib memakai salam pembuka dan penutup yang cocok: 'Lieber' untuk teman laki-laki, 'Liebe' untuk teman perempuan, dan 'Sehr geehrte Damen und Herren' + 'Mit freundlichen Grüßen' untuk kantor/hotel/guru.",
+      "examples": [
+        {
+          "jp": "Liebe Mia, ich lade dich herzlich zu meiner Geburtstagsparty ein!",
+          "reading": "/ˈliːbə ˈmiːa, ɪç ˈlaːdə dɪç ˈhɛʁtslɪç aɪ̯n/",
+          "id": "Mia tersayang, saya mengundangmu dengan hangat ke pesta ulang tahunku!"
+        },
+        {
+          "jp": "Sehr geehrte Damen und Herren, ich habe eine Frage zum Kurs.",
+          "reading": "/zeːɐ̯ ɡəˈeːɐ̯tə ˈdaːmən ʊnt ˈhɛʁən/",
+          "id": "Bapak/Ibu yang terhormat, saya punya pertanyaan mengenai kursus."
+        }
+      ]
+    },
+    "contrastiveTip": "Perhatikan huruf kapital setelah koma di email Jerman: setelah 'Liebe Anna,' baris berikutnya dimulai huruf KECIL (kecuali 'Ich' tetap kecil 'ich', dan kata benda tetap kapital)!"
+  },
+  "de-a1-u21-menyimak-bicara": {
+    "headline": "Latihan Dengar & Ucap: Membalas Undangan & Ucapan Selamat",
+    "subtitle": "Format menulis pesan, undangan pesta, dan email singkat standar Goethe-Zertifikat A1 Schreiben Teil 1 & 2 (Einladung, Geschenk, gratulieren, Betreff, Liebe Grüße).",
+    "items": [
+      {
+        "symbol": "gratulieren",
+        "reading": "/ɡʁatuˈliːʁən/",
+        "meaning": "Mengucapkan selamat",
+        "mnemonic": "'gratulieren' = mengucapkan selamat.",
+        "speakText": "gratulieren"
+      },
+      {
+        "symbol": "der Betreff",
+        "reading": "/deːɐ̯ bəˈtʁɛf/",
+        "meaning": "Subjek / perihal email",
+        "mnemonic": "'der Betreff' = subjek/judul email atau surat.",
+        "speakText": "der Betreff"
+      },
+      {
+        "symbol": "Liebe Grüße",
+        "reading": "/ˈliːbə ˈɡʁyːsə/",
+        "meaning": "Salam hangat (untuk teman)",
+        "mnemonic": "'Liebe Grüße' (disingkat LG) dipakai untuk teman atau keluarga.",
+        "speakText": "Liebe Grüße"
+      },
+      {
+        "symbol": "Mit freundlichen Grüßen",
+        "reading": "/mɪt ˈfʁɔɪ̯ntlɪçn̩ ˈɡʁyːsn̩/",
+        "meaning": "Hormat saya (resmi)",
+        "mnemonic": "Wajib hafal untuk ujian Goethe A1 Schreiben surat resmi!",
+        "speakText": "Mit freundlichen Grüßen"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-021",
+      "title": "Format Email & Pesan Singkat A1 (Salam Pembuka & Penutup)",
+      "formula": "Santai: Liebe Anna / Lieber Tom ... Liebe Grüße  |  Resmi: Sehr geehrte Damen und Herren ... Mit freundlichen Grüßen",
+      "formulaReading": "Liebe Anna, ich lade dich ein! • Mit freundlichen Grüßen, Budi",
+      "explanation": "Di ujian Goethe A1 Schreiben Teil 2, kamu wajib memakai salam pembuka dan penutup yang cocok: 'Lieber' untuk teman laki-laki, 'Liebe' untuk teman perempuan, dan 'Sehr geehrte Damen und Herren' + 'Mit freundlichen Grüßen' untuk kantor/hotel/guru.",
+      "examples": [
+        {
+          "jp": "Liebe Mia, ich lade dich herzlich zu meiner Geburtstagsparty ein!",
+          "reading": "/ˈliːbə ˈmiːa, ɪç ˈlaːdə dɪç ˈhɛʁtslɪç aɪ̯n/",
+          "id": "Mia tersayang, saya mengundangmu dengan hangat ke pesta ulang tahunku!"
+        },
+        {
+          "jp": "Sehr geehrte Damen und Herren, ich habe eine Frage zum Kurs.",
+          "reading": "/zeːɐ̯ ɡəˈeːɐ̯tə ˈdaːmən ʊnt ˈhɛʁən/",
+          "id": "Bapak/Ibu yang terhormat, saya punya pertanyaan mengenai kursus."
+        }
+      ]
+    },
+    "contrastiveTip": "Perhatikan huruf kapital setelah koma di email Jerman: setelah 'Liebe Anna,' baris berikutnya dimulai huruf KECIL (kecuali 'Ich' tetap kecil 'ich', dan kata benda tetap kapital)!"
+  },
+  "de-a1-u22-kosakata": {
+    "headline": "Kosakata: Pos, Surat, Paket & Bank",
+    "subtitle": "Kosakata urusan praktis di Jerman (Post, Brief, Paket, Formular, Unterschrift, überweisen, abholen) dan cara mengisi formulir (Goethe Schreiben Teil 1).",
+    "items": [
+      {
+        "symbol": "die Post",
+        "reading": "/diː pɔst/",
+        "meaning": "Kantor pos",
+        "mnemonic": "'zur Post gehen' = pergi ke kantor pos.",
+        "speakText": "die Post"
+      },
+      {
+        "symbol": "der Brief",
+        "reading": "/deːɐ̯ bʁiːf/",
+        "meaning": "Surat",
+        "mnemonic": "'der Brief' = surat; 'die Briefmarke' = prangko.",
+        "speakText": "der Brief"
+      },
+      {
+        "symbol": "das Paket",
+        "reading": "/das paˈkeːt/",
+        "meaning": "Paket",
+        "mnemonic": "'das Paket' = paket.",
+        "speakText": "das Paket"
+      },
+      {
+        "symbol": "das Formular",
+        "reading": "/das fɔʁmuˈlaːɐ̯/",
+        "meaning": "Formulir",
+        "mnemonic": "'ein Formular ausfüllen' = mengisi formulir.",
+        "speakText": "das Formular"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-022",
+      "title": "Mengisi Formulir Resmi & Permintaan Sopan di Layanan Kota",
+      "formula": "Ich möchte + [ein Paket abholen / Geld überweisen]  |  Können Sie mir bitte helfen?",
+      "formulaReading": "Ich möchte dieses Paket abholen. • Hier ist meine Unterschrift.",
+      "explanation": "Dalam urusan pos, bank, atau kantor kota (Bürgeramt), pakai kata kerja bantu sopan 'möchte' (ingin) atau 'können' (bisa) di posisi 2, lalu taruh kata kerja utamanya di paling belakang.",
+      "examples": [
+        {
+          "jp": "Guten Tag, ich möchte hier ein Paket abholen.",
+          "reading": "/ˈɡuːtn̩ taːk, ɪç ˈmœçtə hiːɐ̯ aɪ̯n paˈkeːt ˈapˌhoːlən/",
+          "id": "Selamat siang, saya ingin mengambil sebuah paket di sini."
+        },
+        {
+          "jp": "Bitte füllen Sie das Formular aus und schreiben Sie Ihre Unterschrift.",
+          "reading": "/ˈbɪtə ˈfʏlən ziː das fɔʁmuˈlaːɐ̯ aʊ̯s/",
+          "id": "Silakan isi formulir ini dan bubuhkan tanda tangan Anda."
+        }
+      ]
+    },
+    "contrastiveTip": "Kenali 5 kolom wajib di formulir Jerman (Goethe A1 Schreiben Teil 1): Vorname (nama depan), Nachname/Familienname (nama keluarga), Geburtsdatum (tanggal lahir), Wohnort (kota tinggal), dan Unterschrift (tanda tangan)!"
+  },
+  "de-a1-u22-pola-kalimat": {
+    "headline": "Pola Kalimat: Mengisi Formulir & Permintaan Sopan",
+    "subtitle": "Kosakata urusan praktis di Jerman (Post, Brief, Paket, Formular, Unterschrift, überweisen, abholen) dan cara mengisi formulir (Goethe Schreiben Teil 1).",
+    "items": [
+      {
+        "symbol": "die Unterschrift",
+        "reading": "/diː ˈʊntɐʃʁɪft/",
+        "meaning": "Tanda tangan",
+        "mnemonic": "'die Unterschrift' = tanda tangan (dari kata kerja 'unterschreiben').",
+        "speakText": "die Unterschrift"
+      },
+      {
+        "symbol": "überweisen",
+        "reading": "/yːbɐˈvaɪ̯zn̩/",
+        "meaning": "Mentransfer uang",
+        "mnemonic": "'Geld überweisen' = mentransfer uang lewat bank.",
+        "speakText": "überweisen"
+      },
+      {
+        "symbol": "abholen",
+        "reading": "/ˈapˌhoːlən/",
+        "meaning": "Mengambil / menjemput",
+        "mnemonic": "'abholen' = mengambil (paket/tiket) atau menjemput (orang).",
+        "speakText": "abholen"
+      },
+      {
+        "symbol": "das Konto",
+        "reading": "/das ˈkɔnto/",
+        "meaning": "Rekening bank",
+        "mnemonic": "'das Konto' (Bankkonto) = rekening bank.",
+        "speakText": "das Konto"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-022",
+      "title": "Mengisi Formulir Resmi & Permintaan Sopan di Layanan Kota",
+      "formula": "Ich möchte + [ein Paket abholen / Geld überweisen]  |  Können Sie mir bitte helfen?",
+      "formulaReading": "Ich möchte dieses Paket abholen. • Hier ist meine Unterschrift.",
+      "explanation": "Dalam urusan pos, bank, atau kantor kota (Bürgeramt), pakai kata kerja bantu sopan 'möchte' (ingin) atau 'können' (bisa) di posisi 2, lalu taruh kata kerja utamanya di paling belakang.",
+      "examples": [
+        {
+          "jp": "Guten Tag, ich möchte hier ein Paket abholen.",
+          "reading": "/ˈɡuːtn̩ taːk, ɪç ˈmœçtə hiːɐ̯ aɪ̯n paˈkeːt ˈapˌhoːlən/",
+          "id": "Selamat siang, saya ingin mengambil sebuah paket di sini."
+        },
+        {
+          "jp": "Bitte füllen Sie das Formular aus und schreiben Sie Ihre Unterschrift.",
+          "reading": "/ˈbɪtə ˈfʏlən ziː das fɔʁmuˈlaːɐ̯ aʊ̯s/",
+          "id": "Silakan isi formulir ini dan bubuhkan tanda tangan Anda."
+        }
+      ]
+    },
+    "contrastiveTip": "Kenali 5 kolom wajib di formulir Jerman (Goethe A1 Schreiben Teil 1): Vorname (nama depan), Nachname/Familienname (nama keluarga), Geburtsdatum (tanggal lahir), Wohnort (kota tinggal), dan Unterschrift (tanda tangan)!"
+  },
+  "de-a1-u22-menyimak-bicara": {
+    "headline": "Latihan Dengar & Ucap: Mengambil Paket & Transfer Bank",
+    "subtitle": "Kosakata urusan praktis di Jerman (Post, Brief, Paket, Formular, Unterschrift, überweisen, abholen) dan cara mengisi formulir (Goethe Schreiben Teil 1).",
+    "items": [
+      {
+        "symbol": "das Paket",
+        "reading": "/das paˈkeːt/",
+        "meaning": "Paket",
+        "mnemonic": "'das Paket' = paket.",
+        "speakText": "das Paket"
+      },
+      {
+        "symbol": "das Formular",
+        "reading": "/das fɔʁmuˈlaːɐ̯/",
+        "meaning": "Formulir",
+        "mnemonic": "'ein Formular ausfüllen' = mengisi formulir.",
+        "speakText": "das Formular"
+      },
+      {
+        "symbol": "die Unterschrift",
+        "reading": "/diː ˈʊntɐʃʁɪft/",
+        "meaning": "Tanda tangan",
+        "mnemonic": "'die Unterschrift' = tanda tangan (dari kata kerja 'unterschreiben').",
+        "speakText": "die Unterschrift"
+      },
+      {
+        "symbol": "überweisen",
+        "reading": "/yːbɐˈvaɪ̯zn̩/",
+        "meaning": "Mentransfer uang",
+        "mnemonic": "'Geld überweisen' = mentransfer uang lewat bank.",
+        "speakText": "überweisen"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-022",
+      "title": "Mengisi Formulir Resmi & Permintaan Sopan di Layanan Kota",
+      "formula": "Ich möchte + [ein Paket abholen / Geld überweisen]  |  Können Sie mir bitte helfen?",
+      "formulaReading": "Ich möchte dieses Paket abholen. • Hier ist meine Unterschrift.",
+      "explanation": "Dalam urusan pos, bank, atau kantor kota (Bürgeramt), pakai kata kerja bantu sopan 'möchte' (ingin) atau 'können' (bisa) di posisi 2, lalu taruh kata kerja utamanya di paling belakang.",
+      "examples": [
+        {
+          "jp": "Guten Tag, ich möchte hier ein Paket abholen.",
+          "reading": "/ˈɡuːtn̩ taːk, ɪç ˈmœçtə hiːɐ̯ aɪ̯n paˈkeːt ˈapˌhoːlən/",
+          "id": "Selamat siang, saya ingin mengambil sebuah paket di sini."
+        },
+        {
+          "jp": "Bitte füllen Sie das Formular aus und schreiben Sie Ihre Unterschrift.",
+          "reading": "/ˈbɪtə ˈfʏlən ziː das fɔʁmuˈlaːɐ̯ aʊ̯s/",
+          "id": "Silakan isi formulir ini dan bubuhkan tanda tangan Anda."
+        }
+      ]
+    },
+    "contrastiveTip": "Kenali 5 kolom wajib di formulir Jerman (Goethe A1 Schreiben Teil 1): Vorname (nama depan), Nachname/Familienname (nama keluarga), Geburtsdatum (tanggal lahir), Wohnort (kota tinggal), dan Unterschrift (tanda tangan)!"
+  },
+  "de-a1-u23-kosakata": {
+    "headline": "Kosakata: Liburan, Hotel & Koper (Urlaub, Hotel, Koffer)",
+    "subtitle": "Kosakata perjalanan dan liburan (Urlaub, Ferien, Hotel, buchen, übernachten, Koffer, Gepäck) serta bercerita pengalaman liburan dengan Perfekt dasar.",
+    "items": [
+      {
+        "symbol": "der Urlaub",
+        "reading": "/deːɐ̯ ˈuːɐ̯laʊ̯p/",
+        "meaning": "Liburan / cuti kerja",
+        "mnemonic": "'Urlaub machen' = berlibur / cuti liburan.",
+        "speakText": "der Urlaub"
+      },
+      {
+        "symbol": "die Ferien",
+        "reading": "/diː ˈfeːʁiən/",
+        "meaning": "Libur sekolah / semester",
+        "mnemonic": "'die Ferien' (selalu jamak) dipakai untuk libur sekolah/kampus.",
+        "speakText": "die Ferien"
+      },
+      {
+        "symbol": "das Hotel",
+        "reading": "/das hoˈtɛl/",
+        "meaning": "Hotel",
+        "mnemonic": "'das Hotel' = hotel; 'das Einzelzimmer' = kamar single, 'das Doppelzimmer' = kamar double.",
+        "speakText": "das Hotel"
+      },
+      {
+        "symbol": "buchen",
+        "reading": "/ˈbuːxn̩/",
+        "meaning": "Memesan (hotel/tiket)",
+        "mnemonic": "'ein Hotel / einen Flug buchen' = memesan hotel / penerbangan.",
+        "speakText": "buchen"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-023",
+      "title": "Bercerita Pengalaman Liburan (Perfekt Dasar: haben/sein + ge-...)",
+      "formula": "[Subjek] + [habe/bin] + ... + [gebucht / gemacht / gefahren / geflogen]",
+      "formulaReading": "Ich habe ein Hotel gebucht. • Wir sind nach München gefahren.",
+      "explanation": "Untuk bercerita kegiatan yang sudah selesai (misalnya liburan kemarin), orang Jerman memakai bentuk Perfekt: 'haben' (untuk mayoritas kata kerja seperti gebucht, gemacht, gegessen) atau 'sein' (untuk perpindahan tempat seperti gefahren, geflogen).",
+      "examples": [
+        {
+          "jp": "Im Sommer haben wir ein schönes Hotel am Meer gebucht.",
+          "reading": "/ɪm ˈzɔmɐ ˈhaːbn̩ viːɐ̯ aɪ̯n ˈʃøːnəs hoˈtɛl am meːɐ̯ ɡəˈbuːxt/",
+          "id": "Di musim panas kami memesan hotel bagus di tepi laut."
+        },
+        {
+          "jp": "Letztes Jahr bin ich mit meiner Familie nach Bali geflogen.",
+          "reading": "/ˈlɛtstəs jaːɐ̯ bɪn ɪç naːx ˈbaːli ɡəˈfloːɡn̩/",
+          "id": "Tahun lalu saya terbang ke Bali bersama keluarga saya."
+        }
+      ]
+    },
+    "contrastiveTip": "Ingat kunci cepatnya: kalau ada perpindahan tempat (pergi, terbang, datang) → pakai 'bin/sind' ('Ich bin nach Berlin geflogen'). Selain itu mayoritas pakai 'habe/haben'!"
+  },
+  "de-a1-u23-pola-kalimat": {
+    "headline": "Pola Kalimat: Bercerita Liburan dengan Perfekt (haben / sein)",
+    "subtitle": "Kosakata perjalanan dan liburan (Urlaub, Ferien, Hotel, buchen, übernachten, Koffer, Gepäck) serta bercerita pengalaman liburan dengan Perfekt dasar.",
+    "items": [
+      {
+        "symbol": "übernachten",
+        "reading": "/yːbɐˈnaxtn̩/",
+        "meaning": "Menginap",
+        "mnemonic": "'übernachten' = bermalam / menginap.",
+        "speakText": "übernachten"
+      },
+      {
+        "symbol": "der Koffer",
+        "reading": "/deːɐ̯ ˈkɔfɐ/",
+        "meaning": "Koper",
+        "mnemonic": "'den Koffer packen' = mengepak koper.",
+        "speakText": "der Koffer"
+      },
+      {
+        "symbol": "das Gepäck",
+        "reading": "/das ɡəˈpɛk/",
+        "meaning": "Bagasi",
+        "mnemonic": "'das Gepäck' = bagasi (selalu tunggal, tanpa bentuk jamak).",
+        "speakText": "das Gepäck"
+      },
+      {
+        "symbol": "die Rezeption",
+        "reading": "/diː ʁetsɛpˈtsi̯oːn/",
+        "meaning": "Resepsionis hotel",
+        "mnemonic": "Ingat akhiran '-tion' dibaca '-tsion': re-tsep-TSION!",
+        "speakText": "die Rezeption"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-023",
+      "title": "Bercerita Pengalaman Liburan (Perfekt Dasar: haben/sein + ge-...)",
+      "formula": "[Subjek] + [habe/bin] + ... + [gebucht / gemacht / gefahren / geflogen]",
+      "formulaReading": "Ich habe ein Hotel gebucht. • Wir sind nach München gefahren.",
+      "explanation": "Untuk bercerita kegiatan yang sudah selesai (misalnya liburan kemarin), orang Jerman memakai bentuk Perfekt: 'haben' (untuk mayoritas kata kerja seperti gebucht, gemacht, gegessen) atau 'sein' (untuk perpindahan tempat seperti gefahren, geflogen).",
+      "examples": [
+        {
+          "jp": "Im Sommer haben wir ein schönes Hotel am Meer gebucht.",
+          "reading": "/ɪm ˈzɔmɐ ˈhaːbn̩ viːɐ̯ aɪ̯n ˈʃøːnəs hoˈtɛl am meːɐ̯ ɡəˈbuːxt/",
+          "id": "Di musim panas kami memesan hotel bagus di tepi laut."
+        },
+        {
+          "jp": "Letztes Jahr bin ich mit meiner Familie nach Bali geflogen.",
+          "reading": "/ˈlɛtstəs jaːɐ̯ bɪn ɪç naːx ˈbaːli ɡəˈfloːɡn̩/",
+          "id": "Tahun lalu saya terbang ke Bali bersama keluarga saya."
+        }
+      ]
+    },
+    "contrastiveTip": "Ingat kunci cepatnya: kalau ada perpindahan tempat (pergi, terbang, datang) → pakai 'bin/sind' ('Ich bin nach Berlin geflogen'). Selain itu mayoritas pakai 'habe/haben'!"
+  },
+  "de-a1-u23-menyimak-bicara": {
+    "headline": "Latihan Dengar & Ucap: Memesan Kamar Hotel & Check-in",
+    "subtitle": "Kosakata perjalanan dan liburan (Urlaub, Ferien, Hotel, buchen, übernachten, Koffer, Gepäck) serta bercerita pengalaman liburan dengan Perfekt dasar.",
+    "items": [
+      {
+        "symbol": "das Hotel",
+        "reading": "/das hoˈtɛl/",
+        "meaning": "Hotel",
+        "mnemonic": "'das Hotel' = hotel; 'das Einzelzimmer' = kamar single, 'das Doppelzimmer' = kamar double.",
+        "speakText": "das Hotel"
+      },
+      {
+        "symbol": "buchen",
+        "reading": "/ˈbuːxn̩/",
+        "meaning": "Memesan (hotel/tiket)",
+        "mnemonic": "'ein Hotel / einen Flug buchen' = memesan hotel / penerbangan.",
+        "speakText": "buchen"
+      },
+      {
+        "symbol": "übernachten",
+        "reading": "/yːbɐˈnaxtn̩/",
+        "meaning": "Menginap",
+        "mnemonic": "'übernachten' = bermalam / menginap.",
+        "speakText": "übernachten"
+      },
+      {
+        "symbol": "der Koffer",
+        "reading": "/deːɐ̯ ˈkɔfɐ/",
+        "meaning": "Koper",
+        "mnemonic": "'den Koffer packen' = mengepak koper.",
+        "speakText": "der Koffer"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-023",
+      "title": "Bercerita Pengalaman Liburan (Perfekt Dasar: haben/sein + ge-...)",
+      "formula": "[Subjek] + [habe/bin] + ... + [gebucht / gemacht / gefahren / geflogen]",
+      "formulaReading": "Ich habe ein Hotel gebucht. • Wir sind nach München gefahren.",
+      "explanation": "Untuk bercerita kegiatan yang sudah selesai (misalnya liburan kemarin), orang Jerman memakai bentuk Perfekt: 'haben' (untuk mayoritas kata kerja seperti gebucht, gemacht, gegessen) atau 'sein' (untuk perpindahan tempat seperti gefahren, geflogen).",
+      "examples": [
+        {
+          "jp": "Im Sommer haben wir ein schönes Hotel am Meer gebucht.",
+          "reading": "/ɪm ˈzɔmɐ ˈhaːbn̩ viːɐ̯ aɪ̯n ˈʃøːnəs hoˈtɛl am meːɐ̯ ɡəˈbuːxt/",
+          "id": "Di musim panas kami memesan hotel bagus di tepi laut."
+        },
+        {
+          "jp": "Letztes Jahr bin ich mit meiner Familie nach Bali geflogen.",
+          "reading": "/ˈlɛtstəs jaːɐ̯ bɪn ɪç naːx ˈbaːli ɡəˈfloːɡn̩/",
+          "id": "Tahun lalu saya terbang ke Bali bersama keluarga saya."
+        }
+      ]
+    },
+    "contrastiveTip": "Ingat kunci cepatnya: kalau ada perpindahan tempat (pergi, terbang, datang) → pakai 'bin/sind' ('Ich bin nach Berlin geflogen'). Selain itu mayoritas pakai 'habe/haben'!"
+  },
+  "de-a1-u24-kosakata": {
+    "headline": "Membaca Papan Pengumuman: Toko, Klinik & Perpustakaan",
+    "subtitle": "Latihan terpadu membaca papan pengumuman stasiun/toko, iklan apartemen/kursus, dan menyimak dialog panjang sebagai persiapan langsung sebelum Ujian Simulasi Goethe A1.",
+    "items": [
+      {
+        "symbol": "geöffnet / geschlossen",
+        "reading": "/ɡəˈœfnət / ɡəˈʃlɔsn̩/",
+        "meaning": "Buka / Tutup",
+        "mnemonic": "'geöffnet' = buka; 'geschlossen' = tutup.",
+        "speakText": "geöffnet / geschlossen"
+      },
+      {
+        "symbol": "das Gleis",
+        "reading": "/das ɡlaɪ̯s/",
+        "meaning": "Peron kereta",
+        "mnemonic": "'das Gleis' = jalur/peron kereta (sangat sering keluar di Goethe A1 Hören!).",
+        "speakText": "das Gleis"
+      },
+      {
+        "symbol": "die Verspätung",
+        "reading": "/diː fɛɐ̯ˈʃpɛːtʊŋ/",
+        "meaning": "Keterlambatan",
+        "mnemonic": "'Verspätung haben' = mengalami keterlambatan.",
+        "speakText": "die Verspätung"
+      },
+      {
+        "symbol": "kostenlos",
+        "reading": "/ˈkɔstn̩loːs/",
+        "meaning": "Gratis (tanpa biaya)",
+        "mnemonic": "'kostenlos' = gratis (sama dengan 'gratis' / 'frei').",
+        "speakText": "kostenlos"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-024",
+      "title": "Strategi Membaca Pengumuman, Iklan & Dialog Goethe A1",
+      "formula": "Cari 4 Kata Kunci: Wer (siapa) • Wann (kapan / Öffnungszeiten) • Wo (di mana / Gleis) • Was (syarat / biaya)",
+      "formulaReading": "Achtung! Der Zug fährt heute von Gleis 4 ab. • Geöffnet: Mo–Fr 9–18 Uhr.",
+      "explanation": "Pada ujian Goethe-Zertifikat A1 (Lesen & Hören), kamu tidak perlu menerjemahkan setiap kata! Fokus langsung pada kata kunci: jam buka (geöffnet / geschlossen), nomor peron (Gleis), diskon/gratis (kostenlos), dan pengecualian (außer / leider / nicht).",
+      "examples": [
+        {
+          "jp": "Achtung! Der ICE nach Frankfurt fährt heute nicht von Gleis 3, sondern von Gleis 7.",
+          "reading": "/ˈaxtʊŋ! deːɐ̯ iːtseːˈeː fɛːɐ̯t fɔn ɡlaɪ̯s ˈziːbn̩/",
+          "id": "Perhatian! Kereta ICE ke Frankfurt hari ini berangkat bukan dari Peron 3, melainkan Peron 7."
+        },
+        {
+          "jp": "Die Bibliothek ist von Montag bis Freitag von 9 bis 19 Uhr geöffnet.",
+          "reading": "/diː biblioˈteːk ɪst fɔn ˈmoːntaːk bɪs ˈfʁaɪ̯taːk ɡəˈœfnət/",
+          "id": "Perpustakaan buka dari hari Senin sampai Jumat pukul 9 hingga 19."
+        }
+      ]
+    },
+    "contrastiveTip": "Waspadai kata jebakan di soal Benar/Salah (Richtig/Falsch): 'geschlossen' (tutup), 'nur am Wochenende' (hanya akhir pekan), 'fällt aus' (dibatalkan), dan 'kostenlos' (gratis)!"
+  },
+  "de-a1-u24-pola-kalimat": {
+    "headline": "Membaca Iklan Singkat: Kursus, Apartemen & Acara",
+    "subtitle": "Latihan terpadu membaca papan pengumuman stasiun/toko, iklan apartemen/kursus, dan menyimak dialog panjang sebagai persiapan langsung sebelum Ujian Simulasi Goethe A1.",
+    "items": [
+      {
+        "symbol": "die Anmeldung",
+        "reading": "/diː ˈanˌmɛldʊŋ/",
+        "meaning": "Pendaftaran",
+        "mnemonic": "'die Anmeldung' = pendaftaran.",
+        "speakText": "die Anmeldung"
+      },
+      {
+        "symbol": "der Eingang / der Ausgang",
+        "reading": "/ˈaɪ̯nɡaŋ / ˈaʊ̯sɡaŋ/",
+        "meaning": "Pintu masuk / Pintu keluar",
+        "mnemonic": "'Eingang' = masuk (ein), 'Ausgang' = keluar (aus).",
+        "speakText": "der Eingang / der Ausgang"
+      },
+      {
+        "symbol": "die Öffnungszeiten",
+        "reading": "/diː ˈœfnʊŋsˌtsaɪ̯tn̩/",
+        "meaning": "Jam buka",
+        "mnemonic": "'die Öffnungszeiten' = jam buka layanan.",
+        "speakText": "die Öffnungszeiten"
+      },
+      {
+        "symbol": "Achtung",
+        "reading": "/ˈaxtʊŋ/",
+        "meaning": "Perhatian!",
+        "mnemonic": "'Achtung!' = Perhatian!",
+        "speakText": "Achtung"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-024",
+      "title": "Strategi Membaca Pengumuman, Iklan & Dialog Goethe A1",
+      "formula": "Cari 4 Kata Kunci: Wer (siapa) • Wann (kapan / Öffnungszeiten) • Wo (di mana / Gleis) • Was (syarat / biaya)",
+      "formulaReading": "Achtung! Der Zug fährt heute von Gleis 4 ab. • Geöffnet: Mo–Fr 9–18 Uhr.",
+      "explanation": "Pada ujian Goethe-Zertifikat A1 (Lesen & Hören), kamu tidak perlu menerjemahkan setiap kata! Fokus langsung pada kata kunci: jam buka (geöffnet / geschlossen), nomor peron (Gleis), diskon/gratis (kostenlos), dan pengecualian (außer / leider / nicht).",
+      "examples": [
+        {
+          "jp": "Achtung! Der ICE nach Frankfurt fährt heute nicht von Gleis 3, sondern von Gleis 7.",
+          "reading": "/ˈaxtʊŋ! deːɐ̯ iːtseːˈeː fɛːɐ̯t fɔn ɡlaɪ̯s ˈziːbn̩/",
+          "id": "Perhatian! Kereta ICE ke Frankfurt hari ini berangkat bukan dari Peron 3, melainkan Peron 7."
+        },
+        {
+          "jp": "Die Bibliothek ist von Montag bis Freitag von 9 bis 19 Uhr geöffnet.",
+          "reading": "/diː biblioˈteːk ɪst fɔn ˈmoːntaːk bɪs ˈfʁaɪ̯taːk ɡəˈœfnət/",
+          "id": "Perpustakaan buka dari hari Senin sampai Jumat pukul 9 hingga 19."
+        }
+      ]
+    },
+    "contrastiveTip": "Waspadai kata jebakan di soal Benar/Salah (Richtig/Falsch): 'geschlossen' (tutup), 'nur am Wochenende' (hanya akhir pekan), 'fällt aus' (dibatalkan), dan 'kostenlos' (gratis)!"
+  },
+  "de-a1-u24-menyimak-bicara": {
+    "headline": "Menyimak Pengumuman Stasiun, Bandara & Telepon",
+    "subtitle": "Latihan terpadu membaca papan pengumuman stasiun/toko, iklan apartemen/kursus, dan menyimak dialog panjang sebagai persiapan langsung sebelum Ujian Simulasi Goethe A1.",
+    "items": [
+      {
+        "symbol": "die Verspätung",
+        "reading": "/diː fɛɐ̯ˈʃpɛːtʊŋ/",
+        "meaning": "Keterlambatan",
+        "mnemonic": "'Verspätung haben' = mengalami keterlambatan.",
+        "speakText": "die Verspätung"
+      },
+      {
+        "symbol": "kostenlos",
+        "reading": "/ˈkɔstn̩loːs/",
+        "meaning": "Gratis (tanpa biaya)",
+        "mnemonic": "'kostenlos' = gratis (sama dengan 'gratis' / 'frei').",
+        "speakText": "kostenlos"
+      },
+      {
+        "symbol": "die Anmeldung",
+        "reading": "/diː ˈanˌmɛldʊŋ/",
+        "meaning": "Pendaftaran",
+        "mnemonic": "'die Anmeldung' = pendaftaran.",
+        "speakText": "die Anmeldung"
+      },
+      {
+        "symbol": "der Eingang / der Ausgang",
+        "reading": "/ˈaɪ̯nɡaŋ / ˈaʊ̯sɡaŋ/",
+        "meaning": "Pintu masuk / Pintu keluar",
+        "mnemonic": "'Eingang' = masuk (ein), 'Ausgang' = keluar (aus).",
+        "speakText": "der Eingang / der Ausgang"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A1-024",
+      "title": "Strategi Membaca Pengumuman, Iklan & Dialog Goethe A1",
+      "formula": "Cari 4 Kata Kunci: Wer (siapa) • Wann (kapan / Öffnungszeiten) • Wo (di mana / Gleis) • Was (syarat / biaya)",
+      "formulaReading": "Achtung! Der Zug fährt heute von Gleis 4 ab. • Geöffnet: Mo–Fr 9–18 Uhr.",
+      "explanation": "Pada ujian Goethe-Zertifikat A1 (Lesen & Hören), kamu tidak perlu menerjemahkan setiap kata! Fokus langsung pada kata kunci: jam buka (geöffnet / geschlossen), nomor peron (Gleis), diskon/gratis (kostenlos), dan pengecualian (außer / leider / nicht).",
+      "examples": [
+        {
+          "jp": "Achtung! Der ICE nach Frankfurt fährt heute nicht von Gleis 3, sondern von Gleis 7.",
+          "reading": "/ˈaxtʊŋ! deːɐ̯ iːtseːˈeː fɛːɐ̯t fɔn ɡlaɪ̯s ˈziːbn̩/",
+          "id": "Perhatian! Kereta ICE ke Frankfurt hari ini berangkat bukan dari Peron 3, melainkan Peron 7."
+        },
+        {
+          "jp": "Die Bibliothek ist von Montag bis Freitag von 9 bis 19 Uhr geöffnet.",
+          "reading": "/diː biblioˈteːk ɪst fɔn ˈmoːntaːk bɪs ˈfʁaɪ̯taːk ɡəˈœfnət/",
+          "id": "Perpustakaan buka dari hari Senin sampai Jumat pukul 9 hingga 19."
+        }
+      ]
+    },
+    "contrastiveTip": "Waspadai kata jebakan di soal Benar/Salah (Richtig/Falsch): 'geschlossen' (tutup), 'nur am Wochenende' (hanya akhir pekan), 'fällt aus' (dibatalkan), dan 'kostenlos' (gratis)!"
   }
 }

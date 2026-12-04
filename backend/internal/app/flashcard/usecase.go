@@ -196,6 +196,18 @@ func (u *usecase) GetDueQueue(ctx context.Context, userID string, languageCode s
 	return u.repo.ListDueCards(ctx, userID, normalizeLanguageCode(languageCode), limit)
 }
 
+func (u *usecase) GetReviewHistory(ctx context.Context, userID string, languageCode string, limit int) (*ReviewHistoryResponse, error) {
+	if userID == "" {
+		return nil, apperror.ErrUnauthorized
+	}
+	if limit <= 0 {
+		limit = 30
+	} else if limit > 100 {
+		limit = 100
+	}
+	return u.repo.GetReviewHistory(ctx, userID, normalizeLanguageCode(languageCode), limit)
+}
+
 func (u *usecase) ReviewCard(ctx context.Context, userID string, cardID string, quality int) (*ReviewCardResponse, error) {
 	if userID == "" {
 		return nil, apperror.ErrUnauthorized

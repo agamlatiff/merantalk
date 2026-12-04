@@ -113,3 +113,65 @@ export interface FlashcardDeckPageParams {
   cursor?: string
   limit?: number
 }
+
+export interface FlashcardReviewHistoryLogItem {
+  id: string
+  card_id: string
+  deck_id: string
+  deck_title: string
+  jlpt_level: string
+  front_text: string
+  reading?: string
+  back_meaning: string
+  quality: number
+  interval_days: number
+  ease_factor: number
+  next_review_at: string
+  reviewed_at: string
+}
+
+export interface FlashcardScheduledCardItem {
+  card_id: string
+  deck_id: string
+  deck_title: string
+  jlpt_level: string
+  front_text: string
+  reading?: string
+  back_meaning: string
+  interval_days: number
+  repetitions: number
+  ease_factor: number
+  is_due: boolean
+  next_review_at: string
+  last_reviewed_at?: string | null
+}
+
+export interface FlashcardTroubleCardItem {
+  card_id: string
+  deck_id: string
+  deck_title: string
+  jlpt_level: string
+  front_text: string
+  reading?: string
+  back_meaning: string
+  lapse_count: number
+  total_reviews: number
+  next_review_at?: string | null
+  last_reviewed_at: string
+}
+
+export interface FlashcardReviewHistorySummary {
+  reviewed_today: number
+  total_reviews: number
+  remembered_reviews: number
+  accuracy_percent: number
+  total_learned: number
+  total_due: number
+}
+
+export interface FlashcardReviewHistoryResponse {
+  summary: FlashcardReviewHistorySummary
+  recent_logs: FlashcardReviewHistoryLogItem[]
+  upcoming_cards: FlashcardScheduledCardItem[]
+  trouble_cards: FlashcardTroubleCardItem[]
+}

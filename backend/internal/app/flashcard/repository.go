@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"math"
 	"strings"
 	"time"
 
@@ -719,6 +720,25 @@ func (r *postgresRepository) ReviewCardTx(
 		return nil, err
 	}
 
+	if _, logErr := tx.Exec(
+		ctx,
+		`INSERT INTO user_flashcard_review_logs (
+			user_id, card_id, deck_id, quality, interval_days, ease_factor, next_review_at, reviewed_at
+		)
+		SELECT $1::uuid, fc.id, fc.deck_id, $3, $4, $5, $6, $7
+		FROM flashcard_cards fc
+		WHERE fc.id = $2::uuid`,
+		userID,
+		cardID,
+		quality,
+		sm2.IntervalDays,
+		sm2.EaseFactor,
+		sm2.NextReviewAt,
+		now,
+	); logErr != nil {
+		return nil, fmt.Errorf("insert flashcard review log: %w", logErr)
+	}
+
 	xpEligible := IsReviewEligibleForXP(prevPtr, quality, now)
 	res := &ReviewCardTxResult{
 		SM2:       sm2,
@@ -777,4 +797,249 @@ func (r *postgresRepository) CountMasteredCards(ctx context.Context, userID stri
 		return 0, fmt.Errorf("count mastered flashcards: %w", err)
 	}
 	return count, nil
+}
+
+func (r *postgresRepository) GetReviewHistory(ctx context.Context, userID string, languageCode string, limit int) (*ReviewHistoryResponse, error) {
+	if err := apperror.ValidateUserUUID(userID); err != nil {
+		return nil, err
+	}
+	if limit <= 0 {
+		limit = 30
+	}
+
+	var summary ReviewHistorySummary
+	err := r.db.Pool.QueryRow(
+		ctx,
+		`SELECT
+			COALESCE((
+				SELECT COUNT(*)::int
+				FROM user_flashcard_review_logs l
+				JOIN flashcard_decks d ON d.id = l.deck_id
+				WHERE l.user_id = $1::uuid
+				  AND d.language_code = $2
+				  AND (l.reviewed_at AT TIME ZONE 'Asia/Jakarta')::date = (NOW() AT TIME ZONE 'Asia/Jakarta')::date
+			), 0) AS reviewed_today,
+			COALESCE((
+				SELECT COUNT(*)::int
+				FROM user_flashcard_review_logs l
+				JOIN flashcard_decks d ON d.id = l.deck_id
+				WHERE l.user_id = $1::uuid
+				  AND d.language_code = $2
+			), 0) AS total_reviews,
+			COALESCE((
+				SELECT COUNT(*)::int
+				FROM user_flashcard_review_logs l
+				JOIN flashcard_decks d ON d.id = l.deck_id
+				WHERE l.user_id = $1::uuid
+				  AND d.language_code = $2
+				  AND l.quality >= 3
+			), 0) AS remembered_reviews,
+			COALESCE((
+				SELECT COUNT(*)::int
+				FROM user_flashcard_progress p
+				JOIN flashcard_cards c ON c.id = p.card_id
+				JOIN flashcard_decks d ON d.id = c.deck_id
+				WHERE p.user_id = $1::uuid
+				  AND d.language_code = $2
+			), 0) AS total_learned,
+			COALESCE((
+				SELECT COUNT(*)::int
+				FROM user_flashcard_progress p
+				JOIN flashcard_cards c ON c.id = p.card_id
+				JOIN flashcard_decks d ON d.id = c.deck_id
+				WHERE p.user_id = $1::uuid
+				  AND d.language_code = $2
+				  AND p.next_review_at <= NOW()
+			), 0) AS total_due`,
+		userID,
+		languageCode,
+	).Scan(
+		&summary.ReviewedToday,
+		&summary.TotalReviews,
+		&summary.RememberedReviews,
+		&summary.TotalLearned,
+		&summary.TotalDue,
+	)
+	if err != nil {
+		return nil, fmt.Errorf("query flashcard review history summary: %w", err)
+	}
+	if summary.TotalReviews > 0 {
+		summary.AccuracyPercent = int(math.Round(float64(summary.RememberedReviews) * 100 / float64(summary.TotalReviews)))
+	}
+
+	recentLogs := make([]ReviewHistoryLogItem, 0)
+	logRows, err := r.db.Pool.Query(
+		ctx,
+		`SELECT
+			l.id::text,
+			l.card_id::text,
+			l.deck_id::text,
+			d.title,
+			d.jlpt_level,
+			c.front_text,
+			COALESCE(c.reading, ''),
+			c.back_meaning,
+			l.quality,
+			l.interval_days,
+			l.ease_factor::float8,
+			l.next_review_at,
+			l.reviewed_at
+		FROM user_flashcard_review_logs l
+		JOIN flashcard_cards c ON c.id = l.card_id
+		JOIN flashcard_decks d ON d.id = l.deck_id
+		WHERE l.user_id = $1::uuid
+		  AND d.language_code = $2
+		ORDER BY l.reviewed_at DESC
+		LIMIT $3`,
+		userID,
+		languageCode,
+		limit,
+	)
+	if err != nil {
+		return nil, fmt.Errorf("list flashcard review logs: %w", err)
+	}
+	defer logRows.Close()
+	for logRows.Next() {
+		var item ReviewHistoryLogItem
+		if err := logRows.Scan(
+			&item.ID,
+			&item.CardID,
+			&item.DeckID,
+			&item.DeckTitle,
+			&item.JLPTLevel,
+			&item.FrontText,
+			&item.Reading,
+			&item.BackMeaning,
+			&item.Quality,
+			&item.IntervalDays,
+			&item.EaseFactor,
+			&item.NextReviewAt,
+			&item.ReviewedAt,
+		); err != nil {
+			return nil, fmt.Errorf("scan flashcard review log: %w", err)
+		}
+		recentLogs = append(recentLogs, item)
+	}
+	if err := logRows.Err(); err != nil {
+		return nil, fmt.Errorf("iterate flashcard review logs: %w", err)
+	}
+
+	upcomingCards := make([]ScheduledCardItem, 0)
+	upRows, err := r.db.Pool.Query(
+		ctx,
+		`SELECT
+			p.card_id::text,
+			d.id::text,
+			d.title,
+			d.jlpt_level,
+			c.front_text,
+			COALESCE(c.reading, ''),
+			c.back_meaning,
+			p.interval_days,
+			p.repetitions,
+			p.ease_factor::float8,
+			(p.next_review_at <= NOW()) AS is_due,
+			p.next_review_at,
+			p.last_reviewed_at
+		FROM user_flashcard_progress p
+		JOIN flashcard_cards c ON c.id = p.card_id
+		JOIN flashcard_decks d ON d.id = c.deck_id
+		WHERE p.user_id = $1::uuid
+		  AND d.language_code = $2
+		ORDER BY p.next_review_at ASC
+		LIMIT $3`,
+		userID,
+		languageCode,
+		limit,
+	)
+	if err != nil {
+		return nil, fmt.Errorf("list upcoming flashcard schedule: %w", err)
+	}
+	defer upRows.Close()
+	for upRows.Next() {
+		var item ScheduledCardItem
+		if err := upRows.Scan(
+			&item.CardID,
+			&item.DeckID,
+			&item.DeckTitle,
+			&item.JLPTLevel,
+			&item.FrontText,
+			&item.Reading,
+			&item.BackMeaning,
+			&item.IntervalDays,
+			&item.Repetitions,
+			&item.EaseFactor,
+			&item.IsDue,
+			&item.NextReviewAt,
+			&item.LastReviewedAt,
+		); err != nil {
+			return nil, fmt.Errorf("scan upcoming flashcard schedule: %w", err)
+		}
+		upcomingCards = append(upcomingCards, item)
+	}
+	if err := upRows.Err(); err != nil {
+		return nil, fmt.Errorf("iterate upcoming flashcard schedule: %w", err)
+	}
+
+	troubleCards := make([]TroubleCardItem, 0)
+	trRows, err := r.db.Pool.Query(
+		ctx,
+		`SELECT
+			l.card_id::text,
+			d.id::text,
+			d.title,
+			d.jlpt_level,
+			c.front_text,
+			COALESCE(c.reading, ''),
+			c.back_meaning,
+			COUNT(CASE WHEN l.quality < 3 THEN 1 END)::int AS lapse_count,
+			COUNT(*)::int AS total_reviews,
+			MAX(p.next_review_at) AS next_review_at,
+			MAX(l.reviewed_at) AS last_reviewed_at
+		FROM user_flashcard_review_logs l
+		JOIN flashcard_cards c ON c.id = l.card_id
+		JOIN flashcard_decks d ON d.id = l.deck_id
+		LEFT JOIN user_flashcard_progress p ON p.card_id = l.card_id AND p.user_id = l.user_id
+		WHERE l.user_id = $1::uuid
+		  AND d.language_code = $2
+		GROUP BY l.card_id, d.id, d.title, d.jlpt_level, c.front_text, c.reading, c.back_meaning
+		HAVING COUNT(CASE WHEN l.quality < 3 THEN 1 END) > 0
+		ORDER BY lapse_count DESC, MAX(l.reviewed_at) DESC
+		LIMIT 15`,
+		userID,
+		languageCode,
+	)
+	if err != nil {
+		return nil, fmt.Errorf("list trouble flashcards: %w", err)
+	}
+	defer trRows.Close()
+	for trRows.Next() {
+		var item TroubleCardItem
+		if err := trRows.Scan(
+			&item.CardID,
+			&item.DeckID,
+			&item.DeckTitle,
+			&item.JLPTLevel,
+			&item.FrontText,
+			&item.Reading,
+			&item.BackMeaning,
+			&item.LapseCount,
+			&item.TotalReviews,
+			&item.NextReviewAt,
+			&item.LastReviewedAt,
+		); err != nil {
+			return nil, fmt.Errorf("scan trouble flashcard: %w", err)
+		}
+		troubleCards = append(troubleCards, item)
+	}
+	if err := trRows.Err(); err != nil {
+		return nil, fmt.Errorf("iterate trouble flashcards: %w", err)
+	}
+
+	return &ReviewHistoryResponse{
+		Summary:       summary,
+		RecentLogs:    recentLogs,
+		UpcomingCards: upcomingCards,
+		TroubleCards:  troubleCards,
+	}, nil
 }

@@ -5,12 +5,14 @@ import type {
   FlashcardDeckDetail,
   FlashcardDeckPageParams,
   FlashcardDueQueue,
+  FlashcardReviewHistoryResponse,
   FlashcardReviewResponse,
   PaginatedFlashcardDecks,
 } from '@/features/flashcard/types/flashcard'
 
 export const FLASHCARD_DECKS_QUERY_KEY = ['flashcards', 'decks'] as const
 export const FLASHCARD_DUE_QUERY_KEY = ['flashcards', 'due'] as const
+export const FLASHCARD_HISTORY_QUERY_KEY = ['flashcards', 'history'] as const
 
 export const flashcardService = {
   async listDecks(lang = 'ja', options?: RequestOptions): Promise<FlashcardDeck[]> {
@@ -54,6 +56,21 @@ export const flashcardService = {
       signal: options?.signal,
     })
     return unwrapApiResponse(response, 'Gagal memuat daftar ulasan flashcard.')
+  },
+
+  async getReviewHistory(
+    lang = 'ja',
+    limit = 40,
+    options?: RequestOptions
+  ): Promise<FlashcardReviewHistoryResponse> {
+    const response = await api.get<ApiResponse<FlashcardReviewHistoryResponse>>(
+      '/flashcards/history',
+      {
+        params: { lang, limit },
+        signal: options?.signal,
+      }
+    )
+    return unwrapApiResponse(response, 'Gagal memuat riwayat ulasan flashcard.')
   },
 
   async reviewCard(cardId: string, quality: number): Promise<FlashcardReviewResponse> {

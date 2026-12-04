@@ -138,6 +138,32 @@ func (h *Handler) GetDueQueue(c *gin.Context) {
 	response.Success(c, http.StatusOK, "due flashcards retrieved successfully", queue)
 }
 
+// GetReviewHistory handles GET /api/v1/flashcards/history.
+func (h *Handler) GetReviewHistory(c *gin.Context) {
+	userID, ok := requireUserID(c)
+	if !ok {
+		return
+	}
+
+	lang := c.Query("lang")
+	limit := 0
+	if rawLimit := c.Query("limit"); rawLimit != "" {
+		parsed, err := strconv.Atoi(rawLimit)
+		if err != nil || parsed <= 0 {
+			response.BadRequest(c, "limit harus berupa bilangan bulat positif")
+			return
+		}
+		limit = parsed
+	}
+	history, err := h.usecase.GetReviewHistory(c.Request.Context(), userID, lang, limit)
+	if err != nil {
+		response.Error(c, err)
+		return
+	}
+
+	response.Success(c, http.StatusOK, "flashcard review history retrieved successfully", history)
+}
+
 // ReviewCard handles POST /api/v1/flashcards/cards/:id/review.
 func (h *Handler) ReviewCard(c *gin.Context) {
 	userID, ok := requireUserID(c)
@@ -189,6 +215,7 @@ func (h *Handler) RegisterRoutes(v1 *gin.RouterGroup, authMiddleware gin.Handler
 	fcProtected.Use(authMiddleware)
 	{
 		fcProtected.GET("/due", h.GetDueQueue)
+		fcProtected.GET("/history", h.GetReviewHistory)
 		fcProtected.POST("/cards/:id/review", h.reviewRateLimiter, h.ReviewCard)
 	}
 }
