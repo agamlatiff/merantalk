@@ -39,7 +39,7 @@ export const assembleUnitNodes = (unit: CurriculumUnitData): UnitLayoutAssembly 
 
   const lessonNodes: PathMapNode[] = unit.parts.map((p): PathMapNode => ({
     id: p.id,
-    title: `Pelajaran ${p.number}: ${p.title}`,
+    title: p.title,
     shortTitle: p.shortTitle,
     subtitle: p.subtitle,
     number: p.number,

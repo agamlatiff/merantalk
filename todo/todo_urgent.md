@@ -16,7 +16,7 @@
 ---
 
 ### Task 1 — Sinkronisasi Micro-Batch Materi ↔ Soal, Perapian Urutan & `writing_trace`, serta Pengantar "Belajar dari 0" (`000021`)
-> **Status:** **IMPLEMENTED (Menunggu `migrate up` `000021` + invalidasi cache Redis di live Neon DB)** | **Migrasi:** `000021_align_lesson_exercise_order_and_zero_beginner.{up,down}.sql`
+> **Status:** **LIVE & VERIFIED (`000021` ter-migrate di Neon DB & cache Redis ter-invalidasi; `GET /curriculum/lessons/n5-vokal-utama-hiragana` lulus 13 soal)** | **Migrasi:** `000021_align_lesson_exercise_order_and_zero_beginner.{up,down}.sql`
 
 #### 1A. Aturan Pedagogis & Algoritma Sinkronisasi (Frontend — [lessonIntroCards.ts](file:///c:/Projects/merantalk/frontend/src/features/exercise/constants/lessonIntroCards.ts))
 - `[x]` **1.1 Sinkronisasi `buildDynamicLessonIntroDeck(lesson)` dengan `lesson.study_items`:**
@@ -81,7 +81,7 @@
 ---
 
 ### Task 2 — Pembaruan Toko Hadiah Gems (Hapus Total Coaching + 10 Item Otomatis + Infinite Scrolling) (`000022`)
-> **Status:** **IMPLEMENTED (Menunggu `migrate up` `000022` di live Neon DB)** | **Migrasi:** `000022_revamp_gamification_shop_10_items.{up,down}.sql`
+> **Status:** **LIVE & VERIFIED (`000022` ter-migrate di Neon DB; `GET /gamification/shop?limit=4` lulus 10 item publik + cursor)** | **Migrasi:** `000022_revamp_gamification_shop_10_items.{up,down}.sql`
 
 #### 2A. Penghapusan Permanen 2 Item & Alur Coaching Lama (Zero Dead Code)
 - `[x]` **2.1 Database (`000022`):**
@@ -259,3 +259,16 @@
 - `go vet ./...`, `go test -race -count=1 ./...`, `govulncheck ./...`, `npx eslint .`, `npm run build`, dan `npm audit --omit=dev` semua lulus 0 error/kerentanan.
 - [openapi.yaml](file:///c:/Projects/merantalk/docs/api/openapi.yaml), [erd.md](file:///c:/Projects/merantalk/.agents/docs/erd.md), [prd.md](file:///c:/Projects/merantalk/.agents/docs/prd.md) diperbarui 1-to-1.
 - Uji end-to-end di **Midtrans Sandbox** sukses (QRIS/VA → webhook masuk → Pro aktif otomatis di UI).
+
+
+---
+
+### Task 4 — Penyeragaman & Humanisasi 102 Judul Node A1 Jerman Berbasis *Learning Goals* (`000042`)
+> **Status:** `DONE & VERIFIED` | **Migrasi:** `000042_goal_based_de_a1_titles.{up,down}.sql`
+
+- `[x]` **4.1 Seragamkan Layout Bubble Aktif vs. Chip Terkunci ([curriculumMapLayout.ts](file:///c:/Projects/merantalk/frontend/src/features/curriculum/components/map-view/curriculumMapLayout.ts), [CurriculumPathNode.tsx](file:///c:/Projects/merantalk/frontend/src/features/curriculum/components/map-view/CurriculumPathNode.tsx)):**
+  - Pindahkan awalan `"Pelajaran X"` ke badge atas kartu aktif (`Pelajaran X • Aktif`) agar judul utama kartu aktif tidak lebih panjang secara artifisial dibanding chip node terkunci/selesai.
+- `[x]` **4.2 Ganti Seluruh 102 `title` & `short_title` A1 Jerman ke Gaya *Goal-Oriented* Tanpa Jargon Grammar (`000042`):**
+  - Hilangkan istilah gramatika/Jerman mentah untuk pemula nol (`sein & haben`, `Objek Akkusativ`, `nicht vs. kein`, `Aturan Posisi 2`, `gern & lieber`, `aufräumen & Co.`, `Perfekt`).
+  - Samakan `short_title` dengan `title` (ringkas 4–7 kata hasil belajar nyata, misal: *"Memperkenalkan Diri, Asal & Barangmu"*), sehingga node aktif dan terkunci konsisten panjang serta maknanya.
+- `[x]` **4.3 Sinkronisasi Headline [lessonIntroDeA1B1.ts](file:///c:/Projects/merantalk/frontend/src/features/exercise/constants/lessonIntroDeA1B1.ts), Migrasi Live Neon DB, Build, & Deploy.**

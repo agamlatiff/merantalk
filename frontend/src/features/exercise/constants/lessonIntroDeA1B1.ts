@@ -2,7 +2,7 @@ import type { LessonIntroDeck } from './lessonIntroCards'
 
 export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
   "de-a1-u0-huruf-bunyi": {
-    "headline": "Rahasia Huruf Ä, Ö, Ü & ß",
+    "headline": "Kenali Bunyi Huruf Ä, Ö, Ü & ß",
     "subtitle": "Sebelum mulai menyapa dalam bahasa Jerman, kenali dulu 4 huruf khusus (Ä, Ö, Ü, ß) dan kombinasi bunyi (ei, ie, sch, ch) agar kamu tidak salah baca.",
     "zeroBeginnerGuide": {
       "title": "Baru Belajar Bahasa Jerman dari 0? Pahami 3 Hal Ini Dulu",
@@ -74,7 +74,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Jangan tertukar: 'ß' bukan huruf B melainkan 's' tajam ('Straße' = SYTRA-se), dan 'W' dibaca 'v' sedangkan 'V' umumnya dibaca 'f' ('Wasser' vs 'Vater')."
   },
   "de-a1-u1-kosakata": {
-    "headline": "Sapa Orang Jerman Seperti Lokal!",
+    "headline": "Menyapa & Kenalan Pertama Kali",
     "subtitle": "Kenali ungkapan menyapa, mengenalkan diri, dan berpamitan sopan di Jerman sebelum latihan.",
     "items": [
       {
@@ -158,7 +158,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     }
   },
   "de-a1-u1-pola-kalimat": {
-    "headline": "Rahasia Kata sein & haben",
+    "headline": "Memperkenalkan Diri, Asal & Barangmu",
     "subtitle": "Pelajari cara memakai 'bin / bist / ist' (adalah) dan 'habe / hast / hat' (punya) untuk kalimat sederhana.",
     "items": [
       {
@@ -219,7 +219,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich Student aus Indonesien.'; bentuk baku Jerman adalah 'Ich bin Student aus Indonesien.' — Kalimat Jerman wajib punya kata kerja ('ich' selalu berpasangan dengan 'bin')."
   },
   "de-a1-u1-menyimak-bicara": {
-    "headline": "Ngobrol Perkenalan Pertama Kali",
+    "headline": "Ngobrol Santai Saat Baru Ketemu",
     "subtitle": "Biasakan telinga mendengar sapaan, ucapan terima kasih, dan cara menanyakan nama.",
     "items": [
       {
@@ -280,7 +280,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich Student aus Indonesien.'; bentuk baku Jerman adalah 'Ich bin Student aus Indonesien.' — Kalimat Jerman wajib punya kata kerja ('ich' selalu berpasangan dengan 'bin')."
   },
   "de-a1-u2-kosakata": {
-    "headline": "Sebut Jam & Jadwal Tanpa Bingung",
+    "headline": "Menyebut Jam & Hari dalam Seminggu",
     "subtitle": "Kenali kata-kata penting seputar jam, hari, janji temu, dan kebiasaan sehari-hari.",
     "items": [
       {
@@ -341,7 +341,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Heute ich gehe zur Universität.'; bentuk baku Jerman adalah 'Heute gehe ich zur Universität.' — Karena 'Heute' mengisi Posisi 1, kata kerja 'gehe' wajib di Posisi 2 sebelum subjek 'ich'."
   },
   "de-a1-u2-pola-kalimat": {
-    "headline": "Aturan Emas Kata Kerja Posisi 2",
+    "headline": "Menceritakan Jadwal Aktivitas Harianmu",
     "subtitle": "Pelajari aturan emas bahasa Jerman: di kalimat berita, kata kerja selalu berdiri di posisi kedua.",
     "items": [
       {
@@ -402,7 +402,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Heute ich gehe zur Universität.'; bentuk baku Jerman adalah 'Heute gehe ich zur Universität.' — Karena 'Heute' mengisi Posisi 1, kata kerja 'gehe' wajib di Posisi 2 sebelum subjek 'ich'."
   },
   "de-a1-u2-menyimak-bicara": {
-    "headline": "Bikin Janji Ketemu Tepat Waktu",
+    "headline": "Membuat Janji Temu Tepat Waktu",
     "subtitle": "Latih cara menyebutkan hari, pekan, bulan, dan frekuensi kegiatan sehari-hari.",
     "items": [
       {
@@ -463,7 +463,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Heute ich gehe zur Universität.'; bentuk baku Jerman adalah 'Heute gehe ich zur Universität.' — Karena 'Heute' mengisi Posisi 1, kata kerja 'gehe' wajib di Posisi 2 sebelum subjek 'ich'."
   },
   "de-a1-u3-kosakata": {
-    "headline": "Pesan Kopi & Makanan di Kafe",
+    "headline": "Memesan Kopi & Makanan di Kafe",
     "subtitle": "Kenali kata benda penting saat memesan makanan, minuman, dan meminta tagihan di Jerman.",
     "items": [
       {
@@ -524,7 +524,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Das Wohnung ist sehr hell.'; bentuk baku Jerman adalah 'Die Wohnung ist sehr hell.' — Semua kata benda berakhiran '-ung' (seperti Wohnung, Zeitung, Prüfung) selalu bergender feminin ('die')."
   },
   "de-a1-u3-pola-kalimat": {
-    "headline": "Kenapa Ada der, die, dan das?",
+    "headline": "Menyebut Benda & Menu dengan Tepat",
     "subtitle": "Setiap kata benda Jerman diawali huruf kapital dan punya pasangan kata sandang (der, die, atau das).",
     "items": [
       {
@@ -585,7 +585,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Das Wohnung ist sehr hell.'; bentuk baku Jerman adalah 'Die Wohnung ist sehr hell.' — Semua kata benda berakhiran '-ung' (seperti Wohnung, Zeitung, Prüfung) selalu bergender feminin ('die')."
   },
   "de-a1-u3-menyimak-bicara": {
-    "headline": "Tanya Harga & Bayar di Kasir",
+    "headline": "Menanyakan Harga & Membayar di Kasir",
     "subtitle": "Latih ungkapan menanyakan harga, memilih cara bayar tunai/kartu, dan memuji makanan.",
     "items": [
       {
@@ -646,7 +646,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Das Wohnung ist sehr hell.'; bentuk baku Jerman adalah 'Die Wohnung ist sehr hell.' — Semua kata benda berakhiran '-ung' (seperti Wohnung, Zeitung, Prüfung) selalu bergender feminin ('die')."
   },
   "de-a1-u4-kosakata": {
-    "headline": "Ngomongin Kerja & Meja Kantor",
+    "headline": "Mengenal Benda & Suasana di Kantor",
     "subtitle": "Kenali benda-benda di sekitar meja kerja, komputer, email, dan komunikasi kantor.",
     "items": [
       {
@@ -707,7 +707,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Er sprecht sehr gut Deutsch.'; bentuk baku Jerman adalah 'Er spricht sehr gut Deutsch.' — Kata kerja 'sprechen' mengalami perubahan vokal e → i pada orang kedua/ketiga tunggal ('du sprichst', 'er spricht')."
   },
   "de-a1-u4-pola-kalimat": {
-    "headline": "Ubah Kata Kerja Sesuai Orangnya",
+    "headline": "Menjelaskan Kegiatanmu di Kantor",
     "subtitle": "Pelajari bagaimana akhiran kata kerja berubah mengikuti siapa pelakunya (ich, du, er/sie, wir).",
     "items": [
       {
@@ -768,7 +768,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Er sprecht sehr gut Deutsch.'; bentuk baku Jerman adalah 'Er spricht sehr gut Deutsch.' — Kata kerja 'sprechen' mengalami perubahan vokal e → i pada orang kedua/ketiga tunggal ('du sprichst', 'er spricht')."
   },
   "de-a1-u4-menyimak-bicara": {
-    "headline": "Telepon & Tanya Rekan Kerja",
+    "headline": "Menelepon & Bertanya ke Rekan Kerja",
     "subtitle": "Latih kata kerja dan benda harian yang sering muncul saat bekerja atau magang.",
     "items": [
       {
@@ -829,7 +829,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Er sprecht sehr gut Deutsch.'; bentuk baku Jerman adalah 'Er spricht sehr gut Deutsch.' — Kata kerja 'sprechen' mengalami perubahan vokal e → i pada orang kedua/ketiga tunggal ('du sprichst', 'er spricht')."
   },
   "de-a1-u5-kosakata": {
-    "headline": "Ceritakan Profesi & Pekerjaanmu",
+    "headline": "Menyebut Pekerjaan & Bidangmu",
     "subtitle": "Kenali nama-nama profesi populer di Jerman serta bentuknya untuk laki-laki dan perempuan.",
     "items": [
       {
@@ -890,7 +890,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich möchte ein Kaffee, bitte.'; bentuk baku Jerman adalah 'Ich möchte einen Kaffee, bitte.' — 'der Kaffee' bergender maskulin; sebagai objek langsung dari 'möchte', 'ein' wajib menjadi 'einen'."
   },
   "de-a1-u5-pola-kalimat": {
-    "headline": "Kapan 'der' Berubah Jadi 'den'?",
+    "headline": "Meminta atau Membeli Barang yang Kamu Mau",
     "subtitle": "Saat kata benda 'der' menjadi objek yang dikenai tindakan, bentuknya berubah menjadi 'den / einen'.",
     "items": [
       {
@@ -951,7 +951,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich möchte ein Kaffee, bitte.'; bentuk baku Jerman adalah 'Ich möchte einen Kaffee, bitte.' — 'der Kaffee' bergender maskulin; sebagai objek langsung dari 'möchte', 'ein' wajib menjadi 'einen'."
   },
   "de-a1-u5-menyimak-bicara": {
-    "headline": "Tanya Pekerjaan & Kesibukan Orang",
+    "headline": "Menanyakan Profesi & Kesibukan Orang",
     "subtitle": "Latih istilah penting tentang perusahaan, magang (Praktikum), dan jam kerja di Jerman.",
     "items": [
       {
@@ -1012,7 +1012,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich möchte ein Kaffee, bitte.'; bentuk baku Jerman adalah 'Ich möchte einen Kaffee, bitte.' — 'der Kaffee' bergender maskulin; sebagai objek langsung dari 'möchte', 'ein' wajib menjadi 'einen'."
   },
   "de-a1-u6-kosakata": {
-    "headline": "Perlengkapan Kelas & Kampus Jerman",
+    "headline": "Mengenal Perlengkapan Kelas & Kampus",
     "subtitle": "Kenali perlengkapan belajar, ruang kelas, buku, dan kosakata dasar kehidupan kampus.",
     "items": [
       {
@@ -1073,7 +1073,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich habe nicht Geld dabei.'; bentuk baku Jerman adalah 'Ich habe kein Geld dabei.' — 'Geld' adalah kata benda tanpa artikel tertentu, sehingga penyangkalannya wajib menggunakan 'kein'."
   },
   "de-a1-u6-pola-kalimat": {
-    "headline": "Bilang 'Tidak' Pakai nicht atau kein?",
+    "headline": "Menolak Tawaran & Bilang \"Tidak Ada\"",
     "subtitle": "Bedakan kapan memakai 'kein' (untuk tidak punya benda) dan kapan memakai 'nicht' (untuk kata kerja/sifat).",
     "items": [
       {
@@ -1134,7 +1134,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich habe nicht Geld dabei.'; bentuk baku Jerman adalah 'Ich habe kein Geld dabei.' — 'Geld' adalah kata benda tanpa artikel tertentu, sehingga penyangkalannya wajib menggunakan 'kein'."
   },
   "de-a1-u6-menyimak-bicara": {
-    "headline": "Ikuti Instruksi Kelas Tanpa Panik",
+    "headline": "Memahami Instruksi Pengajar di Kelas",
     "subtitle": "Latih kata kerja inti belajar seperti membaca, menulis, memahami, dan mengulangi.",
     "items": [
       {
@@ -1195,7 +1195,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich habe nicht Geld dabei.'; bentuk baku Jerman adalah 'Ich habe kein Geld dabei.' — 'Geld' adalah kata benda tanpa artikel tertentu, sehingga penyangkalannya wajib menggunakan 'kein'."
   },
   "de-a1-u7-kosakata": {
-    "headline": "Cerita Rutinitas Pagi Sampai Malam",
+    "headline": "Menceritakan Rutinitas Pagi ke Malam",
     "subtitle": "Kenali kata kerja aktivitas sehari-hari seperti bangun tidur, mulai belajar, belanja, hingga pulang.",
     "items": [
       {
@@ -1256,7 +1256,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich kann sprechen ein bisschen Deutsch.'; bentuk baku Jerman adalah 'Ich kann ein bisschen Deutsch sprechen.' — Dengan kata kerja modal 'kann', kata kerja dasar 'sprechen' wajib pindah ke posisi paling akhir kalimat."
   },
   "de-a1-u7-pola-kalimat": {
-    "headline": "Cara Bilang Bisa, Harus & Mau",
+    "headline": "Mengungkapkan Hal yang Bisa & Harus Kamu Lakukan",
     "subtitle": "Pelajari cara bilang 'bisa', 'harus', dan 'ingin' dengan meletakkan kata kerja utama di ujung kalimat.",
     "items": [
       {
@@ -1317,7 +1317,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich kann sprechen ein bisschen Deutsch.'; bentuk baku Jerman adalah 'Ich kann ein bisschen Deutsch sprechen.' — Dengan kata kerja modal 'kann', kata kerja dasar 'sprechen' wajib pindah ke posisi paling akhir kalimat."
   },
   "de-a1-u7-menyimak-bicara": {
-    "headline": "Ungkapkan Maumu dengan Sopan",
+    "headline": "Meminta Izin & Menyampaikan Keinginan",
     "subtitle": "Latih dialog sehari-hari saat mengajak teman, menelepon, atau mengatur jadwal.",
     "items": [
       {
@@ -1378,7 +1378,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich kann sprechen ein bisschen Deutsch.'; bentuk baku Jerman adalah 'Ich kann ein bisschen Deutsch sprechen.' — Dengan kata kerja modal 'kann', kata kerja dasar 'sprechen' wajib pindah ke posisi paling akhir kalimat."
   },
   "de-a1-u8-kosakata": {
-    "headline": "Respons Cepat ala Penutur Asli",
+    "headline": "Merespons Obrolan Secara Alami",
     "subtitle": "Kuasai frasa pendek siap pakai agar obrolanmu terdengar hangat, spontan, dan akrab.",
     "items": [
       {
@@ -1439,7 +1439,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Der Film anfängt um zwanzig Uhr.'; bentuk baku Jerman adalah 'Der Film fängt um zwanzig Uhr an.' — Awalan 'an-' pada 'anfangen' wajib dipisahkan ke akhir kalimat saat tidak ada kata kerja modal."
   },
   "de-a1-u8-pola-kalimat": {
-    "headline": "Kenapa Awalan Kata Pindah ke Belakang?",
+    "headline": "Menceritakan Waktu Mulai & Selesai Kegiatan",
     "subtitle": "Beberapa kata kerja Jerman (anfangen, einkaufen, aufstehen) memisahkan awalannya ke ujung kalimat.",
     "items": [
       {
@@ -1500,7 +1500,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Der Film anfängt um zwanzig Uhr.'; bentuk baku Jerman adalah 'Der Film fängt um zwanzig Uhr an.' — Awalan 'an-' pada 'anfangen' wajib dipisahkan ke akhir kalimat saat tidak ada kata kerja modal."
   },
   "de-a1-u8-menyimak-bicara": {
-    "headline": "Belanja & Ajak Teman Berangkat",
+    "headline": "Mengajak Teman Berangkat & Belanja Bareng",
     "subtitle": "Latih ucapan sehari-hari seperti selamat makan, semoga sukses, dan selamat berakhir pekan.",
     "items": [
       {
@@ -1561,7 +1561,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Der Film anfängt um zwanzig Uhr.'; bentuk baku Jerman adalah 'Der Film fängt um zwanzig Uhr an.' — Awalan 'an-' pada 'anfangen' wajib dipisahkan ke akhir kalimat saat tidak ada kata kerja modal."
   },
   "de-a1-u9-kosakata": {
-    "headline": "Pahami Kata Kunci Soal Goethe!",
+    "headline": "Memahami Petunjuk & Instruksi Harian",
     "subtitle": "Kenali kata-kata penting yang sering muncul di buku latihan, papan informasi, dan ujian A1.",
     "items": [
       {
@@ -1622,7 +1622,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Kommen bitte Sie morgen um zehn Uhr!'; bentuk baku Jerman adalah 'Kommen Sie bitte morgen um zehn Uhr!' — Pada bentuk Imperativ formal, 'Sie' selalu langsung menempel tepat setelah kata kerja ('Kommen Sie')."
   },
   "de-a1-u9-pola-kalimat": {
-    "headline": "Beda 'Anda' (Sie) vs. 'Kamu' (du)",
+    "headline": "Membedakan Sapaan Sopan & Akrab",
     "subtitle": "Bedakan cara memberi instruksi sopan kepada orang baru dan santai kepada teman akrab.",
     "items": [
       {
@@ -1683,7 +1683,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Kommen bitte Sie morgen um zehn Uhr!'; bentuk baku Jerman adalah 'Kommen Sie bitte morgen um zehn Uhr!' — Pada bentuk Imperativ formal, 'Sie' selalu langsung menempel tepat setelah kata kerja ('Kommen Sie')."
   },
   "de-a1-u9-menyimak-bicara": {
-    "headline": "Beri Arahan & Minta Tolong Sopan",
+    "headline": "Memberi Arahan & Minta Tolong Sopan",
     "subtitle": "Latih cara mengeja huruf, mengikuti pengumuman, dan merespons instruksi lisan.",
     "items": [
       {
@@ -1744,7 +1744,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Kommen bitte Sie morgen um zehn Uhr!'; bentuk baku Jerman adalah 'Kommen Sie bitte morgen um zehn Uhr!' — Pada bentuk Imperativ formal, 'Sie' selalu langsung menempel tepat setelah kata kerja ('Kommen Sie')."
   },
   "de-a1-u10-kosakata": {
-    "headline": "Naik Kereta DB & Cari Arah Kota",
+    "headline": "Naik Kereta & Menemukan Arah di Kota",
     "subtitle": "Kenali kata benda penting saat naik kereta, mencari peron, dan menanyakan arah di kota Jerman.",
     "items": [
       {
@@ -1805,7 +1805,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich habe gestern nach Berlin gefahren.'; bentuk baku Jerman adalah 'Ich bin gestern nach Berlin gefahren.' — 'fahren' menyatakan perpindahan dari A ke B, sehingga kata bantu masa lalunya wajib 'sein' ('bin gefahren')."
   },
   "de-a1-u10-pola-kalimat": {
-    "headline": "Ceritakan Kejadian Kemarin (Perfekt)",
+    "headline": "Menceritakan Hal yang Sudah Kamu Lakukan",
     "subtitle": "Pelajari cara menceritakan kegiatan kemarin yang paling sering dipakai dalam percakapan sehari-hari.",
     "items": [
       {
@@ -1866,7 +1866,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich habe gestern nach Berlin gefahren.'; bentuk baku Jerman adalah 'Ich bin gestern nach Berlin gefahren.' — 'fahren' menyatakan perpindahan dari A ke B, sehingga kata bantu masa lalunya wajib 'sein' ('bin gefahren')."
   },
   "de-a1-u10-menyimak-bicara": {
-    "headline": "Tanya Peron & Rute Perjalananmu",
+    "headline": "Menanyakan Peron & Rute Perjalanan",
     "subtitle": "Latih dialog menanyakan arah kiri/kanan, mengecek keterlambatan, dan lokasi dekat/jauh.",
     "items": [
       {
@@ -1927,7 +1927,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich habe gestern nach Berlin gefahren.'; bentuk baku Jerman adalah 'Ich bin gestern nach Berlin gefahren.' — 'fahren' menyatakan perpindahan dari A ke B, sehingga kata bantu masa lalunya wajib 'sein' ('bin gefahren')."
   },
   "de-a1-u11-kosakata": {
-    "headline": "Hitung 0–1.000 & Sebut Nomor HP",
+    "headline": "Menyebut Angka, Usia & Nomor Telepon",
     "subtitle": "Kuasai angka 0–1.000, cara membaca nomor telepon, kode pos, dan menyebutkan umur dalam bahasa Jerman.",
     "items": [
       {
@@ -1988,7 +1988,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hati-hati dengan angka puluhan Jerman: 21 dibaca 'einundzwanzig' (satu-dan-dua-puluh, dibalik dari belakang ke depan)!"
   },
   "de-a1-u11-pola-kalimat": {
-    "headline": "Tanya Siapa, Kapan & Berapa (W-Fragen)",
+    "headline": "Menanyakan Siapa, Kapan & Berapa Harganya",
     "subtitle": "Pelajari pola pertanyaan Jerman yang selalu menempatkan kata kerja di posisi 1 atau posisi 2.",
     "items": [
       {
@@ -2049,7 +2049,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hati-hati dengan angka puluhan Jerman: 21 dibaca 'einundzwanzig' (satu-dan-dua-puluh, dibalik dari belakang ke depan)!"
   },
   "de-a1-u11-menyimak-bicara": {
-    "headline": "Tebak Tanggal Lahir & Bulan Jerman",
+    "headline": "Menyebut Tanggal Lahir & Bulan Jerman",
     "subtitle": "Kenali nama bulan serta cara menyebut tanggal lahir dan rentang jadwal.",
     "items": [
       {
@@ -2110,7 +2110,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hati-hati dengan angka puluhan Jerman: 21 dibaca 'einundzwanzig' (satu-dan-dua-puluh, dibalik dari belakang ke depan)!"
   },
   "de-a1-u12-kosakata": {
-    "headline": "Kenalkan Anggota Keluargamu!",
+    "headline": "Mengenalkan Anggota Keluargamu",
     "subtitle": "Kenali sebutan ayah, ibu, orang tua, saudara, dan anak dalam bahasa Jerman.",
     "items": [
       {
@@ -2171,7 +2171,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Ingat pola simpelnya: 'der Bruder' → 'mein Bruder' (tanpa -e), 'die Schwester' → 'meine Schwester' (pakai -e)!"
   },
   "de-a1-u12-pola-kalimat": {
-    "headline": "Bilang Milikku & Milikmu (mein/dein)",
+    "headline": "Menceritakan Kepemilikan & Keluargamu",
     "subtitle": "Pelajari cara bilang 'milik saya, milikmu, miliknya' menyesuaikan kata sandang benda.",
     "items": [
       {
@@ -2232,7 +2232,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Ingat pola simpelnya: 'der Bruder' → 'mein Bruder' (tanpa -e), 'die Schwester' → 'meine Schwester' (pakai -e)!"
   },
   "de-a1-u12-menyimak-bicara": {
-    "headline": "Cerita Tentang Saudara & Status",
+    "headline": "Ngobrol Soal Saudara, Status & Teman",
     "subtitle": "Kenali anggota keluarga besar serta cara menanyakan status pernikahan.",
     "items": [
       {
@@ -2293,7 +2293,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Ingat pola simpelnya: 'der Bruder' → 'mein Bruder' (tanpa -e), 'die Schwester' → 'meine Schwester' (pakai -e)!"
   },
   "de-a1-u13-kosakata": {
-    "headline": "Isi Rumah, Kamar & Ruang Tamu",
+    "headline": "Mengenal Ruangan & Tipe Tempat Tinggal",
     "subtitle": "Kenali tipe hunian, bagian-bagian rumah, serta istilah biaya sewa dasar di Jerman.",
     "items": [
       {
@@ -2354,7 +2354,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Setelah 'es gibt', kata benda 'der' berubah menjadi 'den / einen' (contoh: 'Hier gibt es einen Balkon')."
   },
   "de-a1-u13-pola-kalimat": {
-    "headline": "Ubah Benda Jadi Jamak & Pakai es gibt",
+    "headline": "Menyebut Benda yang Tersedia di Rumah",
     "subtitle": "Pelajari cara menyebut benda berjumlah banyak serta mengungkapkan 'ada / tersedia'.",
     "items": [
       {
@@ -2415,7 +2415,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Setelah 'es gibt', kata benda 'der' berubah menjadi 'den / einen' (contoh: 'Hier gibt es einen Balkon')."
   },
   "de-a1-u13-menyimak-bicara": {
-    "headline": "Cari Apartemen & Tanya Biaya Sewa",
+    "headline": "Mencari Apartemen & Tanya Biaya Sewa",
     "subtitle": "Kenali nama perabot utama di kamar tidur dan ruang tamu.",
     "items": [
       {
@@ -2476,7 +2476,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Setelah 'es gibt', kata benda 'der' berubah menjadi 'den / einen' (contoh: 'Hier gibt es einen Balkon')."
   },
   "de-a1-u14-kosakata": {
-    "headline": "Ceritakan Hobi & Waktu Luangmu",
+    "headline": "Menceritakan Hobi & Waktu Luangmu",
     "subtitle": "Kenali kosakata hobi populer, olahraga, bioskop, dan cara mengisi akhir pekan di Jerman.",
     "items": [
       {
@@ -2537,7 +2537,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Jangan bilang 'Ich mag lesen', melainkan 'Ich lese gern!' (pakai 'gern' bersama kata kerja, dan 'mögen/mag' bersama kata benda seperti 'Ich mag Kaffee')."
   },
   "de-a1-u14-pola-kalimat": {
-    "headline": "Ungkapkan Suka & Lebih Suka (gern)",
+    "headline": "Mengungkapkan Aktivitas yang Kamu Sukai",
     "subtitle": "Pelajari cara paling alami menyatakan hobi dan perbandingan kesukaan dalam bahasa Jerman.",
     "items": [
       {
@@ -2598,7 +2598,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Jangan bilang 'Ich mag lesen', melainkan 'Ich lese gern!' (pakai 'gern' bersama kata kerja, dan 'mögen/mag' bersama kata benda seperti 'Ich mag Kaffee')."
   },
   "de-a1-u14-menyimak-bicara": {
-    "headline": "Ajak Teman Jalan Akhir Pekan",
+    "headline": "Mengajak Teman Jalan di Akhir Pekan",
     "subtitle": "Latih kalimat ajakan santai dan cara merespons undangan teman.",
     "items": [
       {
@@ -2659,7 +2659,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Jangan bilang 'Ich mag lesen', melainkan 'Ich lese gern!' (pakai 'gern' bersama kata kerja, dan 'mögen/mag' bersama kata benda seperti 'Ich mag Kaffee')."
   },
   "de-a1-u15-kosakata": {
-    "headline": "Ngobrolin Cuaca & 4 Musim Jerman",
+    "headline": "Membahas Cuaca & 4 Musim di Jerman",
     "subtitle": "Kenali istilah cuaca harian serta keempat musim di negara berbahasa Jerman.",
     "items": [
       {
@@ -2720,7 +2720,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Untuk kota dan mayoritas negara (tanpa kata sandang), 'ke' memakai 'nach' ('nach Berlin', 'nach Deutschland') — bukan 'in'!"
   },
   "de-a1-u15-pola-kalimat": {
-    "headline": "Kapan Pakai am, um, dan im?",
+    "headline": "Menyebut Hari, Jam & Musim dengan Tepat",
     "subtitle": "Kunci memakai kata depan waktu dan tempat paling sering di level A1.",
     "items": [
       {
@@ -2781,7 +2781,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Untuk kota dan mayoritas negara (tanpa kata sandang), 'ke' memakai 'nach' ('nach Berlin', 'nach Deutschland') — bukan 'in'!"
   },
   "de-a1-u15-menyimak-bicara": {
-    "headline": "Pilih Warna & Ukuran Baju di Toko",
+    "headline": "Memilih Warna & Ukuran Baju Saat Belanja",
     "subtitle": "Kenali warna dasar dan jenis pakaian sehari-hari saat berbelanja.",
     "items": [
       {
@@ -2842,7 +2842,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Untuk kota dan mayoritas negara (tanpa kata sandang), 'ke' memakai 'nach' ('nach Berlin', 'nach Deutschland') — bukan 'in'!"
   },
   "de-a1-u16-kosakata": {
-    "headline": "Tunjuk Bagian Tubuh & Keluhan Sakit",
+    "headline": "Menunjuk Bagian Tubuh & Keluhan Sakit",
     "subtitle": "Kenali nama bagian tubuh dasar dan cara menyebut rasa sakit saat perlu ke dokter atau apotek.",
     "items": [
       {
@@ -2903,7 +2903,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Untuk keluhan sakit yang praktis dan simpel di A1, kamu juga boleh bilang 'Ich habe Kopfschmerzen' (saya sakit kepala) atau 'Mein Kopf tut weh'."
   },
   "de-a1-u16-pola-kalimat": {
-    "headline": "Bilang Bagian Tubuh yang Sakit (weh tun)",
+    "headline": "Menjelaskan Kondisi Sakit & Keluhan Kemarin",
     "subtitle": "Pelajari cara singkat bercerita masa lalu dengan 'war/hatte' dan menyebut bagian tubuh yang sakit.",
     "items": [
       {
@@ -2964,7 +2964,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Untuk keluhan sakit yang praktis dan simpel di A1, kamu juga boleh bilang 'Ich habe Kopfschmerzen' (saya sakit kepala) atau 'Mein Kopf tut weh'."
   },
   "de-a1-u16-menyimak-bicara": {
-    "headline": "Buat Janji Dokter Lewat Telepon",
+    "headline": "Membuat Janji Dokter & Menjenguk Teman",
     "subtitle": "Latih dialog telepon membuat atau membatalkan janji temu dokter.",
     "items": [
       {
@@ -6685,7 +6685,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Gib mir das Buch! (terlalu keras)'; bentuk baku Jerman adalah 'Gib mir doch bitte mal das Buch!' — Penambahan 'doch bitte mal' mengubah perintah kaku menjadi permintaan santai yang hangat."
   },
   "de-a1-u0-alfabet-az": {
-    "headline": "Baca A–Z & Eja Namamu",
+    "headline": "Baca Abjad A–Z & Eja Namamu",
     "subtitle": "Kenali bunyi 26 huruf A–Z Jerman beserta huruf jebakan (V, W, J, Z) dan cara mengeja nama!",
     "items": [
       {
@@ -6739,7 +6739,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Buka Studio Huruf (/alfabet/de) di sidebar 'Huruf' kapan saja untuk mencoba papan 26 huruf lengkap + alat latihan mengeja namamu sendiri!"
   },
   "de-a1-u0-gabungan-bunyi": {
-    "headline": "Trik Baca Gabungan Huruf Jerman",
+    "headline": "Baca Kata Jerman Tanpa Salah Lafal",
     "subtitle": "Kuasai pola ei, ie, eu/äu, au, sch, ch, sp-/st-, pf, ng, ck, tz, chs, -ig, dan -tion.",
     "items": [
       {
@@ -6793,7 +6793,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Jangan tertukar 'ei' (ai) dan 'ie' (ii) — serta ingat '-tion' di Jerman dibaca '-tsion' (bukan '-syen' seperti Inggris)."
   },
   "de-a1-u17-kosakata": {
-    "headline": "Kenali Buah, Sayur, Daging & Bumbu",
+    "headline": "Mengenal Buah, Sayur, Daging & Bumbu",
     "subtitle": "Kosakata bahan makanan segar (Obst, Gemüse, Fleisch, Fisch, Milch, Ei, Salz, Zucker) serta pola menyebut bahan tanpa kata sandang saat memasak atau makan.",
     "items": [
       {
@@ -6847,7 +6847,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Untuk 'tidak ada / bukan' pada bahan makanan tanpa artikel, pakai 'kein / keine' (contoh: 'Ich esse kein Fleisch', 'Ich trinke keine Milch')."
   },
   "de-a1-u17-pola-kalimat": {
-    "headline": "Kapan Makanan Tidak Pakai ein/eine?",
+    "headline": "Menyebut Bahan Masakan yang Dibutuhkan",
     "subtitle": "Kosakata bahan makanan segar (Obst, Gemüse, Fleisch, Fisch, Milch, Ei, Salz, Zucker) serta pola menyebut bahan tanpa kata sandang saat memasak atau makan.",
     "items": [
       {
@@ -6901,7 +6901,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Untuk 'tidak ada / bukan' pada bahan makanan tanpa artikel, pakai 'kein / keine' (contoh: 'Ich esse kein Fleisch', 'Ich trinke keine Milch')."
   },
   "de-a1-u17-menyimak-bicara": {
-    "headline": "Siapkan Bahan & Resep Memasak",
+    "headline": "Menyiapkan Bahan & Mengikuti Resep",
     "subtitle": "Kosakata bahan makanan segar (Obst, Gemüse, Fleisch, Fisch, Milch, Ei, Salz, Zucker) serta pola menyebut bahan tanpa kata sandang saat memasak atau makan.",
     "items": [
       {
@@ -6955,7 +6955,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Untuk 'tidak ada / bukan' pada bahan makanan tanpa artikel, pakai 'kein / keine' (contoh: 'Ich esse kein Fleisch', 'Ich trinke keine Milch')."
   },
   "de-a1-u18-kosakata": {
-    "headline": "Belanja Kiloan, Liter & Kemasan",
+    "headline": "Memahami Takaran Kilo, Liter & Kemasan",
     "subtitle": "Kosakata belanja harian di supermarket (Kilo, Pfund, Liter, Flasche, Packung, Sonderangebot) serta cara meminta jumlah barang dan menanyakan harga.",
     "items": [
       {
@@ -7009,7 +7009,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Di Jerman, 'ein Pfund' berarti tepat 500 gram (setengah kilogram) — sangat sering muncul di pasar dan soal ujian Goethe A1!"
   },
   "de-a1-u18-pola-kalimat": {
-    "headline": "Minta Jumlah Barang yang Tepat!",
+    "headline": "Memesan Jumlah & Kemasan yang Tepat",
     "subtitle": "Kosakata belanja harian di supermarket (Kilo, Pfund, Liter, Flasche, Packung, Sonderangebot) serta cara meminta jumlah barang dan menanyakan harga.",
     "items": [
       {
@@ -7063,7 +7063,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Di Jerman, 'ein Pfund' berarti tepat 500 gram (setengah kilogram) — sangat sering muncul di pasar dan soal ujian Goethe A1!"
   },
   "de-a1-u18-menyimak-bicara": {
-    "headline": "Berburu Diskon di Supermarket Jerman",
+    "headline": "Mencari Promo Diskon di Supermarket",
     "subtitle": "Kosakata belanja harian di supermarket (Kilo, Pfund, Liter, Flasche, Packung, Sonderangebot) serta cara meminta jumlah barang dan menanyakan harga.",
     "items": [
       {
@@ -7117,7 +7117,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Di Jerman, 'ein Pfund' berarti tepat 500 gram (setengah kilogram) — sangat sering muncul di pasar dan soal ujian Goethe A1!"
   },
   "de-a1-u19-kosakata": {
-    "headline": "Negara D-A-CH & Bahasa di Dunia",
+    "headline": "Mengenal Nama Negara & Bahasa Dunia",
     "subtitle": "Kosakata negara (Deutschland, Indonesien, Österreich, Schweiz), bahasa (Deutsch, Englisch, Indonesisch), serta aturan kata depan aus / in / nach.",
     "items": [
       {
@@ -7171,7 +7171,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hafalkan pasangan 'die Schweiz': berasal dari = 'aus der Schweiz', tinggal di = 'in der Schweiz', pergi ke = 'in die Schweiz'!"
   },
   "de-a1-u19-pola-kalimat": {
-    "headline": "Kenapa Swiss Pakai 'in der Schweiz'?",
+    "headline": "Menyebut Asal Negara & Kota Tujuanmu",
     "subtitle": "Kosakata negara (Deutschland, Indonesien, Österreich, Schweiz), bahasa (Deutsch, Englisch, Indonesisch), serta aturan kata depan aus / in / nach.",
     "items": [
       {
@@ -7225,7 +7225,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hafalkan pasangan 'die Schweiz': berasal dari = 'aus der Schweiz', tinggal di = 'in der Schweiz', pergi ke = 'in die Schweiz'!"
   },
   "de-a1-u19-menyimak-bicara": {
-    "headline": "Ceritakan Asal & Bahasa yang Kamu Bisa",
+    "headline": "Menceritakan Bahasa yang Kamu Kuasai",
     "subtitle": "Kosakata negara (Deutschland, Indonesien, Österreich, Schweiz), bahasa (Deutsch, Englisch, Indonesisch), serta aturan kata depan aus / in / nach.",
     "items": [
       {
@@ -7279,7 +7279,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hafalkan pasangan 'die Schweiz': berasal dari = 'aus der Schweiz', tinggal di = 'in der Schweiz', pergi ke = 'in die Schweiz'!"
   },
   "de-a1-u20-kosakata": {
-    "headline": "Peralatan Dapur, Kulkas & Kunci",
+    "headline": "Mengenal Alat Dapur, Kulkas & Kunci",
     "subtitle": "Kosakata alat rumah tangga (Kühlschrank, Herd, Schlüssel, putzen, waschen, aufräumen) dan pola kata kerja terpisah (Trennbare Verben) di rumah.",
     "items": [
       {
@@ -7333,7 +7333,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Jangan kaget jika awalan kecil seperti 'auf', 'ab', 'an', 'aus', atau 'zu' tiba-tiba muncul di akhir kalimat — baca sampai titik untuk tahu arti lengkap kata kerjanya!"
   },
   "de-a1-u20-pola-kalimat": {
-    "headline": "Rapikan Rumah Pakai Verba Terpisah",
+    "headline": "Menceritakan Aktivitas Merapikan Rumah",
     "subtitle": "Kosakata alat rumah tangga (Kühlschrank, Herd, Schlüssel, putzen, waschen, aufräumen) dan pola kata kerja terpisah (Trennbare Verben) di rumah.",
     "items": [
       {
@@ -7387,7 +7387,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Jangan kaget jika awalan kecil seperti 'auf', 'ab', 'an', 'aus', atau 'zu' tiba-tiba muncul di akhir kalimat — baca sampai titik untuk tahu arti lengkap kata kerjanya!"
   },
   "de-a1-u20-menyimak-bicara": {
-    "headline": "Bagi Tugas Bersih-Bersih Bersama",
+    "headline": "Membagi Tugas Bersih-Bersih Bersama",
     "subtitle": "Kosakata alat rumah tangga (Kühlschrank, Herd, Schlüssel, putzen, waschen, aufräumen) dan pola kata kerja terpisah (Trennbare Verben) di rumah.",
     "items": [
       {
@@ -7441,7 +7441,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Jangan kaget jika awalan kecil seperti 'auf', 'ab', 'an', 'aus', atau 'zu' tiba-tiba muncul di akhir kalimat — baca sampai titik untuk tahu arti lengkap kata kerjanya!"
   },
   "de-a1-u21-kosakata": {
-    "headline": "Undang Teman & Beri Ucapan Selamat!",
+    "headline": "Mengirim Undangan & Ucapan Selamat",
     "subtitle": "Format menulis pesan, undangan pesta, dan email singkat standar Goethe-Zertifikat A1 Schreiben Teil 1 & 2 (Einladung, Geschenk, gratulieren, Betreff, Liebe Grüße).",
     "items": [
       {
@@ -7495,7 +7495,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Perhatikan huruf kapital setelah koma di email Jerman: setelah 'Liebe Anna,' baris berikutnya dimulai huruf KECIL (kecuali 'Ich' tetap kecil 'ich', dan kata benda tetap kapital)!"
   },
   "de-a1-u21-pola-kalimat": {
-    "headline": "Tulis Email Santai vs. Surat Resmi",
+    "headline": "Menulis Email Santai Maupun Resmi",
     "subtitle": "Format menulis pesan, undangan pesta, dan email singkat standar Goethe-Zertifikat A1 Schreiben Teil 1 & 2 (Einladung, Geschenk, gratulieren, Betreff, Liebe Grüße).",
     "items": [
       {
@@ -7549,7 +7549,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Perhatikan huruf kapital setelah koma di email Jerman: setelah 'Liebe Anna,' baris berikutnya dimulai huruf KECIL (kecuali 'Ich' tetap kecil 'ich', dan kata benda tetap kapital)!"
   },
   "de-a1-u21-menyimak-bicara": {
-    "headline": "Balas Undangan & Bawa Kado Pesta",
+    "headline": "Membalas Undangan Pesta dengan Sopan",
     "subtitle": "Format menulis pesan, undangan pesta, dan email singkat standar Goethe-Zertifikat A1 Schreiben Teil 1 & 2 (Einladung, Geschenk, gratulieren, Betreff, Liebe Grüße).",
     "items": [
       {
@@ -7603,7 +7603,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Perhatikan huruf kapital setelah koma di email Jerman: setelah 'Liebe Anna,' baris berikutnya dimulai huruf KECIL (kecuali 'Ich' tetap kecil 'ich', dan kata benda tetap kapital)!"
   },
   "de-a1-u22-kosakata": {
-    "headline": "Kirim Paket di Pos & Urusan Bank",
+    "headline": "Mengirim Paket di Pos & Urusan Bank",
     "subtitle": "Kosakata urusan praktis di Jerman (Post, Brief, Paket, Formular, Unterschrift, überweisen, abholen) dan cara mengisi formulir (Goethe Schreiben Teil 1).",
     "items": [
       {
@@ -7657,7 +7657,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Kenali 5 kolom wajib di formulir Jerman (Goethe A1 Schreiben Teil 1): Vorname (nama depan), Nachname/Familienname (nama keluarga), Geburtsdatum (tanggal lahir), Wohnort (kota tinggal), dan Unterschrift (tanda tangan)!"
   },
   "de-a1-u22-pola-kalimat": {
-    "headline": "Isi Formulir Jerman Tanpa Salah Kolom!",
+    "headline": "Mengisi Formulir Pendaftaran Tanpa Bingung",
     "subtitle": "Kosakata urusan praktis di Jerman (Post, Brief, Paket, Formular, Unterschrift, überweisen, abholen) dan cara mengisi formulir (Goethe Schreiben Teil 1).",
     "items": [
       {
@@ -7711,7 +7711,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Kenali 5 kolom wajib di formulir Jerman (Goethe A1 Schreiben Teil 1): Vorname (nama depan), Nachname/Familienname (nama keluarga), Geburtsdatum (tanggal lahir), Wohnort (kota tinggal), dan Unterschrift (tanda tangan)!"
   },
   "de-a1-u22-menyimak-bicara": {
-    "headline": "Ambil Paket & Transfer di Loket",
+    "headline": "Mengambil Paket & Transfer di Loket",
     "subtitle": "Kosakata urusan praktis di Jerman (Post, Brief, Paket, Formular, Unterschrift, überweisen, abholen) dan cara mengisi formulir (Goethe Schreiben Teil 1).",
     "items": [
       {
@@ -7765,7 +7765,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Kenali 5 kolom wajib di formulir Jerman (Goethe A1 Schreiben Teil 1): Vorname (nama depan), Nachname/Familienname (nama keluarga), Geburtsdatum (tanggal lahir), Wohnort (kota tinggal), dan Unterschrift (tanda tangan)!"
   },
   "de-a1-u23-kosakata": {
-    "headline": "Siapkan Koper, Hotel & Tiket Liburan!",
+    "headline": "Menyiapkan Koper, Hotel & Tiket Liburan",
     "subtitle": "Kosakata perjalanan dan liburan (Urlaub, Ferien, Hotel, buchen, übernachten, Koffer, Gepäck) serta bercerita pengalaman liburan dengan Perfekt dasar.",
     "items": [
       {
@@ -7819,7 +7819,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Ingat kunci cepatnya: kalau ada perpindahan tempat (pergi, terbang, datang) → pakai 'bin/sind' ('Ich bin nach Berlin geflogen'). Selain itu mayoritas pakai 'habe/haben'!"
   },
   "de-a1-u23-pola-kalimat": {
-    "headline": "Ceritakan Pengalaman Liburan Kemarin",
+    "headline": "Menceritakan Pengalaman Liburanmu",
     "subtitle": "Kosakata perjalanan dan liburan (Urlaub, Ferien, Hotel, buchen, übernachten, Koffer, Gepäck) serta bercerita pengalaman liburan dengan Perfekt dasar.",
     "items": [
       {
@@ -7873,7 +7873,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Ingat kunci cepatnya: kalau ada perpindahan tempat (pergi, terbang, datang) → pakai 'bin/sind' ('Ich bin nach Berlin geflogen'). Selain itu mayoritas pakai 'habe/haben'!"
   },
   "de-a1-u23-menyimak-bicara": {
-    "headline": "Check-in Hotel & Tanya Sarapan",
+    "headline": "Check-in Hotel & Menanyakan Sarapan",
     "subtitle": "Kosakata perjalanan dan liburan (Urlaub, Ferien, Hotel, buchen, übernachten, Koffer, Gepäck) serta bercerita pengalaman liburan dengan Perfekt dasar.",
     "items": [
       {
@@ -7927,7 +7927,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Ingat kunci cepatnya: kalau ada perpindahan tempat (pergi, terbang, datang) → pakai 'bin/sind' ('Ich bin nach Berlin geflogen'). Selain itu mayoritas pakai 'habe/haben'!"
   },
   "de-a1-u24-kosakata": {
-    "headline": "Baca Cepat Papan Pengumuman Toko!",
+    "headline": "Membaca Cepat Papan Pengumuman Toko",
     "subtitle": "Latihan terpadu membaca papan pengumuman stasiun/toko, iklan apartemen/kursus, dan menyimak dialog panjang sebagai persiapan langsung sebelum Ujian Simulasi Goethe A1.",
     "items": [
       {
@@ -7981,7 +7981,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Waspadai kata jebakan di soal Benar/Salah (Richtig/Falsch): 'geschlossen' (tutup), 'nur am Wochenende' (hanya akhir pekan), 'fällt aus' (dibatalkan), dan 'kostenlos' (gratis)!"
   },
   "de-a1-u24-pola-kalimat": {
-    "headline": "Pahami Iklan Apartemen & Kursus",
+    "headline": "Memahami Iklan Apartemen & Kursus",
     "subtitle": "Latihan terpadu membaca papan pengumuman stasiun/toko, iklan apartemen/kursus, dan menyimak dialog panjang sebagai persiapan langsung sebelum Ujian Simulasi Goethe A1.",
     "items": [
       {
@@ -8035,7 +8035,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Waspadai kata jebakan di soal Benar/Salah (Richtig/Falsch): 'geschlossen' (tutup), 'nur am Wochenende' (hanya akhir pekan), 'fällt aus' (dibatalkan), dan 'kostenlos' (gratis)!"
   },
   "de-a1-u24-menyimak-bicara": {
-    "headline": "Tangkap Pengumuman Stasiun & Bandara",
+    "headline": "Menangkap Pengumuman Stasiun & Bandara",
     "subtitle": "Latihan terpadu membaca papan pengumuman stasiun/toko, iklan apartemen/kursus, dan menyimak dialog panjang sebagai persiapan langsung sebelum Ujian Simulasi Goethe A1.",
     "items": [
       {

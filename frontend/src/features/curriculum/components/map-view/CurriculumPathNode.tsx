@@ -92,7 +92,9 @@ export const CurriculumPathNode: FC<CurriculumPathNodeProps> = memo(({
                 className={`text-[11px] font-brand font-black uppercase tracking-wider inline-flex items-center gap-1 whitespace-nowrap ${catTokens.popoverLabelColor}`}
               >
                 <Sparkle weight="fill" className="w-3.5 h-3.5 shrink-0" />
-                <span>Sedang Dipelajari</span>
+                <span>
+                  {node.number ? `Pelajaran ${node.number} • Aktif` : 'Sedang Dipelajari'}
+                </span>
               </span>
               {(node.totalExercises ?? 0) > 0 ? (
                 <span
