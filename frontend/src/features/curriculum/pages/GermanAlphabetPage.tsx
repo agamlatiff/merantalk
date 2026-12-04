@@ -122,7 +122,7 @@ export const GermanAlphabetPage = () => {
             <div className="space-y-1.5 min-w-0">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-brand font-black text-amber-800">
                 <Translate weight="bold" className="w-3.5 h-3.5" />
-                Fondasi Pemula A1 • Hochdeutsch
+                Fondasi Pemula A1 • Bahasa Jerman Standar
               </div>
               <h1 className="text-xl sm:text-2xl font-brand font-black text-slate-900 tracking-tight">
                 Studio Huruf &amp; Bunyi Khas Jerman

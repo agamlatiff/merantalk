@@ -23,7 +23,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Informationsflut",
         "reading": "/diː ɪnfɔʁmaˈtsi̯oːnsfluːt/",
         "meaning": "Banjir informasi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Informationsflut"
       },
       {
@@ -37,7 +37,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Quelle",
         "reading": "/diː ˈkvɛlə/",
         "meaning": "Sumber informasi / referensi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Quelle"
       }
     ],
@@ -70,7 +70,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Berichterstattung",
         "reading": "/diː bəˈʁɪçtʔɛɐ̯ˌʃtatʊŋ/",
         "meaning": "Pemberitaan media",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Berichterstattung"
       },
       {
@@ -98,7 +98,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Fehlinformation",
         "reading": "/diː ˈfeːlʔɪnfɔʁmaˌtsi̯oːn/",
         "meaning": "Misinformasi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Fehlinformation"
       }
     ],
@@ -220,7 +220,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Anerkennung",
         "reading": "/diː ˈanʔɛɐ̯kɛnʊŋ/",
         "meaning": "Pengakuan / penyetaraan ijazah",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Anerkennung"
       }
     ],
@@ -253,14 +253,14 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Sozialversicherung",
         "reading": "/diː zoˈtsi̯aːlfɛɐ̯ˌzɪçəʁʊŋ/",
         "meaning": "Jaminan sosial wajib Jerman",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Sozialversicherung"
       },
       {
         "symbol": "die Rentenversicherung",
         "reading": "/diː ˈʁɛntn̩fɛɐ̯ˌzɪçəʁʊŋ/",
         "meaning": "Asuransi dana pensiun",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Rentenversicherung"
       },
       {
@@ -382,7 +382,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Anforderung",
         "reading": "/diː ˈanfɔʁdəʁʊŋ/",
         "meaning": "Persyaratan / spesifikasi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Anforderung"
       },
       {
@@ -403,7 +403,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Fehlerbehebung",
         "reading": "/diː ˈfeːlɐbəˌheːbʊŋ/",
         "meaning": "Perbaikan kendala / bug",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Fehlerbehebung"
       }
     ],
@@ -436,7 +436,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Wartung",
         "reading": "/diː ˈvaʁtʊŋ/",
         "meaning": "Pemeliharaan sistem",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Wartung"
       },
       {
@@ -464,7 +464,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Ressourcen",
         "reading": "/diː ʁeˈsʊʁsn̩/",
         "meaning": "Sumber daya",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Ressourcen"
       }
     ],
@@ -558,7 +558,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Verhandlung",
         "reading": "/diː fɛɐ̯ˈhandlʊŋ/",
         "meaning": "Negosiasi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Verhandlung"
       },
       {
@@ -619,7 +619,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Reklamation",
         "reading": "/diː ʁeklamaˈtsi̯oːn/",
         "meaning": "Keluhan / klaim cacat barang",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Reklamation"
       },
       {
@@ -762,7 +762,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Anerkennung",
         "reading": "/diː ˈanʔɛɐ̯kɛnʊŋ/",
         "meaning": "Apresiasi / pengakuan kinerja",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Anerkennung"
       },
       {
@@ -1351,7 +1351,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Erkenntnis",
         "reading": "/diː ɛɐ̯ˈkɛntnɪs/",
         "meaning": "Temuan / wawasan ilmiah",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Erkenntnis"
       },
       {
@@ -1372,7 +1372,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Umweltbelastung",
         "reading": "/diː ˈʊmvɛltbəˌlastʊŋ/",
         "meaning": "Beban pencemaran lingkungan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Umweltbelastung"
       },
       {
@@ -1534,7 +1534,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Bildungspolitik",
         "reading": "/diː ˈbɪldʊŋspoliˌtiːk/",
         "meaning": "Kebijakan pendidikan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Bildungspolitik"
       },
       {
@@ -1548,21 +1548,21 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Kaufkraft",
         "reading": "/diː ˈkaʊ̯fkʁaft/",
         "meaning": "Daya beli masyarakat",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Kaufkraft"
       },
       {
         "symbol": "die Nachfrage",
         "reading": "/diː ˈnaːxfʁaːɡə/",
         "meaning": "Permintaan pasar",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Nachfrage"
       },
       {
         "symbol": "die Investition",
         "reading": "/diː ɪnvɛstiˈtsi̯oːn/",
         "meaning": "Investasi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Investition"
       }
     ],
@@ -1900,7 +1900,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Transparenzpflicht",
         "reading": "/diː tʁanspaˈʁɛntspflɪçt/",
         "meaning": "Kewajiban transparansi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Transparenzpflicht"
       },
       {
@@ -2022,14 +2022,14 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Wahrnehmung",
         "reading": "/diː ˈvaːɐ̯neːmʊŋ/",
         "meaning": "Persepsi / cara pandang",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Wahrnehmung"
       },
       {
         "symbol": "die kognitive Verzerrung",
         "reading": "/kɔɡniˈtiːvə fɛɐ̯ˈtsɛʁʊŋ/",
         "meaning": "Bias kognitif",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die kognitive Verzerrung"
       },
       {
@@ -2043,7 +2043,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Selbstreflexion",
         "reading": "/diː ˈzɛlpstʁeflɛkˌsi̯oːn/",
         "meaning": "Refleksi diri",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Selbstreflexion"
       },
       {
@@ -2219,7 +2219,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Marktdurchdringung",
         "reading": "/diː ˈmaʁktdʊʁçˌdʁɪŋʊŋ/",
         "meaning": "Penetrasi pasar",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Marktdurchdringung"
       },
       {
@@ -2266,7 +2266,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Risikobewertung",
         "reading": "/diː ˈʁiːzikoˌbəveːɐ̯tʊŋ/",
         "meaning": "Penilaian risiko",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Risikobewertung"
       },
       {
@@ -2402,7 +2402,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Fragestellung",
         "reading": "/diː ˈfʁaːɡəʃtɛlʊŋ/",
         "meaning": "Rumusan masalah penelitian",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Fragestellung"
       },
       {
@@ -2463,14 +2463,14 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Fachliteratur",
         "reading": "/diː ˈfaxlɪtəʁaˌtuːɐ̯/",
         "meaning": "Literatur ilmiah bidang terkait",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Fachliteratur"
       },
       {
         "symbol": "die Promotion",
         "reading": "/diː pʁomoˈtsi̯oːn/",
         "meaning": "Program doktoral (PhD)",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Promotion"
       },
       {
@@ -3120,14 +3120,14 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Stichprobe",
         "reading": "/diː ˈʃtɪçpʁoːbə/",
         "meaning": "Sampel penelitian",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Stichprobe"
       },
       {
         "symbol": "die Aussagekraft",
         "reading": "/diː ˈaʊ̯szaːɡəkʁaft/",
         "meaning": "Daya bukti / signifikansi data",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Aussagekraft"
       },
       {
@@ -3181,7 +3181,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Korrelation",
         "reading": "/diː kɔʁelaˈtsi̯oːn/",
         "meaning": "Korelasi statistik",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Korrelation"
       },
       {
@@ -3202,14 +3202,14 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Hypothese",
         "reading": "/diː hypoˈteːzə/",
         "meaning": "Hipotesis",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Hypothese"
       },
       {
         "symbol": "die Rahmenbedingungen",
         "reading": "/diː ˈʁaːmənˌbədɪŋʊŋən/",
         "meaning": "Kondisi kerangka kerja",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Rahmenbedingungen"
       }
     ],
@@ -3303,7 +3303,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Epoche",
         "reading": "/diː eˈpɔxə/",
         "meaning": "Zaman / era sejarah",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Epoche"
       },
       {
@@ -3364,14 +3364,14 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Rezeption",
         "reading": "/diː ʁetsɛpˈtsi̯oːn/",
         "meaning": "Penerimaan/tafsir audiens atas karya",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Rezeption"
       },
       {
         "symbol": "die Perspektive",
         "reading": "/diː pɛʁspɛkˈtiːvə/",
         "meaning": "Perspektif",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Perspektive"
       },
       {
@@ -3392,7 +3392,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Erinnerungskultur",
         "reading": "/diː ɛɐ̯ˈʔɪnəʁʊŋskʊlˌtuːɐ̯/",
         "meaning": "Budaya refleksi sejarah",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Erinnerungskultur"
       }
     ],
@@ -3486,21 +3486,21 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Konjunktur",
         "reading": "/diː kɔnjʊŋkˈtuːɐ̯/",
         "meaning": "Situasi / siklus ekonomi makro",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Konjunktur"
       },
       {
         "symbol": "die Inflation",
         "reading": "/diː ɪnflaˈtsi̯oːn/",
         "meaning": "Inflasi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Inflation"
       },
       {
         "symbol": "die Subvention",
         "reading": "/diː zʊpvɛnˈtsi̯oːn/",
         "meaning": "Subsidi pemerintah",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Subvention"
       },
       {
@@ -3575,7 +3575,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Umsetzungspflicht",
         "reading": "/diː ˈʊmzɛtsʊŋspflɪçt/",
         "meaning": "Kewajiban implementasi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Umsetzungspflicht"
       }
     ],
@@ -3669,7 +3669,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Pointe",
         "reading": "/diː ˈpo̯ɛ̃ːtə/",
         "meaning": "Puncak gagasan tajam / punchline",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Pointe"
       },
       {
@@ -3859,7 +3859,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Entfremdung",
         "reading": "/diː ɛntˈfʁɛmdʊŋ/",
         "meaning": "Keterasingan (alienasi)",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Entfremdung"
       },
       {
@@ -3927,7 +3927,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Sinnstiftung",
         "reading": "/diː ˈzɪnʃtɪftʊŋ/",
         "meaning": "Penciptaan makna hidup",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Sinnstiftung"
       },
       {
@@ -3941,7 +3941,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Dialektik",
         "reading": "/diː diaˈlɛktɪk/",
         "meaning": "Dialektika pemikiran",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Dialektik"
       }
     ],
@@ -4049,7 +4049,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Krisenkommunikation",
         "reading": "/diː ˈkʁiːzn̩kɔmunikaˌtsi̯oːn/",
         "meaning": "Komunikasi penanganan krisis",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Krisenkommunikation"
       },
       {
@@ -4218,14 +4218,14 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Rechtsgrundlage",
         "reading": "/diː ˈʁɛçtsɡʁʊntˌlaːɡə/",
         "meaning": "Landasan hukum",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Rechtsgrundlage"
       },
       {
         "symbol": "die Haftung",
         "reading": "/diː ˈhaftʊŋ/",
         "meaning": "Tanggung jawab hukum (liabilitas)",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Haftung"
       },
       {
@@ -4246,7 +4246,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Klausel",
         "reading": "/diː ˈklaʊ̯zl̩/",
         "meaning": "Klausul perjanjian",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Klausel"
       }
     ],
@@ -4300,7 +4300,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Satzung",
         "reading": "/diː ˈzatsʊŋ/",
         "meaning": "Anggaran dasar organisasi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Satzung"
       },
       {
@@ -4978,7 +4978,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Stringenz",
         "reading": "/diː ʃtʁɪŋˈɡɛnts/",
         "meaning": "Kekuatan & konsistensi alur logika",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Stringenz"
       }
     ],
@@ -5011,21 +5011,21 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Kontroverse",
         "reading": "/diː kɔntʁoˈvɛʁzə/",
         "meaning": "Kontroversi intelektual",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Kontroverse"
       },
       {
         "symbol": "die Auslegung",
         "reading": "/diː ˈaʊ̯sleːɡʊŋ/",
         "meaning": "Penafsiran (teks/hukum)",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Auslegung"
       },
       {
         "symbol": "die Abstraktion",
         "reading": "/diː apstʁakˈtsi̯oːn/",
         "meaning": "Abstraksi teoretis",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Abstraktion"
       },
       {
@@ -5039,7 +5039,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Synthese",
         "reading": "/diː zʏnˈteːzə/",
         "meaning": "Sintesis",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Synthese"
       }
     ],
@@ -5330,21 +5330,21 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Bioethik",
         "reading": "/diː ˈbiːoʔeːtɪk/",
         "meaning": "Bioetika",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Bioethik"
       },
       {
         "symbol": "die Gentechnik",
         "reading": "/diː ˈɡeːntɛçnɪk/",
         "meaning": "Rekayasa genetika",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Gentechnik"
       },
       {
         "symbol": "die Quanteninformatik",
         "reading": "/diː ˈkvantn̩ʔɪnfɔʁmaˌtiːk/",
         "meaning": "Komputasi kuantum",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Quanteninformatik"
       }
     ],
@@ -5405,7 +5405,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "symbol": "die Wechselwirkung",
         "reading": "/diː ˈvɛksl̩vɪʁkʊŋ/",
         "meaning": "Interaksi timbal balik",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Wechselwirkung"
       }
     ],

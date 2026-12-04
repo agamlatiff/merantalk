@@ -755,7 +755,7 @@ Table tts_audio_assets {
 
 ---
 
-## 4. Sequential Migration Inventory (`000001` – `000033`)
+## 4. Sequential Migration Inventory (`000001` – `000034`)
 
 | Migration | Scope & Seed Counts |
 | :--- | :--- |
@@ -787,3 +787,4 @@ Table tts_audio_assets {
 | `000031_humanize_german_a1_b1` | Humanizes **1,008** `de` `A1–B1` curriculum & readiness exam exercises, fixes truncated unit/lesson titles, and aligns zero-beginner A1 pacing |
 | `000032_humanize_german_b2_c2` | Humanizes **1,008** `de` `B2–C2` curriculum & Goethe B2/C1/C2 (GDS) readiness exam exercises with progressive immersion, and fixes all 18 truncated unit titles & 17 truncated lesson titles |
 | `000033_add_german_alphabet_lesson` | Adds German (`de`) A1 opening Unit 0 (`order_index = 0`), Lesson 0 (`de-a1-u0-huruf-bunyi`), and **8** interactive Alphabet & Phonics exercises (`Ä, Ö, Ü, ß, ei/ie, sch, w/v, z`) |
+| `000034_polish_german_a1_beginner_tone` | Removes unnecessary linguistics jargon across German A1 units, `GP-DE-A1-001`..`010`, and **91** A1 exercise prompts/explanations, and aligns Unit 7–8 topic coherence |

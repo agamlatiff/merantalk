@@ -15,7 +15,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         },
         {
           "badge": "Dasar 2",
-          "heading": "Trik Cepat Diftong ei vs. ie",
+          "heading": "Trik Cepat Gabungan ei vs. ie",
           "description": "Selalu baca sesuai huruf KEDUA: 'ei' dibaca 'ai' (eins = ains), sedangkan 'ie' dibaca 'i' panjang (wie = vi).",
           "example": "heiße (ai) • Wiedersehen (i panjang) • Deutsch (oi)"
         },
@@ -52,8 +52,8 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
       {
         "symbol": "ß (Straße)",
         "reading": "/s/ • SYTRA-se",
-        "meaning": "Eszett — selalu dibaca 's' tajam",
-        "mnemonic": "Walau bentuknya mirip huruf B, bunyinya selalu 's' tajam setelah vokal panjang atau diftong.",
+        "meaning": "Huruf ß — selalu dibaca 's' tajam",
+        "mnemonic": "Walau bentuknya mirip huruf B, bunyinya selalu 's' tajam setelah vokal panjang atau gabungan vokal.",
         "speakText": "Straße"
       },
       {
@@ -74,21 +74,21 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Jangan tertukar: 'ß' bukan huruf B melainkan 's' tajam ('Straße' = SYTRA-se), dan 'W' dibaca 'v' sedangkan 'V' umumnya dibaca 'f' ('Wasser' vs 'Vater')."
   },
   "de-a1-u1-kosakata": {
-    "headline": "Selamat Datang! Kenali Sapaan & Perkenalan Dasar Jerman",
-    "subtitle": "Ungkapan dasar menyapa, memperkenalkan nama, asal negara, dan berpamitan sopan di Jerman sebelum latihan.",
+    "headline": "Selamat Datang! Sapaan & Perkenalan Dasar",
+    "subtitle": "Kenali ungkapan menyapa, mengenalkan diri, dan berpamitan sopan di Jerman sebelum latihan.",
     "items": [
       {
         "symbol": "Guten Morgen",
         "reading": "/ˈɡuːtn̩ ˈmɔʁɡn̩/",
         "meaning": "Selamat pagi",
-        "mnemonic": "Dipakai dari pagi hingga sekitar pukul 11.00. Akhiran '-en' diucapkan ringan: 'GU-tn MOR-gn'.",
+        "mnemonic": "Dipakai dari pagi sampai sekitar pukul 11.00. Akhiran '-en' diucapkan ringan: 'GU-tn MOR-gn'.",
         "speakText": "Guten Morgen"
       },
       {
         "symbol": "Guten Tag",
         "reading": "/ˈɡuːtn̩ taːk/",
         "meaning": "Selamat siang",
-        "mnemonic": "Sapaan sopan standar Jerman dari siang hingga sore di kantor, toko, maupun kampus.",
+        "mnemonic": "Sapaan sopan paling aman sepanjang siang hingga sore di kantor, toko, maupun kampus.",
         "speakText": "Guten Tag"
       },
       {
@@ -109,16 +109,16 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "Auf Wiedersehen",
         "reading": "/aʊ̯f ˈviːdɐzeːən/",
         "meaning": "Sampai jumpa lagi (formal)",
-        "mnemonic": "Pamitan formal saat bertemu langsung; ingat 'ie' dibaca 'i' panjang ('VI-da-ze-en').",
+        "mnemonic": "Pamitan sopan saat bertemu langsung; ingat 'ie' dibaca 'i' panjang ('VI-da-ze-en').",
         "speakText": "Auf Wiedersehen"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-001",
-      "title": "Kata Kerja sein & haben: Identitas & Kepemilikan",
-      "formula": "[Subjekt] + bin / bist / ist / sind / seid | habe / hast / hat / haben",
+      "title": "Kata Kerja sein (adalah) & haben (punya)",
+      "formula": "ich bin ... • du bist ... • er/sie ist ...  |  ich habe ... • wir haben ...",
       "formulaReading": "ich bin (/ɪç bɪn/) • du bist • er/sie/es ist • wir/Sie sind",
-      "explanation": "Menghubungkan subjek dengan identitas, profesi, kondisi (sein) atau kepemilikan (haben).",
+      "explanation": "Dalam bahasa Jerman, kalimat tidak boleh tanpa kata kerja. Pakai 'sein' untuk identitas/profesi dan 'haben' untuk kepemilikan.",
       "examples": [
         {
           "jp": "Ich bin Student und wohne in Berlin.",
@@ -158,8 +158,8 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     }
   },
   "de-a1-u1-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Kata Kerja sein & haben: Identitas & Kepemilikan",
-    "subtitle": "Ungkapan dasar menyapa, memperkenalkan nama, asal negara, dan berpamitan sopan di Jerman sebelum latihan.",
+    "headline": "Pola Kalimat: Kata Kerja sein & haben",
+    "subtitle": "Pelajari cara memakai 'bin / bist / ist' (adalah) dan 'habe / hast / hat' (punya) untuk kalimat sederhana.",
     "items": [
       {
         "symbol": "Tschüss",
@@ -172,7 +172,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "Wie heißen Sie?",
         "reading": "/viː ˈhaɪ̯sn̩ ziː/",
         "meaning": "Siapa nama Anda?",
-        "mnemonic": "Bentuk sopan bertanya nama; 'ie' dibaca 'i' panjang, 'ei' dibaca 'ai', dan 'ß' dibaca 's' tajam.",
+        "mnemonic": "Cara sopan bertanya nama; 'ie' = 'i' panjang, 'ei' = 'ai', dan 'ß' = 's' tajam.",
         "speakText": "Wie heißen Sie?"
       },
       {
@@ -199,10 +199,10 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-001",
-      "title": "Kata Kerja sein & haben: Identitas & Kepemilikan",
-      "formula": "[Subjekt] + bin / bist / ist / sind / seid | habe / hast / hat / haben",
+      "title": "Kata Kerja sein (adalah) & haben (punya)",
+      "formula": "ich bin ... • du bist ... • er/sie ist ...  |  ich habe ... • wir haben ...",
       "formulaReading": "ich bin (/ɪç bɪn/) • du bist • er/sie/es ist • wir/Sie sind",
-      "explanation": "Menghubungkan subjek dengan identitas, profesi, kondisi (sein) atau kepemilikan (haben).",
+      "explanation": "Dalam bahasa Jerman, kalimat tidak boleh tanpa kata kerja. Pakai 'sein' untuk identitas/profesi dan 'haben' untuk kepemilikan.",
       "examples": [
         {
           "jp": "Ich bin Student und wohne in Berlin.",
@@ -219,8 +219,8 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich Student aus Indonesien.'; bentuk baku Jerman adalah 'Ich bin Student aus Indonesien.' — Kalimat Jerman wajib punya kata kerja ('ich' selalu berpasangan dengan 'bin')."
   },
   "de-a1-u1-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe A1: Sapaan & Perkenalan Harian",
-    "subtitle": "Ungkapan dasar menyapa, memperkenalkan nama, asal negara, dan berpamitan sopan di Jerman sebelum latihan.",
+    "headline": "Latihan Dengar & Ucap: Sapaan Harian",
+    "subtitle": "Biasakan telinga mendengar sapaan, ucapan terima kasih, dan cara menanyakan nama.",
     "items": [
       {
         "symbol": "Entschuldigung",
@@ -233,37 +233,37 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "Vielen Dank",
         "reading": "/ˈfiːlən daŋk/",
         "meaning": "Terima kasih banyak",
-        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Cocok dipakai untuk konteks apresiasi dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Ucapan terima kasih yang lebih hangat daripada sekadar 'Danke'; 'V' dibaca 'f', 'ie' dibaca 'i' panjang.",
         "speakText": "Vielen Dank"
       },
       {
         "symbol": "Bitte sehr",
         "reading": "/ˈbɪtə zeːɐ̯/",
         "meaning": "Sama-sama / Silakan",
-        "mnemonic": "Cocok dipakai untuk konteks balasan sopan dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Balasan sopan untuk 'Terima kasih' (sama-sama), atau dipakai saat mempersilakan sesuatu.",
         "speakText": "Bitte sehr"
       },
       {
         "symbol": "der Vorname",
         "reading": "/deːɐ̯ ˈfoːɐ̯naːmə/",
         "meaning": "Nama depan",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Cocok dipakai untuk konteks Pl. Vornamen dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Kata benda 'der' (depan = vor + nama = Name). Di formulir Jerman selalu ditulis terpisah dari nama keluarga.",
         "speakText": "der Vorname"
       },
       {
         "symbol": "der Nachname",
         "reading": "/deːɐ̯ ˈnaːxnaːmə/",
         "meaning": "Nama belakang / marga",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Cocok dipakai untuk konteks Pl. Nachnamen dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Nama belakang atau marga ('nach' = setelah). Di kantor Jerman, rekan baru biasanya disapa dengan nama belakang.",
         "speakText": "der Nachname"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-001",
-      "title": "Kata Kerja sein & haben: Identitas & Kepemilikan",
-      "formula": "[Subjekt] + bin / bist / ist / sind / seid | habe / hast / hat / haben",
+      "title": "Kata Kerja sein (adalah) & haben (punya)",
+      "formula": "ich bin ... • du bist ... • er/sie ist ...  |  ich habe ... • wir haben ...",
       "formulaReading": "ich bin (/ɪç bɪn/) • du bist • er/sie/es ist • wir/Sie sind",
-      "explanation": "Menghubungkan subjek dengan identitas, profesi, kondisi (sein) atau kepemilikan (haben).",
+      "explanation": "Dalam bahasa Jerman, kalimat tidak boleh tanpa kata kerja. Pakai 'sein' untuk identitas/profesi dan 'haben' untuk kepemilikan.",
       "examples": [
         {
           "jp": "Ich bin Student und wohne in Berlin.",
@@ -280,51 +280,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich Student aus Indonesien.'; bentuk baku Jerman adalah 'Ich bin Student aus Indonesien.' — Kalimat Jerman wajib punya kata kerja ('ich' selalu berpasangan dengan 'bin')."
   },
   "de-a1-u2-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Waktu, Hari & Jadwal Harian",
-    "subtitle": "Kosakata jam, hari dalam seminggu, bulan, dan ungkapan waktu untuk rutinitas di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Aturan Posisi Kata Kerja V2 (Verb-Zweit-Stellung) sebelum latihan.",
+    "headline": "Kosakata: Waktu, Hari & Jadwal Harian",
+    "subtitle": "Kenali kata-kata penting seputar jam, hari, janji temu, dan kebiasaan sehari-hari.",
     "items": [
       {
         "symbol": "die Uhrzeit",
         "reading": "/diː ˈuːɐ̯tsaɪ̯t/",
         "meaning": "Jam / waktu",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
+        "mnemonic": "Gabungan 'Uhr' (jam) + 'Zeit' (waktu). Ingat 'Z' dibaca 'ts' dan 'ei' dibaca 'ai' ('UR-tsait').",
         "speakText": "die Uhrzeit"
       },
       {
         "symbol": "der Termin",
         "reading": "/deːɐ̯ tɛʁˈmiːn/",
         "meaning": "Janji temu / jadwal",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Cocok dipakai untuk konteks Pl. Termine dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Sangat penting di Jerman! Hampir semua urusan dokter, bank, sampai kantor butuh janji temu ('Termin').",
         "speakText": "der Termin"
       },
       {
         "symbol": "der Montag",
         "reading": "/deːɐ̯ ˈmoːntaːk/",
         "meaning": "Hari Senin",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Cocok dipakai untuk konteks awal pekan dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Semua nama hari dalam bahasa Jerman memakai kata sandang 'der' ('der Montag', 'der Dienstag', dst.).",
         "speakText": "der Montag"
       },
       {
         "symbol": "das Wochenende",
         "reading": "/das ˈvɔxn̩ʔɛndə/",
         "meaning": "Akhir pekan",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Huruf 'w' diucapkan seperti 'v' halus.",
+        "mnemonic": "Gabungan 'Woche' (minggu) + 'Ende' (akhir). Huruf 'W' dibaca 'v' ('VO-khen-en-de').",
         "speakText": "das Wochenende"
       },
       {
         "symbol": "heute",
         "reading": "/ˈhɔɪ̯tə/",
         "meaning": "Hari ini",
-        "mnemonic": "Gabungan 'eu/äu' dibaca 'oi'. Cocok dipakai untuk konteks keterangan waktu dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Artinya 'hari ini'; ingat gabungan 'eu' dibaca 'oi' ('HOI-te').",
         "speakText": "heute"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-002",
-      "title": "Aturan Posisi Kata Kerja V2 (Verb-Zweit-Stellung)",
-      "formula": "[Posisi 1: Subjekt / Waktu] + [Posisi 2: Verb Terkonjugasi] + [Pelengkap]",
+      "title": "Posisi Kata Kerja di Urutan ke-2",
+      "formula": "[Siapa / Kapan] + [Kata Kerja di Posisi 2] + [Keterangan]",
       "formulaReading": "Heute arbeite ich im Büro (/ˈhɔɪ̯tə ˈaʁbaɪ̯tə ɪç ɪm byˈʁoː/)",
-      "explanation": "Dalam kalimat berita bahasa Jerman, kata kerja terkonjugasi selalu berdiri di posisi kedua.",
+      "explanation": "Jika kalimat diawali keterangan waktu seperti 'Heute' atau 'Morgen', kata kerjanya tetap di posisi 2, lalu subjek pindah tepat di belakangnya.",
       "examples": [
         {
           "jp": "Morgen fahre ich mit dem Zug nach Hamburg.",
@@ -341,51 +341,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Heute ich gehe zur Universität.'; bentuk baku Jerman adalah 'Heute gehe ich zur Universität.' — Karena 'Heute' mengisi Posisi 1, kata kerja 'gehe' wajib di Posisi 2 sebelum subjek 'ich'."
   },
   "de-a1-u2-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Aturan Posisi Kata Kerja V2 (Verb-Zweit-Stellun)",
-    "subtitle": "Kosakata jam, hari dalam seminggu, bulan, dan ungkapan waktu untuk rutinitas di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Aturan Posisi Kata Kerja V2 (Verb-Zweit-Stellung) sebelum latihan.",
+    "headline": "Pola Kalimat: Kata Kerja Selalu di Posisi ke-2",
+    "subtitle": "Pelajari aturan emas bahasa Jerman: di kalimat berita, kata kerja selalu berdiri di posisi kedua.",
     "items": [
       {
         "symbol": "morgen",
         "reading": "/ˈmɔʁɡn̩/",
         "meaning": "Besok",
-        "mnemonic": "Cocok dipakai untuk konteks keesokan hari dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Dengan huruf kecil artinya 'besok'; dengan huruf kapital ('der Morgen') artinya 'pagi hari'.",
         "speakText": "morgen"
       },
       {
         "symbol": "gestern",
         "reading": "/ˈɡɛstɐn/",
         "meaning": "Kemarin",
-        "mnemonic": "Cocok dipakai untuk konteks hari sebelumnya dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Artinya 'kemarin'. Mirip dengan 'yesterday', sering ditaruh di awal kalimat cerita.",
         "speakText": "gestern"
       },
       {
         "symbol": "pünktlich",
         "reading": "/ˈpʏŋktlɪç/",
         "meaning": "Tepat waktu",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Cocok dipakai untuk konteks budaya kerja Jerman dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Budaya penting di Jerman! Bulatkan bibir 'u' sambil ucapkan 'i' untuk 'ü' ('pyuenkt-likh').",
         "speakText": "pünktlich"
       },
       {
         "symbol": "früh",
         "reading": "/fʁyː/",
         "meaning": "Awal / pagi-pagi",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Cocok dipakai untuk konteks lawan spät dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Artinya 'awal / pagi-pagi'; huruf 'h' di belakang tidak dibaca, hanya memanjangkan bunyi 'ü'.",
         "speakText": "früh"
       },
       {
         "symbol": "spät",
         "reading": "/ʃpɛːt/",
         "meaning": "Terlambat / larut",
-        "mnemonic": "Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'. Cocok dipakai untuk konteks lawan früh dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Ingat dua aturan sekaligus: 'sp-' di awal kata dibaca 'syp-', dan 'ä' dibaca 'e' terbuka ('sypet').",
         "speakText": "spät"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-002",
-      "title": "Aturan Posisi Kata Kerja V2 (Verb-Zweit-Stellung)",
-      "formula": "[Posisi 1: Subjekt / Waktu] + [Posisi 2: Verb Terkonjugasi] + [Pelengkap]",
+      "title": "Posisi Kata Kerja di Urutan ke-2",
+      "formula": "[Siapa / Kapan] + [Kata Kerja di Posisi 2] + [Keterangan]",
       "formulaReading": "Heute arbeite ich im Büro (/ˈhɔɪ̯tə ˈaʁbaɪ̯tə ɪç ɪm byˈʁoː/)",
-      "explanation": "Dalam kalimat berita bahasa Jerman, kata kerja terkonjugasi selalu berdiri di posisi kedua.",
+      "explanation": "Jika kalimat diawali keterangan waktu seperti 'Heute' atau 'Morgen', kata kerjanya tetap di posisi 2, lalu subjek pindah tepat di belakangnya.",
       "examples": [
         {
           "jp": "Morgen fahre ich mit dem Zug nach Hamburg.",
@@ -402,51 +402,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Heute ich gehe zur Universität.'; bentuk baku Jerman adalah 'Heute gehe ich zur Universität.' — Karena 'Heute' mengisi Posisi 1, kata kerja 'gehe' wajib di Posisi 2 sebelum subjek 'ich'."
   },
   "de-a1-u2-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe A1: Waktu, Hari & Jadwal Harian",
-    "subtitle": "Kosakata jam, hari dalam seminggu, bulan, dan ungkapan waktu untuk rutinitas di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Aturan Posisi Kata Kerja V2 (Verb-Zweit-Stellung) sebelum latihan.",
+    "headline": "Latihan Dengar & Ucap: Jadwal & Rutinitas",
+    "subtitle": "Latih cara menyebutkan hari, pekan, bulan, dan frekuensi kegiatan sehari-hari.",
     "items": [
       {
         "symbol": "die Woche",
         "reading": "/diː ˈvɔxə/",
         "meaning": "Minggu / pekan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Huruf 'W' dibaca 'v' dan 'ch' setelah 'o' dibaca 'kh' belakang ('VO-khe').",
         "speakText": "die Woche"
       },
       {
         "symbol": "der Monat",
         "reading": "/deːɐ̯ ˈmoːnat/",
         "meaning": "Bulan",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Cocok dipakai untuk konteks Pl. Monate dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Semua nama bulan dan kata 'Monat' memakai kata sandang 'der'.",
         "speakText": "der Monat"
       },
       {
         "symbol": "das Jahr",
         "reading": "/das jaːɐ̯/",
         "meaning": "Tahun",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Cocok dipakai untuk konteks Pl. Jahre dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Huruf 'J' selalu dibaca 'y', dan 'h' memanjangkan bunyi 'a' ('yar').",
         "speakText": "das Jahr"
       },
       {
         "symbol": "jeden Tag",
         "reading": "/ˈjeːdn̩ taːk/",
         "meaning": "Setiap hari",
-        "mnemonic": "Cocok dipakai untuk konteks rutinitas dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Frasa siap pakai untuk rutinitas: 'jeden Tag' = setiap hari ('YE-dn tak').",
         "speakText": "jeden Tag"
       },
       {
         "symbol": "manchmal",
         "reading": "/ˈmançmaːl/",
         "meaning": "Kadang-kadang",
-        "mnemonic": "Cocok dipakai untuk konteks frekuensi dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Artinya 'kadang-kadang'; huruf 'ch' setelah 'n' diucapkan ringan ('MANKH-mal').",
         "speakText": "manchmal"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-002",
-      "title": "Aturan Posisi Kata Kerja V2 (Verb-Zweit-Stellung)",
-      "formula": "[Posisi 1: Subjekt / Waktu] + [Posisi 2: Verb Terkonjugasi] + [Pelengkap]",
+      "title": "Posisi Kata Kerja di Urutan ke-2",
+      "formula": "[Siapa / Kapan] + [Kata Kerja di Posisi 2] + [Keterangan]",
       "formulaReading": "Heute arbeite ich im Büro (/ˈhɔɪ̯tə ˈaʁbaɪ̯tə ɪç ɪm byˈʁoː/)",
-      "explanation": "Dalam kalimat berita bahasa Jerman, kata kerja terkonjugasi selalu berdiri di posisi kedua.",
+      "explanation": "Jika kalimat diawali keterangan waktu seperti 'Heute' atau 'Morgen', kata kerjanya tetap di posisi 2, lalu subjek pindah tepat di belakangnya.",
       "examples": [
         {
           "jp": "Morgen fahre ich mit dem Zug nach Hamburg.",
@@ -463,51 +463,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Heute ich gehe zur Universität.'; bentuk baku Jerman adalah 'Heute gehe ich zur Universität.' — Karena 'Heute' mengisi Posisi 1, kata kerja 'gehe' wajib di Posisi 2 sebelum subjek 'ich'."
   },
   "de-a1-u3-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Kafe, Restoran & Belanja",
-    "subtitle": "Kosakata memesan makanan, minuman, menanyakan harga Euro, dan berbelanja di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Artikel Gender Nominativ: der, die, das & ein/eine sebelum latihan.",
+    "headline": "Kosakata: Kafe, Restoran & Belanja",
+    "subtitle": "Kenali kata benda penting saat memesan makanan, minuman, dan meminta tagihan di Jerman.",
     "items": [
       {
         "symbol": "die Speisekarte",
         "reading": "/diː ˈʃpaɪ̯zəˌkaʁtə/",
         "meaning": "Daftar menu",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
+        "mnemonic": "Gabungan 'Speise' (hidangan) + 'Karte' (kartu/daftar). Awalan 'Sp-' dibaca 'syp-' dan 'ei' dibaca 'ai'.",
         "speakText": "die Speisekarte"
       },
       {
         "symbol": "die Rechnung",
         "reading": "/diː ˈʁɛçnʊŋ/",
         "meaning": "Tagihan / bon",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Sebut 'Die Rechnung, bitte!' saat meminta bon/tagihan di restoran atau kafe.",
         "speakText": "die Rechnung"
       },
       {
         "symbol": "der Kaffee",
         "reading": "/deːɐ̯ ˈkafe/",
         "meaning": "Kopi",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Cocok dipakai untuk konteks minuman dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Kata benda 'der'. Hati-hati: akhiran '-ee' dibaca 'e' panjang, penekanan di suku kata pertama ('KA-fe').",
         "speakText": "der Kaffee"
       },
       {
         "symbol": "das Wasser",
         "reading": "/das ˈvasɐ/",
         "meaning": "Air mineral",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Huruf 'w' diucapkan seperti 'v' halus.",
+        "mnemonic": "Di Jerman, kalau memesan 'Wasser' sering ditanya mau berkarbonasi ('mit Gas') atau biasa ('still').",
         "speakText": "das Wasser"
       },
       {
         "symbol": "das Brot",
         "reading": "/das bʁoːt/",
         "meaning": "Roti",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Cocok dipakai untuk konteks roti khas Jerman dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Roti adalah makanan pokok di Jerman; bentuk kecilnya disebut 'das Brötchen'.",
         "speakText": "das Brot"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-003",
-      "title": "Artikel Gender Nominativ: der, die, das & ein/eine",
-      "formula": "Maskulin: der / ein • Feminin: die / eine • Netral: das / ein • Plural: die",
+      "title": "Kata Sandang Benda: der, die, das & ein/eine",
+      "formula": "der / ein • die / eine • das / ein  (Jamak selalu: die)",
       "formulaReading": "der Tisch (/deːɐ̯ tɪʃ/) • die Lampe • das Buch • die Bücher",
-      "explanation": "Setiap kata benda Jerman memiliki gender gramatikal dan selalu ditulis dengan huruf kapital.",
+      "explanation": "Hafalkan setiap kata benda bersama kata sandangnya sejak awal (misal 'der Kaffee', 'das Wasser', 'die Kasse').",
       "examples": [
         {
           "jp": "Der Bahnhof ist gleich um die Ecke.",
@@ -524,51 +524,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Das Wohnung ist sehr hell.'; bentuk baku Jerman adalah 'Die Wohnung ist sehr hell.' — Semua kata benda berakhiran '-ung' (seperti Wohnung, Zeitung, Prüfung) selalu bergender feminin ('die')."
   },
   "de-a1-u3-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Artikel Gender Nominativ: der, die, das & ein/e",
-    "subtitle": "Kosakata memesan makanan, minuman, menanyakan harga Euro, dan berbelanja di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Artikel Gender Nominativ: der, die, das & ein/eine sebelum latihan.",
+    "headline": "Pola Kalimat: Kata Sandang der, die, das & ein/eine",
+    "subtitle": "Setiap kata benda Jerman diawali huruf kapital dan punya pasangan kata sandang (der, die, atau das).",
     "items": [
       {
         "symbol": "das Brötchen",
         "reading": "/das ˈbʁøːtçən/",
         "meaning": "Roti bun kecil",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Latih vokal 'ö': bibir bulat 'o', ucapkan 'e'.",
+        "mnemonic": "Roti bun kecil khas sarapan Jerman. Huruf 'ö' dibaca dengan bibir bulat 'o' dan lidah 'e'.",
         "speakText": "das Brötchen"
       },
       {
         "symbol": "die Bäckerei",
         "reading": "/diː bɛkəˈʁaɪ̯/",
         "meaning": "Toko roti",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'.",
+        "mnemonic": "Toko roti yang ada di hampir setiap sudut kota Jerman; 'ä' dibaca 'e' dan 'ei' dibaca 'ai'.",
         "speakText": "die Bäckerei"
       },
       {
         "symbol": "der Supermarkt",
         "reading": "/deːɐ̯ ˈzuːpɐmaʁkt/",
         "meaning": "Supermarket",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Cocok dipakai untuk konteks belanja dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Sangat mirip bahasa Indonesia! Perhatikan huruf 'S' di awal kata dibaca 'z' lembut ('ZU-pa-markt').",
         "speakText": "der Supermarkt"
       },
       {
         "symbol": "die Kasse",
         "reading": "/diː ˈkasə/",
         "meaning": "Kasir",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Tempat membayar di supermarket atau toko; cukup bilang 'An der Kasse' (di kasir).",
         "speakText": "die Kasse"
       },
       {
         "symbol": "bar bezahlen",
         "reading": "/baːɐ̯ bəˈtsaːlən/",
         "meaning": "Membayar tunai",
-        "mnemonic": "Frasa praktis level A1 — hafalkan sebagai satu kesatuan agar langsung mengalir saat berbicara.",
+        "mnemonic": "Membayar pakai uang tunai. Di banyak toko kecil atau kafe Jerman, pembayaran tunai masih sangat umum.",
         "speakText": "bar bezahlen"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-003",
-      "title": "Artikel Gender Nominativ: der, die, das & ein/eine",
-      "formula": "Maskulin: der / ein • Feminin: die / eine • Netral: das / ein • Plural: die",
+      "title": "Kata Sandang Benda: der, die, das & ein/eine",
+      "formula": "der / ein • die / eine • das / ein  (Jamak selalu: die)",
       "formulaReading": "der Tisch (/deːɐ̯ tɪʃ/) • die Lampe • das Buch • die Bücher",
-      "explanation": "Setiap kata benda Jerman memiliki gender gramatikal dan selalu ditulis dengan huruf kapital.",
+      "explanation": "Hafalkan setiap kata benda bersama kata sandangnya sejak awal (misal 'der Kaffee', 'das Wasser', 'die Kasse').",
       "examples": [
         {
           "jp": "Der Bahnhof ist gleich um die Ecke.",
@@ -585,51 +585,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Das Wohnung ist sehr hell.'; bentuk baku Jerman adalah 'Die Wohnung ist sehr hell.' — Semua kata benda berakhiran '-ung' (seperti Wohnung, Zeitung, Prüfung) selalu bergender feminin ('die')."
   },
   "de-a1-u3-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe A1: Kafe, Restoran & Belanja",
-    "subtitle": "Kosakata memesan makanan, minuman, menanyakan harga Euro, dan berbelanja di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Artikel Gender Nominativ: der, die, das & ein/eine sebelum latihan.",
+    "headline": "Latihan Dengar & Ucap: Belanja & Bayar",
+    "subtitle": "Latih ungkapan menanyakan harga, memilih cara bayar tunai/kartu, dan memuji makanan.",
     "items": [
       {
         "symbol": "mit Karte zahlen",
         "reading": "/mɪt ˈkaʁtə ˈtsaːlən/",
         "meaning": "Membayar dengan kartu",
-        "mnemonic": "Huruf 'z' diucapkan tajam 'ts'. Frasa praktis level A1 — hafalkan sebagai satu kesatuan agar langsung mengalir saat berbicara.",
+        "mnemonic": "Sebut 'Ich möchte mit Karte zahlen' kalau ingin membayar pakai kartu debit/kredit.",
         "speakText": "mit Karte zahlen"
       },
       {
         "symbol": "Was kostet das?",
         "reading": "/vas ˈkɔstət das/",
         "meaning": "Berapa harganya?",
-        "mnemonic": "Huruf 'w' diucapkan seperti 'v' halus. Cocok dipakai untuk konteks tanya harga dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Kalimat wajib saat belanja! 'W' dibaca 'v' ('vas KOS-tet das?').",
         "speakText": "Was kostet das?"
       },
       {
         "symbol": "günstig",
         "reading": "/ˈɡʏnstɪç/",
         "meaning": "Terjangkau / murah",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Cocok dipakai untuk konteks harga terjangkau dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Lebih sopan dan positif daripada 'billig' (murah/murahan) — artinya 'harganya terjangkau'.",
         "speakText": "günstig"
       },
       {
         "symbol": "teuer",
         "reading": "/ˈtɔɪ̯ɐ/",
         "meaning": "Mahal",
-        "mnemonic": "Gabungan 'eu/äu' dibaca 'oi'. Cocok dipakai untuk konteks harga tinggi dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Artinya 'mahal'; ingat gabungan 'eu' dibaca 'oi' ('TOI-a').",
         "speakText": "teuer"
       },
       {
         "symbol": "lecker",
         "reading": "/ˈlɛkɐ/",
         "meaning": "Enak / lezat",
-        "mnemonic": "Cocok dipakai untuk konteks rasa makanan dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Kata santai paling populer di Jerman untuk memuji makanan yang enak ('Das ist sehr lecker!').",
         "speakText": "lecker"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-003",
-      "title": "Artikel Gender Nominativ: der, die, das & ein/eine",
-      "formula": "Maskulin: der / ein • Feminin: die / eine • Netral: das / ein • Plural: die",
+      "title": "Kata Sandang Benda: der, die, das & ein/eine",
+      "formula": "der / ein • die / eine • das / ein  (Jamak selalu: die)",
       "formulaReading": "der Tisch (/deːɐ̯ tɪʃ/) • die Lampe • das Buch • die Bücher",
-      "explanation": "Setiap kata benda Jerman memiliki gender gramatikal dan selalu ditulis dengan huruf kapital.",
+      "explanation": "Hafalkan setiap kata benda bersama kata sandangnya sejak awal (misal 'der Kaffee', 'das Wasser', 'die Kasse').",
       "examples": [
         {
           "jp": "Der Bahnhof ist gleich um die Ecke.",
@@ -646,51 +646,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Das Wohnung ist sehr hell.'; bentuk baku Jerman adalah 'Die Wohnung ist sehr hell.' — Semua kata benda berakhiran '-ung' (seperti Wohnung, Zeitung, Prüfung) selalu bergender feminin ('die')."
   },
   "de-a1-u4-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Kantor, Meja Kerja & Perangkat",
-    "subtitle": "Kosakata benda kantor, ruangan kerja, dan komunikasi pemula di lingkungan kerja Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjugasi Kata Kerja Reguler & Vokal Berubah (Präsens) sebelum latihan.",
+    "headline": "Kosakata: Kantor, Meja Kerja & Perangkat",
+    "subtitle": "Kenali benda-benda di sekitar meja kerja, komputer, email, dan komunikasi kantor.",
     "items": [
       {
         "symbol": "das Büro",
         "reading": "/das byˈʁoː/",
         "meaning": "Kantor",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'.",
+        "mnemonic": "Serapan dari bahasa Prancis ('biro'), huruf 'ü' dibaca bibir bulat 'u' + lidah 'i' ('byue-RO').",
         "speakText": "das Büro"
       },
       {
         "symbol": "der Schreibtisch",
         "reading": "/deːɐ̯ ˈʃʁaɪ̯ptɪʃ/",
         "meaning": "Meja tulis / meja kerja",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut.",
+        "mnemonic": "Gabungan 'schreiben' (menulis) + 'Tisch' (meja). Dua kali bunyi 'sy' dari 'sch'!",
         "speakText": "der Schreibtisch"
       },
       {
         "symbol": "der Computer",
         "reading": "/deːɐ̯ kɔmˈpjuːtɐ/",
         "meaning": "Komputer",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Cocok dipakai untuk konteks perangkat dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Sama persis dengan bahasa Inggris, hanya saja memakai kata sandang 'der' dan huruf kapital C.",
         "speakText": "der Computer"
       },
       {
         "symbol": "die E-Mail",
         "reading": "/diː ˈiːmeːl/",
         "meaning": "Surel / email",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Selalu ditulis dengan tanda hubung dan dua huruf kapital 'E-Mail', kata sandangnya 'die'.",
         "speakText": "die E-Mail"
       },
       {
         "symbol": "das Telefon",
         "reading": "/das teleˈfoːn/",
         "meaning": "Telepon",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Cocok dipakai untuk konteks komunikasi dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Pengucapannya jelas per suku kata ('te-le-FON'), kata sandangnya 'das'.",
         "speakText": "das Telefon"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-004",
-      "title": "Konjugasi Kata Kerja Reguler & Vokal Berubah (Präsens)",
-      "formula": "Stamm + -e (ich), -st (du), -t (er/sie/es/ihr), -en (wir/sie/Sie)",
+      "title": "Akhiran Kata Kerja Sesuai Subjek",
+      "formula": "ich -e • du -st • er/sie/es -t • wir/Sie -en",
       "formulaReading": "ich wohne • du wohnst • er spricht (/eːɐ̯ ʃpʁɪçt/) • wir sprechen",
-      "explanation": "Mengubah akhiran kata kerja sesuai subjek pada waktu sekarang (Präsens) untuk rutinitas dan fakta.",
+      "explanation": "Buang akhiran '-en' dari kata kerja dasar, lalu pasang akhiran sesuai pelakunya (misal: arbeiten, wohnen, schicken).",
       "examples": [
         {
           "jp": "Sie spricht fließend Deutsch und Englisch.",
@@ -707,51 +707,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Er sprecht sehr gut Deutsch.'; bentuk baku Jerman adalah 'Er spricht sehr gut Deutsch.' — Kata kerja 'sprechen' mengalami perubahan vokal e → i pada orang kedua/ketiga tunggal ('du sprichst', 'er spricht')."
   },
   "de-a1-u4-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konjugasi Kata Kerja Reguler & Vokal Berubah (P)",
-    "subtitle": "Kosakata benda kantor, ruangan kerja, dan komunikasi pemula di lingkungan kerja Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjugasi Kata Kerja Reguler & Vokal Berubah (Präsens) sebelum latihan.",
+    "headline": "Pola Kalimat: Akhiran Kata Kerja Sesuai Subjek",
+    "subtitle": "Pelajari bagaimana akhiran kata kerja berubah mengikuti siapa pelakunya (ich, du, er/sie, wir).",
     "items": [
       {
         "symbol": "der Kollege",
         "reading": "/deːɐ̯ kɔˈleːɡə/",
         "meaning": "Rekan kerja (pria)",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Cocok dipakai untuk konteks Pl. Kollegen dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Rekan kerja laki-laki. Untuk rekan kerja perempuan, tambahkan '-in' → 'die Kollegin'.",
         "speakText": "der Kollege"
       },
       {
         "symbol": "die Kollegin",
         "reading": "/diː kɔˈleːɡɪn/",
         "meaning": "Rekan kerja (wanita)",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Akhiran '-in' adalah penanda profesi atau peran perempuan dalam bahasa Jerman, selalu pakai 'die'.",
         "speakText": "die Kollegin"
       },
       {
         "symbol": "der Chef",
         "reading": "/deːɐ̯ ʃɛf/",
         "meaning": "Atasan / bos",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kosakata inti level A1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Atasan atau bos laki-laki (perempuan: 'die Chefin'). Diucapkan seperti 'syef', bukan 'cef'.",
         "speakText": "der Chef"
       },
       {
         "symbol": "die Pause",
         "reading": "/diː ˈpaʊ̯zə/",
         "meaning": "Waktu istirahat",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Waktu istirahat kerja atau kuliah ('die Mittagspause' = istirahat makan siang).",
         "speakText": "die Pause"
       },
       {
         "symbol": "der Kalender",
         "reading": "/deːɐ̯ kaˈlɛndɐ/",
         "meaning": "Kalender",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Cocok dipakai untuk konteks jadwal dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Sama seperti 'kalender' di bahasa Indonesia, penekanan di tengah ('ka-LEN-da').",
         "speakText": "der Kalender"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-004",
-      "title": "Konjugasi Kata Kerja Reguler & Vokal Berubah (Präsens)",
-      "formula": "Stamm + -e (ich), -st (du), -t (er/sie/es/ihr), -en (wir/sie/Sie)",
+      "title": "Akhiran Kata Kerja Sesuai Subjek",
+      "formula": "ich -e • du -st • er/sie/es -t • wir/Sie -en",
       "formulaReading": "ich wohne • du wohnst • er spricht (/eːɐ̯ ʃpʁɪçt/) • wir sprechen",
-      "explanation": "Mengubah akhiran kata kerja sesuai subjek pada waktu sekarang (Präsens) untuk rutinitas dan fakta.",
+      "explanation": "Buang akhiran '-en' dari kata kerja dasar, lalu pasang akhiran sesuai pelakunya (misal: arbeiten, wohnen, schicken).",
       "examples": [
         {
           "jp": "Sie spricht fließend Deutsch und Englisch.",
@@ -768,51 +768,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Er sprecht sehr gut Deutsch.'; bentuk baku Jerman adalah 'Er spricht sehr gut Deutsch.' — Kata kerja 'sprechen' mengalami perubahan vokal e → i pada orang kedua/ketiga tunggal ('du sprichst', 'er spricht')."
   },
   "de-a1-u4-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe A1: Kantor, Meja Kerja & Perangkat",
-    "subtitle": "Kosakata benda kantor, ruangan kerja, dan komunikasi pemula di lingkungan kerja Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjugasi Kata Kerja Reguler & Vokal Berubah (Präsens) sebelum latihan.",
+    "headline": "Latihan Dengar & Ucap: Aktivitas di Kantor",
+    "subtitle": "Latih kata kerja dan benda harian yang sering muncul saat bekerja atau magang.",
     "items": [
       {
         "symbol": "das Dokument",
         "reading": "/das dokuˈmɛnt/",
         "meaning": "Dokumen",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Cocok dipakai untuk konteks Pl. Dokumente dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Kata benda 'das' untuk berkas atau file resmi; sangat sering muncul di kantor dan kampus.",
         "speakText": "das Dokument"
       },
       {
         "symbol": "der Drucker",
         "reading": "/deːɐ̯ ˈdʁʊkɐ/",
         "meaning": "Printer",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Cocok dipakai untuk konteks mesin cetak dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Dari kata kerja 'drucken' (mencetak). Jangan tertukar dengan 'drücken' (menekan tombol)!",
         "speakText": "der Drucker"
       },
       {
         "symbol": "das Passwort",
         "reading": "/das ˈpasvɔʁt/",
         "meaning": "Kata sandi",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Cocok dipakai untuk konteks keamanan dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Gabungan 'Pass' + 'Wort' (kata). Ingat 'W' dibaca 'v' ('PAS-vort').",
         "speakText": "das Passwort"
       },
       {
         "symbol": "arbeiten",
         "reading": "/ˈaʁbaɪ̯tn̩/",
         "meaning": "Bekerja",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks hat gearbeitet dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Kata kerja dasar 'bekerja' ('ei' dibaca 'ai'). Untuk 'ich' jadi 'ich arbeite'.",
         "speakText": "arbeiten"
       },
       {
         "symbol": "schicken",
         "reading": "/ˈʃɪkn̩/",
         "meaning": "Mengirim",
-        "mnemonic": "Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut. Cocok dipakai untuk konteks mengirim berkas dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Kata kerja 'mengirim' (email, pesan, paket). Awalan 'sch' selalu dibaca 'sy' ('SYI-kn').",
         "speakText": "schicken"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-004",
-      "title": "Konjugasi Kata Kerja Reguler & Vokal Berubah (Präsens)",
-      "formula": "Stamm + -e (ich), -st (du), -t (er/sie/es/ihr), -en (wir/sie/Sie)",
+      "title": "Akhiran Kata Kerja Sesuai Subjek",
+      "formula": "ich -e • du -st • er/sie/es -t • wir/Sie -en",
       "formulaReading": "ich wohne • du wohnst • er spricht (/eːɐ̯ ʃpʁɪçt/) • wir sprechen",
-      "explanation": "Mengubah akhiran kata kerja sesuai subjek pada waktu sekarang (Präsens) untuk rutinitas dan fakta.",
+      "explanation": "Buang akhiran '-en' dari kata kerja dasar, lalu pasang akhiran sesuai pelakunya (misal: arbeiten, wohnen, schicken).",
       "examples": [
         {
           "jp": "Sie spricht fließend Deutsch und Englisch.",
@@ -829,51 +829,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Er sprecht sehr gut Deutsch.'; bentuk baku Jerman adalah 'Er spricht sehr gut Deutsch.' — Kata kerja 'sprechen' mengalami perubahan vokal e → i pada orang kedua/ketiga tunggal ('du sprichst', 'er spricht')."
   },
   "de-a1-u5-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Profesi & Bidang Pekerjaan",
-    "subtitle": "Nama profesi populer di Jerman beserta bentuk maskulin dan feminin (-in). Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kasus Akkusativ: Objek Langsung (den / einen) sebelum latihan.",
+    "headline": "Kosakata: Profesi & Bidang Pekerjaan",
+    "subtitle": "Kenali nama-nama profesi populer di Jerman serta bentuknya untuk laki-laki dan perempuan.",
     "items": [
       {
         "symbol": "der Beruf",
         "reading": "/deːɐ̯ bəˈʁuːf/",
         "meaning": "Profesi / pekerjaan",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Cocok dipakai untuk konteks Pl. Berufe dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Artinya 'profesi / pekerjaan'. Pertanyaan klasik: 'Was sind Sie von Beruf?' (Apa profesi Anda?).",
         "speakText": "der Beruf"
       },
       {
         "symbol": "der Ingenieur",
         "reading": "/deːɐ̯ ɪnʒeˈni̯øːɐ̯/",
         "meaning": "Insinyur",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Gabungan 'eu/äu' dibaca 'oi'.",
+        "mnemonic": "Profesi insinyur (serapan Prancis); bentuk perempuannya 'die Ingenieurin'.",
         "speakText": "der Ingenieur"
       },
       {
         "symbol": "der Arzt",
         "reading": "/deːɐ̯ aːɐ̯tst/",
         "meaning": "Dokter",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Cocok dipakai untuk konteks f. Ärztin dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Dokter laki-laki (perempuan: 'die Ärztin'). Huruf 'z' di tengah dibaca 'ts' ('artst').",
         "speakText": "der Arzt"
       },
       {
         "symbol": "die Krankenschwester",
         "reading": "/diː ˈkʁaŋkn̩ˌʃvɛstɐ/",
         "meaning": "Perawat",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut.",
+        "mnemonic": "Istilah populer untuk perawat (secara harfiah: 'saudari orang sakit'). Istilah modernnya 'Pflegefachkraft'.",
         "speakText": "die Krankenschwester"
       },
       {
         "symbol": "der Programmierer",
         "reading": "/deːɐ̯ pʁoɡʁaˈmiːʁɐ/",
         "meaning": "Pemrogram / developer",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Developer atau pemrogram (perempuan: 'die Programmiererin').",
         "speakText": "der Programmierer"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-005",
-      "title": "Kasus Akkusativ: Objek Langsung (den / einen)",
-      "formula": "Maskulin berubah: der → den, ein → einen | Feminin/Netral/Plural tetap",
+      "title": "Objek Langsung: Perubahan der → den & ein → einen",
+      "formula": "Kata benda 'der' jadi objek → den / einen  |  die & das tetap sama",
       "formulaReading": "Ich suche den Ausgang (/ɪç ˈzuːxə deːn ˈaʊ̯sɡaŋ/)",
-      "explanation": "Menandai objek langsung (penerima aksi) dalam kalimat; hanya artikel maskulin yang berubah bentuk.",
+      "explanation": "Kabar baik: saat menjadi objek langsung (misal setelah 'haben' atau 'brauchen'), hanya kata benda 'der' yang berubah bentuk!",
       "examples": [
         {
           "jp": "Ich brauche einen neuen Laptop für das Studium.",
@@ -890,51 +890,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich möchte ein Kaffee, bitte.'; bentuk baku Jerman adalah 'Ich möchte einen Kaffee, bitte.' — 'der Kaffee' bergender maskulin; sebagai objek langsung dari 'möchte', 'ein' wajib menjadi 'einen'."
   },
   "de-a1-u5-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Kasus Akkusativ: Objek Langsung (den / einen)",
-    "subtitle": "Nama profesi populer di Jerman beserta bentuk maskulin dan feminin (-in). Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kasus Akkusativ: Objek Langsung (den / einen) sebelum latihan.",
+    "headline": "Pola Kalimat: Objek Langsung (der → den, ein → einen)",
+    "subtitle": "Saat kata benda 'der' menjadi objek yang dikenai tindakan, bentuknya berubah menjadi 'den / einen'.",
     "items": [
       {
         "symbol": "der Lehrer",
         "reading": "/deːɐ̯ ˈleːʁɐ/",
         "meaning": "Guru",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Cocok dipakai untuk konteks f. Lehrerin dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Guru laki-laki (perempuan: 'die Lehrerin'). Huruf 'h' setelah 'e' memanjangkan bunyi 'e'.",
         "speakText": "der Lehrer"
       },
       {
         "symbol": "der Student",
         "reading": "/deːɐ̯ ʃtuˈdɛnt/",
         "meaning": "Mahasiswa",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Cocok dipakai untuk konteks f. Studentin dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Mahasiswa laki-laki (perempuan: 'die Studentin'). Awalan 'St-' dibaca 'syt-' ('sytu-DENT').",
         "speakText": "der Student"
       },
       {
         "symbol": "der Koch",
         "reading": "/deːɐ̯ kɔx/",
         "meaning": "Koki",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Cocok dipakai untuk konteks f. Köchin dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Koki laki-laki (perempuan: 'die Köchin'). Bunyi 'ch' setelah 'o' dibaca 'kh'.",
         "speakText": "der Koch"
       },
       {
         "symbol": "der Architekt",
         "reading": "/deːɐ̯ aʁçiˈtɛkt/",
         "meaning": "Arsitek",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Cocok dipakai untuk konteks f. Architektin dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Arsitek laki-laki (perempuan: 'die Architektin').",
         "speakText": "der Architekt"
       },
       {
         "symbol": "die Firma",
         "reading": "/diː ˈfɪʁma/",
         "meaning": "Perusahaan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Perusahaan atau tempat bekerja ('Ich arbeite bei einer Firma in Berlin.').",
         "speakText": "die Firma"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-005",
-      "title": "Kasus Akkusativ: Objek Langsung (den / einen)",
-      "formula": "Maskulin berubah: der → den, ein → einen | Feminin/Netral/Plural tetap",
+      "title": "Objek Langsung: Perubahan der → den & ein → einen",
+      "formula": "Kata benda 'der' jadi objek → den / einen  |  die & das tetap sama",
       "formulaReading": "Ich suche den Ausgang (/ɪç ˈzuːxə deːn ˈaʊ̯sɡaŋ/)",
-      "explanation": "Menandai objek langsung (penerima aksi) dalam kalimat; hanya artikel maskulin yang berubah bentuk.",
+      "explanation": "Kabar baik: saat menjadi objek langsung (misal setelah 'haben' atau 'brauchen'), hanya kata benda 'der' yang berubah bentuk!",
       "examples": [
         {
           "jp": "Ich brauche einen neuen Laptop für das Studium.",
@@ -951,51 +951,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich möchte ein Kaffee, bitte.'; bentuk baku Jerman adalah 'Ich möchte einen Kaffee, bitte.' — 'der Kaffee' bergender maskulin; sebagai objek langsung dari 'möchte', 'ein' wajib menjadi 'einen'."
   },
   "de-a1-u5-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe A1: Profesi & Bidang Pekerjaan",
-    "subtitle": "Nama profesi populer di Jerman beserta bentuk maskulin dan feminin (-in). Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kasus Akkusativ: Objek Langsung (den / einen) sebelum latihan.",
+    "headline": "Latihan Dengar & Ucap: Kerja, Magang & Vokasi",
+    "subtitle": "Latih istilah penting tentang perusahaan, magang (Praktikum), dan jam kerja di Jerman.",
     "items": [
       {
         "symbol": "die Ausbildung",
         "reading": "/diː ˈaʊ̯sbɪldʊŋ/",
         "meaning": "Pelatihan vokasi kerja",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Program pelatihan vokasi berbayar khas Jerman (belajar teori + praktik kerja di perusahaan).",
         "speakText": "die Ausbildung"
       },
       {
         "symbol": "das Praktikum",
         "reading": "/das ˈpʁaktikʊm/",
         "meaning": "Program magang",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Cocok dipakai untuk konteks Pl. Praktika dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Program magang di perusahaan atau lembaga; sangat umum bagi mahasiswa di Jerman.",
         "speakText": "das Praktikum"
       },
       {
         "symbol": "die Arbeitszeit",
         "reading": "/diː ˈaʁbaɪ̯tstsaɪ̯t/",
         "meaning": "Jam kerja",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
+        "mnemonic": "Gabungan 'Arbeit' (kerja) + 'Zeit' (waktu) = jam kerja.",
         "speakText": "die Arbeitszeit"
       },
       {
         "symbol": "Vollzeit",
         "reading": "/ˈfɔltsaɪ̯t/",
         "meaning": "Penuh waktu (full-time)",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Kosakata inti level A1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Kerja penuh waktu (biasanya 38–40 jam per minggu di Jerman). 'V' dibaca 'f', 'Z' dibaca 'ts'.",
         "speakText": "Vollzeit"
       },
       {
         "symbol": "Teilzeit",
         "reading": "/ˈtaɪ̯ltsaɪ̯t/",
         "meaning": "Paruh waktu (part-time)",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Kosakata inti level A1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Kerja paruh waktu ('Teil' = sebagian + 'Zeit' = waktu). 'ei' dibaca 'ai' dua kali!",
         "speakText": "Teilzeit"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-005",
-      "title": "Kasus Akkusativ: Objek Langsung (den / einen)",
-      "formula": "Maskulin berubah: der → den, ein → einen | Feminin/Netral/Plural tetap",
+      "title": "Objek Langsung: Perubahan der → den & ein → einen",
+      "formula": "Kata benda 'der' jadi objek → den / einen  |  die & das tetap sama",
       "formulaReading": "Ich suche den Ausgang (/ɪç ˈzuːxə deːn ˈaʊ̯sɡaŋ/)",
-      "explanation": "Menandai objek langsung (penerima aksi) dalam kalimat; hanya artikel maskulin yang berubah bentuk.",
+      "explanation": "Kabar baik: saat menjadi objek langsung (misal setelah 'haben' atau 'brauchen'), hanya kata benda 'der' yang berubah bentuk!",
       "examples": [
         {
           "jp": "Ich brauche einen neuen Laptop für das Studium.",
@@ -1012,51 +1012,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich möchte ein Kaffee, bitte.'; bentuk baku Jerman adalah 'Ich möchte einen Kaffee, bitte.' — 'der Kaffee' bergender maskulin; sebagai objek langsung dari 'möchte', 'ein' wajib menjadi 'einen'."
   },
   "de-a1-u6-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Kelas, Kampus & Alat Belajar",
-    "subtitle": "Kosakata ruang kuliah, instruksi pengajar, dan perlengkapan belajar pemula. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Negasi nicht vs. kein: Menyangkal Kalimat & Benda sebelum latihan.",
+    "headline": "Kosakata: Kelas, Kampus & Alat Belajar",
+    "subtitle": "Kenali perlengkapan belajar, ruang kelas, buku, dan kosakata dasar kehidupan kampus.",
     "items": [
       {
         "symbol": "die Universität",
         "reading": "/diː univɛʁziˈtɛːt/",
         "meaning": "Universitas",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'.",
+        "mnemonic": "Di percakapan sehari-hari, mahasiswa Jerman hampir selalu menyingkatnya menjadi 'die Uni'.",
         "speakText": "die Universität"
       },
       {
         "symbol": "der Kurs",
         "reading": "/deːɐ̯ kʊʁs/",
         "meaning": "Kursus / kelas",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Cocok dipakai untuk konteks Pl. Kurse dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Kelas atau kursus, misalnya 'der Deutschkurs' (kursus bahasa Jerman).",
         "speakText": "der Kurs"
       },
       {
         "symbol": "das Buch",
         "reading": "/das buːx/",
         "meaning": "Buku",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Cocok dipakai untuk konteks Pl. Bücher dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Buku (jamak: 'die Bücher'). Bunyi 'ch' setelah 'u' diucapkan 'kh' ('bukh').",
         "speakText": "das Buch"
       },
       {
         "symbol": "das Heft",
         "reading": "/das hɛft/",
         "meaning": "Buku catatan",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Cocok dipakai untuk konteks Pl. Hefte dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Buku tulis atau buku catatan tipis untuk kelas.",
         "speakText": "das Heft"
       },
       {
         "symbol": "der Stift",
         "reading": "/deːɐ̯ ʃtɪft/",
         "meaning": "Pena / alat tulis",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kosakata inti level A1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Alat tulis umum seperti pulpen atau pensil. Awalan 'St-' dibaca 'syt-' ('sytift').",
         "speakText": "der Stift"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-006",
-      "title": "Negasi nicht vs. kein: Menyangkal Kalimat & Benda",
-      "formula": "kein/keine + [Kata Benda tanpa artikel / ein] | nicht + [Verb / Adjektiv / der-die-das]",
+      "title": "Menyangkal Kalimat: nicht vs. kein",
+      "formula": "kein/keine + Kata Benda  |  nicht + Kata Kerja / Kata Sifat",
       "formulaReading": "Ich habe keine Zeit (/ˈkaɪ̯nə tsaɪ̯t/) • Das stimmt nicht (/nɪçt/)",
-      "explanation": "Memilih antara 'kein' untuk menyangkal kata benda tak tentu dan 'nicht' untuk kata kerja, sifat, atau benda spesifik.",
+      "explanation": "Pakai 'kein/keine' untuk mengganti 'tidak punya / bukan' di depan kata benda, dan pakai 'nicht' untuk menyangkal aksi atau sifat.",
       "examples": [
         {
           "jp": "Leider habe ich heute keine Zeit.",
@@ -1073,51 +1073,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich habe nicht Geld dabei.'; bentuk baku Jerman adalah 'Ich habe kein Geld dabei.' — 'Geld' adalah kata benda tanpa artikel tertentu, sehingga penyangkalannya wajib menggunakan 'kein'."
   },
   "de-a1-u6-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Negasi nicht vs. kein: Menyangkal Kalimat & Ben",
-    "subtitle": "Kosakata ruang kuliah, instruksi pengajar, dan perlengkapan belajar pemula. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Negasi nicht vs. kein: Menyangkal Kalimat & Benda sebelum latihan.",
+    "headline": "Pola Kalimat: Cara Menyangkal dengan nicht & kein",
+    "subtitle": "Bedakan kapan memakai 'kein' (untuk tidak punya benda) dan kapan memakai 'nicht' (untuk kata kerja/sifat).",
     "items": [
       {
         "symbol": "das Wörterbuch",
         "reading": "/das ˈvœʁtɐbuːx/",
         "meaning": "Kamus",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Latih vokal 'ö': bibir bulat 'o', ucapkan 'e'.",
+        "mnemonic": "Gabungan 'Wörter' (kata-kata) + 'Buch' (buku) = kamus! Latih bunyi 'ö' dan 'ch'.",
         "speakText": "das Wörterbuch"
       },
       {
         "symbol": "die Hausaufgabe",
         "reading": "/diː ˈhaʊ̯sʔaʊ̯fˌɡaːbə/",
         "meaning": "Pekerjaan rumah (PR)",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Gabungan 'Haus' (rumah) + 'Aufgabe' (tugas) = PR. Biasanya dipakai bentuk jamak: 'die Hausaufgaben'.",
         "speakText": "die Hausaufgabe"
       },
       {
         "symbol": "die Frage",
         "reading": "/diː ˈfʁaːɡə/",
         "meaning": "Pertanyaan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Pertanyaan. Ungkapan wajib di kelas: 'Ich habe eine Frage!' (Saya punya satu pertanyaan!).",
         "speakText": "die Frage"
       },
       {
         "symbol": "die Antwort",
         "reading": "/diː ˈantvɔʁt/",
         "meaning": "Jawaban",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Jawaban; 'W' dibaca 'v' ('ANT-vort').",
         "speakText": "die Antwort"
       },
       {
         "symbol": "die Prüfung",
         "reading": "/diː ˈpʁyːfʊŋ/",
         "meaning": "Ujian",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'.",
+        "mnemonic": "Ujian resmi, misalnya 'die Deutschprüfung'. Latih bunyi 'ü' dan akhiran '-ng'.",
         "speakText": "die Prüfung"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-006",
-      "title": "Negasi nicht vs. kein: Menyangkal Kalimat & Benda",
-      "formula": "kein/keine + [Kata Benda tanpa artikel / ein] | nicht + [Verb / Adjektiv / der-die-das]",
+      "title": "Menyangkal Kalimat: nicht vs. kein",
+      "formula": "kein/keine + Kata Benda  |  nicht + Kata Kerja / Kata Sifat",
       "formulaReading": "Ich habe keine Zeit (/ˈkaɪ̯nə tsaɪ̯t/) • Das stimmt nicht (/nɪçt/)",
-      "explanation": "Memilih antara 'kein' untuk menyangkal kata benda tak tentu dan 'nicht' untuk kata kerja, sifat, atau benda spesifik.",
+      "explanation": "Pakai 'kein/keine' untuk mengganti 'tidak punya / bukan' di depan kata benda, dan pakai 'nicht' untuk menyangkal aksi atau sifat.",
       "examples": [
         {
           "jp": "Leider habe ich heute keine Zeit.",
@@ -1134,51 +1134,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich habe nicht Geld dabei.'; bentuk baku Jerman adalah 'Ich habe kein Geld dabei.' — 'Geld' adalah kata benda tanpa artikel tertentu, sehingga penyangkalannya wajib menggunakan 'kein'."
   },
   "de-a1-u6-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe A1: Kelas, Kampus & Alat Belajar",
-    "subtitle": "Kosakata ruang kuliah, instruksi pengajar, dan perlengkapan belajar pemula. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Negasi nicht vs. kein: Menyangkal Kalimat & Benda sebelum latihan.",
+    "headline": "Latihan Dengar & Ucap: Belajar di Kelas",
+    "subtitle": "Latih kata kerja inti belajar seperti membaca, menulis, memahami, dan mengulangi.",
     "items": [
       {
         "symbol": "lernen",
         "reading": "/ˈlɛʁnən/",
         "meaning": "Belajar",
-        "mnemonic": "Cocok dipakai untuk konteks hat gelernt dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Belajar atau menghafal sesuatu ('Ich lerne Deutsch.').",
         "speakText": "lernen"
       },
       {
         "symbol": "lesen",
         "reading": "/ˈleːzn̩/",
         "meaning": "Membaca",
-        "mnemonic": "Cocok dipakai untuk konteks er liest dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Membaca. Hati-hati saat dipakai untuk 'du/er/sie': vokalnya berubah jadi 'liest'.",
         "speakText": "lesen"
       },
       {
         "symbol": "schreiben",
         "reading": "/ˈʃʁaɪ̯bn̩/",
         "meaning": "Menulis",
-        "mnemonic": "Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut. Cocok dipakai untuk konteks hat geschrieben dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Menulis; 'sch' dibaca 'sy' dan 'ei' dibaca 'ai' ('SYRAI-bn').",
         "speakText": "schreiben"
       },
       {
         "symbol": "verstehen",
         "reading": "/fɛɐ̯ˈʃteːən/",
         "meaning": "Mengerti / memahami",
-        "mnemonic": "Cocok dipakai untuk konteks hat verstanden dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Mengerti atau memahami ('Ich verstehe das!'). Huruf 'V' dibaca 'f'.",
         "speakText": "verstehen"
       },
       {
         "symbol": "wiederholen",
         "reading": "/viːdɐˈhoːlən/",
         "meaning": "Mengulangi",
-        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Kosakata inti level A1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Mengulangi lagi; 'ie' dibaca 'i' panjang. Bilang 'Bitte wiederholen Sie!' kalau belum jelas.",
         "speakText": "wiederholen"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-006",
-      "title": "Negasi nicht vs. kein: Menyangkal Kalimat & Benda",
-      "formula": "kein/keine + [Kata Benda tanpa artikel / ein] | nicht + [Verb / Adjektiv / der-die-das]",
+      "title": "Menyangkal Kalimat: nicht vs. kein",
+      "formula": "kein/keine + Kata Benda  |  nicht + Kata Kerja / Kata Sifat",
       "formulaReading": "Ich habe keine Zeit (/ˈkaɪ̯nə tsaɪ̯t/) • Das stimmt nicht (/nɪçt/)",
-      "explanation": "Memilih antara 'kein' untuk menyangkal kata benda tak tentu dan 'nicht' untuk kata kerja, sifat, atau benda spesifik.",
+      "explanation": "Pakai 'kein/keine' untuk mengganti 'tidak punya / bukan' di depan kata benda, dan pakai 'nicht' untuk menyangkal aksi atau sifat.",
       "examples": [
         {
           "jp": "Leider habe ich heute keine Zeit.",
@@ -1195,51 +1195,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich habe nicht Geld dabei.'; bentuk baku Jerman adalah 'Ich habe kein Geld dabei.' — 'Geld' adalah kata benda tanpa artikel tertentu, sehingga penyangkalannya wajib menggunakan 'kein'."
   },
   "de-a1-u7-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Verba Terpisah Aktivitas Harian",
-    "subtitle": "Kata kerja terpisah (trennbare Verben) paling sering dipakai dari bangun tidur hingga malam. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kata Kerja Modal Dasar: können, müssen, möchten, wollen sebelum latihan.",
+    "headline": "Kosakata: Aktivitas Harian dari Pagi ke Malam",
+    "subtitle": "Kenali kata kerja aktivitas sehari-hari seperti bangun tidur, mulai belajar, belanja, hingga pulang.",
     "items": [
       {
         "symbol": "aufstehen",
         "reading": "/ˈaʊ̯fʃteːən/",
         "meaning": "Bangun tidur",
-        "mnemonic": "Cocok dipakai untuk konteks ich stehe ... auf dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Bangun tidur. Saat dipakai dalam kalimat berita, awalan 'auf' pindah ke ujung: 'Ich stehe um 7 Uhr auf.'",
         "speakText": "aufstehen"
       },
       {
         "symbol": "anfangen",
         "reading": "/ˈanfaŋən/",
         "meaning": "Mulai / memulai",
-        "mnemonic": "Cocok dipakai untuk konteks es fängt ... an dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Mulai ('Der Kurs fängt um 9 Uhr an.'). Awalan 'an' selalu pindah ke akhir kalimat.",
         "speakText": "anfangen"
       },
       {
         "symbol": "aufhören",
         "reading": "/ˈaʊ̯fhøːʁən/",
         "meaning": "Berhenti / selesai",
-        "mnemonic": "Latih vokal 'ö': bibir bulat 'o', ucapkan 'e'. Kosakata inti level A1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Berhenti atau selesai; bulatkan bibir 'o' lalu ucapkan 'e' untuk 'ö'.",
         "speakText": "aufhören"
       },
       {
         "symbol": "einkaufen",
         "reading": "/ˈaɪ̯nkaʊ̯fn̩/",
         "meaning": "Berbelanja",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks ich kaufe ... ein dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Berbelanja kebutuhan harian; 'ei' dibaca 'ai' ('AIN-kau-fn').",
         "speakText": "einkaufen"
       },
       {
         "symbol": "abfahren",
         "reading": "/ˈapfaːʁən/",
         "meaning": "Berangkat (kendaraan)",
-        "mnemonic": "Cocok dipakai untuk konteks der Zug fährt ab dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Berangkat (khusus kendaraan seperti kereta atau bus). Lawannya adalah 'ankommen' (tiba).",
         "speakText": "abfahren"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-007",
-      "title": "Kata Kerja Modal Dasar: können, müssen, möchten, wollen",
-      "formula": "[Subjekt] + [Modal Verb di Posisi 2] + ... + [Infinitiv di Akhir Kalimat]",
+      "title": "Kata Kerja Bantu: können, müssen, möchten, wollen",
+      "formula": "[Subjek] + [kann / muss / möchte] + ... + [Kata Kerja Dasar di Akhir]",
       "formulaReading": "Ich muss morgen früh aufstehen (/ɪç mʊs ˈmɔʁɡn̩ fʁyː ˈaʊ̯fʃteːən/)",
-      "explanation": "Membentuk struktur kurung kalimat (Satzklammer) dengan kata kerja modal di posisi 2 dan kata kerja dasar di ujung kalimat.",
+      "explanation": "Saat memakai kata kerja bantu di posisi ke-2, kata kerja utamanya langsung ditaruh utuh di paling belakang kalimat.",
       "examples": [
         {
           "jp": "Können Sie das bitte noch einmal wiederholen?",
@@ -1256,51 +1256,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich kann sprechen ein bisschen Deutsch.'; bentuk baku Jerman adalah 'Ich kann ein bisschen Deutsch sprechen.' — Dengan kata kerja modal 'kann', kata kerja dasar 'sprechen' wajib pindah ke posisi paling akhir kalimat."
   },
   "de-a1-u7-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Kata Kerja Modal Dasar: können, müssen, möchten",
-    "subtitle": "Kata kerja terpisah (trennbare Verben) paling sering dipakai dari bangun tidur hingga malam. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kata Kerja Modal Dasar: können, müssen, möchten, wollen sebelum latihan.",
+    "headline": "Pola Kalimat: Kata Kerja Bantu (können, müssen, möchten)",
+    "subtitle": "Pelajari cara bilang 'bisa', 'harus', dan 'ingin' dengan meletakkan kata kerja utama di ujung kalimat.",
     "items": [
       {
         "symbol": "ankommen",
         "reading": "/ˈankɔmən/",
         "meaning": "Tiba / sampai",
-        "mnemonic": "Cocok dipakai untuk konteks wir kommen an dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Tiba atau sampai di tujuan ('Der Zug kommt pünktlich an.').",
         "speakText": "ankommen"
       },
       {
         "symbol": "umsteigen",
         "reading": "/ˈʊmʃtaɪ̯ɡn̩/",
         "meaning": "Transit / pindah kendaraan",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks transit kereta dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Pindah jalur atau transit kereta/bus; 'st' di tengah setelah 'um-' tetap dibaca 'syt' ('UM-sytai-gn').",
         "speakText": "umsteigen"
       },
       {
         "symbol": "anrufen",
         "reading": "/ˈanʁuːfn̩/",
         "meaning": "Menelepon",
-        "mnemonic": "Cocok dipakai untuk konteks + Akkusativ dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Menelepon seseorang ('Ich rufe dich morgen an.').",
         "speakText": "anrufen"
       },
       {
         "symbol": "einladen",
         "reading": "/ˈaɪ̯nlaːdn̩/",
         "meaning": "Mengundang",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks er lädt ... ein dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Mengundang teman atau mentraktir makan ('Ich lade dich ein!').",
         "speakText": "einladen"
       },
       {
         "symbol": "mitbringen",
         "reading": "/ˈmɪtbʁɪŋən/",
         "meaning": "Membawa serta",
-        "mnemonic": "Kosakata inti level A1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Membawa sesuatu ikut serta saat berkunjung ('Ich bringe Kuchen mit.').",
         "speakText": "mitbringen"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-007",
-      "title": "Kata Kerja Modal Dasar: können, müssen, möchten, wollen",
-      "formula": "[Subjekt] + [Modal Verb di Posisi 2] + ... + [Infinitiv di Akhir Kalimat]",
+      "title": "Kata Kerja Bantu: können, müssen, möchten, wollen",
+      "formula": "[Subjek] + [kann / muss / möchte] + ... + [Kata Kerja Dasar di Akhir]",
       "formulaReading": "Ich muss morgen früh aufstehen (/ɪç mʊs ˈmɔʁɡn̩ fʁyː ˈaʊ̯fʃteːən/)",
-      "explanation": "Membentuk struktur kurung kalimat (Satzklammer) dengan kata kerja modal di posisi 2 dan kata kerja dasar di ujung kalimat.",
+      "explanation": "Saat memakai kata kerja bantu di posisi ke-2, kata kerja utamanya langsung ditaruh utuh di paling belakang kalimat.",
       "examples": [
         {
           "jp": "Können Sie das bitte noch einmal wiederholen?",
@@ -1317,51 +1317,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich kann sprechen ein bisschen Deutsch.'; bentuk baku Jerman adalah 'Ich kann ein bisschen Deutsch sprechen.' — Dengan kata kerja modal 'kann', kata kerja dasar 'sprechen' wajib pindah ke posisi paling akhir kalimat."
   },
   "de-a1-u7-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe A1: Verba Terpisah Aktivitas Harian",
-    "subtitle": "Kata kerja terpisah (trennbare Verben) paling sering dipakai dari bangun tidur hingga malam. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kata Kerja Modal Dasar: können, müssen, möchten, wollen sebelum latihan.",
+    "headline": "Latihan Dengar & Ucap: Rencana & Kegiatan Harian",
+    "subtitle": "Latih dialog sehari-hari saat mengajak teman, menelepon, atau mengatur jadwal.",
     "items": [
       {
         "symbol": "mitkommen",
         "reading": "/ˈmɪtkɔmən/",
         "meaning": "Ikut bersama",
-        "mnemonic": "Cocok dipakai untuk konteks ikut pergi dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Ikut pergi bersama seseorang ('Kommst du mit?' = Kamu mau ikut?).",
         "speakText": "mitkommen"
       },
       {
         "symbol": "aufräumen",
         "reading": "/ˈaʊ̯fʁɔɪ̯mən/",
         "meaning": "Membereskan / merapikan",
-        "mnemonic": "Gabungan 'eu/äu' dibaca 'oi'. Kosakata inti level A1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Membereskan atau merapikan kamar/meja; ingat 'äu' dibaca 'oi' ('AUF-roi-mn').",
         "speakText": "aufräumen"
       },
       {
         "symbol": "fernsehen",
         "reading": "/ˈfɛʁnzeːən/",
         "meaning": "Menonton TV",
-        "mnemonic": "Cocok dipakai untuk konteks er sieht fern dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Menonton TV ('fern' = jauh + 'sehen' = melihat). Saat dipakai: 'Ich sehe abends fern.'",
         "speakText": "fernsehen"
       },
       {
         "symbol": "ausfüllen",
         "reading": "/ˈaʊ̯sfʏlən/",
         "meaning": "Mengisi (formulir)",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Kosakata inti level A1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Mengisi formulir pendaftaran atau dokumen; latih bunyi 'ü' pendek.",
         "speakText": "ausfüllen"
       },
       {
         "symbol": "zurückkommen",
         "reading": "/tsuˈʁʏkkɔmən/",
         "meaning": "Kembali / pulang",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Kosakata inti level A1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Kembali atau pulang lagi; huruf 'Z' dibaca 'ts' dan 'ü' bibir bulat ('tsu-RYUEK-ko-mn').",
         "speakText": "zurückkommen"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-007",
-      "title": "Kata Kerja Modal Dasar: können, müssen, möchten, wollen",
-      "formula": "[Subjekt] + [Modal Verb di Posisi 2] + ... + [Infinitiv di Akhir Kalimat]",
+      "title": "Kata Kerja Bantu: können, müssen, möchten, wollen",
+      "formula": "[Subjek] + [kann / muss / möchte] + ... + [Kata Kerja Dasar di Akhir]",
       "formulaReading": "Ich muss morgen früh aufstehen (/ɪç mʊs ˈmɔʁɡn̩ fʁyː ˈaʊ̯fʃteːən/)",
-      "explanation": "Membentuk struktur kurung kalimat (Satzklammer) dengan kata kerja modal di posisi 2 dan kata kerja dasar di ujung kalimat.",
+      "explanation": "Saat memakai kata kerja bantu di posisi ke-2, kata kerja utamanya langsung ditaruh utuh di paling belakang kalimat.",
       "examples": [
         {
           "jp": "Können Sie das bitte noch einmal wiederholen?",
@@ -1378,51 +1378,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich kann sprechen ein bisschen Deutsch.'; bentuk baku Jerman adalah 'Ich kann ein bisschen Deutsch sprechen.' — Dengan kata kerja modal 'kann', kata kerja dasar 'sprechen' wajib pindah ke posisi paling akhir kalimat."
   },
   "de-a1-u8-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Ungkapan & Respons Alami",
-    "subtitle": "Frasa pendek siap pakai agar percakapan sehari-hari di Jerman mengalir lancar. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kata Kerja Terpisah (Trennbare Verben: anfangen, einkaufen) sebelum latihan.",
+    "headline": "Kosakata: Ungkapan & Respons Alami Harian",
+    "subtitle": "Kuasai frasa pendek siap pakai agar obrolanmu terdengar hangat, spontan, dan akrab.",
     "items": [
       {
         "symbol": "Kein Problem!",
         "reading": "/kaɪ̯n pʁoˈbleːm/",
         "meaning": "Tidak masalah!",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks respons santai dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Respons santai dan ramah saat seseorang berterima kasih atau minta maaf ('ei' dibaca 'ai').",
         "speakText": "Kein Problem!"
       },
       {
         "symbol": "Alles klar",
         "reading": "/ˈaləs klaːɐ̯/",
         "meaning": "Baik, paham / beres",
-        "mnemonic": "Cocok dipakai untuk konteks konfirmasi dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Sangat sering terdengar di Jerman! Artinya 'Oke, paham / beres semua.'",
         "speakText": "Alles klar"
       },
       {
         "symbol": "Genau!",
         "reading": "/ɡəˈnaʊ̯/",
         "meaning": "Tepat sekali!",
-        "mnemonic": "Cocok dipakai untuk konteks menyetujui dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Kata andalan penutur asli untuk menyetujui lawan bicara ('Betul sekali / persis!').",
         "speakText": "Genau!"
       },
       {
         "symbol": "Wie bitte?",
         "reading": "/viː ˈbɪtə/",
         "meaning": "Maaf, bisa diulangi?",
-        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Cocok dipakai untuk konteks kurang jelas dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Cara paling sopan meminta lawan bicara mengulang ucapannya jika kamu kurang dengar.",
         "speakText": "Wie bitte?"
       },
       {
         "symbol": "Langsamer, bitte",
         "reading": "/ˈlaŋzaːmɐ ˈbɪtə/",
         "meaning": "Tolong lebih pelan",
-        "mnemonic": "Cocok dipakai untuk konteks minta pelan dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Kalimat penyelamat pemula! Sebut ini kalau lawan bicara ngomong bahasa Jerman terlalu cepat.",
         "speakText": "Langsamer, bitte"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-008",
-      "title": "Kata Kerja Terpisah (Trennbare Verben: anfangen, einkaufen)",
-      "formula": "[Subjekt] + [Stamm Verb di Posisi 2] + ... + [Präfix di Akhir Kalimat]",
+      "title": "Kata Kerja Terpisah (anfangen, einkaufen, aufstehen)",
+      "formula": "[Subjek] + [Inti Kata Kerja di Posisi 2] + ... + [Awalan di Akhir]",
       "formulaReading": "Der Kurs fängt um neun Uhr an (/fɛŋt ... an/)",
-      "explanation": "Memisahkan awalan bertekanan (ab-, an-, auf-, aus-, ein-, mit-, vor-, zurück-) ke ujung akhir kalimat berita.",
+      "explanation": "Awalan seperti an-, auf-, ein-, mit-, zurück- pindah ke ujung kalimat berita (contoh: 'Ich kaufe heute ein.').",
       "examples": [
         {
           "jp": "Ich stehe jeden Morgen um sechs Uhr auf.",
@@ -1439,51 +1439,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Der Film anfängt um zwanzig Uhr.'; bentuk baku Jerman adalah 'Der Film fängt um zwanzig Uhr an.' — Awalan 'an-' pada 'anfangen' wajib dipisahkan ke akhir kalimat saat tidak ada kata kerja modal."
   },
   "de-a1-u8-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Kata Kerja Terpisah (Trennbare Verben: anfangen)",
-    "subtitle": "Frasa pendek siap pakai agar percakapan sehari-hari di Jerman mengalir lancar. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kata Kerja Terpisah (Trennbare Verben: anfangen, einkaufen) sebelum latihan.",
+    "headline": "Pola Kalimat: Kata Kerja yang Awalannya Pindah ke Akhir",
+    "subtitle": "Beberapa kata kerja Jerman (anfangen, einkaufen, aufstehen) memisahkan awalannya ke ujung kalimat.",
     "items": [
       {
         "symbol": "Ich weiß nicht",
         "reading": "/ɪç vaɪ̯s nɪçt/",
         "meaning": "Saya tidak tahu",
-        "mnemonic": "Huruf 'ß' selalu dibaca 's' tajam (bukan 'b'). Frasa praktis level A1 — hafalkan sebagai satu kesatuan agar langsung mengalir saat berbicara.",
+        "mnemonic": "Artinya 'Saya tidak tahu'; ingat 'W' = 'v', 'ei' = 'ai', dan 'ß' = 's' tajam ('ikh vais nikht').",
         "speakText": "Ich weiß nicht"
       },
       {
         "symbol": "Das stimmt",
         "reading": "/das ʃtɪmt/",
         "meaning": "Itu benar",
-        "mnemonic": "Cocok dipakai untuk konteks membenarkan dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Artinya 'Itu benar / memang begitu'; awalan 'st-' dibaca 'syt-' ('das sytimt').",
         "speakText": "Das stimmt"
       },
       {
         "symbol": "Tut mir leid",
         "reading": "/tuːt miːɐ̯ laɪ̯t/",
         "meaning": "Maafkan saya",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks minta maaf dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Ungkapan maaf yang hangat dan singkat; versi lengkapnya 'Es tut mir leid.'",
         "speakText": "Tut mir leid"
       },
       {
         "symbol": "Moment bitte",
         "reading": "/moˈmɛnt ˈbɪtə/",
         "meaning": "Sebentar ya",
-        "mnemonic": "Cocok dipakai untuk konteks menunggu dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Artinya 'Sebentar ya / tunggu sebentar' saat kamu butuh waktu mengecek sesuatu.",
         "speakText": "Moment bitte"
       },
       {
         "symbol": "Gute Idee!",
         "reading": "/ˈɡuːtə iˈdeː/",
         "meaning": "Ide bagus!",
-        "mnemonic": "Cocok dipakai untuk konteks antusias dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Cara santai memuji saran teman ('Ide bagus!').",
         "speakText": "Gute Idee!"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-008",
-      "title": "Kata Kerja Terpisah (Trennbare Verben: anfangen, einkaufen)",
-      "formula": "[Subjekt] + [Stamm Verb di Posisi 2] + ... + [Präfix di Akhir Kalimat]",
+      "title": "Kata Kerja Terpisah (anfangen, einkaufen, aufstehen)",
+      "formula": "[Subjek] + [Inti Kata Kerja di Posisi 2] + ... + [Awalan di Akhir]",
       "formulaReading": "Der Kurs fängt um neun Uhr an (/fɛŋt ... an/)",
-      "explanation": "Memisahkan awalan bertekanan (ab-, an-, auf-, aus-, ein-, mit-, vor-, zurück-) ke ujung akhir kalimat berita.",
+      "explanation": "Awalan seperti an-, auf-, ein-, mit-, zurück- pindah ke ujung kalimat berita (contoh: 'Ich kaufe heute ein.').",
       "examples": [
         {
           "jp": "Ich stehe jeden Morgen um sechs Uhr auf.",
@@ -1500,51 +1500,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Der Film anfängt um zwanzig Uhr.'; bentuk baku Jerman adalah 'Der Film fängt um zwanzig Uhr an.' — Awalan 'an-' pada 'anfangen' wajib dipisahkan ke akhir kalimat saat tidak ada kata kerja modal."
   },
   "de-a1-u8-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe A1: Ungkapan & Respons Alami",
-    "subtitle": "Frasa pendek siap pakai agar percakapan sehari-hari di Jerman mengalir lancar. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kata Kerja Terpisah (Trennbare Verben: anfangen, einkaufen) sebelum latihan.",
+    "headline": "Latihan Dengar & Ucap: Ucapan Ramah & Situasi Sosial",
+    "subtitle": "Latih ucapan sehari-hari seperti selamat makan, semoga sukses, dan selamat berakhir pekan.",
     "items": [
       {
         "symbol": "Bis bald!",
         "reading": "/bɪs balt/",
         "meaning": "Sampai jumpa segera!",
-        "mnemonic": "Cocok dipakai untuk konteks pamitan dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Pamitan akrab artinya 'Sampai ketemu lagi segera!'",
         "speakText": "Bis bald!"
       },
       {
         "symbol": "Schönes Wochenende!",
         "reading": "/ˈʃøːnəs ˈvɔxn̩ʔɛndə/",
         "meaning": "Selamat berakhir pekan!",
-        "mnemonic": "Latih vokal 'ö': bibir bulat 'o', ucapkan 'e'. Cocok dipakai untuk konteks Jumat sore dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Ucapan wajib setiap hari Jumat sore sebelum pulang kerja atau kuliah di Jerman.",
         "speakText": "Schönes Wochenende!"
       },
       {
         "symbol": "Guten Appetit!",
         "reading": "/ˈɡuːtn̩ apeˈtiːt/",
         "meaning": "Selamat makan!",
-        "mnemonic": "Cocok dipakai untuk konteks sebelum makan dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Selalu diucapkan sebelum mulai makan bersama di Jerman.",
         "speakText": "Guten Appetit!"
       },
       {
         "symbol": "Gesundheit!",
         "reading": "/ɡəˈzʊnthaɪ̯t/",
         "meaning": "Semoga sehat selalu! (saat bersin)",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Kosakata inti level A1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Diucapkan saat seseorang bersin — artinya mendoakan kesehatan ('Semoga sehat!').",
         "speakText": "Gesundheit!"
       },
       {
         "symbol": "Viel Erfolg!",
         "reading": "/fiːl ɛɐ̯ˈfɔlk/",
         "meaning": "Semoga sukses!",
-        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Cocok dipakai untuk konteks doa ujian/kerja dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Ucapan semangat sebelum ujian, wawancara, atau proyek baru ('V' dibaca 'f').",
         "speakText": "Viel Erfolg!"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-008",
-      "title": "Kata Kerja Terpisah (Trennbare Verben: anfangen, einkaufen)",
-      "formula": "[Subjekt] + [Stamm Verb di Posisi 2] + ... + [Präfix di Akhir Kalimat]",
+      "title": "Kata Kerja Terpisah (anfangen, einkaufen, aufstehen)",
+      "formula": "[Subjek] + [Inti Kata Kerja di Posisi 2] + ... + [Awalan di Akhir]",
       "formulaReading": "Der Kurs fängt um neun Uhr an (/fɛŋt ... an/)",
-      "explanation": "Memisahkan awalan bertekanan (ab-, an-, auf-, aus-, ein-, mit-, vor-, zurück-) ke ujung akhir kalimat berita.",
+      "explanation": "Awalan seperti an-, auf-, ein-, mit-, zurück- pindah ke ujung kalimat berita (contoh: 'Ich kaufe heute ein.').",
       "examples": [
         {
           "jp": "Ich stehe jeden Morgen um sechs Uhr auf.",
@@ -1561,51 +1561,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Der Film anfängt um zwanzig Uhr.'; bentuk baku Jerman adalah 'Der Film fängt um zwanzig Uhr an.' — Awalan 'an-' pada 'anfangen' wajib dipisahkan ke akhir kalimat saat tidak ada kata kerja modal."
   },
   "de-a1-u9-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Kata Kunci Instruksi Goethe",
-    "subtitle": "Istilah petunjuk soal Lesen, Hören, Schreiben, dan Sprechen pada ujian Start Deutsch 1. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Sapaan Formal Sie vs. Akrab du/ihr & Kalimat Perintah (Imperativ) sebelum latihan.",
+    "headline": "Kosakata: Memahami Petunjuk & Lembar Soal",
+    "subtitle": "Kenali kata-kata penting yang sering muncul di buku latihan, papan informasi, dan ujian A1.",
     "items": [
       {
         "symbol": "richtig",
         "reading": "/ˈʁɪçtɪç/",
         "meaning": "Benar",
-        "mnemonic": "Cocok dipakai untuk konteks pilihan benar/salah dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Artinya 'benar' — pasangan tetap dari 'falsch' (salah) di soal bacaan & audio.",
         "speakText": "richtig"
       },
       {
         "symbol": "falsch",
         "reading": "/falʃ/",
         "meaning": "Salah",
-        "mnemonic": "Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut. Cocok dipakai untuk konteks pilihan benar/salah dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Artinya 'salah'; akhiran 'sch' dibaca 'sy' lembut ('fals').",
         "speakText": "falsch"
       },
       {
         "symbol": "das Beispiel",
         "reading": "/das ˈbaɪ̯ʃpiːl/",
         "meaning": "Contoh",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Ingat diftong 'ei' selalu dibaca 'ai'.",
+        "mnemonic": "Contoh soal; ingat 'ei' = 'ai' dan 'ie' = 'i' panjang dalam satu kata ('BAI-sypil')!",
         "speakText": "das Beispiel"
       },
       {
         "symbol": "die Aufgabe",
         "reading": "/diː ˈaʊ̯fɡaːbə/",
         "meaning": "Tugas / soal",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Tugas atau butir soal dalam buku latihan maupun lembar ujian.",
         "speakText": "die Aufgabe"
       },
       {
         "symbol": "der Text",
         "reading": "/deːɐ̯ tɛkst/",
         "meaning": "Teks bacaan",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kosakata inti level A1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Teks bacaan; pengucapannya sama seperti bahasa Indonesia/Inggris.",
         "speakText": "der Text"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-009",
-      "title": "Sapaan Formal Sie vs. Akrab du/ihr & Kalimat Perintah (Imperativ)",
-      "formula": "Formal: [Verb + Sie!] • Akrab tunggal: [Stamm!] • Akrab jamak: [Verb-t!]",
+      "title": "Sapaan Sopan (Sie) vs. Akrab (du) & Kalimat Perintah",
+      "formula": "Sopan: [Kata Kerja + Sie!]  •  Akrab: [Komm! / Lies!]  •  Ramai: [Kommt!]",
       "formulaReading": "Nehmen Sie bitte Platz! (/ˈneːmən ziː ˈbɪtə plats/)",
-      "explanation": "Membedakan kesopanan formal (Sie) untuk rekan kerja/dosen vs akrab (du/ihr) serta menyusun instruksi sopan.",
+      "explanation": "Gunakan 'Sie' untuk dosen, atasan, atau orang yang baru dikenal; gunakan 'du' untuk teman sebaya atau keluarga.",
       "examples": [
         {
           "jp": "Bitte unterschreiben Sie hier unten.",
@@ -1622,51 +1622,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Kommen bitte Sie morgen um zehn Uhr!'; bentuk baku Jerman adalah 'Kommen Sie bitte morgen um zehn Uhr!' — Pada bentuk Imperativ formal, 'Sie' selalu langsung menempel tepat setelah kata kerja ('Kommen Sie')."
   },
   "de-a1-u9-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Sapaan Formal Sie vs. Akrab du/ihr & Kalimat Pe",
-    "subtitle": "Istilah petunjuk soal Lesen, Hören, Schreiben, dan Sprechen pada ujian Start Deutsch 1. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Sapaan Formal Sie vs. Akrab du/ihr & Kalimat Perintah (Imperativ) sebelum latihan.",
+    "headline": "Pola Kalimat: Sapaan Sopan (Sie) vs. Akrab (du) & Kalimat Perintah",
+    "subtitle": "Bedakan cara memberi instruksi sopan kepada orang baru dan santai kepada teman akrab.",
     "items": [
       {
         "symbol": "die Anzeige",
         "reading": "/diː ˈantsaɪ̯ɡə/",
         "meaning": "Iklan / pengumuman",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
+        "mnemonic": "Iklan singkat atau pengumuman di koran/papan informasi; 'Z' = 'ts' dan 'ei' = 'ai'.",
         "speakText": "die Anzeige"
       },
       {
         "symbol": "das Schild",
         "reading": "/das ʃɪlt/",
         "meaning": "Papan tanda / rambu",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut.",
+        "mnemonic": "Papan tanda atau rambu petunjuk di jalan, stasiun, maupun gedung ('sch' = 'sy').",
         "speakText": "das Schild"
       },
       {
         "symbol": "die Durchsage",
         "reading": "/diː ˈdʊʁçzaːɡə/",
         "meaning": "Pengumuman pengeras suara",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Pengumuman lewat pengeras suara, misalnya di stasiun kereta atau bandara.",
         "speakText": "die Durchsage"
       },
       {
         "symbol": "das Formular",
         "reading": "/das fɔʁmuˈlaːɐ̯/",
         "meaning": "Formulir",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Cocok dipakai untuk konteks isian data dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Formulir pendaftaran yang sering diisi saat ujian menulis A1 atau urusan kantor.",
         "speakText": "das Formular"
       },
       {
         "symbol": "die Unterschrift",
         "reading": "/diː ˈʊntɐʃʁɪft/",
         "meaning": "Tanda tangan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut.",
+        "mnemonic": "Tanda tangan resmi di bagian bawah formulir ('sch' dibaca 'sy').",
         "speakText": "die Unterschrift"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-009",
-      "title": "Sapaan Formal Sie vs. Akrab du/ihr & Kalimat Perintah (Imperativ)",
-      "formula": "Formal: [Verb + Sie!] • Akrab tunggal: [Stamm!] • Akrab jamak: [Verb-t!]",
+      "title": "Sapaan Sopan (Sie) vs. Akrab (du) & Kalimat Perintah",
+      "formula": "Sopan: [Kata Kerja + Sie!]  •  Akrab: [Komm! / Lies!]  •  Ramai: [Kommt!]",
       "formulaReading": "Nehmen Sie bitte Platz! (/ˈneːmən ziː ˈbɪtə plats/)",
-      "explanation": "Membedakan kesopanan formal (Sie) untuk rekan kerja/dosen vs akrab (du/ihr) serta menyusun instruksi sopan.",
+      "explanation": "Gunakan 'Sie' untuk dosen, atasan, atau orang yang baru dikenal; gunakan 'du' untuk teman sebaya atau keluarga.",
       "examples": [
         {
           "jp": "Bitte unterschreiben Sie hier unten.",
@@ -1683,51 +1683,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Kommen bitte Sie morgen um zehn Uhr!'; bentuk baku Jerman adalah 'Kommen Sie bitte morgen um zehn Uhr!' — Pada bentuk Imperativ formal, 'Sie' selalu langsung menempel tepat setelah kata kerja ('Kommen Sie')."
   },
   "de-a1-u9-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe A1: Kata Kunci Instruksi Goethe",
-    "subtitle": "Istilah petunjuk soal Lesen, Hören, Schreiben, dan Sprechen pada ujian Start Deutsch 1. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Sapaan Formal Sie vs. Akrab du/ihr & Kalimat Perintah (Imperativ) sebelum latihan.",
+    "headline": "Latihan Dengar & Ucap: Pengumuman & Instruksi",
+    "subtitle": "Latih cara mengeja huruf, mengikuti pengumuman, dan merespons instruksi lisan.",
     "items": [
       {
         "symbol": "buchstabieren",
         "reading": "/buːxʃtaˈbiːʁən/",
         "meaning": "Mengeja huruf per huruf",
-        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Cocok dipakai untuk konteks mengeja nama dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Mengeja nama huruf demi huruf; sering diminta di bagian berbicara ujian A1.",
         "speakText": "buchstabieren"
       },
       {
         "symbol": "ankreuzen",
         "reading": "/ˈankʁɔɪ̯tsn̩/",
         "meaning": "Menyilang jawaban",
-        "mnemonic": "Gabungan 'eu/äu' dibaca 'oi'. Cocok dipakai untuk konteks lembar jawaban dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Menyilang kotak jawaban yang benar di lembar soal ('eu' = 'oi', 'z' = 'ts').",
         "speakText": "ankreuzen"
       },
       {
         "symbol": "hören",
         "reading": "/ˈhøːʁən/",
         "meaning": "Mendengarkan",
-        "mnemonic": "Latih vokal 'ö': bibir bulat 'o', ucapkan 'e'. Cocok dipakai untuk konteks bagian Hören dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Mendengarkan (nama bagian ujian menyimak); bulatkan bibir 'o' lalu ucapkan 'e' untuk 'ö'.",
         "speakText": "hören"
       },
       {
         "symbol": "sprechen",
         "reading": "/ˈʃpʁɛçn̩/",
         "meaning": "Berbicara",
-        "mnemonic": "Cocok dipakai untuk konteks bagian Sprechen dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Berbicara (nama bagian ujian bicara); awalan 'sp-' dibaca 'syp-'.",
         "speakText": "sprechen"
       },
       {
         "symbol": "die Information",
         "reading": "/diː ɪnfɔʁmaˈtsi̯oːn/",
         "meaning": "Informasi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Informasi; perhatikan akhiran '-tion' dalam bahasa Jerman dibaca '-tsion'.",
         "speakText": "die Information"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-009",
-      "title": "Sapaan Formal Sie vs. Akrab du/ihr & Kalimat Perintah (Imperativ)",
-      "formula": "Formal: [Verb + Sie!] • Akrab tunggal: [Stamm!] • Akrab jamak: [Verb-t!]",
+      "title": "Sapaan Sopan (Sie) vs. Akrab (du) & Kalimat Perintah",
+      "formula": "Sopan: [Kata Kerja + Sie!]  •  Akrab: [Komm! / Lies!]  •  Ramai: [Kommt!]",
       "formulaReading": "Nehmen Sie bitte Platz! (/ˈneːmən ziː ˈbɪtə plats/)",
-      "explanation": "Membedakan kesopanan formal (Sie) untuk rekan kerja/dosen vs akrab (du/ihr) serta menyusun instruksi sopan.",
+      "explanation": "Gunakan 'Sie' untuk dosen, atasan, atau orang yang baru dikenal; gunakan 'du' untuk teman sebaya atau keluarga.",
       "examples": [
         {
           "jp": "Bitte unterschreiben Sie hier unten.",
@@ -1744,51 +1744,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Kommen bitte Sie morgen um zehn Uhr!'; bentuk baku Jerman adalah 'Kommen Sie bitte morgen um zehn Uhr!' — Pada bentuk Imperativ formal, 'Sie' selalu langsung menempel tepat setelah kata kerja ('Kommen Sie')."
   },
   "de-a1-u10-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Kota, Kereta DB & Arah Jalan",
-    "subtitle": "Kosakata navigasi stasiun kereta (Hauptbahnhof), U-Bahn, dan arah jalan di kota Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Waktu Lampau Percakapan: Perfekt (haben / sein + Partizip II) sebelum latihan.",
+    "headline": "Kosakata: Kota, Stasiun Kereta & Arah Jalan",
+    "subtitle": "Kenali kata benda penting saat naik kereta, mencari peron, dan menanyakan arah di kota Jerman.",
     "items": [
       {
         "symbol": "der Hauptbahnhof",
         "reading": "/deːɐ̯ ˈhaʊ̯ptbaːnˌhoːf/",
         "meaning": "Stasiun kereta utama",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Cocok dipakai untuk konteks singkat: Hbf dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Stasiun kereta utama di pusat kota; di papan jadwal kereta biasanya disingkat 'Hbf'.",
         "speakText": "der Hauptbahnhof"
       },
       {
         "symbol": "das Gleis",
         "reading": "/das ɡlaɪ̯s/",
         "meaning": "Peron / jalur rel",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Ingat diftong 'ei' selalu dibaca 'ai'.",
+        "mnemonic": "Peron atau jalur rel kereta; ingat 'ei' dibaca 'ai' ('glais').",
         "speakText": "das Gleis"
       },
       {
         "symbol": "die Fahrkarte",
         "reading": "/diː ˈfaːɐ̯kaʁtə/",
         "meaning": "Tiket transportasi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Tiket kereta, bus, atau trem; huruf 'h' setelah 'a' memanjangkan bunyi 'a'.",
         "speakText": "die Fahrkarte"
       },
       {
         "symbol": "die Haltestelle",
         "reading": "/diː ˈhaltəʃtɛlə/",
         "meaning": "Halte bus / trem",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Halte bus atau trem; gabungan 'halten' (berhenti) + 'Stelle' (tempat).",
         "speakText": "die Haltestelle"
       },
       {
         "symbol": "der Ausgang",
         "reading": "/deːɐ̯ ˈaʊ̯sɡaŋ/",
         "meaning": "Pintu keluar",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kosakata inti level A1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Pintu keluar di stasiun, bandara, atau gedung; lawannya 'der Eingang'.",
         "speakText": "der Ausgang"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-010",
-      "title": "Waktu Lampau Percakapan: Perfekt (haben / sein + Partizip II)",
-      "formula": "[Subjekt] + haben / sein (Posisi 2) + ... + [ge-...-t / ge-...-en di Akhir]",
+      "title": "Cerita Masa Lalu dalam Percakapan (haben / sein)",
+      "formula": "[Subjek] + [habe / bin di Posisi 2] + ... + [ge-...-t / ge-...-en di Akhir]",
       "formulaReading": "Ich habe gekocht • Ich bin nach Köln gefahren (/ɡəˈfaːʁən/)",
-      "explanation": "Menceritakan kejadian masa lalu dalam percakapan sehari-hari menggunakan haben (mayoritas) atau sein (perpindahan/perubahan).",
+      "explanation": "Mayoritas kata kerja memakai 'haben' untuk masa lalu, sedangkan kata kerja perpindahan tempat (gehen, fahren, fliegen) memakai 'sein'.",
       "examples": [
         {
           "jp": "Gestern habe ich eine E-Mail an den Professor geschickt.",
@@ -1802,54 +1802,54 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Ich habe gestern nach Berlin gefahren.'; bentuk baku Jerman adalah 'Ich bin gestern nach Berlin gefahren.' — 'fahren' menyatakan perpindahan dari A ke B, sehingga kata bantu Perfekt-nya wajib 'sein' ('bin gefahren')."
+    "contrastiveTip": "Hindari 'Ich habe gestern nach Berlin gefahren.'; bentuk baku Jerman adalah 'Ich bin gestern nach Berlin gefahren.' — 'fahren' menyatakan perpindahan dari A ke B, sehingga kata bantu masa lalunya wajib 'sein' ('bin gefahren')."
   },
   "de-a1-u10-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Waktu Lampau Percakapan: Perfekt (haben / sein)",
-    "subtitle": "Kosakata navigasi stasiun kereta (Hauptbahnhof), U-Bahn, dan arah jalan di kota Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Waktu Lampau Percakapan: Perfekt (haben / sein + Partizip II) sebelum latihan.",
+    "headline": "Pola Kalimat: Bercerita Masa Lalu (haben / sein + ge-...)",
+    "subtitle": "Pelajari cara menceritakan kegiatan kemarin yang paling sering dipakai dalam percakapan sehari-hari.",
     "items": [
       {
         "symbol": "der Eingang",
         "reading": "/deːɐ̯ ˈaɪ̯nɡaŋ/",
         "meaning": "Pintu masuk",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Ingat diftong 'ei' selalu dibaca 'ai'.",
+        "mnemonic": "Pintu masuk; ingat 'ei' dibaca 'ai' ('AIN-gang').",
         "speakText": "der Eingang"
       },
       {
         "symbol": "links",
         "reading": "/lɪŋks/",
         "meaning": "Kiri",
-        "mnemonic": "Cocok dipakai untuk konteks arah kiri dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Arah kiri — cukup bilang 'Nach links' (belok kiri) atau 'Links' (di sebelah kiri).",
         "speakText": "links"
       },
       {
         "symbol": "rechts",
         "reading": "/ʁɛçts/",
         "meaning": "Kanan",
-        "mnemonic": "Cocok dipakai untuk konteks arah kanan dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Arah kanan — 'Nach rechts' (belok kanan). Bunyi 'ch' setelah 'e' diucapkan halus.",
         "speakText": "rechts"
       },
       {
         "symbol": "geradeaus",
         "reading": "/ɡəˈʁaːdəʔaʊ̯s/",
         "meaning": "Lurus terus",
-        "mnemonic": "Cocok dipakai untuk konteks arah lurus dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Lurus terus ke depan saat memberi atau mengikuti petunjuk arah jalan.",
         "speakText": "geradeaus"
       },
       {
         "symbol": "die Straße",
         "reading": "/diː ˈʃtʁaːsə/",
         "meaning": "Jalan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Huruf 'ß' selalu dibaca 's' tajam (bukan 'b').",
+        "mnemonic": "Jalan; 'st-' dibaca 'syt-' dan 'ß' dibaca 's' tajam ('SYTRA-se').",
         "speakText": "die Straße"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-010",
-      "title": "Waktu Lampau Percakapan: Perfekt (haben / sein + Partizip II)",
-      "formula": "[Subjekt] + haben / sein (Posisi 2) + ... + [ge-...-t / ge-...-en di Akhir]",
+      "title": "Cerita Masa Lalu dalam Percakapan (haben / sein)",
+      "formula": "[Subjek] + [habe / bin di Posisi 2] + ... + [ge-...-t / ge-...-en di Akhir]",
       "formulaReading": "Ich habe gekocht • Ich bin nach Köln gefahren (/ɡəˈfaːʁən/)",
-      "explanation": "Menceritakan kejadian masa lalu dalam percakapan sehari-hari menggunakan haben (mayoritas) atau sein (perpindahan/perubahan).",
+      "explanation": "Mayoritas kata kerja memakai 'haben' untuk masa lalu, sedangkan kata kerja perpindahan tempat (gehen, fahren, fliegen) memakai 'sein'.",
       "examples": [
         {
           "jp": "Gestern habe ich eine E-Mail an den Professor geschickt.",
@@ -1863,54 +1863,54 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Ich habe gestern nach Berlin gefahren.'; bentuk baku Jerman adalah 'Ich bin gestern nach Berlin gefahren.' — 'fahren' menyatakan perpindahan dari A ke B, sehingga kata bantu Perfekt-nya wajib 'sein' ('bin gefahren')."
+    "contrastiveTip": "Hindari 'Ich habe gestern nach Berlin gefahren.'; bentuk baku Jerman adalah 'Ich bin gestern nach Berlin gefahren.' — 'fahren' menyatakan perpindahan dari A ke B, sehingga kata bantu masa lalunya wajib 'sein' ('bin gefahren')."
   },
   "de-a1-u10-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe A1: Kota, Kereta DB & Arah Jalan",
-    "subtitle": "Kosakata navigasi stasiun kereta (Hauptbahnhof), U-Bahn, dan arah jalan di kota Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Waktu Lampau Percakapan: Perfekt (haben / sein + Partizip II) sebelum latihan.",
+    "headline": "Latihan Dengar & Ucap: Navigasi & Perjalanan",
+    "subtitle": "Latih dialog menanyakan arah kiri/kanan, mengecek keterlambatan, dan lokasi dekat/jauh.",
     "items": [
       {
         "symbol": "die Ampel",
         "reading": "/diː ˈampl̩/",
         "meaning": "Lampu lalu lintas",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Lampu lalu lintas di persimpangan jalan ('Bei der Ampel links' = di lampu merah belok kiri).",
         "speakText": "die Ampel"
       },
       {
         "symbol": "die Verspätung",
         "reading": "/diː fɛɐ̯ˈʃpɛːtʊŋ/",
         "meaning": "Keterlambatan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'.",
+        "mnemonic": "Keterlambatan kereta atau bus — kata yang sangat berguna saat naik kereta di Jerman!",
         "speakText": "die Verspätung"
       },
       {
         "symbol": "der Flughafen",
         "reading": "/deːɐ̯ ˈfluːkhaːfn̩/",
         "meaning": "Bandara",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kosakata inti level A1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Gabungan 'Flug' (terbang) + 'Hafen' (pelabuhan) = bandara.",
         "speakText": "der Flughafen"
       },
       {
         "symbol": "in der Nähe",
         "reading": "/ɪn deːɐ̯ ˈnɛːə/",
         "meaning": "Di dekat sini",
-        "mnemonic": "Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'. Cocok dipakai untuk konteks lokasi dekat dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Artinya 'di dekat sini'; huruf 'ä' dibaca 'e' terbuka dan 'h' memanjangkan bunyi.",
         "speakText": "in der Nähe"
       },
       {
         "symbol": "weit weg",
         "reading": "/vaɪ̯t vɛk/",
         "meaning": "Jauh dari sini",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks lokasi jauh dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Artinya 'jauh dari sini'; dua kali huruf 'W' yang dibaca 'v' ('vait vek').",
         "speakText": "weit weg"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A1-010",
-      "title": "Waktu Lampau Percakapan: Perfekt (haben / sein + Partizip II)",
-      "formula": "[Subjekt] + haben / sein (Posisi 2) + ... + [ge-...-t / ge-...-en di Akhir]",
+      "title": "Cerita Masa Lalu dalam Percakapan (haben / sein)",
+      "formula": "[Subjek] + [habe / bin di Posisi 2] + ... + [ge-...-t / ge-...-en di Akhir]",
       "formulaReading": "Ich habe gekocht • Ich bin nach Köln gefahren (/ɡəˈfaːʁən/)",
-      "explanation": "Menceritakan kejadian masa lalu dalam percakapan sehari-hari menggunakan haben (mayoritas) atau sein (perpindahan/perubahan).",
+      "explanation": "Mayoritas kata kerja memakai 'haben' untuk masa lalu, sedangkan kata kerja perpindahan tempat (gehen, fahren, fliegen) memakai 'sein'.",
       "examples": [
         {
           "jp": "Gestern habe ich eine E-Mail an den Professor geschickt.",
@@ -1924,7 +1924,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Ich habe gestern nach Berlin gefahren.'; bentuk baku Jerman adalah 'Ich bin gestern nach Berlin gefahren.' — 'fahren' menyatakan perpindahan dari A ke B, sehingga kata bantu Perfekt-nya wajib 'sein' ('bin gefahren')."
+    "contrastiveTip": "Hindari 'Ich habe gestern nach Berlin gefahren.'; bentuk baku Jerman adalah 'Ich bin gestern nach Berlin gefahren.' — 'fahren' menyatakan perpindahan dari A ke B, sehingga kata bantu masa lalunya wajib 'sein' ('bin gefahren')."
   },
   "de-a2-u1-kosakata": {
     "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Sewa Apartemen, WG & Anmeldung",
@@ -1934,14 +1934,14 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Wohnung",
         "reading": "/diː ˈvoːnʊŋ/",
         "meaning": "Apartemen / hunian",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Wohnung"
       },
       {
         "symbol": "die WG",
         "reading": "/diː veːˈɡeː/",
         "meaning": "Apartemen berbagi (kos bersama)",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die WG"
       },
       {
@@ -1962,7 +1962,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Nebenkosten",
         "reading": "/diː ˈneːbn̩kɔstn̩/",
         "meaning": "Biaya utilitas bulanan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Nebenkosten"
       }
     ],
@@ -1995,7 +1995,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Kaution",
         "reading": "/diː kaʊ̯ˈtsi̯oːn/",
         "meaning": "Uang deposit jaminan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Kaution"
       },
       {
@@ -2016,7 +2016,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Anmeldung",
         "reading": "/diː ˈanmɛldʊŋ/",
         "meaning": "Pendaftaran alamat domisili",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Anmeldung"
       },
       {
@@ -2124,7 +2124,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Apotheke",
         "reading": "/diː apoˈteːkə/",
         "meaning": "Apotek",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Apotheke"
       },
       {
@@ -2138,7 +2138,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Krankenkasse",
         "reading": "/diː ˈkʁaŋkn̩ˌkasə/",
         "meaning": "Asuransi kesehatan wajib",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Krankenkasse"
       },
       {
@@ -2239,14 +2239,14 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Tablette",
         "reading": "/diː taˈblɛtə/",
         "meaning": "Tablet obat",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Tablette"
       },
       {
         "symbol": "die Versichertenkarte",
         "reading": "/diː fɛɐ̯ˈzɪçɐtn̩ˌkaʁtə/",
         "meaning": "Kartu asuransi kesehatan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Versichertenkarte"
       },
       {
@@ -2328,7 +2328,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Unterkunft",
         "reading": "/diː ˈʊntɐkʊnft/",
         "meaning": "Penginapan / akomodasi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Unterkunft"
       }
     ],
@@ -2361,7 +2361,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Jugendherberge",
         "reading": "/diː ˈjuːɡn̩thɛʁˌbɛʁɡə/",
         "meaning": "Hostel / penginapan pemuda",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Jugendherberge"
       },
       {
@@ -2497,7 +2497,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Besprechung",
         "reading": "/diː bəˈʃpʁɛçʊŋ/",
         "meaning": "Rapat / diskusi kerja",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Besprechung"
       },
       {
@@ -2511,7 +2511,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Frist",
         "reading": "/diː fʁɪst/",
         "meaning": "Tenggat waktu (deadline)",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Frist"
       }
     ],
@@ -2544,7 +2544,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Vertretung",
         "reading": "/diː fɛɐ̯ˈtʁeːtʊŋ/",
         "meaning": "Pengganti sementara",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Vertretung"
       },
       {
@@ -2666,7 +2666,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Bewerbung",
         "reading": "/diː bəˈvɛʁbʊŋ/",
         "meaning": "Lamaran kerja",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Bewerbung"
       },
       {
@@ -2734,14 +2734,14 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Berufserfahrung",
         "reading": "/diː bəˈʁuːfsʔɛɐ̯ˌfaːʁʊŋ/",
         "meaning": "Pengalaman kerja",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Berufserfahrung"
       },
       {
         "symbol": "die Kenntnisse",
         "reading": "/diː ˈkɛntnɪsə/",
         "meaning": "Pengetahuan / keahlian",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Kenntnisse"
       },
       {
@@ -2849,7 +2849,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Immatrikulation",
         "reading": "/diː ɪmatʁikulaˈtsi̯oːn/",
         "meaning": "Registrasi resmi mahasiswa",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Immatrikulation"
       },
       {
@@ -2863,7 +2863,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Vorlesung",
         "reading": "/diː ˈfoːɐ̯leːzʊŋ/",
         "meaning": "Kuliah tatap muka",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Vorlesung"
       },
       {
@@ -2910,14 +2910,14 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Mensa",
         "reading": "/diː ˈmɛnza/",
         "meaning": "Kantin mahasiswa",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Mensa"
       },
       {
         "symbol": "die Bibliothek",
         "reading": "/diː biblioˈteːk/",
         "meaning": "Perpustakaan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Bibliothek"
       },
       {
@@ -2938,7 +2938,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Klausur",
         "reading": "/diː klaʊ̯ˈzuːɐ̯/",
         "meaning": "Ujian tertulis mata kuliah",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Klausur"
       }
     ],
@@ -2978,7 +2978,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Sprechstunde",
         "reading": "/diː ˈʃpʁɛçʃtʊndə/",
         "meaning": "Jam konsultasi dosen",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Sprechstunde"
       },
       {
@@ -3426,7 +3426,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Veranstaltung",
         "reading": "/diː fɛɐ̯ˈanʃtaltʊŋ/",
         "meaning": "Acara / kegiatan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Veranstaltung"
       }
     ],
@@ -3466,7 +3466,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Anmeldung",
         "reading": "/diː ˈanmɛldʊŋ/",
         "meaning": "Pendaftaran",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Anmeldung"
       },
       {
@@ -3480,7 +3480,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Erfahrung",
         "reading": "/diː ɛɐ̯ˈfaːʁʊŋ/",
         "meaning": "Pengalaman",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Erfahrung"
       },
       {
@@ -3846,14 +3846,14 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Versicherung",
         "reading": "/diː fɛɐ̯ˈzɪçəʁʊŋ/",
         "meaning": "Asuransi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Versicherung"
       },
       {
         "symbol": "die Haftpflicht",
         "reading": "/diː ˈhaftpflɪçt/",
         "meaning": "Asuransi tanggung jawab pihak ketiga",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Haftpflicht"
       }
     ],
@@ -4015,7 +4015,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Umwelt",
         "reading": "/diː ˈʊmvɛlt/",
         "meaning": "Lingkungan hidup",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Umwelt"
       },
       {
@@ -4137,7 +4137,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Tagesordnung",
         "reading": "/diː ˈtaːɡəsʔɔʁdnʊŋ/",
         "meaning": "Agenda rapat",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Tagesordnung"
       },
       {
@@ -4151,14 +4151,14 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Aufgabe",
         "reading": "/diː ˈaʊ̯fɡaːbə/",
         "meaning": "Tugas / tanggung jawab",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Aufgabe"
       },
       {
         "symbol": "die Verantwortung",
         "reading": "/diː fɛɐ̯ˈantvɔʁtʊŋ/",
         "meaning": "Tanggung jawab",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Verantwortung"
       }
     ],
@@ -4313,7 +4313,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Qualifikation",
         "reading": "/diː kvalifikaˈtsi̯oːn/",
         "meaning": "Kualifikasi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Qualifikation"
       },
       {
@@ -4381,7 +4381,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Gehaltsvorstellung",
         "reading": "/diː ɡəˈhaltsˌfoːɐ̯ʃtɛlʊŋ/",
         "meaning": "Ekspektasi gaji",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Gehaltsvorstellung"
       },
       {
@@ -4435,7 +4435,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Herausforderung",
         "reading": "/diː hɛˈʁaʊ̯sfɔʁdəʁʊŋ/",
         "meaning": "Tantangan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Herausforderung"
       },
       {
@@ -4496,14 +4496,14 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Grafik",
         "reading": "/diː ˈɡʁaːfɪk/",
         "meaning": "Grafik / diagram",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Grafik"
       },
       {
         "symbol": "die Statistik",
         "reading": "/diː ʃtaˈtɪstɪk/",
         "meaning": "Statistik",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Statistik"
       },
       {
@@ -4564,7 +4564,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Entwicklung",
         "reading": "/diː ɛntˈvɪklʊŋ/",
         "meaning": "Perkembangan / tren",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Entwicklung"
       },
       {
@@ -4578,7 +4578,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Zusammenfassung",
         "reading": "/diː tsuˈzamənˌfasʊŋ/",
         "meaning": "Ringkasan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Zusammenfassung"
       },
       {
@@ -5249,7 +5249,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Sendung",
         "reading": "/diː ˈzɛndʊŋ/",
         "meaning": "Acara siaran radio/TV",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Sendung"
       },
       {
@@ -5296,7 +5296,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Umfrage",
         "reading": "/diː ˈʊmfʁaːɡə/",
         "meaning": "Survei / jajak pendapat",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Umfrage"
       },
       {
@@ -5310,14 +5310,14 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Bedingung",
         "reading": "/diː bəˈdɪŋʊŋ/",
         "meaning": "Persyaratan / kondisi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Bedingung"
       },
       {
         "symbol": "die Ausnahme",
         "reading": "/diː ˈaʊ̯snaːmə/",
         "meaning": "Pengecualian",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Ausnahme"
       }
     ],
@@ -5357,14 +5357,14 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "symbol": "die Ursache",
         "reading": "/diː ˈuːɐ̯zaxə/",
         "meaning": "Penyebab",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Ursache"
       },
       {
         "symbol": "die Folge",
         "reading": "/diː ˈfɔlɡə/",
         "meaning": "Akibat / konsekuensi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
         "speakText": "die Folge"
       },
       {
