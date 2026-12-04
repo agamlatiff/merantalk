@@ -18,7 +18,14 @@ import {
 import type { LessonCompletionNavigationState } from '@/features/exercise/types/exercise'
 import { audioEngine } from '@/shared/utils/audio'
 import { triggerHaptic } from '@/shared/utils/haptics'
-import { useActiveSpeechLocale } from '@/features/exercise/hooks/useActiveSpeechLocale'
+import {
+  useActiveLanguageCode,
+  useActiveSpeechLocale,
+} from '@/features/exercise/hooks/useActiveSpeechLocale'
+import {
+  getDefaultBeginnerLevel,
+  supportsKanaBoard,
+} from '@/shared/constants/languageCatalog'
 
 /**
  * Headless hook powering the lesson completion summary view (/learn/:id/complete).
@@ -39,6 +46,7 @@ export const useLessonCompletePage = () => {
     [guestLessons]
   )
   const speechLocale = useActiveSpeechLocale()
+  const activeLanguageCode = useActiveLanguageCode()
   const fanfarePlayedRef = useRef(false)
 
   const rawState = (location.state ?? null) as LessonCompletionNavigationState | null
@@ -150,17 +158,25 @@ export const useLessonCompletePage = () => {
     triggerHaptic('tap')
     audioEngine.playPop()
     const combined = `${lesson?.slug ?? ''} ${lesson?.title ?? ''}`.toLowerCase()
-    const levelMatch = combined.match(/\b(n[1-5])\b/i)
-    const targetLevel = levelMatch ? levelMatch[1].toUpperCase() : 'N5'
-    const category = combined.includes('katakana')
-      ? 'katakana'
-      : combined.includes('kanji')
-        ? 'kanji'
-        : combined.includes('hiragana') || combined.includes('vokal')
-          ? 'hiragana'
-          : 'vocab'
+    const cefrMatch = combined.match(/\b(a1|a2|b1|b2|c1|c2)\b/i)
+    const jlptMatch = combined.match(/\b(n[1-5])\b/i)
+    const isJaTrack = supportsKanaBoard(activeLanguageCode) || Boolean(jlptMatch)
+    const targetLevel = cefrMatch
+      ? cefrMatch[1].toUpperCase()
+      : jlptMatch
+        ? jlptMatch[1].toUpperCase()
+        : getDefaultBeginnerLevel(activeLanguageCode)
+    const category = !isJaTrack
+      ? 'daily'
+      : combined.includes('katakana')
+        ? 'katakana'
+        : combined.includes('kanji')
+          ? 'kanji'
+          : combined.includes('hiragana') || combined.includes('vokal')
+            ? 'hiragana'
+            : 'vocab'
     navigate(`/flashcards?level=${targetLevel}&category=${category}`)
-  }, [lesson?.slug, lesson?.title, navigate])
+  }, [activeLanguageCode, lesson?.slug, lesson?.title, navigate])
 
   return {
     isLoading: !isConfirmedCompleted,

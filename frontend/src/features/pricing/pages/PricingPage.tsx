@@ -52,7 +52,7 @@ const PRO_BILLING_OPTIONS: ProBillingOption[] = [
     originalPrice: 'Rp 85.000',
     perMonthNote: 'per bulan',
     summary:
-      'Cocok untuk mulai fokus persiapan JLPT N2–N1 atau CEFR B2–C2 (TOEFL iBT) dan bebas lompat unit tanpa komitmen panjang.',
+      'Cocok untuk mulai fokus persiapan JLPT N2–N1 atau CEFR B2–C2 (TOEFL iBT & Goethe) dan bebas lompat unit tanpa komitmen panjang.',
   },
   {
     id: 'semiannual',
@@ -62,7 +62,7 @@ const PRO_BILLING_OPTIONS: ProBillingOption[] = [
     originalPrice: 'Rp 510.000',
     perMonthNote: '~Rp 39.800 / bulan',
     summary:
-      'Ideal untuk 1 siklus persiapan ujian JLPT atau TOEFL iBT dari awal sampai siap tes.',
+      'Ideal untuk 1 siklus persiapan ujian JLPT, TOEFL iBT, atau Goethe dari awal sampai siap tes.',
   },
   {
     id: 'annual',
@@ -70,9 +70,9 @@ const PRO_BILLING_OPTIONS: ProBillingOption[] = [
     badge: 'Terhemat',
     priceDisplay: 'Rp 399.000',
     originalPrice: 'Rp 1.020.000',
-    perMonthNote: '~Rp 33.250 / bulan',
+    perMonthNote: '~Rp 33.250/bln',
     summary:
-      'Pilihan terbaik untuk menuntaskan Jepang N2–N1 & Inggris US B2–C2 sekaligus persiapan kerja atau beasiswa.',
+      'Pilihan terbaik untuk menuntaskan Jepang N2–N1, Inggris US & Jerman B2–C2 sekaligus persiapan kerja atau beasiswa.',
   },
 ]
 
@@ -104,7 +104,7 @@ const COMPARISON_ROWS: Array<{
     feature: 'Kartu Kosakata & Pengingat Ulang',
     guest: 'Deck dasar N5 & A1',
     free: 'Deck N5–N3 & A1–B1',
-    pro: 'Semua Deck N5–N1 & A1–C2 (termasuk TOEFL)',
+    pro: 'Semua Deck N5–N1 & A1–C2 (TOEFL & Goethe)',
   },
   {
     feature: 'Aksara Jepang & Pengucapan Audio',
@@ -339,8 +339,9 @@ export const PricingPage = () => {
           </h1>
 
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Satu akun untuk jalur <strong>Jepang (N5–N1)</strong> &amp;{' '}
-            <strong>Inggris US (A1–C2 / TOEFL iBT)</strong>. Mulai dari{' '}
+            Satu akun untuk jalur <strong>Jepang (N5–N1)</strong>,{' '}
+            <strong>Inggris US (A1–C2 / TOEFL iBT)</strong> &amp;{' '}
+            <strong>Jerman (A1–C2 / Goethe)</strong>. Mulai dari{' '}
             <strong>N5 / A1 tanpa login</strong>, lanjutkan <strong>N4–N3 &amp; A2–B1 gratis</strong>{' '}
             dengan akun, atau buka <strong>N2–N1, B2–C2 &amp; bebas lompat unit</strong> di Pro.
           </p>
@@ -397,7 +398,7 @@ export const PricingPage = () => {
               <div>
                 <h2 className="font-brand font-black text-xl text-slate-900">Tamu (Coba Dulu)</h2>
                 <p className="text-xs text-slate-500 mt-1">
-                  Langsung rasakan metode Merantalk dari nol di jalur Jepang atau Inggris US tanpa perlu daftar.
+                  Langsung rasakan metode Merantalk dari nol di jalur Jepang, Inggris US, atau Jerman tanpa perlu daftar.
                 </p>
               </div>
 
@@ -410,7 +411,7 @@ export const PricingPage = () => {
 
               <ul className="space-y-2.5 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-700 font-medium">
                 {[
-                  'Kurikulum pemula lengkap: Jepang N5 & Inggris US A1',
+                  'Kurikulum pemula lengkap: Jepang N5, Inggris US & Jerman A1',
                   'Panduan Grammar dasar N5 & A1 + latihan kalimat',
                   'Deck kartu kosakata dasar N5 & A1 dengan audio',
                   'Papan Aksara Hiragana & Katakana untuk jalur Jepang',
@@ -464,7 +465,7 @@ export const PricingPage = () => {
 
               <ul className="space-y-2.5 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-700 font-medium">
                 {[
-                  'Semua materi pemula Jepang N5 & Inggris US A1',
+                  'Semua materi pemula Jepang N5, Inggris US & Jerman A1',
                   'Buka penuh Kurikulum N4–N3 & A2–B1 dalam satu akun',
                   'Panduan Grammar menengah N4–N3 & A2–B1 + kuis',
                   'Deck kartu kosakata N4–N3 & A2–B1 dengan pengingat ulang',
@@ -544,10 +545,10 @@ export const PricingPage = () => {
 
               <ul className="space-y-2.5 pt-2 border-t border-white/20 text-xs sm:text-sm text-white/95 font-medium">
                 {[
-                  '1 langganan Pro untuk semua jalur aktif (Jepang & Inggris US)',
+                  '1 langganan Pro untuk semua jalur aktif (Jepang, Inggris US & Jerman)',
                   'Semua fitur Paket Gratis (N5–N3 & A1–B1)',
                   'Bebas lompat ke unit mana pun tanpa harus urut',
-                  'Buka penuh Kurikulum N2–N1 & B2–C2 (TOEFL iBT)',
+                  'Buka penuh Kurikulum N2–N1 & B2–C2 (TOEFL iBT & Goethe)',
                   'Panduan Grammar & kartu kosakata bisnis, akademik & ujian lanjutan',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2">

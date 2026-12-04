@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Unit tests for audit_curriculum.py (skills-curriculum)."""
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import audit_curriculum as ac  # noqa: E402
+
+
+class AuditCurriculumTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmp_dir = Path(self._tmp.name)
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def _run_sql(self, sql_map: dict[str, str], lang: str = "de", strict: bool = False) -> tuple[int, dict]:
+        up_files: list[str] = []
+        for fname, content in sql_map.items():
+            fpath = self.tmp_dir / fname
+            fpath.write_text(content, encoding="utf-8")
+            if fname.endswith(".up.sql"):
+                up_files.append(str(fpath))
+        out = self.tmp_dir / "report.json"
+        rc = ac.audit_sql(up_files, lang, strict, str(out))
+        return rc, json.loads(out.read_text(encoding="utf-8"))
+
+    def test_template_migration_passes_strict_zero_warnings(self) -> None:
+        up_sql = """
+BEGIN;
+INSERT INTO grammar_points ("id", "level_id", "code", "category", "title", "formula", "explanation", "order_index", "created_at", "examples", "formula_reading", "learning_guide") VALUES (
+  'd2000001-0000-4000-8000-000000009999',
+  'f8410743-c289-4c3c-8216-274c2812f63a',
+  'GP-DE-A2-001',
+  'sentence_pattern',
+  'Memberi Alasan Jelas dengan "weil"',
+  '..., weil [Subjek] ... [Verb]',
+  'Kata kerja pindah ke akhir setelah weil.',
+  1,
+  '2026-12-05T00:00:00+00:00',
+  '[{"jp":"Ich bleibe zu Hause, weil ich arbeite.","reading":"/vaɪ̯l/","id":"Saya di rumah."}]'::jsonb,
+  '..., weil ich arbeite.',
+  '{"analogy":"Magnet kata kerja.","steps":["Langkah 1"],"forms":[{"label":"Contoh","jp":"weil ich arbeite"}],"mistakes":[{"wrong":"weil ich arbeite heute","right":"weil ich heute arbeite","why":"Verb di akhir."}],"breakdowns":[{"tokens":[{"jp":"weil ich arbeite"}]}],"quiz":[{"question":"Q?","options":["weil","und"],"answer":0}]}'::jsonb
+);
+INSERT INTO units ("id", "level_id", "title", "description", "unit_type", "order_index", "created_at") VALUES (
+  'u-a2-1', 'f8410743-c289-4c3c-8216-274c2812f63a', 'Alasan & Rencana Kerja',
+  'Kosakata jadwal kerja 0–1.000 hari dan izin. Fokus menyusun alasan alami.', 'curriculum', 1, '2026-12-05T00:00:00+00:00'
+);
+INSERT INTO lessons ("id", "unit_id", "title", "xp_reward", "order_index", "created_at", "slug", "icon_name", "short_title") VALUES (
+  'l-a2-1', 'u-a2-1', 'Menjelaskan Alasan Tidak Hadir', 20, 1, '2026-12-05T00:00:00+00:00', 'de-a2-u1-kosakata', 'cards', 'Menjelaskan Alasan Tidak Hadir'
+);
+INSERT INTO exercises ("id", "lesson_id", "grammar_point_id", "skill_pillar", "exercise_type", "prompt", "content", "correct_answer", "acceptable_answers", "diagnostic_rubric", "explanation", "order_index", "created_at") VALUES
+  ('e-1', 'l-a2-1', 'd2000001-0000-4000-8000-000000009999', 'reading', 'fill_blank', 'Lengkapi [blank]:', '{"sentence_template":"Ich komme nicht, [blank] ich Fieber habe.","options":["weil","oder","aber","denn"]}'::jsonb, '{"selected":"weil"}'::jsonb, NULL, NULL, 'Ok.', 1, '2026-12-05T00:00:00+00:00'),
+  ('e-2', 'l-a2-1', 'd2000001-0000-4000-8000-000000009999', 'listening', 'listening_choice', 'Dengarkan:', '{"audio_text":"weil der Zug Verspätung hat","options":[{"id":"opt_1","text":"A"},{"id":"opt_2","text":"B"}]}'::jsonb, '{"selected_id":"opt_1"}'::jsonb, NULL, NULL, 'Ok.', 2, '2026-12-05T00:00:00+00:00'),
+  ('e-3', 'l-a2-1', 'd2000001-0000-4000-8000-000000009999', 'writing', 'sentence_builder', 'Susun:', '{"romaji":"Hochdeutsch A2","tokens":["ich","weil","arbeite."]}'::jsonb, '["weil","ich","arbeite."]'::jsonb, NULL, NULL, 'Ok.', 3, '2026-12-05T00:00:00+00:00'),
+  ('e-4', 'l-a2-1', 'd2000001-0000-4000-8000-000000009999', 'speaking', 'speaking_repeat', 'Ucapkan:', '{"romaji":"Hochdeutsch A2","display_text":"weil ich heute arbeite."}'::jsonb, '{"expected_transcript":"weil ich heute arbeite."}'::jsonb, NULL, NULL, 'Ok.', 4, '2026-12-05T00:00:00+00:00');
+INSERT INTO flashcard_decks ("id", "language_code", "title", "description", "category", "icon_name", "accent_color", "jlpt_level", "sort_order", "created_at", "slug") VALUES (
+  'd-1', 'de', 'Kerja A2', 'Kosakata kerja.', 'academic_goethe', 'briefcase', 'sky', 'A2', 1, '2026-12-05T00:00:00+00:00', 'de-a2-work'
+);
+INSERT INTO flashcard_cards ("id", "deck_id", "front_text", "reading", "back_meaning", "part_of_speech", "sort_order", "created_at") VALUES (
+  'c-1', 'd-1', 'die Verspätung', '/diː fɛɐ̯ˈʃpɛːtʊŋ/', 'Keterlambatan', 'Kata Benda', 1, '2026-12-05T00:00:00+00:00'
+);
+COMMIT;
+"""
+        down_sql = "BEGIN;\nDELETE FROM units WHERE id = 'u-a2-1';\nCOMMIT;\n"
+        rc, rep = self._run_sql({"0001_test.up.sql": up_sql, "0001_test.down.sql": down_sql}, lang="de", strict=True)
+        self.assertEqual(rc, 0)
+        self.assertEqual(rep["error_count"], 0)
+        self.assertEqual(rep["warning_count"], 0)
+
+    def test_cross_track_flashcard_and_fk_delete_and_empty_down(self) -> None:
+        up_sql = """
+BEGIN;
+INSERT INTO lessons ("id", "unit_id", "title", "xp_reward", "order_index", "created_at", "slug", "icon_name", "short_title") VALUES
+  ('l-1', 'u-1', 'Judul Sama', 10, 1, '2026-12-05T00:00:00+00:00', 'de-a1-u1-a', 'cards', 'Judul Sama');
+INSERT INTO exercises ("id", "lesson_id", "grammar_point_id", "skill_pillar", "exercise_type", "prompt", "content", "correct_answer", "acceptable_answers", "diagnostic_rubric", "explanation", "order_index", "created_at") VALUES
+  ('ex-del', 'l-1', NULL, 'writing', 'sentence_builder', 'Broken', '{"tokens":["a"]}'::jsonb, '["missing"]'::jsonb, NULL, NULL, 'x', 1, '2026-12-05T00:00:00+00:00');
+DELETE FROM exercises WHERE lesson_id = 'l-1';
+INSERT INTO flashcard_decks ("id", "language_code", "title", "description", "category", "icon_name", "accent_color", "jlpt_level", "sort_order", "created_at", "slug") VALUES
+  ('d-bad', 'de', 'Salah Kategori', 'Desc', 'academic_toefl', 'book', 'blue', 'A1', 1, '2026-12-05T00:00:00+00:00', 'de-bad');
+COMMIT;
+"""
+        rc, rep = self._run_sql({"0002_del.up.sql": up_sql, "0002_del.down.sql": "-- empty comment only\n"}, lang="de")
+        self.assertEqual(rc, 1)
+        err_rules = {e["rule"] for e in rep["errors"]}
+        warn_rules = {w["rule"] for w in rep["warnings"]}
+        self.assertIn("flashcard_cross_track_category", err_rules)
+        self.assertNotIn("sentence_builder_token_mismatch", err_rules)
+        self.assertIn("empty_down_migration", warn_rules)
+
+    def test_fill_blank_variants_and_unit_desc_budget(self) -> None:
+        up_sql = """
+BEGIN;
+INSERT INTO units ("id", "level_id", "title", "description", "unit_type", "order_index", "created_at") VALUES
+  ('u-long', 'd3829947-c82f-4cd2-a626-98b61e36d4ff', 'Salam Pertama', 'Kalimat satu. Kalimat dua! Kalimat tiga?', 'curriculum', 1, '2026-12-05T00:00:00+00:00'),
+  ('u-exam', 'd3829947-c82f-4cd2-a626-98b61e36d4ff', 'Ujian A1', 'Tes simulasi.', 'diagnostic_exam', 2, '2026-12-05T00:00:00+00:00');
+INSERT INTO lessons ("id", "unit_id", "title", "xp_reward", "order_index", "created_at", "slug", "icon_name", "short_title") VALUES
+  ('l-ja', 'u-long', 'Salam Harian', 10, 1, '2026-12-05T00:00:00+00:00', 'n5-u1-a', 'cards', 'Salam Harian'),
+  ('l-ex', 'u-exam', 'Simulasi', 20, 1, '2026-12-05T00:00:00+00:00', 'n5-exam', 'trophy', 'Simulasi');
+INSERT INTO exercises ("id", "lesson_id", "grammar_point_id", "skill_pillar", "exercise_type", "prompt", "content", "correct_answer", "acceptable_answers", "diagnostic_rubric", "explanation", "order_index", "created_at") VALUES
+  ('e-dict', 'l-ja', NULL, 'reading', 'fill_blank', 'Pilih:', '{"target_word":"日本人","options":[{"id":"にほんじん","text":"にほんじん (Nihonjin)"},{"id":"a","text":"a"}]}'::jsonb, '{"selected":"にほんじん"}'::jsonb, NULL, NULL, 'ok', 1, '2026-12-05T00:00:00+00:00'),
+  ('e-ex1', 'l-ex', NULL, 'reading', 'fill_blank', 'Soal 1:', '{"sentence_template":"A [blank]","options":["1","2"]}'::jsonb, '{"selected":"1"}'::jsonb, NULL, NULL, 'ok', 1, '2026-12-05T00:00:00+00:00');
+COMMIT;
+"""
+        rc, rep = self._run_sql({"0003_ja.up.sql": up_sql, "0003_ja.down.sql": "BEGIN;\nDELETE FROM units;\nCOMMIT;\n"}, lang="ja")
+        self.assertEqual(rc, 0)
+        warn_rules = {w["rule"] for w in rep["warnings"]}
+        self.assertIn("unit_description_exceeds_budget", warn_rules)
+        self.assertIn("diagnostic_exam_exercise_count", warn_rules)
+
+    def test_ui_copy_catches_lesson_complete_and_quests_leaks(self) -> None:
+        fe = self.tmp_dir / "frontend_src"
+        (fe / "features" / "exercise" / "hooks").mkdir(parents=True)
+        (fe / "features" / "gamification" / "hooks").mkdir(parents=True)
+        (fe / "features" / "exercise" / "hooks" / "useLessonCompletePage.ts").write_text(
+            "const targetLevel = levelMatch ? levelMatch[1].toUpperCase() : 'N5'\n", encoding="utf-8"
+        )
+        (fe / "features" / "gamification" / "hooks" / "useQuests.ts").write_text(
+            "const beginnerLevelCode = isEnglishLang ? 'A1' : 'N5'\n", encoding="utf-8"
+        )
+        out = self.tmp_dir / "ui.json"
+        rc = ac.audit_ui_copy(str(fe), True, str(out))
+        self.assertEqual(rc, 1)
+        rep = json.loads(out.read_text(encoding="utf-8"))
+        rules = {e["rule"] for e in rep["errors"]}
+        self.assertIn("lesson_complete_n5_hiragana_leak", rules)
+        self.assertIn("quests_non_en_cefr_n5_leak", rules)
+
+
+    def test_ddl_varchar48_and_enum_checks(self) -> None:
+        long_title = "Judul Ini Sengaja Sangat Panjang Melebihi Empat Puluh Delapan Karakter"
+        up_sql = f"""
+BEGIN;
+INSERT INTO units ("id", "level_id", "title", "description", "unit_type", "order_index", "created_at") VALUES
+  ('u-bad', 'd3829947-c82f-4cd2-a626-98b61e36d4ff', 'Unit Test', 'Deskripsi singkat.', 'invalid_type', 1, '2026-12-05T00:00:00+00:00');
+INSERT INTO lessons ("id", "unit_id", "title", "xp_reward", "order_index", "created_at", "slug", "icon_name", "short_title") VALUES
+  ('l-bad', 'u-bad', '{long_title}', 10, 1, '2026-12-05T00:00:00+00:00', 'de-a2-u1-bad', 'cards', '{long_title}');
+INSERT INTO exercises ("id", "lesson_id", "grammar_point_id", "skill_pillar", "exercise_type", "prompt", "content", "correct_answer", "acceptable_answers", "diagnostic_rubric", "explanation", "order_index", "created_at") VALUES
+  ('e-bad', 'l-bad', NULL, 'reading', 'multiple_choice_legacy', 'Bad type', '{{}}'::jsonb, '{{}}'::jsonb, NULL, NULL, 'x', 1, '2026-12-05T00:00:00+00:00');
+COMMIT;
+"""
+        rc, rep = self._run_sql({"0004_ddl.up.sql": up_sql, "0004_ddl.down.sql": "BEGIN;\nDELETE FROM units WHERE id = 'u-bad';\nCOMMIT;\n"}, lang="de", strict=True)
+        self.assertEqual(rc, 1)
+        err_rules = {e["rule"] for e in rep["errors"]}
+        self.assertIn("unit_type_check", err_rules)
+        self.assertIn("lesson_short_title_exceeds_varchar48", err_rules)
+        self.assertIn("lesson_title_exceeds_short_title_budget", err_rules)
+        self.assertIn("exercise_type_check", err_rules)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -377,6 +377,7 @@ export const GrammarPage = () => {
           <TierUpgradeBanner
             levelCode={levelFilter}
             reason={levelAccess.reason}
+            languageCode={activeLanguageCode}
             featureLabel="Panduan Grammar"
             onSelectFreeLevel={() => handleSelectLevel(defaultLevel)}
           />

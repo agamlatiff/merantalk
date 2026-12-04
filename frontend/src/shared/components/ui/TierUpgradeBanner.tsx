@@ -17,6 +17,7 @@ import { triggerHaptic } from '@/shared/utils/haptics'
 export interface TierUpgradeBannerProps {
   levelCode: string
   reason: Exclude<LevelAccessReason, 'ok'>
+  languageCode?: string
   featureLabel?: string
   onSelectFreeLevel?: () => void
 }
@@ -29,6 +30,7 @@ export interface TierUpgradeBannerProps {
 export const TierUpgradeBanner: FC<TierUpgradeBannerProps> = ({
   levelCode,
   reason,
+  languageCode,
   featureLabel = 'materi',
   onSelectFreeLevel,
 }) => {
@@ -36,11 +38,17 @@ export const TierUpgradeBanner: FC<TierUpgradeBannerProps> = ({
   const location = useLocation()
   const currentRedirectTarget = `${location.pathname}${location.search}`
   const normalized = levelCode.trim().toUpperCase()
+  const normalizedLang = (languageCode ?? '').trim().toLowerCase()
   const isCefrTrack = /^(A1|A2|B1|B2|C1|C2)$/.test(normalized)
+  const isGermanTrack =
+    normalizedLang === 'de' ||
+    normalizedLang.startsWith('de-') ||
+    /^\/curriculum\/de(?:\/|$)/.test(location.pathname.toLowerCase())
   const examPrefix = isCefrTrack ? 'CEFR' : 'JLPT'
   const freeGuestLevel = isCefrTrack ? 'A1' : 'N5'
   const freeAccountRange = isCefrTrack ? 'CEFR A2 & B1' : 'JLPT N4 & N3'
-  const proRange = isCefrTrack ? 'B2, C1 & C2 (TOEFL 72–120)' : 'N2 & N1'
+  const cefrProExamLabel = isGermanTrack ? 'Goethe B2–C2' : 'TOEFL iBT 72–120'
+  const proRange = isCefrTrack ? `B2, C1 & C2 (${cefrProExamLabel})` : 'N2 & N1'
 
   if (reason === 'login_required') {
     const loginPerks = isCefrTrack
@@ -129,7 +137,7 @@ export const TierUpgradeBanner: FC<TierUpgradeBannerProps> = ({
   const proPerks = isCefrTrack
     ? [
         'Bebas lompat ke unit mana pun tanpa harus berurutan',
-        'Kurikulum B2, C1 & C2 penuh (30 Unit · Fokus TOEFL iBT 72–120)',
+        `Kurikulum B2, C1 & C2 penuh (30 Unit · Fokus ${cefrProExamLabel})`,
         '30 Panduan Grammar & 30 Deck Kartu Kosakata B2–C2 dengan pengingat otomatis',
       ]
     : [

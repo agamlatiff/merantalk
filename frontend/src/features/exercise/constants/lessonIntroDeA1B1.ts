@@ -2,31 +2,8 @@ import type { LessonIntroDeck } from './lessonIntroCards'
 
 export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
   "de-a1-u0-huruf-bunyi": {
-    "headline": "Kenali Bunyi Huruf Ä, Ö, Ü & ß",
+    "headline": "Kenali Huruf Khusus Ä, Ö, Ü, ß",
     "subtitle": "Sebelum mulai menyapa dalam bahasa Jerman, kenali dulu 4 huruf khusus (Ä, Ö, Ü, ß) dan kombinasi bunyi (ei, ie, sch, ch) agar kamu tidak salah baca.",
-    "zeroBeginnerGuide": {
-      "title": "Baru Belajar Bahasa Jerman dari 0? Pahami 3 Hal Ini Dulu",
-      "cards": [
-        {
-          "badge": "Dasar 1",
-          "heading": "4 Huruf Khusus (Ä, Ö, Ü, ß)",
-          "description": "Selain A–Z, Jerman punya 3 Umlaut (Ä, Ö, Ü) dan Eszett (ß = 's' tajam). Bunyi vokal Umlaut mengubah arti kata!",
-          "example": "Mädchen (ä) • schön (ö) • Tschüss (ü) • Straße (ß)"
-        },
-        {
-          "badge": "Dasar 2",
-          "heading": "Trik Cepat Gabungan ei vs. ie",
-          "description": "Selalu baca sesuai huruf KEDUA: 'ei' dibaca 'ai' (eins = ains), sedangkan 'ie' dibaca 'i' panjang (wie = vi).",
-          "example": "heiße (ai) • Wiedersehen (i panjang) • Deutsch (oi)"
-        },
-        {
-          "badge": "Dasar 3",
-          "heading": "Huruf A–Z yang Bunyinya Beda",
-          "description": "W dibaca 'v' (Wasser), V dibaca 'f' (Vater), J dibaca 'y' (Ja), dan Z dibaca 'ts' (Zeit).",
-          "example": "Ja (ya) • Wasser (vaser) • Zeit (tsait)"
-        }
-      ]
-    },
     "items": [
       {
         "symbol": "Ä ä (Mädchen)",
@@ -132,30 +109,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Ich Student aus Indonesien.'; bentuk baku Jerman adalah 'Ich bin Student aus Indonesien.' — Kalimat Jerman wajib punya kata kerja ('ich' selalu berpasangan dengan 'bin').",
-    "zeroBeginnerGuide": {
-      "title": "Baru Belajar Bahasa Jerman dari 0? Pahami 3 Hal Ini Dulu",
-      "cards": [
-        {
-          "badge": "Dasar 1",
-          "heading": "4 Huruf Khusus & Bunyi Khas (ä, ö, ü, ß, ei/ie)",
-          "description": "Jerman punya 3 vokal umlaut (ä, ö, ü) dan Eszett (ß = ss tajam). Bunyi 'ei' selalu dibaca 'ai' (heiße), sedangkan 'ie' dibaca 'i' panjang (Wiedersehen).",
-          "example": "heiße (/haɪ̯sə/) • Tschüss (/tʃʏs/) • Straße"
-        },
-        {
-          "badge": "Dasar 2",
-          "heading": "Huruf Kapital Wajib untuk Kata Benda",
-          "description": "Semua kata benda Jerman SELALU diawali huruf kapital di mana pun posisinya dalam kalimat, dan memiliki artikel der (mask), die (fem), atau das (netral).",
-          "example": "der Morgen • der Tag • der Abend • das Buch"
-        },
-        {
-          "badge": "Dasar 3",
-          "heading": "Kalimat Wajib Punya Kata Kerja Posisi 2",
-          "description": "Jangan hilangkan 'bin/ist/sind' saat mengenalkan diri. Dalam kalimat berita, kata kerja selalu berada di posisi kedua.",
-          "example": "Ich bin Raka • Ich heiße Nadia • Wir haben Zeit"
-        }
-      ]
-    }
+    "contrastiveTip": "Hindari 'Ich Student aus Indonesien.'; bentuk baku Jerman adalah 'Ich bin Student aus Indonesien.' — Kalimat Jerman wajib punya kata kerja ('ich' selalu berpasangan dengan 'bin')."
   },
   "de-a1-u1-pola-kalimat": {
     "headline": "Memperkenalkan Diri, Asal & Barangmu",
@@ -1256,7 +1210,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich kann sprechen ein bisschen Deutsch.'; bentuk baku Jerman adalah 'Ich kann ein bisschen Deutsch sprechen.' — Dengan kata kerja modal 'kann', kata kerja dasar 'sprechen' wajib pindah ke posisi paling akhir kalimat."
   },
   "de-a1-u7-pola-kalimat": {
-    "headline": "Mengungkapkan Hal yang Bisa & Harus Kamu Lakukan",
+    "headline": "Menyatakan Kemampuan, Keharusan & Izin",
     "subtitle": "Pelajari cara bilang 'bisa', 'harus', dan 'ingin' dengan meletakkan kata kerja utama di ujung kalimat.",
     "items": [
       {
@@ -6687,6 +6641,29 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
   "de-a1-u0-alfabet-az": {
     "headline": "Baca Abjad A–Z & Eja Namamu",
     "subtitle": "Kenali bunyi 26 huruf A–Z Jerman beserta huruf jebakan (V, W, J, Z) dan cara mengeja nama!",
+    "zeroBeginnerGuide": {
+      "title": "Baru Belajar Bahasa Jerman dari 0? Pahami 3 Hal Ini Dulu",
+      "cards": [
+        {
+          "badge": "Dasar 1",
+          "heading": "Huruf A–Z yang Bunyinya Beda",
+          "description": "Sebagian besar huruf sama seperti bahasa Indonesia, kecuali 4 huruf kunci: V dibaca 'f', W dibaca 'v', J dibaca 'y', dan Z dibaca 'ts'.",
+          "example": "Vater (Fater) • Wasser (Vaser) • Ja (Ya) • zwei (tsvai)"
+        },
+        {
+          "badge": "Dasar 2",
+          "heading": "4 Huruf Khusus (Ä, Ö, Ü, ß)",
+          "description": "Selain 26 huruf A–Z, Jerman memakai 3 vokal Umlaut (Ä, Ö, Ü) dan ß ('s' tajam) yang mengubah cara baca sekaligus arti kata.",
+          "example": "Mädchen (ä) • schön (ö) • Tschüss (ü) • Straße (ß)"
+        },
+        {
+          "badge": "Dasar 3",
+          "heading": "Kata Benda Selalu Huruf Kapital & Punya Artikel",
+          "description": "Semua kata benda Jerman selalu ditulis kapital di tengah kalimat pun dan berpasangan dengan artikel der (maskulin), die (feminin), atau das (netral).",
+          "example": "der Morgen • die Straße • das Buch"
+        }
+      ]
+    },
     "items": [
       {
         "symbol": "V = Fau (/f/)",

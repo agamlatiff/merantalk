@@ -538,6 +538,7 @@ export const GrammarDetailPage = () => {
           <TierUpgradeBanner
             levelCode={levelCode}
             reason={detailAccess.reason}
+            languageCode={activeLanguageCode}
             featureLabel="Materi Grammar"
             onSelectFreeLevel={() => navigate(`/grammar?level=${encodeURIComponent(defaultBeginnerLevel)}`)}
           />

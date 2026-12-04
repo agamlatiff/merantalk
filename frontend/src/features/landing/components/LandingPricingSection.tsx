@@ -58,14 +58,14 @@ const GUEST_FEATURES = [
 ] as const
 
 const FREE_ACCOUNT_FEATURES = [
-  'Akses penuh kurikulum N5–N3 (Jepang) & A1–B1 (Inggris US)',
+  'Akses penuh kurikulum N5–N3 (Jepang) & A1–B1 (Inggris US & Jerman)',
   'Progres, XP & streak tersimpan lintas perangkat',
   'Kartu kosakata yang muncul lagi tepat sebelum kamu lupa',
   'Belajar bertahap mengikuti rute unit',
 ] as const
 
 const PRO_FEATURES = [
-  'Akses penuh seluruh level N5–N1 & A1–C2 (TOEFL 72–120)',
+  'Akses penuh seluruh level N5–N1 & A1–C2 (TOEFL iBT & Goethe)',
   'Bebas lompat ke unit atau materi mana saja',
   'Jalur khusus karier, wawancara & beasiswa',
   'Latihan ulang tanpa batas sampai benar-benar hafal',

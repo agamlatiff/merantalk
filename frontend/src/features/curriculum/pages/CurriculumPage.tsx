@@ -28,31 +28,45 @@ import {
 } from "@/shared/components/ui/SpotlightTourOverlay"
 import { CurriculumMapView } from "@/features/curriculum/components/map-view/CurriculumMapView"
 import { useCurriculumPage } from "@/features/curriculum/hooks/useCurriculumPage"
-import { formatLevelDisplayLabel } from "@/shared/constants/languageCatalog"
+import {
+  formatLevelDisplayLabel,
+  getDefaultBeginnerLevel,
+  supportsGermanAlphabetStudio,
+  supportsKanaBoard,
+} from "@/shared/constants/languageCatalog"
 
-const CURRICULUM_TOUR_STEPS: SpotlightTourStep[] = [
-  {
-    id: 'active-node',
-    targetSelector: '[data-tour="active-lesson-node"]',
-    badge: 'Peta Belajar',
-    title: 'Mulai dari Pelajaran yang Aktif',
-    description:
-      'Setiap lingkaran di peta ini adalah satu pelajaran singkat. Klik lingkaran yang menyala untuk membaca materi pengantar sebelum mulai latihan.',
-    mascotEmotion: 'studying',
-    placement: 'bottom',
-    padding: 12,
-  },
-  {
-    id: 'nav-kana',
-    targetSelector: '[data-tour="nav-kana"]',
-    badge: 'Langkah 1',
-    title: 'Kenali Aksara Dasar',
-    description:
-      'Baru mulai dari nol? Pelajari huruf Hiragana, Katakana, dan Kanji lengkap dengan audio penutur asli dan latihan cepat di menu Aksara.',
-    mascotEmotion: 'explaining',
-    placement: 'right',
-    padding: 8,
-  },
+const buildCurriculumTourSteps = (langCode: string): SpotlightTourStep[] => {
+  const isJa = supportsKanaBoard(langCode)
+  const isDe = supportsGermanAlphabetStudio(langCode)
+
+  return [
+    {
+      id: 'active-node',
+      targetSelector: '[data-tour="active-lesson-node"]',
+      badge: 'Peta Belajar',
+      title: 'Mulai dari Pelajaran yang Aktif',
+      description:
+        'Setiap lingkaran di peta ini adalah satu pelajaran singkat. Klik lingkaran yang menyala untuk membaca materi pengantar sebelum mulai latihan.',
+      mascotEmotion: 'studying',
+      placement: 'bottom',
+      padding: 12,
+    },
+    ...(isJa || isDe
+      ? [
+          {
+            id: 'nav-kana',
+            targetSelector: '[data-tour="nav-kana"]',
+            badge: 'Langkah 1',
+            title: isDe ? 'Kenali Alfabet & Bunyi Jerman' : 'Kenali Aksara Dasar',
+            description: isDe
+              ? 'Baru mulai dari nol? Kenali 26 huruf A–Z, huruf khusus (Ä, Ö, Ü, ß), dan cara mengeja dengan audio penutur asli di menu Huruf.'
+              : 'Baru mulai dari nol? Kenali huruf Hiragana, Katakana & Kanji lengkap dengan audio penutur asli dan latihan cepat di menu Aksara.',
+            mascotEmotion: 'explaining' as const,
+            placement: 'right' as const,
+            padding: 8,
+          },
+        ]
+      : []),
   {
     id: 'nav-flashcards',
     targetSelector: '[data-tour="nav-flashcards"]',
@@ -97,7 +111,8 @@ const CURRICULUM_TOUR_STEPS: SpotlightTourStep[] = [
     placement: 'left',
     padding: 10,
   },
-]
+  ]
+}
 
 const LEVEL_TRACK_SUBLABELS: Record<string, string> = {
   N5: 'Pemula',
@@ -160,11 +175,13 @@ export const CurriculumPage = () => {
   const firstLessonNode = curriculum.data?.units?.[0]?.lessons?.[0]
   const firstLessonRoute = firstLessonNode
     ? `/learn/${encodeURIComponent(firstLessonNode.slug || firstLessonNode.id)}`
-    : selectedLevelCode === 'A1'
-      ? activeLangCode === 'de'
-        ? '/learn/de-a1-u1-kosakata'
-        : '/learn/en-a1-u1-kosakata'
-      : '/learn/n5-vokal-utama-hiragana'
+    : activeLangCode === 'de'
+      ? '/learn/de-a1-u0-alfabet-az'
+      : activeLangCode.startsWith('en')
+        ? '/learn/en-a1-u1-kosakata'
+        : supportsKanaBoard(activeLangCode)
+          ? '/learn/n5-vokal-utama-hiragana'
+          : '/curriculum'
 
   const handleDismissZeroBeginnerCard = () => {
     setDismissedZeroBeginnerLevels((prev) => {
@@ -516,9 +533,12 @@ export const CurriculumPage = () => {
             <TierUpgradeBanner
               levelCode={curriculum.selectedLevelCode}
               reason={curriculum.levelAccess.reason}
+              languageCode={activeLangCode}
               featureLabel="Kurikulum"
               onSelectFreeLevel={() =>
-                actions.handleSelectLevel(curriculum.availableLevelCodes[0] ?? 'N5')
+                actions.handleSelectLevel(
+                  curriculum.availableLevelCodes[0] ?? getDefaultBeginnerLevel(activeLangCode)
+                )
               }
             />
           ) : (
@@ -577,7 +597,7 @@ export const CurriculumPage = () => {
       {/* ── SPOTLIGHT PRODUCT TOUR ── */}
       <SpotlightTourOverlay
         isOpen={modals.isTourOpen}
-        steps={CURRICULUM_TOUR_STEPS}
+        steps={buildCurriculumTourSteps(activeLangCode || 'ja')}
         onComplete={actions.completeTour}
         onSkip={actions.skipTour}
       />

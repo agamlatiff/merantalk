@@ -19,6 +19,7 @@ import { useGuestTrialStore } from '@/features/auth/store/guestTrialStore'
 import { useUser } from '@/features/user/hooks/useUser'
 import { userService } from '@/features/user/services/userService'
 import { languageService } from '@/features/curriculum/services/languageService'
+import { supportsKanaBoard } from '@/shared/constants/languageCatalog'
 import {
   curriculumService,
   CURRICULUM_QUERY_KEY,
@@ -662,8 +663,8 @@ export const useQuests = () => {
         }
         case 'n5_mastery':
         case 'a1_mastery': {
-          const isEnglishLang = activeLangCode.toLowerCase().startsWith('en')
-          const beginnerLevelCode = isEnglishLang ? 'A1' : 'N5'
+          const isKanaTrack = supportsKanaBoard(activeLangCode)
+          const beginnerLevelCode = isKanaTrack ? 'N5' : 'A1'
           const activeLevelCode = (levelExamSummary?.levelCode ?? beginnerLevelCode).toUpperCase()
           const isBeginnerActiveLevel = activeLevelCode === 'N5' || activeLevelCode === 'A1'
           if (isEarned) {

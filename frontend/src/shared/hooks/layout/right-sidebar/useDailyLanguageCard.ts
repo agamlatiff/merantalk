@@ -10,6 +10,7 @@ import {
 } from '@/shared/constants/queryKeys'
 import { triggerHaptic } from '@/shared/utils/haptics'
 import { audioEngine } from '@/shared/utils/audio'
+import { useActiveLanguageCode } from '@/features/exercise/hooks/useActiveSpeechLocale'
 
 const COPY_FEEDBACK_DURATION_MS = 2000
 
@@ -107,6 +108,7 @@ function buildFallbackChoices(current: VocabularyItem, allItems: VocabularyItem[
  */
 export const useDailyLanguageCard = () => {
   const user = useAuthStore((s) => s.user)
+  const fallbackLanguageCode = useActiveLanguageCode()
 
   const { data: enrollments = [] } = useQuery({
     queryKey: getLanguageEnrollmentsQueryKey(user?.id),
@@ -117,9 +119,9 @@ export const useDailyLanguageCard = () => {
 
   const languageMeta: DestinationLanguageMeta = useMemo(() => {
     const active = enrollments.find((e) => e.is_active) ?? enrollments[0]
-    const rawCode = (active?.language?.code || 'ja').toLowerCase()
+    const rawCode = (active?.language?.code || fallbackLanguageCode).toLowerCase()
     return DESTINATION_LANGUAGE_MAP[rawCode] ?? DESTINATION_LANGUAGE_MAP.ja
-  }, [enrollments])
+  }, [enrollments, fallbackLanguageCode])
 
   const dailyVocabQueryKey = useMemo(
     () => getDailyVocabulariesQueryKey(user?.id, languageMeta.languageCode),

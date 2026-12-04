@@ -1389,6 +1389,7 @@ export const FlashcardPage = () => {
             <TierUpgradeBanner
               levelCode={levelFilter}
               reason={levelAccess.reason}
+              languageCode={activeLanguageCode}
               featureLabel="Flashcard"
               onSelectFreeLevel={() => handleSelectLevel(defaultLevel)}
             />

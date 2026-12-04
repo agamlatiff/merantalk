@@ -108,12 +108,15 @@ const KNOWN_NODE_PREVIEWS: Record<string, NodePreviewInfo> = {
   ...NODE_PREVIEWS_N4_N1_EXPANSION,
 }
 
-const inferGrammarLevelFromSlug = (slug: string): 'N5' | 'N4' | 'N3' | 'N2' | 'N1' => {
+const inferGrammarLevelFromSlug = (slug: string): string => {
   const lower = slug.toLowerCase()
+  const cefrMatch = /(?:^|-)(a1|a2|b1|b2|c1|c2)(?:-|$)/.exec(lower)
+  if (cefrMatch) return cefrMatch[1].toUpperCase()
   if (lower.startsWith('n4-')) return 'N4'
   if (lower.startsWith('n3-')) return 'N3'
   if (lower.startsWith('n2-')) return 'N2'
   if (lower.startsWith('n1-')) return 'N1'
+  if (lower.startsWith('de-') || lower.startsWith('en-')) return 'A1'
   return 'N5'
 }
 
