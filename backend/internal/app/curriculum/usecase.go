@@ -148,7 +148,15 @@ func (u *usecase) resolveEnrollmentForCurriculum(ctx context.Context, userID str
 			return u.hydrateEnrollment(ctx, &enrollments[i])
 		}
 	}
-	return nil, language.ErrEnrollmentNotFound
+
+	// Allow signed-in learners to preview an active catalog language they haven't enrolled in yet
+	// (returned as inactive so the UI renders the 1-click "Aktifkan Bahasa Ini" banner instead of 404).
+	preview, prevErr := u.resolveGuestEnrollment(ctx, languageID)
+	if prevErr == nil && preview != nil {
+		preview.IsActive = false
+		return preview, nil
+	}
+	return nil, prevErr
 }
 
 func (u *usecase) resolveGuestEnrollment(ctx context.Context, languageID string) (*language.UserLanguageEnrollment, error) {
@@ -351,6 +359,9 @@ func (u *usecase) getCurriculumInternal(ctx context.Context, userID string, lang
 	}
 	if enrollment.CurrentLevel == nil {
 		return nil, language.ErrProficiencyLevelNotFound
+	}
+	if !enrollment.IsActive {
+		canCache = false
 	}
 
 	// Load all proficiency levels for this language so clients can render the N5-N1 switcher

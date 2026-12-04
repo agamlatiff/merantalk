@@ -1268,6 +1268,48 @@ func TestGetCurriculum_InactiveTrackMarksNodesLocked(t *testing.T) {
 	}
 }
 
+func TestGetCurriculum_UnenrolledExplicitLanguageReturnsPreviewWithoutCache(t *testing.T) {
+	cRepo := curriculum.NewMockRepository()
+	cRepo.Units["unit-de"] = &curriculum.UnitNodeResponse{ID: "unit-de", LevelID: "lvl-a1", Title: "DE A1", UnitType: "curriculum", OrderIndex: 1}
+	cRepo.Lessons["lesson-de-1"] = &curriculum.LessonNodeResponse{ID: "lesson-de-1", UnitID: "unit-de", Title: "L1", OrderIndex: 1}
+
+	lRepo := language.NewMockRepository()
+	langEN := &language.Language{ID: "lang-en", Code: "en", Name: "English", IsActive: true}
+	langDE := &language.Language{ID: "lang-de", Code: "de", Name: "Jerman", IsActive: true}
+	lvlEnA1 := &language.ProficiencyLevel{ID: "lvl-en-a1", LanguageID: "lang-en", Code: "A1", Name: "CEFR A1", OrderIndex: 1}
+	lvlDeA1 := &language.ProficiencyLevel{ID: "lvl-de-a1", LanguageID: "lang-de", Code: "A1", Name: "CEFR A1", OrderIndex: 1}
+	lRepo.Languages["lang-en"] = langEN
+	lRepo.Languages["lang-de"] = langDE
+	lRepo.Levels["lvl-en-a1"] = lvlEnA1
+	lRepo.Levels["lvl-de-a1"] = lvlDeA1
+	lRepo.Enrollments["enr-en"] = &language.UserLanguageEnrollment{
+		ID:             "enr-en",
+		UserID:         "user-1",
+		LanguageID:     "lang-en",
+		CurrentLevelID: &lvlEnA1.ID,
+		IsActive:       true,
+		Language:       langEN,
+		CurrentLevel:   lvlEnA1,
+	}
+
+	cacheRepo := curriculum.NewMockCurriculumCacheRepository()
+	uc := curriculum.NewUsecaseWithCache(cRepo, lRepo, exercise.NewMockRepository(), user.NewMockRepository(), nil, cacheRepo)
+
+	res, err := uc.GetCurriculum(context.Background(), "user-1", &curriculum.GetCurriculumRequest{LanguageID: "lang-de"})
+	if err != nil {
+		t.Fatalf("expected preview curriculum query for unenrolled explicit language to succeed, got %v", err)
+	}
+	if res.Language.Code != "de" {
+		t.Errorf("expected language code 'de', got %q", res.Language.Code)
+	}
+	if res.CurrentLessonID != nil {
+		t.Errorf("expected nil CurrentLessonID while viewing unenrolled language preview, got %v", *res.CurrentLessonID)
+	}
+	if cacheRepo.SetCurriculumCallCount != 0 {
+		t.Errorf("expected unenrolled language preview not to write active Redis cache, got %d Set calls", cacheRepo.SetCurriculumCallCount)
+	}
+}
+
 func TestGetCurriculum_CorruptCacheSelfHeals(t *testing.T) {
 	cRepo := curriculum.NewMockRepository()
 	cRepo.Units["unit-ja"] = &curriculum.UnitNodeResponse{ID: "unit-ja", LevelID: "lvl-n5", Title: "JA Basics", UnitType: "curriculum", OrderIndex: 1}

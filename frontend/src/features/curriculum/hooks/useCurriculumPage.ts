@@ -40,6 +40,10 @@ import { useUser } from "@/features/user/hooks/useUser"
 import { triggerHaptic } from "@/shared/utils/haptics"
 import { playSound, playBgm, stopBgm } from "@/shared/utils/sound"
 import { computeCurriculumPageMetrics } from "@/features/curriculum/utils/curriculumMapTransformer"
+import {
+  getDefaultBeginnerLevel,
+  getLanguageLevelsForFilter,
+} from "@/shared/constants/languageCatalog"
 import { checkLevelAccess, isUserPro } from "@/shared/utils/levelAccess"
 
 const TOAST_DURATION_MS = 3200
@@ -70,33 +74,7 @@ export const useCurriculumPage = (explicitLanguageId?: string) => {
   const userIdKey = user?.id ?? 'anonymous'
   const updateUser = useAuthStore((s) => s.updateUser)
 
-  const requestedLevelCode = (searchParams.get('level') ?? '').trim().toUpperCase()
-  const levelQueryKeySegment = requestedLevelCode || 'default'
-  const levelAccess = useMemo(
-    () =>
-      checkLevelAccess(requestedLevelCode || 'A1', {
-        isAuthenticated: !isGuest,
-        isPro,
-      }),
-    [requestedLevelCode, isGuest, isPro]
-  )
-
-  const handleSelectLevel = useCallback(
-    (nextLevelCode: string) => {
-      const normalized = nextLevelCode.trim().toUpperCase()
-      if (!normalized || normalized === requestedLevelCode) return
-      triggerHaptic('tap')
-      setSearchParams(
-        (prev) => {
-          const next = new URLSearchParams(prev)
-          next.set('level', normalized)
-          return next
-        },
-        { replace: true }
-      )
-    },
-    [requestedLevelCode, setSearchParams]
-  )
+  const rawRequestedLevelCode = (searchParams.get('level') ?? '').trim().toUpperCase()
 
   const guestCompletedLessons = useGuestTrialStore((s) => s.completedLessons)
   const guestPreferredLanguageId = useGuestTrialStore((s) => s.preferredLanguageId)
@@ -112,6 +90,13 @@ export const useCurriculumPage = (explicitLanguageId?: string) => {
     queryKey: LANGUAGES_QUERY_KEY,
     queryFn: ({ signal }) => languageService.listLanguages({ signal }),
     staleTime: 1000 * 60 * 10,
+  })
+
+  const { data: enrollments = [] } = useQuery({
+    queryKey: getLanguageEnrollmentsQueryKey(userIdKey),
+    queryFn: ({ signal }) => languageService.getUserEnrollments({ signal }),
+    enabled: Boolean(user),
+    staleTime: 1000 * 60 * 5,
   })
 
   const rawRequestedLanguage =
@@ -133,11 +118,73 @@ export const useCurriculumPage = (explicitLanguageId?: string) => {
     rawRequestedLanguage.trim()
   )
   const targetLanguageId = matchedRequestedLanguage?.id ?? (isRawRequestedUUID ? rawRequestedLanguage.trim() : '')
-  const isWaitingForSlugResolution =
+    const isWaitingForSlugResolution =
     Boolean(rawRequestedLanguage.trim()) &&
     !isRawRequestedUUID &&
     !matchedRequestedLanguage &&
     isLanguagesLoading
+
+  const activeEnrollment = useMemo(
+    () => enrollments.find((e) => e.is_active) ?? enrollments[0] ?? null,
+    [enrollments]
+  )
+  const preFetchLanguageCode = (
+    matchedRequestedLanguage?.code ||
+    (routeLanguageId && !isRawRequestedUUID ? routeLanguageId : '') ||
+    (!rawRequestedLanguage.trim() ? activeEnrollment?.language?.code : '') ||
+    ''
+  )
+    .trim()
+    .toLowerCase()
+
+  const isCrossTrackInvalidLevel = Boolean(
+    rawRequestedLevelCode &&
+      preFetchLanguageCode &&
+      !getLanguageLevelsForFilter(preFetchLanguageCode).includes(rawRequestedLevelCode)
+  )
+  const requestedLevelCode = isCrossTrackInvalidLevel ? '' : rawRequestedLevelCode
+  const levelQueryKeySegment = requestedLevelCode || 'default'
+  const levelAccess = useMemo(
+    () =>
+      checkLevelAccess(
+        requestedLevelCode || getDefaultBeginnerLevel(preFetchLanguageCode || undefined),
+        {
+          isAuthenticated: !isGuest,
+          isPro,
+        }
+      ),
+    [requestedLevelCode, preFetchLanguageCode, isGuest, isPro]
+  )
+
+  const handleSelectLevel = useCallback(
+    (nextLevelCode: string) => {
+      const normalized = nextLevelCode.trim().toUpperCase()
+      if (!normalized || normalized === requestedLevelCode) return
+      triggerHaptic('tap')
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev)
+          next.set('level', normalized)
+          return next
+        },
+        { replace: true }
+      )
+    },
+    [requestedLevelCode, setSearchParams]
+  )
+
+  // Clean up mismatched cross-track ?level= params (e.g. ?level=N4 on /curriculum/de)
+  useEffect(() => {
+    if (!isCrossTrackInvalidLevel) return
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev)
+        next.delete('level')
+        return next
+      },
+      { replace: true }
+    )
+  }, [isCrossTrackInvalidLevel, setSearchParams])
 
   // Canonicalize legacy UUID URLs (/curriculum/<uuid>) to clean /curriculum/:langCode
   useEffect(() => {
@@ -166,13 +213,6 @@ export const useCurriculumPage = (explicitLanguageId?: string) => {
     routeLanguageId,
     setGuestPreferredLanguageId,
   ])
-
-  const { data: enrollments = [] } = useQuery({
-    queryKey: getLanguageEnrollmentsQueryKey(userIdKey),
-    queryFn: ({ signal }) => languageService.getUserEnrollments({ signal }),
-    enabled: Boolean(user),
-    staleTime: 1000 * 60 * 5,
-  })
 
   // ── 2. FETCH CURRICULUM TREE VIA TANSTACK QUERY (SSOT) ──
   const {
@@ -250,18 +290,22 @@ export const useCurriculumPage = (explicitLanguageId?: string) => {
   }, [guestCompletedLessons, isGuest, rawCurriculumData])
 
   const activeLanguageId = curriculumData?.language?.id || targetLanguageId || ''
-  const activeLanguageCode = curriculumData?.language?.code || ''
+  const activeLanguageCode = curriculumData?.language?.code || preFetchLanguageCode || ''
 
   const currentEnrollment = useMemo(
     () =>
-      enrollments.find((e) => e.language_id === activeLanguageId) ||
-      enrollments.find((e) => e.is_active) ||
-      null,
-    [enrollments, activeLanguageId]
+      activeLanguageId
+        ? enrollments.find((e) => e.language_id === activeLanguageId) ?? null
+        : activeEnrollment,
+    [enrollments, activeLanguageId, activeEnrollment]
   )
 
   const isViewingInactiveTrack = Boolean(
-    currentEnrollment && !currentEnrollment.is_active
+    !isGuest &&
+      activeLanguageId &&
+      (currentEnrollment
+        ? !currentEnrollment.is_active
+        : Boolean(curriculumData) || enrollments.length > 0)
   )
 
   const error = queryError ? extractApiErrorMessage(queryError, 'Gagal memuat kurikulum belajar.') : null
@@ -517,12 +561,12 @@ export const useCurriculumPage = (explicitLanguageId?: string) => {
     void refetch()
   }, [refetch])
 
-  const activeLangForLevels = (rawCurriculumData?.language?.code ?? '').toLowerCase()
-  const isCefrLanguage =
-    activeLangForLevels.startsWith('en') ||
-    activeLangForLevels === 'de' ||
-    activeLangForLevels.startsWith('de-')
-  const fallbackBeginnerCode = isCefrLanguage ? 'A1' : 'N5'
+  const activeLangForLevels = (
+    rawCurriculumData?.language?.code ||
+    preFetchLanguageCode ||
+    'ja'
+  ).toLowerCase()
+  const fallbackBeginnerCode = getDefaultBeginnerLevel(activeLangForLevels)
   const selectedLevelCode =
     requestedLevelCode ||
     (curriculumData?.level?.code ?? fallbackBeginnerCode).toUpperCase()
@@ -530,13 +574,8 @@ export const useCurriculumPage = (explicitLanguageId?: string) => {
   const availableLevelCodes = useMemo(() => {
     const fromApi = rawCurriculumData?.available_levels?.map((lvl) => lvl.code.toUpperCase()) ?? []
     if (fromApi.length > 0) return fromApi
-    const langCode = (rawCurriculumData?.language?.code ?? 'ja').toLowerCase()
-    if (langCode === 'ja') return ['N5', 'N4', 'N3', 'N2', 'N1']
-    if (langCode.startsWith('en') || langCode === 'de' || langCode.startsWith('de-')) {
-      return ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
-    }
-    return [selectedLevelCode]
-  }, [rawCurriculumData?.available_levels, rawCurriculumData?.language?.code, selectedLevelCode])
+    return getLanguageLevelsForFilter(activeLangForLevels)
+  }, [rawCurriculumData?.available_levels, activeLangForLevels])
 
   return {
     curriculum: {
