@@ -8,7 +8,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 1: GP-JA-N4-001 (～ていただけませんか)
   'n4-u1-baca-konteks': {
-    headline: 'Baca Konteks: Memo Kantor & Email Permintaan Sopan',
+    headline: 'Baca Memo & Email Permintaan Kantor',
     subtitle:
       'Pahami bagaimana pola ～ていただけませんか dipakai dalam email internal, catatan meja resepsionis, dan pengumuman operasional kantor Jepang.',
     items: [
@@ -45,7 +45,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Dalam email bisnis, ご確認いただけませんか lebih ringkas dan halus dibanding 確認していただけませんか; keduanya benar, tetapi versi ご～ lebih lazim untuk klien.',
   },
   'n4-u1-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Meminta Bantuan di Lingkungan Kerja',
+    headline: 'Praktik Minta Bantuan di Kerja',
     subtitle:
       'Gabungkan sapaan pembuka, alasan singkat, dan permohonan ～ていただけませんか agar permintaanmu terdengar sopan dan jelas di situasi nyata.',
     items: [
@@ -84,7 +84,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 2: GP-JA-N4-002 (～てあります)
   'n4-u2-baca-konteks': {
-    headline: 'Baca Konteks: Laporan Persiapan Ruang & Fasilitas',
+    headline: 'Baca Catatan Kondisi Ruang Rapat',
     subtitle:
       'Kenali penggunaan ～てあります dalam papan informasi, catatan serah terima shift, dan daftar periksa kesiapan ruangan.',
     items: [
@@ -121,7 +121,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Bedakan 窓が開いています (jendela dalam keadaan terbuka secara netral) dengan 窓が開けてあります (jendela sengaja dibuka seseorang untuk tujuan tertentu, misalnya ventilasi).',
   },
   'n4-u2-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Melaporkan Kesiapan Tugas',
+    headline: 'Praktik Laporkan Kesiapan Ruang',
     subtitle:
       'Latih melaporkan status persiapan acara, dokumen, dan reservasi menggunakan ～てあります agar komunikasi tim lebih akurat.',
     items: [
@@ -160,7 +160,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 3: GP-JA-N4-003 (～なければなりません)
   'n4-u3-baca-konteks': {
-    headline: 'Baca Konteks: Buku Panduan & Aturan Keselamatan',
+    headline: 'Baca Prosedur Keselamatan Kerja',
     subtitle:
       'Pelajari cara membaca ketentuan wajib di pabrik, kantor, dan layanan publik Jepang yang memakai ～なければなりません.',
     items: [
@@ -197,7 +197,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Jangan tertukar ～なければなりません (wajib dilakukan) dengan ～なくてもいいです (tidak perlu dilakukan / tidak apa-apa jika tidak).',
   },
   'n4-u3-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Menyatakan Kewajiban & Prosedur',
+    headline: 'Praktik Aturan & Tenggat Kerja',
     subtitle:
       'Rangkai kalimat tentang kewajiban kerja, prosedur administrasi, dan tenggat harian secara tepat sesuai konjugasi bentuk-ない.',
     items: [
@@ -236,7 +236,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 4: GP-JA-N4-004 (Bentuk Potensial)
   'n4-u4-baca-konteks': {
-    headline: 'Baca Konteks: Brosur Fasilitas & Profil Kemampuan',
+    headline: 'Baca Profil Keahlian & Brosur Umum',
     subtitle:
       'Amati pemakaian bentuk potensial pada papan petunjuk fasilitas umum, iklan lowongan kerja, dan brosur layanan di Jepang.',
     items: [
@@ -273,7 +273,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Bedakan 見えます (terlihat secara alami tanpa usaha) dengan 見られます (bisa dilihat/ditonton karena ada kesempatan atau fasilitas, misalnya film atau pameran).',
   },
   'n4-u4-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Menjelaskan Keahlian & Akses Layanan',
+    headline: 'Praktik Jelaskan Keahlian & Layanan',
     subtitle:
       'Latih memaparkan kemampuan diri saat wawancara serta menanyakan fasilitas yang tersedia dengan bentuk potensial yang akurat.',
     items: [
@@ -312,7 +312,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 5: GP-JA-N4-005 (～てあげる・～てくれる・～てもらう)
   'n4-u5-baca-konteks': {
-    headline: 'Baca Konteks: Cerita Kerja Sama & Ucapan Terima Kasih',
+    headline: 'Baca Kisah Kerja Sama di Kantor',
     subtitle:
       'Pahami arah pemberian bantuan dalam teks cerita, email apresiasi, dan percakapan tim agar tidak tertukar pelaku dan penerima.',
     items: [
@@ -349,7 +349,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Jangan gunakan ～てあげます langsung kepada atasan atau orang yang lebih tua karena terkesan merendahkan; gunakan お手伝いしましょうか atau ～ましょうか.',
   },
   'n4-u5-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Mengungkapkan Bantuan & Apresiasi',
+    headline: 'Praktik Perspektif Memberi & Menerima',
     subtitle:
       'Latih memilih sudut pandang subjek yang tepat antara ～てあげる, ～てくれる, dan ～てもらう dalam interaksi sehari-hari.',
     items: [
@@ -388,7 +388,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 6: GP-JA-N4-006 (～たほうがいい / ～ないほうがいい)
   'n4-u6-baca-konteks': {
-    headline: 'Baca Konteks: Nasihat Dokter & Panduan Hidup Sehat',
+    headline: 'Baca Panduan Kesehatan & Gaya Hidup',
     subtitle:
       'Pelajari pola saran ～たほうがいい dan larangan halus ～ないほうがいい dalam pamflet kesehatan, tips perjalanan, dan pesan rekan.',
     items: [
@@ -425,7 +425,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Jangan pakai bentuk kamus sebelum ほうがいい untuk saran positif (salah: 行くほうがいい); bentuk baku untuk saran aktif adalah bentuk-た (行ったほうがいい).',
   },
   'n4-u6-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Memberi Rekomendasi & Peringatan Halus',
+    headline: 'Praktik Beri Saran Kesehatan Tepat',
     subtitle:
       'Terapkan ～たほうがいい dan ～ないほうがいい secara luwes saat memberi saran persiapan perjalanan, belajar, atau pekerjaan.',
     items: [
@@ -464,7 +464,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 7: GP-JA-N4-007 (～ので)
   'n4-u7-baca-konteks': {
-    headline: 'Baca Konteks: Pengumuman Resmi & Pemberitahuan Layanan',
+    headline: 'Baca Surat Izin & Pemberitahuan Resmi',
     subtitle:
       'Cermati bagaimana ～ので dipakai secara objektif dan sopan dalam pengumuman toko, pemberitahuan kereta, dan email izin.',
     items: [
@@ -501,7 +501,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Ingat aturan sambungan ので: Kata Benda dan Kata Sifat-な harus memakai な (静かなので, 雨なので), tidak boleh langsung ditempelkan tanpa な.',
   },
   'n4-u7-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Menyampaikan Alasan & Meminta Izin',
+    headline: 'Praktik Alasan Halus & Minta Izin',
     subtitle:
       'Latih merangkai alasan yang sopan dengan ～ので saat meminta izin pulang awal, mengajukan pertanyaan, atau menjelaskan kendala.',
     items: [
@@ -540,7 +540,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 8: GP-JA-N4-008 (～たら)
   'n4-u8-baca-konteks': {
-    headline: 'Baca Konteks: Petunjuk Operasional & Skenario Harian',
+    headline: 'Baca Rencana Wisata & Panduan Syarat',
     subtitle:
       'Pahami dua fungsi utama ～たら dalam panduan mesin, prakiraan cuaca, dan rencana harian: syarat pengandaian serta urutan "setelah".',
     items: [
@@ -577,7 +577,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Keunggulan ～たら adalah fleksibel: kalimat belakangnya boleh berisi ajakan, perintah, atau permintaan (～てください / ～ましょう), berbeda dari ～と yang tidak boleh diikuti perintah.',
   },
   'n4-u8-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Merencanakan Syarat & Langkah Lanjutan',
+    headline: 'Praktik Pengandaian & Urutan Aksi',
     subtitle:
       'Latih membentuk ～たら dari kata kerja, kata sifat-い, kata sifat-な, dan kata benda dalam dialog perencanaan sehari-hari.',
     items: [
@@ -616,7 +616,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 9: GP-JA-N4-009 (～ておく)
   'n4-u9-baca-konteks': {
-    headline: 'Baca Konteks: Daftar Persiapan Acara & Instruksi Tim',
+    headline: 'Baca Memo Persiapan Sebelum Perjalanan',
     subtitle:
       'Kenali makna persiapan di muka dan menjaga kondisi tertentu dari pola ～ておく dalam memo tugas dan panduan kerja.',
     items: [
@@ -653,7 +653,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Bedakan ～ておく (aksi persiapan yang akan/sedang dilakukan) dengan ～てあります (keadaan hasil persiapan yang sudah tampak sekarang).',
   },
   'n4-u9-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Mengatur Persiapan & Tindak Lanjut',
+    headline: 'Praktik Tindakan Antisipasi Kerja',
     subtitle:
       'Rangkai kalimat persiapan sebelum ujian, perjalanan, maupun rapat menggunakan bentuk sopan ～ておきます dan permintaan ～ておいてください.',
     items: [
@@ -692,7 +692,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 10: GP-JA-N4-010 (Kenjougo Dasar)
   'n4-u10-baca-konteks': {
-    headline: 'Baca Konteks: Korespondensi Bisnis & Penerimaan Tamu',
+    headline: 'Baca Etika Bisnis & Email Resmi N4',
     subtitle:
       'Pahami penerapan bahasa merendah (Kenjougo) dalam surat resmi, email perusahaan, dan dialog meja resepsionis tingkat N4.',
     items: [
@@ -729,7 +729,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Kenjougo (お～いたします, 伺います, 拝見します) selalu digunakan untuk tindakan DIRI SENDIRI atau tim sendiri, bukan untuk tindakan tamu atau atasan.',
   },
   'n4-u10-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Etika Layanan & Percakapan Profesional N4',
+    headline: 'Praktik Etika Layanan Bahasa Hormat',
     subtitle:
       'Latih merespons tamu, memperkenalkan diri, dan menawarkan bantuan dengan Kenjougo baku sebagai penutup lintasan N4.',
     items: [

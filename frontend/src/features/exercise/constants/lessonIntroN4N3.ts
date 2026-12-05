@@ -49,7 +49,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Jangan tertukar 資料 (shiryou = materi/bahan rapat) dengan 書類 (shorui = dokumen resmi/formulir administrasi).',
   },
   'n4-u1-pola-utama': {
-    headline: 'Kuasai Pola Permohonan ～ていただけませんか',
+    headline: 'Minta Tolong Halus (～ていただけませんか)',
     subtitle:
       'Pola ini jauh lebih sopan daripada ～てください, cocok saat berbicara dengan atasan, klien, atau staf layanan.',
     items: [
@@ -86,7 +86,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Jangan pakai bentuk ます sebelum いただけませんか (salah: 見ますいただけませんか). Selalu ubah kata kerja ke bentuk-て terlebih dahulu.',
   },
   'n4-u1-dengar-baca': {
-    headline: 'Pahami Permohonan di Situasi Kantor',
+    headline: 'Pahami Permohonan Sopan di Kantor',
     subtitle:
       'Perhatikan ungkapan pembuka sopan dan inti permintaan yang muncul dalam percakapan nyata di kantor dan resepsionis.',
     items: [
@@ -123,7 +123,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Bedakan すみませんが (sopan standar ke rekan/atasan) dengan 恐れ入りますが (sangat formal ke tamu/klien).',
   },
   'n4-u1-bicara-rakit': {
-    headline: 'Latih Merangkai & Mengucapkan Permohonan',
+    headline: 'Ucapkan Permintaan Bantuan Santun',
     subtitle:
       'Gabungkan pembuka sopan, objek dengan partikel を, dan penutup ～ていただけませんか agar kalimatmu terdengar natural.',
     items: [
@@ -164,7 +164,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
   // JLPT N4 — UNIT 2: Keadaan Hasil Aksi Disengaja (GP-JA-N4-002)
   // =========================================================================
   'n4-u2-kosakata': {
-    headline: 'Kenali Kosakata Ruang & Pengumuman',
+    headline: 'Kenali Benda Ruang & Persiapan',
     subtitle:
       'Pelajari kosakata ruangan, penyimpanan, dan perlengkapan kantor yang sering muncul saat melaporkan hasil persiapan.',
     items: [
@@ -196,12 +196,40 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
         mnemonic: 'Gabungan 会議室 (ruang rapat) + 準備 (persiapan).',
         speakText: '会議室の準備',
       },
+      {
+        symbol: '掲示板・テーブル',
+        reading: 'keijiban / teeburu',
+        meaning: 'Papan pengumuman / Meja rapat',
+        mnemonic: 'Shift kerja ditempel di 掲示板, sedangkan minuman rapat disusun di atas テーブル.',
+        speakText: '掲示板に貼ってあります',
+      },
+      {
+        symbol: '並べてあります',
+        reading: 'narabete arimasu',
+        meaning: 'Sudah ditata/disusun rapi',
+        mnemonic: 'Dari kata kerja transitif 並べる (menata); tanda bahwa kursi atau berkas sengaja disusun untuk tamu.',
+        speakText: '名札が並べてあります',
+      },
+      {
+        symbol: '掲示板・テーブル',
+        reading: 'keijiban / teeburu',
+        meaning: 'Papan pengumuman / meja ruangan',
+        mnemonic: 'Kata tempat yang sering dipadukan dengan pola ～てあります di ruang rapat atau pabrik.',
+        speakText: '掲示板とテーブル',
+      },
+      {
+        symbol: '並べてあります',
+        reading: 'narabete arimasu',
+        meaning: 'Sudah ditata/dijajarkan rapi',
+        mnemonic: 'Berasal dari kata kerja transisi 並べる (menjajarkan) -> 並べてあります.',
+        speakText: '資料が並べてあります',
+      },
     ],
     contrastiveTip:
       'Perhatikan partikel tempat saat benda ditaruh/ditempel: gunakan に (contoh: 壁に貼ってあります = tertempel di dinding), bukan で.',
   },
   'n4-u2-pola-utama': {
-    headline: 'Kuasai Pola Keadaan ～てあります',
+    headline: 'Laporkan Hasil Persiapan (～てあります)',
     subtitle:
       'Gunakan ～てあります dengan kata kerja transitif untuk menyatakan kondisi yang sengaja disiapkan seseorang dan hasilnya masih ada.',
     items: [
@@ -238,7 +266,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Jangan tertukar ～てあります (kata kerja transitif, ada kesengajaan manusia, pakai が) dengan ～ています (keadaan alami/intransitif, contoh: ドアが開いています).',
   },
   'n4-u2-dengar-baca': {
-    headline: 'Simak & Baca Laporan Persiapan Ruang',
+    headline: 'Pahami Kondisi Ruang & Pesanan',
     subtitle:
       'Kenali frasa laporan kesiapan fasilitas kantor, hotel dinas, hingga jamuan tamu dalam percakapan kerja.',
     items: [
@@ -275,7 +303,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Saat memakai ～てあります dengan は sebagai topik (例: ホテルは予約してあります), partikel が boleh digantikan は untuk penekanan topik.',
   },
   'n4-u2-bicara-rakit': {
-    headline: 'Latih Melaporkan Kondisi dengan ～てあります',
+    headline: 'Sampaikan Hasil Penataan Ruangan',
     subtitle:
       'Ucapkan dan susun kalimat pelaporan barang yang sudah diletakkan, dihias, atau dibeli sebelumnya.',
     items: [
@@ -316,7 +344,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
   // JLPT N4 — UNIT 3: Bentuk Keharusan & Aturan Kerja (GP-JA-N4-003)
   // =========================================================================
   'n4-u3-kosakata': {
-    headline: 'Kenali Kosakata Keselamatan & Jadwal',
+    headline: 'Kenali Aturan Keselamatan & Tenggat',
     subtitle:
       'Pahami istilah aturan keselamatan pabrik, keterlambatan, dan dokumen wajib sebelum mempelajari pola keharusan.',
     items: [
@@ -348,12 +376,40 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
         mnemonic: '守る (mamoru) artinya menjaga atau mematuhi peraturan dan janji.',
         speakText: '安全ルールは必ず守ります',
       },
+      {
+        symbol: 'ヘルメットを着用する',
+        reading: 'herumetto o chakuyou suru',
+        meaning: 'Mengenakan helm keselamatan',
+        mnemonic: '着用 (chakuyou) adalah istilah resmi pabrik/proyek untuk memakai perlengkapan pelindung.',
+        speakText: 'ヘルメットを着用してください',
+      },
+      {
+        symbol: '締め切り',
+        reading: 'shimekiri',
+        meaning: 'Batas waktu / tenggat',
+        mnemonic: 'Pengumpulan laporan wajib memperhatikan 締め切り atau 期限 (kigen).',
+        speakText: '締め切りを守ります',
+      },
+      {
+        symbol: '締め切り',
+        reading: 'shimekiri',
+        meaning: 'Batas waktu / tenggat pengumpulan',
+        mnemonic: 'Selalu muncul pada kalimat aturan tugas seperti 「締め切りまでに提出しなければなりません」.',
+        speakText: '締め切り',
+      },
+      {
+        symbol: 'ヘルメットを着用する',
+        reading: 'herumetto o chakuyou suru',
+        meaning: 'Mengenakan helm keselamatan (istilah resmi)',
+        mnemonic: '着用 (chakuyou) adalah istilah resmi rambu pabrik untuk memakai perlengkapan pelindung.',
+        speakText: 'ヘルメットを着用します',
+      },
     ],
     contrastiveTip:
       'Bedakan 必ず (kanarazu = pasti/wajib) dengan 絶対に (zettai ni = mutlak, sering dipakai dalam larangan keras atau tekad pribadi).',
   },
   'n4-u3-pola-utama': {
-    headline: 'Kuasai Pola Keharusan ～なければなりません',
+    headline: 'Nyatakan Kewajiban (～なければなりません)',
     subtitle:
       'Pola ini berarti "harus / wajib". Kuncinya adalah mengubah kata kerja ke bentuk ない terlebih dahulu.',
     items: [
@@ -390,7 +446,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Jangan lupa membuang huruf い di akhir bentuk ない! Salah: 飲まないければなりません. Benar: 飲まなければなりません.',
   },
   'n4-u3-dengar-baca': {
-    headline: 'Pahami Prosedur Kerja & Aturan Harian',
+    headline: 'Pahami Prosedur & Aturan Pabrik',
     subtitle:
       'Latih menangkap detail waktu, tempat, dan perlengkapan wajib dalam pengumuman pabrik serta kehidupan di Jepang.',
     items: [
@@ -427,7 +483,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Bedakan ～なければなりません (wajib dilakukan) dengan ～なくてもいいです (tidak perlu / tidak wajib dilakukan).',
   },
   'n4-u3-bicara-rakit': {
-    headline: 'Latih Mengucapkan Kewajiban Tim',
+    headline: 'Sampaikan Kewajiban & Tenggat Tim',
     subtitle:
       'Rangkai kalimat keharusan untuk perlengkapan kerja, mematikan listrik, hingga jadwal bangun pagi.',
     items: [
@@ -468,7 +524,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
   // JLPT N4 — UNIT 4: Bentuk Potensial: Kemampuan & Fasilitas (GP-JA-N4-004)
   // =========================================================================
   'n4-u4-kosakata': {
-    headline: 'Kenali Kosakata Keahlian & Fasilitas',
+    headline: 'Kenali Kosakata Keahlian & Layanan',
     subtitle:
       'Kuasai kosakata keahlian kerja, perangkat komputer, dan fasilitas tempat tinggal sebelum belajar bentuk potensial.',
     items: [
@@ -500,12 +556,40 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
         mnemonic: 'Bentuk potensial dari 使います (tsukaimasu), cocok untuk software, Wi-Fi, atau kartu.',
         speakText: '高速のワイファイが無料で使えます',
       },
+      {
+        symbol: '引き出せます・支払い',
+        reading: 'hikidasemasu / shiharai',
+        meaning: 'Bisa menarik (uang) / Pembayaran',
+        mnemonic: '引き出す berubah ke bentuk bisa 引き出せます (bisa tarik tunai di ATM), dan 支払い untuk bayar belanja.',
+        speakText: 'ATMで現金が引き出せます',
+      },
+      {
+        symbol: '車の免許',
+        reading: 'kuruma no menkyo',
+        meaning: 'SIM / surat izin mengemudi mobil',
+        mnemonic: '免許 (menkyo) juga dipakai untuk lisensi kerja atau izin keahlian resmi di Jepang.',
+        speakText: '車の免許を取りました',
+      },
+      {
+        symbol: '免許・支払い',
+        reading: 'menkyo / shiharai',
+        meaning: 'SIM (surat izin) / pembayaran',
+        mnemonic: 'Sering dipasangkan dengan bentuk potensial: 免許を取ることができます & クレジットカードで支払いができます.',
+        speakText: '免許と支払い',
+      },
+      {
+        symbol: '引き出せます',
+        reading: 'hikidasemasu',
+        meaning: 'Bisa menarik uang tunai (di ATM/konbini)',
+        mnemonic: 'Bentuk potensial dari 引き出す (menarik uang) -> 引き出せます.',
+        speakText: '現金が引き出せます',
+      },
     ],
     contrastiveTip:
       'Pada bentuk potensial (話せます, 使えます), partikel objek yang paling umum dan benar secara tata bahasa adalah が, bukan を.',
   },
   'n4-u4-pola-utama': {
-    headline: 'Kuasai Pola Potensial ～られる / ～える',
+    headline: 'Sebutkan Kemampuan (～られる / ～える)',
     subtitle:
       'Pelajari cara mengubah kata kerja kelompok 1, 2, dan 3 menjadi bentuk "bisa" (potensial) untuk menyatakan kemampuan atau izin fasilitas.',
     items: [
@@ -542,7 +626,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Jangan keliru pada します (shimasu): bentuk potensialnya bukan しられます, melainkan できます (dekimasu).',
   },
   'n4-u4-dengar-baca': {
-    headline: 'Simak & Baca Informasi Kemampuan & Layanan',
+    headline: 'Pahami Informasi Fasilitas & Bahasa',
     subtitle:
       'Kenali pengumuman jam operasional pemandian umum, ATM, hingga syarat berkendara di musim salju.',
     items: [
@@ -579,7 +663,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Perhatikan konteks: ～えます/～られます bisa berarti kemampuan pribadi ("saya bisa") atau kemungkinan fasilitas ("di sini tersedia/bisa").',
   },
   'n4-u4-bicara-rakit': {
-    headline: 'Latih Unjuk Keahlian & Bertanya Fasilitas',
+    headline: 'Ceritakan Keahlian & Izin Kemampuan',
     subtitle:
       'Susun kalimat untuk menceritakan keahlian memasak, menanyakan pembayaran kartu IC, dan menjelaskan kendala waktu.',
     items: [
@@ -652,12 +736,40 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
         mnemonic: 'Bentuk-て nya 手伝って (tetsudatte): いつも手伝ってくれてありがとう.',
         speakText: 'いつも手伝ってくれて、本当にありがとう',
       },
+      {
+        symbol: '同僚・修理',
+        reading: 'douryou / shuuri',
+        meaning: 'Rekan kerja / Perbaikan',
+        mnemonic: 'Saat komputer error di kantor, 同僚 atau senior sering membantu 修理 (memperbaiki) masalahnya.',
+        speakText: '同僚がパソコンを修理してくれました',
+      },
+      {
+        symbol: '駅まで案内してあげる',
+        reading: 'eki made annaishite ageru',
+        meaning: 'Mengantar/memandu sampai ke stasiun',
+        mnemonic: 'Kata 案内して adalah bentuk-Te dari 案内する yang siap digabung dengan あげる・くれる.',
+        speakText: '駅まで案内してあげました',
+      },
+      {
+        symbol: '同僚',
+        reading: 'douryou',
+        meaning: 'Rekan kerja sekantor',
+        mnemonic: 'Paduan kanji 同 (sama) + 僚 (rekan kerja), sering berpasangan dengan ～てくれました.',
+        speakText: '同僚',
+      },
+      {
+        symbol: '修理・案内してあげる',
+        reading: 'shuuri / annai shite ageru',
+        meaning: 'Memperbaiki / mengantarkan (memandu jalan)',
+        mnemonic: 'Kedua kata kerja berakhiran する ini sering dipakai saat membantu atau ditolong rekan kerja.',
+        speakText: '修理と案内',
+      },
     ],
     contrastiveTip:
       'Bedakan 手伝う (tetsudau = ikut membantu tugas/kerjaan) dengan 助ける (tasukeru = menolong dari bahaya atau kesulitan besar).',
   },
   'n4-u5-pola-utama': {
-    headline: 'Kuasai Pola ～てあげる・くれる・もらう',
+    headline: 'Bedakan Memberi & Menerima (あげる・くれる)',
     subtitle:
       'Tiga pola ini ditentukan oleh arah bantuan dan siapa yang menjadi subjek kalimat. Pahami sudut pandangnya agar tidak terbalik.',
     items: [
@@ -694,7 +806,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Jangan pernah memakai ～てあげます langsung di depan atasan (terkesan menggurui). Dan ingat: pemberi bantuan pada ～てもらう memakai に, sedangkan pada ～てくれる memakai が/は.',
   },
   'n4-u5-dengar-baca': {
-    headline: 'Simak & Baca Cerita Bantuan Rekan',
+    headline: 'Pahami Cerita Saling Membantu Rekan',
     subtitle:
       'Perhatikan siapa yang membantu dan siapa yang dibantu dalam cerita keseharian di asrama maupun tempat kerja.',
     items: [
@@ -731,7 +843,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Periksa partikel pemberi aksi: jika kalimat menyebut "Aさんが...", pasangannya ～てくれました; jika menyebut "Aさんに...", pasangannya ～てもらいました.',
   },
   'n4-u5-bicara-rakit': {
-    headline: 'Latih Menceritakan Saling Membantu',
+    headline: 'Ungkapkan Bantuan & Terima Kasih',
     subtitle:
       'Susun dan ucapkan kalimat terima kasih serta cerita bantuan dengan memilih あげる, くれる, atau もらう secara tepat.',
     items: [
@@ -772,7 +884,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
   // JLPT N4 — UNIT 6: Saran Sebaiknya: Kesehatan & Harian (GP-JA-N4-006)
   // =========================================================================
   'n4-u6-kosakata': {
-    headline: 'Kenali Kosakata Kesehatan & Klinik',
+    headline: 'Kenali Gejala Sakit & Klinik',
     subtitle:
       'Hafalkan ungkapan keluhan sakit, aturan minum obat, dan perawatan diri sebelum mempraktikkan pola memberi saran.',
     items: [
@@ -804,12 +916,40 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
         mnemonic: '温かい dipakai untuk suhu makanan, minuman, dan benda saat disentuh.',
         speakText: 'ゆっくり休んで、温かい水をたくさん飲みます',
       },
+      {
+        symbol: '熱・せき',
+        reading: 'netsu / seki',
+        meaning: 'Demam / Batuk',
+        mnemonic: 'Dua gejala flu utama saat ke klinik: 熱がある (demam) dan せきが出る (batuk).',
+        speakText: '熱とせきがあります',
+      },
+      {
+        symbol: '診察を受ける',
+        reading: 'shinsatsu o ukeru',
+        meaning: 'Menjalani pemeriksaan dokter',
+        mnemonic: 'Saat gejala berat, sebaiknya segera ke rumah sakit untuk 診察 (pemeriksaan medis).',
+        speakText: '早めに診察を受けます',
+      },
+      {
+        symbol: '熱・せき',
+        reading: 'netsu / seki',
+        meaning: 'Demam / batuk',
+        mnemonic: 'Gejala flu yang paling sering diceritakan ke dokter memakai 「熱があります」 dan 「せきが出ます」.',
+        speakText: '熱とせき',
+      },
+      {
+        symbol: '診察を受ける',
+        reading: 'shinsatsu o ukeru',
+        meaning: 'Menjalani pemeriksaan dokter',
+        mnemonic: 'Sering muncul dalam saran kesehatan: 「早めに診察を受けたほうがいいです」.',
+        speakText: '診察を受ける',
+      },
     ],
     contrastiveTip:
       'Bedakan 食べすぎました (makan berlebihan) dengan たくさん食べました (makan banyak, bernada netral tanpa konotasi negatif).',
   },
   'n4-u6-pola-utama': {
-    headline: 'Kuasai Pola Saran ～たほうがいい',
+    headline: 'Beri Saran Bijak (～たほうがいい)',
     subtitle:
       'Pola ini berarti "sebaiknya...". Gunakan bentuk-た untuk saran positif dan bentuk-ない untuk saran larangan.',
     items: [
@@ -846,7 +986,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Untuk saran positif, SELALU pakai bentuk-た (飲んだほうがいい), bukan bentuk kamus. Sedangkan untuk saran negatif, pakai bentuk-ない (飲まないほうがいい).',
   },
   'n4-u6-dengar-baca': {
-    headline: 'Simak & Baca Saran Dokter & Keseharian',
+    headline: 'Pahami Nasihat Dokter & Apotek',
     subtitle:
       'Tangkap saran medis, persiapan musim dingin, dan pilihan transportasi yang sering diucapkan dalam percakapan sehari-hari.',
     items: [
@@ -883,7 +1023,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Pola ～たほうがいい bernada cukup tegas (seperti nasihat dokter atau teman akrab). Hindari memakainya ke atasan agar tidak terkesan memerintah.',
   },
   'n4-u6-bicara-rakit': {
-    headline: 'Latih Memberi Nasihat yang Natural',
+    headline: 'Sampaikan Saran Pemulihan & Obat',
     subtitle:
       'Susun alasan singkat lalu berikan saran menggunakan ～たほうがいいですよ atau ～ないほうがいいですよ.',
     items: [
@@ -956,12 +1096,33 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
         mnemonic: 'Ungkapan izin kerja paling sopan saat tidak bisa masuk kantor.',
         speakText: '今日は会社を休ませていただけますか',
       },
+      {
+        symbol: '遅延・早退',
+        reading: 'chien / soutai',
+        meaning: 'Keterlambatan kereta / Pulang lebih awal',
+        mnemonic: '電車の遅延 sering dipakai sebagai alasan resmi keterlambatan, sedangkan 早退 adalah izin pulang cepat karena sakit.',
+        speakText: '電車の遅延で遅れました',
+      },
+      {
+        symbol: '遅延',
+        reading: 'chien',
+        meaning: 'Keterlambatan jadwal kereta/transportasi',
+        mnemonic: 'Istilah resmi stasiun & alasan sopan terlambat: 「電車の遅延がありましたので…」.',
+        speakText: '遅延',
+      },
+      {
+        symbol: '早退',
+        reading: 'soutai',
+        meaning: 'Pulang kerja atau sekolah lebih awal',
+        mnemonic: 'Kebalikan dari 遅刻 (terlambat datang): masuk normal lalu izin pulang cepat karena sakit/urusan mendadak.',
+        speakText: '早退',
+      },
     ],
     contrastiveTip:
       'Dalam bahasa Jepang, 熱がある berarti "ada demam", bukan 熱い (atsui = panas cuaca/benda).',
   },
   'n4-u7-pola-utama': {
-    headline: 'Kuasai Pola Alasan Halus ～ので',
+    headline: 'Jelaskan Alasan Halus dengan ～ので',
     subtitle:
       'Pola ～ので menyatakan sebab-akibat secara objektif dan lembut, sangat disukai dalam bahasa formal dan saat meminta izin.',
     items: [
@@ -998,7 +1159,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Jangan pernah menulis 初めてので atau 雨ので! Kata benda dan kata sifat-な WAJIB memakai な sebelum ので (初めてなので, 雨なので).',
   },
   'n4-u7-dengar-baca': {
-    headline: 'Simak & Baca Pengumuman & Alasan Sopan',
+    headline: 'Pahami Pengumuman & Alasan Sopan',
     subtitle:
       'Perhatikan bagaimana ～ので digunakan dalam pengumuman toko, laporan kerusakan IT, dan layanan pelanggan.',
     items: [
@@ -1035,7 +1196,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Bedakan ～から (alasan subjektif/kasual, sering diikuti perintah) dengan ～ので (alasan objektif/halus, ideal untuk pengumuman dan izin sopan).',
   },
   'n4-u7-bicara-rakit': {
-    headline: 'Latih Meminta Izin & Menjelaskan Alasan',
+    headline: 'Ajukan Izin & Alasan Keterlambatan',
     subtitle:
       'Rangkai alasan yang sopan menggunakan ～ので sebelum menyampaikan permintaan atau kondisi dirimu.',
     items: [
@@ -1076,7 +1237,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
   // JLPT N4 — UNIT 8: Syarat & Pengandaian (～たら) (GP-JA-N4-008)
   // =========================================================================
   'n4-u8-kosakata': {
-    headline: 'Kenali Kosakata Cuaca & Rencana',
+    headline: 'Kenali Kosakata Cuaca & Liburan',
     subtitle:
       'Pelajari kata-kata tentang cuaca, prosedur kerja, dan rencana akhir pekan sebelum menyusun kalimat syarat ～たら.',
     items: [
@@ -1108,12 +1269,40 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
         mnemonic: 'ある (ada) bentuk-た nya あった -> tambah ら menjadi あったら.',
         speakText: '時間があったら、温泉へ行きたいです',
       },
+      {
+        symbol: '雨がやんだら',
+        reading: 'ame ga yandara',
+        meaning: 'Kalau hujan sudah reda',
+        mnemonic: 'やむ (reda) berubah ke bentuk syaratLampau やんだら untuk aksi setelah hujan berhenti.',
+        speakText: '雨がやんだら出かけましょう',
+      },
+      {
+        symbol: '連休・到着する',
+        reading: 'renkyuu / touchaku suru',
+        meaning: 'Libur panjang / Tiba di tujuan',
+        mnemonic: '連休 (libur beruntun) dan 到着 (tiba di bandara/stasiun) sering dipasangkan dengan pola ～たら.',
+        speakText: '空港に到着したら連絡します',
+      },
+      {
+        symbol: '雨がやんだら',
+        reading: 'ame ga yandara',
+        meaning: 'Jika/setelah hujan reda',
+        mnemonic: 'やむ (reda/berhenti) berubah menjadi bentuk-Ta やんだ + ら -> やんだら.',
+        speakText: '雨がやんだら',
+      },
+      {
+        symbol: '連休・到着する',
+        reading: 'renkyuu / touchaku suru',
+        meaning: 'Libur panjang beruntun / tiba di tujuan',
+        mnemonic: 'Dua kosakata kunci rencana perjalanan akhir pekan dengan pola syarat ～たら.',
+        speakText: '連休に到着します',
+      },
     ],
     contrastiveTip:
       'Perhatikan bentuk tidak beraturan dari いい (baik): bentuk syaratnya adalah よかったら (BUKAN いいたら).',
   },
   'n4-u8-pola-utama': {
-    headline: 'Kuasai Pola Syarat ～たら',
+    headline: 'Buat Kalimat Syarat dengan ～たら',
     subtitle:
       'Pola ～たら adalah bentuk pengandaian paling serbaguna di bahasa Jepang: cukup ubah ke bentuk lampau (～た) lalu tambahkan ら.',
     items: [
@@ -1150,7 +1339,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Kelebihan ～たら dibanding ～と: klausa belakang ～たら BEBAS diisi ajakan (～ませんか), perintah (～てください), maupun keinginan (～たい).',
   },
   'n4-u8-dengar-baca': {
-    headline: 'Simak & Baca Prosedur Kerja & Arah Jalan',
+    headline: 'Pahami Prosedur & Prakiraan Cuaca',
     subtitle:
       'Tangkap instruksi darurat mesin, target karier di Jepang, dan petunjuk arah stasiun yang memakai ～たら.',
     items: [
@@ -1187,7 +1376,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Kata もし di awal kalimat (もし～たら) berfungsi sebagai penanda pengandaian ("seandainya/kalau") dan opsional, sedangkan ～たら di tengah kalimat adalah bagian wajibnya.',
   },
   'n4-u8-bicara-rakit': {
-    headline: 'Latih Kalimat "Jika" & "Setelah" dengan ～たら',
+    headline: 'Rangkai Rencana Jika & Setelah',
     subtitle:
       'Ucapkan rencana masa depan, izin pulang sesuai jam, dan permohonan koreksi secara lancar.',
     items: [
@@ -1228,7 +1417,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
   // JLPT N4 — UNIT 9: Persiapan Sebelumnya (～ておく) (GP-JA-N4-009)
   // =========================================================================
   'n4-u9-kosakata': {
-    headline: 'Kenali Kosakata Perjalanan & Rapat',
+    headline: 'Kenali Kosakata Persiapan & Rapat',
     subtitle:
       'Pelajari kata kerja persiapan sehari-hari seperti mengecek transit, menyiapkan teh tamu, dan mengisi daya ponsel.',
     items: [
@@ -1260,12 +1449,33 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
         mnemonic: '出発 (shuppatsu = berangkat) sering dipasangkan dengan 前に untuk persiapan perjalanan.',
         speakText: '明日の出発前',
       },
+      {
+        symbol: '点検・予約・予習',
+        reading: 'tenken / yoyaku / yoshuu',
+        meaning: 'Cek alat / Pesan (reservasi) / Belajar materi lebih awal',
+        mnemonic: 'Ketiganya berpasangan erat dengan ～ておく sebelum rapat, dinas, atau kelas besok.',
+        speakText: '資料を点検し、ホテルを予約しておきます',
+      },
+      {
+        symbol: '点検・予約しておく',
+        reading: 'tenken / yoyaku shite oku',
+        meaning: 'Memeriksa teknis / memesan lebih awal',
+        mnemonic: 'Gabungkan 点検 (cek alat/mesin) atau 予約 (reservasi) dengan ～ておきます untuk persiapan rapat/perjalanan.',
+        speakText: '点検と予約',
+      },
+      {
+        symbol: '予習しておく',
+        reading: 'yoshuu shite oku',
+        meaning: 'Mempelajari materi pelajaran sebelumnya',
+        mnemonic: '予 (sebelum) + 習 (belajar): kebalikan dari 復習 (fukushuu = mengulang sesudah kelas).',
+        speakText: '予習しておく',
+      },
     ],
     contrastiveTip:
       'Bedakan 用意する (menyiapkan barang konkret seperti teh/dokumen) dengan 準備する (persiapan umum termasuk mental, jadwal, atau acara).',
   },
   'n4-u9-pola-utama': {
-    headline: 'Kuasai Pola Persiapan ～ておく',
+    headline: 'Nyatakan Persiapan Awal (～ておく)',
     subtitle:
       'Tambahkan おく setelah bentuk-て untuk menyatakan tindakan yang dilakukan LEBIH AWAL sebagai persiapan untuk tujuan nanti.',
     items: [
@@ -1302,7 +1512,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Bedakan ～てあります (fokus pada KEADAAN hasil sekarang: 置いてあります = tergeletak di sana) dengan ～ておきます (fokus pada AKSI persiapan oleh pelaku: 置いておきます = saya taruh dulu untuk nanti).',
   },
   'n4-u9-dengar-baca': {
-    headline: 'Simak & Baca Rencana Matang di Kantor',
+    headline: 'Pahami Daftar Persiapan Acara',
     subtitle:
       'Kenali penggunaan ～ておく saat menyiapkan ruang rapat, membiarkan dokumen tetap di meja, dan rencana kepulangan.',
     items: [
@@ -1339,7 +1549,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Dalam percakapan kasual, ～ておく sering disingkat menjadi ～とく (contoh: 買っておく -> 買っとく), namun di JLPT N4 selalu kuasai bentuk penuh ～ておく.',
   },
   'n4-u9-bicara-rakit': {
-    headline: 'Latih Menyampaikan Aksi Persiapan',
+    headline: 'Sampaikan Hal yang Sudah Disiapkan',
     subtitle:
       'Rangkai kalimat persiapan sebelum bepergian, sebelum lupa, dan sebelum keluar rumah dengan ～ておく.',
     items: [
@@ -1380,7 +1590,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
   // JLPT N4 — UNIT 10: Kenjougo Dasar & Kesiapan JLPT N4 (GP-JA-N4-010)
   // =========================================================================
   'n4-u10-kosakata': {
-    headline: 'Kenali Kosakata Etika Bisnis & Tamu',
+    headline: 'Kenali Etika Bisnis & Sambut Tamu',
     subtitle:
       'Pelajari kata kerja rendah hati (Kenjougo) paling esensial untuk wawancara kerja, perkenalan formal, dan menyambut tamu.',
     items: [
@@ -1412,12 +1622,26 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
         mnemonic: 'Versi formal dari わかりました saat menerima instruksi dari atasan atau permintaan tamu.',
         speakText: 'かしこまりました。すぐに対応いたします',
       },
+      {
+        symbol: '名刺・担当者',
+        reading: 'meishi / tantousha',
+        meaning: 'Kartu nama / Staf penanggung jawab',
+        mnemonic: 'Pertukaran 名刺 (名刺交換) dan menyebut 担当者 sangat mendasar saat menyambut klien di kantor Jepang.',
+        speakText: '担当者とお名刺を交換いたします',
+      },
+      {
+        symbol: '名刺・担当者',
+        reading: 'meishi / tantousha',
+        meaning: 'Kartu nama / staf penanggung jawab',
+        mnemonic: '名刺交換 (bertukar kartu nama) dan 担当者 (PIC yang menangani urusan) wajib dikuasai di bisnis Jepang.',
+        speakText: '名刺と担当者',
+      },
     ],
     contrastiveTip:
       'Kenjougo (bahasa rendah hati) HANYA dipakai untuk tindakan DIRI SENDIRI atau pihak perusahaan sendiri, JANGAN pernah dipakai untuk tindakan atasan atau tamu!',
   },
   'n4-u10-pola-utama': {
-    headline: 'Kuasai Pola Kenjougo Dasar お～します',
+    headline: 'Gunakan Ungkapan Merendah (お〜する)',
     subtitle:
       'Selain kata kerja khusus, kamu bisa merendahkan tindakanmu terhadap tamu/atasan dengan pola お + stem + します/いたします dan ご + kata benda + いたします.',
     items: [
@@ -1454,7 +1678,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Saat berbicara dengan tamu dari luar perusahaan, rekan atau atasan di perusahaan sendiri dianggap "pihak dalam" (uchi), jadi sebut tanpa さん (山田は) dan gunakan Kenjougo.',
   },
   'n4-u10-dengar-baca': {
-    headline: 'Simak & Baca Etika Menyambut Tamu',
+    headline: 'Pahami Dialog Layanan & Resepsionis',
     subtitle:
       'Pahami alur percakapan resepsionis, permintaan maaf formal, dan kalimat penutup wawancara kerja di Jepang.',
     items: [
@@ -1491,7 +1715,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Bedakan いただいております / ありがとうございます: untuk berterima kasih atas waktu tamu, gunakan お時間をいただきありがとうございます.',
   },
   'n4-u10-bicara-rakit': {
-    headline: 'Latih Bahasa Hormat Siap Kerja & JLPT N4',
+    headline: 'Layani Tamu dengan Bahasa Hormat',
     subtitle:
       'Rangkai dan ucapkan kalimat layanan tamu seperti mengirim dokumen, menerima hadiah, dan memanggilkan taksi.',
     items: [
