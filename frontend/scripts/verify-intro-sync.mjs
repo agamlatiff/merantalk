@@ -265,7 +265,7 @@ for (const slug of allSlugs) {
 
 // ── 5. Zero-beginner guides & jargon cleanup checks ──
 {
-  for (const slug of ['n5-vokal-utama-hiragana', 'en-a1-u1-kosakata']) {
+  for (const slug of ['n5-vokal-utama-hiragana', 'en-a1-u0-alfabet-az']) {
     const deck = getLessonIntroDeck(slug)
     assert.ok(deck?.zeroBeginnerGuide, `Expected zeroBeginnerGuide on ${slug}`)
     assert.equal(deck.zeroBeginnerGuide.cards.length, 3, `Expected 3 guide cards on ${slug}`)

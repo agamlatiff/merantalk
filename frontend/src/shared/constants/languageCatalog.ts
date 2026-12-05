@@ -156,6 +156,11 @@ export function supportsGermanAlphabetStudio(code?: string): boolean {
   return code?.trim().toLowerCase() === 'de'
 }
 
+export function supportsEnglishAlphabetStudio(code?: string): boolean {
+  const normalized = code?.trim().toLowerCase() ?? ''
+  return normalized === 'en-us' || normalized === 'en' || normalized === 'en-gb'
+}
+
 /**
  * Resolves the canonical guest default language matching backend `/curriculum` SSOT:
  * explicit request (UUID or code) -> active Japanese (`ja`) -> first active language.

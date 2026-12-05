@@ -628,6 +628,14 @@ export const LessonIntroView: FC<LessonIntroViewProps> = ({
                   <Translate weight="bold" className="w-4 h-4" />
                   Huruf &amp; Bunyi Jerman (Ä Ö Ü ß)
                 </Link>
+              ) : speechLocale === 'en-US' ? (
+                <Link
+                  to="/alfabet/en"
+                  className="inline-flex items-center gap-1.5 text-xs font-brand font-black text-blue-700 hover:text-blue-800 px-3 py-2 rounded-xl hover:bg-blue-50 transition-colors"
+                >
+                  <Translate weight="bold" className="w-4 h-4" />
+                  Bunyi &amp; Ejaan Inggris (th, sh, A–Z)
+                </Link>
               ) : (
                 <span className="text-xs font-semibold text-slate-500">
                   {resolvedCounter}

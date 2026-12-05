@@ -28,6 +28,7 @@ import {
 } from '@/features/flashcard/services/flashcardService'
 import { useActiveLanguageCode } from '@/features/exercise/hooks/useActiveSpeechLocale'
 import {
+  supportsEnglishAlphabetStudio,
   supportsGermanAlphabetStudio,
   supportsKanaBoard,
 } from '@/shared/constants/languageCatalog'
@@ -123,7 +124,17 @@ export const useAppLeftSidebar = () => {
                 tourId: 'nav-kana',
               },
             ]
-          : []),
+          : supportsEnglishAlphabetStudio(activeLanguageCode)
+            ? [
+                {
+                  label: 'Huruf',
+                  tooltip: 'Langkah 1 • Pelafalan Vokal, Bunyi th/sh & Ejaan Inggris',
+                  href: '/alfabet/en',
+                  icon: Translate,
+                  tourId: 'nav-kana',
+                },
+              ]
+            : []),
       {
         label: 'Flashcard',
         tooltip:

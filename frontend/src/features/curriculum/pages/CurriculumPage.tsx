@@ -31,6 +31,7 @@ import { useCurriculumPage } from "@/features/curriculum/hooks/useCurriculumPage
 import {
   formatLevelDisplayLabel,
   getDefaultBeginnerLevel,
+  supportsEnglishAlphabetStudio,
   supportsGermanAlphabetStudio,
   supportsKanaBoard,
 } from "@/shared/constants/languageCatalog"
@@ -38,6 +39,7 @@ import {
 const buildCurriculumTourSteps = (langCode: string): SpotlightTourStep[] => {
   const isJa = supportsKanaBoard(langCode)
   const isDe = supportsGermanAlphabetStudio(langCode)
+  const isEn = supportsEnglishAlphabetStudio(langCode)
 
   return [
     {
@@ -51,16 +53,22 @@ const buildCurriculumTourSteps = (langCode: string): SpotlightTourStep[] => {
       placement: 'bottom',
       padding: 12,
     },
-    ...(isJa || isDe
+    ...(isJa || isDe || isEn
       ? [
           {
             id: 'nav-kana',
             targetSelector: '[data-tour="nav-kana"]',
             badge: 'Langkah 1',
-            title: isDe ? 'Kenali Alfabet & Bunyi Jerman' : 'Kenali Aksara Dasar',
+            title: isDe
+              ? 'Kenali Alfabet & Bunyi Jerman'
+              : isEn
+                ? 'Kenali Bunyi & Ejaan Inggris'
+                : 'Kenali Aksara Dasar',
             description: isDe
               ? 'Baru mulai dari nol? Kenali 26 huruf A–Z, huruf khusus (Ä, Ö, Ü, ß), dan cara mengeja dengan audio penutur asli di menu Huruf.'
-              : 'Baru mulai dari nol? Kenali huruf Hiragana, Katakana & Kanji lengkap dengan audio penutur asli dan latihan cepat di menu Aksara.',
+              : isEn
+                ? 'Baru mulai dari nol? Latih vokal pendek vs panjang, bunyi th/sh/ch, dan cara mengeja huruf A–Z Amerika di menu Huruf.'
+                : 'Baru mulai dari nol? Kenali huruf Hiragana, Katakana & Kanji lengkap dengan audio penutur asli dan latihan cepat di menu Aksara.',
             mascotEmotion: 'explaining' as const,
             placement: 'right' as const,
             padding: 8,
@@ -178,7 +186,7 @@ export const CurriculumPage = () => {
     : activeLangCode === 'de'
       ? '/learn/de-a1-u0-alfabet-az'
       : activeLangCode.startsWith('en')
-        ? '/learn/en-a1-u1-kosakata'
+        ? '/learn/en-a1-u0-alfabet-az'
         : supportsKanaBoard(activeLangCode)
           ? '/learn/n5-vokal-utama-hiragana'
           : '/curriculum'
@@ -462,7 +470,9 @@ export const CurriculumPage = () => {
                         ? 'Kenali dulu bentuk dan bunyi huruf Hiragana serta latihan menulis goresan dasar sebelum masuk ke pelajaran pertama.'
                         : activeLangCode === 'de'
                           ? 'Kenali dulu 4 huruf khusus Jerman (Ä, Ö, Ü, ß) dan bunyi khasnya (ei, ie, sch, z, w) sebelum mulai pelajaran pertama.'
-                          : 'Mulai santai dari sapaan sehari-hari atau intip dulu panduan pola kalimat dasar biar makin percaya diri.'}
+                          : supportsEnglishAlphabetStudio(activeLangCode)
+                            ? 'Kenali dulu vokal pendek vs panjang, bunyi th/sh/ch, dan ejaan huruf A–Z Amerika sebelum mulai pelajaran pertama.'
+                            : 'Mulai santai dari sapaan sehari-hari atau intip dulu panduan pola kalimat dasar biar makin percaya diri.'}
                     </p>
                   </div>
                 </div>
@@ -493,6 +503,25 @@ export const CurriculumPage = () => {
                     >
                       <Translate weight="bold" className="w-4 h-4 shrink-0" />
                       <span>Kenali Huruf &amp; Bunyi Jerman (Ä, Ö, Ü, ß)</span>
+                    </Link>
+                    <Button3D
+                      variant="blue"
+                      size="sm"
+                      onClick={() => actions.handleStartLesson(firstLessonRoute)}
+                      className="text-xs"
+                    >
+                      <Play weight="fill" className="w-4 h-4 shrink-0" />
+                      <span>Mulai Pelajaran Pertama</span>
+                    </Button3D>
+                  </>
+                ) : supportsEnglishAlphabetStudio(activeLangCode) ? (
+                  <>
+                    <Link
+                      to="/alfabet/en"
+                      className={`${BUTTON_3D_TOKENS.base} ${BUTTON_3D_TOKENS.variants.emerald} ${BUTTON_3D_TOKENS.sizes.sm} text-xs`}
+                    >
+                      <Translate weight="bold" className="w-4 h-4 shrink-0" />
+                      <span>Kenali Bunyi &amp; Ejaan Inggris (th, sh, A–Z)</span>
                     </Link>
                     <Button3D
                       variant="blue"
