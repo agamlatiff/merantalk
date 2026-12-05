@@ -6176,7 +6176,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     ],
   },
   'en-a2-u1-kosakata': {
-    headline: 'Rahasia Pelafalan Akhiran \'-ed\': Jangan Semuanya Dibaca \'-ed\'!',
+    headline: 'Tiga Bunyi -ed & Penanda Lampau',
     subtitle: 'Pelajar Indonesia sering membaca \'worked\' sebagai \'work-ed\' (2 suku kata). Padahal penutur asli AS membacanya 1 suku kata /wɜːrkt/! Hanya kata berakhiran bunyi /t/ atau /d/ yang menambah suku kata /ɪd/.',
     items: [
       {
@@ -6222,7 +6222,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Jangan pernah mengucapkan \'yesterday night\'! Untuk kemarin pagi/siang/sore kita memakai \'yesterday morning/afternoon\', tetapi khusus tadi malam WAJIB memakai \'last night\'!',
   },
   'en-a2-u1-pola-kalimat': {
-    headline: 'Kata Kerja Tak Beraturan (Irregular) & Pertanyaan Lampau dengan \'Did\'',
+    headline: 'Cerita Lampau: Was, Were & Did',
     subtitle: 'Banyak kata kerja sehari-hari paling sering dipakai justru tidak memakai \'-ed\', melainkan berubah bentuk unik (go -> went, take -> took, have -> had)!',
     items: [
       {
@@ -6268,7 +6268,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Kesalahan paling sering di percakapan: \'I didn\'t went\' atau \'Did you saw that?\'. Ingat: \'did\' itu magnet yang menarik kembali kata kerja ke bentuk dasar V1 (\'didn\'t go\', \'Did you see\')!',
   },
   'en-a2-u1-menyimak-bicara': {
-    headline: 'Menyusun Alur Cerita Masa Lalu yang Runtut (Storytelling Connectors)',
+    headline: 'Bagikan Riwayat Studi & Karier',
     subtitle: 'Saat menceritakan perjalanan kuliah atau magang pertamamu, gunakan kata penghubung urutan waktu agar ceritamu enak diikuti.',
     items: [
       {
@@ -6314,7 +6314,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Di AS, baik \'major\' (mengambil jurusan) maupun \'intern\' (menjalani magang) lazim dipakai sebagai KATA KERJA Past Simple: \'I majored in...\' dan \'I interned at...\'!',
   },
   'en-a2-u2-kosakata': {
-    headline: 'Kosakata Rencana Studi Lanjut (Grad School) & Karier di AS',
+    headline: 'Target Karier, Beasiswa & Studi',
     subtitle: 'Kenali istilah resmi kampus dan rekrutmen di Amerika untuk membicarakan masa depanmu dengan meyakinkan.',
     items: [
       {
@@ -6360,7 +6360,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Jebakan L1 Bahasa Indonesia: \'mengikuti ujian/kelas\' JANGAN diterjemahkan \'follow the exam/class\' (itu artinya membuntuti dari belakang!). Gunakan \'take an exam\' dan \'take a class\'!',
   },
   'en-a2-u2-pola-kalimat': {
-    headline: 'Jangan Asal Pakai \'Will\' untuk Semua Kalimat \'Akan\'!',
+    headline: 'Rencana Going to vs Janji Will',
     subtitle: 'Di Bahasa Indonesia hanya ada satu kata \'akan\'. Di Bahasa Inggris, memakai \'will\' untuk rencana liburan yang sudah dipesan sebulan lalu terdengar kaku!',
     items: [
       {
@@ -6406,7 +6406,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Saat menawarkan bantuan spontan (\'Biar aku bawakan tasmu\'), JANGAN berkata \'I am going to carry your bag\' (seolah sudah direncanakan dari kemarin!). Katakan dengan sigap: \'I\'ll carry that for you!\'',
   },
   'en-a2-u2-menyimak-bicara': {
-    headline: 'Menjelaskan Alasan & Tujuan Masa Depan (\'to + V1\' vs \'for + Noun\')',
+    headline: 'Nyatakan Tujuan Studi & Karier',
     subtitle: 'Pelajar Indonesia sering terjebak menerjemahkan kata \'untuk\' selalu menjadi \'for\' (\'for study\' — SALAH!). Pelajari rumus bersihnya!',
     items: [
       {
@@ -6452,7 +6452,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Di AS, daftar riwayat hidup (CV singkat 1 halaman untuk melamar kerja industri) disebut \'resume\' (/ˈrezəmeɪ/)—sedangkan istilah \'CV\' di AS hanya dipakai untuk akademisi/dosen/peneliti!',
   },
   'en-a2-u3-kosakata': {
-    headline: 'Istilah Wajib Sebelum Tanda Tangan Kontrak Apartemen di AS',
+    headline: 'Sewa Apartemen, Lease & Tagihan',
     subtitle: 'Menyewa apartemen di kota kampus AS punya kosakata khusus yang berbeda dari Indonesia maupun Inggris (di Inggris disebut \'flat\', di AS selalu \'apartment\'!).',
     items: [
       {
@@ -6498,7 +6498,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Perhatikan: \'furniture\' (perabot rumah tangga) adalah UNCOUNTABLE NOUN! Jangan pernah berkata \'many furnitures\' atau \'a furniture\'—gunakan \'some furniture\' atau \'a piece of furniture\'!',
   },
   'en-a2-u3-pola-kalimat': {
-    headline: 'Menilai Kondisi Tempat Tinggal: Too Much, Too Many & Enough',
+    headline: 'Takar Jumlah: Much, Many & Enough',
     subtitle: 'Saat membandingkan kamar asrama atau apartemen, kita sering menilai cahaya matahari, kebisingan jalan, ruang lemari, atau jumlah stopkontak!',
     items: [
       {
@@ -6544,7 +6544,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Ingat lafal \'enough\' adalah /ɪˈnʌf/ (akhiran \'gh\' berbunyi /f/!), dan jangan pernah menulis \'enough big\'—selalu \'big enough\'!',
   },
   'en-a2-u3-menyimak-bicara': {
-    headline: 'Hidup Rukun dengan Roommate & Melapor Kerusakan Kamar',
+    headline: 'Atur Apartemen Bersama Roommate',
     subtitle: 'Berbagi apartemen atau kamar asrama di AS butuh komunikasi terbuka soal kebersihan, jam tenang, serta cara meminta teknisi gedung (\'maintenance\') memperbaiki fasilitas.',
     items: [
       {
@@ -6590,7 +6590,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Di AS keran air disebut \'faucet\' (/ˈfɔːsɪt/, bukan \'tap\' seperti di Inggris), dan membuang sampah keluar disebut \'take out the trash\'!',
   },
   'en-a2-u4-kosakata': {
-    headline: 'Budaya \'30-Day Return Policy\' yang Sangat Ramah di Amerika',
+    headline: 'Retur, Tukar Barang & Lacak Paket',
     subtitle: 'Berbeda dari banyak toko yang menulis \'Barang yang sudah dibeli tidak dapat dikembalikan\', hampir semua toko ritel & online di AS menerima retur atau tukar ukuran dalam 30 hari!',
     items: [
       {
@@ -6636,7 +6636,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Jangan berkata \'Your dress is too beautiful!\' jika ingin memuji—kata \'too\' mengandung makna \'kelebihan/masalah\'. Untuk pujian positif, gunakan \'so beautiful\' atau \'really beautiful\'!',
   },
   'en-a2-u4-pola-kalimat': {
-    headline: 'Menjelaskan Kronologi Keluhan Layanan dengan Jelas & Logis',
+    headline: 'Sambung Alasan: When, Because & So',
     subtitle: 'Saat menjelaskan masalah pesanan ke customer support, gabungkan kalimat pendekmu memakai \'when\', \'because\', dan \'so\' tanpa menumpuk kata sambung ganda!',
     items: [
       {
@@ -6682,7 +6682,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Perhatikan kata \'tear\': sebagai air mata dibaca /tɪr/, tetapi sebagai \'robekan kain/kertas\' dibaca /ter/ (berima dengan \'air\')!',
   },
   'en-a2-u4-menyimak-bicara': {
-    headline: 'Berbelanja Pakaian di Toko & Mengelola Tagihan Langganan Digital',
+    headline: 'Tukar Ukuran & Kelola Langganan',
     subtitle: 'Selain belanja fisik di mal AS, mahasiswa dan pekerja sering perlu menghubungi customer support soal tagihan langganan otomatis (\'subscription\') atau garansi (\'warranty\').',
     items: [
       {
@@ -6728,7 +6728,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Ingat aturan emas gabungan kata kerja: \'try it on\', \'turn it off\', \'pick them up\', \'fill it out\' (mengisi formulir di AS disebut \'fill out a form\'!).',
   },
   'en-a2-u5-kosakata': {
-    headline: 'Berobat di Amerika: Campus Clinic, Urgent Care & Pharmacy',
+    headline: 'Keluhan Sakit, Klinik & Apotek AS',
     subtitle: 'Sistem kesehatan di AS sangat terstruktur: untuk keluhan ringan-sedang mendadak (demam, keseleo, radang tenggorokan), pergilah ke \'Student Health Center\' atau \'Urgent Care\' (BUKAN \'Emergency Room / ER\' yang biayanya ribuan dolar untuk kondisi gawat darurat jiwa!).',
     items: [
       {
@@ -6759,6 +6759,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         mnemonic: 'Benda wajib yang selalu harus kamu bawa di dompet saat tinggal atau kuliah di AS!',
         speakText: 'Please bring your insurance card.',
       },
+      {
+        symbol: 'feel / felt dizzy • my ankle hurts',
+        reading: '/felt ˈdɪzi • hɜːrts/',
+        meaning: 'Merasa pusing berputar • pergelangan kaki terasa nyeri',
+        mnemonic: 'Gunakan \'feel/felt + sifat sensasi\' (\'I felt dizzy\') dan akhiran \'-s\' untuk satu bagian tubuh (\'My right ankle hurts\')!',
+        speakText: 'I suddenly felt dizzy, and my ankle still hurts.',
+      },
     ],
     grammarSummary: {
       code: 'GP-EN-A2-005',
@@ -6774,7 +6781,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Bedakan \'headache\' (kepala nyeri/cenut-cenut) dengan \'dizzy\' (kepala kliyengan/berputar seperti mau pingsan: \'I feel dizzy\', BUKAN \'I have a dizzy\')!',
   },
   'en-a2-u5-pola-kalimat': {
-    headline: 'Memberi & Meminta Saran yang Sopan dengan \'Should / Shouldn\'t\'',
+    headline: 'Beri Saran Sehat: Should & Shouldn\'t',
     subtitle: 'Saat teman kurang enak badan atau dokter memberi anjuran pemulihan, modal \'should\' memberi nasihat yang hangat tanpa terdengar memerintah keras.',
     items: [
       {
@@ -6820,7 +6827,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Ingat pasangan kata alami minum obat dalam Bahasa Inggris: kita TIDAK \'drink medicine\' (kecuali sirup cair kadang bisa, tapi tidak lazim)—selalu katakan \'TAKE medicine / take two tablets\'!',
   },
   'en-a2-u5-menyimak-bicara': {
-    headline: 'Menebus Resep di Apotek & Mengirim Kabar Izin Sakit',
+    headline: 'Tebus Resep & Izin Sakit Resmi',
     subtitle: 'Di AS, dokter klinik mengirimkan resep secara elektronik langsung ke cabang apotek pilihanmu (\'send the prescription electronically\')—praktis sekali!',
     items: [
       {
@@ -6866,7 +6873,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Jangan pernah tertukar format tanggal AS (MM/DD/YYYY) di formulir klinik atau visa! Supaya 100% bebas salah paham saat berbicara, sebutkan nama bulannya: \'July fourth, two thousand two\'.',
   },
   'en-a2-u6-kosakata': {
-    headline: 'Menceritakan Pengalaman Hidup Tanpa Menyebut Kapan Terjadinya',
+    headline: 'Cerita Pengalaman: Have, Ever & Never',
     subtitle: 'Dalam Bahasa Indonesia kita cukup memakai kata \'pernah\' atau \'belum pernah\'. Dalam Bahasa Inggris, pengalaman sepanjang hidup sampai detik ini menggunakan Present Perfect: have/has + bentuk V3!',
     items: [
       {
@@ -6912,7 +6919,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Jangan pernah memasangkan Present Perfect dengan waktu lampau yang sudah selesai seperti \'yesterday\' atau \'last year\' (SALAH: \'I have visited Bali last year\' -> BENAR: \'I visited Bali last year\' atau \'I have visited Bali twice\').',
   },
   'en-a2-u6-pola-kalimat': {
-    headline: 'Melaporkan Progres Tugas: Just, Already & Yet',
+    headline: 'Hasil Kini: Just, Already & Yet',
     subtitle: 'Di tempat kerja AS, rekan tim sering menanyakan progres tugas (\'Sudah dikirim belum?\'). Tiga kata kunci Present Perfect ini membuat laporanmu terdengar sangat natural!',
     items: [
       {
@@ -6958,7 +6965,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Catatan gaya American English sehari-hari: dalam obrolan lisan di AS, orang Amerika juga sering memakai \'just/already/yet\' dengan Past Simple (\'Did you eat yet?\'), NAMUN dalam penulisan email profesional dan ujian bahasa Inggris, utamakan Present Perfect (\'Have you eaten yet?\')!',
   },
   'en-a2-u6-menyimak-bicara': {
-    headline: 'Menjelaskan Sudah Berapa Lama: Jangan Pakai Present Simple!',
+    headline: 'Sebut Durasi: For vs Since',
     subtitle: 'Dalam Bahasa Indonesia kita berkata \'Saya tinggal di sini sejak 2023\'. Jika diterjemahkan mentah menjadi \'I live here since 2023\', itu SALAH secara grammar Inggris! Gunakan Present Perfect!',
     items: [
       {
@@ -7004,7 +7011,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Hati-hati dengan frasa \'have had\' (\'I have had a laptop since May\'): \'have\' pertama adalah kata bantu Present Perfect, sedangkan \'had\' kedua adalah V3 dari kata kerja \'have\' (memiliki)—100% benar dan sangat sering muncul!',
   },
   'en-a2-u7-kosakata': {
-    headline: 'Menyatakan Keharusan di Amerika: \'Have to\' Jauh Lebih Sering Dipakai Lisan!',
+    headline: 'Aturan Wajib: Have to & Must',
     subtitle: 'Buku tata bahasa lama sering menonjolkan \'must\', padahal dalam percakapan sehari-hari di kampus dan kantor AS, penutur asli 90% lebih sering memakai \'have to / has to\' untuk kewajiban nyata!',
     items: [
       {
@@ -7050,7 +7057,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Ingat: jika kamu ingin menceritakan \'Kemarin saya harus lembur\', JANGAN pernah berkata \'Yesterday I must work late\'—kata \'must\' tidak bisa dipakai untuk kejadian kemarin! Selalu katakan: \'Yesterday I had to work late.\'',
   },
   'en-a2-u7-pola-kalimat': {
-    headline: 'AWAS JEBAKAN FATAL: \'Don\'t Have To\' vs \'Must Not\' Artinya Beda Jauh!',
+    headline: 'Beda Don\'t Have To & Mustn\'t',
     subtitle: 'Saat positif, \'have to\' dan \'must\' sama-sama berarti \'harus\'. TAPI saat diubah menjadi negatif, artinya berpisah 180 derajat! Banyak pelajar salah paham di aturan kerja karena hal ini.',
     items: [
       {
@@ -7096,7 +7103,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Tips pelafalan US: jika disingkat menjadi \'mustn\'t\', huruf \'t\' pertama BISU (/ˈmʌsənt/), namun di Amerika orang jauh lebih suka mengucapkannya utuh dan tegas \'must not\' (/mʌst nɑːt/) untuk larangan resmi, atau \'can\'t\' dalam obrolan sehari-hari!',
   },
   'en-a2-u7-menyimak-bicara': {
-    headline: 'Memberi Saran Tanpa Terdengar Menggurui (Should & I Think You Should)',
+    headline: 'Beri Saran Bijak di Kampus',
     subtitle: 'Di budaya kampus dan kerja AS, memerintah rekan sejawat dengan \'You must...\' terdengar terlalu keras. Gunakan \'should\' yang diperhalus agar saranmu diterima dengan hangat!',
     items: [
       {
@@ -7142,7 +7149,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Setelah \'should\', gunakan kata kerja dasar V1 murni tanpa \'to\' dan tanpa \'-s\' untuk semua subjek (\'She should apply\', BUKAN \'She should applies\' atau \'She should to apply\')!',
   },
   'en-a2-u8-kosakata': {
-    headline: 'Naik Kelas dari \'Please + V1\' ke \'Could You...?\': Rahasia Kesopanan di AS',
+    headline: 'Minta Tolong Sopan: Could You & I',
     subtitle: 'Menulis \'Please send me the file\' di email kepada dosen atau klien sering terasa agak memerintah (\'bossy\'). Mengubahnya menjadi pertanyaan \'Could you...?\' langsung terdengar jauh lebih respek!',
     items: [
       {
@@ -7188,7 +7195,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Saat mengiyakan pertanyaan \'Could you...?\', jangan menjawab kaku \'Yes, I could\'! Jawablah dengan ramah ala Amerika: \'Sure!\', \'Of course!\', \'Happy to!\', atau \'No problem at all!\'',
   },
   'en-a2-u8-pola-kalimat': {
-    headline: 'Tingkat Kesopanan Tertinggi: \'Would You Mind + V-ing?\' (Hati-hati Menjawab Yes/No!)',
+    headline: 'Pakai Would You Mind & Jawabannya',
     subtitle: 'Saat meminta bantuan yang agak merepotkan (memindah jadwal rapat, bertukar kursi di pesawat, mengecilkan suara), gunakan \'Would you mind...?\'. Tapi awas jebakan logika jawabannya!',
     items: [
       {
@@ -7234,7 +7241,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Ungkapan jadwal kantor AS yang wajib tahu: \'push a meeting back\' = memundurkan jam rapat lebih siang/sore, sedangkan \'move a meeting up\' = memajukan jam rapat lebih awal!',
   },
   'en-a2-u8-menyimak-bicara': {
-    headline: 'Proaktif Menawarkan Bantuan di Kantor & Kampus AS',
+    headline: 'Tawarkan Bantuan & Kerja Tim',
     subtitle: 'Rekan kerja terbaik bukan hanya tahu cara meminta bantuan, melainkan juga proaktif menawarkan bantuan secara luwes tanpa terkesan mengambil alih pekerjaan orang lain!',
     items: [
       {
@@ -7280,7 +7287,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Idiom khas Amerika \'I\'m all set!\' (/aɪm ɔːl set/) sangat serbaguna—dipakai di kantor, kasir toko, maupun restoran untuk mengatakan \'Saya sudah cukup / sudah beres semua, terima kasih!\'',
   },
   'en-a2-u9-kosakata': {
-    headline: 'Saat Dua Kata Kerja Bertemu: Kelompok Wajib \'-ing\' (V-ing)!',
+    headline: 'Kata Kerja yang Diikuti Akhiran -ing',
     subtitle: 'Dalam Bahasa Indonesia kita bebas merangkai \'selesai makan\' atau \'menikmati belajar\'. Dalam Bahasa Inggris, kata kerja pertama menentukan \'seragam\' kata kerja kedua—dan kelompok pertama ini WAJIB memakai V-ing!',
     items: [
       {
@@ -7326,7 +7333,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Waspadai jebakan nomor satu pelajar Indonesia: \'He suggested me to buy a Mac\' -> SALAH GANDA! Kata kerja \'suggest\' tidak boleh diikuti \'orang + to V1\'. Katakan dengan bersih: \'He suggested buying a Mac\' atau \'He suggested that I buy a Mac\'!',
   },
   'en-a2-u9-pola-kalimat': {
-    headline: 'Kelompok \'To + V1\' vs Aturan Mutlak \'Kata Depan + V-ing\'!',
+    headline: 'Beda Pola \'to\' dan Akhiran -ing',
     subtitle: 'Kata kerja berorientasi niat masa depan memakai \'to + V1\'. Sebaliknya, setiap kata kerja yang jatuh tepat SETELAH kata depan (in, at, for, about, without, before) WAJIB menjadi V-ing!',
     items: [
       {
@@ -7372,7 +7379,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Bedakan arti kata kerja \'manage\': jika diikuti benda (\'manage a team\') artinya mengelola/memimpin, tetapi jika diikuti \'to + V1\' (\'manage to solve the issue\') artinya BERHASIL menyelesaikan sesuatu yang menantang!',
   },
   'en-a2-u9-menyimak-bicara': {
-    headline: 'Membuka Kalimat dengan Aktivitas: Gunakan \'V-ing\' + Kata Kerja Tunggal!',
+    headline: 'Bentuk -ing sebagai Pembuka Kalimat',
     subtitle: 'Dalam Bahasa Indonesia kita sering memulai kalimat dengan kata kerja: \'Membaca jurnal berbahasa Inggris membutuhkan latihan.\' Dalam Bahasa Inggris, kata kerja telanjang DILARANG menjadi subjek—ubah dulu menjadi V-ing!',
     items: [
       {
@@ -7418,7 +7425,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Ingat: jika kata kerja ditaruh di awal kalimat TANPA \'-ing\' (\'Read books every day is good\'), kalimatnya salah karena berubah menjadi kalimat perintah (\'Bacalah buku!\'). Ubah ke \'Reading books every day is good\'!',
   },
   'en-a2-u10-kosakata': {
-    headline: 'Merangkai Dua Kejadian secara Presisi: Before, After, As Soon As & Until',
+    headline: 'Kata Sambung: Before, After & Until',
     subtitle: 'Komunikasi profesional menuntut urutan langkah yang jelas: mana yang harus beres lebih dulu, kapan tindakan berikutnya langsung dimulai, dan batas akhirnya!',
     items: [
       {
@@ -7464,7 +7471,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Jangan tertukar \'until\' (durasi bertahan sampai titik berhenti: \'I worked until 6 p.m.\') dengan \'by\' (batas waktu tenggat maksimal: \'Submit the form by 6 p.m.\' = paling lambat jam 6 sore)!',
   },
   'en-a2-u10-pola-kalimat': {
-    headline: 'Hukum Besi Grammar Inggris: DILARANG Pakai \'Will\' di Dalam Kalimat Keterangan Waktu!',
+    headline: 'Atur Urutan Depan Tanpa Will',
     subtitle: 'Dalam Bahasa Indonesia masuk akal berpikir \'Ketika dia AKAN tiba besok...\'. Dalam Bahasa Inggris, bagian kalimat setelah when / before / after / as soon as / until HARAM memakai \'will\'—wajib pakai Present Simple!',
     items: [
       {
@@ -7510,7 +7517,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Jebakan ganda yang sering keluar dalam bahasa Inggris resmi: selain mengganti \'will\' menjadi Present Simple, perhatikan subjek orang ketiga tunggal! Jangan menulis \'when the manager arrive\' -> wajib pakai \'-s\': \'when the manager ARRIVES\'!',
   },
   'en-a2-u10-menyimak-bicara': {
-    headline: 'Membedakan \'While\', \'When\', dan \'During\' Tanpa Tertukar Lagi!',
+    headline: 'Beda While, When & During',
     subtitle: 'Ketiganya sering diterjemahkan \'saat/selama\' dalam Bahasa Indonesia, padahal tata bahasa pengikutnya di belakang sangat berbeda!',
     items: [
       {
@@ -7554,6 +7561,1026 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
       ],
     },
     contrastiveTip: 'Jangan tertukar \'during\' dengan \'for\'! Gunakan \'DURING\' untuk menjawab KAPAN (\'during the summer\'), dan gunakan \'FOR\' untuk menjawab BERAPA LAMA dengan angka durasi (\'for two months\', BUKAN \'during two months\')!',
+  },
+  'en-a2-u1-kontras': {
+    headline: 'Bedakan Bentuk Lampau & Sekarang',
+    subtitle: 'Hindari jebakan umum seperti memakai \'did\' bersama bentuk lampau (\'did went\') atau mencampur \'was\' dengan kata kerja aksi.',
+    items: [
+      {
+        symbol: 'Did you attend / Yes, I did',
+        reading: '/dɪd juː əˈtend/',
+        meaning: 'Apakah kamu hadir? (Setelah \'did\', kata kerja kembali dasar!)',
+        mnemonic: 'Jangan pernah berkata \'Did you attended?\' — \'did\' sudah membawa makna lampau!',
+        speakText: 'Did you attend the orientation yesterday?',
+      },
+      {
+        symbol: 'didn\'t go (bukan didn\'t went)',
+        reading: '/ˈdɪdənt ɡoʊ/',
+        meaning: 'Tidak pergi',
+        mnemonic: 'Setelah \'didn\'t\', gunakan kata dasar \'go\', bukan \'went\'.',
+        speakText: 'I didn\'t go to the seminar last Friday.',
+      },
+      {
+        symbol: 'was / were + tempat atau sifat',
+        reading: '/wʌz / wɜːr/',
+        meaning: 'Berada di... / Dulu terasa...',
+        mnemonic: 'Pakai \'was/were\' saat tidak ada kata kerja aksi, misalnya \'I was nervous\'.',
+        speakText: 'The campus tour was really helpful.',
+      },
+      {
+        symbol: 'graduated / moved / interned',
+        reading: '/ˈɡrædʒueɪtɪd/',
+        meaning: 'Lulus / Pindah / Magang',
+        mnemonic: 'Untuk aksi selesai dengan waktu jelas (\'in 2024\', \'last summer\'), pakai bentuk lampau langsung.',
+        speakText: 'She graduated from college two years ago.',
+      },
+    ],
+  },
+  'en-a2-u1-kosakata-lanjut': {
+    headline: 'Ekspresi Waktu & Cerita Lampau',
+    subtitle: 'Perkaya cerita masa lalumu dengan penanda waktu khas Amerika dan kata kerja tidak beraturan yang sering muncul di wawancara.',
+    items: [
+      {
+        symbol: 'the day before yesterday',
+        reading: '/ðə deɪ bɪˈfɔːr ˈjestərdeɪ/',
+        meaning: 'Kemarin lusa (dua hari lalu)',
+        mnemonic: 'Cara alami menyebut dua hari yang lalu dalam percakapan AS.',
+        speakText: 'I submitted the form the day before yesterday.',
+      },
+      {
+        symbol: 'a couple of weeks ago',
+        reading: '/ə ˈkʌpəl əv wiːks əˈɡoʊ/',
+        meaning: 'Beberapa minggu yang lalu',
+        mnemonic: 'Penanda waktu sangat populer di cerita kasual maupun kantor AS.',
+        speakText: 'We launched the new app a couple of weeks ago.',
+      },
+      {
+        symbol: 'met / spoke / wrote',
+        reading: '/met / spoʊk / roʊt/',
+        meaning: 'Bertemu / Berbicara / Menulis (bentuk lampau)',
+        mnemonic: 'Tiga kata kerja tak beraturan terpenting saat bercerita pengalaman kerja.',
+        speakText: 'I spoke with the hiring manager last Tuesday.',
+      },
+      {
+        symbol: 'spent / built / sent',
+        reading: '/spent / bɪlt / sent/',
+        meaning: 'Menghabiskan / Membangun / Mengirim (bentuk lampau)',
+        mnemonic: 'Perhatikan perubahan bunyi vokal dan akhiran \'-t\' (spent, built, sent).',
+        speakText: 'Our team built a prototype over the weekend.',
+      },
+    ],
+  },
+  'en-a2-u1-praktik-terpadu': {
+    headline: 'Ceritakan Pengalaman Saat Wawancara',
+    subtitle: 'Gabungkan kemampuan menyimak, membaca, dan bercerita tentang pengalaman magang atau kegiatan kampus dalam suasana wawancara kerja nyata.',
+    items: [
+      {
+        symbol: 'Tell me about your background.',
+        reading: '/tel miː əˈbaʊt jʊr ˈbækɡraʊnd/',
+        meaning: 'Ceritakan latar belakang pengalamanmu.',
+        mnemonic: 'Kalimat pembuka wawancara kerja paling umum di AS.',
+        speakText: 'Tell me a bit about your past experience.',
+      },
+      {
+        symbol: 'I handled / managed',
+        reading: '/aɪ ˈhændəld / ˈmænɪdʒd/',
+        meaning: 'Saya menangani / mengelola',
+        mnemonic: 'Kata kerja kuat saat menceritakan tanggung jawab tugas terdahulu.',
+        speakText: 'I handled customer questions at the front desk.',
+      },
+      {
+        symbol: 'learned a lot about',
+        reading: '/lɜːrnd ə lɑːt əˈbaʊt/',
+        meaning: 'Belajar banyak mengenai...',
+        mnemonic: 'Menunjukkan refleksi positif dari pengalaman lalu.',
+        speakText: 'I learned a lot about teamwork and time management.',
+      },
+      {
+        symbol: 'At first... later on...',
+        reading: '/æt fɜːrst ... ˈleɪtər ɑːn/',
+        meaning: 'Awalnya... kemudian...',
+        mnemonic: 'Urutan penuturan agar cerita pengalaman terdengar terstruktur dan jelas.',
+        speakText: 'At first I felt shy, but later on I led weekly meetings.',
+      },
+    ],
+  },
+  'en-a2-u2-kontras': {
+    headline: 'Kontras Going to, Will & Jadwal',
+    subtitle: 'Jangan tertukar saat membicarakan rencana matang (\'going to\'), keputusan mendadak saat itu juga (\'will\'), dan jadwal tetap transportasi/kuliah.',
+    items: [
+      {
+        symbol: 'I\'m going to + aksi (rencana matang)',
+        reading: '/aɪm ˈɡoʊɪŋ tuː/',
+        meaning: 'Saya berencana akan... (sudah dipikirkan sebelumnya)',
+        mnemonic: 'Pakai saat kamu sudah membeli tiket, daftar kursus, atau punya niat kuat.',
+        speakText: 'I\'m going to apply for the Fulbright grant this fall.',
+      },
+      {
+        symbol: 'I\'ll + aksi (spontan / sukarela)',
+        reading: '/aɪl/',
+        meaning: 'Oke, saya akan... (diputuskan detik itu juga)',
+        mnemonic: 'Pakai untuk menawarkan bantuan langsung atau merespons situasi mendadak.',
+        speakText: 'Wait here — I\'ll grab two copies for you.',
+      },
+      {
+        symbol: 'The flight leaves at 8 AM (jadwal tetap)',
+        reading: '/ði flaɪt liːvz/',
+        meaning: 'Pesawat berangkat pukul 8 pagi (jadwal resmi)',
+        mnemonic: 'Untuk jadwal pesawat, kereta, dan jam kuliah resmi, gunakan Present Simple.',
+        speakText: 'Our orientation starts at 9:00 AM sharp.',
+      },
+      {
+        symbol: 'Probably / I think + will (prediksi/opini)',
+        reading: '/ˈprɑːbəbli/',
+        meaning: 'Mungkin / Menurut saya akan...',
+        mnemonic: 'Opini atau tebakan masa depan tanpa bukti fisik kuat sering memakai \'will\'.',
+        speakText: 'I think the new policy will save time.',
+      },
+    ],
+  },
+  'en-a2-u2-kosakata-lanjut': {
+    headline: 'Frasa Beasiswa, Target & Proyek',
+    subtitle: 'Kuasai kosakata esensial untuk membahas target studi lanjut, dokumen beasiswa, dan tonggak pencapaian karier.',
+    items: [
+      {
+        symbol: 'letter of recommendation',
+        reading: '/ˈletər əv ˌrekəmenˈdeɪʃən/',
+        meaning: 'Surat rekomendasi dari dosen atau atasan',
+        mnemonic: 'Salah satu dokumen utama lamaran beasiswa dan sekolah pascasarjana di AS.',
+        speakText: 'I asked my professor for a letter of recommendation.',
+      },
+      {
+        symbol: 'tuition waiver / grant',
+        reading: '/tuˈɪʃən ˈweɪvər/',
+        meaning: 'Pembebasan biaya kuliah / dana hibah',
+        mnemonic: '\'Grant\' atau \'fellowship\' tidak perlu dikembalikan seperti pinjaman (\'student loan\').',
+        speakText: 'She received a partial tuition grant.',
+      },
+      {
+        symbol: 'long-term goal',
+        reading: '/ˌlɔːŋ ˈtɜːrm ɡoʊl/',
+        meaning: 'Target tujuan jangka panjang',
+        mnemonic: 'Lawan dari \'short-term goal\' (target jangka pendek 3-12 bulan ke depan).',
+        speakText: 'My long-term goal is to lead a product team.',
+      },
+      {
+        symbol: 'step by step / milestone',
+        reading: '/ˈmaɪlstoʊn/',
+        meaning: 'Bertahap / tonggak pencapaian penting',
+        mnemonic: 'Dipakai dalam rencana proyek maupun peta karier pribadi.',
+        speakText: 'Passing the exam is a major milestone for me.',
+      },
+    ],
+  },
+  'en-a2-u2-praktik-terpadu': {
+    headline: 'Paparkan Rencana Studi & Karier',
+    subtitle: 'Latih presentasi singkat 30 detik tentang rencana masa depanmu—mulai dari alasan memilih program hingga komitmen proyek mendatang.',
+    items: [
+      {
+        symbol: 'I plan to / I intend to',
+        reading: '/aɪ plæn tuː/',
+        meaning: 'Saya berencana untuk...',
+        mnemonic: 'Cara lebih profesional daripada sekadar \'I want to\' saat berbicara di panel wawancara.',
+        speakText: 'I plan to specialize in urban planning.',
+      },
+      {
+        symbol: 'so that I can',
+        reading: '/soʊ ðæt aɪ kæn/',
+        meaning: 'Supaya / agar saya bisa...',
+        mnemonic: 'Menghubungkan pilihan studi saat ini dengan dampak masa depan.',
+        speakText: 'I\'m learning data skills so that I can help small clinics.',
+      },
+      {
+        symbol: 'By next year, I\'ll...',
+        reading: '/baɪ nekst jɪr aɪl/',
+        meaning: 'Menjelang tahun depan, saya akan...',
+        mnemonic: 'Memasang tenggat jelas atas target masa depan.',
+        speakText: 'By next summer, I\'ll finish two research projects.',
+      },
+      {
+        symbol: 'Count on me to...',
+        reading: '/kaʊnt ɑːn miː tuː/',
+        meaning: 'Andalkan saya untuk...',
+        mnemonic: 'Frasa janji kerja tim yang hangat dan bertanggung jawab.',
+        speakText: 'You can count on me to deliver the slides on time.',
+      },
+    ],
+  },
+  'en-a2-u3-kontras': {
+    headline: 'Benda Terhitung vs Tak Terhitung',
+    subtitle: 'Mengapa orang Amerika tidak berkata \'two furnitures\' atau \'many information\'? Pahami beda benda terhitung & tak terhitung agar bebas salah.',
+    items: [
+      {
+        symbol: 'furniture / luggage / information (tanpa -s!)',
+        reading: '/ˈfɜːrnɪtʃər/',
+        meaning: 'Perabotan / Bagasi / Informasi (selalu tunggal)',
+        mnemonic: 'JANGAN tambah \'-s\'! Gunakan \'a piece of furniture\' atau \'some furniture\'.',
+        speakText: 'The apartment already has some nice furniture.',
+      },
+      {
+        symbol: 'how much vs how many',
+        reading: '/haʊ mʌtʃ / haʊ ˈmeni/',
+        meaning: 'Berapa banyak? (tak terhitung vs terhitung jamak)',
+        mnemonic: '\'How much rent/water/time\' vs \'How many rooms/chairs/keys\'.',
+        speakText: 'How much security deposit do they require?',
+      },
+      {
+        symbol: 'too much / too many vs enough',
+        reading: '/tuː mʌtʃ / ɪˈnʌf/',
+        meaning: 'Terlalu banyak vs Cukup',
+        mnemonic: '\'Enough\' bisa dipakai untuk KEDUANYA: \'enough space\' dan \'enough closets\'.',
+        speakText: 'There isn\'t enough light in the hallway.',
+      },
+      {
+        symbol: 'a few vs a little',
+        reading: '/ə fjuː / ə ˈlɪtəl/',
+        meaning: 'Sedikit/beberapa (benda terhitung) vs Sedikit (tak terhitung)',
+        mnemonic: '\'A few roommates\' vs \'a little noise\'.',
+        speakText: 'We still have a few boxes to unpack.',
+      },
+    ],
+  },
+  'en-a2-u3-kosakata-lanjut': {
+    headline: 'Fasilitas Gedung & Utilitas Sewa',
+    subtitle: 'Kenali istilah fasilitas di iklan apartemen Amerika agar tahu apa saja yang sudah termasuk sewa dan mana yang harus dibayar terpisah.',
+    items: [
+      {
+        symbol: 'in-unit laundry / shared laundry',
+        reading: '/ɪn ˈjuːnɪt ˈlɔːndri/',
+        meaning: 'Mesin cuci di dalam unit / ruang cuci bersama di gedung',
+        mnemonic: 'Faktor penentu utama harga sewa apartemen di kota besar AS.',
+        speakText: 'Does this apartment come with in-unit laundry?',
+      },
+      {
+        symbol: 'security deposit',
+        reading: '/sɪˈkjʊrəti dɪˈpɑːzɪt/',
+        meaning: 'Uang jaminan sewa (dikembalikan saat keluar jika unit mulus)',
+        mnemonic: 'Biasanya setara 1 bulan sewa dan dibayar saat tanda tangan kontrak.',
+        speakText: 'Your security deposit is refundable at move-out.',
+      },
+      {
+        symbol: 'heating & cooling (HVAC)',
+        reading: '/ˈhiːtɪŋ ænd ˈkuːlɪŋ/',
+        meaning: 'Pemanas musim dingin & pendingin AC',
+        mnemonic: 'Penting dicek di AS bagian utara/timur: \'Is heating included in the rent?\'',
+        speakText: 'Heating and water are included in the rent.',
+      },
+      {
+        symbol: 'pet-friendly / sublet',
+        reading: '/ˈpet ˈfrendli / ˈsʌblet/',
+        meaning: 'Boleh bawa hewan peliharaan / oper kontrak sewa sementara',
+        mnemonic: '\'Subletting\' penting diketahui jika kamu pulang ke tanah air saat liburan musim panas.',
+        speakText: 'Ask the landlord before you sublet the room.',
+      },
+    ],
+  },
+  'en-a2-u3-praktik-terpadu': {
+    headline: 'Tur Apartemen & Lapor Kerusakan',
+    subtitle: 'Praktikkan situasi nyata menghubungi pengelola gedung: mulai dari mengecek ketersediaan unit hingga melapor keran bocor ke bagian perbaikan.',
+    items: [
+      {
+        symbol: 'I\'m calling about the apartment listing.',
+        reading: '/aɪm ˈkɔːlɪŋ əˈbaʊt ðə ˈlɪstɪŋ/',
+        meaning: 'Saya menelepon terkait iklan apartemen tersebut.',
+        mnemonic: 'Pembuka telepon atau tur langsung kepada agen properti.',
+        speakText: 'I\'m calling about the two-bedroom listing on Oak Street.',
+      },
+      {
+        symbol: 'The sink is leaking / heater isn\'t working',
+        reading: '/ðə sɪŋk ɪz ˈliːkɪŋ/',
+        meaning: 'Wastafelnya bocor / pemanasnya tidak menyala',
+        mnemonic: 'Laporan perbaikan standar ke portal pemeliharaan gedung.',
+        speakText: 'The kitchen sink has been leaking since morning.',
+      },
+      {
+        symbol: 'schedule a walkthrough / maintenance visit',
+        reading: '/ˈskedʒuːl ə ˈwɔːkθruː/',
+        meaning: 'Menjadwalkan tur keliling unit / kunjungan teknisi',
+        mnemonic: 'Di AS, teknisi butuh izin masuk sebelum datang jika kamu tidak di rumah.',
+        speakText: 'Can we schedule a maintenance visit tomorrow afternoon?',
+      },
+      {
+        symbol: 'permission to enter',
+        reading: '/pərˈmɪʃən tuː ˈentər/',
+        meaning: 'Izin masuk unit bagi teknisi saat penyewa sedang pergi',
+        mnemonic: 'Istilah wajib di formulir perbaikan apartemen Amerika.',
+        speakText: 'You have permission to enter between 1 PM and 4 PM.',
+      },
+    ],
+  },
+  'en-a2-u4-kontras': {
+    headline: 'Bandingkan Harga, Kualitas & Promo',
+    subtitle: 'Pahami perbandingan tingkat lebih dan paling (\'cheaper\', \'more durable\', \'the best value\') tanpa terjebak bentuk ganda seperti \'more better\'.',
+    items: [
+      {
+        symbol: '-er vs more (panjang kata sifat)',
+        reading: '/ˈtʃiːpər / mɔːr ˈdʊrəbəl/',
+        meaning: 'Lebih murah (1 suku kata) vs Lebih awet (kata panjang)',
+        mnemonic: 'Jangan pernah menggabung \'more cheaper\' — pilih satu saja!',
+        speakText: 'This jacket is warmer and lighter than the blue one.',
+      },
+      {
+        symbol: 'better / worse / farther (bentuk tak beraturan)',
+        reading: '/ˈbetər / wɜːrs/',
+        meaning: 'Lebih baik / Lebih buruk / Lebih jauh',
+        mnemonic: 'Jebakan klasik: bukan \'gooder\', melainkan \'better\' dan \'the best\'!',
+        speakText: 'Customer service here is much better than online chat.',
+      },
+      {
+        symbol: 'not as ... as (perbandingan setara/kurang)',
+        reading: '/nɑːt æz ... æz/',
+        meaning: 'Tidak se-... itu dibandingkan...',
+        mnemonic: 'Cara halus membandingkan kualitas tanpa terdengar terlalu kasar.',
+        speakText: 'This fabric isn\'t as soft as the cotton version.',
+      },
+      {
+        symbol: 'by far the best / the cheapest',
+        reading: '/baɪ fɑːr ðə best/',
+        meaning: 'Sejauh ini yang terbaik / yang termurah',
+        mnemonic: 'Selalu pakai \'the\' sebelum tingkat paling (-est / most).',
+        speakText: 'This backpack is the lightest model in the store.',
+      },
+    ],
+  },
+  'en-a2-u4-kosakata-lanjut': {
+    headline: 'Istilah Kasir, Garansi & Pengiriman',
+    subtitle: 'Pahami kata dan frasa penting di toko ritel AS serta email notifikasi paket dari kurir seperti UPS, FedEx, dan USPS.',
+    items: [
+      {
+        symbol: 'within 30 days (return window)',
+        reading: '/wɪˈðɪn ˈθɜːrti deɪz/',
+        meaning: 'Dalam batas waktu 30 hari',
+        mnemonic: 'Kebijakan ritel AS umumnya memberi masa retur 14 hingga 30 hari dengan struk.',
+        speakText: 'You can return unworn items within 30 days.',
+      },
+      {
+        symbol: 'original packaging & receipt',
+        reading: '/əˈrɪdʒənəl ˈpækɪdʒɪŋ/',
+        meaning: 'Kemasan asli dan struk pembelian',
+        mnemonic: 'Syarat standar agar barang bisa ditukar penuh tanpa potongan.',
+        speakText: 'Please keep the original packaging and receipt.',
+      },
+      {
+        symbol: 'out for delivery',
+        reading: '/aʊt fɔːr dɪˈlɪvəri/',
+        meaning: 'Sedang dalam perjalanan diantar kurir hari ini',
+        mnemonic: 'Status pelacakan favorit: paket sudah keluar dari gudang lokal menuju alamatmu.',
+        speakText: 'My package is out for delivery right now.',
+      },
+      {
+        symbol: 'damaged in transit / missing item',
+        reading: '/ˈdæmɪdʒd ɪn ˈtrænzɪt/',
+        meaning: 'Rusak selama pengiriman / ada barang yang kurang',
+        mnemonic: 'Alasan resmi yang dipilih di menu komplain toko daring.',
+        speakText: 'One mug arrived cracked — it was damaged in transit.',
+      },
+    ],
+  },
+  'en-a2-u4-praktik-terpadu': {
+    headline: 'Ajukan Retur & Klaim Pesanan',
+    subtitle: 'Latih percakapan sopan namun tegas di konter layanan pelanggan maupun email komplain saat barang tertukar atau kurir salah antar.',
+    items: [
+      {
+        symbol: 'I\'d like to return / exchange this.',
+        reading: '/aɪd laɪk tuː rɪˈtɜːrn ðɪs/',
+        meaning: 'Saya ingin mengembalikan / menukar barang ini.',
+        mnemonic: 'Pembuka jauh lebih sopan daripada langsung berkata \'Give my money back\'.',
+        speakText: 'I\'d like to exchange this sweater for a medium.',
+      },
+      {
+        symbol: 'Wait for the refund to clear',
+        reading: '/weɪt fɔːr ðə ˈriːfʌnd tuː klɪr/',
+        meaning: 'Menunggu dana pengembalian masuk ke rekening',
+        mnemonic: 'Di kartu debit/kredit AS, dana retur biasanya masuk dalam 3–5 hari kerja.',
+        speakText: 'Your refund will clear in three to five business days.',
+      },
+      {
+        symbol: 'delivered to the wrong address',
+        reading: '/dɪˈlɪvərd tuː ðə rɔːŋ ˈædres/',
+        meaning: 'Diantar ke alamat yang salah',
+        mnemonic: 'Frasa baku saat paket berstatus terkirim tetapi tidak ada di depan pintu.',
+        speakText: 'The photo shows it was delivered to the wrong door.',
+      },
+      {
+        symbol: 'print a return label',
+        reading: '/prɪnt ə rɪˈtɜːrn ˈleɪbəl/',
+        meaning: 'Mencetak label alamat retur paket',
+        mnemonic: 'Biasanya toko online mengirim PDF label gratis lewat email.',
+        speakText: 'Could you email me a prepaid return label?',
+      },
+    ],
+  },
+  'en-a2-u5-kontras': {
+    headline: 'Bedakan Have, Feel & Hurts Klinik',
+    subtitle: 'Hindari mencampur pola keluhan medis: kapan memakai \'I have a...\', \'I feel...\', atau \'My [bagian tubuh] hurts / aches\'.',
+    items: [
+      {
+        symbol: 'I have a + gejala kata benda',
+        reading: '/aɪ hæv ə/',
+        meaning: 'Saya mengalami sakit/gejala...',
+        mnemonic: 'Dipakai untuk fever, cough, cold, sore throat, headache, rash.',
+        speakText: 'I have a mild fever and a sore throat.',
+      },
+      {
+        symbol: 'I feel / I felt + kata sifat sensasi',
+        reading: '/aɪ fiːl / felt/',
+        meaning: 'Saya merasa... (pusing/mual/lelah)',
+        mnemonic: 'Jangan berkata \'I have dizzy\' — \'dizzy\' & \'nauseous\' adalah sensasi!',
+        speakText: 'I felt dizzy right after standing up.',
+      },
+      {
+        symbol: 'My [tubuh tunggal] hurts / aches',
+        reading: '/maɪ ... hɜːrts/',
+        meaning: '[Bagian tubuh] saya sakit/nyeri',
+        mnemonic: 'Untuk satu bagian tubuh (\'My knee hurts\'), tambahkan \'-s\'! Untuk dua (\'My eyes hurt\'), tanpa \'-s\'.',
+        speakText: 'My lower back hurts after sitting all day.',
+      },
+      {
+        symbol: 'I\'ve been feeling + sifat (sejak kapan)',
+        reading: '/aɪv bɪn ˈfiːlɪŋ/',
+        meaning: 'Saya terus merasa... sejak...',
+        mnemonic: 'Sangat berguna saat perawat menanyakan sudah berapa lama kamu sakit.',
+        speakText: 'I\'ve been feeling exhausted since Monday.',
+      },
+    ],
+  },
+  'en-a2-u5-kosakata-lanjut': {
+    headline: 'Istilah Asuransi, Dosis & Gejala',
+    subtitle: 'Kenali istilah label obat di botol apotek AS dan terminologi dasar asuransi kesehatan mahasiswa agar tidak keliru minum dosis.',
+    items: [
+      {
+        symbol: 'allergic reaction / side effect',
+        reading: '/ˈsaɪd ɪˈfekt/',
+        meaning: 'Reaksi alergi / Efek samping obat',
+        mnemonic: 'Pertanyaan wajib apoteker: \'Are you allergic to any medication?\'',
+        speakText: 'This medicine may cause mild drowsiness as a side effect.',
+      },
+      {
+        symbol: 'take with food / empty stomach',
+        reading: '/teɪk wɪð fuːd/',
+        meaning: 'Minum bersama makanan / saat perut kosong',
+        mnemonic: 'Instruksi penting pada stiker kuning botol resep apotek AS.',
+        speakText: 'Always take these tablets with food.',
+      },
+      {
+        symbol: 'refill / copay',
+        reading: '/ˈriːfɪl / ˈkoʊpeɪ/',
+        meaning: 'Isi ulang resep / biaya tanggungan bersama asuransi',
+        mnemonic: '\'Copay\' adalah biaya tetap ($10–$30) yang kita bayar saat ke klinik dengan asuransi.',
+        speakText: 'My insurance copay is twenty dollars per visit.',
+      },
+      {
+        symbol: 'follow-up appointment',
+        reading: '/ˈfɑːloʊ ʌp əˈpɔɪntmənt/',
+        meaning: 'Janji kontrol ulang ke dokter',
+        mnemonic: 'Dijadwalkan jika gejala belum membaik dalam beberapa hari.',
+        speakText: 'Schedule a follow-up visit if the fever lasts.',
+      },
+    ],
+  },
+  'en-a2-u5-praktik-terpadu': {
+    headline: 'Konsultasi Klinik & Tebus Resep',
+    subtitle: 'Hadapi seluruh alur berobat di Amerika dalam satu simulasi terpadu: membuat janji telepon, berkonsultasi singkat, hingga menebus resep di apotek.',
+    items: [
+      {
+        symbol: 'I\'d like to book a same-day visit.',
+        reading: '/bʊk ə ˈseɪm deɪ ˈvɪzɪt/',
+        meaning: 'Saya ingin memesan janji periksa di hari yang sama.',
+        mnemonic: 'Banyak klinik kampus menyediakan slot \'same-day visit\' untuk keluhan mendadak.',
+        speakText: 'Do you have any same-day appointments open?',
+      },
+      {
+        symbol: 'Picking up a prescription',
+        reading: '/ˈpɪkɪŋ ʌp ə prɪˈskrɪpʃən/',
+        meaning: 'Mengambil obat resep di konter apotek',
+        mnemonic: 'Biasanya apoteker meminta nama belakang dan tanggal lahirmu untuk mencocokkan.',
+        speakText: 'Hi, I\'m picking up a prescription for Maya Lee.',
+      },
+      {
+        symbol: 'Is there a generic version?',
+        reading: '/dʒəˈnerɪk ˈvɜːrʒən/',
+        meaning: 'Apakah tersedia versi obat generiknya?',
+        mnemonic: 'Di AS, obat generik punya komposisi sama persis tetapi harganya jauh lebih murah.',
+        speakText: 'Can I switch to the generic version to save money?',
+      },
+      {
+        symbol: 'excused absence / doctor\'s note',
+        reading: '/ˈdɑːktərz noʊt/',
+        meaning: 'Izin tidak masuk resmi / surat keterangan sakit dokter',
+        mnemonic: 'Wajib diminta SEBELUM keluar dari klinik jika perlu dikirim ke dosen.',
+        speakText: 'Could I get a doctor\'s note for my afternoon lab?',
+      },
+    ],
+  },
+  'en-a2-u6-kontras': {
+    headline: 'Lampau Selesai vs Hingga Kini',
+    subtitle: 'Kapan memakai \'I visited Boston\' (waktu spesifik lampau) dan kapan memakai \'I have visited Boston\' (pengalaman hidup atau hasil hingga sekarang)?',
+    items: [
+      {
+        symbol: 'Have you ever ...? vs When did you ...?',
+        reading: '/hæv juː ˈevər/',
+        meaning: 'Pernahkah kamu...? vs Kapan kamu melakukannya?',
+        mnemonic: 'Begitu menyebutkan tahun atau tanggal (\'in 2023\', \'yesterday\'), WAJIB turun ke bentuk lampau biasa!',
+        speakText: 'Have you ever tried skiing? — Yes, I tried it last winter.',
+      },
+      {
+        symbol: 'has / have gone to vs been to',
+        reading: '/ɡɔːn tuː / bɪn tuː/',
+        meaning: 'Sedang pergi (belum pulang) vs Pernah ke sana (sudah balik)',
+        mnemonic: '\'Sarah has been to Seattle twice\' = pengalaman. \'Sarah has gone to lunch\' = masih di luar.',
+        speakText: 'He has been to Tokyo three times for conferences.',
+      },
+      {
+        symbol: 'since + titik awal vs for + jumlah waktu',
+        reading: '/sɪns / fɔːr/',
+        meaning: 'Sejak (2022 / Monday) vs Selama (two years / three weeks)',
+        mnemonic: 'Jebakan umum: jangan berkata \'since two years\' — gunakan \'for two years\'!',
+        speakText: 'I have lived in Chicago since August.',
+      },
+      {
+        symbol: 'I\'ve already sent / not yet',
+        reading: '/ˈaɪv ɔːlˈredi sent/',
+        meaning: 'Saya sudah mengirim / belum mengirim hingga saat ini',
+        mnemonic: '\'Already\' muncul di tengah (\'have already sent\'), sedangkan \'yet\' di akhir kalimat.',
+        speakText: 'She hasn\'t replied to the invitation yet.',
+      },
+    ],
+  },
+  'en-a2-u6-kosakata-lanjut': {
+    headline: 'Kata Kerja Pengalaman & Prestasi',
+    subtitle: 'Kuasai bentuk ketiga kata kerja tak beraturan yang paling sering dipakai saat membagikan prestasi, portofolio, dan perkembangan proyek.',
+    items: [
+      {
+        symbol: 'written / spoken / chosen',
+        reading: '/ˈrɪtən / ˈspoʊkən / ˈtʃoʊzən/',
+        meaning: 'Sudah menulis / berbicara / memilih',
+        mnemonic: 'Sering muncul di kalimat pencapaian proyek dan CV berbahasa Inggris.',
+        speakText: 'She has written two guides for new interns.',
+      },
+      {
+        symbol: 'won / broken / grown',
+        reading: '/wʌn / ˈbroʊkən / ɡroʊn/',
+        meaning: 'Sudah memenangkan / memecahkan / bertumbuh',
+        mnemonic: 'Cocok untuk menceritakan kemajuan klub, lomba, atau keahlian.',
+        speakText: 'Our team has grown a lot this semester.',
+      },
+      {
+        symbol: 'taken part in / volunteered for',
+        reading: '/ˈteɪkən pɑːrt ɪn/',
+        meaning: 'Pernah ikut serta dalam / menjadi relawan untuk',
+        mnemonic: 'Cara alami menyebut keterlibatan kegiatan di CV maupun esai beasiswa.',
+        speakText: 'I\'ve taken part in two campus hackathons.',
+      },
+      {
+        symbol: 'so far / up to now',
+        reading: '/soʊ fɑːr/',
+        meaning: 'Sejauh ini / hingga saat ini',
+        mnemonic: 'Menandai hasil sementara dari proyek yang masih berjalan hingga kini.',
+        speakText: 'So far, thirty students have signed up for the trip.',
+      },
+    ],
+  },
+  'en-a2-u6-praktik-terpadu': {
+    headline: 'Bagikan Prestasi & Kisah Perjalanan',
+    subtitle: 'Latih percakapan dua arah di acara networking dan rapat perkembangan proyek: mulai dari menanyakan status tugas hingga berbagi pengalaman unik.',
+    items: [
+      {
+        symbol: 'Have you finished checking ... yet?',
+        reading: '/hæv juː ˈfɪnɪʃt ... jet/',
+        meaning: 'Apakah kamu sudah selesai memeriksa ...?',
+        mnemonic: 'Pertanyaan sopan memantau kemajuan tugas tanpa terdengar mendesak.',
+        speakText: 'Have you checked the final numbers yet?',
+      },
+      {
+        symbol: 'I just finished / I\'ve been meaning to',
+        reading: '/aɪ dʒʌst ˈfɪnɪʃt/',
+        meaning: 'Saya baru saja selesai / Saya memang berniat untuk...',
+        mnemonic: 'Di Inggris AS sehari-hari, \'just\' sering muncul baik bersama \'I just finished\' maupun \'I\'ve just finished\'.',
+        speakText: 'I just uploaded the revised chart — please check it!',
+      },
+      {
+        symbol: 'What\'s the coolest place you\'ve ever visited?',
+        reading: '/ˈkuːlɪst pleɪs/',
+        meaning: 'Tempat paling keren apa yang pernah kamu kunjungi?',
+        mnemonic: 'Pembuka obrolan santai (small talk) favorit rekan kerja Amerika saat makan siang.',
+        speakText: 'What\'s the best concert you\'ve ever been to?',
+      },
+      {
+        symbol: 'It\'s been an unforgettable trip.',
+        reading: '/ˌʌnfərˈɡetəbəl/',
+        meaning: 'Itu merupakan perjalanan yang tak terlupakan.',
+        mnemonic: 'Cara alami memberi kesan positif di akhir cerita pengalaman.',
+        speakText: 'Visiting the Grand Canyon has been unforgettable.',
+      },
+    ],
+  },
+  'en-a2-u7-kontras': {
+    headline: 'Kontras Wajib, Bebas & Dilarang',
+    subtitle: 'Pahami perbedaan kritis antara \'don\'t have to\' (opsional, tidak perlu) dan \'must not / aren\'t allowed to\' (dilarang keras!).',
+    items: [
+      {
+        symbol: 'don\'t have to vs must not',
+        reading: '/doʊnt hæv tuː / mʌst nɑːt/',
+        meaning: 'Tidak wajib (bebas pilih) vs Dilarang keras!',
+        mnemonic: 'Banyak pemelajar Indonesia tertukar! \'You don\'t have to pay\' = gratis/opsional. \'You must not park here\' = didenda!',
+        speakText: 'You don\'t have to wear a suit — casual is fine.',
+      },
+      {
+        symbol: 'aren\'t allowed to / prohibited',
+        reading: '/ɑːrnt əˈlaʊd tuː/',
+        meaning: 'Tidak diizinkan / dilarang',
+        mnemonic: 'Dalam percakapan sehari-hari di AS, orang lebih sering memakai \'aren\'t allowed to\' atau \'can\'t\' daripada \'must not\'.',
+        speakText: 'Students aren\'t allowed to eat inside the archives.',
+      },
+      {
+        symbol: 'had to (bentuk lampau must & have to!)',
+        reading: '/hæd tuː/',
+        meaning: 'Terpaksa harus... (di masa lalu)',
+        mnemonic: 'Kata \'must\' tidak punya bentuk lampau — pakai \'had to\' untuk kewajiban masa lalu!',
+        speakText: 'We had to reschedule because of the snowstorm.',
+      },
+      {
+        symbol: 'ought to / had better',
+        reading: '/ˈɔːt tuː / hæd ˈbetər/',
+        meaning: 'Sebaiknya (saran kuat)',
+        mnemonic: '\'You\'d better leave now\' berarti kalau tidak segera berangkat kamu bisa ketinggalan pesawat.',
+        speakText: 'You\'d better double-check the lab hours first.',
+      },
+    ],
+  },
+  'en-a2-u7-kosakata-lanjut': {
+    headline: 'Aturan Akademik, Tenggat & Etika',
+    subtitle: 'Pahami kosakata kebijakan kampus dan kode etik tempat kerja di AS seperti integritas akademik, daftar hadir, dan kerahasiaan data.',
+    items: [
+      {
+        symbol: 'mandatory / optional',
+        reading: '/ˈmændətɔːri / ˈɑːpʃənəl/',
+        meaning: 'Wajib hadir/ikut vs Opsional (pilihan)',
+        mnemonic: 'Dua label paling sering muncul di email undangan seminar orientasi AS.',
+        speakText: 'The safety training session is mandatory for all new hires.',
+      },
+      {
+        symbol: 'attendance policy',
+        reading: '/əˈtendəns ˈpɑːləsi/',
+        meaning: 'Kebijakan absensi / kehadiran kelas',
+        mnemonic: 'Dosen AS biasa membatasi izin absen tanpa keterangan medis (misal maks 2 kali).',
+        speakText: 'Check the syllabus for the attendance policy.',
+      },
+      {
+        symbol: 'plagiarism / cite properly',
+        reading: '/ˈpleɪdʒərɪzəm/',
+        meaning: 'Plagiarisme / mencantumkan kutipan dengan benar',
+        mnemonic: 'Di perguruan tinggi AS, menyalin teks tanpa sumber punya sanksi tegas.',
+        speakText: 'Always cite your sources to avoid plagiarism.',
+      },
+      {
+        symbol: 'confidential / dress code',
+        reading: '/ˌkɑːnfɪˈdenʃəl/',
+        meaning: 'Bersifat rahasia / aturan berpakaian kantor',
+        mnemonic: 'Saat magang, catatan pasien atau klien bersifat \'confidential\'.',
+        speakText: 'Remember that client phone numbers are confidential.',
+      },
+    ],
+  },
+  'en-a2-u7-praktik-terpadu': {
+    headline: 'Diskusikan Aturan & Beri Saran',
+    subtitle: 'Praktikkan memberi masukan bijak kepada teman yang kewalahan tugas sekaligus menanyakan pengecualian aturan secara sopan kepada pembimbing.',
+    items: [
+      {
+        symbol: 'If I were you, I\'d...',
+        reading: '/ɪf aɪ wɜːr juː, aɪd/',
+        meaning: 'Kalau aku jadi kamu, aku bakal...',
+        mnemonic: 'Cara paling empatik memberi saran pribadi tanpa terkesan menggurui.',
+        speakText: 'If I were you, I\'d talk to the TA during office hours.',
+      },
+      {
+        symbol: 'Have you tried + kata kerja -ing?',
+        reading: '/hæv juː traɪd/',
+        meaning: 'Sudah pernah coba cara... belum?',
+        mnemonic: 'Nada ramah untuk menawarkan ide pemecahan masalah.',
+        speakText: 'Have you tried breaking the reading into 20-minute blocks?',
+      },
+      {
+        symbol: 'Is it okay if I ...?',
+        reading: '/ɪz ɪt oʊˈkeɪ ɪf aɪ/',
+        meaning: 'Apakah boleh jika saya ...?',
+        mnemonic: 'Kalimat praktis meminta kejelasan batas izin kepada atasan atau dosen.',
+        speakText: 'Is it okay if I join Friday\'s call remotely?',
+      },
+      {
+        symbol: 'No exception without approval',
+        reading: '/ɪkˈsepʃən/',
+        meaning: 'Tidak ada pengecualian tanpa persetujuan',
+        mnemonic: 'Frasa jelas dalam kebijakan cuti, tenggat tugas, atau izin tempat.',
+        speakText: 'Exceptions require prior email approval from your manager.',
+      },
+    ],
+  },
+  'en-a2-u8-kontras': {
+    headline: 'Tingkat Sopan: Can, Could & Would',
+    subtitle: 'Sesuaikan tingkat kesopanan dengan lawan bicaramu: kapan cukup pakai \'Can you\', kapan pakai \'Could you\', dan cara menjawab \'Would you mind\' agar tidak salah arti!',
+    items: [
+      {
+        symbol: 'Would you mind + kata kerja -ing? (\'Not at all!\' = SETUJU!)',
+        reading: '/wʊd juː maɪnd/',
+        meaning: 'Apakah Anda keberatan jika...? (\'Sama sekali tidak!\' = Boleh!)',
+        mnemonic: 'JEBAKAN BESAR: menjawab \'Yes\' justru berarti \'Ya, saya KEBERATAN!\'. Jika bersedia membantu, jawab \'Not at all\' atau \'Sure, go ahead!\'',
+        speakText: 'Would you mind lowering the volume? — Not at all!',
+      },
+      {
+        symbol: 'Could I possibly / Would it be possible to...',
+        reading: '/kʊd aɪ ˈpɑːsəbli/',
+        meaning: 'Kira-kira bolehkah saya / Mungkinkah untuk...',
+        mnemonic: 'Dipakai saat meminta izin besar (cuti mendadak, perpanjangan deadline, tukar jadwal).',
+        speakText: 'Would it be possible to move our call to 3 PM?',
+      },
+      {
+        symbol: 'Could you ... vs Please + perintah',
+        reading: '/kʊd juː/',
+        meaning: 'Bisakah Anda... vs Tolong lakukan...',
+        mnemonic: 'Hindari \'Please send it to me now\' ke atasan AS karena terasa memerintah — ubah ke \'Could you please send...\'!',
+        speakText: 'Could you please share the link in chat?',
+      },
+      {
+        symbol: 'Do you mind if I + kata kerja dasar?',
+        reading: '/duː juː maɪnd ɪf aɪ/',
+        meaning: 'Apakah Anda keberatan jika saya...?',
+        mnemonic: 'Minta izin melakukan sesuatu sendiri (\'Do you mind if I open the window?\').',
+        speakText: 'Do you mind if I borrow this chair?',
+      },
+    ],
+  },
+  'en-a2-u8-kosakata-lanjut': {
+    headline: 'Frasa Kolaborasi & Minta Izin Kerja',
+    subtitle: 'Kuasai kosakata kolaborasi di pesan Slack dan email kantor Amerika supaya koordinasi tim terasa cepat, jelas, dan tetap sopan.',
+    items: [
+      {
+        symbol: 'loop someone in / CC',
+        reading: '/luːp ˈsʌmwʌn ɪn/',
+        meaning: 'Menyertakan seseorang ke utas email/diskusi',
+        mnemonic: 'Sangat umum di kantor AS: \'Can I loop Alex in on this thread?\'',
+        speakText: 'Feel free to loop our manager in on that email.',
+      },
+      {
+        symbol: 'ping / reach out to',
+        reading: '/pɪŋ / riːtʃ aʊt tuː/',
+        meaning: 'Menghubungi cepat lewat chat / menghubungi',
+        mnemonic: '\'Reach out\' cocok untuk formal/eksternal, \'ping\' untuk rekan akrab di Slack.',
+        speakText: 'Please reach out to IT support if your VPN fails.',
+      },
+      {
+        symbol: 'take over / cover for someone',
+        reading: '/ˈkʌvər fɔːr/',
+        meaning: 'Mengambil alih tugas / menggantikan sementara (saat cuti)',
+        mnemonic: 'Bentuk solidaritas tim kerja AS ketika ada anggota izin sakit/libur.',
+        speakText: 'I can cover your afternoon shift while you\'re at the clinic.',
+      },
+      {
+        symbol: 'double-check / give feedback',
+        reading: '/ˌdʌbəl ˈtʃek/',
+        meaning: 'Memeriksa ulang / memberi masukan',
+        mnemonic: 'Ajakan kolaboratif sebelum file resmi dikirim ke klien.',
+        speakText: 'Could you take a quick look and give feedback?',
+      },
+    ],
+  },
+  'en-a2-u8-praktik-terpadu': {
+    headline: 'Koordinasi Tugas Harian di Kantor',
+    subtitle: 'Latih skenario koordinasi kantor sehari-hari: meminta tolong dengan tenggat realistis, menawarkan bantuan tanpa memaksa, dan menolak permintaan berlebih secara diplomatis.',
+    items: [
+      {
+        symbol: 'I\'d really appreciate it if you could...',
+        reading: '/əˈpriːʃieɪt/',
+        meaning: 'Saya akan sangat berterima kasih jika Anda bisa...',
+        mnemonic: 'Menunjukkan penghargaan tulus sebelum meminta bantuan bernilai penting.',
+        speakText: 'I\'d really appreciate it if you could send notes by noon.',
+      },
+      {
+        symbol: 'Would you like me to ...?',
+        reading: '/wʊd juː laɪk miː tuː/',
+        meaning: 'Apakah Anda ingin saya yang ...?',
+        mnemonic: 'Penawaran bantuan paling profesional kepada atasan maupun tamu.',
+        speakText: 'Would you like me to print extra copies?',
+      },
+      {
+        symbol: 'No rush, whenever you get a chance',
+        reading: '/noʊ rʌʃ/',
+        meaning: 'Tidak buru-buru, kapan sempat saja',
+        mnemonic: 'Merendahkan tekanan agar penerima bantuan tidak merasa terdesak.',
+        speakText: 'No rush — just reply whenever you get a chance.',
+      },
+      {
+        symbol: 'I\'m tied up right now, but...',
+        reading: '/aɪm taɪd ʌp/',
+        meaning: 'Saat ini saya sedang penuh kesibukan, tetapi...',
+        mnemonic: 'Cara diplomatis menunda atau menolak tugas tanpa berkata kasar \'I\'m busy, no\'.',
+        speakText: 'I\'m tied up until 3 PM, but I can help right after.',
+      },
+    ],
+  },
+  'en-a2-u9-kontras': {
+    headline: 'Pilih to + Kerja atau Akhiran -ing',
+    subtitle: 'Kapan memakai \'enjoy reading\' vs \'decide to read\', serta mengapa setelah kata depan (\'before\', \'after\', \'interested in\') kata kerja wajib berakhiran \'-ing\'!',
+    items: [
+      {
+        symbol: 'enjoy / finish / avoid / mind + -ing',
+        reading: '/ɪnˈdʒɔɪ ˈriːdɪŋ/',
+        meaning: 'Menikmati / selesai / menghindari / keberatan + aktivitas -ing',
+        mnemonic: 'Jangan pernah berkata \'I enjoy to cook\' -> WAJIB \'I enjoy cooking\'!',
+        speakText: 'She finished editing the video before lunch.',
+      },
+      {
+        symbol: 'plan / decide / hope / promise + to',
+        reading: '/dɪˈsaɪd tuː/',
+        meaning: 'Berencana / memutuskan / berharap / berjanji untuk...',
+        mnemonic: 'Kelompok kata kerja berorientasi niat/target masa depan selalu pakai \'to + dasar\'.',
+        speakText: 'We decided to take the morning shuttle.',
+      },
+      {
+        symbol: 'Kata depan (in / on / for / without / after) + -ing',
+        reading: '/ˌɪntrəstɪd ɪn/',
+        meaning: 'Tertarik pada / untuk / tanpa / setelah + kata kerja -ing',
+        mnemonic: 'ATURAN EMAS BAHASA INGGRIS: semua kata depan (termasuk \'for\') diikuti \'-ing\'!',
+        speakText: 'Thank you for helping us move the boxes!',
+      },
+      {
+        symbol: 'to (tujuan) vs for (fungsi/alasan benda)',
+        reading: '/tuː / fɔːr/',
+        meaning: '\'to save time\' (tujuan aksi) vs \'for saving time\' (fungsi alat)',
+        mnemonic: 'SALAH: \'I came here for learn English\'. BENAR: \'I came here TO learn English!\'',
+        speakText: 'I watch American news podcasts to improve my listening.',
+      },
+    ],
+  },
+  'en-a2-u9-kosakata-lanjut': {
+    headline: 'Kebiasaan, Hobi & Target Aktivitas',
+    subtitle: 'Perbanyak perbendaharaan kata kerja yang sering muncul di percakapan rutinitas sehat, hobi produktif, dan target pengembangan diri.',
+    items: [
+      {
+        symbol: 'look forward to + -ing',
+        reading: '/lʊk ˈfɔːrwərd tuː/',
+        meaning: 'Menantikan dengan antusias...',
+        mnemonic: 'JEBAKAN KLASIK A2: Di sini \'to\' adalah kata depan, bukan tanda dasar! Jadi WAJIB \'looking forward to meeting you\'!',
+        speakText: 'We look forward to seeing everyone on Friday!',
+      },
+      {
+        symbol: 'be used to + -ing vs used to + dasar',
+        reading: '/biː juːzd tuː/',
+        meaning: 'Sudah terbiasa dengan... vs Dulu pernah rutin...',
+        mnemonic: '\'I used to live in Bali\' (lampau) vs \'I\'m used to walking in winter\' (sudah terbiasa kini).',
+        speakText: 'She\'s used to working in fast-paced teams.',
+      },
+      {
+        symbol: 'keep / practice / consider + -ing',
+        reading: '/kiːp / ˈpræktɪs/',
+        meaning: 'Terus melakukan / melatih / mempertimbangkan...',
+        mnemonic: 'Tiga kata kerja harian penting yang selalu diikuti akhiran \'-ing\'.',
+        speakText: 'Keep practicing pronunciation every morning.',
+      },
+      {
+        symbol: 'manage to / fail to + dasar',
+        reading: '/ˈmænɪdʒ tuː/',
+        meaning: 'Berhasil melakukan meski agak sulit / gagal melakukan...',
+        mnemonic: '\'Managed to finish\' terdengar jauh lebih alami saat mengatasi tantangan.',
+        speakText: 'Despite the traffic, we managed to arrive on time.',
+      },
+    ],
+  },
+  'en-a2-u9-praktik-terpadu': {
+    headline: 'Presentasikan Kebiasaan & Target Kerja',
+    subtitle: 'Gabungkan aktivitas berimbuhan \'-ing\' sebagai topik pembuka kalimat dan klausa tujuan \'to\' untuk menyusun presentasi singkat tentang kebiasaan kerja efektif.',
+    items: [
+      {
+        symbol: 'Setting clear goals helps...',
+        reading: '/ˈsetɪŋ klɪr ɡoʊlz helps/',
+        meaning: 'Menetapkan target yang jelas membantu...',
+        mnemonic: 'Bentuk \'-ing\' di awal kalimat selalu dihitung TUNGGAL (\'helps\', \'makes\', \'takes\')!',
+        speakText: 'Taking short breaks keeps my focus sharp.',
+      },
+      {
+        symbol: 'is a great way to...',
+        reading: '/ɪz ə ɡreɪt weɪ tuː/',
+        meaning: '...adalah cara yang bagus untuk...',
+        mnemonic: 'Kalimat transisi mulus saat memberi rekomendasi cara belajar atau kerja.',
+        speakText: 'Joining a study group is a great way to stay motivated.',
+      },
+      {
+        symbol: 'The key to + -ing + is...',
+        reading: '/ðə kiː tuː/',
+        meaning: 'Kunci untuk [melakukan sesuatu] adalah...',
+        mnemonic: 'Pola pembuka slide presentasi agar poin utamamu langsung menonjol.',
+        speakText: 'The key to improving fluency is speaking daily.',
+      },
+      {
+        symbol: 'To stay productive, I avoid...',
+        reading: '/tuː steɪ prəˈdʌktɪv/',
+        meaning: 'Untuk tetap produktif, saya menghindari...',
+        mnemonic: 'Mengombinasikan tujuan \'To + dasar\' di awal dengan kebiasaan \'-ing\' di belakang.',
+        speakText: 'To stay focused, I avoid checking social media while studying.',
+      },
+    ],
+  },
+  'en-a2-u10-kontras': {
+    headline: 'Kontras Before, After, While & For',
+    subtitle: 'Jangan lagi menaruh \'will\' setelah \'when/before/until/as soon as\' dan bedakan tuntas antara \'while\', \'during\', dan \'for\'!',
+    items: [
+      {
+        symbol: 'As soon as / When / Until + Present (TANPA WILL!)',
+        reading: '/æz suːn æz/',
+        meaning: 'Begitu / Ketika / Sampai (untuk acara masa depan)',
+        mnemonic: 'JEBAKAN TERBESAR A2: \'I\'ll text you when I ARRIVE\', BUKAN \'when I will arrive\'!',
+        speakText: 'I\'ll call you as soon as the plane lands.',
+      },
+      {
+        symbol: 'while (+ subjek+aksi / -ing) vs during (+ benda acara)',
+        reading: '/waɪl / ˈdʊrɪŋ/',
+        meaning: 'Selagi (aksi berjalan) vs Selama (nama acara/periode)',
+        mnemonic: 'Salah: \'during I worked\'. Benar: \'during my internship\' atau \'while I was interning\'.',
+        speakText: 'No texting is allowed while driving or during class.',
+      },
+      {
+        symbol: 'during (KAPAN) vs for (BERAPA LAMA angka waktu)',
+        reading: '/ˈdʊrɪŋ / fɔːr/',
+        meaning: 'Selama acara tertentu vs Selama durasi berangka',
+        mnemonic: '\'during the summer\' (periode acara) vs \'for three months\' (angka durasi).',
+        speakText: 'We stayed in Portland for two weeks during August.',
+      },
+      {
+        symbol: 'by the time vs until',
+        reading: '/baɪ ðə taɪm / ənˈtɪl/',
+        meaning: 'Menjelang/saat tiba waktunya (selesai) vs Sampai batas waktu (berlanjut terus)',
+        mnemonic: '\'Wait here until 5 PM\' (menunggu terus). \'By 5 PM, everyone left\' (sudah selesai saat jam 5).',
+        speakText: 'Let\'s wait until the rain stops.',
+      },
+    ],
+  },
+  'en-a2-u10-kosakata-lanjut': {
+    headline: 'Penanda Transisi & Kronologi Kerja',
+    subtitle: 'Rangkai cerita kejadian dan laporan langkah kerja menggunakan penanda urutan profesional seperti \'meanwhile\', \'once\', \'in the meantime\', dan \'eventually\'.',
+    items: [
+      {
+        symbol: 'once + subjek + aksi (begitu / setelah selesai)',
+        reading: '/wʌns/',
+        meaning: 'Begitu / segera setelah sesuatu tuntas',
+        mnemonic: 'Alternatif lebih ringkas dan elegan daripada \'after\' atau \'as soon as\'.',
+        speakText: 'Once everyone signs the form, we can order badges.',
+      },
+      {
+        symbol: 'meanwhile / in the meantime',
+        reading: '/ˈmiːnwaɪl/',
+        meaning: 'Sementara itu (aksi paralel tim lain)',
+        mnemonic: 'Membantu memisahkan dua hal yang berlangsung bersamaan di laporan rapat.',
+        speakText: 'Review the copy; meanwhile, I\'ll check the layout.',
+      },
+      {
+        symbol: 'first of all / next / finally',
+        reading: '/fɜːrst əv ɔːl/',
+        meaning: 'Pertama-tama / berikutnya / akhirnya',
+        mnemonic: 'Tulang punggung kejelasan saat menjelaskan alur kerja atau prosedur darurat.',
+        speakText: 'First of all, back up the data before updating the app.',
+      },
+      {
+        symbol: 'eventually / by the end of',
+        reading: '/ɪˈventʃuəli/',
+        meaning: 'Pada akhirnya (setelah proses panjang) / menjelang akhir...',
+        mnemonic: 'Menunjukkan hasil yang tercapai setelah usaha bertahap.',
+        speakText: 'After three revisions, we eventually approved the design.',
+      },
+    ],
+  },
+  'en-a2-u10-praktik-terpadu': {
+    headline: 'Susun Laporan Proyek Kronologis',
+    subtitle: 'Tutup seluruh kurikulum English US A2 dengan merangkai laporan lisan dan tertulis: menggabungkan pengalaman lalu, kondisi berjalan, dan langkah berikutnya secara utuh.',
+    items: [
+      {
+        symbol: 'Before wrapping up, let\'s recap...',
+        reading: '/bɪˈfɔːr ˈræpɪŋ ʌp/',
+        meaning: 'Sebelum menutup rapat, mari kita rangkum...',
+        mnemonic: 'Frasa kepemimpinan rapat paling alami sebelum mengakhiri diskusi.',
+        speakText: 'Before wrapping up, let\'s review tomorrow\'s deadlines.',
+      },
+      {
+        symbol: 'While working on X, we noticed...',
+        reading: '/waɪl ˈwɜːrkɪŋ ɑːn/',
+        meaning: 'Selagi mengerjakan X, kami menyadari...',
+        mnemonic: 'Ringkasan kronologis rapi: \'while + bentuk -ing\' (saat subjek kedua klausa sama).',
+        speakText: 'While testing the form, we noticed a typo on page two.',
+      },
+      {
+        symbol: 'right after / shortly before',
+        reading: '/raɪt ˈæftər / ˈʃɔːrtli bɪˈfɔːr/',
+        meaning: 'Tepat setelah / sesaat sebelum',
+        mnemonic: 'Menajamkan ketepatan urutan menit/hari dalam laporan insiden maupun jadwal.',
+        speakText: 'The alert arrived shortly before the noon meeting.',
+      },
+      {
+        symbol: 'We\'re ready to move forward.',
+        reading: '/muːv ˈfɔːrwərd/',
+        meaning: 'Kita siap melangkah ke tahap berikutnya.',
+        mnemonic: 'Kalimat penutup percaya diri setelah berhasil menyepakati urutan kerja tim.',
+        speakText: 'Once you confirm the dates, we\'re ready to move forward.',
+      },
+    ],
   },
   'en-b1-u1-kosakata': {
     headline: 'Kunci Utama Studi & Kerja Global: Apakah Jendela Waktunya Masih Terbuka?',
