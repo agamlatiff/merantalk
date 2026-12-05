@@ -83,7 +83,14 @@ VALUES (
   '2026-12-05T00:00:00+00:00'
 ) ON CONFLICT ("id") DO UPDATE SET "title" = EXCLUDED."title", "description" = EXCLUDED."description", "order_index" = EXCLUDED."order_index";
 
--- Ulangi 4 pelajaran per unit: -kosakata (order 1), -pola-kalimat (order 2), -menyimak-bicara (order 3), -tes-akhir (order 4)
+-- Standar 7 pelajaran per unit (N5-Parity):
+--   1: -kosakata       (Kosakata inti & bunyi)
+--   2: -pola-kalimat    (Pola kalimat & struktur inti)
+--   3: -kontras         (Kontras bunyi / pengecualian / bacaan konteks)
+--   4: -kosakata-lanjut (Kosakata konteks & frasa tambahan)
+--   5: -menyimak-bicara (Latihan dengar & ucap alami)
+--   6: -praktik-4-pilar (Praktik terpadu baca, dengar, susun, ucap)
+--   7: -tes-akhir       (Tes evaluasi unit)
 INSERT INTO lessons ("id", "unit_id", "title", "xp_reward", "order_index", "created_at", "slug", "icon_name", "short_title")
 VALUES (
   '<LESSON_UUID>',

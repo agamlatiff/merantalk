@@ -46,14 +46,18 @@ Sebelum memperluas level mana pun, petakan kosakata & tata bahasa wajib dari 5 s
 
 ---
 
-## 4. Matriks Status Kepatuhan Lintas Bahasa (Baseline Audit v42)
+## 4. Matriks Status Kepatuhan & Target Kuota Lintas Bahasa
 
+* **Target Kuota Resmi (N5-Parity Standard):**
+  * **Pemula (`A1` / `N5`):** `30` unit materi (+2 exam), `7` pelajaran/unit (`212` pelajaran), `~1.800+` soal, `40` dek flashcard (`600` kartu).
+  * **Lanjutan (`A2–C2` / `N4–N1`):** `10` unit materi (+1 exam), `7` pelajaran/unit (`71` pelajaran), `~580` soal, `20` dek flashcard (`300` kartu).
 * **Bahasa Jerman (`de`):**
-  * **A1:** Patokan utama (`25` unit materi + `2` exam, Unit 0 `4` pelajaran/`32` soal, `102` pelajaran gaya *goals*, `20` dek/`300` kartu, `0` error SQL). Backlog tersisa: `14` grammar point (`GP-DE-A1-011`..`024`) butuh `quiz` & `breakdowns`, `zeroBeginnerGuide` dipindah ke `de-a1-u0-alfabet-az`, serta merapikan subjudul teknis di header `units.title` Unit 1–16.
-  * **A2–C2:** Struktur JSON & SQL bersih (`0` error); backlog utama adalah pembaruan `205` judul A2–C2 ke gaya *goals*, sinkronisasi judul/kosakata Intro Deck (`de-a2-u10-kosakata`, `de-b1-u6-kosakata`, `de-b1-u7-pola-kalimat`), dan duplikasi minor soal latihan.
+  * **A1:** `000043` bersih (`0` error & `0` warning di SQL, Intro Deck, dan shared UI). Saat ini berada di `25` unit materi / `102` pelajaran / `831` soal / `24` grammar point / `20` dek (`300` kartu) — **target aktif: ekspansi ke `30` unit / `212` pelajaran / `~1.826` soal / `29` GP / `40` dek (`600` kartu)**.
+  * **A2–C2:** Struktur JSON & SQL bersih (`0` error); backlog berikutnya adalah humanisasi judul (`title === short_title`), sinkronisasi Intro Deck, serta penyelarasan `7` pelajaran/unit & `20` dek/level.
 * **Bahasa Inggris (`en-us`):**
-  * **A1–C2:** Struktur JSON & SQL bersih (`0` error); perlu Studio Pelafalan/Phonics + Unit 0, perluasan A1 (`10` → `20+` unit), dan pembaruan `247` judul ke gaya *goals* (`title === short_title`).
+  * **A1:** Baru `10` unit materi / `42` pelajaran / `351` soal / `10` GP / `10` dek (`150` kartu) dan belum memiliki Unit 0 / Studio Pelafalan — **target setelah DE A1: selaraskan penuh ke `30` unit / `212` pelajaran / `40` dek (`600` kartu) + Studio `/alfabet/en`**.
+  * **A2–C2:** Struktur JSON & SQL bersih (`0` error); menunggu giliran setelah A1 tuntas.
 * **Bahasa Jepang (`ja`):**
-  * **N5–N1:** Struktur JSON & SQL bersih (`0` error); backlog utama adalah penyelarasan `title === short_title` (`496` pelajaran), penyamaan soal simulasi (`8`/`10` → `16`), penambahan `sentence_template` eksplisit pada `21` soal `fill_blank` lama, serta perapian `86` kategori flashcard ke 4 filter UI.
+  * **N5–N1:** Kuota sudah sesuai (`N5`: `30` unit / `212` pelajaran / `40` dek; `N4–N1`: `10` unit / `71` pelajaran / `20` dek); backlog kualitas tersisa di `title === short_title` (`496`), penyesuaian soal simulasi (`8`/`10` → `16`), `21` `fill_blank` lama, dan `86` kategori flashcard ke 4 filter UI.
 * **UI Komponen Bersama:**
-  * Bersihkan hardcode `TOEFL` / `JLPT` / `Hiragana` / `'N5'` / fallback `'ja'` (`16` temuan) pada `TierUpgradeBanner.tsx`, `PricingPage.tsx`, `LandingPricingSection.tsx`, `CurriculumNodeDetailModal.tsx`, dan `useDailyLanguageCard.ts`.
+  * Bersih pasca `5d20b0b` (`audit-ui-copy` = `0` error & `0` warning across all 12 shared files).

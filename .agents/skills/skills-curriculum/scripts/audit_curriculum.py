@@ -1935,13 +1935,13 @@ def audit_snapshot(snapshot_json: str, strict: bool, output: str) -> int:
                 "level": lvl,
                 "message": f"{lang} {lvl} lacks Unit 0 alphabet/phonics foundation",
             })
-        if is_beginner and row.get("curriculum_units", 0) < 20:
+        if is_beginner and row.get("curriculum_units", 0) < 30:
             warnings.append({
                 "rule": "thin_beginner_coverage",
                 "language": lang,
                 "level": lvl,
                 "units": row.get("curriculum_units", 0),
-                "message": f"{lang} {lvl} has fewer than 20 curriculum units",
+                "message": f"{lang} {lvl} has fewer than 30 curriculum units",
             })
         if row.get("empty_gp_quiz", 0) > 0:
             bucket.append({

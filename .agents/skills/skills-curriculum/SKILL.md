@@ -71,9 +71,10 @@ Sebelum mendesain atau memperluas level mana pun, susun matriks topik & tata bah
    - Judul *header Unit* (`units.title`) juga wajib ramah pemula (≤ 100 karakter, hindari subjudul gramatika kaku) dengan deskripsi unit maksimal **2 kalimat**.
    - Di peta belajar, `CurriculumPathNode.tsx` menempatkan `Pelajaran X • Aktif` pada badge atas agar panjang bubble aktif dan chip terkunci konsisten.
 2. **Unit 0 + Studio Huruf / Bunyi Pembuka untuk Track Pemula:**
-   - Setiap bahasa wajib memiliki fondasi membaca & pelafalan sebelum kosakata Unit 1 (`/kana` untuk Jepang, `/alfabet/de` + Unit 0 `4` pelajaran/`32` soal untuk Jerman, target Studio Phonics/IPA + Unit 0 untuk Inggris & bahasa baru).
-3. **Kepadatan Level Pemula & Flashcard Pendamping:**
-   - Level pemula (A1/N5) mencakup topik esensial harian (~20–30 unit materi, minimal 20 dek / 300 kartu flashcard pendamping dengan IPA + arti Indonesia + kategori sesuai UI).
+   - Setiap bahasa wajib memiliki fondasi membaca & pelafalan sebelum kosakata Unit 1 (`/kana` untuk Jepang, `/alfabet/de` + Unit 0 `7` pelajaran untuk Jerman, target Studio Phonics/IPA + Unit 0 `7` pelajaran untuk Inggris & bahasa baru).
+3. **Standar Kepadatan N5-Parity (`A1`/`N5` vs `A2–C2`/`N4–N1`):**
+   - **Level Pemula (`A1` / `N5`):** **`30` unit materi** (`Unit 0` + `Unit 1–29`) + `2` exam (`Placement` 15 soal & `Readiness` 16 soal), **`7` pelajaran per unit materi (`212` pelajaran total)**, **`~1.800+` soal** seimbang 4 pilar, dan **`40` dek / `600` kartu flashcard** (`15` kartu/dek, IPA + arti Indonesia + kategori sesuai UI).
+   - **Level Lanjutan (`A2–C2` / `N4–N1`):** **`10` unit materi** (+ `1` exam), **`7` pelajaran per unit materi (`71` pelajaran total)**, **`~580` soal**, dan **`20` dek / `300` kartu flashcard**.
 4. **Kebersihan Metadata & Struktur Soal 4 Pilar (`exercises`):**
    - Komposisi seimbang `reading`, `listening`, `writing`, `speaking`.
    - **`fill_blank`:** Wajib punya `sentence_template` non-kosong (memakai `[blank]`/`___` atau pertanyaan bertanda `?`), `options` tanpa duplikat, dan `correct_answer.selected` ada di dalam `options`.
