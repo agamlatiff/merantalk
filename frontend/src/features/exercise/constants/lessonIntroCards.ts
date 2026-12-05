@@ -5,6 +5,7 @@ import type {
   KanaScriptType,
   LessonDetailResponse,
 } from '@/features/curriculum/types/curriculum'
+import { LESSON_INTRO_DECKS_JA_N5 } from './lessonIntroJaN5'
 import { LESSON_INTRO_DECKS_N4_N3 } from './lessonIntroN4N3'
 import { LESSON_INTRO_DECKS_N2_N1 } from './lessonIntroN2N1'
 import { LESSON_INTRO_DECKS_N4_N1_EXPANSION } from './lessonIntroN4N1Expansion'
@@ -64,7 +65,7 @@ export interface LessonIntroDeck {
 
 const LESSON_INTRO_DECKS: Record<string, LessonIntroDeck> = {
   'n5-vokal-utama-hiragana': {
-    headline: 'Kenali 5 Vokal Utama Hiragana Dulu',
+    headline: 'Kenali 5 Vokal Hiragana (A–O)',
     subtitle:
       'Semua kata dalam bahasa Jepang berawal dari 5 bunyi dasar ini. Dengarkan suaranya dan perhatikan bentuk tiap huruf sebelum mulai latihan.',
     kanaLinkScript: 'hiragana',
@@ -140,7 +141,7 @@ const LESSON_INTRO_DECKS: Record<string, LessonIntroDeck> = {
     ],
   },
   'n5-salam-pertama-aisatsu': {
-    headline: 'Kenali Ungkapan Salam Pertama (Aisatsu)',
+    headline: 'Ucapkan Salam & Tunjuk Benda (Kore)',
     subtitle:
       'Dengarkan pengucapan setiap salam sopan di bawah ini sebelum menjawab soal percakapan.',
     kanaLinkScript: 'hiragana',
@@ -176,7 +177,7 @@ const LESSON_INTRO_DECKS: Record<string, LessonIntroDeck> = {
     ],
   },
   'n5-konsonan-dasar-hiragana': {
-    headline: 'Kenali Ungkapan Sapaan & Kata Pendek Baris K',
+    headline: 'Ucapkan Sapaan & Frasa Pemula',
     subtitle:
       'Pahami kata penting baris K (か, く, あかい) serta frasa sopan sehari-hari sebelum mengerjakan soal.',
     kanaLinkScript: 'hiragana',
@@ -226,7 +227,7 @@ const LESSON_INTRO_DECKS: Record<string, LessonIntroDeck> = {
     ],
   },
   'n5-katakana-pinjaman-angka-dasar': {
-    headline: 'Kenali Katakana Serapan & Angka Dasar',
+    headline: 'Sebut Angka 1–100, Usia & Asal Negara',
     subtitle:
       'Katakana berbentuk lebih bersudut tajam dan dipakai untuk kata serapan asing seperti nama menu dan benda elektronik.',
     kanaLinkScript: 'katakana',
@@ -261,6 +262,7 @@ const LESSON_INTRO_DECKS: Record<string, LessonIntroDeck> = {
       },
     ],
   },
+  ...LESSON_INTRO_DECKS_JA_N5,
   ...LESSON_INTRO_DECKS_N4_N3,
   ...LESSON_INTRO_DECKS_N2_N1,
   ...LESSON_INTRO_DECKS_N4_N1_EXPANSION,
