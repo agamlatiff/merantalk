@@ -4872,112 +4872,58 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich warte für den Bus seit zehn Minuten.'; bentuk baku Jerman adalah 'Ich warte seit zehn Minuten auf den Bus.' — Kata 'warten' selalu berpasangan dengan 'auf' ('auf den Bus')."
   },
   "de-b1-u1-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Keuangan, Bank & Sperrkonto",
-    "subtitle": "Kosakata rekening bank di Jerman, transfer SEPA, Sperrkonto mahasiswa, dan anggaran bulanan. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Klausa Relatif (Relativsätze: der / die / das / denen) sebelum latihan.",
+    "headline": "Kelola Rekening, Sperrkonto & Transfer",
+    "subtitle": "Pelajari istilah rekening bank di Jerman, Sperrkonto syarat visa, transfer rutin, hingga biaya administrasi sebelum berlatih.",
     "items": [
       {
         "symbol": "das Girokonto",
         "reading": "/das ˈʒiːʁoˌkɔnto/",
         "meaning": "Rekening koran harian",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Cocok dipakai untuk konteks rekening harian dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Dipakai untuk transaksi gaji, sewa, dan belanja harian di Jerman.",
         "speakText": "das Girokonto"
       },
       {
         "symbol": "das Sperrkonto",
         "reading": "/das ˈʃpɛʁkɔnto/",
         "meaning": "Rekening terblokir (syarat visa)",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Cocok dipakai untuk konteks syarat visa studi dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Artikel netral 'das' — wajib dibuka mahasiswa internasional sebelum tiba di Jerman dengan batas pencairan bulanan.",
         "speakText": "das Sperrkonto"
       },
       {
         "symbol": "die Überweisung",
         "reading": "/diː yːbɐˈvaɪ̯zʊŋ/",
         "meaning": "Transfer bank",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'.",
+        "mnemonic": "Artikel feminin 'die' — latih vokal 'ü' (bibir bulat 'u', ucapkan 'i'). Dipakai untuk kirim dana SEPA antarekening.",
         "speakText": "die Überweisung"
       },
       {
         "symbol": "der Dauerauftrag",
         "reading": "/deːɐ̯ ˈdaʊ̯ɐʔaʊ̯fˌtʁaːk/",
         "meaning": "Perintah transfer rutin otomatis",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Cocok dipakai untuk konteks autodebet dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Artikel maskulin 'der' (jadi 'den' saat objek Akkusativ). Mengirim nominal tetap otomatis setiap tanggal gajian atau bayar sewa.",
         "speakText": "der Dauerauftrag"
       },
       {
         "symbol": "der Kontoauszug",
         "reading": "/deːɐ̯ ˈkɔntoʔaʊ̯sˌtsuːk/",
         "meaning": "Rekening koran / mutasi saldo",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Artikel maskulin 'der' — dokumen cetak atau PDF berisi catatan seluruh dana masuk dan keluar.",
         "speakText": "der Kontoauszug"
-      }
-    ],
-    "grammarSummary": {
-      "code": "GP-DE-B1-001",
-      "title": "Klausa Relatif (Relativsätze: der / die / das / denen)",
-      "formula": "[Kata Benda], + [Relativpronomen sesuai Gender & Kasus] + ... + [Verb di Akhir]",
-      "formulaReading": "Der Kollege, dem ich geholfen habe, kommt aus Köln.",
-      "explanation": "Menjelaskan kata benda secara rinci dalam satu kalimat padu menggunakan kata ganti relatif yang sesuai gender dan kasus klausa anak.",
-      "examples": [
-        {
-          "jp": "Das ist das Unternehmen, bei dem ich mein Praktikum mache.",
-          "reading": "/das ɪst das ʊntɐˈneːmən baɪ̯ deːm ɪç maɪ̯n ˈpʁaktikʊm ˈmaxə/",
-          "id": "Itu adalah perusahaan tempat saya menjalani magang."
-        },
-        {
-          "jp": "Die Kollegen, mit denen wir zusammenarbeiten, sind sehr hilfsbereit.",
-          "reading": "/diː kɔˈleːɡn̩ mɪt ˈdeːnən viːɐ̯ tsuˈzamənˌaʁbaɪ̯tn̩/",
-          "id": "Rekan-rekan kerja yang bekerja sama dengan kami sangat suka membantu."
-        }
-      ]
-    },
-    "contrastiveTip": "Hindari 'Das ist die Stadt, in die ich seit zwei Jahren wohne.'; bentuk baku Jerman adalah 'Das ist die Stadt, in der ich seit zwei Jahren wohne.' — 'wohnen in' menunjukkan lokasi diam (Dativ); 'die Stadt' feminin dalam Dativ menjadi 'der'."
-  },
-  "de-b1-u1-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Klausa Relatif (Relativsätze: der / die / das /)",
-    "subtitle": "Kosakata rekening bank di Jerman, transfer SEPA, Sperrkonto mahasiswa, dan anggaran bulanan. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Klausa Relatif (Relativsätze: der / die / das / denen) sebelum latihan.",
-    "items": [
+      },
       {
         "symbol": "die Gebühr",
         "reading": "/diː ɡəˈbyːɐ̯/",
         "meaning": "Biaya administrasi / tarif",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'.",
+        "mnemonic": "Artikel feminin 'die' — latih vokal 'ü'. Sering muncul sebagai 'Kontoführungsgebühr' atau biaya kartu di bank Jerman.",
         "speakText": "die Gebühr"
-      },
-      {
-        "symbol": "die Steuer",
-        "reading": "/diː ˈʃtɔɪ̯ɐ/",
-        "meaning": "Pajak",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Gabungan 'eu/äu' dibaca 'oi'.",
-        "speakText": "die Steuer"
-      },
-      {
-        "symbol": "die Steuer-ID",
-        "reading": "/diː ˈʃtɔɪ̯ɐʔiːdeː/",
-        "meaning": "Nomor identifikasi pajak",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Gabungan 'eu/äu' dibaca 'oi'.",
-        "speakText": "die Steuer-ID"
-      },
-      {
-        "symbol": "die Versicherung",
-        "reading": "/diː fɛɐ̯ˈzɪçəʁʊŋ/",
-        "meaning": "Asuransi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Versicherung"
-      },
-      {
-        "symbol": "die Haftpflicht",
-        "reading": "/diː ˈhaftpflɪçt/",
-        "meaning": "Asuransi tanggung jawab pihak ketiga",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Haftpflicht"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B1-001",
-      "title": "Klausa Relatif (Relativsätze: der / die / das / denen)",
-      "formula": "[Kata Benda], + [Relativpronomen sesuai Gender & Kasus] + ... + [Verb di Akhir]",
+      "title": "Jelaskan Benda & Orang Secara Rinci",
+      "formula": "[Kata Benda], + [der/die/das/dem/denen/dessen] + ... + [Verb di Akhir]",
       "formulaReading": "Der Kollege, dem ich geholfen habe, kommt aus Köln.",
-      "explanation": "Menjelaskan kata benda secara rinci dalam satu kalimat padu menggunakan kata ganti relatif yang sesuai gender dan kasus klausa anak.",
+      "explanation": "Menjelaskan kata benda secara rinci dalam satu kalimat padu menggunakan kata ganti penghubung yang sesuai gender dan perannya di anak kalimat.",
       "examples": [
         {
           "jp": "Das ist das Unternehmen, bei dem ich mein Praktikum mache.",
@@ -4991,54 +4937,122 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Das ist die Stadt, in die ich seit zwei Jahren wohne.'; bentuk baku Jerman adalah 'Das ist die Stadt, in der ich seit zwei Jahren wohne.' — 'wohnen in' menunjukkan lokasi diam (Dativ); 'die Stadt' feminin dalam Dativ menjadi 'der'."
+    "contrastiveTip": "Hindari 'Das ist die Stadt, in die ich seit zwei Jahren wohne.'; bentuk baku Jerman adalah 'Das ist die Stadt, in der ich seit zwei Jahren wohne.' — 'wohnen in' menunjukkan lokasi diam sehingga 'die Stadt' berubah menjadi 'in der'."
+  },
+  "de-b1-u1-pola-kalimat": {
+    "headline": "Jelaskan Benda & Orang Secara Rinci",
+    "subtitle": "Kuasai pemilihan kata ganti relatif (der, den, dem, denen, deren, was) sesuai peran subjek, objek, dan kepemilikan dalam anak kalimat.",
+    "items": [
+      {
+        "symbol": "der uns geholfen hat",
+        "reading": "/deːɐ̯ ʊns ɡəˈhɔlfn̩ hat/",
+        "meaning": "yang telah membantu kami (subjek maskulin)",
+        "mnemonic": "Pada 'Der Berater, der uns geholfen hat', kata gantinya berperan sebagai subjek di anak kalimat — maskulin tunggal memakai 'der'.",
+        "speakText": "Der Bankberater, der uns gestern geholfen hat"
+      },
+      {
+        "symbol": "den ich heruntergeladen habe",
+        "reading": "/deːn ɪç hɛˈʁʊntɐɡəˌlaːdn̩ ˈhaːbə/",
+        "meaning": "yang sudah saya unduh (objek maskulin)",
+        "mnemonic": "'der Kontoauszug' maskulin menjadi 'den' karena menjadi objek langsung dari 'herunterladen' di anak kalimat.",
+        "speakText": "Der Kontoauszug, den ich heruntergeladen habe"
+      },
+      {
+        "symbol": "mit denen ich gereist bin",
+        "reading": "/mɪt ˈdeːnən ɪç ɡəˈʁaɪ̯st bɪn/",
+        "meaning": "yang bersama mereka saya bepergian (jamak + mit)",
+        "mnemonic": "Sesudah 'mit' (atau preposisi penerima lain) untuk bentuk jamak, kata ganti relatif selalu memakai 'denen' (bukan 'die').",
+        "speakText": "Die Freunde, mit denen ich gereist bin"
+      },
+      {
+        "symbol": "die Kundin, deren Karte fehlt",
+        "reading": "/diː ˈkʊndɪn ˈdeːʁən ˈkaʁtə feːlt/",
+        "meaning": "nasabah yang kartunya hilang (kepemilikan)",
+        "mnemonic": "Untuk menyatakan milik '...-nya', maskulin/netral memakai 'dessen', sedangkan feminin/jamak memakai 'deren'.",
+        "speakText": "Die Kundin, deren Karte verloren ging"
+      },
+      {
+        "symbol": "das Einzige, was mich stört",
+        "reading": "/das ˈaɪ̯ntsɪɡə vas mɪç ʃtøːɐ̯t/",
+        "meaning": "satu-satunya hal yang menggangguku (rujukan umum)",
+        "mnemonic": "Setelah kata umum seperti 'alles', 'etwas', atau 'das Einzige', gunakan 'was' (bukan 'das').",
+        "speakText": "Das ist das Einzige, was mich stört"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-B1-001",
+      "title": "Jelaskan Benda & Orang Secara Rinci",
+      "formula": "[Kata Benda], + [der/die/das/dem/denen/dessen] + ... + [Verb di Akhir]",
+      "formulaReading": "Der Kollege, dem ich geholfen habe, kommt aus Köln.",
+      "explanation": "Menjelaskan kata benda secara rinci dalam satu kalimat padu menggunakan kata ganti penghubung yang sesuai gender dan perannya di anak kalimat.",
+      "examples": [
+        {
+          "jp": "Das ist das Unternehmen, bei dem ich mein Praktikum mache.",
+          "reading": "/das ɪst das ʊntɐˈneːmən baɪ̯ deːm ɪç maɪ̯n ˈpʁaktikʊm ˈmaxə/",
+          "id": "Itu adalah perusahaan tempat saya menjalani magang."
+        },
+        {
+          "jp": "Die Kollegen, mit denen wir zusammenarbeiten, sind sehr hilfsbereit.",
+          "reading": "/diː kɔˈleːɡn̩ mɪt ˈdeːnən viːɐ̯ tsuˈzamənˌaʁbaɪ̯tn̩/",
+          "id": "Rekan-rekan kerja yang bekerja sama dengan kami sangat suka membantu."
+        }
+      ]
+    },
+    "contrastiveTip": "Hindari 'Das ist die Stadt, in die ich seit zwei Jahren wohne.'; bentuk baku Jerman adalah 'Das ist die Stadt, in der ich seit zwei Jahren wohne.' — 'wohnen in' menunjukkan lokasi diam sehingga 'die Stadt' berubah menjadi 'in der'."
   },
   "de-b1-u1-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe B1: Keuangan, Bank & Sperrkonto",
-    "subtitle": "Kosakata rekening bank di Jerman, transfer SEPA, Sperrkonto mahasiswa, dan anggaran bulanan. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Klausa Relatif (Relativsätze: der / die / das / denen) sebelum latihan.",
+    "headline": "Buka Rekening & Urus Masalah Bank",
+    "subtitle": "Latih kosakata verba transaksi harian — menabung, tarik tunai, transfer, hingga putus kontrak — sebelum menyimak dialog bank Jerman.",
     "items": [
       {
         "symbol": "der Beitrag",
         "reading": "/deːɐ̯ ˈbaɪ̯tʁaːk/",
         "meaning": "Iuran bulanan (mis. Rundfunkbeitrag)",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Ingat diftong 'ei' selalu dibaca 'ai'.",
+        "mnemonic": "Artikel maskulin 'der' (jadi 'den' saat objek). Diftong 'ei' dibaca 'ai'. Wajib dipahami untuk tagihan penyiaran Jerman.",
         "speakText": "der Beitrag"
+      },
+      {
+        "symbol": "die Steuer-ID",
+        "reading": "/diː ˈʃtɔɪ̯ɐʔiːdeː/",
+        "meaning": "Nomor identifikasi pajak",
+        "mnemonic": "Artikel feminin 'die' — 'eu' dibaca 'oi'. Bank dan HRD Jerman selalu meminta Steuer-ID setelah lapor domisili.",
+        "speakText": "die Steuer-ID"
       },
       {
         "symbol": "sparen",
         "reading": "/ˈʃpaːʁən/",
         "meaning": "Menabung / menghemat",
-        "mnemonic": "Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Gabungan 'sp-' di awal kata dibaca 'syp-'. Verba penting saat membicarakan anggaran bulanan mahasiswa atau pekerja.",
         "speakText": "sparen"
       },
       {
         "symbol": "abheben",
         "reading": "/ˈapheːbn̩/",
         "meaning": "Menarik uang tunai",
-        "mnemonic": "Cocok dipakai untuk konteks tarik tunai ATM dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Verba terpisah ('ich hebe Geld ab'). Selalu dipakai saat mengambil uang tunai di ATM (Geldautomat).",
         "speakText": "abheben"
       },
       {
         "symbol": "überweisen",
         "reading": "/yːbɐˈvaɪ̯zn̩/",
         "meaning": "Mentransfer uang",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Cocok dipakai untuk konteks kirim dana dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Prefiks 'über-' pada kata kerja ini tidak dipisah ('ich überweise die Miete') — berbeda dengan kata kerja berawalan 'ab-'.",
         "speakText": "überweisen"
       },
       {
         "symbol": "kündigen",
         "reading": "/ˈkʏndɪɡn̩/",
         "meaning": "Mengakhiri kontrak / berhenti langganan",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Cocok dipakai untuk konteks putus kontrak dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Latih vokal 'ü'. Dipakai untuk menutup rekening bank, keanggotaan gym, maupun kontrak apartemen.",
         "speakText": "kündigen"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B1-001",
-      "title": "Klausa Relatif (Relativsätze: der / die / das / denen)",
-      "formula": "[Kata Benda], + [Relativpronomen sesuai Gender & Kasus] + ... + [Verb di Akhir]",
+      "title": "Jelaskan Benda & Orang Secara Rinci",
+      "formula": "[Kata Benda], + [der/die/das/dem/denen/dessen] + ... + [Verb di Akhir]",
       "formulaReading": "Der Kollege, dem ich geholfen habe, kommt aus Köln.",
-      "explanation": "Menjelaskan kata benda secara rinci dalam satu kalimat padu menggunakan kata ganti relatif yang sesuai gender dan kasus klausa anak.",
+      "explanation": "Menjelaskan kata benda secara rinci dalam satu kalimat padu menggunakan kata ganti penghubung yang sesuai gender dan perannya di anak kalimat.",
       "examples": [
         {
           "jp": "Das ist das Unternehmen, bei dem ich mein Praktikum mache.",
@@ -5052,54 +5066,61 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Das ist die Stadt, in die ich seit zwei Jahren wohne.'; bentuk baku Jerman adalah 'Das ist die Stadt, in der ich seit zwei Jahren wohne.' — 'wohnen in' menunjukkan lokasi diam (Dativ); 'die Stadt' feminin dalam Dativ menjadi 'der'."
+    "contrastiveTip": "Hindari 'Das ist die Stadt, in die ich seit zwei Jahren wohne.'; bentuk baku Jerman adalah 'Das ist die Stadt, in der ich seit zwei Jahren wohne.' — 'wohnen in' menunjukkan lokasi diam sehingga 'die Stadt' berubah menjadi 'in der'."
   },
   "de-b1-u2-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Kehidupan Sosial, Budaya & Opini",
-    "subtitle": "Kosakata menyampaikan opini, membahas budaya kerja-hidup (Feierabend), dan isu sosial harian. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Infinitiv mit zu & um .. zu / ohne .. zu / statt .. zu sebelum latihan.",
+    "headline": "Bahas Budaya Kerja, Sosial & Lingkungan",
+    "subtitle": "Kuasai istilah keseharian sosial di Jerman — waktu pulang kerja, pemilahan sampah, jam tenang, dan kegiatan relawan.",
     "items": [
       {
         "symbol": "der Feierabend",
         "reading": "/deːɐ̯ ˈfaɪ̯ɐʔaːbn̩t/",
         "meaning": "Waktu santai seusai jam kerja",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Ingat diftong 'ei' selalu dibaca 'ai'.",
+        "mnemonic": "Artikel maskulin 'der' — diftong 'ei' dibaca 'ai'. Di Jerman, batas tegas antara jam kerja dan 'Feierabend' sangat dijaga.",
         "speakText": "der Feierabend"
       },
       {
         "symbol": "die Mülltrennung",
         "reading": "/diː ˈmʏltʁɛnʊŋ/",
         "meaning": "Pemilahan sampah daur ulang",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'.",
+        "mnemonic": "Artikel feminin 'die' — latih vokal 'ü'. Aturan pemilahan sampah rumah tangga (kertas, plastik, organik, kaca) wajib dipatuhi warga.",
         "speakText": "die Mülltrennung"
       },
       {
         "symbol": "die Ruhezeit",
         "reading": "/diː ˈʁuːətsaɪ̯t/",
         "meaning": "Jam tenang (malam & hari Minggu)",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
+        "mnemonic": "Artikel feminin 'die' — selama jam tenang malam atau hari Minggu, suara bising di apartemen harus dihindari.",
         "speakText": "die Ruhezeit"
       },
       {
         "symbol": "der Verein",
         "reading": "/deːɐ̯ fɛɐ̯ˈaɪ̯n/",
         "meaning": "Klub / perkumpulan sosial",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Ingat diftong 'ei' selalu dibaca 'ai'.",
+        "mnemonic": "Artikel maskulin 'der' — komunitas hobi, olahraga, atau budaya tempat warga Jerman aktif bersosialisasi.",
         "speakText": "der Verein"
       },
       {
         "symbol": "das Ehrenamt",
         "reading": "/das ˈeːʁənʔamt/",
         "meaning": "Kegiatan sukarela",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Cocok dipakai untuk konteks relawan dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ sama. Dipakai saat membahas kerja relawan tanpa gaji untuk masyarakat.",
         "speakText": "das Ehrenamt"
+      },
+      {
+        "symbol": "die Umwelt",
+        "reading": "/diː ˈʊmvɛlt/",
+        "meaning": "Lingkungan hidup",
+        "mnemonic": "Artikel feminin 'die' — sering berpasangan dengan verba 'schützen' (melindungi lingkungan hidup).",
+        "speakText": "die Umwelt"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B1-002",
-      "title": "Infinitiv mit zu & um ... zu / ohne ... zu / statt ... zu",
+      "title": "Nyatakan Tujuan, Pilihan & Rencana",
       "formula": "[Hauptsatz], + (um / ohne / statt) + ... + zu + [Infinitiv]",
       "formulaReading": "Ich lerne Deutsch, um in Deutschland zu arbeiten.",
-      "explanation": "Menyatakan tujuan (um...zu), rencana/harapan (es ist wichtig, ... zu), atau pengecualian (ohne...zu) saat subjek sama.",
+      "explanation": "Menyatakan tujuan (um...zu), pengecualian tanpa melakukan sesuatu (ohne...zu), atau pilihan pengganti (statt...zu) saat subjek kedua klausa sama.",
       "examples": [
         {
           "jp": "Es ist sinnvoll, alle Dokumente frühzeitig einzureichen.",
@@ -5116,51 +5137,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich rufe dich an, um zu besprechen das Projekt.'; bentuk baku Jerman adalah 'Ich rufe dich an, um das Projekt zu besprechen.' — Objek 'das Projekt' harus diletakkan sebelum 'zu + Infinitiv' di akhir klausa."
   },
   "de-b1-u2-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Infinitiv mit zu & um .. zu / ohne .. zu / st",
-    "subtitle": "Kosakata menyampaikan opini, membahas budaya kerja-hidup (Feierabend), dan isu sosial harian. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Infinitiv mit zu & um .. zu / ohne .. zu / statt .. zu sebelum latihan.",
+    "headline": "Nyatakan Tujuan, Pilihan & Rencana",
+    "subtitle": "Pahami cara menyusun 'um ... zu' (tujuan), 'damit' (subjek berbeda), 'ohne/statt ... zu', serta letak 'zu' di verba terpisah.",
     "items": [
       {
-        "symbol": "die Gleichberechtigung",
-        "reading": "/diː ˈɡlaɪ̯çbəʁɛçtɪɡʊŋ/",
-        "meaning": "Kesetaraan hak",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "die Gleichberechtigung"
+        "symbol": "um die Umwelt zu schützen",
+        "reading": "/ʊm diː ˈʊmvɛlt tsu ˈʃʏtsn̩/",
+        "meaning": "untuk melindungi lingkungan (subjek sama)",
+        "mnemonic": "Jika subjek pelaku kedua klausa sama, gunakan 'um ... zu + bentuk dasar' dan letakkan objek sebelum 'zu schützen'.",
+        "speakText": "um die Umwelt zu schützen"
       },
       {
-        "symbol": "die Umwelt",
-        "reading": "/diː ˈʊmvɛlt/",
-        "meaning": "Lingkungan hidup",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Umwelt"
+        "symbol": "damit alle es verstehen",
+        "reading": "/daˈmɪt ˈalə ɛs fɛɐ̯ˈʃteːən/",
+        "meaning": "agar semua memahaminya (subjek berbeda)",
+        "mnemonic": "Saat subjek klausa tujuan BERBEDA dari klausa pertama ('Ich spreche deutlich, damit der Praktikant ...'), wajib memakai 'damit' + kata kerja terkonjugasi di akhir.",
+        "speakText": "Ich spreche deutlich, damit der neue Praktikant alles genau versteht."
       },
       {
-        "symbol": "der Klimaschutz",
-        "reading": "/deːɐ̯ ˈkliːmaʃʊts/",
-        "meaning": "Perlindungan iklim",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut.",
-        "speakText": "der Klimaschutz"
+        "symbol": "vor dem Wochenende einzukaufen",
+        "reading": "/foːɐ̯ deːm ˈvɔxn̩ʔɛndə ˈaɪ̯ntsuˌkaʊ̯fn̩/",
+        "meaning": "untuk berbelanja sebelum akhir pekan (verba terpisah)",
+        "mnemonic": "Pada kata kerja terpisah seperti 'einkaufen', partikel 'zu' disisipkan di tengah antara awalan dan akar kata: 'ein-zu-kaufen'.",
+        "speakText": "Vergiss nicht, vor dem Wochenende noch frisches Obst einzukaufen."
       },
       {
-        "symbol": "die Lebensqualität",
-        "reading": "/diː ˈleːbn̩skvaliˌtɛːt/",
-        "meaning": "Kualitas hidup",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'.",
-        "speakText": "die Lebensqualität"
+        "symbol": "ohne es verstanden zu haben",
+        "reading": "/ˈoːnə ɛs fɛɐ̯ˈʃtandn̩ tsu ˈhaːbn̩/",
+        "meaning": "tanpa benar-benar memahaminya",
+        "mnemonic": "'ohne ... zu' menunjukkan suatu tindakan terjadi tanpa menyertakan tindakan pendampingnya.",
+        "speakText": "ohne ihre Aufgaben wirklich verstanden zu haben"
       },
       {
-        "symbol": "die Gewohnheit",
-        "reading": "/diː ɡəˈvoːnhaɪ̯t/",
-        "meaning": "Kebiasaan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "die Gewohnheit"
+        "symbol": "Statt nur zu klagen",
+        "reading": "/ʃtat nuːɐ̯ tsu ˈklaːɡn̩/",
+        "meaning": "Alih-alih hanya mengeluh",
+        "mnemonic": "'statt ... zu' dipakai untuk membandingkan opsi yang dipilih dibanding opsi yang tidak dilakukan ('Statt nur zu klagen, sollten wir handeln').",
+        "speakText": "Statt nur zu klagen, sollten wir gemeinsam handeln."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B1-002",
-      "title": "Infinitiv mit zu & um ... zu / ohne ... zu / statt ... zu",
+      "title": "Nyatakan Tujuan, Pilihan & Rencana",
       "formula": "[Hauptsatz], + (um / ohne / statt) + ... + zu + [Infinitiv]",
       "formulaReading": "Ich lerne Deutsch, um in Deutschland zu arbeiten.",
-      "explanation": "Menyatakan tujuan (um...zu), rencana/harapan (es ist wichtig, ... zu), atau pengecualian (ohne...zu) saat subjek sama.",
+      "explanation": "Menyatakan tujuan (um...zu), pengecualian tanpa melakukan sesuatu (ohne...zu), atau pilihan pengganti (statt...zu) saat subjek kedua klausa sama.",
       "examples": [
         {
           "jp": "Es ist sinnvoll, alle Dokumente frühzeitig einzureichen.",
@@ -5177,51 +5198,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich rufe dich an, um zu besprechen das Projekt.'; bentuk baku Jerman adalah 'Ich rufe dich an, um das Projekt zu besprechen.' — Objek 'das Projekt' harus diletakkan sebelum 'zu + Infinitiv' di akhir klausa."
   },
   "de-b1-u2-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe B1: Kehidupan Sosial, Budaya & Opini",
-    "subtitle": "Kosakata menyampaikan opini, membahas budaya kerja-hidup (Feierabend), dan isu sosial harian. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Infinitiv mit zu & um .. zu / ohne .. zu / statt .. zu sebelum latihan.",
+    "headline": "Sampaikan Opini & Berdiskusi Santun",
+    "subtitle": "Pelajari kata kerja argumentasi dan sikap sosial — berdiskusi, meyakinkan, dan tenggang rasa — untuk percakapan budaya B1.",
     "items": [
       {
         "symbol": "die Rücksicht",
         "reading": "/diː ˈʁʏkzɪçt/",
         "meaning": "Tenggang rasa / perhatian",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'.",
+        "mnemonic": "Artikel feminin 'die' — latih vokal 'ü'. Frasa umum: 'Rücksicht auf die Nachbarn nehmen' (bertenggang rasa pada tetangga).",
         "speakText": "die Rücksicht"
       },
       {
         "symbol": "akzeptieren",
         "reading": "/aktsɛpˈtiːʁən/",
         "meaning": "Menerima / menghargai",
-        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Dipakai saat menerima perbedaan pendapat atau kebiasaan hidup lain.",
         "speakText": "akzeptieren"
       },
       {
         "symbol": "diskutieren",
         "reading": "/dɪskuˈtiːʁən/",
         "meaning": "Berdiskusi",
-        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Berpasangan dengan 'über + Akkusativ' (berdiskusi mengenai suatu isu).",
         "speakText": "diskutieren"
       },
       {
         "symbol": "überzeugen",
         "reading": "/yːbɐˈtsɔɪ̯ɡn̩/",
         "meaning": "Meyakinkan",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Latih vokal 'ü' dan diftong 'eu' ('oi'). Dipakai ketika argumen seseorang berhasil meyakinkan lawan bicara.",
         "speakText": "überzeugen"
       },
       {
         "symbol": "nachhaltig",
         "reading": "/ˈnaːxhaltɪç/",
-        "meaning": "Berkelanjutan (sustainable)",
-        "mnemonic": "Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "meaning": "Berkelanjutan (ramah lingkungan)",
+        "mnemonic": "Akhiran '-ig' dibaca lembut '-iç'. Kata kunci B1 untuk topik gaya hidup hijau dan energi ramah lingkungan.",
         "speakText": "nachhaltig"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B1-002",
-      "title": "Infinitiv mit zu & um ... zu / ohne ... zu / statt ... zu",
+      "title": "Nyatakan Tujuan, Pilihan & Rencana",
       "formula": "[Hauptsatz], + (um / ohne / statt) + ... + zu + [Infinitiv]",
       "formulaReading": "Ich lerne Deutsch, um in Deutschland zu arbeiten.",
-      "explanation": "Menyatakan tujuan (um...zu), rencana/harapan (es ist wichtig, ... zu), atau pengecualian (ohne...zu) saat subjek sama.",
+      "explanation": "Menyatakan tujuan (um...zu), pengecualian tanpa melakukan sesuatu (ohne...zu), atau pilihan pengganti (statt...zu) saat subjek kedua klausa sama.",
       "examples": [
         {
           "jp": "Es ist sinnvoll, alle Dokumente frühzeitig einzureichen.",
@@ -5238,112 +5259,58 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich rufe dich an, um zu besprechen das Projekt.'; bentuk baku Jerman adalah 'Ich rufe dich an, um das Projekt zu besprechen.' — Objek 'das Projekt' harus diletakkan sebelum 'zu + Infinitiv' di akhir klausa."
   },
   "de-b1-u3-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Rapat Kerja, Homeoffice & Tim",
-    "subtitle": "Kosakata kolaborasi proyek, kerja jarak jauh (Homeoffice), dan koordinasi tim di perusahaan Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kalimat Pasif (Vorgangspassiv: werden + Partizip II) sebelum latihan.",
+    "headline": "Atur Agenda Rapat, Notulen & Tim",
+    "subtitle": "Pelajari istilah inti rapat kerja di Jerman — kerja Homeoffice, agenda, notulen, lini masa proyek, dan tanggung jawab tim.",
     "items": [
       {
         "symbol": "das Homeoffice",
         "reading": "/das ˈhoːmʔɔfɪs/",
         "meaning": "Kerja dari rumah (remote)",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Artikel netral 'das' — frasa umum di kantor Jerman: 'im Homeoffice arbeiten' (bekerja jarak jauh dari rumah).",
         "speakText": "das Homeoffice"
       },
       {
         "symbol": "die Tagesordnung",
         "reading": "/diː ˈtaːɡəsʔɔʁdnʊŋ/",
         "meaning": "Agenda rapat",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "Artikel feminin 'die' — berisi daftar poin acara yang akan dibahas dan biasanya dikirim lebih dulu lewat email.",
         "speakText": "die Tagesordnung"
       },
       {
         "symbol": "das Protokoll",
         "reading": "/das pʁotoˈkɔl/",
         "meaning": "Notulen rapat",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Artikel netral 'das' — catatan resmi jalannya rapat serta pembagian tindak lanjut ('das Protokoll schreiben').",
         "speakText": "das Protokoll"
-      },
-      {
-        "symbol": "die Aufgabe",
-        "reading": "/diː ˈaʊ̯fɡaːbə/",
-        "meaning": "Tugas / tanggung jawab",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Aufgabe"
       },
       {
         "symbol": "die Verantwortung",
         "reading": "/diː fɛɐ̯ˈantvɔʁtʊŋ/",
         "meaning": "Tanggung jawab",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "Artikel feminin 'die' — sering berpasangan dengan 'übernehmen für' (memikul tanggung jawab penuh atas suatu hal).",
         "speakText": "die Verantwortung"
-      }
-    ],
-    "grammarSummary": {
-      "code": "GP-DE-B1-003",
-      "title": "Kalimat Pasif (Vorgangspassiv: werden + Partizip II)",
-      "formula": "Präsens: [werden] + ... + [Partizip II] | Präteritum: [wurden] + ... + [Partizip II]",
-      "formulaReading": "Der Antrag wird geprüft (/vɪʁt ɡəˈpʁyːft/) • Das Haus wurde gebaut.",
-      "explanation": "Menyoroti proses atau hasil tindakan secara objektif dalam laporan, prosedur resmi, dan berita.",
-      "examples": [
-        {
-          "jp": "Alle Bewerbungen werden innerhalb von zwei Wochen geprüft.",
-          "reading": "/ˈalə bəˈvɛʁbʊŋən ˈveːɐ̯dn̩ ˈɪnɐhalp fɔn tsvaɪ̯ ˈvɔxn̩ ɡəˈpʁyːft/",
-          "id": "Semua lamaran diperiksa dalam waktu dua minggu."
-        },
-        {
-          "jp": "Das neue Forschungszentrum wurde letztes Jahr eröffnet.",
-          "reading": "/das ˈnɔɪ̯ə ˈfɔʁʃʊŋsˌtsɛntʁʊm ˈvʊʁdə ˈlɛtstəs jaːɐ̯ ɛɐ̯ˈœfnət/",
-          "id": "Pusat riset baru tersebut diresmikan tahun lalu."
-        }
-      ]
-    },
-    "contrastiveTip": "Hindari 'Die E-Mail ist gestern von der Firma geschickt.'; bentuk baku Jerman adalah 'Die E-Mail wurde gestern von der Firma geschickt.' — Untuk menyatakan proses tindakan yang terjadi kemarin, gunakan Vorgangspassiv Präteritum 'wurde + Partizip II'."
-  },
-  "de-b1-u3-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Kalimat Pasif (Vorgangspassiv: werden + Partizi)",
-    "subtitle": "Kosakata kolaborasi proyek, kerja jarak jauh (Homeoffice), dan koordinasi tim di perusahaan Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kalimat Pasif (Vorgangspassiv: werden + Partizip II) sebelum latihan.",
-    "items": [
+      },
       {
         "symbol": "der Zeitplan",
         "reading": "/deːɐ̯ ˈtsaɪ̯tplaːn/",
         "meaning": "Jadwal / lini masa proyek",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Ingat diftong 'ei' selalu dibaca 'ai'.",
+        "mnemonic": "Artikel maskulin 'der' — ungkapan penting: 'im Zeitplan bleiben' (tetap sesuai jadwal) atau 'nach dem Zeitplan'.",
         "speakText": "der Zeitplan"
       },
       {
         "symbol": "die Zusammenarbeit",
         "reading": "/diː tsuˈzamənˌaʁbaɪ̯t/",
-        "meaning": "Kerja sama",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
+        "meaning": "Kerja sama tim",
+        "mnemonic": "Artikel feminin 'die' — ungkapan penutup profesional: 'Vielen Dank für die sehr gute Zusammenarbeit!'",
         "speakText": "die Zusammenarbeit"
-      },
-      {
-        "symbol": "die Lösung",
-        "reading": "/diː ˈløːzʊŋ/",
-        "meaning": "Solusi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Latih vokal 'ö': bibir bulat 'o', ucapkan 'e'.",
-        "speakText": "die Lösung"
-      },
-      {
-        "symbol": "der Vorschlag",
-        "reading": "/deːɐ̯ ˈfoːɐ̯ʃlaːk/",
-        "meaning": "Usulan / saran",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut.",
-        "speakText": "der Vorschlag"
-      },
-      {
-        "symbol": "die Entscheidung",
-        "reading": "/diː ɛntˈʃaɪ̯dʊŋ/",
-        "meaning": "Keputusan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut.",
-        "speakText": "die Entscheidung"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B1-003",
-      "title": "Kalimat Pasif (Vorgangspassiv: werden + Partizip II)",
-      "formula": "Präsens: [werden] + ... + [Partizip II] | Präteritum: [wurden] + ... + [Partizip II]",
+      "title": "Soroti Proses & Hasil Kerja Objektif",
+      "formula": "Kini: [werden] + ... + [Partizip II] | Lampau: [wurde/wurden] + ... + [Partizip II]",
       "formulaReading": "Der Antrag wird geprüft (/vɪʁt ɡəˈpʁyːft/) • Das Haus wurde gebaut.",
-      "explanation": "Menyoroti proses atau hasil tindakan secara objektif dalam laporan, prosedur resmi, dan berita.",
+      "explanation": "Menyoroti proses atau hasil tindakan secara objektif dalam laporan kerja, prosedur resmi, dan notulen rapat.",
       "examples": [
         {
           "jp": "Alle Bewerbungen werden innerhalb von zwei Wochen geprüft.",
@@ -5357,54 +5324,115 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Die E-Mail ist gestern von der Firma geschickt.'; bentuk baku Jerman adalah 'Die E-Mail wurde gestern von der Firma geschickt.' — Untuk menyatakan proses tindakan yang terjadi kemarin, gunakan Vorgangspassiv Präteritum 'wurde + Partizip II'."
+    "contrastiveTip": "Hindari 'Die E-Mail ist gestern von der Firma geschickt.'; bentuk baku Jerman adalah 'Die E-Mail wurde gestern von der Firma geschickt.' — Untuk menyatakan proses tindakan lampau dalam kalimat pasif, gunakan 'wurde + Partizip II'."
+  },
+  "de-b1-u3-pola-kalimat": {
+    "headline": "Soroti Proses & Hasil Kerja Objektif",
+    "subtitle": "Kuasai kalimat pasif waktu kini (werden), lampau (wurde), telah selesai (ist ... worden), dengan modal, serta penanda pelaku (vom).",
+    "items": [
+      {
+        "symbol": "werden sorgfältig geprüft",
+        "reading": "/ˈveːɐ̯dn̩ ˈzɔʁkfɛltɪç ɡəˈpʁyːft/",
+        "meaning": "sedang / rutin diperiksa dengan cermat (pasif jamak)",
+        "mnemonic": "Bentuk pasif waktu kini: 'werden' untuk subjek jamak ('Alle Bewerbungen werden geprüft'), sedangkan 'wird' untuk tunggal.",
+        "speakText": "Alle Bewerbungen werden sorgfältig geprüft."
+      },
+      {
+        "symbol": "wurde gestern verschickt",
+        "reading": "/ˈvʊʁdə ˈɡɛstɐn fɛɐ̯ˈʃɪkt/",
+        "meaning": "telah dikirimkan kemarin (pasif lampau)",
+        "mnemonic": "Untuk peristiwa pasif di masa lalu, gunakan 'wurde' (tunggal) atau 'wurden' (jamak) + Partizip II di belakang.",
+        "speakText": "Das Protokoll wurde gestern an alle verschickt."
+      },
+      {
+        "symbol": "vom Teamleiter vorgestellt",
+        "reading": "/fɔm ˈtiːmlaɪ̯tɐ ˈfoːɐ̯ɡəˌʃtɛlt/",
+        "meaning": "dipresentasikan oleh ketua tim (pelaku orang)",
+        "mnemonic": "Pelaku berupa ORANG atau lembaga dalam kalimat pasif menggunakan 'von + penerima' ('von dem' disingkat 'vom'), bukan 'durch'.",
+        "speakText": "Der neue Zeitplan wird heute vom Teamleiter vorgestellt."
+      },
+      {
+        "symbol": "muss fertiggestellt werden",
+        "reading": "/mʊs ˈfɛɐ̯tɪçɡəˌʃtɛlt ˈveːɐ̯dn̩/",
+        "meaning": "harus segera dirampungkan (pasif + modal)",
+        "mnemonic": "Saat digabung kata kerja modal (muss, kann, soll), bentuk pasif menutup kalimat dengan urutan '[Partizip II] + werden'.",
+        "speakText": "Dieser Bericht muss bis Freitag fertiggestellt werden."
+      },
+      {
+        "symbol": "ist gefunden worden",
+        "reading": "/ɪst ɡəˈfʊndn̩ ˈvɔʁdn̩/",
+        "meaning": "telah berhasil ditemukan (pasif selesai)",
+        "mnemonic": "Untuk tindakan pasif yang baru rampung dan relevan kini, gunakan 'ist/sind + Partizip II + worden' — wajib 'worden' TANPA awalan 'ge-'.",
+        "speakText": "Eine gute Lösung ist vom Team gefunden worden."
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-B1-003",
+      "title": "Soroti Proses & Hasil Kerja Objektif",
+      "formula": "Kini: [werden] + ... + [Partizip II] | Lampau: [wurde/wurden] + ... + [Partizip II]",
+      "formulaReading": "Der Antrag wird geprüft (/vɪʁt ɡəˈpʁyːft/) • Das Haus wurde gebaut.",
+      "explanation": "Menyoroti proses atau hasil tindakan secara objektif dalam laporan kerja, prosedur resmi, dan notulen rapat.",
+      "examples": [
+        {
+          "jp": "Alle Bewerbungen werden innerhalb von zwei Wochen geprüft.",
+          "reading": "/ˈalə bəˈvɛʁbʊŋən ˈveːɐ̯dn̩ ˈɪnɐhalp fɔn tsvaɪ̯ ˈvɔxn̩ ɡəˈpʁyːft/",
+          "id": "Semua lamaran diperiksa dalam waktu dua minggu."
+        },
+        {
+          "jp": "Das neue Forschungszentrum wurde letztes Jahr eröffnet.",
+          "reading": "/das ˈnɔɪ̯ə ˈfɔʁʃʊŋsˌtsɛntʁʊm ˈvʊʁdə ˈlɛtstəs jaːɐ̯ ɛɐ̯ˈœfnət/",
+          "id": "Pusat riset baru tersebut diresmikan tahun lalu."
+        }
+      ]
+    },
+    "contrastiveTip": "Hindari 'Die E-Mail ist gestern von der Firma geschickt.'; bentuk baku Jerman adalah 'Die E-Mail wurde gestern von der Firma geschickt.' — Untuk menyatakan proses tindakan lampau dalam kalimat pasif, gunakan 'wurde + Partizip II'."
   },
   "de-b1-u3-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe B1: Rapat Kerja, Homeoffice & Tim",
-    "subtitle": "Kosakata kolaborasi proyek, kerja jarak jauh (Homeoffice), dan koordinasi tim di perusahaan Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kalimat Pasif (Vorgangspassiv: werden + Partizip II) sebelum latihan.",
+    "headline": "Koordinasi Rapat & Kerja Homeoffice",
+    "subtitle": "Siapkan kata kerja kunci untuk menyepakati jadwal, mempresentasikan ide, mengklarifikasi masalah, dan melapor secara efisien.",
     "items": [
       {
         "symbol": "vereinbaren",
         "reading": "/fɛɐ̯ˈaɪ̯nbaːʁən/",
         "meaning": "Menyepakati (jadwal/kontrak)",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Diftong 'ei' dibaca 'ai'. Verba terikat formal kantor untuk menyepakati janji atau ketentuan tim.",
         "speakText": "vereinbaren"
       },
       {
         "symbol": "organisieren",
         "reading": "/ɔʁɡaniˈziːʁən/",
         "meaning": "Mengorganisasi / mengatur",
-        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Akhiran '-ieren' tidak mendapat awalan 'ge-' di bentuk lampau ('organisiert', bukan 'georganisiert').",
         "speakText": "organisieren"
       },
       {
         "symbol": "präsentieren",
         "reading": "/pʁɛzɛnˈtiːʁən/",
         "meaning": "Mempresentasikan",
-        "mnemonic": "Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'. Cocok dipakai untuk konteks memaparkan dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Huruf 'ä' dibaca 'e' terbuka; sama seperti verba '-ieren' lain, bentuk lampaunya cukup 'präsentiert'.",
         "speakText": "präsentieren"
       },
       {
         "symbol": "klären",
         "reading": "/ˈklɛːʁən/",
         "meaning": "Mengklarifikasi / membereskan",
-        "mnemonic": "Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'. Cocok dipakai untuk konteks memperjelas dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Sering muncul di rapat bersama 'Fragen' atau 'Probleme' ('ein Problem klären').",
         "speakText": "klären"
       },
       {
         "symbol": "effizient",
         "reading": "/ɛfiˈtsi̯ɛnt/",
         "meaning": "Efisien",
-        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Kombinasi 'ie' berbunyi 'i' panjang. Dipakai untuk menilai kinerja kerja atau rapat ('sehr effizient arbeiten').",
         "speakText": "effizient"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B1-003",
-      "title": "Kalimat Pasif (Vorgangspassiv: werden + Partizip II)",
-      "formula": "Präsens: [werden] + ... + [Partizip II] | Präteritum: [wurden] + ... + [Partizip II]",
+      "title": "Soroti Proses & Hasil Kerja Objektif",
+      "formula": "Kini: [werden] + ... + [Partizip II] | Lampau: [wurde/wurden] + ... + [Partizip II]",
       "formulaReading": "Der Antrag wird geprüft (/vɪʁt ɡəˈpʁyːft/) • Das Haus wurde gebaut.",
-      "explanation": "Menyoroti proses atau hasil tindakan secara objektif dalam laporan, prosedur resmi, dan berita.",
+      "explanation": "Menyoroti proses atau hasil tindakan secara objektif dalam laporan kerja, prosedur resmi, dan notulen rapat.",
       "examples": [
         {
           "jp": "Alle Bewerbungen werden innerhalb von zwei Wochen geprüft.",
@@ -5418,52 +5446,59 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Die E-Mail ist gestern von der Firma geschickt.'; bentuk baku Jerman adalah 'Die E-Mail wurde gestern von der Firma geschickt.' — Untuk menyatakan proses tindakan yang terjadi kemarin, gunakan Vorgangspassiv Präteritum 'wurde + Partizip II'."
+    "contrastiveTip": "Hindari 'Die E-Mail ist gestern von der Firma geschickt.'; bentuk baku Jerman adalah 'Die E-Mail wurde gestern von der Firma geschickt.' — Untuk menyatakan proses tindakan lampau dalam kalimat pasif, gunakan 'wurde + Partizip II'."
   },
   "de-b1-u4-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Wawancara Kerja & Karier Jerman",
-    "subtitle": "Kosakata menjawab HRD Jerman, membahas kualifikasi, dan merencanakan pengembangan karier. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjungsi Kontras & Konsesi: obwohl vs. trotzdem sebelum latihan.",
+    "headline": "Siapkan Kualifikasi, Kontrak & Karier",
+    "subtitle": "Pelajari istilah resmi dokumen HRD Jerman — kualifikasi, pelatihan lanjutan, kontrak kerja, masa pengunduran diri, dan surat referensi kerja.",
     "items": [
       {
         "symbol": "die Qualifikation",
         "reading": "/diː kvalifikaˈtsi̯oːn/",
         "meaning": "Kualifikasi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "Artikel feminin 'die' — merujuk pada keahlian profesional dan ijazah yang dicantumkan dalam lamaran kerja Jerman.",
         "speakText": "die Qualifikation"
       },
       {
         "symbol": "die Weiterbildung",
         "reading": "/diː ˈvaɪ̯tɐbɪldʊŋ/",
         "meaning": "Pelatihan pengembangan profesional",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
+        "mnemonic": "Artikel feminin 'die' — sangat sering dibahas dalam wawancara karena banyak perusahaan Jerman mendanai kursus lanjutan karyawan.",
         "speakText": "die Weiterbildung"
       },
       {
         "symbol": "die Beförderung",
         "reading": "/diː bəˈfœʁdəʁʊŋ/",
         "meaning": "Promosi jabatan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Latih vokal 'ö': bibir bulat 'o', ucapkan 'e'.",
+        "mnemonic": "Artikel feminin 'die' — latih vokal 'ö'. Dipakai saat membicarakan kenaikan jabatan atau jalur karier di perusahaan.",
         "speakText": "die Beförderung"
       },
       {
         "symbol": "der Arbeitsvertrag",
         "reading": "/deːɐ̯ ˈaʁbaɪ̯tsfɛɐ̯ˌtʁaːk/",
         "meaning": "Kontrak kerja",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Ingat diftong 'ei' selalu dibaca 'ai'.",
+        "mnemonic": "Artikel maskulin 'der' — dokumen legal utama sebelum mulai bekerja yang memuat gaji, jam kerja, serta masa percobaan.",
         "speakText": "der Arbeitsvertrag"
       },
       {
         "symbol": "die Kündigungsfrist",
         "reading": "/diː ˈkʏndɪɡʊŋsfʁɪst/",
         "meaning": "Masa pemberitahuan pengunduran diri",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'.",
+        "mnemonic": "Artikel feminin 'die' — di Jerman umumnya 4 minggu atau 3 bulan sebelum berhenti kerja.",
         "speakText": "die Kündigungsfrist"
+      },
+      {
+        "symbol": "das Arbeitszeugnis",
+        "reading": "/das ˈaʁbaɪ̯tsˌtsɔɪ̯knɪs/",
+        "meaning": "Surat penilaian kerja resmi",
+        "mnemonic": "Artikel netral 'das' — dokumen wajib di Jerman yang diberikan perusahaan lama sebagai bukti rekam jejak kinerja Anda.",
+        "speakText": "das Arbeitszeugnis"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B1-004",
-      "title": "Konjungsi Kontras & Konsesi: obwohl vs. trotzdem",
-      "formula": "obwohl (Nebensatz: Verb di akhir) | trotzdem (Hauptsatz: Verb di Posisi 2)",
+      "title": "Sampaikan Alasan & Fakta yang Kontras",
+      "formula": "obwohl (Anak Kalimat: Verb di akhir) | trotzdem / dennoch (Induk: Verb di Posisi 2)",
       "formulaReading": "Obwohl es regnet, gehen wir spazieren. • Es regnet; trotzdem gehen wir.",
       "explanation": "Menghubungkan dua fakta yang bertentangan dengan tepat membedakan struktur anak kalimat vs. kata keterangan.",
       "examples": [
@@ -5482,49 +5517,49 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Es war sehr kalt, trotzdem wir sind gelaufen.'; bentuk baku Jerman adalah 'Es war sehr kalt; trotzdem sind wir gelaufen.' — 'trotzdem' mengisi Posisi 1 kalimat utama, sehingga kata kerja 'sind' wajib di Posisi 2 sebelum 'wir'."
   },
   "de-b1-u4-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konjungsi Kontras & Konsesi: obwohl vs. trotzdem",
-    "subtitle": "Kosakata menjawab HRD Jerman, membahas kualifikasi, dan merencanakan pengembangan karier. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjungsi Kontras & Konsesi: obwohl vs. trotzdem sebelum latihan.",
+    "headline": "Sampaikan Alasan & Fakta yang Kontras",
+    "subtitle": "Bedakan posisi kata kerja setelah 'obwohl' (di akhir klausa) vs. 'trotzdem' & 'dennoch' (langsung Posisi 2) saat berargumen.",
     "items": [
       {
-        "symbol": "das Arbeitszeugnis",
-        "reading": "/das ˈaʁbaɪ̯tsˌtsɔɪ̯knɪs/",
-        "meaning": "Surat penilaian kerja resmi",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Gabungan 'eu/äu' dibaca 'oi'.",
-        "speakText": "das Arbeitszeugnis"
+        "symbol": "Obwohl ich neu hier bin",
+        "reading": "/ɔpˈvoːl ɪç nɔɪ̯ hiːɐ̯ bɪn/",
+        "meaning": "Meskipun saya masih baru di sini (verb di akhir)",
+        "mnemonic": "'obwohl' membuka anak kalimat konsesif sehingga kata kerja terkonjugasi ('bin' / 'ist' / 'kann') wajib digeser ke paling akhir.",
+        "speakText": "Obwohl ich erst kurz in Deutschland lebe, fühle ich mich wohl."
       },
       {
-        "symbol": "die Gehaltsvorstellung",
-        "reading": "/diː ɡəˈhaltsˌfoːɐ̯ʃtɛlʊŋ/",
-        "meaning": "Ekspektasi gaji",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Gehaltsvorstellung"
+        "symbol": "trotzdem hat sie bestanden",
+        "reading": "/ˈtʁɔtsdeːm hat ziː bəˈʃtandn̩/",
+        "meaning": "meski begitu dia tetap lulus (inversi V2)",
+        "mnemonic": "'trotzdem' menempati Posisi 1 kalimat kedua — langsung diikuti kata kerja ('hat') sebelum subjek ('sie').",
+        "speakText": "Die Stelle war anspruchsvoll; trotzdem hat sie die Probezeit bestanden."
       },
       {
-        "symbol": "die Teamfähigkeit",
-        "reading": "/diː ˈtiːmfɛːɪçkaɪ̯t/",
-        "meaning": "Kemampuan bekerja dalam tim",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'.",
-        "speakText": "die Teamfähigkeit"
+        "symbol": "obwohl er es noch üben muss",
+        "reading": "/ɔpˈvoːl eːɐ̯ ɛs nɔx ˈyːbn̩ mʊs/",
+        "meaning": "meski dia masih perlu berlatih (modal di ujung)",
+        "mnemonic": "Saat ada kata kerja modal (kann, muss, will) di anak kalimat 'obwohl', modal terkonjugasi berdiri di posisi paling akhir.",
+        "speakText": "obwohl er noch nicht perfekt Deutsch sprechen kann"
       },
       {
-        "symbol": "die Eigeninitiative",
-        "reading": "/diː ˈaɪ̯ɡn̩initsiaˌtiːvə/",
-        "meaning": "Inisiatif mandiri",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "die Eigeninitiative"
+        "symbol": "obwohl das Gehalt niedrig ist",
+        "reading": "/ɔpˈvoːl das ɡəˈhalt ˈniːdʁɪç ɪst/",
+        "meaning": "walaupun gajinya masih rendah (klausa di belakang)",
+        "mnemonic": "'obwohl' bisa diletakkan di klausa kedua setelah koma; aturannya tetap sama yaitu menggeser kata kerja ('ist') ke ujung.",
+        "speakText": "Mir macht der Job Spaß, obwohl das Gehalt noch niedrig ist."
       },
       {
-        "symbol": "der Lebensabschnitt",
-        "reading": "/deːɐ̯ ˈleːbn̩sʔapʃnɪt/",
-        "meaning": "Tahap kehidupan / karier",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut.",
-        "speakText": "der Lebensabschnitt"
+        "symbol": "trotzdem bleiben wir ruhig",
+        "reading": "/ˈtʁɔtsdeːm ˈblaɪ̯bn̩ viːɐ̯ ˈʁuːɪç/",
+        "meaning": "meski demikian kita tetap tenang",
+        "mnemonic": "Ingat rumus aman: setelah tanda titik koma (;) dan 'trotzdem', taruh kata kerja lebih dulu daripada subjek.",
+        "speakText": "Unser Zeitplan ist sehr eng; trotzdem bleiben wir ruhig."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B1-004",
-      "title": "Konjungsi Kontras & Konsesi: obwohl vs. trotzdem",
-      "formula": "obwohl (Nebensatz: Verb di akhir) | trotzdem (Hauptsatz: Verb di Posisi 2)",
+      "title": "Sampaikan Alasan & Fakta yang Kontras",
+      "formula": "obwohl (Anak Kalimat: Verb di akhir) | trotzdem / dennoch (Induk: Verb di Posisi 2)",
       "formulaReading": "Obwohl es regnet, gehen wir spazieren. • Es regnet; trotzdem gehen wir.",
       "explanation": "Menghubungkan dua fakta yang bertentangan dengan tepat membedakan struktur anak kalimat vs. kata keterangan.",
       "examples": [
@@ -5543,49 +5578,56 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Es war sehr kalt, trotzdem wir sind gelaufen.'; bentuk baku Jerman adalah 'Es war sehr kalt; trotzdem sind wir gelaufen.' — 'trotzdem' mengisi Posisi 1 kalimat utama, sehingga kata kerja 'sind' wajib di Posisi 2 sebelum 'wir'."
   },
   "de-b1-u4-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe B1: Wawancara Kerja & Karier Jerman",
-    "subtitle": "Kosakata menjawab HRD Jerman, membahas kualifikasi, dan merencanakan pengembangan karier. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjungsi Kontras & Konsesi: obwohl vs. trotzdem sebelum latihan.",
+    "headline": "Jawab Wawancara Kerja HRD Jerman",
+    "subtitle": "Kuasai ungkapan kelebihan diri, pengalaman kerja, dan motivasi profesional untuk menjawab pertanyaan wawancara kerja.",
     "items": [
+      {
+        "symbol": "die Berufserfahrung",
+        "reading": "/diː bəˈʁuːfsʔɛɐ̯ˌfaːʁʊŋ/",
+        "meaning": "Pengalaman kerja",
+        "mnemonic": "Artikel feminin 'die' — saat sesudah 'mit meiner großen ...', memakai bentuk akhiran '-en' (sebagai kata benda feminin).",
+        "speakText": "die Berufserfahrung"
+      },
       {
         "symbol": "die Herausforderung",
         "reading": "/diː hɛˈʁaʊ̯sfɔʁdəʁʊŋ/",
         "meaning": "Tantangan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "Artikel feminin 'die' — sering dipakai saat menjelaskan tantangan proyek yang berhasil diselesaikan di depan HRD.",
         "speakText": "die Herausforderung"
       },
       {
         "symbol": "das Ziel",
         "reading": "/das tsiːl/",
-        "meaning": "Tujuan / target",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Kombinasi 'ie' dibaca 'i' panjang.",
+        "meaning": "Tujuan / target karier",
+        "mnemonic": "Artikel netral 'das' — kombinasi 'ie' dibaca 'i' panjang. Cocok untuk menjawab pertanyaan rencana karier jangka panjang.",
         "speakText": "das Ziel"
       },
       {
         "symbol": "erreichen",
         "reading": "/ɛɐ̯ˈʁaɪ̯çn̩/",
-        "meaning": "Mencapai",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks mencapai target dalam percakapan sehari-hari di Jerman.",
+        "meaning": "Mencapai target",
+        "mnemonic": "Diftong 'ei' dibaca 'ai'. Berpasangan alami dengan 'ein Ziel erreichen' (mencapai target).",
         "speakText": "erreichen"
       },
       {
         "symbol": "leiten",
         "reading": "/ˈlaɪ̯tn̩/",
-        "meaning": "Memimpin / mengelola",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks memimpin tim dalam percakapan sehari-hari di Jerman.",
+        "meaning": "Memimpin / mengelola tim",
+        "mnemonic": "Dipakai untuk memimpin rapat, proyek, atau tim ('ein Projekt leiten').",
         "speakText": "leiten"
       },
       {
         "symbol": "motiviert",
         "reading": "/motiˈviːɐ̯t/",
         "meaning": "Termotivasi tinggi",
-        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Cocok dipakai untuk konteks bersemangat dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Kombinasi 'ie' berbunyi 'i' panjang. Kata sifat positif wajib dalam surat pengantar dan wawancara kerja.",
         "speakText": "motiviert"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B1-004",
-      "title": "Konjungsi Kontras & Konsesi: obwohl vs. trotzdem",
-      "formula": "obwohl (Nebensatz: Verb di akhir) | trotzdem (Hauptsatz: Verb di Posisi 2)",
+      "title": "Sampaikan Alasan & Fakta yang Kontras",
+      "formula": "obwohl (Anak Kalimat: Verb di akhir) | trotzdem / dennoch (Induk: Verb di Posisi 2)",
       "formulaReading": "Obwohl es regnet, gehen wir spazieren. • Es regnet; trotzdem gehen wir.",
       "explanation": "Menghubungkan dua fakta yang bertentangan dengan tepat membedakan struktur anak kalimat vs. kata keterangan.",
       "examples": [
@@ -5604,51 +5646,58 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Es war sehr kalt, trotzdem wir sind gelaufen.'; bentuk baku Jerman adalah 'Es war sehr kalt; trotzdem sind wir gelaufen.' — 'trotzdem' mengisi Posisi 1 kalimat utama, sehingga kata kerja 'sind' wajib di Posisi 2 sebelum 'wir'."
   },
   "de-b1-u5-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Presentasi & Grafik Data",
-    "subtitle": "Kosakata memaparkan slide, menjelaskan tren naik-turun, dan membuka sesi tanya jawab. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Plusquamperfekt & Urutan Waktu Lampau (nachdem / bevor / als) sebelum latihan.",
+    "headline": "Baca Grafik, Rata-Rata & Tren Data",
+    "subtitle": "Kuasai istilah inti analisis data dan presentasi Goethe B1 — grafik, statistik, nilai rata-rata, porsi, serta mayoritas dan minoritas.",
     "items": [
       {
         "symbol": "die Grafik",
         "reading": "/diː ˈɡʁaːfɪk/",
         "meaning": "Grafik / diagram",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "Artikel feminin 'die' — digunakan saat menunjuk diagram batang, lingkaran, atau garis pada slide presentasi.",
         "speakText": "die Grafik"
       },
       {
         "symbol": "die Statistik",
         "reading": "/diː ʃtaˈtɪstɪk/",
         "meaning": "Statistik",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "Artikel feminin 'die' — huruf awal 'st-' dibaca 'syt-'. Sering diikuti kata kerja 'zeigen' atau 'veranschaulichen'.",
         "speakText": "die Statistik"
+      },
+      {
+        "symbol": "der Durchschnitt",
+        "reading": "/deːɐ̯ ˈdʊʁçʃnɪt/",
+        "meaning": "Rata-rata",
+        "mnemonic": "Artikel maskulin 'der' — frasa penting presentasi: 'im Durchschnitt' (secara rata-rata).",
+        "speakText": "der Durchschnitt"
       },
       {
         "symbol": "der Anteil",
         "reading": "/deːɐ̯ ˈantaɪ̯l/",
         "meaning": "Porsi / persentase bagian",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Ingat diftong 'ei' selalu dibaca 'ai'.",
+        "mnemonic": "Artikel maskulin 'der' — dipakai saat membahas proporsi ('der Anteil der Barzahlungen').",
         "speakText": "der Anteil"
       },
       {
         "symbol": "die Mehrheit",
         "reading": "/diː ˈmeːɐ̯haɪ̯t/",
         "meaning": "Mayoritas",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
+        "mnemonic": "Artikel feminin 'die' — akhiran '-heit' selalu bergender feminin dan menandai sebagian besar responden.",
         "speakText": "die Mehrheit"
       },
       {
         "symbol": "die Minderheit",
         "reading": "/diː ˈmɪndɐhaɪ̯t/",
         "meaning": "Minoritas",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
+        "mnemonic": "Artikel feminin 'die' — lawan kata dari 'die Mehrheit', menandai kelompok kecil dalam survei.",
         "speakText": "die Minderheit"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B1-005",
-      "title": "Plusquamperfekt & Urutan Waktu Lampau (nachdem / bevor / als)",
-      "formula": "nachdem + [Plusquamperfekt: hatte/war + Partizip II], + [Präteritum / Perfekt]",
+      "title": "Urutkan Kejadian Lampau Secara Tepat",
+      "formula": "nachdem + [hatte/war + Partizip II], + [Präteritum / Perfekt] | als (1x lampau)",
       "formulaReading": "Nachdem ich das Studium beendet hatte, zog ich nach Berlin.",
-      "explanation": "Menunjukkan satu peristiwa masa lalu terjadi lebih dahulu sebelum peristiwa masa lalu lainnya.",
+      "explanation": "Menandai mana kejadian lampau yang selesai lebih dahulu sebelum peristiwa berikutnya (nachdem), serta memilih 'als' vs 'immer wenn'.",
       "examples": [
         {
           "jp": "Nachdem sie die Unterlagen geprüft hatte, schickte sie die Zusage.",
@@ -5665,51 +5714,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Wenn ich zum ersten Mal in Berlin war, war es Winter.'; bentuk baku Jerman adalah 'Als ich zum ersten Mal in Berlin war, war es Winter.' — Kejadian 'pertama kali' terjadi sekali di masa lampau, sehingga wajib memakai 'Als', bukan 'Wenn'."
   },
   "de-b1-u5-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Plusquamperfekt & Urutan Waktu Lampau (nachdem)",
-    "subtitle": "Kosakata memaparkan slide, menjelaskan tren naik-turun, dan membuka sesi tanya jawab. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Plusquamperfekt & Urutan Waktu Lampau (nachdem / bevor / als) sebelum latihan.",
+    "headline": "Urutkan Kejadian Lampau Secara Tepat",
+    "subtitle": "Pelajari urutan waktu memakai 'nachdem' (sudah selesai lebih dulu), 'war ... abgereist', 'bevor', dan 'als' untuk kejadian tunggal lampau.",
     "items": [
       {
-        "symbol": "der Durchschnitt",
-        "reading": "/deːɐ̯ ˈdʊʁçʃnɪt/",
-        "meaning": "Rata-rata",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut.",
-        "speakText": "der Durchschnitt"
+        "symbol": "Nachdem wir geprüft hatten",
+        "reading": "/naːxˈdeːm viːɐ̯ ɡəˈpʁyːft ˈhatn̩/",
+        "meaning": "Setelah kami selesai memeriksa (lebih awal)",
+        "mnemonic": "Jika klausa utama berbentuk lampau ('begannen wir'), klausa 'nachdem' memakai 'hatte/hatten + Partizip II' untuk menandai aksi lebih dulu.",
+        "speakText": "Nachdem wir alle Daten geprüft hatten, begannen wir mit der Präsentation."
       },
       {
-        "symbol": "die Entwicklung",
-        "reading": "/diː ɛntˈvɪklʊŋ/",
-        "meaning": "Perkembangan / tren",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Entwicklung"
+        "symbol": "war schon abgereist",
+        "reading": "/vaːɐ̯ ʃoːn ˈapɡəˌʁaɪ̯st/",
+        "meaning": "sudah terlanjur berangkat (perpindahan)",
+        "mnemonic": "Verba perpindahan atau perubahan kondisi (abreisen, einsteigen, gehen) di masa lalu memakai 'war/waren', bukan 'hatte/hatten'.",
+        "speakText": "Als ich ankam, war der Gastredner schon abgereist."
       },
       {
-        "symbol": "das Ergebnis",
-        "reading": "/das ɛɐ̯ˈɡeːpnɪs/",
-        "meaning": "Hasil / temuan",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
-        "speakText": "das Ergebnis"
+        "symbol": "Bevor man Daten interpretiert",
+        "reading": "/bəˈfoːɐ̯ man ˈdaːtn̩ ɪntɐpʁeˈtiːɐ̯t/",
+        "meaning": "Sebelum menafsirkan data (verb di akhir)",
+        "mnemonic": "'bevor' menjelaskan langkah yang harus dilakukan lebih dahulu sebelum aksi utama terjadi; kata kerjanya mundur ke ujung klausa.",
+        "speakText": "Bevor man eine Statistik interpretiert, sollte man die Quelle prüfen."
       },
       {
-        "symbol": "die Zusammenfassung",
-        "reading": "/diː tsuˈzamənˌfasʊŋ/",
-        "meaning": "Ringkasan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Zusammenfassung"
+        "symbol": "Als die Grafik erschien",
+        "reading": "/als diː ˈɡʁaːfɪk ɛɐ̯ˈʃiːn/",
+        "meaning": "Ketika grafik itu muncul (1x di masa lalu)",
+        "mnemonic": "'als' hanya dipakai untuk momen atau fase masa lampau yang terjadi sekali, sedangkan kebiasaan berulang ('immer') memakai 'wenn'.",
+        "speakText": "Als die Grafik erschien, nickten alle Teilnehmer."
       },
       {
-        "symbol": "steigen",
-        "reading": "/ˈʃtaɪ̯ɡn̩/",
-        "meaning": "Meningkat / naik",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks ist gestiegen dalam percakapan sehari-hari di Jerman.",
-        "speakText": "steigen"
+        "symbol": "Während die Zahl stieg",
+        "reading": "/ˈvɛːʁənt diː tsaːl ʃtiːk/",
+        "meaning": "Sementara angkanya naik (dua hal paralel)",
+        "mnemonic": "'während' membandingkan dua kejadian yang berjalan bersamaan atau saling kontras ('Sementara porsi tunai turun, ...').",
+        "speakText": "Während die Barzahlungen sanken, stieg das mobile Bezahlen."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B1-005",
-      "title": "Plusquamperfekt & Urutan Waktu Lampau (nachdem / bevor / als)",
-      "formula": "nachdem + [Plusquamperfekt: hatte/war + Partizip II], + [Präteritum / Perfekt]",
+      "title": "Urutkan Kejadian Lampau Secara Tepat",
+      "formula": "nachdem + [hatte/war + Partizip II], + [Präteritum / Perfekt] | als (1x lampau)",
       "formulaReading": "Nachdem ich das Studium beendet hatte, zog ich nach Berlin.",
-      "explanation": "Menunjukkan satu peristiwa masa lalu terjadi lebih dahulu sebelum peristiwa masa lalu lainnya.",
+      "explanation": "Menandai mana kejadian lampau yang selesai lebih dahulu sebelum peristiwa berikutnya (nachdem), serta memilih 'als' vs 'immer wenn'.",
       "examples": [
         {
           "jp": "Nachdem sie die Unterlagen geprüft hatte, schickte sie die Zusage.",
@@ -5726,51 +5775,58 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Wenn ich zum ersten Mal in Berlin war, war es Winter.'; bentuk baku Jerman adalah 'Als ich zum ersten Mal in Berlin war, war es Winter.' — Kejadian 'pertama kali' terjadi sekali di masa lampau, sehingga wajib memakai 'Als', bukan 'Wenn'."
   },
   "de-b1-u5-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe B1: Presentasi & Grafik Data",
-    "subtitle": "Kosakata memaparkan slide, menjelaskan tren naik-turun, dan membuka sesi tanya jawab. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Plusquamperfekt & Urutan Waktu Lampau (nachdem / bevor / als) sebelum latihan.",
+    "headline": "Paparkan Grafik & Jawab Tanya Audiens",
+    "subtitle": "Pelajari kata kerja naik-turun tren angka serta frasa perbandingan 'im Vergleich zu' agar siap menyampaikan presentasi data.",
     "items": [
+      {
+        "symbol": "steigen",
+        "reading": "/ˈʃtaɪ̯ɡn̩/",
+        "meaning": "Meningkat / naik",
+        "mnemonic": "Diftong 'ei' dibaca 'ai'. Untuk selisih persentase, wajib pakai preposisi 'um': 'um 15 Prozent gestiegen'.",
+        "speakText": "steigen"
+      },
       {
         "symbol": "sinken",
         "reading": "/ˈzɪŋkn̩/",
         "meaning": "Menurun / turun",
-        "mnemonic": "Cocok dipakai untuk konteks ist gesunken dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Huruf 's' di awal diikuti vokal berbunyi 'z'. Bentuk lampau selesainya memakai 'ist gesunken'.",
         "speakText": "sinken"
       },
       {
         "symbol": "verdoppeln",
         "reading": "/fɛɐ̯ˈdɔpl̩n/",
         "meaning": "Berlipat ganda",
-        "mnemonic": "Cocok dipakai untuk konteks 2x lipat dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Cocok untuk menyoroti lonjakan dua kali lipat pada diagram garis atau batang.",
         "speakText": "verdoppeln"
       },
       {
         "symbol": "bleiben",
         "reading": "/ˈblaɪ̯bn̩/",
-        "meaning": "Tetap bertahan",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks stabil bleiben dalam percakapan sehari-hari di Jerman.",
+        "meaning": "Tetap stabil / bertahan",
+        "mnemonic": "Sering digabung kata sifat datar dalam statistik seperti 'stabil bleiben' atau 'konstant bleiben'.",
         "speakText": "bleiben"
       },
       {
         "symbol": "deutlich",
         "reading": "/ˈdɔɪ̯tlɪç/",
         "meaning": "Jelas / signifikan",
-        "mnemonic": "Gabungan 'eu/äu' dibaca 'oi'. Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Gabungan 'eu' dibaca 'oi'. Menegaskan perubahan yang mencolok pada grafik ('deutlich gestiegen').",
         "speakText": "deutlich"
       },
       {
         "symbol": "im Vergleich zu",
         "reading": "/ɪm fɛɐ̯ˈɡlaɪ̯ç tsu/",
         "meaning": "Dibandingkan dengan",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks perbandingan dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Selalu berpasangan dengan bentuk penerima ('im Vergleich zum Vorjahr' = dibandingkan dengan tahun lalu).",
         "speakText": "im Vergleich zu"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B1-005",
-      "title": "Plusquamperfekt & Urutan Waktu Lampau (nachdem / bevor / als)",
-      "formula": "nachdem + [Plusquamperfekt: hatte/war + Partizip II], + [Präteritum / Perfekt]",
+      "title": "Urutkan Kejadian Lampau Secara Tepat",
+      "formula": "nachdem + [hatte/war + Partizip II], + [Präteritum / Perfekt] | als (1x lampau)",
       "formulaReading": "Nachdem ich das Studium beendet hatte, zog ich nach Berlin.",
-      "explanation": "Menunjukkan satu peristiwa masa lalu terjadi lebih dahulu sebelum peristiwa masa lalu lainnya.",
+      "explanation": "Menandai mana kejadian lampau yang selesai lebih dahulu sebelum peristiwa berikutnya (nachdem), serta memilih 'als' vs 'immer wenn'.",
       "examples": [
         {
           "jp": "Nachdem sie die Unterlagen geprüft hatte, schickte sie die Zusage.",
