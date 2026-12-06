@@ -2979,109 +2979,62 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Untuk keluhan sakit yang praktis dan simpel di A1, kamu juga boleh bilang 'Ich habe Kopfschmerzen' (saya sakit kepala) atau 'Mein Kopf tut weh'."
   },
   "de-a2-u1-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Sewa Apartemen, WG & Anmeldung",
-    "subtitle": "Istilah mencari kamar WG, membaca biaya sewa (Warmmiete/Kaltmiete), dan lapor domisili. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kasus Dativ: Objek Tidak Langsung & Artikel (dem / der / den +n) sebelum latihan.",
+    "headline": "Cari Kamar WG & Pahami Biaya Sewa",
+    "subtitle": "Kenali istilah sewa pokok, deposit, kontrak, dan lapor domisili sebelum mulai mencari kamar di Jerman.",
     "items": [
       {
         "symbol": "die Wohnung",
         "reading": "/diː ˈvoːnʊŋ/",
         "meaning": "Apartemen / hunian",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "Artikel feminin 'die' — tetap 'die' saat jadi subjek maupun objek langsung; setelah 'in' lokasi diam berubah jadi 'in der Wohnung'.",
         "speakText": "die Wohnung"
       },
       {
         "symbol": "die WG",
         "reading": "/diː veːˈɡeː/",
         "meaning": "Apartemen berbagi (kos bersama)",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "Singkatan dari Wohngemeinschaft; berartikel 'die', sehingga 'di sebuah WG' menjadi 'in einer WG'.",
         "speakText": "die WG"
       },
       {
         "symbol": "die Kaltmiete",
         "reading": "/diː ˈkaltmiːtə/",
         "meaning": "Sewa pokok (tanpa listrik/pemanas)",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Biaya sewa murni kamar/apartemen sebelum ditambah utilitas.",
         "speakText": "die Kaltmiete"
       },
       {
         "symbol": "die Warmmiete",
         "reading": "/diː ˈvaʁmmiːtə/",
         "meaning": "Sewa termasuk pemanas & utilitas",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Sudah mencakup biaya pemanas dan utilitas; bandingkan nilainya saat memilih iklan kamar WG.",
         "speakText": "die Warmmiete"
       },
       {
         "symbol": "die Nebenkosten",
         "reading": "/diː ˈneːbn̩kɔstn̩/",
         "meaning": "Biaya utilitas bulanan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "Selalu berbentuk jamak ('die Nebenkosten sind...'), meliputi air, pemanas, sampah, dan kebersihan gedung.",
         "speakText": "die Nebenkosten"
-      }
-    ],
-    "grammarSummary": {
-      "code": "GP-DE-A2-001",
-      "title": "Kasus Dativ: Objek Tidak Langsung & Artikel (dem / der / den +n)",
-      "formula": "Mask/Netral: dem / einem • Feminin: der / einer • Plural: den (+ -n di nomina)",
-      "formulaReading": "Ich helfe dem Kollegen (/deːm kɔˈleːɡn̩/) • mit den Freunden",
-      "explanation": "Menandai penerima manfaat (kepada siapa) dan objek setelah verba Dativ (helfen, danken, gefallen, gehören).",
-      "examples": [
-        {
-          "jp": "Ich danke Ihnen für Ihre schnelle Hilfe.",
-          "reading": "/ɪç ˈdaŋkə ˈiːnən fyːɐ̯ ˈiːʁə ˈʃnɛlə ˈhɪlfə/",
-          "id": "Saya berterima kasih kepada Anda atas bantuan cepatnya."
-        },
-        {
-          "jp": "Das neue Büro gefällt der Kollegin sehr gut.",
-          "reading": "/das ˈnɔɪ̯ə byˈʁoː ɡəˈfɛlt deːɐ̯ kɔˈleːɡɪn zeːɐ̯ ɡuːt/",
-          "id": "Kantor baru itu sangat disukai oleh rekan kerja perempuan tersebut."
-        }
-      ]
-    },
-    "contrastiveTip": "Hindari 'Kannst du mich bitte helfen?'; bentuk baku Jerman adalah 'Kannst du mir bitte helfen?' — 'helfen' selalu meminta kasus Dativ ('mir'), bukan Akkusativ ('mich')."
-  },
-  "de-a2-u1-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Kasus Dativ: Objek Tidak Langsung & Artikel (de)",
-    "subtitle": "Istilah mencari kamar WG, membaca biaya sewa (Warmmiete/Kaltmiete), dan lapor domisili. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kasus Dativ: Objek Tidak Langsung & Artikel (dem / der / den +n) sebelum latihan.",
-    "items": [
+      },
       {
         "symbol": "die Kaution",
         "reading": "/diː kaʊ̯ˈtsi̯oːn/",
         "meaning": "Uang deposit jaminan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "Umumnya 2–3 bulan sewa pokok yang ditransfer sebelum pindah masuk dan dikembalikan saat keluar.",
         "speakText": "die Kaution"
       },
       {
         "symbol": "der Mietvertrag",
         "reading": "/deːɐ̯ ˈmiːtfɛɐ̯tʁaːk/",
         "meaning": "Kontrak sewa hunian",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Berartikel 'der', sehingga setelah kata kerja membaca/menandatangani menjadi 'den Mietvertrag'.",
         "speakText": "der Mietvertrag"
-      },
-      {
-        "symbol": "der Vermieter",
-        "reading": "/deːɐ̯ fɛɐ̯ˈmiːtɐ/",
-        "meaning": "Pemilik properti / penyewa",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kombinasi 'ie' dibaca 'i' panjang.",
-        "speakText": "der Vermieter"
-      },
-      {
-        "symbol": "die Anmeldung",
-        "reading": "/diː ˈanmɛldʊŋ/",
-        "meaning": "Pendaftaran alamat domisili",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Anmeldung"
-      },
-      {
-        "symbol": "das Bürgeramt",
-        "reading": "/das ˈbʏʁɡɐʔamt/",
-        "meaning": "Kantor layanan kependudukan kota",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'.",
-        "speakText": "das Bürgeramt"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A2-001",
-      "title": "Kasus Dativ: Objek Tidak Langsung & Artikel (dem / der / den +n)",
+      "title": "Menandai Penerima Bantuan & Pemilik",
       "formula": "Mask/Netral: dem / einem • Feminin: der / einer • Plural: den (+ -n di nomina)",
       "formulaReading": "Ich helfe dem Kollegen (/deːm kɔˈleːɡn̩/) • mit den Freunden",
       "explanation": "Menandai penerima manfaat (kepada siapa) dan objek setelah verba Dativ (helfen, danken, gefallen, gehören).",
@@ -3098,51 +3051,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Kannst du mich bitte helfen?'; bentuk baku Jerman adalah 'Kannst du mir bitte helfen?' — 'helfen' selalu meminta kasus Dativ ('mir'), bukan Akkusativ ('mich')."
+    "contrastiveTip": "Hindari 'Kannst du mich bitte helfen?'; bentuk baku Jerman adalah 'Kannst du mir bitte helfen?' — 'helfen' selalu meminta penerima bentuk 'mir', bukan 'mich'."
   },
-  "de-a2-u1-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe A2: Sewa Apartemen, WG & Anmeldung",
-    "subtitle": "Istilah mencari kamar WG, membaca biaya sewa (Warmmiete/Kaltmiete), dan lapor domisili. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kasus Dativ: Objek Tidak Langsung & Artikel (dem / der / den +n) sebelum latihan.",
+  "de-a2-u1-pola-kalimat": {
+    "headline": "Menandai Penerima Bantuan & Pemilik",
+    "subtitle": "Pelajari kapan artikel der/das berubah menjadi dem, die menjadi der, dan bentuk jamak mendapat -n.",
     "items": [
       {
-        "symbol": "möbliert",
-        "reading": "/møˈbliːɐ̯t/",
-        "meaning": "Sudah berperabot lengkap",
-        "mnemonic": "Latih vokal 'ö': bibir bulat 'o', ucapkan 'e'. Cocok dipakai untuk konteks berfurnitur dalam percakapan sehari-hari di Jerman.",
-        "speakText": "möbliert"
+        "symbol": "mit dem Vermieter",
+        "reading": "/mɪt deːm fɛɐ̯ˈmiːtɐ/",
+        "meaning": "dengan pemilik rumah / properti",
+        "mnemonic": "'der Vermieter' = pemilik properti (bukan penyewa!). Setelah preposisi 'mit', 'der/das' selalu berubah jadi 'dem'.",
+        "speakText": "mit dem Vermieter"
       },
       {
-        "symbol": "der Nachbar",
-        "reading": "/deːɐ̯ ˈnaxbaːɐ̯/",
-        "meaning": "Tetangga",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kosakata inti level A2 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
-        "speakText": "der Nachbar"
+        "symbol": "Kannst du mir helfen?",
+        "reading": "/kanst duː miːɐ̯ ˈhɛlfn̩/",
+        "meaning": "Bisakah kamu membantuku?",
+        "mnemonic": "Kata kerja 'helfen' (membantu) selalu menuntut penerima 'mir' / 'dir' / 'Ihnen', jangan pernah memakai 'mich'.",
+        "speakText": "Kannst du mir helfen?"
       },
       {
-        "symbol": "der Schlüssel",
-        "reading": "/deːɐ̯ ˈʃlʏsl̩/",
-        "meaning": "Kunci",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'.",
-        "speakText": "der Schlüssel"
+        "symbol": "mit meinen Mitbewohnern",
+        "reading": "/mɪt ˈmaɪ̯nən ˈmɪtbəˌvoːnɐn/",
+        "meaning": "bersama teman-teman sekamarku",
+        "mnemonic": "Saat kata benda jamak berada di posisi penerima atau sesudah 'mit', tambahkan '-n' di belakang ('Mitbewohnern').",
+        "speakText": "mit meinen Mitbewohnern"
       },
       {
-        "symbol": "einziehen",
-        "reading": "/ˈaɪ̯ntsiːən/",
-        "meaning": "Pindah masuk ke hunian",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Kosakata inti level A2 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
-        "speakText": "einziehen"
+        "symbol": "Die Wohnung gefällt uns",
+        "reading": "/diː ˈvoːnʊŋ ɡəˈfɛlt ʊns/",
+        "meaning": "Apartemen itu kami sukai",
+        "mnemonic": "'gefallen' artinya 'disukai oleh' — apartemen sebagai subjek, sedangkan penerimanya ('uns' / 'mir') dalam bentuk penerima.",
+        "speakText": "Die Wohnung gefällt uns"
       },
       {
-        "symbol": "umziehen",
-        "reading": "/ˈʊmtsiːən/",
-        "meaning": "Pindah tempat tinggal",
-        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Cocok dipakai untuk konteks pindah rumah dalam percakapan sehari-hari di Jerman.",
-        "speakText": "umziehen"
+        "symbol": "Der Schlüssel gehört dem Vermieter",
+        "reading": "/deːɐ̯ ˈʃlʏsl̩ ɡəˈhøːɐ̯t deːm fɛɐ̯ˈmiːtɐ/",
+        "meaning": "Kunci itu milik pemilik rumah",
+        "mnemonic": "'gehören' (milik) dan 'danken' (berterima kasih) juga selalu memakai penerima ('dem', 'der', atau 'Ihnen').",
+        "speakText": "Der Schlüssel gehört dem Vermieter"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A2-001",
-      "title": "Kasus Dativ: Objek Tidak Langsung & Artikel (dem / der / den +n)",
+      "title": "Menandai Penerima Bantuan & Pemilik",
       "formula": "Mask/Netral: dem / einem • Feminin: der / einer • Plural: den (+ -n di nomina)",
       "formulaReading": "Ich helfe dem Kollegen (/deːm kɔˈleːɡn̩/) • mit den Freunden",
       "explanation": "Menandai penerima manfaat (kepada siapa) dan objek setelah verba Dativ (helfen, danken, gefallen, gehören).",
@@ -3159,54 +3112,115 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Kannst du mich bitte helfen?'; bentuk baku Jerman adalah 'Kannst du mir bitte helfen?' — 'helfen' selalu meminta kasus Dativ ('mir'), bukan Akkusativ ('mich')."
+    "contrastiveTip": "Hindari 'Kannst du mich bitte helfen?'; bentuk baku Jerman adalah 'Kannst du mir bitte helfen?' — 'helfen' selalu meminta penerima bentuk 'mir', bukan 'mich'."
+  },
+  "de-a2-u1-menyimak-bicara": {
+    "headline": "Urus Surat Alamat & Tanya Rute Apartemen",
+    "subtitle": "Latih kalimat praktis untuk mengurus kotak surat, menanyakan letak stasiun, dan durasi tinggal dengan seit.",
+    "items": [
+      {
+        "symbol": "am Briefkasten",
+        "reading": "/am ˈbʁiːfkastn̩/",
+        "meaning": "di kotak surat (an + dem)",
+        "mnemonic": "'am' adalah singkatan 'an dem'. Di Jerman nama wajib tertera di kotak surat & bel agar surat pos bisa masuk.",
+        "speakText": "am Briefkasten"
+      },
+      {
+        "symbol": "mit jemandem klarkommen",
+        "reading": "/mɪt ˈjeːmandəm ˈklaːɐ̯kɔmən/",
+        "meaning": "cocok / akur dengan seseorang",
+        "mnemonic": "Ungkapan akrab yang sering dipakai saat ditanya kecocokan dengan teman sekamar WG ('mit deiner Mitbewohnerin').",
+        "speakText": "mit jemandem klarkommen"
+      },
+      {
+        "symbol": "gegenüber von der U-Bahn",
+        "reading": "/ˌɡeːɡn̩ˈyːbɐ fɔn deːɐ̯ ˈuːbaːn/",
+        "meaning": "di seberang stasiun U-Bahn",
+        "mnemonic": "Setelah 'von', 'der Park' menjadi 'vom Park' ('von dem') dan 'die U-Bahn' menjadi 'von der U-Bahn'.",
+        "speakText": "gegenüber von der U-Bahn"
+      },
+      {
+        "symbol": "aus der Schweiz",
+        "reading": "/aʊ̯s deːɐ̯ ʃvaɪ̯ts/",
+        "meaning": "berasal dari Swiss",
+        "mnemonic": "Negara yang memiliki artikel feminin ('die Schweiz', 'die Türkei') berubah menjadi 'aus der ...' setelah 'aus'.",
+        "speakText": "aus der Schweiz"
+      },
+      {
+        "symbol": "seit einem Jahr",
+        "reading": "/zaɪ̯t ˈaɪ̯nəm jaːɐ̯/",
+        "meaning": "sudah selama satu tahun",
+        "mnemonic": "Untuk kejadian yang dimulai dulu dan masih berlanjut sekarang, pakai 'seit + bentuk Dativ' dengan kata kerja waktu sekarang.",
+        "speakText": "seit einem Jahr"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A2-001",
+      "title": "Menandai Penerima Bantuan & Pemilik",
+      "formula": "Mask/Netral: dem / einem • Feminin: der / einer • Plural: den (+ -n di nomina)",
+      "formulaReading": "Ich helfe dem Kollegen (/deːm kɔˈleːɡn̩/) • mit den Freunden",
+      "explanation": "Menandai penerima manfaat (kepada siapa) dan objek setelah verba Dativ (helfen, danken, gefallen, gehören).",
+      "examples": [
+        {
+          "jp": "Ich danke Ihnen für Ihre schnelle Hilfe.",
+          "reading": "/ɪç ˈdaŋkə ˈiːnən fyːɐ̯ ˈiːʁə ˈʃnɛlə ˈhɪlfə/",
+          "id": "Saya berterima kasih kepada Anda atas bantuan cepatnya."
+        },
+        {
+          "jp": "Das neue Büro gefällt der Kollegin sehr gut.",
+          "reading": "/das ˈnɔɪ̯ə byˈʁoː ɡəˈfɛlt deːɐ̯ kɔˈleːɡɪn zeːɐ̯ ɡuːt/",
+          "id": "Kantor baru itu sangat disukai oleh rekan kerja perempuan tersebut."
+        }
+      ]
+    },
+    "contrastiveTip": "Hindari 'Kannst du mich bitte helfen?'; bentuk baku Jerman adalah 'Kannst du mir bitte helfen?' — 'helfen' selalu meminta penerima bentuk 'mir', bukan 'mich'."
   },
   "de-a2-u2-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Kesehatan, Dokter & Apotheke",
-    "subtitle": "Kosakata membuat janji dokter (Hausarzt), menjelaskan gejala, dan membeli obat di apotek. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Wechselpräpositionen: Lokasi Statis (Dativ) vs. Arah Gerak (Akkusativ) sebelum latihan.",
+    "headline": "Buat Janji Dokter & Tebus Resep Apotek",
+    "subtitle": "Kuasai kosakata dokter umum, resep hijau, asuransi kesehatan, dan surat izin sakit kerja.",
     "items": [
       {
         "symbol": "der Hausarzt",
         "reading": "/deːɐ̯ ˈhaʊ̯sʔaːɐ̯tst/",
         "meaning": "Dokter umum keluarga",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kosakata inti level A2 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Di Jerman pasien memeriksakan diri ke 'der Hausarzt' dulu sebelum dirujuk ke spesialis.",
         "speakText": "der Hausarzt"
       },
       {
         "symbol": "die Apotheke",
         "reading": "/diː apoˈteːkə/",
         "meaning": "Apotek",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "Tempat menebus resep obat resmi di Jerman ('in der Apotheke' saat berada di dalamnya).",
         "speakText": "die Apotheke"
       },
       {
         "symbol": "das Rezept",
         "reading": "/das ʁeˈtsɛpt/",
         "meaning": "Resep dokter",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Cocok dipakai untuk konteks resep obat dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Berartikel netral 'das'; berarti resep obat dari dokter maupun resep masakan.",
         "speakText": "das Rezept"
       },
       {
         "symbol": "die Krankenkasse",
         "reading": "/diː ˈkʁaŋkn̩ˌkasə/",
         "meaning": "Asuransi kesehatan wajib",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "Lembaga asuransi kesehatan resmi (seperti TK, AOK, Barmer) yang wajib dimiliki penduduk Jerman.",
         "speakText": "die Krankenkasse"
       },
       {
         "symbol": "die Krankschreibung",
         "reading": "/diː ˈkʁaŋkʃʁaɪ̯bʊŋ/",
         "meaning": "Surat keterangan sakit dokter",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut.",
+        "mnemonic": "Trigraf 'sch' dibaca 'sy' lembut; dokumen resmi untuk izin tidak masuk kerja atau kuliah.",
         "speakText": "die Krankschreibung"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A2-002",
-      "title": "Wechselpräpositionen: Lokasi Statis (Dativ) vs. Arah Gerak (Akkusativ)",
-      "formula": "an, auf, hinter, in, neben, über, unter, vor, zwischen → Wo? (Dativ) | Wohin? (Akkusativ)",
+      "title": "Bedakan Posisi Diam & Arah Memindah",
+      "formula": "an, auf, hinter, in, neben, über, unter, vor, zwischen → Wo? (dem/der) | Wohin? (den/die/das)",
       "formulaReading": "Das Buch liegt auf dem Tisch (Wo?) • Ich lege es auf den Tisch (Wohin?)",
-      "explanation": "Menentukan kasus Dativ atau Akkusativ pada 9 preposisi ruang berdasarkan pertanyaan 'di mana' (diam) atau 'ke mana' (bergerak).",
+      "explanation": "Menentukan bentuk artikel pada 9 preposisi ruang berdasarkan pertanyaan 'di mana' (diam) atau 'ke mana' (bergerak).",
       "examples": [
         {
           "jp": "Mein Laptop liegt auf dem Schreibtisch.",
@@ -3220,54 +3234,54 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Ich gehe heute in dem Park.'; bentuk baku Jerman adalah 'Ich gehe heute in den Park.' — 'gehen' menunjukkan arah perpindahan (Wohin?), sehingga 'in' meminta Akkusativ maskulin ('in den Park')."
+    "contrastiveTip": "Hindari 'Ich gehe heute in dem Park.'; bentuk baku Jerman adalah 'Ich gehe heute in den Park.' — 'gehen' menunjukkan arah perpindahan (ke mana?), sehingga memakai 'in den Park'."
   },
   "de-a2-u2-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Wechselpräpositionen: Lokasi Statis (Dativ) vs.",
-    "subtitle": "Kosakata membuat janji dokter (Hausarzt), menjelaskan gejala, dan membeli obat di apotek. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Wechselpräpositionen: Lokasi Statis (Dativ) vs. Arah Gerak (Akkusativ) sebelum latihan.",
+    "headline": "Bedakan Posisi Diam & Arah Memindah",
+    "subtitle": "Pahami beda memakai artikel setelah preposisi lokasi saat benda diam (liegt/steht) vs. dipindahkan (legt/stellt).",
     "items": [
       {
-        "symbol": "die Kopfschmerzen",
-        "reading": "/diː ˈkɔpfʃmɛʁtsn̩/",
-        "meaning": "Sakit kepala",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut.",
-        "speakText": "die Kopfschmerzen"
+        "symbol": "auf dem Schreibtisch liegen",
+        "reading": "/aʊ̯f deːm ˈʃʁaɪ̯ptɪʃ ˈliːɡn̩/",
+        "meaning": "tergeletak di atas meja kerja (diam)",
+        "mnemonic": "'liegen' menyatakan posisi diam (Wo? = di mana?), jadi maskulin 'der Schreibtisch' berubah menjadi 'dem Schreibtisch'.",
+        "speakText": "Meine Karte liegt auf dem Schreibtisch."
       },
       {
-        "symbol": "das Fieber",
-        "reading": "/das ˈfiːbɐ/",
-        "meaning": "Demam",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Kombinasi 'ie' dibaca 'i' panjang.",
-        "speakText": "das Fieber"
+        "symbol": "neben das Bett stellen",
+        "reading": "/ˈneːbn̩ das bɛt ˈʃtɛlən/",
+        "meaning": "menaruh ke sebelah tempat tidur (gerak)",
+        "mnemonic": "'stellen' menyatakan gerakan memindahkan (Wohin? = ke mana?), sehingga benda netral 'das Bett' tetap 'das Bett'.",
+        "speakText": "Ich stelle das Glas neben das Bett."
       },
       {
-        "symbol": "der Husten",
-        "reading": "/deːɐ̯ ˈhuːstn̩/",
-        "meaning": "Batuk",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Cocok dipakai untuk konteks gejala dalam percakapan sehari-hari di Jerman.",
-        "speakText": "der Husten"
+        "symbol": "in den Schrank zurückstellen",
+        "reading": "/ɪn deːn ʃʁaŋk tsuˈʁʏkˌʃtɛlən/",
+        "meaning": "menaruh kembali ke dalam lemari (gerak)",
+        "mnemonic": "Gerakan ke arah suatu benda maskulin ('der Schrank') memicu perubahan 'der' menjadi 'den'.",
+        "speakText": "Sie stellt die Medizin in den Schrank zurück."
       },
       {
-        "symbol": "der Schnupfen",
-        "reading": "/deːɐ̯ ˈʃnʊpfn̩/",
-        "meaning": "Pilek",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut.",
-        "speakText": "der Schnupfen"
+        "symbol": "zwischen der Rezeption und dem Wartezimmer",
+        "reading": "/ˈtsvɪʃn̩ deːɐ̯ ʁetsɛpˈtsi̯oːn ʊnt deːm ˈvaʁtətsɪmɐ/",
+        "meaning": "di antara resepsionis dan ruang tunggu (diam)",
+        "mnemonic": "'sich befinden' / 'sein' menyatakan lokasi tetap (Wo?): feminin 'die' menjadi 'der', netral 'das' menjadi 'dem'.",
+        "speakText": "Es ist zwischen der Rezeption und dem Wartezimmer."
       },
       {
-        "symbol": "die Erkältung",
-        "reading": "/diː ɛɐ̯ˈkɛltʊŋ/",
-        "meaning": "Flu / demam ringan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'.",
-        "speakText": "die Erkältung"
+        "symbol": "hängt an der Wand",
+        "reading": "/hɛŋt an deːɐ̯ vant/",
+        "meaning": "tergantung diam di dinding",
+        "mnemonic": "Saat benda hanya tergantung diam ('hängt'), 'die Wand' menjadi 'an der Wand'. Jika kita yang menempelkannya ke dinding, pakai 'an die Wand'.",
+        "speakText": "Das Rezept hängt an der Wand."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A2-002",
-      "title": "Wechselpräpositionen: Lokasi Statis (Dativ) vs. Arah Gerak (Akkusativ)",
-      "formula": "an, auf, hinter, in, neben, über, unter, vor, zwischen → Wo? (Dativ) | Wohin? (Akkusativ)",
+      "title": "Bedakan Posisi Diam & Arah Memindah",
+      "formula": "an, auf, hinter, in, neben, über, unter, vor, zwischen → Wo? (dem/der) | Wohin? (den/die/das)",
       "formulaReading": "Das Buch liegt auf dem Tisch (Wo?) • Ich lege es auf den Tisch (Wohin?)",
-      "explanation": "Menentukan kasus Dativ atau Akkusativ pada 9 preposisi ruang berdasarkan pertanyaan 'di mana' (diam) atau 'ke mana' (bergerak).",
+      "explanation": "Menentukan bentuk artikel pada 9 preposisi ruang berdasarkan pertanyaan 'di mana' (diam) atau 'ke mana' (bergerak).",
       "examples": [
         {
           "jp": "Mein Laptop liegt auf dem Schreibtisch.",
@@ -3281,54 +3295,54 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Ich gehe heute in dem Park.'; bentuk baku Jerman adalah 'Ich gehe heute in den Park.' — 'gehen' menunjukkan arah perpindahan (Wohin?), sehingga 'in' meminta Akkusativ maskulin ('in den Park')."
+    "contrastiveTip": "Hindari 'Ich gehe heute in dem Park.'; bentuk baku Jerman adalah 'Ich gehe heute in den Park.' — 'gehen' menunjukkan arah perpindahan (ke mana?), sehingga memakai 'in den Park'."
   },
   "de-a2-u2-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe A2: Kesehatan, Dokter & Apotheke",
-    "subtitle": "Kosakata membuat janji dokter (Hausarzt), menjelaskan gejala, dan membeli obat di apotek. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Wechselpräpositionen: Lokasi Statis (Dativ) vs. Arah Gerak (Akkusativ) sebelum latihan.",
+    "headline": "Jelaskan Gejala Sakit & Minta Surat Izin",
+    "subtitle": "Praktikkan dialog klinik, penyimpanan obat, serta pemakaian im vs. ins sesuai posisi atau arah.",
     "items": [
       {
-        "symbol": "die Tablette",
-        "reading": "/diː taˈblɛtə/",
-        "meaning": "Tablet obat",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Tablette"
+        "symbol": "in die Praxis kommen",
+        "reading": "/ɪn diː ˈpʁaksɪs ˈkɔmən/",
+        "meaning": "datang ke praktik klinik (arah)",
+        "mnemonic": "'kommen in...' adalah gerakan menuju ruangan, sehingga memakai artikel arah gerak 'die Praxis'.",
+        "speakText": "in die Praxis kommen"
       },
       {
-        "symbol": "die Versichertenkarte",
-        "reading": "/diː fɛɐ̯ˈzɪçɐtn̩ˌkaʁtə/",
-        "meaning": "Kartu asuransi kesehatan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Versichertenkarte"
+        "symbol": "im Bett liegen",
+        "reading": "/ɪm bɛt ˈliːɡn̩/",
+        "meaning": "berbaring di tempat tidur (diam)",
+        "mnemonic": "'im' adalah singkatan 'in dem'; digunakan untuk posisi diam dengan verba 'liegen'.",
+        "speakText": "im Bett liegen"
       },
       {
-        "symbol": "untersuchen",
-        "reading": "/ʊntɐˈzuːxn̩/",
-        "meaning": "Memeriksa (pasien)",
-        "mnemonic": "Cocok dipakai untuk konteks pemeriksaan medis dalam percakapan sehari-hari di Jerman.",
-        "speakText": "untersuchen"
+        "symbol": "ins Krankenhaus gehen",
+        "reading": "/ɪns ˈkʁaŋkn̩ˌhaʊ̯s ˈɡeːən/",
+        "meaning": "pergi masuk ke rumah sakit (arah)",
+        "mnemonic": "'ins' adalah singkatan 'in das' karena 'gehen' menunjukkan arah perpindahan menuju tempat tersebut.",
+        "speakText": "ins Krankenhaus gehen"
       },
       {
-        "symbol": "sich ausruhen",
-        "reading": "/zɪç ˈaʊ̯sʁuːən/",
-        "meaning": "Beristirahat memulihkan diri",
-        "mnemonic": "Frasa praktis level A2 — hafalkan sebagai satu kesatuan agar langsung mengalir saat berbicara.",
-        "speakText": "sich ausruhen"
+        "symbol": "Halsschmerzen haben",
+        "reading": "/ˈhalsʃmɛʁtsn̩ ˈhaːbn̩/",
+        "meaning": "mengalami sakit tenggorokan",
+        "mnemonic": "Tambahkan '-schmerzen' di belakang bagian tubuh untuk menyebut keluhan: Kopf-, Bauch-, atau Halsschmerzen.",
+        "speakText": "Ich habe Halsschmerzen."
       },
       {
         "symbol": "Gute Besserung!",
         "reading": "/ˈɡuːtə ˈbɛsəʁʊŋ/",
         "meaning": "Semoga lekas sembuh!",
-        "mnemonic": "Cocok dipakai untuk konteks ucapan dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Ucapan paling umum dan hangat untuk mendoakan teman atau rekan yang sedang kurang sehat.",
         "speakText": "Gute Besserung!"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A2-002",
-      "title": "Wechselpräpositionen: Lokasi Statis (Dativ) vs. Arah Gerak (Akkusativ)",
-      "formula": "an, auf, hinter, in, neben, über, unter, vor, zwischen → Wo? (Dativ) | Wohin? (Akkusativ)",
+      "title": "Bedakan Posisi Diam & Arah Memindah",
+      "formula": "an, auf, hinter, in, neben, über, unter, vor, zwischen → Wo? (dem/der) | Wohin? (den/die/das)",
       "formulaReading": "Das Buch liegt auf dem Tisch (Wo?) • Ich lege es auf den Tisch (Wohin?)",
-      "explanation": "Menentukan kasus Dativ atau Akkusativ pada 9 preposisi ruang berdasarkan pertanyaan 'di mana' (diam) atau 'ke mana' (bergerak).",
+      "explanation": "Menentukan bentuk artikel pada 9 preposisi ruang berdasarkan pertanyaan 'di mana' (diam) atau 'ke mana' (bergerak).",
       "examples": [
         {
           "jp": "Mein Laptop liegt auf dem Schreibtisch.",
@@ -3342,52 +3356,59 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Ich gehe heute in dem Park.'; bentuk baku Jerman adalah 'Ich gehe heute in den Park.' — 'gehen' menunjukkan arah perpindahan (Wohin?), sehingga 'in' meminta Akkusativ maskulin ('in den Park')."
+    "contrastiveTip": "Hindari 'Ich gehe heute in dem Park.'; bentuk baku Jerman adalah 'Ich gehe heute in den Park.' — 'gehen' menunjukkan arah perpindahan (ke mana?), sehingga memakai 'in den Park'."
   },
   "de-a2-u3-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Perjalanan, Kereta ICE & Cuaca",
-    "subtitle": "Kosakata memesan tiket kereta jarak jauh, hotel, dan membahas empat musim di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Anak Kalimat (Nebensatz): weil, dass, wenn (Kata Kerja di Akhir!) sebelum latihan.",
+    "headline": "Pesan Tiket ICE, Bagasi & Penginapan",
+    "subtitle": "Kenali istilah reservasi kursi ICE, kereta lanjutan, bagasi, dan hostel pemuda sebelum bepergian.",
     "items": [
-      {
-        "symbol": "der Fernverkehr",
-        "reading": "/deːɐ̯ ˈfɛʁnfɛɐ̯ˌkeːɐ̯/",
-        "meaning": "Transportasi jarak jauh",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Cocok dipakai untuk konteks ICE/IC dalam percakapan sehari-hari di Jerman.",
-        "speakText": "der Fernverkehr"
-      },
       {
         "symbol": "die Sitzplatzreservierung",
         "reading": "/diː ˈzɪtsplatsʁezɛʁˌviːʁʊŋ/",
         "meaning": "Reservasi tempat duduk",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Di kereta ICE Jerman, tiket tidak otomatis menjamin kursi tanpa reservasi ini.",
         "speakText": "die Sitzplatzreservierung"
       },
       {
         "symbol": "der Anschlusszug",
         "reading": "/deːɐ̯ ˈanʃlʊstsuːk/",
         "meaning": "Kereta lanjutan / koneksi",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut.",
+        "mnemonic": "Trigraf 'sch' dibaca 'sy' lembut. Dipakai saat kamu harus berganti kereta di stasiun transit ('umsteigen').",
         "speakText": "der Anschlusszug"
+      },
+      {
+        "symbol": "die Jugendherberge",
+        "reading": "/diː ˈjuːɡn̩thɛʁˌbɛʁɡə/",
+        "meaning": "Hostel / penginapan pemuda",
+        "mnemonic": "Akomodasi terjangkau populer di Jerman bagi mahasiswa dan pelancong muda ('in einer Jugendherberge').",
+        "speakText": "die Jugendherberge"
       },
       {
         "symbol": "das Gepäck",
         "reading": "/das ɡəˈpɛk/",
-        "meaning": "Bagasi / koper",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'.",
+        "meaning": "Bagasi (kolektif, tidak dijamakkan)",
+        "mnemonic": "Huruf 'ä' dibaca 'e' terbuka. Kata benda kolektif netral, sehingga kata kerjanya selalu tunggal ('liegt').",
         "speakText": "das Gepäck"
       },
       {
         "symbol": "die Unterkunft",
         "reading": "/diː ˈʊntɐkʊnft/",
         "meaning": "Penginapan / akomodasi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "Istilah umum untuk segala jenis penginapan, mulai dari hotel, apartemen sewa, hingga hostel.",
         "speakText": "die Unterkunft"
+      },
+      {
+        "symbol": "der Fernverkehr",
+        "reading": "/deːɐ̯ ˈfɛʁnfɛɐ̯ˌkeːɐ̯/",
+        "meaning": "Transportasi jarak jauh (ICE/IC)",
+        "mnemonic": "Kebalikan dari 'Nahverkehr' (kereta lokal S-Bahn/RE dalam kota maupun regional).",
+        "speakText": "der Fernverkehr"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A2-003",
-      "title": "Anak Kalimat (Nebensatz): weil, dass, wenn (Kata Kerja di Akhir!)",
-      "formula": "[Hauptsatz], + weil / dass / wenn + [Subjekt] + ... + [Verb Terkonjugasi di Akhir]",
+      "title": "Rangkai Kalimat Alasan & Syarat Alami",
+      "formula": "[Kalimat Utama], + weil / dass / wenn + [Subjek] + ... + [Kata Kerja di Akhir]",
       "formulaReading": "Ich lerne Deutsch, weil ich in Berlin arbeiten möchte.",
       "explanation": "Memindahkan kata kerja terkonjugasi ke posisi paling akhir pada anak kalimat yang diawali konjungsi subordinatif.",
       "examples": [
@@ -3403,52 +3424,52 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Ich komme später, weil ich habe noch ein Meeting.'; bentuk baku Jerman adalah 'Ich komme später, weil ich noch ein Meeting habe.' — Setelah konjungsi subordinatif 'weil', kata kerja terkonjugasi 'habe' wajib pindah ke paling akhir anak kalimat."
+    "contrastiveTip": "Hindari 'Ich komme später, weil ich habe noch ein Meeting.'; bentuk baku Jerman adalah 'Ich komme später, weil ich noch ein Meeting habe.' — Setelah 'weil', kata kerja 'habe' wajib pindah ke paling akhir anak kalimat."
   },
   "de-a2-u3-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Anak Kalimat (Nebensatz): weil, dass, wenn (Kat)",
-    "subtitle": "Kosakata memesan tiket kereta jarak jauh, hotel, dan membahas empat musim di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Anak Kalimat (Nebensatz): weil, dass, wenn (Kata Kerja di Akhir!) sebelum latihan.",
+    "headline": "Rangkai Kalimat Alasan & Syarat Alami",
+    "subtitle": "Pelajari posisi kata kerja di paling akhir klausa setelah weil, dass, dan wenn dalam percakapan nyata.",
     "items": [
       {
-        "symbol": "die Jugendherberge",
-        "reading": "/diː ˈjuːɡn̩thɛʁˌbɛʁɡə/",
-        "meaning": "Hostel / penginapan pemuda",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Jugendherberge"
+        "symbol": "..., weil es heute regnet",
+        "reading": "/vaɪ̯l ɛs ˈhɔɪ̯tə ˈʁeːɡnət/",
+        "meaning": "...karena hari ini hujan (kerja di akhir)",
+        "mnemonic": "Setelah kata hubung 'weil' (karena), kata kerja terkonjugasi wajib berpindah ke posisi paling belakang.",
+        "speakText": "Ich nehme einen Schirm mit, weil es heute regnet."
       },
       {
-        "symbol": "der Ausweis",
-        "reading": "/deːɐ̯ ˈaʊ̯svaɪ̯s/",
-        "meaning": "Kartu identitas / paspor",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "der Ausweis"
+        "symbol": "..., dass der Zug abfahren kann",
+        "reading": "/das deːɐ̯ tsuːk ˈapfaːʁən kan/",
+        "meaning": "...bahwa kereta bisa berangkat",
+        "mnemonic": "Jika ada kata kerja modal ('kann', 'möchte'), bentuk dasarnya tetap sebelum modal dan modal berdiri paling akhir.",
+        "speakText": "Ich glaube, dass unser Zug pünktlich abfahren kann."
       },
       {
-        "symbol": "der Frühling",
-        "reading": "/deːɐ̯ ˈfʁyːlɪŋ/",
-        "meaning": "Musim semi",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'.",
-        "speakText": "der Frühling"
+        "symbol": "..., wenn du ankommst",
+        "reading": "/vɛn duː ˈankɔmst/",
+        "meaning": "...ketika kamu tiba (awalan menyatu)",
+        "mnemonic": "Pada kata kerja terpisah seperti 'ankommen', awalan 'an-' kembali menyatu dengan 'kommst' di ujung anak kalimat.",
+        "speakText": "Ruf mich an, wenn du am Bahnhof ankommst!"
       },
       {
-        "symbol": "der Herbst",
-        "reading": "/deːɐ̯ hɛʁpst/",
-        "meaning": "Musim gugur",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kosakata inti level A2 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
-        "speakText": "der Herbst"
+        "symbol": "..., dass du morgen kommst",
+        "reading": "/das duː ˈmɔʁɡn̩ kɔmst/",
+        "meaning": "...bahwa kamu datang besok",
+        "mnemonic": "Keterangan waktu atau tempat ditaruh di tengah anak kalimat, lalu ditutup langsung oleh kata kerja ('kommst').",
+        "speakText": "Ich freue mich, dass du morgen zu Besuch kommst."
       },
       {
-        "symbol": "der Winter",
-        "reading": "/deːɐ̯ ˈvɪntɐ/",
-        "meaning": "Musim dingin",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Huruf 'w' diucapkan seperti 'v' halus.",
-        "speakText": "der Winter"
+        "symbol": "Wenn der Winter beginnt, schneit es",
+        "reading": "/vɛn deːɐ̯ ˈvɪntɐ bəˈɡɪnt ʃnaɪ̯t ɛs/",
+        "meaning": "Jika musim dingin dimulai, turun salju",
+        "mnemonic": "Jika anak kalimat berdiri di depan, ikuti pola 'Kata Kerja + Koma + Kata Kerja' ('beginnt, schneit...').",
+        "speakText": "Wenn der Winter beginnt, schneit es oft in den Bergen."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A2-003",
-      "title": "Anak Kalimat (Nebensatz): weil, dass, wenn (Kata Kerja di Akhir!)",
-      "formula": "[Hauptsatz], + weil / dass / wenn + [Subjekt] + ... + [Verb Terkonjugasi di Akhir]",
+      "title": "Rangkai Kalimat Alasan & Syarat Alami",
+      "formula": "[Kalimat Utama], + weil / dass / wenn + [Subjek] + ... + [Kata Kerja di Akhir]",
       "formulaReading": "Ich lerne Deutsch, weil ich in Berlin arbeiten möchte.",
       "explanation": "Memindahkan kata kerja terkonjugasi ke posisi paling akhir pada anak kalimat yang diawali konjungsi subordinatif.",
       "examples": [
@@ -3464,52 +3485,52 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Ich komme später, weil ich habe noch ein Meeting.'; bentuk baku Jerman adalah 'Ich komme später, weil ich noch ein Meeting habe.' — Setelah konjungsi subordinatif 'weil', kata kerja terkonjugasi 'habe' wajib pindah ke paling akhir anak kalimat."
+    "contrastiveTip": "Hindari 'Ich komme später, weil ich habe noch ein Meeting.'; bentuk baku Jerman adalah 'Ich komme später, weil ich noch ein Meeting habe.' — Setelah 'weil', kata kerja 'habe' wajib pindah ke paling akhir anak kalimat."
   },
   "de-a2-u3-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe A2: Perjalanan, Kereta ICE & Cuaca",
-    "subtitle": "Kosakata memesan tiket kereta jarak jauh, hotel, dan membahas empat musim di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Anak Kalimat (Nebensatz): weil, dass, wenn (Kata Kerja di Akhir!) sebelum latihan.",
+    "headline": "Tangani Kereta Terlambat & Ramalan Cuaca",
+    "subtitle": "Latih kalimat ob, obwohl, bevor, dan pola denn yang mempertahankan urutan kata kerja di posisi kedua.",
     "items": [
       {
-        "symbol": "der Regen",
-        "reading": "/deːɐ̯ ˈʁeːɡn̩/",
-        "meaning": "Hujan",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Cocok dipakai untuk konteks cuaca dalam percakapan sehari-hari di Jerman.",
-        "speakText": "der Regen"
+        "symbol": "..., ob wir den Zug erreichen",
+        "reading": "/ɔp viːɐ̯ deːn tsuːk ɛɐ̯ˈʁaɪ̯çn̩/",
+        "meaning": "...apakah kita sempat mengejar kereta",
+        "mnemonic": "'ob' berarti 'apakah' untuk ketidakpastian Ya/Tidak, dan ikut menggeser kata kerja ('erreichen') ke posisi akhir.",
+        "speakText": "Ich weiß nicht, ob wir den Anschlusszug erreichen."
       },
       {
-        "symbol": "der Schnee",
-        "reading": "/deːɐ̯ ʃneː/",
-        "meaning": "Salju",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut.",
-        "speakText": "der Schnee"
+        "symbol": "..., obwohl es windig ist",
+        "reading": "/ɔpˈvoːl ɛs ˈvɪndɪç ɪst/",
+        "meaning": "...meskipun masih berangin",
+        "mnemonic": "'obwohl' menyatakan hal yang berlawanan (meskipun) dengan kata kerja terkonjugasi menutup anak kalimat.",
+        "speakText": "Am Samstag wird es sonnig, obwohl es am Freitag windig ist."
       },
       {
-        "symbol": "bewölkt",
-        "reading": "/bəˈvœlkt/",
-        "meaning": "Berawan",
-        "mnemonic": "Latih vokal 'ö': bibir bulat 'o', ucapkan 'e'. Kosakata inti level A2 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
-        "speakText": "bewölkt"
+        "symbol": "..., bevor alle Betten voll sind",
+        "reading": "/bəˈfoːɐ̯ ˈalə ˈbɛtn̩ fɔl zɪnt/",
+        "meaning": "...sebelum semua tempat tidur penuh",
+        "mnemonic": "'bevor' (sebelum) menghubungkan dua peristiwa berurutan dan memindahkan 'sind' ke akhir kalimat.",
+        "speakText": "Wir reservieren heute, bevor alle Betten voll sind."
       },
       {
-        "symbol": "buchen",
-        "reading": "/ˈbuːxn̩/",
-        "meaning": "Memesan (booking)",
-        "mnemonic": "Cocok dipakai untuk konteks memesan tiket/hotel dalam percakapan sehari-hari di Jerman.",
-        "speakText": "buchen"
+        "symbol": "..., denn der Zug hat Verspätung",
+        "reading": "/dɛn deːɐ̯ tsuːk hat fɛɐ̯ˈʃpɛːtʊŋ/",
+        "meaning": "...karena keretanya mengalami keterlambatan",
+        "mnemonic": "Berbeda dari 'weil', kata hubung 'denn' (karena) TIDAK mendorong kata kerja ke belakang — subjek tetap diikuti kata kerja ('der Zug hat...').",
+        "speakText": "Wir nehmen das Auto, denn der Zug hat Verspätung."
       },
       {
-        "symbol": "stornieren",
-        "reading": "/ʃtɔʁˈniːʁən/",
-        "meaning": "Membatalkan pesanan",
-        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Kosakata inti level A2 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
-        "speakText": "stornieren"
+        "symbol": "..., dass sie ihn vergessen hat",
+        "reading": "/das ziː iːn fɛɐ̯ˈɡɛsn̩ hat/",
+        "meaning": "...bahwa dia telah melupakannya",
+        "mnemonic": "Pada bentuk lampau percakapan di dalam anak kalimat, 'hat' atau 'ist' berdiri di paling belakang setelah 'vergessen'.",
+        "speakText": "Sie sagt, dass sie ihren Ausweis vergessen hat."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A2-003",
-      "title": "Anak Kalimat (Nebensatz): weil, dass, wenn (Kata Kerja di Akhir!)",
-      "formula": "[Hauptsatz], + weil / dass / wenn + [Subjekt] + ... + [Verb Terkonjugasi di Akhir]",
+      "title": "Rangkai Kalimat Alasan & Syarat Alami",
+      "formula": "[Kalimat Utama], + weil / dass / wenn + [Subjek] + ... + [Kata Kerja di Akhir]",
       "formulaReading": "Ich lerne Deutsch, weil ich in Berlin arbeiten möchte.",
       "explanation": "Memindahkan kata kerja terkonjugasi ke posisi paling akhir pada anak kalimat yang diawali konjungsi subordinatif.",
       "examples": [
@@ -3525,54 +3546,54 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Ich komme später, weil ich habe noch ein Meeting.'; bentuk baku Jerman adalah 'Ich komme später, weil ich noch ein Meeting habe.' — Setelah konjungsi subordinatif 'weil', kata kerja terkonjugasi 'habe' wajib pindah ke paling akhir anak kalimat."
+    "contrastiveTip": "Hindari 'Ich komme später, weil ich habe noch ein Meeting.'; bentuk baku Jerman adalah 'Ich komme später, weil ich noch ein Meeting habe.' — Setelah 'weil', kata kerja 'habe' wajib pindah ke paling akhir anak kalimat."
   },
   "de-a2-u4-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Email Kerja, Telepon & Jadwal",
-    "subtitle": "Kosakata menulis email formal, mengatur ulang janji, dan mengirim lampiran di kantor Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Präteritum untuk sein, haben & Modalverben (war, hatte, konnte, musste) sebelum latihan.",
+    "headline": "Tulis Email Kantor & Kelola Lampiran",
+    "subtitle": "Kuasai istilah perihal email, lampiran PDF, tenggat waktu, pengganti cuti, dan konfirmasi balasan.",
     "items": [
       {
         "symbol": "der Betreff",
         "reading": "/deːɐ̯ bəˈtʁɛf/",
         "meaning": "Subjek / perihal email",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Cocok dipakai untuk konteks subjek email dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Kolom judul perihal pada email formal Jerman (setara dengan 'Subject' dalam bahasa Inggris).",
         "speakText": "der Betreff"
       },
       {
         "symbol": "der Anhang",
         "reading": "/deːɐ̯ ˈanhaŋ/",
         "meaning": "Lampiran file",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kosakata inti level A2 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "'im Anhang' ('in dem Anhang') adalah ungkapan baku menunjuk file dokumen yang dilampirkan di email.",
         "speakText": "der Anhang"
       },
       {
         "symbol": "die Besprechung",
         "reading": "/diː bəˈʃpʁɛçʊŋ/",
         "meaning": "Rapat / diskusi kerja",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "Istilah standar kantor Jerman untuk rapat kerja atau pertemuan tim.",
         "speakText": "die Besprechung"
       },
       {
         "symbol": "die Rückmeldung",
         "reading": "/diː ˈʁʏkmɛldʊŋ/",
         "meaning": "Tanggapan / konfirmasi balik",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'.",
+        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Ungkapan 'kurze Rückmeldung' sering dipakai meminta konfirmasi.",
         "speakText": "die Rückmeldung"
       },
       {
         "symbol": "die Frist",
         "reading": "/diː fʁɪst/",
         "meaning": "Tenggat waktu (deadline)",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "Batas waktu resmi pengumpulan berkas atau penyelesaian tugas di kantor dan kampus.",
         "speakText": "die Frist"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A2-004",
-      "title": "Präteritum untuk sein, haben & Modalverben (war, hatte, konnte, musste)",
+      "title": "Ceritakan Alasan & Jadwal Kemarin",
       "formula": "sein → war • haben → hatte • können → konnte • müssen → musste • wollen → wollte",
       "formulaReading": "Gestern war ich krank (/vaːɐ̯/) • Ich konnte nicht kommen (/ˈkɔntə/)",
-      "explanation": "Menggunakan bentuk lampau satu kata (Präteritum) khusus untuk sein, haben, dan modal verb yang lebih alami daripada Perfekt.",
+      "explanation": "Menggunakan bentuk lampau satu kata khusus untuk sein, haben, dan kata kerja modal yang lebih alami daripada bentuk majemuk.",
       "examples": [
         {
           "jp": "Gestern hatte ich leider keine Zeit für das Telefonat.",
@@ -3586,54 +3607,54 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Gestern ich musste lange arbeiten.'; bentuk baku Jerman adalah 'Gestern musste ich lange arbeiten.' — Selain memakai bentuk 'musste' (tanpa umlaut), aturan V2 tetap menempatkan 'musste' di posisi kedua setelah 'Gestern'."
+    "contrastiveTip": "Hindari 'Gestern ich musste lange arbeiten.'; bentuk baku Jerman adalah 'Gestern musste ich lange arbeiten.' — Selain memakai 'musste' tanpa umlaut, aturan posisi kedua menempatkan 'musste' langsung setelah 'Gestern'."
   },
   "de-a2-u4-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Präteritum untuk sein, haben & Modalverben (war)",
-    "subtitle": "Kosakata menulis email formal, mengatur ulang janji, dan mengirim lampiran di kantor Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Präteritum untuk sein, haben & Modalverben (war, hatte, konnte, musste) sebelum latihan.",
+    "headline": "Ceritakan Alasan & Jadwal Kemarin",
+    "subtitle": "Pelajari bentuk lampau satu kata untuk sein, haben, dan kata kerja modal (war, hatte, konnte, musste, durfte, wollte).",
     "items": [
       {
-        "symbol": "die Vertretung",
-        "reading": "/diː fɛɐ̯ˈtʁeːtʊŋ/",
-        "meaning": "Pengganti sementara",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Vertretung"
+        "symbol": "ich war / wir waren",
+        "reading": "/ɪç vaːɐ̯ | viːɐ̯ ˈvaːʁən/",
+        "meaning": "dulu saya / kami berada atau adalah",
+        "mnemonic": "Untuk menceritakan keberadaan atau kondisi kemarin ('Gestern war ich im Büro'), penutur Jerman hampir selalu memakai 'war'.",
+        "speakText": "Gestern war ich im Büro."
       },
       {
-        "symbol": "der Urlaub",
-        "reading": "/deːɐ̯ ˈuːɐ̯laʊ̯p/",
-        "meaning": "Cuti / liburan",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Cocok dipakai untuk konteks cuti tahunan dalam percakapan sehari-hari di Jerman.",
-        "speakText": "der Urlaub"
+        "symbol": "ich hatte / wir hatten",
+        "reading": "/ɪç ˈhatə | viːɐ̯ ˈhatn̩/",
+        "meaning": "dulu saya / kami memiliki",
+        "mnemonic": "Jauh lebih ringkas dan alami daripada 'habe gehabt': 'Wir hatten leider keine Zeit' (Kami sayangnya tidak sempat).",
+        "speakText": "Letzte Woche hatten wir keine Zeit."
       },
       {
-        "symbol": "die Abteilung",
-        "reading": "/diː apˈtaɪ̯lʊŋ/",
-        "meaning": "Departemen / divisi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "die Abteilung"
+        "symbol": "ich konnte nicht",
+        "reading": "/ɪç ˈkɔntə nɪçt/",
+        "meaning": "tadi saya tidak bisa",
+        "mnemonic": "Awas jebakan ejaan: bentuk lampau 'konnte' TIDAK memakai umlaut; 'könnte' (pakai ö) berarti 'seandainya/bisakah'.",
+        "speakText": "Ich konnte Ihren Anruf nicht annehmen."
       },
       {
-        "symbol": "verschieben",
-        "reading": "/fɛɐ̯ˈʃiːbn̩/",
-        "meaning": "Menjadwal ulang / menunda",
-        "mnemonic": "Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut. Cocok dipakai untuk konteks menggeser jadwal dalam percakapan sehari-hari di Jerman.",
-        "speakText": "verschieben"
+        "symbol": "ich musste arbeiten",
+        "reading": "/ɪç ˈmʊstə ˈaʁbaɪ̯tn̩/",
+        "meaning": "kemarin saya harus bekerja",
+        "mnemonic": "Bentuk lampau 'müssen' kehilangan umlaut menjadi 'musste', dan kata kerja di akhir kalimat tetap bentuk dasar ('arbeiten').",
+        "speakText": "Gestern musste ich bis achtzehn Uhr arbeiten."
       },
       {
-        "symbol": "absagen",
-        "reading": "/ˈapzaːɡn̩/",
-        "meaning": "Membatalkan kehadiran",
-        "mnemonic": "Cocok dipakai untuk konteks membatalkan janji dalam percakapan sehari-hari di Jerman.",
-        "speakText": "absagen"
+        "symbol": "wir durften / ich wollte",
+        "reading": "/viːɐ̯ ˈdʊʁftn̩ | ɪç ˈvɔltə/",
+        "meaning": "kami diizinkan / saya ingin (lampau)",
+        "mnemonic": "Baik 'dürfen → durfte' (kehilangan ü) maupun 'wollen → wollte' (tetap o) menutup kalimat dengan kata kerja dasar tanpa 'ge-'.",
+        "speakText": "Damals durften wir kein Handy benutzen."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A2-004",
-      "title": "Präteritum untuk sein, haben & Modalverben (war, hatte, konnte, musste)",
+      "title": "Ceritakan Alasan & Jadwal Kemarin",
       "formula": "sein → war • haben → hatte • können → konnte • müssen → musste • wollen → wollte",
       "formulaReading": "Gestern war ich krank (/vaːɐ̯/) • Ich konnte nicht kommen (/ˈkɔntə/)",
-      "explanation": "Menggunakan bentuk lampau satu kata (Präteritum) khusus untuk sein, haben, dan modal verb yang lebih alami daripada Perfekt.",
+      "explanation": "Menggunakan bentuk lampau satu kata khusus untuk sein, haben, dan kata kerja modal yang lebih alami daripada bentuk majemuk.",
       "examples": [
         {
           "jp": "Gestern hatte ich leider keine Zeit für das Telefonat.",
@@ -3647,54 +3668,54 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Gestern ich musste lange arbeiten.'; bentuk baku Jerman adalah 'Gestern musste ich lange arbeiten.' — Selain memakai bentuk 'musste' (tanpa umlaut), aturan V2 tetap menempatkan 'musste' di posisi kedua setelah 'Gestern'."
+    "contrastiveTip": "Hindari 'Gestern ich musste lange arbeiten.'; bentuk baku Jerman adalah 'Gestern musste ich lange arbeiten.' — Selain memakai 'musste' tanpa umlaut, aturan posisi kedua menempatkan 'musste' langsung setelah 'Gestern'."
   },
   "de-a2-u4-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe A2: Email Kerja, Telepon & Jadwal",
-    "subtitle": "Kosakata menulis email formal, mengatur ulang janji, dan mengirim lampiran di kantor Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Präteritum untuk sein, haben & Modalverben (war, hatte, konnte, musste) sebelum latihan.",
+    "headline": "Terima Telepon & Minta Konfirmasi Email",
+    "subtitle": "Praktikkan dialog menitip pesan telepon, membalas email terlambat, dan bentuk lampau reguler.",
     "items": [
       {
-        "symbol": "bestätigen",
-        "reading": "/bəˈʃtɛːtɪɡn̩/",
-        "meaning": "Mengonfirmasi",
-        "mnemonic": "Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'. Cocok dipakai untuk konteks konfirmasi dalam percakapan sehari-hari di Jerman.",
-        "speakText": "bestätigen"
+        "symbol": "zurückrufen",
+        "reading": "/tsuˈʁʏkˌʁuːfn̩/",
+        "meaning": "menelepon kembali",
+        "mnemonic": "Awalan 'zurück-' berarti kembali ('Soll er Sie zurückrufen?' = Apakah dia perlu menelepon Anda kembali?).",
+        "speakText": "zurückrufen"
       },
       {
-        "symbol": "weiterleiten",
-        "reading": "/ˈvaɪ̯tɐlaɪ̯tn̩/",
-        "meaning": "Meneruskan (email/pesan)",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks forward email dalam percakapan sehari-hari di Jerman.",
-        "speakText": "weiterleiten"
+        "symbol": "es fehlte der Anhang",
+        "reading": "/ɛs ˈfeːltə deːɐ̯ ˈanhaŋ/",
+        "meaning": "lampirannya tidak terikut / kurang",
+        "mnemonic": "Bentuk lampau reguler dari 'fehlen' adalah 'fehlte' (berakhiran '-te'), lazim dipakai saat klarifikasi email.",
+        "speakText": "In meiner E-Mail fehlte leider der Anhang."
       },
       {
-        "symbol": "dringend",
-        "reading": "/ˈdʁɪŋənt/",
-        "meaning": "Mendesak",
-        "mnemonic": "Cocok dipakai untuk konteks prioritas tinggi dalam percakapan sehari-hari di Jerman.",
-        "speakText": "dringend"
+        "symbol": "du warst / wir sollten",
+        "reading": "/duː vaːɐ̯st | viːɐ̯ ˈzɔltn̩/",
+        "meaning": "kamu berada / kami seharusnya (lampau)",
+        "mnemonic": "Bentuk akrab 'du' untuk 'sein' adalah 'warst', sedangkan 'sollen' menjadi 'sollten' tanpa umlaut.",
+        "speakText": "Warst du letzte Woche im Urlaub?"
       },
       {
-        "symbol": "erreichbar",
-        "reading": "/ɛɐ̯ˈʁaɪ̯çbaːɐ̯/",
-        "meaning": "Dapat dihubungi",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks bisa dihubungi dalam percakapan sehari-hari di Jerman.",
-        "speakText": "erreichbar"
+        "symbol": "eine Nachricht hinterlassen",
+        "reading": "/ˈaɪ̯nə ˈnaːxʁɪçt hɪntɐˈlasn̩/",
+        "meaning": "meninggalkan pesan telepon",
+        "mnemonic": "Frasa telepon kantor penting saat orang yang dicari sedang rapat ('Ich bin in einer Besprechung').",
+        "speakText": "eine Nachricht hinterlassen"
       },
       {
         "symbol": "Mit freundlichen Grüßen",
         "reading": "/mɪt ˈfʁɔɪ̯ntlɪçn̩ ˈɡʁyːsn̩/",
         "meaning": "Hormat saya (penutup email formal)",
-        "mnemonic": "Huruf 'ß' selalu dibaca 's' tajam (bukan 'b'). Cocok dipakai untuk konteks salam penutup dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Huruf 'ß' dibaca 's' tajam. Ingat aturan ejaan Jerman: penutup email formal ini ditulis TANPA tanda koma sesudahnya.",
         "speakText": "Mit freundlichen Grüßen"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A2-004",
-      "title": "Präteritum untuk sein, haben & Modalverben (war, hatte, konnte, musste)",
+      "title": "Ceritakan Alasan & Jadwal Kemarin",
       "formula": "sein → war • haben → hatte • können → konnte • müssen → musste • wollen → wollte",
       "formulaReading": "Gestern war ich krank (/vaːɐ̯/) • Ich konnte nicht kommen (/ˈkɔntə/)",
-      "explanation": "Menggunakan bentuk lampau satu kata (Präteritum) khusus untuk sein, haben, dan modal verb yang lebih alami daripada Perfekt.",
+      "explanation": "Menggunakan bentuk lampau satu kata khusus untuk sein, haben, dan kata kerja modal yang lebih alami daripada bentuk majemuk.",
       "examples": [
         {
           "jp": "Gestern hatte ich leider keine Zeit für das Telefonat.",
@@ -3708,112 +3729,65 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Gestern ich musste lange arbeiten.'; bentuk baku Jerman adalah 'Gestern musste ich lange arbeiten.' — Selain memakai bentuk 'musste' (tanpa umlaut), aturan V2 tetap menempatkan 'musste' di posisi kedua setelah 'Gestern'."
+    "contrastiveTip": "Hindari 'Gestern ich musste lange arbeiten.'; bentuk baku Jerman adalah 'Gestern musste ich lange arbeiten.' — Selain memakai 'musste' tanpa umlaut, aturan posisi kedua menempatkan 'musste' langsung setelah 'Gestern'."
   },
   "de-a2-u5-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Lamaran Kerja & Lebenslauf Awal",
-    "subtitle": "Kosakata dasar melamar Ausbildung, Werkstudent, atau pekerjaan awal di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Verba Refleksif (sich freuen, sich bewerben, sich interessieren) sebelum latihan.",
+    "headline": "Siapkan CV, Surat Lamaran & Berkas",
+    "subtitle": "Kenali istilah riwayat hidup, surat pengantar, keahlian, iklan lowongan, dan ijazah lamaran Jerman.",
     "items": [
       {
         "symbol": "die Bewerbung",
         "reading": "/diː bəˈvɛʁbʊŋ/",
-        "meaning": "Lamaran kerja",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "meaning": "Lamaran kerja / magang",
+        "mnemonic": "Berkas lamaran kerja di Jerman umumnya berisi surat pengantar, CV berfoto, serta salinan ijazah.",
         "speakText": "die Bewerbung"
       },
       {
         "symbol": "der Lebenslauf",
         "reading": "/deːɐ̯ ˈleːbn̩slaʊ̯f/",
         "meaning": "Daftar riwayat hidup (CV)",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Cocok dipakai untuk konteks CV Jerman dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "CV kronologis standar Jerman ('der Lebenslauf' → 'einen Lebenslauf' setelah kata kerja membutuhkan).",
         "speakText": "der Lebenslauf"
       },
       {
         "symbol": "das Anschreiben",
         "reading": "/das ˈanʃʁaɪ̯bn̩/",
         "meaning": "Surat pengantar lamaran",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut.",
+        "mnemonic": "Trigraf 'sch' dibaca 'sy' lembut. Surat 1 halaman yang menjelaskan motivasi Anda cocok untuk posisi tersebut.",
         "speakText": "das Anschreiben"
+      },
+      {
+        "symbol": "die Kenntnisse",
+        "reading": "/diː ˈkɛntnɪsə/",
+        "meaning": "Pengetahuan / keahlian",
+        "mnemonic": "Selalu dipakai dalam bentuk jamak di CV, seperti 'EDV-Kenntnisse' (keahlian IT) atau 'Sprachkenntnisse'.",
+        "speakText": "die Kenntnisse"
       },
       {
         "symbol": "das Zeugnis",
         "reading": "/das ˈtsɔɪ̯knɪs/",
         "meaning": "Ijazah / surat referensi kerja",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Gabungan 'eu/äu' dibaca 'oi'.",
+        "mnemonic": "Gabungan 'eu' dibaca 'oi'. Bentuk jamaknya adalah 'die Zeugnisse'.",
         "speakText": "das Zeugnis"
       },
       {
         "symbol": "die Stellenanzeige",
         "reading": "/diː ˈʃtɛlənʔanˌtsaɪ̯ɡə/",
         "meaning": "Iklan lowongan kerja",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
+        "mnemonic": "Diftong 'ei' selalu dibaca 'ai'. Kalimat pembuka surat lamaran populer: 'Ich habe Ihre Stellenanzeige mit großem Interesse gelesen.'",
         "speakText": "die Stellenanzeige"
-      }
-    ],
-    "grammarSummary": {
-      "code": "GP-DE-A2-005",
-      "title": "Verba Refleksif (sich freuen, sich bewerben, sich interessieren)",
-      "formula": "[Subjekt] + [Verb] + mich / dich / sich / uns / euch / sich (+ Preposisi)",
-      "formulaReading": "Ich interessiere mich für Technik • Wir treffen uns um drei.",
-      "explanation": "Menggunakan kata ganti refleksif ketika tindakan kembali kepada pelaku sendiri, terutama dalam topik karier dan perasaan.",
-      "examples": [
-        {
-          "jp": "Ich bewerbe mich um ein Praktikum in Frankfurt.",
-          "reading": "/ɪç bəˈvɛʁbə mɪç ʊm aɪ̯n ˈpʁaktikʊm ɪn ˈfʁaŋkfʊʁt/",
-          "id": "Saya melamar program magang di Frankfurt."
-        },
-        {
-          "jp": "Wir freuen uns sehr auf die Zusammenarbeit.",
-          "reading": "/viːɐ̯ ˈfʁɔɪ̯ən ʊns zeːɐ̯ aʊ̯f diː tsuˈzamənˌaʁbaɪ̯t/",
-          "id": "Kami sangat menantikan kerja sama ini."
-        }
-      ]
-    },
-    "contrastiveTip": "Hindari 'Ich interessiere für Datenanalyse.'; bentuk baku Jerman adalah 'Ich interessiere mich für Datenanalyse.' — 'sich interessieren für' adalah verba refleksif wajib; untuk 'ich' harus menyertakan 'mich'."
-  },
-  "de-a2-u5-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Verba Refleksif (sich freuen, sich bewerben, si)",
-    "subtitle": "Kosakata dasar melamar Ausbildung, Werkstudent, atau pekerjaan awal di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Verba Refleksif (sich freuen, sich bewerben, sich interessieren) sebelum latihan.",
-    "items": [
-      {
-        "symbol": "das Vorstellungsgespräch",
-        "reading": "/das ˈfoːɐ̯ʃtɛlʊŋsɡəˌʃpʁɛːç/",
-        "meaning": "Wawancara kerja",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'.",
-        "speakText": "das Vorstellungsgespräch"
       },
       {
         "symbol": "die Berufserfahrung",
         "reading": "/diː bəˈʁuːfsʔɛɐ̯ˌfaːʁʊŋ/",
-        "meaning": "Pengalaman kerja",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "meaning": "Pengalaman kerja profesional",
+        "mnemonic": "Gabungan 'Beruf' (profesi) + 'Erfahrung' (pengalaman), tidak perlu ditambah akhiran jamak.",
         "speakText": "die Berufserfahrung"
-      },
-      {
-        "symbol": "die Kenntnisse",
-        "reading": "/diː ˈkɛntnɪsə/",
-        "meaning": "Pengetahuan / keahlian",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Kenntnisse"
-      },
-      {
-        "symbol": "die Stärke",
-        "reading": "/diː ˈʃtɛʁkə/",
-        "meaning": "Kelebihan / kekuatan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'.",
-        "speakText": "die Stärke"
-      },
-      {
-        "symbol": "die Schwäche",
-        "reading": "/diː ˈʃvɛçə/",
-        "meaning": "Kelemahan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'.",
-        "speakText": "die Schwäche"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A2-005",
-      "title": "Verba Refleksif (sich freuen, sich bewerben, sich interessieren)",
+      "title": "Ceritakan Minat & Persiapan Wawancara",
       "formula": "[Subjekt] + [Verb] + mich / dich / sich / uns / euch / sich (+ Preposisi)",
       "formulaReading": "Ich interessiere mich für Technik • Wir treffen uns um drei.",
       "explanation": "Menggunakan kata ganti refleksif ketika tindakan kembali kepada pelaku sendiri, terutama dalam topik karier dan perasaan.",
@@ -3830,51 +3804,51 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Ich interessiere für Datenanalyse.'; bentuk baku Jerman adalah 'Ich interessiere mich für Datenanalyse.' — 'sich interessieren für' adalah verba refleksif wajib; untuk 'ich' harus menyertakan 'mich'."
+    "contrastiveTip": "Hindari 'Ich interessiere für Datenanalyse.'; bentuk baku Jerman adalah 'Ich interessiere mich für Datenanalyse.' — Kata kerja ini wajib disertai 'mich' agar kalimatnya utuh."
   },
-  "de-a2-u5-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe A2: Lamaran Kerja & Lebenslauf Awal",
-    "subtitle": "Kosakata dasar melamar Ausbildung, Werkstudent, atau pekerjaan awal di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Verba Refleksif (sich freuen, sich bewerben, sich interessieren) sebelum latihan.",
+  "de-a2-u5-pola-kalimat": {
+    "headline": "Ceritakan Minat & Persiapan Wawancara",
+    "subtitle": "Pelajari pasangan kata ganti diri (mich/mir, dich/dir, sich, uns) saat menjelaskan minat dan harapan kerja.",
     "items": [
       {
-        "symbol": "das Gehalt",
-        "reading": "/das ɡəˈhalt/",
-        "meaning": "Gaji",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Cocok dipakai untuk konteks gaji bulanan dalam percakapan sehari-hari di Jerman.",
-        "speakText": "das Gehalt"
+        "symbol": "Ich freue mich auf...",
+        "reading": "/ɪç ˈfʁɔɪ̯ə mɪç aʊ̯f/",
+        "meaning": "Saya menantikan dengan gembira...",
+        "mnemonic": "Untuk subjek 'ich', kata ganti refleksif standar adalah 'mich' (bukan 'mir') saat tidak ada objek benda lain.",
+        "speakText": "Ich freue mich auf das Gespräch."
       },
       {
-        "symbol": "die Probezeit",
-        "reading": "/diː ˈpʁoːbətsaɪ̯t/",
-        "meaning": "Masa percobaan kerja (biasanya 6 bln)",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "die Probezeit"
+        "symbol": "sich bewerben um...",
+        "reading": "/zɪç bəˈvɛʁbn̩ ʊm/",
+        "meaning": "melamar posisi / magang",
+        "mnemonic": "Untuk subjek orang ketiga tunggal maupun formal 'Sie', selalu gunakan 'sich' ('Mein Bruder bewirbt sich um ein Praktikum').",
+        "speakText": "Mein Bruder bewirbt sich um ein Praktikum."
       },
       {
-        "symbol": "sich bewerben",
-        "reading": "/zɪç bəˈvɛʁbn̩/",
-        "meaning": "Melamar (pekerjaan/studi)",
-        "mnemonic": "Cocok dipakai untuk konteks + um dalam percakapan sehari-hari di Jerman.",
-        "speakText": "sich bewerben"
+        "symbol": "Ich wünsche mir eine Stelle",
+        "reading": "/ɪç ˈvʏnʃə miːɐ̯ ˈaɪ̯nə ˈʃtɛlə/",
+        "meaning": "Saya mengharapkan posisi (untuk diri sendiri)",
+        "mnemonic": "Aturan penting: jika sudah ada objek benda langsung ('eine Stelle'), refleksif untuk 'ich' berubah menjadi 'mir'!",
+        "speakText": "Ich wünsche mir eine Stelle im Team."
       },
       {
-        "symbol": "einstellen",
-        "reading": "/ˈaɪ̯nʃtɛlən/",
-        "meaning": "Merekrut karyawan",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Kosakata inti level A2 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
-        "speakText": "einstellen"
+        "symbol": "sich interessieren für...",
+        "reading": "/zɪç ɪntəʁɛˈsiːʁən fyːɐ̯/",
+        "meaning": "tertarik pada sesuatu",
+        "mnemonic": "Dalam pertanyaan formal 'Sie', kata ganti 'sich' berdiri persis di belakang 'Sie' ('Interessieren Sie sich für diese Stelle?').",
+        "speakText": "Interessieren Sie sich für diese Stelle?"
       },
       {
-        "symbol": "zuverlässig",
-        "reading": "/ˈtsuːfɛɐ̯lɛsɪç/",
-        "meaning": "Dapat diandalkan",
-        "mnemonic": "Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'. Cocok dipakai untuk konteks sifat kerja dalam percakapan sehari-hari di Jerman.",
-        "speakText": "zuverlässig"
+        "symbol": "Wir freuen uns auf...",
+        "reading": "/viːɐ̯ ˈfʁɔɪ̯ən ʊns aʊ̯f/",
+        "meaning": "Kami menantikan...",
+        "mnemonic": "Pasangan refleksif wajib: ich → mich/mir, du → dich/dir, er/sie/es/Sie → sich, wir → uns, ihr → euch.",
+        "speakText": "Wir freuen uns auf ein Treffen."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A2-005",
-      "title": "Verba Refleksif (sich freuen, sich bewerben, sich interessieren)",
+      "title": "Ceritakan Minat & Persiapan Wawancara",
       "formula": "[Subjekt] + [Verb] + mich / dich / sich / uns / euch / sich (+ Preposisi)",
       "formulaReading": "Ich interessiere mich für Technik • Wir treffen uns um drei.",
       "explanation": "Menggunakan kata ganti refleksif ketika tindakan kembali kepada pelaku sendiri, terutama dalam topik karier dan perasaan.",
@@ -3891,7 +3865,75 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Ich interessiere für Datenanalyse.'; bentuk baku Jerman adalah 'Ich interessiere mich für Datenanalyse.' — 'sich interessieren für' adalah verba refleksif wajib; untuk 'ich' harus menyertakan 'mich'."
+    "contrastiveTip": "Hindari 'Ich interessiere für Datenanalyse.'; bentuk baku Jerman adalah 'Ich interessiere mich für Datenanalyse.' — Kata kerja ini wajib disertai 'mich' agar kalimatnya utuh."
+  },
+  "de-a2-u5-menyimak-bicara": {
+    "headline": "Jawab HRD & Ceritakan Latar Belakangmu",
+    "subtitle": "Latih respons wawancara telepon, ucapan terima kasih atas undangan, dan latar belakang pendidikan.",
+    "items": [
+      {
+        "symbol": "sich bedanken für",
+        "reading": "/zɪç bəˈdaŋkn̩ fyːɐ̯/",
+        "meaning": "berterima kasih atas sesuatu",
+        "mnemonic": "Dipakai saat membalas undangan wawancara secara sopan ('Ich bedanke mich für die Einladung!').",
+        "speakText": "Ich bedanke mich herzlich für die Einladung!"
+      },
+      {
+        "symbol": "sich verlaufen",
+        "reading": "/zɪç fɛɐ̯ˈlaʊ̯fn̩/",
+        "meaning": "tersesat saat berjalan kaki",
+        "mnemonic": "Bedakan 'sich verlaufen' (tersesat jalan kaki) dengan 'sich verfahren' (salah jalan saat berkendara).",
+        "speakText": "Ich habe mich leider verlaufen."
+      },
+      {
+        "symbol": "sich freuen über",
+        "reading": "/zɪç ˈfʁɔɪ̯ən ˈyːbɐ/",
+        "meaning": "senang atas kabar/hal yang sudah diterima",
+        "mnemonic": "'sich freuen über' dipakai untuk hal yang sudah terjadi (mis. surat penerimaan), berbeda dengan 'auf' untuk rencana masa depan.",
+        "speakText": "Ich habe mich über die Zusage gefreut."
+      },
+      {
+        "symbol": "Ich putze mir die Zähne",
+        "reading": "/ɪç ˈpʊtsə miːɐ̯ diː ˈtsɛːnə/",
+        "meaning": "Saya menyikat gigi (refleksif 'mir')",
+        "mnemonic": "Saat menyebut bagian tubuh ('die Zähne') atau pakaian yang dikenakan ('Zieh dir den Blazer an'), pakai 'mir'/'dir'.",
+        "speakText": "Ich putze mir die Zähne."
+      },
+      {
+        "symbol": "Habt ihr euch vorbereitet?",
+        "reading": "/hapt iːɐ̯ ɔɪ̯ç ˈfoːɐ̯bəʁaɪ̯tət/",
+        "meaning": "Sudahkah kalian mempersiapkan diri?",
+        "mnemonic": "Subjek jamak akrab 'ihr' (kalian) selalu berpasangan dengan kata ganti refleksif 'euch'.",
+        "speakText": "Habt ihr euch gut vorbereitet?"
+      },
+      {
+        "symbol": "sich erinnern an",
+        "reading": "/zɪç ɛɐ̯ˈʔɪnɐn an/",
+        "meaning": "mengingat (pengalaman / seseorang)",
+        "mnemonic": "Selalu dipasangkan dengan 'an' ('Erinnerst du dich noch an diese Erfahrung?').",
+        "speakText": "Erinnerst du dich an diese Erfahrung?"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A2-005",
+      "title": "Ceritakan Minat & Persiapan Wawancara",
+      "formula": "[Subjekt] + [Verb] + mich / dich / sich / uns / euch / sich (+ Preposisi)",
+      "formulaReading": "Ich interessiere mich für Technik • Wir treffen uns um drei.",
+      "explanation": "Menggunakan kata ganti refleksif ketika tindakan kembali kepada pelaku sendiri, terutama dalam topik karier dan perasaan.",
+      "examples": [
+        {
+          "jp": "Ich bewerbe mich um ein Praktikum in Frankfurt.",
+          "reading": "/ɪç bəˈvɛʁbə mɪç ʊm aɪ̯n ˈpʁaktikʊm ɪn ˈfʁaŋkfʊʁt/",
+          "id": "Saya melamar program magang di Frankfurt."
+        },
+        {
+          "jp": "Wir freuen uns sehr auf die Zusammenarbeit.",
+          "reading": "/viːɐ̯ ˈfʁɔɪ̯ən ʊns zeːɐ̯ aʊ̯f diː tsuˈzamənˌaʁbaɪ̯t/",
+          "id": "Kami sangat menantikan kerja sama ini."
+        }
+      ]
+    },
+    "contrastiveTip": "Hindari 'Ich interessiere für Datenanalyse.'; bentuk baku Jerman adalah 'Ich interessiere mich für Datenanalyse.' — Kata kerja ini wajib disertai 'mich' agar kalimatnya utuh."
   },
   "de-a2-u6-kosakata": {
     "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Kehidupan Kampus & Immatrikulation",
