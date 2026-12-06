@@ -5133,6 +5133,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'under my name',
       },
     ],
+    contrastiveTip: 'Di bandara dan hotel Amerika Serikat, ingat tiga pasangan istilah wajib: \'boarding pass\' (pas naik pesawat), \'carry-on\' vs \'checked bag\', dan \'under the name [Nama]\' saat menyebut nama pemesanan.',
   },
   'en-a1-u23-pola-going-to': {
     headline: 'Membahas Rencana Liburan Dengan going to',
@@ -5160,6 +5161,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'aren\'t going to stay',
       },
     ],
+    contrastiveTip: 'Untuk membahas rencana matang yang sudah diputuskan, lengkapi selalu paket tiga serangkai \'am / is / are + going to + kata kerja dasar\'—jangan sampai meninggalkan \'be\'-nya (\'I going to\' SALAH!).',
   },
   'en-a1-u23-tanya-jadwal': {
     headline: 'Bertanya Jadwal Terbang & Check-In Hotel',
@@ -5187,6 +5189,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'store our bags',
       },
     ],
+    contrastiveTip: 'Jika tiba di hotel sebelum jam check-in sore hari, tanyakan sopan dengan \'Can we leave our suitcases in luggage storage?\' atau minta \'early check-in\' bila kamar sudah tersedia.',
   },
   'en-a1-u23-mengatasi-masalah': {
     headline: 'Menangani Masalah Kamar & Keterlambatan',
@@ -5214,6 +5217,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'switch to a quieter room',
       },
     ],
+    contrastiveTip: 'Bedakan kata sifat kondisi \'delayed\' (pesawat tertunda, memakai \'is delayed\') dan kata kerja rusak \'doesn\'t work\' (AC/pemanas mati)—tetap jaga nada tenang dan sopan ke staf hotel.',
   },
   'en-a1-u23-menyimak-rencana': {
     headline: 'Cek Pengumuman & Agenda Liburan',
@@ -5241,6 +5245,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'looking forward to it',
       },
     ],
+    contrastiveTip: 'Waspadai aturan klasik bahasa Inggris di pengumuman dan obrolan liburan: setelah \'looking forward to...\', kata kerjanya selalu berbentuk \'-ing\' (\'looking forward to seeing you\'), bukan kata dasar!',
   },
   'en-a1-u23-praktik-terpadu': {
     headline: 'Praktik Bandara, Hotel & Agenda Liburan',
@@ -5251,7 +5256,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         reading: '/ɪnˈdʒɔɪ jʊr steɪ/',
         meaning: 'Selamat menikmati masa menginap Anda!',
         mnemonic: 'Salam khas staf hotel kepada tamu.',
-        speakText: 'Welcome aboard!',
+        speakText: 'Enjoy your stay!',
       },
       {
         symbol: 'have a safe flight!',
@@ -5268,6 +5273,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'We\'re all set!',
       },
     ],
+    contrastiveTip: 'Saat semuanya beres di meja resepsionis atau sebelum berangkat ke bandara, penutur Amerika sangat gemar menggunakan frasa singkat \'We\'re all set!\' dan mengucapkan perpisahan hangat \'Safe travels!\'.',
   },
   'en-a1-u24-kosakata': {
     headline: 'Jenis Acara & Budaya Pesta Di AS',
@@ -5302,6 +5308,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Should I bring anything?',
       },
     ],
+    contrastiveTip: 'Budaya kumpul Amerika sering mengenal \'potluck\' (tiap tamu membawa satu hidangan untuk dibagi bersama) dan menanyakan \'Should I bring anything?\' setelah menerima undangan berlabel \'RSVP\'.',
   },
   'en-a1-u24-pola-mengundang': {
     headline: 'Mengundang & Menerima Dengan Hangat',
@@ -5329,6 +5336,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Count me in!',
       },
     ],
+    contrastiveTip: 'Jangan gunakan \'Do you want to...?\' untuk atasan atau tamu baru; pakai pola sopan \'Would you like to + kata kerja dasar...?\' dan jawab antusias dengan \'I\'d love to!\' atau \'Count me in!\'.',
   },
   'en-a1-u24-menolak-sopan': {
     headline: 'Menolak Halus & Menawarkan Waktu Lain',
@@ -5356,6 +5364,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'take a rain check',
       },
     ],
+    contrastiveTip: 'Menolak undangan tanpa terdengar ketus di AS mengikuti pola tiga langkah: apresiasi dahulu (\'Thanks for inviting me! I\'d love to, but...\'), alasan singkat (\'already have plans\'), lalu tawarkan waktu pengganti (\'take a rain check\').',
   },
   'en-a1-u24-ucapan-selamat': {
     headline: 'Memberi Ucapan Selamat & Kartu Hadiah',
@@ -5383,6 +5392,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'I\'m so proud of you!',
       },
     ],
+    contrastiveTip: 'Jangan pernah menulis \'Congratulation\' tanpa huruf \'-s\'! Bentuk ucapannya selalu jamak \'Congratulations on + ...\' atau versi akrab \'Congrats!\' yang disusul kata depan \'on\' (/kənˌɡrætʃəˈleɪʃənz/).',
   },
   'en-a1-u24-menyimak-undangan': {
     headline: 'Pahami Ajakan & Obrolan Pesta',
@@ -5407,9 +5417,10 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         reading: '/ˈsɛvən ɪʃ/',
         meaning: 'Sekitar jam tujuh-an',
         mnemonic: 'Akhiran \'-ish\' santai berarti perkiraan waktu kasual.',
-        speakText: 'arrive around 6:30-ish',
+        speakText: 'arrive around six thirty-ish',
       },
     ],
+    contrastiveTip: 'Di undangan informal AS, akhiran \'-ish\' pada jam (\'around seven-ish\') berarti perkiraan santai \'sekitar jam tujuh-an\', sedangkan \'plus-one\' memberi izin membawa satu pendamping.',
   },
   'en-a1-u24-praktik-terpadu': {
     headline: 'Menjadi Tuan Rumah & Tamu Yang Ramah',
@@ -5437,6 +5448,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'How thoughtful!',
       },
     ],
+    contrastiveTip: 'Pasangan etiket emas tamu dan tuan rumah di Amerika: tuan rumah menyambut dengan \'Make yourself at home!\', dan sebelum pulang tamu mengucapkan \'Thanks for having me!\'.',
   },
   'en-a1-u25-kosakata': {
     headline: 'Layanan Bank & Loket Kantor Pos',
@@ -5471,6 +5483,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'bring two IDs',
       },
     ],
+    contrastiveTip: 'Untuk gaji, tagihan, dan kartu debit sehari-hari di AS, bukalah \'checking account\' (bukan \'savings account\'), dan ketahui bedanya \'deposit\' (menyetor uang) dengan \'withdraw\' (menarik tunai).',
   },
   'en-a1-u25-pola-need-have-to': {
     headline: 'Mengungkapkan Syarat & Kewajiban Layanan',
@@ -5498,6 +5511,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'don\'t have to pay',
       },
     ],
+    contrastiveTip: 'Jebakan nomor satu pembelajar: \'have to\' berarti wajib, tetapi bentuk negatifnya \'don\'t / doesn\'t have to\' TIDAK berarti dilarang—artinya justru TIDAK WAJIB / GRATIS!',
   },
   'en-a1-u25-formulir-antre': {
     headline: 'Mengisi Formulir & Menanyakan Prosedur',
@@ -5525,6 +5539,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'check the tracking number',
       },
     ],
+    contrastiveTip: 'Pada formulir bank, klinik, atau kantor pos AS, perintah \'Print your name\' bukan berarti mengeprin di komputer—melainkan menulis namamu dengan huruf cetak balok agar terbaca jelas sebelum menandatangani (\'sign\').',
   },
   'en-a1-u25-layanan-kota': {
     headline: 'Perpustakaan Kota, Apotek & ATM Harian',
@@ -5552,6 +5567,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'break a twenty',
       },
     ],
+    contrastiveTip: 'Selain kata \'pharmacy\' (apotek) dan \'renew\' (memperpanjang pinjaman perpustakaan), latihlah frasa khas kasir AS \'Could you break a twenty?\' untuk menukar pecahan $20 ke uang kertas kecil.',
   },
   'en-a1-u25-menyimak-loket': {
     headline: 'Ikuti Instruksi Bank & Kantor Pos',
@@ -5579,6 +5595,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'insert the chip',
       },
     ],
+    contrastiveTip: 'Hafalkan huruf P bisu pada kata \'receipt\' (/rɪˈsiːt/), dan ingat bahwa \'business days\' berarti hari kerja Senin–Jumat tanpa menghitung akhir pekan dan hari libur nasional.',
   },
   'en-a1-u25-praktik-terpadu': {
     headline: 'Praktik Lengkap Urusan Bank & Pos',
@@ -5606,6 +5623,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'That\'s all, thanks!',
       },
     ],
+    contrastiveTip: 'Gabungkan kata wajib (\'need to / have to\') dan bebas biaya (\'don\'t have to\') secara tenang di loket, pastikan \'tracking number\' tertera di struk, dan tutup transaksi dengan \'That\'s all, thanks!\'.',
   },
   'en-a1-u26-kosakata': {
     headline: 'Istilah Harian Wi-Fi, Akun & Rapat Video',
@@ -5640,6 +5658,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'your video is frozen',
       },
     ],
+    contrastiveTip: 'Di panggilan Zoom atau Google Meet, kenali dua frasa penyelamat teknis: \'You\'re on mute!\' (mikrofonmu masih mati) dan \'Your video is frozen\' (gambar layarmu berhenti macet).',
   },
   'en-a1-u26-preposisi-teknologi': {
     headline: 'Gunakan on, at, by Untuk Dunia Digital',
@@ -5667,6 +5686,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'at the bottom left',
       },
     ],
+    contrastiveTip: 'Jangan terjemahkan \'di Zoom\' atau \'lewat email\' menjadi \'in\'! Dalam bahasa Inggris digital, platform & layar memakai \'on\' (\'on Zoom\', \'on my phone\'), metode kirim memakai \'by\' (\'by email\'), dan posisi layar/jam memakai \'at\'.',
   },
   'en-a1-u26-troubleshooting': {
     headline: 'Mengatasi Masalah Suara, Sinyal & Masuk Akun',
@@ -5694,6 +5714,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'reset the password',
       },
     ],
+    contrastiveTip: 'Ketika sinyal Wi-Fi melemah di rapat daring, laporkan singkat dengan \'Sorry, my audio is breaking up\' lalu lakukan langkah tercepat \'leave and rejoin\' atau \'reset my password\' jika gagal masuk portal.',
   },
   'en-a1-u26-kalender-rapat': {
     headline: 'Menjadwalkan Rapat Lintas Zona Waktu',
@@ -5721,6 +5742,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'reschedule to Thursday',
       },
     ],
+    contrastiveTip: 'Amerika Serikat daratan membentang melintasi empat zona waktu utama (Pacific, Mountain, Central, Eastern)—selalu sebutkan nama zona waktunya saat menyepakati jam lewat \'Does 10 AM Pacific work for you?\'.',
   },
   'en-a1-u26-menyimak-rapat': {
     headline: 'Tangani Pengumuman & Kendala Rapat',
@@ -5748,6 +5770,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'too much background noise',
       },
     ],
+    contrastiveTip: 'Pelajari kata kerja frasa dunia kerja AS ini: \'wrap up\' berarti merangkum untuk menutup rapat lebih rapi, dan \'follow-up email\' adalah pesan ringkasan tindak lanjut sesudah panggilan selesai.',
   },
   'en-a1-u26-praktik-terpadu': {
     headline: 'Praktik Rapat Daring & Koordinasi Tim',
@@ -5775,6 +5798,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Talk soon!',
       },
     ],
+    contrastiveTip: 'Kalimat pembuka dan penutup rapat modern yang ringkas sekaligus profesional: cek layar (\'Can everyone see my slides?\'), kirim tautan (\'drop the link in chat\'), lalu konfirmasi aman dengan \'You\'re good to go!\'.',
   },
   'en-a1-u27-kosakata': {
     headline: 'Istilah Belanja Online & Pengiriman',
@@ -5809,6 +5833,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'exchange for medium',
       },
     ],
+    contrastiveTip: 'Pahami empat status belanja daring AS: \'out of stock\' (habis), \'back in stock\' (tersedia lagi), \'delivered\' (sudah diantar kurir ke teras depan/\'front porch\'), serta beda \'exchange\' (tukar varian) vs \'refund\' (uang kembali).',
   },
   'en-a1-u27-this-that-these-those': {
     headline: 'Menunjuk Barang Dengan this, that, these, those',
@@ -5836,6 +5861,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'those gray ones',
       },
     ],
+    contrastiveTip: 'Jangan sampai salah menunjuk ukuran sepatu atau barang di etalase: satu benda dekat memakai \'this\', satu jauh memakai \'that\', banyak/berpasangan dekat memakai \'these\' (/ðiːz/), dan banyak/berpasangan jauh memakai \'those\'.',
   },
   'en-a1-u27-komplain-retur': {
     headline: 'Menjelaskan Barang Rusak & Mengajukan Retur',
@@ -5863,6 +5889,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'print a return label',
       },
     ],
+    contrastiveTip: 'Untuk mengajukan komplain paket yang rusak (\'arrived damaged\') atau salah kirim (\'wrong size/color\'), cukup minta \'prepaid return label\' untuk dicetak dan ditempel di kotak pengembalian.',
   },
   'en-a1-u27-baca-ulasan-toko': {
     headline: 'Membaca & Menilai Deskripsi Produk',
@@ -5890,6 +5917,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'non-refundable item',
       },
     ],
+    contrastiveTip: 'Sebelum menekan tombol checkout, cari dua kata kunci krusial di ulasan pembeli: jika tertulis \'runs small\' artinya potongannya sempit sehingga perlu naik satu ukuran, dan waspadai label \'Final Sale\' yang tak bisa diretur!',
   },
   'en-a1-u27-menyimak-kurir': {
     headline: 'Lacak Info Paket & Layanan CS',
@@ -5900,7 +5928,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         reading: '/bʌz miː ɪn/',
         meaning: 'Bukakan kunci pintu apartemen / Kode loker paket',
         mnemonic: 'Di apartemen AS, kurir menekan interkom (\'buzz\') untuk masuk lobi!',
-        speakText: 'code is 4829',
+        speakText: 'the locker code is four eight two nine',
       },
       {
         symbol: 'missing from the porch',
@@ -5914,9 +5942,10 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         reading: '/ˈriːfʌnd wɪl ʃoʊ ʌp/',
         meaning: 'Pengembalian dana masuk dalam...',
         mnemonic: 'Estimasi hari pengembalian dana kembali ke kartu debit.',
-        speakText: '3 to 5 business days',
+        speakText: 'three to five business days',
       },
     ],
+    contrastiveTip: 'Apartemen di Amerika memakai interkom lobi (\'buzz me in\') atau loker paket otomatis (\'parcel locker\'); bila dana dikembalikan ke kartu debit, umumnya dana masuk terlihat (\'show up\') dalam 3–5 hari kerja.',
   },
   'en-a1-u27-praktik-terpadu': {
     headline: 'Komunikasi Lancar Tukar Barang & Komplain',
@@ -5927,7 +5956,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         reading: '/ˈɔːrdər ˈnʌmbər/',
         meaning: 'Membawa struk / Nomor pesanan',
         mnemonic: 'Selalu siapkan nomor pesanan sebelum menghubungi kasir atau CS.',
-        speakText: 'order #4812',
+        speakText: 'my order number',
       },
       {
         symbol: 'Is there an exchange fee?',
@@ -5944,6 +5973,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'I really appreciate it!',
       },
     ],
+    contrastiveTip: 'Saat menukar barang langsung di kasir atau lewat chat CS, sebutkan nomor pesanan (\'order number\'), pasangkan \'these\' dan \'those\' dengan akurat, lalu tutup sopan dengan \'I really appreciate your help!\'.',
   },
   'en-a1-u28-kosakata': {
     headline: 'Aturan Gedung & Hidup Bertetangga Di AS',
@@ -5978,6 +6008,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'submit a maintenance request',
       },
     ],
+    contrastiveTip: 'Kenali istilah penting penyewa gedung di Amerika: \'quiet hours\' (jam tenang malam pukul 22.00–07.00), wajib memilah kardus pipih ke \'recycling\', serta mengajukan \'maintenance request\' jika keran atau mesin rusak.',
   },
   'en-a1-u28-pola-aturan': {
     headline: 'Membedakan Kewajiban, Larangan & Kebebasan',
@@ -6005,6 +6036,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'don\'t have to bring tools',
       },
     ],
+    contrastiveTip: 'Jangan pernah tertukar dua kalimat aturan ini: \'must not / can\'t\' berarti DILARANG KERAS (kena denda/bahaya), sedangkan \'don\'t have to\' berarti TIDAK WAJIB (bebas memilih atau gratis)!',
   },
   'en-a1-u28-komunikasi-tetangga': {
     headline: 'Berkoordinasi & Menyampaikan Keluhan Halus',
@@ -6025,13 +6057,14 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'came to my door',
       },
       {
-        symbol: 'head\'s up / just letting you know',
+        symbol: 'heads-up / just letting you know',
         reading: '/hɛdz ʌp/',
         meaning: 'Pemberitahuan awal / Sekadar memberi info',
         mnemonic: 'Memberi tahu tetangga sebelumnya jika akan memindahkan furnitur!',
         speakText: 'quick heads-up',
       },
     ],
+    contrastiveTip: 'Sebelum mengadakan acara atau memaku dinding di apartemen AS, beri tetangga pemberitahuan ramah lebih dulu (\'quick heads-up\'), dan gunakan pola sangat halus \'Would you mind + V-ing?\' saat meminta suara dikecilkan.',
   },
   'en-a1-u28-komunitas-sukarelawan': {
     headline: 'Berpartisipasi Di Acara Lingkungan & Taman',
@@ -6059,6 +6092,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'open to everyone',
       },
     ],
+    contrastiveTip: 'Acara warga seperti \'block party\' dan kerja bakti taman sangat ramah bagi pendatang baru—jangan ragu memakai kata \'sign up\' dan \'volunteer\' untuk berlatih bahasa Inggris sambil mengenal lingkungan sekitar!',
   },
   'en-a1-u28-menyimak-pengumuman': {
     headline: 'Pahami Info Pengelola Gedung',
@@ -6086,6 +6120,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'back on by noon',
       },
     ],
+    contrastiveTip: 'Perhatikan dua pengumuman rutin pengelola properti di AS: \'water shutoff\' (pemadaman air sementara selama perbaikan pipa) dan \'out of order\' (lift atau mesin cuci sedang rusak tidak dapat dipakai).',
   },
   'en-a1-u28-praktik-terpadu': {
     headline: 'Diskusi Hidup Rukun & Layanan Apartemen',
@@ -6113,6 +6148,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Thanks for the heads-up!',
       },
     ],
+    contrastiveTip: 'Jaga lorong gedung tetap aman (\'keep hallways clear\'), ajukan tiket perbaikan lewat portal daring (\'submit a maintenance ticket\'), dan balas info awal tetangga dengan hangat memakai \'Appreciate you letting me know!\'.',
   },
   'en-a1-u29-kosakata': {
     headline: 'Membaca Pengumuman, Formulir & Lowongan Kerja',
@@ -6147,6 +6183,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'schedule an interview',
       },
     ],
+    contrastiveTip: 'Mahasiswa di Amerika sering melamar kerja \'part-time\' dengan \'flexible schedule\' sesuai jam kuliah—pastikan kolom \'emergency contact\' dan tanda tangan formulir sudah lengkap saat \'apply\'.',
   },
   'en-a1-u29-penghubung-kalimat': {
     headline: 'Rangkai Alasan & Akibat (because / so)',
@@ -6157,7 +6194,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         reading: '/bɪˈkɔːz/ · /soʊ/',
         meaning: 'Karena ... vs Sehingga / Jadi ...',
         mnemonic: 'Pilih SATU saja per kalimat—jangan pernah menulis \'Because..., so...\'!',
-        speakText: 'applied because / rained, so',
+        speakText: 'I applied because I love coffee.',
       },
       {
         symbol: 'and / but / or',
@@ -6171,9 +6208,10 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         reading: '/fɜːrst/ · /ˈɔːlsoʊ/ · /ˈfaɪnəli/',
         meaning: 'Penghubung paragraf rapi',
         mnemonic: 'Membuat jawaban wawancara dan isi email singkat sangat terstruktur.',
-        speakText: 'First, ... Also, ...',
+        speakText: 'First, also, and finally',
       },
     ],
+    contrastiveTip: 'Larangan keras bahasa Inggris yang sering terbawa dari bahasa Indonesia: JANGAN pernah menulis \'Because..., so...\' dalam satu kalimat! Pilih \'because\' (menjelaskan sebab) ATAU \'so\' (menjelaskan akibat), jangan keduanya.',
   },
   'en-a1-u29-email-resmi': {
     headline: 'Menulis Email Singkat & Pesan Profesional',
@@ -6201,6 +6239,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Thank you for your time,',
       },
     ],
+    contrastiveTip: 'Struktur email kerja atau dosen di AS selalu ringkas dan langsung ke inti: cantumkan \'Subject:\' yang spesifik, sapa formal (\'Hi Ms. Carter,\'), buka dengan \'I\'m writing to...\', dan tutup profesional dengan \'Best regards,\'.',
   },
   'en-a1-u29-wawancara-dasar': {
     headline: 'Menjawab Pertanyaan Wawancara Kerja Dasar',
@@ -6228,6 +6267,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'love helping customers',
       },
     ],
+    contrastiveTip: 'Untuk pertanyaan klasik \'Tell me about yourself\', pakai rumus 3 bagian dalam 30 detik: asal/aktivitas sekarang + pengalaman singkat + dua kekuatan kunci yang dicari manajer AS seperti \'reliable\' dan \'punctual\'.',
   },
   'en-a1-u29-menyimak-wawancara': {
     headline: 'Pahami Info Kerja & Tanya-Jawab',
@@ -6255,6 +6295,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'get back to you Friday',
       },
     ],
+    contrastiveTip: 'Perhatikan penawaran kerja paruh waktu AS: upah biasanya dihitung per jam (\'per hour\' / \'an hour\' dengan huruf H bisu), pelatihan awal sering \'paid training\', dan manajer akan menjanjikan \'get back to you\' di hari tertentu.',
   },
   'en-a1-u29-praktik-terpadu': {
     headline: 'Praktik Wawancara & Langkah Lanjut',
@@ -6282,6 +6323,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'See you at Level A2!',
       },
     ],
+    contrastiveTip: 'Selamat mencapai akhir Level A1! Satukan seluruh fondasi memperkenalkan diri, menceritakan pengalaman, memahami aturan, serta menjalin komunikasi wawancara—lalu lanjutkan menguji kemampuan di Tes Kesiapan A1 dan Level A2!',
   },
   'en-a2-u1-kosakata': {
     headline: 'Tiga Bunyi -ed & Penanda Lampau',
