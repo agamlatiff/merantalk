@@ -2747,8 +2747,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Man verbessert sein Deutsch, indem man liest täglich.'; bentuk baku Jerman adalah 'Man verbessert sein Deutsch, indem man täglich liest.' — 'indem' membentuk Nebensatz sehingga kata kerja terkonjugasi 'liest' wajib di posisi paling akhir."
   },
   "de-c1-u6-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Idiom Media, Kepemimpinan & Diplomasi",
-    "subtitle": "Idiom berkelas tinggi dari kolom opini Süddeutsche Zeitung, Zeit, dan rapat direksi. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Futur II: Dugaan Masa Lalu & Penyelesaian di Masa Depan sebelum latihan.",
+    "headline": "Idiom Tajam Media, Direksi & Diplomasi",
+    "subtitle": "Kuasai idiom resmi dari media dan rapat direksi Jerman untuk menyatakan faktor penentu, sambutan positif, keterlibatan berbobot, hingga pencapaian unggul.",
     "items": [
       {
         "symbol": "auf fruchtbaren Boden fallen",
@@ -2788,7 +2788,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-006",
-      "title": "Futur II: Dugaan Masa Lalu & Penyelesaian di Masa Depan",
+      "title": "Menyatakan Aksi Tuntas & Dugaan Masa Lalu",
       "formula": "[Subjekt] + werden (Posisi 2) + ... + [Partizip II] + [haben / sein di Akhir]",
       "formulaReading": "Bis Ende des Jahres werden wir das Modul abgeschlossen haben.",
       "explanation": "Menyatakan tindakan yang akan sudah tuntas pada titik waktu depan, atau dugaan kuat tentang kejadian masa lampau.",
@@ -2808,48 +2808,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Bis morgen werde ich den Bericht geschrieben.'; bentuk baku Jerman adalah 'Bis morgen werde ich den Bericht geschrieben haben.' — Futur II wajib ditutup oleh kata bantu Infinitiv 'haben' atau 'sein' setelah Partizip II."
   },
   "de-c1-u6-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Futur II: Dugaan Masa Lalu & Penyelesaian di Masa Depan",
-    "subtitle": "Idiom berkelas tinggi dari kolom opini Süddeutsche Zeitung, Zeit, dan rapat direksi. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Futur II: Dugaan Masa Lalu & Penyelesaian di Masa Depan sebelum latihan.",
+    "headline": "Nyatakan Aksi Tuntas & Dugaan Masa Lalu",
+    "subtitle": "Pahami cara memakai 'werden + Partizip II + haben/sein' untuk memproyeksikan pekerjaan yang akan selesai serta mengungkapkan dugaan kuat tentang kejadian lampau.",
     "items": [
       {
-        "symbol": "einen Riegel vorschieben",
-        "reading": "/ˈaɪ̯nən ˈʁiːɡl̩ ˈfoːɐ̯ʃiːbn̩/",
-        "meaning": "Menghentikan praktik buruk secara tegas",
-        "mnemonic": "Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut. Ungkapan/kolokasi autentik level C1 untuk memperkaya argumen tulisan maupun presentasi Goethe C1.",
-        "speakText": "einen Riegel vorschieben"
+        "symbol": "werden abgeschlossen haben",
+        "reading": "/ˈveːɐ̯dn̩ ˈapɡəʃlɔsn̩ ˈhaːbn̩/",
+        "meaning": "akan sudah menyelesaikan (proyeksi masa depan)",
+        "mnemonic": "Dipakai bersama penanda tenggat 'bis ...' untuk menyatakan tindakan yang sudah tuntas pada titik waktu tersebut.",
+        "speakText": "Bis zum Jahresende werden wir die Umstrukturierung abgeschlossen haben."
       },
       {
-        "symbol": "auf Widerstand stoßen",
-        "reading": "/aʊ̯f ˈviːdɐʃtant ˈʃtoːsn̩/",
-        "meaning": "Menghadapi penolakan / resistensi",
-        "mnemonic": "Huruf 'ß' selalu dibaca 's' tajam (bukan 'b'). Ungkapan level C1 bernuansa ditolak — sering dipakai dalam diskusi, laporan, atau ujian Goethe C1.",
-        "speakText": "auf Widerstand stoßen"
+        "symbol": "wird wohl gelesen haben",
+        "reading": "/vɪʁt voːl ɡəˈleːzn̩ ˈhaːbn̩/",
+        "meaning": "pasti / kemungkinan besar sudah membaca (dugaan lampau)",
+        "mnemonic": "Dengan partikel penegas 'wohl' atau 'sicher', bentuk ini menyatakan dugaan kuat tentang peristiwa yang sudah terjadi.",
+        "speakText": "Der Minister wird den Bericht wohl bereits gelesen haben."
       },
       {
-        "symbol": "Anklang finden",
-        "reading": "/ˈanklaŋ ˈfɪndn̩/",
-        "meaning": "Mendapat sambutan baik",
-        "mnemonic": "Ungkapan level C1 bernuansa diminati — sering dipakai dalam diskusi, laporan, atau ujian Goethe C1.",
-        "speakText": "Anklang finden"
+        "symbol": "wird angekommen sein",
+        "reading": "/vɪʁt ˈanɡəkɔmən zaɪ̯n/",
+        "meaning": "akan sudah tiba (kata kerja gerak pakai 'sein')",
+        "mnemonic": "Untuk kata kerja perpindahan tempat atau perubahan kondisi ('ankommen', 'entstehen', 'fahren'), penutupnya wajib 'sein'.",
+        "speakText": "Bis morgen Mittag wird die Delegation sicher in Brüssel angekommen sein."
       },
       {
-        "symbol": "die Weichen stellen für",
-        "reading": "/diː ˈvaɪ̯çn̩ ˈʃtɛlən/",
-        "meaning": "Menentukan arah strategis masa depan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'.",
-        "speakText": "die Weichen stellen für"
+        "symbol": "werden geprüft worden sein",
+        "reading": "/ˈveːɐ̯dn̩ ɡəˈpʁyːft ˈvɔʁdn̩ zaɪ̯n/",
+        "meaning": "akan sudah selesai diperiksa (pasif tuntas)",
+        "mnemonic": "Kalimat pasif proyeksi tuntas selalu ditutup dengan urutan 'Partizip II + worden sein'.",
+        "speakText": "Bis zum Beginn der Konferenz werden alle Anträge geprüft worden sein."
       },
       {
-        "symbol": "unter Beweis stellen",
-        "reading": "/ˈʊntɐ bəˈvaɪ̯s ˈʃtɛlən/",
-        "meaning": "Membuktikan secara nyata",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Ungkapan/kolokasi autentik level C1 untuk memperkaya argumen tulisan maupun presentasi Goethe C1.",
-        "speakText": "unter Beweis stellen"
+        "symbol": "wird entstanden sein",
+        "reading": "/vɪʁt ɛntˈʃtandn̩ zaɪ̯n/",
+        "meaning": "kemungkinan besar muncul / timbul (dugaan lampau)",
+        "mnemonic": "Verba perubahan keadaan seperti 'entstehen' menuntut penutup 'sein', sering dipadukan dengan keterangan waktu lampau 'damals'.",
+        "speakText": "Der Konflikt wird damals wohl aus einem Missverständnis entstanden sein."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-006",
-      "title": "Futur II: Dugaan Masa Lalu & Penyelesaian di Masa Depan",
+      "title": "Menyatakan Aksi Tuntas & Dugaan Masa Lalu",
       "formula": "[Subjekt] + werden (Posisi 2) + ... + [Partizip II] + [haben / sein di Akhir]",
       "formulaReading": "Bis Ende des Jahres werden wir das Modul abgeschlossen haben.",
       "explanation": "Menyatakan tindakan yang akan sudah tuntas pada titik waktu depan, atau dugaan kuat tentang kejadian masa lampau.",
@@ -2869,8 +2869,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Bis morgen werde ich den Bericht geschrieben.'; bentuk baku Jerman adalah 'Bis morgen werde ich den Bericht geschrieben haben.' — Futur II wajib ditutup oleh kata bantu Infinitiv 'haben' atau 'sein' setelah Partizip II."
   },
   "de-c1-u6-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe C1: Idiom Media, Kepemimpinan & Diplomasi",
-    "subtitle": "Idiom berkelas tinggi dari kolom opini Süddeutsche Zeitung, Zeit, dan rapat direksi. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Futur II: Dugaan Masa Lalu & Penyelesaian di Masa Depan sebelum latihan.",
+    "headline": "Debat Media dengan Idiom & Proyeksi C1",
+    "subtitle": "Siapkan idiom penyeimbang dan kolokasi kolom opini Jerman untuk berdebat kritis tentang diplomasi, strategi bisnis, dan kebijakan publik.",
     "items": [
       {
         "symbol": "in Einklang bringen",
@@ -2910,7 +2910,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-006",
-      "title": "Futur II: Dugaan Masa Lalu & Penyelesaian di Masa Depan",
+      "title": "Menyatakan Aksi Tuntas & Dugaan Masa Lalu",
       "formula": "[Subjekt] + werden (Posisi 2) + ... + [Partizip II] + [haben / sein di Akhir]",
       "formulaReading": "Bis Ende des Jahres werden wir das Modul abgeschlossen haben.",
       "explanation": "Menyatakan tindakan yang akan sudah tuntas pada titik waktu depan, atau dugaan kuat tentang kejadian masa lampau.",
@@ -2930,8 +2930,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Bis morgen werde ich den Bericht geschrieben.'; bentuk baku Jerman adalah 'Bis morgen werde ich den Bericht geschrieben haben.' — Futur II wajib ditutup oleh kata bantu Infinitiv 'haben' atau 'sein' setelah Partizip II."
   },
   "de-c1-u7-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Kolokasi Akademik & Penulisan Riset",
-    "subtitle": "Pasangan kata baku jurnal ilmiah Jerman (Wissenschaftssprache) untuk esai Goethe C1. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Klausa Subjek & Objek (Subjekt-/Objektsätze & Korrelat 'es' / 'darauf') sebelum latihan.",
+    "headline": "Kolokasi Baku Jurnal & Penulisan Riset",
+    "subtitle": "Pelajari pasangan kata kerja dan nomina baku dalam karya ilmiah Jerman untuk mengajukan tesis, mengemukakan bukti, menjalankan studi, dan menarik kesimpulan.",
     "items": [
       {
         "symbol": "eine These aufstellen",
@@ -2971,7 +2971,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-007",
-      "title": "Klausa Subjek & Objek (Subjekt-/Objektsätze & Korrelat 'es' / 'darauf')",
+      "title": "Mengelola Penunjuk Klausa Subjek & Objek",
       "formula": "Dass [Klausa], + [Verb] ... | Wir achten darauf, dass ... | Es ist erfreulich, dass ...",
       "formulaReading": "Es fällt auf, dass die Beteiligung gestiegen ist.",
       "explanation": "Menggunakan seluruh anak kalimat sebagai subjek/objek dengan pengelolaan kata penunjuk (Korrelat) 'es' atau 'da(r)-' yang akurat.",
@@ -2991,48 +2991,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Dass er rechtzeitig kommt, es ist sehr wichtig.'; bentuk baku Jerman adalah 'Dass er rechtzeitig kommt, ist sehr wichtig.' — Ketika klausa subjek 'Dass...' sudah mengisi Posisi 1, korrelat 'es' harus dihapus dan langsung diikuti kata kerja 'ist'."
   },
   "de-c1-u7-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Klausa Subjek & Objek (Subjekt-/Objektsätze & Korrelat 'es' / 'darauf')",
-    "subtitle": "Pasangan kata baku jurnal ilmiah Jerman (Wissenschaftssprache) untuk esai Goethe C1. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Klausa Subjek & Objek (Subjekt-/Objektsätze & Korrelat 'es' / 'darauf') sebelum latihan.",
+    "headline": "Kelola Penunjuk Klausa Subjek & Objek",
+    "subtitle": "Kuasai aturan penempatan dan penghapusan kata penunjuk 'es' saat anak kalimat subjek berada di depan atau belakang, serta padanan 'da(r)-' sebelum klausa objek.",
     "items": [
       {
-        "symbol": "einen Konsens erzielen",
-        "reading": "/ˈaɪ̯nən kɔnˈzɛns ɛɐ̯ˈtsiːlən/",
-        "meaning": "Mencapai konsensus",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Ungkapan level C1 bernuansa sepakat — sering dipakai dalam diskusi, laporan, atau ujian Goethe C1.",
-        "speakText": "einen Konsens erzielen"
+        "symbol": "Es ist bemerkenswert, dass ...",
+        "reading": "/ɛs ɪst bəˈmɛʁkn̩sveːɐ̯t das/",
+        "meaning": "Patut dicatat bahwa ... ('es' penunjuk di posisi 1)",
+        "mnemonic": "Saat anak kalimat subjek ('dass ...') berdiri di bagian belakang, kata 'Es' mengisi posisi pertama sebelum kata kerja.",
+        "speakText": "Es ist bemerkenswert, dass die Studie neue Zusammenhänge aufzeigt."
       },
       {
-        "symbol": "Aufschluss geben über",
-        "reading": "/ˈaʊ̯fʃlʊs ˈɡeːbn̩ ˈyːbɐ/",
-        "meaning": "Memberikan kejelasan/informasi tentang",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Ungkapan level C1 bernuansa memberi pencerahan — sering dipakai dalam diskusi, laporan, atau ujian Goethe C1.",
-        "speakText": "Aufschluss geben über"
+        "symbol": "Dass ..., steht außer Zweifel.",
+        "reading": "/das ʃteːt ˈaʊ̯sɐ ˈtsvaɪ̯fl̩/",
+        "meaning": "Bahwa ..., berada di luar keraguan (tanpa 'es')",
+        "mnemonic": "Aturan wajib C1: ketika anak kalimat subjek menempati posisi pertama, langsung diikuti kata kerja ('steht') — DILARANG menambah 'es'.",
+        "speakText": "Dass die Daten sauber ausgewertet wurden, steht außer Zweifel."
       },
       {
-        "symbol": "einen Wandel vollziehen",
-        "reading": "/ˈaɪ̯nən ˈvandl̩ fɔlˈtsiːən/",
-        "meaning": "Menjalani sebuah perubahan besar",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Ungkapan level C1 bernuansa bertransformasi — sering dipakai dalam diskusi, laporan, atau ujian Goethe C1.",
-        "speakText": "einen Wandel vollziehen"
+        "symbol": "achtet darauf, dass ...",
+        "reading": "/ˈaxtət daˈʁaʊ̯f das/",
+        "meaning": "memperhatikan agar ... ('achten auf' → 'darauf')",
+        "mnemonic": "Kata kerja berpasangan preposisi 'auf' memakai kata penunjuk 'darauf' di klausa utama sebelum anak kalimat 'dass ...'.",
+        "speakText": "Die Gutachterin achtet streng darauf, dass alle Quellen zitiert werden."
       },
       {
-        "symbol": "Zweifel ausräumen",
-        "reading": "/ˈtsvaɪ̯fl̩ ˈaʊ̯sʁɔɪ̯mən/",
-        "meaning": "Menghilangkan keraguan",
-        "mnemonic": "Gabungan 'eu/äu' dibaca 'oi'. Ungkapan level C1 bernuansa menghapus ragu — sering dipakai dalam diskusi, laporan, atau ujian Goethe C1.",
-        "speakText": "Zweifel ausräumen"
+        "symbol": "hängt davon ab, wie ...",
+        "reading": "/hɛŋt daˈfɔn ap viː/",
+        "meaning": "bergantung pada bagaimana ... ('abhängen von' → 'davon')",
+        "mnemonic": "'abhängen von' menuntut kata penunjuk 'davon' tepat sebelum klausa tanya tidak langsung 'wie ...' atau 'ob ...'.",
+        "speakText": "Die Aussagekraft hängt maßgeblich davon ab, wie die Stichprobe gewählt wurde."
       },
       {
-        "symbol": "einen Überblick bieten",
-        "reading": "/ˈaɪ̯nən ˈyːbɐblɪk ˈbiːtn̩/",
-        "meaning": "Menyajikan ikhtisar menyeluruh",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Ungkapan/kolokasi autentik level C1 untuk memperkaya argumen tulisan maupun presentasi Goethe C1.",
-        "speakText": "einen Überblick bieten"
+        "symbol": "trägt dazu bei, ... zu verstehen",
+        "reading": "/tʁɛːkt daˈtsuː baɪ̯/",
+        "meaning": "berkontribusi membantu memahami ('beitragen zu' → 'dazu')",
+        "mnemonic": "Setiap kata kerja dengan preposisi 'zu' (termasuk 'beitragen zu') memakai penunjuk 'dazu' sebelum klausa infinitif.",
+        "speakText": "Diese Entdeckung trägt entscheidend dazu bei, das Phänomen zu verstehen."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-007",
-      "title": "Klausa Subjek & Objek (Subjekt-/Objektsätze & Korrelat 'es' / 'darauf')",
+      "title": "Mengelola Penunjuk Klausa Subjek & Objek",
       "formula": "Dass [Klausa], + [Verb] ... | Wir achten darauf, dass ... | Es ist erfreulich, dass ...",
       "formulaReading": "Es fällt auf, dass die Beteiligung gestiegen ist.",
       "explanation": "Menggunakan seluruh anak kalimat sebagai subjek/objek dengan pengelolaan kata penunjuk (Korrelat) 'es' atau 'da(r)-' yang akurat.",
@@ -3052,8 +3052,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Dass er rechtzeitig kommt, es ist sehr wichtig.'; bentuk baku Jerman adalah 'Dass er rechtzeitig kommt, ist sehr wichtig.' — Ketika klausa subjek 'Dass...' sudah mengisi Posisi 1, korrelat 'es' harus dihapus dan langsung diikuti kata kerja 'ist'."
   },
   "de-c1-u7-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe C1: Kolokasi Akademik & Penulisan Riset",
-    "subtitle": "Pasangan kata baku jurnal ilmiah Jerman (Wissenschaftssprache) untuk esai Goethe C1. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Klausa Subjek & Objek (Subjekt-/Objektsätze & Korrelat 'es' / 'darauf') sebelum latihan.",
+    "headline": "Susun Argumen Riset & Rujukan Terarah",
+    "subtitle": "Latih ungkapan akademik pembuka klausa serta kolokasi diskusi metodologi agar tulisan dan presentasi risetmu runtut dan berbobot.",
     "items": [
       {
         "symbol": "Maßstäbe setzen",
@@ -3093,7 +3093,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-007",
-      "title": "Klausa Subjek & Objek (Subjekt-/Objektsätze & Korrelat 'es' / 'darauf')",
+      "title": "Mengelola Penunjuk Klausa Subjek & Objek",
       "formula": "Dass [Klausa], + [Verb] ... | Wir achten darauf, dass ... | Es ist erfreulich, dass ...",
       "formulaReading": "Es fällt auf, dass die Beteiligung gestiegen ist.",
       "explanation": "Menggunakan seluruh anak kalimat sebagai subjek/objek dengan pengelolaan kata penunjuk (Korrelat) 'es' atau 'da(r)-' yang akurat.",
@@ -3113,8 +3113,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Dass er rechtzeitig kommt, es ist sehr wichtig.'; bentuk baku Jerman adalah 'Dass er rechtzeitig kommt, ist sehr wichtig.' — Ketika klausa subjek 'Dass...' sudah mengisi Posisi 1, korrelat 'es' harus dihapus dan langsung diikuti kata kerja 'ist'."
   },
   "de-c1-u8-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Metodologi Riset & Sintesis Goethe",
-    "subtitle": "Kosakata metodologi penelitian, validitas sampel, dan evaluasi argumen pada Goethe C1 & TestDaF. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Wortbildung: Pembentukan Kata Majemuk & Sufiks Akademik (-ung, -keit, -fähig, -los) sebelum latihan.",
+    "headline": "Istilah Metodologi Riset & Validitas",
+    "subtitle": "Kuasai istilah inti metodologi riset seperti sampel penelitian, studi jangka panjang, hubungan sebab-akibat, daya bukti temuan, dan pendekatan kerja.",
     "items": [
       {
         "symbol": "die Stichprobe",
@@ -3154,7 +3154,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-008",
-      "title": "Wortbildung: Pembentukan Kata Majemuk & Sufiks Akademik (-ung, -keit, -fähig, -los)",
+      "title": "Merakit Kata Majemuk & Akhiran Ilmiah C1",
       "formula": "Komposita: [Penentu] + (Fugen-s) + [Kata Inti (menentukan gender!)] | Adjektiv: -bar, -fähig, -reich, -arm",
       "formulaReading": "die Wettbewerbsfähigkeit (/ˈvɛtbəvɛʁpsˌfɛːɪçkaɪ̯t/) • zukunftsfähig",
       "explanation": "Membedah dan membentuk kata majemuk panjang khas bahasa Jerman serta sufiks derivasi untuk memperkaya kosakata C1.",
@@ -3174,48 +3174,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Der Arbeitsbedingungen-Vertrag (tidak alami)'; bentuk baku Jerman adalah 'Der Arbeitsvertrag / die Arbeitsbedingungen' — Bahasa Jerman menggabungkan kata benda langsung menjadi satu kata utuh; gender selalu mengikuti kata paling akhir."
   },
   "de-c1-u8-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Wortbildung — Kata Majemuk & Sufiks Akademik (-ung, -keit, -fähig)",
-    "subtitle": "Kosakata metodologi penelitian, validitas sampel, dan evaluasi argumen pada Goethe C1 & TestDaF. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Wortbildung: Pembentukan Kata Majemuk & Sufiks Akademik (-ung, -keit, -fähig, -los) sebelum latihan.",
+    "headline": "Rakit Kata Majemuk & Akhiran Ilmiah C1",
+    "subtitle": "Pahami kaidah huruf sambung '-s-' di antara kata benda majemuk, penentuan artikel menurut kata terakhir, serta makna produktif akhiran '-keit', '-fähig', '-los', dan awalan 'miss-'.",
     "items": [
       {
-        "symbol": "die Korrelation",
-        "reading": "/diː kɔʁelaˈtsi̯oːn/",
-        "meaning": "Korelasi statistik",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Korrelation"
+        "symbol": "das Forschungsergebnis",
+        "reading": "/das ˈfɔʁʃʊŋsʔɛɐ̯ˌɡeːpnɪs/",
+        "meaning": "hasil penelitian (Fugen-s setelah '-ung' + 'das Ergebnis')",
+        "mnemonic": "Kata benda berakhiran '-ung', '-heit', atau '-keit' selalu menyisipkan bunyi sambung '-s-' dan memakai artikel dari kata paling belakang ('das Ergebnis').",
+        "speakText": "Das neue Forschungsergebnis überzeugt die gesamte Fachwelt."
       },
       {
-        "symbol": "die Repräsentativität",
-        "reading": "/diː ʁepʁɛzɛntativiˈtɛːt/",
-        "meaning": "Keterwakilan sampel",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'.",
-        "speakText": "die Repräsentativität"
+        "symbol": "die Nachhaltigkeit",
+        "reading": "/diː ˈnaːxhaltɪçkaɪ̯t/",
+        "meaning": "keberlanjutan (akhiran '-keit' selalu feminin 'die')",
+        "mnemonic": "Kata sifat berakhiran '-ig', '-lich', '-bar', atau '-sam' membentuk kata benda feminin berartikel 'die' dengan akhiran '-keit'.",
+        "speakText": "Nachhaltigkeit spielt in der modernen Wirtschaftspolitik eine Hauptrolle."
       },
       {
-        "symbol": "der Befund",
-        "reading": "/deːɐ̯ bəˈfʊnt/",
-        "meaning": "Temuan empiris / hasil uji",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kosakata kunci level C1 yang sering muncul di bacaan resmi, dunia kerja, dan ujian Goethe C1.",
-        "speakText": "der Befund"
+        "symbol": "wettbewerbsfähig",
+        "reading": "/ˈvɛtbəvɛʁpsˌfɛːɪç/",
+        "meaning": "mampu bersaing / berdaya saing (akhiran '-fähig')",
+        "mnemonic": "Gabungan nomina + '-fähig' membentuk kata sifat produktif bermakna 'mampu / layak untuk ...', sering disertai huruf sambung '-s-'.",
+        "speakText": "Durch moderne Forschung bleibt der Standort international wettbewerbsfähig."
       },
       {
-        "symbol": "die Hypothese",
-        "reading": "/diː hypoˈteːzə/",
-        "meaning": "Hipotesis",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Hypothese"
+        "symbol": "das Missverständnis",
+        "reading": "/das ˈmɪsfɛɐ̯ˌʃtɛntnɪs/",
+        "meaning": "kesalahpahaman (awalan 'miss-' = gagal/keliru)",
+        "mnemonic": "Awalan 'miss-' menandakan sesuatu yang keliru atau meleset, berbeda dari 'un-' yang menyatakan ketiadaan.",
+        "speakText": "Ein solches Missverständnis lässt sich durch offene Kommunikation vermeiden."
       },
       {
-        "symbol": "die Rahmenbedingungen",
-        "reading": "/diː ˈʁaːmənˌbədɪŋʊŋən/",
-        "meaning": "Kondisi kerangka kerja",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Rahmenbedingungen"
+        "symbol": "ergebnislos",
+        "reading": "/ɛɐ̯ˈɡeːpnɪsloːs/",
+        "meaning": "tanpa hasil ('-los' menggantikan 'ohne ...')",
+        "mnemonic": "Akhiran '-los' memadatkan frasa 'ohne ...' secara ringkas, misalnya 'ergebnislos' (tanpa hasil) dan 'lückenlos' (tanpa celah).",
+        "speakText": "Die ersten Verhandlungen blieben zunächst leider ergebnislos."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-008",
-      "title": "Wortbildung: Pembentukan Kata Majemuk & Sufiks Akademik (-ung, -keit, -fähig, -los)",
+      "title": "Merakit Kata Majemuk & Akhiran Ilmiah C1",
       "formula": "Komposita: [Penentu] + (Fugen-s) + [Kata Inti (menentukan gender!)] | Adjektiv: -bar, -fähig, -reich, -arm",
       "formulaReading": "die Wettbewerbsfähigkeit (/ˈvɛtbəvɛʁpsˌfɛːɪçkaɪ̯t/) • zukunftsfähig",
       "explanation": "Membedah dan membentuk kata majemuk panjang khas bahasa Jerman serta sufiks derivasi untuk memperkaya kosakata C1.",
@@ -3235,8 +3235,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Der Arbeitsbedingungen-Vertrag (tidak alami)'; bentuk baku Jerman adalah 'Der Arbeitsvertrag / die Arbeitsbedingungen' — Bahasa Jerman menggabungkan kata benda langsung menjadi satu kata utuh; gender selalu mengikuti kata paling akhir."
   },
   "de-c1-u8-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe C1: Metodologi Riset & Sintesis Goethe",
-    "subtitle": "Kosakata metodologi penelitian, validitas sampel, dan evaluasi argumen pada Goethe C1 & TestDaF. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Wortbildung: Pembentukan Kata Majemuk & Sufiks Akademik (-ung, -keit, -fähig, -los) sebelum latihan.",
+    "headline": "Evaluasi Validitas Riset & Sintesis Data",
+    "subtitle": "Kuasai kata sifat dan kata kerja evaluatif C1 untuk menilai keterwakilan sampel, dokumentasi tanpa celah, serta batas penerapan hasil studi.",
     "items": [
       {
         "symbol": "empirisch",
@@ -3276,7 +3276,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-008",
-      "title": "Wortbildung: Pembentukan Kata Majemuk & Sufiks Akademik (-ung, -keit, -fähig, -los)",
+      "title": "Merakit Kata Majemuk & Akhiran Ilmiah C1",
       "formula": "Komposita: [Penentu] + (Fugen-s) + [Kata Inti (menentukan gender!)] | Adjektiv: -bar, -fähig, -reich, -arm",
       "formulaReading": "die Wettbewerbsfähigkeit (/ˈvɛtbəvɛʁpsˌfɛːɪçkaɪ̯t/) • zukunftsfähig",
       "explanation": "Membedah dan membentuk kata majemuk panjang khas bahasa Jerman serta sufiks derivasi untuk memperkaya kosakata C1.",
@@ -3296,8 +3296,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Der Arbeitsbedingungen-Vertrag (tidak alami)'; bentuk baku Jerman adalah 'Der Arbeitsvertrag / die Arbeitsbedingungen' — Bahasa Jerman menggabungkan kata benda langsung menjadi satu kata utuh; gender selalu mengikuti kata paling akhir."
   },
   "de-c1-u9-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Seni, Sejarah & Humaniora Goethe",
-    "subtitle": "Kosakata esai budaya, sejarah Eropa, arsitektur, dan sastra pada soal bacaan Goethe C1. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Negasi Bertingkat, Litotes & Hedging Akademik (keineswegs, kaum, durchaus) sebelum latihan.",
+    "headline": "Wacana Seni, Sejarah & Humaniora C1",
+    "subtitle": "Pelajari kosakata humaniora Goethe C1 mulai dari Abad Pencerahan, warisan budaya, aliran seni dan pemikiran, estetika, hingga era sejarah.",
     "items": [
       {
         "symbol": "die Epoche",
@@ -3337,7 +3337,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-009",
-      "title": "Negasi Bertingkat, Litotes & Hedging Akademik (keineswegs, kaum, durchaus)",
+      "title": "Menyampaikan Kritik Halus & Sanggahan Kuat",
       "formula": "keineswegs / keinesfalls (sama sekali tidak) • kaum (hampir tidak) • nicht unproblematisch (litotes)",
       "formulaReading": "Diese Annahme ist keineswegs unumstritten (/ˈkaɪ̯nəsveːks ˈʊnʔʊmʃtʁɪtn̩/).",
       "explanation": "Mengekspresikan kritik ilmiah yang terukur, kehati-hatian epistemik (hedging), dan penyangkalan halus.",
@@ -3357,48 +3357,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ihre Idee ist komplett falsch.'; bentuk baku Jerman adalah 'Ihr Ansatz ist in dieser Form leider kaum umsetzbar.' — Hedging profesional ('in dieser Form', 'kaum umsetzbar') mengkritik gagasan secara objektif tanpa menyerang pribadi."
   },
   "de-c1-u9-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Negasi Bertingkat, Litotes & Hedging Akademik (keineswegs, kaum, durchaus)",
-    "subtitle": "Kosakata esai budaya, sejarah Eropa, arsitektur, dan sastra pada soal bacaan Goethe C1. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Negasi Bertingkat, Litotes & Hedging Akademik (keineswegs, kaum, durchaus) sebelum latihan.",
+    "headline": "Sampaikan Kritik Halus & Sanggahan Kuat",
+    "subtitle": "Kuasai ungkapan penyangkalan tegas yang tetap santun ('keineswegs', 'keinesfalls'), pernyataan kehati-hatian ilmiah ('kaum', 'durchaus'), serta negasi ganda halus.",
     "items": [
       {
-        "symbol": "die Rezeption",
-        "reading": "/diː ʁetsɛpˈtsi̯oːn/",
-        "meaning": "Penerimaan/tafsir audiens atas karya",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Rezeption"
+        "symbol": "keineswegs eindeutig",
+        "reading": "/ˈkaɪ̯nəsveːks ˈaɪ̯ndɔɪ̯tɪç/",
+        "meaning": "sama sekali tidak sejelas itu (sanggahan tegas namun santun)",
+        "mnemonic": "'keineswegs' dipakai dalam diskusi dan resensi C1 untuk menolak klaim absolut secara diplomatis tapi tegas.",
+        "speakText": "Diese Interpretation ist keineswegs so eindeutig, wie behauptet wird."
       },
       {
-        "symbol": "die Perspektive",
-        "reading": "/diː pɛʁspɛkˈtiːvə/",
-        "meaning": "Perspektif",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Perspektive"
+        "symbol": "nicht unbedeutend",
+        "reading": "/nɪçt ˈʊnbədɔɪ̯tn̩t/",
+        "meaning": "tidak kecil / cukup signifikan (negasi ganda halus)",
+        "mnemonic": "Menggabungkan 'nicht' + kata bermakna negatif ('unbedeutend', 'unerheblich') menghasilkan penegasan positif yang bernuansa elegan.",
+        "speakText": "Der Einfluss dieser Epoche auf die Gegenwart ist nicht unbedeutend."
       },
       {
-        "symbol": "das Werk",
-        "reading": "/das vɛʁk/",
-        "meaning": "Karya (sastra/seni)",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Huruf 'w' diucapkan seperti 'v' halus.",
-        "speakText": "das Werk"
+        "symbol": "kaum vollständig erfassbar",
+        "reading": "/kaʊ̯m ˈfɔlʃtɛndɪç ɛɐ̯ˈfasbaːɐ̯/",
+        "meaning": "hampir tidak dapat dipahami utuh (kehati-hatian klaim)",
+        "mnemonic": "'kaum' ('hampir tidak') melunakkan pernyataan ilmiah agar tidak terkesan terlalu mutlak atau menyamaratakan.",
+        "speakText": "Ohne Kenntnis des Kontexts lässt sich das Werk kaum vollständig erfassen."
       },
       {
-        "symbol": "die Inszenierung",
-        "reading": "/diː ɪnstseˈniːʁʊŋ/",
-        "meaning": "Pementasan / pengarahan visual",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
-        "speakText": "die Inszenierung"
+        "symbol": "keinesfalls bloß ..., sondern ...",
+        "reading": "/ˈkaɪ̯nəsfals bloːs ˈzɔndɐn/",
+        "meaning": "sama sekali bukan sekadar ..., melainkan ...",
+        "mnemonic": "Pasangan kontras klasik C1 untuk menolak penyederhanaan makna sekaligus menonjolkan hakikat yang lebih dalam.",
+        "speakText": "Das Bauwerk ist keinesfalls bloß ein Zweckbau, sondern ein kulturelles Symbol."
       },
       {
-        "symbol": "die Erinnerungskultur",
-        "reading": "/diː ɛɐ̯ˈʔɪnəʁʊŋskʊlˌtuːɐ̯/",
-        "meaning": "Budaya refleksi sejarah",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Erinnerungskultur"
+        "symbol": "durchaus plausibel",
+        "reading": "/ˈdʊʁçʔaʊ̯s plaʊ̯ˈziːbl̩/",
+        "meaning": "cukup masuk akal / sungguh beralasan",
+        "mnemonic": "'durchaus' memberi pengakuan terukur atas kekuatan suatu tesis sebelum menambahkan catatan kritis dengan 'jedoch ...'.",
+        "speakText": "Die These erscheint durchaus plausibel, bedarf jedoch historischer Differenzierung."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-009",
-      "title": "Negasi Bertingkat, Litotes & Hedging Akademik (keineswegs, kaum, durchaus)",
+      "title": "Menyampaikan Kritik Halus & Sanggahan Kuat",
       "formula": "keineswegs / keinesfalls (sama sekali tidak) • kaum (hampir tidak) • nicht unproblematisch (litotes)",
       "formulaReading": "Diese Annahme ist keineswegs unumstritten (/ˈkaɪ̯nəsveːks ˈʊnʔʊmʃtʁɪtn̩/).",
       "explanation": "Mengekspresikan kritik ilmiah yang terukur, kehati-hatian epistemik (hedging), dan penyangkalan halus.",
@@ -3418,8 +3418,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ihre Idee ist komplett falsch.'; bentuk baku Jerman adalah 'Ihr Ansatz ist in dieser Form leider kaum umsetzbar.' — Hedging profesional ('in dieser Form', 'kaum umsetzbar') mengkritik gagasan secara objektif tanpa menyerang pribadi."
   },
   "de-c1-u9-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe C1: Seni, Sejarah & Humaniora Goethe",
-    "subtitle": "Kosakata esai budaya, sejarah Eropa, arsitektur, dan sastra pada soal bacaan Goethe C1. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Negasi Bertingkat, Litotes & Hedging Akademik (keineswegs, kaum, durchaus) sebelum latihan.",
+    "headline": "Kupas Resensi Seni & Sejarah Berimbang",
+    "subtitle": "Siapkan kata kerja dan kata sifat kritis untuk mengulas karya seni kontemporer, pementasan budaya, serta menilai warisan sejarah secara objektif.",
     "items": [
       {
         "symbol": "zeitgenössisch",
@@ -3459,7 +3459,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-009",
-      "title": "Negasi Bertingkat, Litotes & Hedging Akademik (keineswegs, kaum, durchaus)",
+      "title": "Menyampaikan Kritik Halus & Sanggahan Kuat",
       "formula": "keineswegs / keinesfalls (sama sekali tidak) • kaum (hampir tidak) • nicht unproblematisch (litotes)",
       "formulaReading": "Diese Annahme ist keineswegs unumstritten (/ˈkaɪ̯nəsveːks ˈʊnʔʊmʃtʁɪtn̩/).",
       "explanation": "Mengekspresikan kritik ilmiah yang terukur, kehati-hatian epistemik (hedging), dan penyangkalan halus.",
@@ -3479,8 +3479,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ihre Idee ist komplett falsch.'; bentuk baku Jerman adalah 'Ihr Ansatz ist in dieser Form leider kaum umsetzbar.' — Hedging profesional ('in dieser Form', 'kaum umsetzbar') mengkritik gagasan secara objektif tanpa menyerang pribadi."
   },
   "de-c1-u10-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Ekonomi Makro, Energi & Kebijakan",
-    "subtitle": "Kosakata tingkat C1 untuk wacana ekonomi Eropa, keberlanjutan industri, dan kebijakan publik. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Urutan Kalimat Lanjut: Tekamolo & Fokus Informasi (Thema–Rhema) sebelum latihan.",
+    "headline": "Wacana Ekonomi Makro, Inflasi & Energi",
+    "subtitle": "Kenali kosakata wacana ekonomi Eropa C1 seperti inflasi, siklus konjungtur, ekonomi sirkular, transformasi struktural, dan subsidi negara.",
     "items": [
       {
         "symbol": "die Konjunktur",
@@ -3520,7 +3520,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-010",
-      "title": "Urutan Kalimat Lanjut: Tekamolo & Fokus Informasi (Thema–Rhema)",
+      "title": "Mengatur Urutan Keterangan & Fokus Kalimat",
       "formula": "Mittelfeld standar: Temporal (Kapan) → Kausal (Mengapa) → Modal (Bagaimana) → Lokal (Di mana)",
       "formulaReading": "Ich fahre morgen (T) wegen einer Konferenz (K) mit dem ICE (M) nach Frankfurt (L).",
       "explanation": "Mengatur urutan keterangan di tengah kalimat (Mittelfeld) dan menaruh informasi baru (Rhema) di posisi fokus akhir.",
@@ -3540,48 +3540,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich fahre nach Berlin mit dem Zug morgen wegen der Arbeit.'; bentuk baku Jerman adalah 'Ich fahre morgen wegen der Arbeit mit dem Zug nach Berlin.' — Urutan alami Te-Ka-Mo-Lo menempatkan Temporal ('morgen') → Kausal ('wegen der Arbeit') → Modal ('mit dem Zug') → Lokal ('nach Berlin')."
   },
   "de-c1-u10-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Urutan Kalimat Lanjut: Tekamolo & Fokus Informasi (Thema–Rhema)",
-    "subtitle": "Kosakata tingkat C1 untuk wacana ekonomi Eropa, keberlanjutan industri, dan kebijakan publik. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Urutan Kalimat Lanjut: Tekamolo & Fokus Informasi (Thema–Rhema) sebelum latihan.",
+    "headline": "Atur Urutan Keterangan & Fokus Kalimat",
+    "subtitle": "Kuasai kaidah urutan keterangan Waktu–Sebab–Cara–Tempat di tengah kalimat, urutan dua objek kata ganti maupun benda, serta penempatan fokus informasi baru.",
     "items": [
       {
-        "symbol": "die Versorgungssicherheit",
-        "reading": "/diː fɛɐ̯ˈzɔʁɡʊŋsˌzɪçɐhaɪ̯t/",
-        "meaning": "Ketahanan pasokan energi/pangan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "die Versorgungssicherheit"
+        "symbol": "gestern wegen ... überraschend in Berlin",
+        "reading": "/ˈɡɛstɐn ˈveːɡn̩ yːbɐˈʁaʃn̩t ɪn bɛɐ̯ˈliːn/",
+        "meaning": "kemarin (Waktu) – karena (Sebab) – mengejutkan (Cara) – di Berlin (Tempat)",
+        "mnemonic": "Urutan netral keterangan di tengah kalimat Jerman mengikuti pola tetap: Waktu dulu, lalu Sebab, Cara, dan Tempat paling belakang.",
+        "speakText": "Die Regierung hat gestern wegen der Lage überraschend in Berlin ein Paket beschlossen."
       },
       {
-        "symbol": "der Binnenmarkt",
-        "reading": "/deːɐ̯ ˈbɪnənmaʁkt/",
-        "meaning": "Pasar tunggal domestik/Eropa",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kata Benda level C1 bernuansa pasar tunggal UE — sering dipakai dalam diskusi, laporan, atau ujian Goethe C1.",
-        "speakText": "der Binnenmarkt"
+        "symbol": "hat sie uns zugesagt",
+        "reading": "/hat ziː ʊns ˈtsuːɡəzaːkt/",
+        "meaning": "telah menjanjikannya kepada kami (dua kata ganti: Akkusativ dulu)",
+        "mnemonic": "Jika kedua objek berupa kata ganti orang/benda ('es/sie' + 'uns/ihnen'), objek langsung (Akkusativ) selalu berdiri sebelum penerima (Dativ).",
+        "speakText": "Das Ministerium hat sie uns rechtzeitig zugesagt."
       },
       {
-        "symbol": "die Klimaneutralität",
-        "reading": "/diː ˈkliːmanɔɪ̯tʁaliˌtɛːt/",
-        "meaning": "Netralitas karbon/iklim",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Gabungan 'eu/äu' dibaca 'oi'.",
-        "speakText": "die Klimaneutralität"
+        "symbol": "gewährt jungen Unternehmen Subventionen",
+        "reading": "/ɡəˈvɛːɐ̯t ˈjʊŋən ʊntɐˈneːmən zʊpvɛnˈtsi̯oːnən/",
+        "meaning": "memberi perusahaan muda subsidi (dua nomina: Dativ dulu)",
+        "mnemonic": "Jika kedua objek berupa kata benda, penerima (Dativ: 'jungen Unternehmen') berdiri lebih dulu daripada barangnya (Akkusativ).",
+        "speakText": "Der Staat gewährt jungen Unternehmen gezielte Subventionen."
       },
       {
-        "symbol": "der Gesetzgeber",
-        "reading": "/deːɐ̯ ɡəˈzɛtsɡeːbɐ/",
-        "meaning": "Legislator / pembuat undang-undang",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kata Benda level C1 bernuansa pembuat UU — sering dipakai dalam diskusi, laporan, atau ujian Goethe C1.",
-        "speakText": "der Gesetzgeber"
+        "symbol": "hat es den Journalisten erläutert",
+        "reading": "/hat ɛs deːn ʒʊʁnaˈlɪstn̩ ɛɐ̯ˈlɔɪ̯tɐt/",
+        "meaning": "menjelaskannya kepada para jurnalis (kata ganti sebelum kata benda)",
+        "mnemonic": "Apabila satu objek berupa kata ganti ('es/sie') dan satunya kata benda ('den Journalisten'), kata ganti selalu mendahului.",
+        "speakText": "Der Sprecher hat es den Journalisten ausführlich erläutert."
       },
       {
-        "symbol": "die Umsetzungspflicht",
-        "reading": "/diː ˈʊmzɛtsʊŋspflɪçt/",
-        "meaning": "Kewajiban implementasi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Umsetzungspflicht"
+        "symbol": "Gerade der Strukturwandel ...",
+        "reading": "/ɡəˈʁaːdə deːɐ̯ ˈʃtʁʊktuːɐ̯ˌvandl̩/",
+        "meaning": "Terutama transformasi struktural ... (sorotan topik di awal)",
+        "mnemonic": "Menaruh unsur kunci di posisi pertama menonjolkan topik (Thema), sementara informasi baru (Rhema) ditegaskan di akhir.",
+        "speakText": "Gerade der Strukturwandel erfordert langfristige politische Weitsicht."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-010",
-      "title": "Urutan Kalimat Lanjut: Tekamolo & Fokus Informasi (Thema–Rhema)",
+      "title": "Mengatur Urutan Keterangan & Fokus Kalimat",
       "formula": "Mittelfeld standar: Temporal (Kapan) → Kausal (Mengapa) → Modal (Bagaimana) → Lokal (Di mana)",
       "formulaReading": "Ich fahre morgen (T) wegen einer Konferenz (K) mit dem ICE (M) nach Frankfurt (L).",
       "explanation": "Mengatur urutan keterangan di tengah kalimat (Mittelfeld) dan menaruh informasi baru (Rhema) di posisi fokus akhir.",
@@ -3601,8 +3601,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich fahre nach Berlin mit dem Zug morgen wegen der Arbeit.'; bentuk baku Jerman adalah 'Ich fahre morgen wegen der Arbeit mit dem Zug nach Berlin.' — Urutan alami Te-Ka-Mo-Lo menempatkan Temporal ('morgen') → Kausal ('wegen der Arbeit') → Modal ('mit dem Zug') → Lokal ('nach Berlin')."
   },
   "de-c1-u10-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe C1: Ekonomi Makro, Energi & Kebijakan",
-    "subtitle": "Kosakata tingkat C1 untuk wacana ekonomi Eropa, keberlanjutan industri, dan kebijakan publik. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Urutan Kalimat Lanjut: Tekamolo & Fokus Informasi (Thema–Rhema) sebelum latihan.",
+    "headline": "Debat Kebijakan Ekonomi & Fokus Argumen",
+    "subtitle": "Latih kosakata kebijakan publik dan teknik menyorot inti argumen agar penyampaian pandanganmu dalam debat ekonomi C1 terdengar runtut dan meyakinkan.",
     "items": [
       {
         "symbol": "subventionieren",
@@ -3642,7 +3642,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-010",
-      "title": "Urutan Kalimat Lanjut: Tekamolo & Fokus Informasi (Thema–Rhema)",
+      "title": "Mengatur Urutan Keterangan & Fokus Kalimat",
       "formula": "Mittelfeld standar: Temporal (Kapan) → Kausal (Mengapa) → Modal (Bagaimana) → Lokal (Di mana)",
       "formulaReading": "Ich fahre morgen (T) wegen einer Konferenz (K) mit dem ICE (M) nach Frankfurt (L).",
       "explanation": "Mengatur urutan keterangan di tengah kalimat (Mittelfeld) dan menaruh informasi baru (Rhema) di posisi fokus akhir.",
