@@ -1,6 +1,6 @@
 import type { LessonIntroDeck } from './lessonIntroCards'
 
-export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> =  {
+export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
   "de-b2-u1-kosakata": {
     "headline": "Bahasa Media, Privasi & Sumber Data",
     "subtitle": "Kenali kosakata inti seputar digitalisasi, banjir informasi, kredibilitas media, dan perlindungan data pribadi di Jerman sebelum berlatih.",
@@ -4577,48 +4577,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> =  {
     "contrastiveTip": "Hindari 'Abgesehen von den Kosten, aber das Konzept überzeugt.'; bentuk baku Jerman adalah 'Abgesehen von den Kosten überzeugt das Konzept vollends.' — Setelah frasa partisip di awal kalimat, langsung lanjutkan dengan kata kerja Posisi 2 tanpa 'aber'."
   },
   "de-c2-u6-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Verba Prefiks Ganda & Nuansa Retoris",
-    "subtitle": "Verba berprefiks halus (durch-, über-, um-, unter-) dengan perbedaan makna konkret vs. kiasan. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Nuansa Modalpartikeln & Abtönungspartikeln Lanjutan (immerhin, ohnehin, schließlich, wohl kaum) sebelum latihan.",
+    "headline": "Verba Prefiks Ganda & Makna Kiasan",
+    "subtitle": "Kuasai pasangan verba berprefiks ganda (umgehen, unterstellen, übergehen, durchbrechen) beserta perbedaan makna konkret dan kiasannya.",
     "items": [
       {
-        "symbol": "umgehen (untrennbar)",
+        "symbol": "umgehen (menghindari)",
         "reading": "/ʊmˈɡeːən/",
-        "meaning": "Menghindari (aturan/hambatan)",
-        "mnemonic": "Kata Kerja level C2 bernuansa hat umgangen — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
-        "speakText": "umgehen (untrennbar)"
+        "meaning": "Menghindari atau mengakali aturan",
+        "mnemonic": "Tekanan pada akar '-geh-': tak terpisah ('er umgeht', 'umgangen', 'zu umgehen').",
+        "speakText": "eine Vorschrift geschickt umgehen"
       },
       {
-        "symbol": "umgehen mit (trennbar)",
+        "symbol": "umgehen mit (menangani)",
         "reading": "/ˈʊmɡeːən mɪt/",
-        "meaning": "Menangani / berinteraksi dengan",
-        "mnemonic": "Kata Kerja level C2 bernuansa ist umgegangen — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
-        "speakText": "umgehen mit (trennbar)"
+        "meaning": "Menangani atau berinteraksi dengan",
+        "mnemonic": "Tekanan pada prefiks 'um-': terpisah ('er geht damit um', 'umgegangen', 'umzugehen').",
+        "speakText": "mit berechtigter Kritik konstruktiv umgehen"
       },
       {
-        "symbol": "unterstellen (untrennbar)",
+        "symbol": "unterstellen (menuduh)",
         "reading": "/ʊntɐˈʃtɛlən/",
-        "meaning": "Menuduhkan niat / mengasumsikan",
-        "mnemonic": "Kata Kerja level C2 bernuansa menuduh/asumsi — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
-        "speakText": "unterstellen (untrennbar)"
+        "meaning": "Menuduhkan niat atau asumsi buruk",
+        "mnemonic": "Tak terpisah bila bermakna kiasan ('hat unterstellt'); bila terpisah ('untergestellt') = menaruh di bawah atap.",
+        "speakText": "jemandem unlautere Motive unterstellen"
       },
       {
-        "symbol": "übergehen (untrennbar)",
+        "symbol": "übergehen (mengabaikan)",
         "reading": "/yːbɐˈɡeːən/",
-        "meaning": "Mengabaikan / melewatkan (poin/orang)",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Ungkapan/kolokasi autentik level C2 untuk memperkaya argumen tulisan maupun presentasi Goethe C2.",
-        "speakText": "übergehen (untrennbar)"
+        "meaning": "Mengabaikan atau melewatkan poin/orang",
+        "mnemonic": "Tak terpisah tanpa '-ge-' ('übergangen'); bila terpisah + 'zu' ('ging über zu') = beralih topik.",
+        "speakText": "einen zentralen Einwand schlicht übergehen"
       },
       {
-        "symbol": "durchbrechen (untrennbar)",
-        "reading": "/dʊʁçˈbʁɛçn̩/",
-        "meaning": "Memutus / menembus (siklus/batas)",
-        "mnemonic": "Kata Kerja level C2 bernuansa menembus pola — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
-        "speakText": "durchbrechen (untrennbar)"
+        "symbol": "durchbrechen (memutus)",
+        "reading": "/dʊʁçˈbʁɛçən/",
+        "meaning": "Memutus siklus atau menembus batas",
+        "mnemonic": "Tak terpisah pada makna abstrak ('hat durchbrochen'), mis. 'den Kreislauf durchbrechen'.",
+        "speakText": "den Kreislauf sozialer Benachteiligung durchbrechen"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-006",
-      "title": "Nuansa Modalpartikeln & Abtönungspartikeln Lanjutan (immerhin, ohnehin, schließlich, wohl kaum)",
+      "title": "Kendalikan Nada lewat Partikel Nuansa",
       "formula": "immerhin (setidaknya) • ohnehin (memang sudah) • schließlich (bagaimanapun juga) • wohl kaum (hampir mustahil)",
       "formulaReading": "Das Verfahren ist ohnehin überholt (/ˈoːnəhɪn yːbɐˈhoːlt/).",
       "explanation": "Mengendalikan nada argumentasi, presisi pragmatik, dan asumsi bersama lewat partikel nuansa tingkat C2.",
@@ -4638,48 +4638,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> =  {
     "contrastiveTip": "Hindari 'Das ist sowieso immerhin besser (tumpang tindih partikel).'; bentuk baku Jerman adalah 'Immerhin ist dieser Ansatz deutlich transparenter als der bisherige.' — Pilih satu partikel nuansa yang tepat sasaran sesuai niat pragmatik ('immerhin' = setidaknya ada kemajuan)."
   },
   "de-c2-u6-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Nuansa Modalpartikeln & Abtönungspartikeln Lanjutan (immerhin, ohnehin, schließlich)",
-    "subtitle": "Verba berprefiks halus (durch-, über-, um-, unter-) dengan perbedaan makna konkret vs. kiasan. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Nuansa Modalpartikeln & Abtönungspartikeln Lanjutan (immerhin, ohnehin, schließlich, wohl kaum) sebelum latihan.",
+    "headline": "Kendalikan Nada lewat Partikel Nuansa",
+    "subtitle": "Kendalikan nada pengakuan, penolakan retoris, dan pengingat argumen dengan partikel nuansa C2 ('immerhin', 'ohnehin', 'schließlich', 'etwa', 'eben').",
     "items": [
       {
-        "symbol": "durchschauen (untrennbar)",
-        "reading": "/dʊʁçˈʃaʊ̯ən/",
-        "meaning": "Membaca niat tersembunyi",
-        "mnemonic": "Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut. Kata Kerja level C2 bernuansa menembus trik — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
-        "speakText": "durchschauen (untrennbar)"
+        "symbol": "immerhin eine tragfähige Grundlage",
+        "reading": "/ˈɪmɐhɪn ˈaɪ̯nə ˈtʁaːkfɛːɪɡə ˈɡʁʊntlaːɡə/",
+        "meaning": "'immerhin' memberi pengakuan positif terbatas ('setidaknya')",
+        "mnemonic": "Kerap berpasangan dengan 'zwar ..., immerhin aber ...' untuk mengakui capaian di tengah kritik.",
+        "speakText": "Der Entwurf ist noch nicht perfekt, bietet aber immerhin eine tragfähige Grundlage."
       },
       {
-        "symbol": "überzeugen (untrennbar)",
-        "reading": "/yːbɐˈtsɔɪ̯ɡn̩/",
-        "meaning": "Meyakinkan sepenuhnya",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Ungkapan/kolokasi autentik level C2 untuk memperkaya argumen tulisan maupun presentasi Goethe C2.",
-        "speakText": "überzeugen (untrennbar)"
+        "symbol": "die Server ohnehin austauschen",
+        "reading": "/ˈoːnəhɪn ˈaʊ̯sˌtaʊ̯ʃn̩/",
+        "meaning": "'ohnehin' = padanan formal 'sowieso' ('toh memang sudah')",
+        "mnemonic": "Berdiri di Mittelfeld sebelum keterangan waktu atau negasi ('ohnehin nicht mehr').",
+        "speakText": "Wir müssen die Server ohnehin nächstes Jahr austauschen."
       },
       {
-        "symbol": "widerspiegeln (trennbar)",
-        "reading": "/ˈviːdɐʃpiːɡl̩n/",
-        "meaning": "Mencerminkan kondisi",
-        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Kata Kerja level C2 bernuansa memantulkan — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
-        "speakText": "widerspiegeln (trennbar)"
+        "symbol": "es geht schließlich um Sicherheit",
+        "reading": "/ɛs ɡeːt ˈʃliːslɪç ʊm ˈzɪçɐhaɪ̯t/",
+        "meaning": "'schließlich' mengingatkan lawan bicara pada alasan pokok",
+        "mnemonic": "Sebagai partikel modal, maknanya bukan 'akhirnya', melainkan 'lagipula / bagaimanapun juga'.",
+        "speakText": "Wir können dieses Risiko nicht ignorieren; es geht hier schließlich um Sicherheit."
       },
       {
-        "symbol": "aufrechterhalten",
-        "reading": "/ˈaʊ̯fʁɛçtʔɛɐ̯ˌhaltn̩/",
-        "meaning": "Mempertahankan (klaim/layanan)",
-        "mnemonic": "Kosakata kunci level C2 yang sering muncul di bacaan resmi, dunia kerja, dan ujian Goethe C2.",
-        "speakText": "aufrechterhalten"
+        "symbol": "Wollen Sie etwa behaupten...?",
+        "reading": "/ˈvɔln̩ ziː ˈɛtva bəˈhaʊ̯ptn̩/",
+        "meaning": "'etwa' menandai pertanyaan retoris penuh ketidaksetujuan",
+        "mnemonic": "Hanya muncul di pertanyaan tertutup ya/tidak untuk menyiratkan jawaban yang diharapkan adalah 'tidak'.",
+        "speakText": "Wollen Sie etwa behaupten, diese Studie sei ohne Rechtsgrundlage entstanden?"
       },
       {
-        "symbol": "vorwegnehmen",
-        "reading": "/foːɐ̯ˈvɛkneːmən/",
-        "meaning": "Mengantisipasi / menyebut lebih dulu",
-        "mnemonic": "Kata Kerja level C2 bernuansa mendahului — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
-        "speakText": "vorwegnehmen"
+        "symbol": "lässt sich eben nicht auflösen",
+        "reading": "/ˈeːbn̩ nɪçt ˈaʊ̯fløːzn̩/",
+        "meaning": "'eben' menyatakan penerimaan realistis di ragam formal",
+        "mnemonic": "Lebih sopan dan bernada tulis daripada partikel percakapan 'halt' pada situasi diskusi resmi.",
+        "speakText": "Manche Zielkonflikte lassen sich eben nicht vollständig auflösen."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-006",
-      "title": "Nuansa Modalpartikeln & Abtönungspartikeln Lanjutan (immerhin, ohnehin, schließlich, wohl kaum)",
+      "title": "Kendalikan Nada lewat Partikel Nuansa",
       "formula": "immerhin (setidaknya) • ohnehin (memang sudah) • schließlich (bagaimanapun juga) • wohl kaum (hampir mustahil)",
       "formulaReading": "Das Verfahren ist ohnehin überholt (/ˈoːnəhɪn yːbɐˈhoːlt/).",
       "explanation": "Mengendalikan nada argumentasi, presisi pragmatik, dan asumsi bersama lewat partikel nuansa tingkat C2.",
@@ -4699,48 +4699,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> =  {
     "contrastiveTip": "Hindari 'Das ist sowieso immerhin besser (tumpang tindih partikel).'; bentuk baku Jerman adalah 'Immerhin ist dieser Ansatz deutlich transparenter als der bisherige.' — Pilih satu partikel nuansa yang tepat sasaran sesuai niat pragmatik ('immerhin' = setidaknya ada kemajuan)."
   },
   "de-c2-u6-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe C2: Verba Prefiks Ganda & Nuansa Retoris",
-    "subtitle": "Verba berprefiks halus (durch-, über-, um-, unter-) dengan perbedaan makna konkret vs. kiasan. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Nuansa Modalpartikeln & Abtönungspartikeln Lanjutan (immerhin, ohnehin, schließlich, wohl kaum) sebelum latihan.",
+    "headline": "Tangkap Partikel Nuansa dalam Debat C2",
+    "subtitle": "Siapkan verba analitis berpreposisi untuk memilah penyebab, mengesampingkan faktor sekunder, dan menyoroti pola inti dalam debat C2.",
     "items": [
       {
         "symbol": "herauskristallisieren",
         "reading": "/hɛˈʁaʊ̯skʁɪstaliˌziːʁən/",
         "meaning": "Muncul jelas sebagai pola utama",
-        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Kata Kerja level C2 bernuansa mengkristal — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'sich herauskristallisieren' — gagasan atau pola utama perlahan muncul makin jelas dari diskusi/data.",
         "speakText": "herauskristallisieren"
       },
       {
         "symbol": "zurückführen auf",
         "reading": "/tsuˈʁʏkfyːʁən aʊ̯f/",
         "meaning": "Mengaitkan penyebabnya pada",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Kata Kerja level C2 bernuansa + Akk — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'zurückführen auf (+ Akkusativ)' — menelusuri suatu gejala kembali ke penyebab utamanya.",
         "speakText": "zurückführen auf"
       },
       {
         "symbol": "hinwegsehen über",
         "reading": "/hɪnˈvɛkzeːən ˈyːbɐ/",
         "meaning": "Mengabaikan / memaklumi kekurangan",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Kata Kerja level C2 bernuansa + Akk — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'hinwegsehen über (+ Akkusativ)' — dengan sadar memaklumi atau mengabaikan kekurangan kecil.",
         "speakText": "hinwegsehen über"
       },
       {
         "symbol": "absehen von",
         "reading": "/ˈapzeːən fɔn/",
         "meaning": "Mengurungkan niat / mengecualikan",
-        "mnemonic": "Kata Kerja level C2 bernuansa + Dat — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'absehen von (+ Dativ)' — mengecualikan sesuatu atau mengurungkan langkah tertentu ('abgesehen von...').",
         "speakText": "absehen von"
       },
       {
         "symbol": "entgegenstehen",
         "reading": "/ɛntˈɡeːɡn̩ʃteːən/",
         "meaning": "Bertentangan / menghalangi",
-        "mnemonic": "Kata Kerja level C2 bernuansa + Dat — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'entgegenstehen (+ Dativ)' — menghalangi atau bertentangan langsung dengan rencana ('Dem Vorhaben steht ... entgegen').",
         "speakText": "entgegenstehen"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-006",
-      "title": "Nuansa Modalpartikeln & Abtönungspartikeln Lanjutan (immerhin, ohnehin, schließlich, wohl kaum)",
+      "title": "Kendalikan Nada lewat Partikel Nuansa",
       "formula": "immerhin (setidaknya) • ohnehin (memang sudah) • schließlich (bagaimanapun juga) • wohl kaum (hampir mustahil)",
       "formulaReading": "Das Verfahren ist ohnehin überholt (/ˈoːnəhɪn yːbɐˈhoːlt/).",
       "explanation": "Mengendalikan nada argumentasi, presisi pragmatik, dan asumsi bersama lewat partikel nuansa tingkat C2.",
@@ -4760,48 +4760,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> =  {
     "contrastiveTip": "Hindari 'Das ist sowieso immerhin besser (tumpang tindih partikel).'; bentuk baku Jerman adalah 'Immerhin ist dieser Ansatz deutlich transparenter als der bisherige.' — Pilih satu partikel nuansa yang tepat sasaran sesuai niat pragmatik ('immerhin' = setidaknya ada kemajuan)."
   },
   "de-c2-u7-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Kolokasi Presisi Tinggi & Editorial",
-    "subtitle": "Pasangan kata berwibawa untuk pidato utama, publikasi akademik, dan tulisan editorial C2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Verba Berprefiks Tak Terpisah vs. Terpisah Bermakna Ganda (übersetzen, umgehen, durchbrechen) sebelum latihan.",
+    "headline": "Kolokasi Presisi Tajuk Rencana & Pidato",
+    "subtitle": "Pahami kolokasi formal tajuk rencana dan pidato resmi seperti 'zum Ausdruck bringen', 'außer Zweifel stehen', dan 'Abhilfe schaffen'.",
     "items": [
       {
         "symbol": "zum Ausdruck bringen",
         "reading": "/tsʊm ˈaʊ̯sdʁʊk ˈbʁɪŋən/",
         "meaning": "Mengungkapkan secara tegas",
-        "mnemonic": "Huruf 'z' diucapkan tajam 'ts'. Ungkapan level C2 bernuansa mengekspresikan — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'etwas zum Ausdruck bringen' — ungkapan resmi pidato dan tajuk rencana untuk 'mengungkapkan tegas'.",
         "speakText": "zum Ausdruck bringen"
       },
       {
         "symbol": "Folge leisten",
         "reading": "/ˈfɔlɡə ˈlaɪ̯stn̩/",
         "meaning": "Mematuhi (perintah/undangan)",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Ungkapan level C2 bernuansa + Dat — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'einer Sache (Dativ) Folge leisten' — Perfekt selalu dengan 'haben' ('Wir haben der Einladung Folge geleistet').",
         "speakText": "Folge leisten"
       },
       {
         "symbol": "außer Zweifel stehen",
         "reading": "/ˈaʊ̯sɐ ˈtsvaɪ̯fl̩ ˈʃteːən/",
         "meaning": "Tidak diragukan lagi",
-        "mnemonic": "Huruf 'ß' selalu dibaca 's' tajam (bukan 'b'). Ungkapan level C2 bernuansa pasti — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'außer Zweifel stehen' — selalu memakai verba 'stehen' untuk menyatakan hal yang mutlak pasti.",
         "speakText": "außer Zweifel stehen"
       },
       {
         "symbol": "in Mitleidenschaft ziehen",
         "reading": "/ɪn ˈmɪtlaɪ̯dn̩ʃaft ˈtsiːən/",
         "meaning": "Ikut terdampak rugi / rusak",
-        "mnemonic": "Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut. Ungkapan/kolokasi autentik level C2 untuk memperkaya argumen tulisan maupun presentasi Goethe C2.",
+        "mnemonic": "'etwas in Mitleidenschaft ziehen' — membuat sektor atau pihak lain ikut menderita kerugian/kerusakan.",
         "speakText": "in Mitleidenschaft ziehen"
       },
       {
         "symbol": "Abhilfe schaffen",
         "reading": "/ˈaphɪlfə ˈʃafn̩/",
         "meaning": "Memberikan solusi perbaikan",
-        "mnemonic": "Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut. Ungkapan level C2 bernuansa mengatasi — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'Abhilfe schaffen' — menghadirkan langkah perbaikan konkret ('bei Problemen nachhaltig Abhilfe schaffen').",
         "speakText": "Abhilfe schaffen"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-007",
-      "title": "Verba Berprefiks Tak Terpisah vs. Terpisah Bermakna Ganda (übersetzen, umgehen, durchbrechen)",
+      "title": "Bedakan Verba Prefiks Terpisah & Melekat",
       "formula": "Trennbar (tekanan di prefiks → makna konkret) vs. Untrennbar (tekanan di akar → makna kiasan/abstrak)",
       "formulaReading": "Úmgehen (memutar / berinteraksi) vs. umgéhen (menghindari aturan/masalah)",
       "explanation": "Membedakan pasangan verba kembar (durch-, über-, um-, unter-, wieder-) yang berubah makna dan bentuk Perfekt-nya berdasarkan tekanan suku kata.",
@@ -4821,48 +4821,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> =  {
     "contrastiveTip": "Hindari 'Er hat die Vorschrift umgegangen.'; bentuk baku Jerman adalah 'Er hat die Vorschrift umgangen.' — 'umgehen' bermakna 'menghindari aturan' adalah untrennbar (tekanan di '-gehen'), sehingga Partizip II-nya tanpa '-ge-': 'umgangen'."
   },
   "de-c2-u7-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Verba Berprefiks Terpisah vs. Tak Terpisah Bermakna Ganda (übersetzen, umgehen)",
-    "subtitle": "Pasangan kata berwibawa untuk pidato utama, publikasi akademik, dan tulisan editorial C2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Verba Berprefiks Tak Terpisah vs. Terpisah Bermakna Ganda (übersetzen, umgehen, durchbrechen) sebelum latihan.",
+    "headline": "Bedakan Verba Prefiks Terpisah & Melekat",
+    "subtitle": "Bedakan pasangan verba kembar yang berubah pemisahan, tekanan suku kata, serta Partizip II-nya antara arti harfiah dan arti kiasan.",
     "items": [
       {
-        "symbol": "einen Riegel vorschieben",
-        "reading": "/ˈaɪ̯nən ˈʁiːɡl̩ ˈfoːɐ̯ʃiːbn̩/",
-        "meaning": "Mencegah berlanjutnya pelanggaran",
-        "mnemonic": "Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut. Ungkapan/kolokasi autentik level C2 untuk memperkaya argumen tulisan maupun presentasi Goethe C2.",
-        "speakText": "einen Riegel vorschieben"
+        "symbol": "ins Deutsche übersetzt (tak terpisah)",
+        "reading": "/yːbɐˈzɛtst/",
+        "meaning": "Tekanan di akar verb ('-setzt') = menerjemahkan (tanpa '-ge-')",
+        "mnemonic": "Makna abstrak/kiasan tidak memakai '-ge-' pada Partizip II ('hat ins Deutsche übersetzt').",
+        "speakText": "Sie hat den gesamten Vertrag präzise ins Deutsche übersetzt."
       },
       {
-        "symbol": "den Vorzug geben",
-        "reading": "/deːn ˈfoːɐ̯tsuːk ˈɡeːbn̩/",
-        "meaning": "Lebih mengutamakan / memilih",
-        "mnemonic": "Ungkapan level C2 bernuansa + Dat — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
-        "speakText": "den Vorzug geben"
+        "symbol": "ans Ufer übergesetzt (terpisah)",
+        "reading": "/ˈyːbɐɡəˌzɛtst/",
+        "meaning": "Tekanan di prefiks ('über-') = menyeberangkan (memakai '-ge-')",
+        "mnemonic": "Makna spasial konkret selalu terpisah dan menyisipkan '-ge-' serta '-zu-' ('überzusetzen').",
+        "speakText": "Die Fähre hat die Reisenden sicher ans andere Ufer übergesetzt."
       },
       {
-        "symbol": "in Aussicht stellen",
-        "reading": "/ɪn ˈaʊ̯szɪçt ˈʃtɛlən/",
-        "meaning": "Menjanjikan prospek di masa depan",
-        "mnemonic": "Ungkapan/kolokasi autentik level C2 untuk memperkaya argumen tulisan maupun presentasi Goethe C2.",
-        "speakText": "in Aussicht stellen"
+        "symbol": "den Stau geschickt umfahren",
+        "reading": "/deːn ʃtaʊ̯ ʊmˈfaːʁən/",
+        "meaning": "Tak terpisah = mengitari macet; terpisah ('umgefahren') = menabrak!",
+        "mnemonic": "Kesalahan tekanan pada 'umfahren' mengubah arti total antara 'menghindari' dan 'menabrak roboh'.",
+        "speakText": "Zum Glück hat der Fahrer den Stau geschickt umfahren."
       },
       {
-        "symbol": "Befürchtungen zerstreuen",
-        "reading": "/bəˈfʏʁçtʊŋən tsɛɐ̯ˈʃtʁɔɪ̯ən/",
-        "meaning": "Meredakan kekhawatiran",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Ungkapan/kolokasi autentik level C2 untuk memperkaya argumen tulisan maupun presentasi Goethe C2.",
-        "speakText": "Befürchtungen zerstreuen"
+        "symbol": "seine Warnung wiederholt (tak terpisah)",
+        "reading": "/viːdɐˈhoːlt/",
+        "meaning": "'mengulang' (tak terpisah) vs. 'wiedergeholt' (mengambil kembali)",
+        "mnemonic": "Dalam pidato dan berita C2, 'wiederholen' bermakna 'mengulang' selalu menyatu ('wiederholte').",
+        "speakText": "Der Sprecher wiederholte seine Warnung vor der Presse zweimal."
       },
       {
-        "symbol": "einen Impuls geben",
-        "reading": "/ˈaɪ̯nən ɪmˈpʊls ˈɡeːbn̩/",
-        "meaning": "Memberikan dorongan awal penting",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Ungkapan level C2 bernuansa memicu — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
-        "speakText": "einen Impuls geben"
+        "symbol": "zum Kernthema übergehen (terpisah)",
+        "reading": "/ˈyːbɐˌɡeːən/",
+        "meaning": "'beralih ke topik baru' (+ zu) vs. 'mengabaikan' (tak terpisah)",
+        "mnemonic": "'ging zum Kernthema über' = beralih topik; 'überging die Frage' = sengaja melewatkan pertanyaan.",
+        "speakText": "Der Redner ging nach einer kurzen Einleitung zum eigentlichen Kernthema über."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-007",
-      "title": "Verba Berprefiks Tak Terpisah vs. Terpisah Bermakna Ganda (übersetzen, umgehen, durchbrechen)",
+      "title": "Bedakan Verba Prefiks Terpisah & Melekat",
       "formula": "Trennbar (tekanan di prefiks → makna konkret) vs. Untrennbar (tekanan di akar → makna kiasan/abstrak)",
       "formulaReading": "Úmgehen (memutar / berinteraksi) vs. umgéhen (menghindari aturan/masalah)",
       "explanation": "Membedakan pasangan verba kembar (durch-, über-, um-, unter-, wieder-) yang berubah makna dan bentuk Perfekt-nya berdasarkan tekanan suku kata.",
@@ -4882,48 +4882,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> =  {
     "contrastiveTip": "Hindari 'Er hat die Vorschrift umgegangen.'; bentuk baku Jerman adalah 'Er hat die Vorschrift umgangen.' — 'umgehen' bermakna 'menghindari aturan' adalah untrennbar (tekanan di '-gehen'), sehingga Partizip II-nya tanpa '-ge-': 'umgangen'."
   },
   "de-c2-u7-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe C2: Kolokasi Presisi Tinggi & Editorial",
-    "subtitle": "Pasangan kata berwibawa untuk pidato utama, publikasi akademik, dan tulisan editorial C2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Verba Berprefiks Tak Terpisah vs. Terpisah Bermakna Ganda (übersetzen, umgehen, durchbrechen) sebelum latihan.",
+    "headline": "Ulas Editorial & Makna Verba Kembar",
+    "subtitle": "Perkaya ungkapan editorial dan diplomasi untuk menyatakan keberlakuan aturan, menjaga kerahasiaan, dan menutup sengketa secara elegan.",
     "items": [
       {
         "symbol": "zu Buche schlagen",
         "reading": "/tsu ˈbuːxə ˈʃlaːɡn̩/",
         "meaning": "Berdampak besar pada biaya/hasil",
-        "mnemonic": "Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut. Ungkapan level C2 bernuansa berdampak biaya — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'zu Buche schlagen' — berdampak nyata pada angka biaya atau hasil akhir (biasanya bersama 'stark/erheblich').",
         "speakText": "zu Buche schlagen"
       },
       {
         "symbol": "in Kraft setzen",
         "reading": "/ɪn kʁaft ˈzɛtsn̩/",
         "meaning": "Memberlakukan secara resmi",
-        "mnemonic": "Ungkapan/kolokasi autentik level C2 untuk memperkaya argumen tulisan maupun presentasi Goethe C2.",
+        "mnemonic": "'in Kraft setzen' — memberlakukan undang-undang/aturan secara aktif (antonim: 'außer Kraft setzen').",
         "speakText": "in Kraft setzen"
       },
       {
         "symbol": "einen Schlussstrich ziehen",
         "reading": "/ˈaɪ̯nən ˈʃlʊsʃtʁɪç ˈtsiːən/",
         "meaning": "Menutup bab persoalan secara tuntas",
-        "mnemonic": "Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut. Ungkapan level C2 bernuansa mengakhiri — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'einen Schlussstrich ziehen (unter + Akk)' — menutup tuntas sengketa atau babak masa lalu.",
         "speakText": "einen Schlussstrich ziehen"
       },
       {
         "symbol": "Gehör finden",
         "reading": "/ɡəˈhøːɐ̯ ˈfɪndn̩/",
         "meaning": "Didengarkan dan diperhatikan",
-        "mnemonic": "Latih vokal 'ö': bibir bulat 'o', ucapkan 'e'. Ungkapan/kolokasi autentik level C2 untuk memperkaya argumen tulisan maupun presentasi Goethe C2.",
+        "mnemonic": "'Gehör finden (bei + Dat)' — suara atau kritik yang akhirnya benar-benar didengarkan dan diperhatikan.",
         "speakText": "Gehör finden"
       },
       {
         "symbol": "Stillschweigen bewahren",
         "reading": "/ˈʃtɪlʃvaɪ̯ɡn̩ bəˈvaːʁən/",
         "meaning": "Menjaga kerahasiaan / tetap diam",
-        "mnemonic": "Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut. Ungkapan level C2 bernuansa bungkam — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'Stillschweigen bewahren (über + Akk)' — menjaga kerahasiaan mutlak dalam negosiasi atau proses hukum.",
         "speakText": "Stillschweigen bewahren"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-007",
-      "title": "Verba Berprefiks Tak Terpisah vs. Terpisah Bermakna Ganda (übersetzen, umgehen, durchbrechen)",
+      "title": "Bedakan Verba Prefiks Terpisah & Melekat",
       "formula": "Trennbar (tekanan di prefiks → makna konkret) vs. Untrennbar (tekanan di akar → makna kiasan/abstrak)",
       "formulaReading": "Úmgehen (memutar / berinteraksi) vs. umgéhen (menghindari aturan/masalah)",
       "explanation": "Membedakan pasangan verba kembar (durch-, über-, um-, unter-, wieder-) yang berubah makna dan bentuk Perfekt-nya berdasarkan tekanan suku kata.",
@@ -4943,48 +4943,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> =  {
     "contrastiveTip": "Hindari 'Er hat die Vorschrift umgegangen.'; bentuk baku Jerman adalah 'Er hat die Vorschrift umgangen.' — 'umgehen' bermakna 'menghindari aturan' adalah untrennbar (tekanan di '-gehen'), sehingga Partizip II-nya tanpa '-ge-': 'umgangen'."
   },
   "de-c2-u8-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Retorika Akademik & Epistemologi",
-    "subtitle": "Kosakata puncak Goethe C2 (GDS) untuk membedah struktur argumen, kritik literatur, dan teori. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Klausa Korrelatif & Pembatas Ruang Lingkup (inwiefern, inwieweit, ungeachtet dessen) sebelum latihan.",
+    "headline": "Epistemologi, Premis & Ketajaman Logika",
+    "subtitle": "Kuasai istilah filsafat ilmu dan penulisan akademik tingkat GDS mengenai epistemologi, premis, sesat pikir, kelogisan, dan konsistensi alur argumen.",
     "items": [
       {
         "symbol": "die Erkenntnistheorie",
         "reading": "/diː ɛɐ̯ˈkɛntnɪsteoˌʁiː/",
         "meaning": "Epistemologi / teori pengetahuan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "'die Erkenntnistheorie' — cabang filsafat tentang sumber, struktur, dan batas keabsahan pengetahuan.",
         "speakText": "die Erkenntnistheorie"
       },
       {
         "symbol": "die Prämisse",
         "reading": "/diː pʁɛˈmɪsə/",
         "meaning": "Premis argumen",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'.",
+        "mnemonic": "'die Prämisse' — asumsi awal pembangun argumen ('auf einer ungeprüften Prämisse beruhen').",
         "speakText": "die Prämisse"
       },
       {
         "symbol": "der Trugschluss",
         "reading": "/deːɐ̯ ˈtʁuːkʃlʊs/",
         "meaning": "Kesalahan logika (fallacy)",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut.",
+        "mnemonic": "'der Trugschluss' — maskulin ('ein falscher Analogieschluss ist ein häufiger Trugschluss').",
         "speakText": "der Trugschluss"
       },
       {
         "symbol": "die Plausibilität",
         "reading": "/diː plaʊ̯zibiliˈtɛːt/",
         "meaning": "Plausibilitas / kelogisan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'.",
+        "mnemonic": "'die Plausibilität' — kolokasi ilmiah: 'an Plausibilität gewinnen / verlieren'.",
         "speakText": "die Plausibilität"
       },
       {
         "symbol": "die Stringenz",
         "reading": "/diː ʃtʁɪŋˈɡɛnts/",
         "meaning": "Kekuatan & konsistensi alur logika",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "'die Stringenz' — ketajaman dan kekokohan logika tanpa lompatan nalar ('gedankliche Stringenz').",
         "speakText": "die Stringenz"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-008",
-      "title": "Klausa Korrelatif & Pembatas Ruang Lingkup (inwiefern, inwieweit, ungeachtet dessen)",
+      "title": "Batasi Klaim Riset & Eskalasi Argumen",
       "formula": "inwiefern / inwieweit (sejauh mana) • ungeachtet dessen, dass • geschweige denn (apalagi)",
       "formulaReading": "Es bleibt zu klären, inwieweit die Befunde übertragbar sind.",
       "explanation": "Merumuskan pertanyaan riset, membatasi generalisasi klaim, dan membangun eskalasi argumen ('geschweige denn').",
@@ -5004,48 +5004,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> =  {
     "contrastiveTip": "Hindari 'Er spricht sehr gut Englisch, geschweige denn Deutsch.'; bentuk baku Jerman adalah 'Er spricht kaum Englisch, geschweige denn Deutsch.' — 'geschweige denn' (apalagi) hanya boleh mengikuti konteks negatif atau sangat terbatas ('nicht / kaum / selten')."
   },
   "de-c2-u8-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Klausa Korrelatif & Pembatas Ruang Lingkup (inwiefern, inwieweit, geschweige denn)",
-    "subtitle": "Kosakata puncak Goethe C2 (GDS) untuk membedah struktur argumen, kritik literatur, dan teori. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Klausa Korrelatif & Pembatas Ruang Lingkup (inwiefern, inwieweit, ungeachtet dessen) sebelum latihan.",
+    "headline": "Batasi Klaim Riset & Eskalasi Argumen",
+    "subtitle": "Rumuskan pertanyaan riset terukur ('inwieweit', 'inwiefern'), batasi generalisasi ('soweit'), dan bangun eskalasi argumen ('geschweige denn').",
     "items": [
       {
-        "symbol": "die Kontroverse",
-        "reading": "/diː kɔntʁoˈvɛʁzə/",
-        "meaning": "Kontroversi intelektual",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Kontroverse"
+        "symbol": "untersucht, inwieweit die Plattformen wirken",
+        "reading": "/ɪnˈviːvaɪ̯t/",
+        "meaning": "'inwieweit' = sampai batas sejauh mana (mengukur jangkauan)",
+        "mnemonic": "Menuntut susunan anak kalimat (verba di akhir) sebagai pertanyaan tak langsung dalam riset.",
+        "speakText": "Die Studie untersucht, inwieweit digitale Lernplattformen die Chancengleichheit verbessern."
       },
       {
-        "symbol": "die Auslegung",
-        "reading": "/diː ˈaʊ̯sleːɡʊŋ/",
-        "meaning": "Penafsiran (teks/hukum)",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Auslegung"
+        "symbol": "nicht einmal grob, geschweige denn verlässlich",
+        "reading": "/ɡəˈʃvaɪ̯ɡə dɛn/",
+        "meaning": "'apalagi' setelah negasi 'nicht einmal / kaum'",
+        "mnemonic": "Hanya boleh mengikuti klausa bernada negatif atau sangat minim; klausa setelahnya sejajar struktur.",
+        "speakText": "Die Daten reichen nicht einmal für eine Schätzung aus, geschweige denn für eine Prognose."
       },
       {
-        "symbol": "die Abstraktion",
-        "reading": "/diː apstʁakˈtsi̯oːn/",
-        "meaning": "Abstraksi teoretis",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Abstraktion"
+        "symbol": "klären, inwiefern das übertragbar ist",
+        "reading": "/ɪnˈviːfɛʁn/",
+        "meaning": "'inwiefern' = dari segi / aspek apa sesuatu berlaku",
+        "mnemonic": "Sedikit lebih menekankan aspek kualitatif dibandingkan 'inwieweit' yang menekankan kadar kuantitatif.",
+        "speakText": "Es bleibt zu klären, inwiefern diese Prämisse auf andere Kontexte übertragbar ist."
       },
       {
-        "symbol": "der Diskurs",
-        "reading": "/deːɐ̯ dɪsˈkʊʁs/",
-        "meaning": "Wacana akademik/publik",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kata Benda level C2 bernuansa wacana ilmiah — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
-        "speakText": "der Diskurs"
+        "symbol": "Ungeachtet dessen, dass es klein war",
+        "reading": "/ˈʊnɡəˌaxtət ˈdɛsn̩ das/",
+        "meaning": "Konsesi ilmiah tinggi: 'terlepas dari kenyataan bahwa'",
+        "mnemonic": "Menekankan fakta tandingan tanpa meniadakan kebenaran klausa anak kalimat sesudah 'dass'.",
+        "speakText": "Ungeachtet dessen, dass die Stichprobe klein war, lieferte die Analyse klare Muster."
       },
       {
-        "symbol": "die Synthese",
-        "reading": "/diː zʏnˈteːzə/",
-        "meaning": "Sintesis",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Synthese"
+        "symbol": "Soweit sich rekonstruieren lässt",
+        "reading": "/zoˈvaɪ̯t zɪç ʁekɔnstʁuˈiːʁən lɛst/",
+        "meaning": "Pembatas epistemik: 'sejauh yang dapat diketahui/direkonstruksi'",
+        "mnemonic": "Rumus wajib penulisan akademik C2 agar peneliti tidak melampaui batas bukti datanya.",
+        "speakText": "Soweit sich aus den Quellen rekonstruieren lässt, war der Entwurf keine Endfassung."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-008",
-      "title": "Klausa Korrelatif & Pembatas Ruang Lingkup (inwiefern, inwieweit, ungeachtet dessen)",
+      "title": "Batasi Klaim Riset & Eskalasi Argumen",
       "formula": "inwiefern / inwieweit (sejauh mana) • ungeachtet dessen, dass • geschweige denn (apalagi)",
       "formulaReading": "Es bleibt zu klären, inwieweit die Befunde übertragbar sind.",
       "explanation": "Merumuskan pertanyaan riset, membatasi generalisasi klaim, dan membangun eskalasi argumen ('geschweige denn').",
@@ -5065,48 +5065,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> =  {
     "contrastiveTip": "Hindari 'Er spricht sehr gut Englisch, geschweige denn Deutsch.'; bentuk baku Jerman adalah 'Er spricht kaum Englisch, geschweige denn Deutsch.' — 'geschweige denn' (apalagi) hanya boleh mengikuti konteks negatif atau sangat terbatas ('nicht / kaum / selten')."
   },
   "de-c2-u8-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe C2: Retorika Akademik & Epistemologi",
-    "subtitle": "Kosakata puncak Goethe C2 (GDS) untuk membedah struktur argumen, kritik literatur, dan teori. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Klausa Korrelatif & Pembatas Ruang Lingkup (inwiefern, inwieweit, ungeachtet dessen) sebelum latihan.",
+    "headline": "Bedah Kelemahan Logika & Premis Riset",
+    "subtitle": "Siapkan verba dan adjektiva evaluasi ilmiah untuk membongkar premis lemah dan menguji kekokohan argumen dalam kolokium C2.",
     "items": [
       {
         "symbol": "postulieren",
         "reading": "/pɔstuˈliːʁən/",
         "meaning": "Mendalilkan / mengemukakan aksioma",
-        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Kosakata kunci level C2 yang sering muncul di bacaan resmi, dunia kerja, dan ujian Goethe C2.",
+        "mnemonic": "'postulieren' — mengajukan suatu dalil atau aksioma dasar yang masih perlu diuji pembuktiannya.",
         "speakText": "postulieren"
       },
       {
         "symbol": "falsifizieren",
         "reading": "/falzifiˈtsiːʁən/",
         "meaning": "Memfalsifikasi / menguji bantahan",
-        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Kata Kerja level C2 bernuansa Popper — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'falsifizieren' — menguji dan membuktikan kesalahan sebuah hipotesis lewat bukti tandingan (Popper).",
         "speakText": "falsifizieren"
       },
       {
         "symbol": "konstatieren",
         "reading": "/kɔnstaˈtiːʁən/",
         "meaning": "Menyatakan sebagai fakta temuan",
-        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Kata Kerja level C2 bernuansa menyatakan tegas — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'konstatieren' — menyatakan sesuatu sebagai temuan fakta yang teramati secara netral dan dingin.",
         "speakText": "konstatieren"
       },
       {
         "symbol": "schlüssig",
         "reading": "/ˈʃlʏsɪç/",
         "meaning": "Logis dan runtut tanpa celah",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Kata Sifat level C2 bernuansa koheren logis — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'schlüssig' — pasangan erat 'schlüssig und nachvollziehbar': alur penalaran rapat tanpa kontradiksi.",
         "speakText": "schlüssig"
       },
       {
         "symbol": "stichhaltig",
         "reading": "/ˈʃtɪçhaltɪç/",
         "meaning": "Kuat dan tahan uji kritik",
-        "mnemonic": "Kata Sifat level C2 bernuansa argumen kuat — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'stichhaltig' — argumen atau bukti yang kokoh dan tahan uji kritik ('keine stichhaltigen Gegenargumente').",
         "speakText": "stichhaltig"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-008",
-      "title": "Klausa Korrelatif & Pembatas Ruang Lingkup (inwiefern, inwieweit, ungeachtet dessen)",
+      "title": "Batasi Klaim Riset & Eskalasi Argumen",
       "formula": "inwiefern / inwieweit (sejauh mana) • ungeachtet dessen, dass • geschweige denn (apalagi)",
       "formulaReading": "Es bleibt zu klären, inwieweit die Befunde übertragbar sind.",
       "explanation": "Merumuskan pertanyaan riset, membatasi generalisasi klaim, dan membangun eskalasi argumen ('geschweige denn').",
@@ -5126,48 +5126,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> =  {
     "contrastiveTip": "Hindari 'Er spricht sehr gut Englisch, geschweige denn Deutsch.'; bentuk baku Jerman adalah 'Er spricht kaum Englisch, geschweige denn Deutsch.' — 'geschweige denn' (apalagi) hanya boleh mengikuti konteks negatif atau sangat terbatas ('nicht / kaum / selten')."
   },
   "de-c2-u9-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Adjektiva & Verba Presisi Goethe",
-    "subtitle": "Kata sifat dan kata kerja bernilai tinggi untuk soal nuansa makna tersulit pada Goethe C2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Rekcja Adjektiva & Nomina Tingkat Lanjut (sich bewusst sein + Gen, imstande sein + zu) sebelum latihan.",
+    "headline": "Adjektiva & Verba Evaluasi Tingkat C2",
+    "subtitle": "Kuasai kata sifat dan keterangan presisi tinggi ('unverzichtbar', 'unerlässlich', 'hinlänglich', 'maßgeblich', 'nachvollziehbar') untuk soal nuansa Goethe C2.",
     "items": [
       {
         "symbol": "unverzichtbar",
         "reading": "/ʊnfɛɐ̯ˈtsɪçtbaːɐ̯/",
         "meaning": "Mutlak tak dapat ditiadakan",
-        "mnemonic": "Kata Sifat level C2 bernuansa tak tergantikan — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'unverzichtbar (für + Akk)' — mutlak tidak boleh absen agar suatu sistem tetap berjalan.",
         "speakText": "unverzichtbar"
       },
       {
         "symbol": "unerlässlich",
         "reading": "/ʊnʔɛɐ̯ˈlɛslɪç/",
         "meaning": "Sangat esensial / wajib ada",
-        "mnemonic": "Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'. Kata Sifat level C2 bernuansa syarat wajib — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'unerlässlich (für + Akk)' — sangat esensial sebagai syarat mutlak ('unerlässliche Voraussetzung').",
         "speakText": "unerlässlich"
       },
       {
         "symbol": "hinlänglich",
         "reading": "/ˈhɪnlɛŋlɪç/",
         "meaning": "Sudah cukup memadai / dikenal luas",
-        "mnemonic": "Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'. Kata Sifat level C2 bernuansa cukup dikenal — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'hinlänglich' — paling sering muncul dalam pasangan tetap 'hinlänglich bekannt' atau 'hinlänglich dokumentiert'.",
         "speakText": "hinlänglich"
       },
       {
         "symbol": "maßgeblich",
         "reading": "/ˈmaːsɡeːplɪç/",
         "meaning": "Berperan paling menentukan",
-        "mnemonic": "Huruf 'ß' selalu dibaca 's' tajam (bukan 'b'). Kata Sifat level C2 bernuansa sangat menentukan — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'maßgeblich' — berkolokasi dengan 'beteiligt sein an (+ Dativ)' atau 'dazu beitragen' (berperan kunci).",
         "speakText": "maßgeblich"
       },
       {
         "symbol": "nachvollziehbar",
         "reading": "/ˈnaːxfɔltsiːbaːɐ̯/",
         "meaning": "Dapat diikuti dan dipahami logikanya",
-        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Kata Sifat level C2 bernuansa bisa dipahami — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'nachvollziehbar' — tolok ukur objektivitas diskusi C2: logika yang bisa dimengerti meski kita tak sependapat.",
         "speakText": "nachvollziehbar"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-009",
-      "title": "Rekcja Adjektiva & Nomina Tingkat Lanjut (sich bewusst sein + Gen, imstande sein + zu)",
+      "title": "Pasangkan Kasus Tepat setelah Kata Sifat",
       "formula": "sich [Gen] bewusst sein • [Gen] mächtig sein • [Dat] gewachsen sein • imstande sein + zu",
       "formulaReading": "Wir sind uns der Tragweite dieser Entscheidung voll bewusst.",
       "explanation": "Menggunakan adjektiva dan frasa predikatif yang menuntut kasus Genitiv atau Dativ secara presisi.",
@@ -5187,48 +5187,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> =  {
     "contrastiveTip": "Hindari 'Ich bin mir das Risiko bewusst.'; bentuk baku Jerman adalah 'Ich bin mir des Risikos bewusst.' — 'sich (Dat) + [Genitiv] + bewusst sein' menuntut kasus Genitiv ('des Risikos')."
   },
   "de-c2-u9-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Rekcja Adjektiva & Nomina Tingkat Lanjut (sich bewusst sein + Genitiv, imstande)",
-    "subtitle": "Kata sifat dan kata kerja bernilai tinggi untuk soal nuansa makna tersulit pada Goethe C2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Rekcja Adjektiva & Nomina Tingkat Lanjut (sich bewusst sein + Gen, imstande sein + zu) sebelum latihan.",
+    "headline": "Pasangkan Kasus Tepat setelah Kata Sifat",
+    "subtitle": "Pastikan pasangan kasus Genitiv, Dativ, atau infinitif yang tepat sesudah adjektiva dan frasa predikatif berregister tinggi.",
     "items": [
       {
-        "symbol": "fragwürdig",
-        "reading": "/ˈfʁaːkvʏʁdɪç/",
-        "meaning": "Patut dipertanyakan / meragukan",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Kata Sifat level C2 bernuansa patut diragukan — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
-        "speakText": "fragwürdig"
+        "symbol": "sich der Tragweite bewusst sein",
+        "reading": "/deːɐ̯ ˈtʁaːkvaɪ̯tə bəˈvʊst zaɪ̯n/",
+        "meaning": "'sich (Dat) + Genitiv + bewusst sein' = menyadari sepenuhnya",
+        "mnemonic": "Selalu pasang kata ganti refleksif Dativ ('sich / mir / uns') disertai objek Genitiv.",
+        "speakText": "Der Vorstand ist sich der Tragweite dieser Entscheidung voll bewusst."
       },
       {
-        "symbol": "einschneidend",
-        "reading": "/ˈaɪ̯nʃnaɪ̯dn̩t/",
-        "meaning": "Berdampak sangat tajam / drastis",
-        "mnemonic": "Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut. Kata Sifat level C2 bernuansa berdampak drastis — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
-        "speakText": "einschneidend"
+        "symbol": "vierer Sprachen fließend mächtig sein",
+        "reading": "/ˈfiːʁɐ ˈʃpʁaːxn̩ ˈmɛçtɪç zaɪ̯n/",
+        "meaning": "'Genitiv + mächtig sein' = menguasai dengan mahir",
+        "mnemonic": "Kata sifat 'mächtig' dan angka 'zwei/drei/vier' mengambil akhiran Genitiv '-er' tanpa artikel.",
+        "speakText": "Die Diplomatin ist vierer Sprachen fließend mächtig."
       },
       {
-        "symbol": "wegweisend",
-        "reading": "/ˈveːkvaɪ̯zn̩t/",
-        "meaning": "Menjadi penunjuk arah masa depan",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Kata Sifat level C2 bernuansa perintis — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
-        "speakText": "wegweisend"
+        "symbol": "eines Kurswechsels fähig sein",
+        "reading": "/ˈaɪ̯nəs ˈkʊʁsvɛksl̩s ˈfɛːɪç zaɪ̯n/",
+        "meaning": "'Genitiv + fähig sein' = mampu melakukan (gaya tulis C2)",
+        "mnemonic": "Lebih terpelajar dan ringkas dibanding pola sehari-hari 'zu einem Kurswechsel fähig sein'.",
+        "speakText": "Nur wenige Institutionen sind eines radikalen Kurswechsels fähig."
       },
       {
-        "symbol": "ausgeprägt",
-        "reading": "/ˈaʊ̯sɡəpʁɛːkt/",
-        "meaning": "Sangat menonjol / kuat terbentuk",
-        "mnemonic": "Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'. Kata Sifat level C2 bernuansa sangat kentara — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
-        "speakText": "ausgeprägt"
+        "symbol": "der Methode deutlich überlegen sein",
+        "reading": "/deːɐ̯ meˈtoːdə yːbɐˈleːɡn̩ zaɪ̯n/",
+        "meaning": "'Dativ + überlegen sein' = lebih unggul daripada ...",
+        "mnemonic": "Seperti 'gewachsen sein' dan 'ebenbürtig sein', kata perbandingan ini menuntut kasus Dativ.",
+        "speakText": "Das neue Verfahren ist der bisherigen Methode deutlich überlegen."
       },
       {
-        "symbol": "vermeintlich",
-        "reading": "/fɛɐ̯ˈmaɪ̯ntlɪç/",
-        "meaning": "Yang disangka (padahal belum tentu)",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Kata Sifat level C2 bernuansa diduga padahal salah — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
-        "speakText": "vermeintlich"
+        "symbol": "nicht imstande sein, zu prüfen",
+        "reading": "/nɪçt ɪmˈʃtandə zaɪ̯n/",
+        "meaning": "'imstande sein + zu Infinitiv' = sanggup melakukan sesuatu",
+        "mnemonic": "Pisahkan konstruksi infinitif panjang sesudah 'imstande' dengan koma ('nicht imstande, alles zu prüfen').",
+        "speakText": "Die Behörde war nicht imstande, sämtliche Anträge fristgerecht zu prüfen."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-009",
-      "title": "Rekcja Adjektiva & Nomina Tingkat Lanjut (sich bewusst sein + Gen, imstande sein + zu)",
+      "title": "Pasangkan Kasus Tepat setelah Kata Sifat",
       "formula": "sich [Gen] bewusst sein • [Gen] mächtig sein • [Dat] gewachsen sein • imstande sein + zu",
       "formulaReading": "Wir sind uns der Tragweite dieser Entscheidung voll bewusst.",
       "explanation": "Menggunakan adjektiva dan frasa predikatif yang menuntut kasus Genitiv atau Dativ secara presisi.",
@@ -5248,48 +5248,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> =  {
     "contrastiveTip": "Hindari 'Ich bin mir das Risiko bewusst.'; bentuk baku Jerman adalah 'Ich bin mir des Risikos bewusst.' — 'sich (Dat) + [Genitiv] + bewusst sein' menuntut kasus Genitiv ('des Risikos')."
   },
   "de-c2-u9-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe C2: Adjektiva & Verba Presisi Goethe",
-    "subtitle": "Kata sifat dan kata kerja bernilai tinggi untuk soal nuansa makna tersulit pada Goethe C2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Rekcja Adjektiva & Nomina Tingkat Lanjut (sich bewusst sein + Gen, imstande sein + zu) sebelum latihan.",
+    "headline": "Uji Nuansa Adjektiva dalam Wacana C2",
+    "subtitle": "Latih kata kerja analitis tingkat C2 untuk menggambarkan keterkaitan fenomena, indikasi tren, dan kekurangan dasar pembuktian.",
     "items": [
       {
         "symbol": "einhergehen mit",
         "reading": "/aɪ̯nˈheːɐ̯ɡeːən mɪt/",
         "meaning": "Berjalan beriringan dengan",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Kata Kerja level C2 bernuansa + Dat — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'einhergehen mit (+ Dativ)' — suatu fenomena berjalan beriringan atau membawa dampak ikutan tertentu.",
         "speakText": "einhergehen mit"
       },
       {
         "symbol": "sich abzeichnen",
         "reading": "/zɪç ˈaptsaɪ̯çnən/",
         "meaning": "Mulai terlihat tandanya",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Kata Kerja level C2 bernuansa mulai tampak — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'sich abzeichnen' — tren, konflik, atau kesepakatan mulai tampak jelas tanda-tandanya.",
         "speakText": "sich abzeichnen"
       },
       {
         "symbol": "herausstellen",
         "reading": "/hɛˈʁaʊ̯sʃtɛlən/",
         "meaning": "Terbukti / menonjolkan",
-        "mnemonic": "Kosakata kunci level C2 yang sering muncul di bacaan resmi, dunia kerja, dan ujian Goethe C2.",
+        "mnemonic": "'sich herausstellen (als ...)' — pada akhirnya terbukti sebagai suatu fakta; bila transitif = menonjolkan.",
         "speakText": "herausstellen"
       },
       {
         "symbol": "entbehren",
         "reading": "/ɛntˈbeːʁən/",
         "meaning": "Tidak memiliki (mis. dasar fakta)",
-        "mnemonic": "Kata Kerja level C2 bernuansa + Gen — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'entbehren (+ Genitiv)' — gaya sastra/yuridis bermakna 'sama sekali tidak memiliki', mis. 'entbehrt jeder Grundlage'.",
         "speakText": "entbehren"
       },
       {
         "symbol": "bedingen",
         "reading": "/bəˈdɪŋən/",
         "meaning": "Saling mensyaratkan / menyebabkan",
-        "mnemonic": "Kata Kerja level C2 bernuansa saling memengaruhi — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'etwas (Akk) bedingen' — satu faktor saling mensyaratkan atau menimbulkan faktor lain secara timbal balik.",
         "speakText": "bedingen"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-009",
-      "title": "Rekcja Adjektiva & Nomina Tingkat Lanjut (sich bewusst sein + Gen, imstande sein + zu)",
+      "title": "Pasangkan Kasus Tepat setelah Kata Sifat",
       "formula": "sich [Gen] bewusst sein • [Gen] mächtig sein • [Dat] gewachsen sein • imstande sein + zu",
       "formulaReading": "Wir sind uns der Tragweite dieser Entscheidung voll bewusst.",
       "explanation": "Menggunakan adjektiva dan frasa predikatif yang menuntut kasus Genitiv atau Dativ secara presisi.",
@@ -5309,48 +5309,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> =  {
     "contrastiveTip": "Hindari 'Ich bin mir das Risiko bewusst.'; bentuk baku Jerman adalah 'Ich bin mir des Risikos bewusst.' — 'sich (Dat) + [Genitiv] + bewusst sein' menuntut kasus Genitiv ('des Risikos')."
   },
   "de-c2-u10-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Sains Mutakhir, AI & Bioetika",
-    "subtitle": "Kosakata riset interdisipliner tentang kecerdasan buatan, neurosains, bioetika, dan komputasi C2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Register Stilistik, Retorika Pidato & Kohesi Teks C2 (Bildungssprache) sebelum latihan.",
+    "headline": "Sains Mutakhir, AI, Kuantum & Bioetika",
+    "subtitle": "Pahami kosakata riset mutakhir mengenai kecerdasan buatan, jaringan saraf tiruan, bioetika, rekayasa genetika, dan komputasi kuantum.",
     "items": [
       {
         "symbol": "die künstliche Intelligenz",
         "reading": "/ˈkʏnstlɪçə ɪntɛliˈɡɛnts/",
         "meaning": "Kecerdasan buatan (AI)",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'.",
+        "mnemonic": "'die künstliche Intelligenz' — perhatikan deklinasi tanpa artikel sesudah 'von': 'Anwendungen von künstlicher Intelligenz'.",
         "speakText": "die künstliche Intelligenz"
       },
       {
         "symbol": "das neuronale Netz",
         "reading": "/nɔɪ̯ʁoˈnaːlə nɛts/",
         "meaning": "Jaringan saraf tiruan",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Gabungan 'eu/äu' dibaca 'oi'.",
+        "mnemonic": "'das neuronale Netz' — netral ('ein tiefes neuronales Netz'), jamak: 'die neuronalen Netze'.",
         "speakText": "das neuronale Netz"
       },
       {
         "symbol": "die Bioethik",
         "reading": "/diː ˈbiːoʔeːtɪk/",
         "meaning": "Bioetika",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "'die Bioethik' — feminim tanpa bentuk jamak lazim ('in der Bioethik geht es um die Menschenwürde').",
         "speakText": "die Bioethik"
       },
       {
         "symbol": "die Gentechnik",
         "reading": "/diː ˈɡeːntɛçnɪk/",
         "meaning": "Rekayasa genetika",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "'die Gentechnik' — mengacu pada teknologi penyuntingan gen seperti CRISPR dalam medis dan etika.",
         "speakText": "die Gentechnik"
       },
       {
         "symbol": "die Quanteninformatik",
         "reading": "/diː ˈkvantn̩ʔɪnfɔʁmaˌtiːk/",
         "meaning": "Komputasi kuantum",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "'die Quanteninformatik' — sering dipasangkan dengan 'Rechenleistung' dan 'Verschlüsselungsverfahren'.",
         "speakText": "die Quanteninformatik"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-010",
-      "title": "Register Stilistik, Retorika Pidato & Kohesi Teks C2 (Bildungssprache)",
+      "title": "Selaraskan Ragam Bahasa Terpelajar & Kohesi",
       "formula": "Antitesis: nicht etwa A, sondern vielmehr B | Penekanan: eben jene / geradezu / gewissermaßen",
       "formulaReading": "Es geht nicht etwa um bloße Effizienz, sondern vielmehr um langfristige Resilienz.",
       "explanation": "Menyelaraskan register bahasa (Umgangssprache vs. Fach-/Bildungssprache), paralelisme retoris, dan kohesi teks utuh.",
@@ -5370,48 +5370,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> =  {
     "contrastiveTip": "Hindari 'Die Studie ist mega wichtig für die ganze Wissenschaft.'; bentuk baku Jerman adalah 'Die Studie besitzt für die gesamte Fachwelt richtungsweisende Bedeutung.' — Menyelaraskan diksi ('mega wichtig' = kolokial → 'richtungsweisende Bedeutung' = Bildungssprache) adalah kunci C2."
   },
   "de-c2-u10-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Register Stilistik, Retorika Pidato & Kohesi Teks C2 (Bildungssprache)",
-    "subtitle": "Kosakata riset interdisipliner tentang kecerdasan buatan, neurosains, bioetika, dan komputasi C2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Register Stilistik, Retorika Pidato & Kohesi Teks C2 (Bildungssprache) sebelum latihan.",
+    "headline": "Selaraskan Ragam Bahasa Terpelajar & Kohesi",
+    "subtitle": "Selaraskan kalimat lisan menjadi ragam tulis terpelajar C2 dengan paralelisme retoris, rujukan balik presisi, dan konektor antarkalimat tingkat tinggi.",
     "items": [
       {
-        "symbol": "die Rechenleistung",
-        "reading": "/diː ˈʁɛçn̩laɪ̯stʊŋ/",
-        "meaning": "Daya komputasi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "die Rechenleistung"
+        "symbol": "Dies wirft erhebliche Probleme auf",
+        "reading": "/diːs vɪʁft ɛɐ̯ˈheːplɪçə pʁoˈbleːmə aʊ̯f/",
+        "meaning": "Alih ragam: 'macht Ärger' → 'wirft erhebliche Probleme auf'",
+        "mnemonic": "'aufwerfen' adalah kata kerja andalan Bildungssprache untuk memunculkan isu, pertanyaan, atau masalah.",
+        "speakText": "Diese technologische Entwicklung wirft erhebliche ethische Probleme auf."
       },
       {
-        "symbol": "die Datensouveränität",
-        "reading": "/diː ˈdaːtn̩zuvəʁɛniˌtɛːt/",
-        "meaning": "Kedaulatan data",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'.",
-        "speakText": "die Datensouveränität"
+        "symbol": "Neugier, Verantwortung und Augenmaß",
+        "reading": "/ˈnɔɪ̯ɡiːɐ̯ fɛɐ̯ˈʔantvɔʁtʊŋ ʊnt ˈaʊ̯ɡn̩maːs/",
+        "meaning": "Trikolon: tiga nomina sejajar untuk klimaks retoris pidato",
+        "mnemonic": "Jaga kesetaraan kelas kata pada ketiga unsur agar ritme kalimat terdengar mantap dan berwibawa.",
+        "speakText": "Fortschritt braucht Neugier, Verantwortung und Augenmaß."
       },
       {
-        "symbol": "die Automatisierung",
-        "reading": "/diː aʊ̯tomatiˈziːʁʊŋ/",
-        "meaning": "Otomatisasi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
-        "speakText": "die Automatisierung"
+        "symbol": "Ebendiese Risiken nicht ignorieren",
+        "reading": "/ˈeːbn̩ˌdiːzə ˈʁiːzɪkn̩/",
+        "meaning": "'ebendies-' merujuk balik secara presisi tinggi ('tepat hal itu')",
+        "mnemonic": "Berubah akhiran mengikuti jenis & kasus nomina (mis. Dativ 'ebendieser Forderung', Jamak 'ebendiese').",
+        "speakText": "Die Studie belegt klare Risiken; ebendiese darf die Politik nicht ignorieren."
       },
       {
-        "symbol": "die Wertschöpfung",
-        "reading": "/diː ˈveːɐ̯tʃœpfʊŋ/",
-        "meaning": "Penciptaan nilai tambah",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Latih vokal 'ö': bibir bulat 'o', ucapkan 'e'.",
-        "speakText": "die Wertschöpfung"
+        "symbol": "Nicht A, sondern B weist den Weg",
+        "reading": "/nɪçt ˈblɪndə ˈzɔndɐn ˈkʁiːtɪʃə/",
+        "meaning": "Antitesis tegas 'Nicht ..., sondern ...' membingkai posisi argumen",
+        "mnemonic": "Gunakan 'sondern' (bukan 'aber') setelah negasi untuk membenturkan dua gagasan secara berlawanan.",
+        "speakText": "Nicht blinde Technikfeindlichkeit, sondern kritische Gestaltungskompetenz weist den Weg."
       },
       {
-        "symbol": "die Wechselwirkung",
-        "reading": "/diː ˈvɛksl̩vɪʁkʊŋ/",
-        "meaning": "Interaksi timbal balik",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Wechselwirkung"
+        "symbol": "demgegenüber hinkt das Gesetz hinterher",
+        "reading": "/ˈdeːmɡeːɡn̩ˌyːbɐ/",
+        "meaning": "Konektor kontras C2 antarkalimat ('sebaliknya / berhadapan')",
+        "mnemonic": "Letakkan di posisi 1 klausa utama (langsung diikuti verba Posisi 2) atau pakai titik koma di depannya.",
+        "speakText": "Die Rechenleistung wächst exponentiell; demgegenüber hinkt die Gesetzgebung hinterher."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-010",
-      "title": "Register Stilistik, Retorika Pidato & Kohesi Teks C2 (Bildungssprache)",
+      "title": "Selaraskan Ragam Bahasa Terpelajar & Kohesi",
       "formula": "Antitesis: nicht etwa A, sondern vielmehr B | Penekanan: eben jene / geradezu / gewissermaßen",
       "formulaReading": "Es geht nicht etwa um bloße Effizienz, sondern vielmehr um langfristige Resilienz.",
       "explanation": "Menyelaraskan register bahasa (Umgangssprache vs. Fach-/Bildungssprache), paralelisme retoris, dan kohesi teks utuh.",
@@ -5431,48 +5431,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> =  {
     "contrastiveTip": "Hindari 'Die Studie ist mega wichtig für die ganze Wissenschaft.'; bentuk baku Jerman adalah 'Die Studie besitzt für die gesamte Fachwelt richtungsweisende Bedeutung.' — Menyelaraskan diksi ('mega wichtig' = kolokial → 'richtungsweisende Bedeutung' = Bildungssprache) adalah kunci C2."
   },
   "de-c2-u10-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe C2: Sains Mutakhir, AI & Bioetika",
-    "subtitle": "Kosakata riset interdisipliner tentang kecerdasan buatan, neurosains, bioetika, dan komputasi C2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Register Stilistik, Retorika Pidato & Kohesi Teks C2 (Bildungssprache) sebelum latihan.",
+    "headline": "Debat Etika AI & Retorika Pidato C2",
+    "subtitle": "Kuasai verba dan kata sifat visioner untuk membahas inovasi teknologi, batas moral riset, dan dampak peradaban dalam pidato C2.",
     "items": [
       {
         "symbol": "modellieren",
         "reading": "/modeˈliːʁən/",
         "meaning": "Memodelkan secara matematis",
-        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Kata Kerja level C2 bernuansa simulasi model — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'modellieren' — memetakan sistem rumit (iklim, epidemi, ekonomi) secara matematis dalam riset.",
         "speakText": "modellieren"
       },
       {
         "symbol": "entschlüsseln",
         "reading": "/ɛntˈʃlʏsl̩n/",
         "meaning": "Memecahkan kode / mengurai mekanisme",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Kosakata kunci level C2 yang sering muncul di bacaan resmi, dunia kerja, dan ujian Goethe C2.",
+        "mnemonic": "'entschlüsseln' — memecahkan kode biologis (genom) atau membongkar makna tersirat sebuah wacana.",
         "speakText": "entschlüsseln"
       },
       {
         "symbol": "skalieren",
         "reading": "/skaˈliːʁən/",
         "meaning": "Menskalakan sistem",
-        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Kata Kerja level C2 bernuansa memperluas skala — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'skalieren' — memperluas kapasitas solusi atau model dari skala uji coba menjadi skala masif.",
         "speakText": "skalieren"
       },
       {
         "symbol": "bahnbrechend",
         "reading": "/ˈbaːnbʁɛçn̩t/",
         "meaning": "Menciptakan terobosan besar",
-        "mnemonic": "Kosakata kunci level C2 yang sering muncul di bacaan resmi, dunia kerja, dan ujian Goethe C2.",
+        "mnemonic": "'bahnbrechend' — menggambarkan temuan atau studi yang benar-benar membuka era baru di bidangnya.",
         "speakText": "bahnbrechend"
       },
       {
         "symbol": "zukunftsweisend",
         "reading": "/ˈtsuːkʊnftsvaɪ̯zn̩t/",
         "meaning": "Membuka jalan masa depan",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Kata Sifat level C2 bernuansa visioner — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'zukunftsweisend' — bermakna visioner dan menentukan arah perkembangan dekade mendatang.",
         "speakText": "zukunftsweisend"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-010",
-      "title": "Register Stilistik, Retorika Pidato & Kohesi Teks C2 (Bildungssprache)",
+      "title": "Selaraskan Ragam Bahasa Terpelajar & Kohesi",
       "formula": "Antitesis: nicht etwa A, sondern vielmehr B | Penekanan: eben jene / geradezu / gewissermaßen",
       "formulaReading": "Es geht nicht etwa um bloße Effizienz, sondern vielmehr um langfristige Resilienz.",
       "explanation": "Menyelaraskan register bahasa (Umgangssprache vs. Fach-/Bildungssprache), paralelisme retoris, dan kohesi teks utuh.",
