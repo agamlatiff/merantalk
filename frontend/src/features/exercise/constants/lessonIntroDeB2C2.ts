@@ -2,8 +2,8 @@ import type { LessonIntroDeck } from './lessonIntroCards'
 
 export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
   "de-b2-u1-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Media Digital, Privasi & Masyarakat",
-    "subtitle": "Kosakata kritis membahas digitalisasi, perlindungan data (Datenschutz), dan media di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Nominalisierung vs. Verbalisierung: Gaya Resmi & Berita sebelum latihan.",
+    "headline": "Bahasa Media, Privasi & Sumber Data",
+    "subtitle": "Kenali kosakata inti seputar digitalisasi, banjir informasi, kredibilitas media, dan perlindungan data pribadi di Jerman sebelum berlatih.",
     "items": [
       {
         "symbol": "der Datenschutz",
@@ -43,7 +43,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-001",
-      "title": "Nominalisierung vs. Verbalisierung: Gaya Resmi & Berita",
+      "title": "Memadatkan Klausa ke Gaya Berita Resmi",
       "formula": "Nebensatz (weil/obwohl/während) ↔ Preposisi + Nomina (wegen/trotz/während + Genitiv)",
       "formulaReading": "weil es regnet → wegen des Regens • obwohl er müde war → trotz seiner Müdigkeit",
       "explanation": "Mengubah anak kalimat menjadi frasa nomina padat untuk laporan bisnis, berita, dan ujian Goethe B2.",
@@ -63,48 +63,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Wegen es gab einen Streik, kam ich spät.'; bentuk baku Jerman adalah 'Wegen eines Streiks kam ich spät.' — 'wegen' adalah preposisi yang wajib diikuti kata benda (Genitiv), bukan klausa berkali kerja; untuk klausa gunakan 'weil'."
   },
   "de-b2-u1-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Nominalisierung vs. Verbalisierung: Gaya Resmi & Berita",
-    "subtitle": "Kosakata kritis membahas digitalisasi, perlindungan data (Datenschutz), dan media di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Nominalisierung vs. Verbalisierung: Gaya Resmi & Berita sebelum latihan.",
+    "headline": "Padatkan Klausa ke Gaya Berita Resmi",
+    "subtitle": "Pahami cara mengubah anak kalimat (nachdem, weil, obwohl, um ... zu) menjadi frasa benda resmi berpreposisi yang padat untuk berita dan laporan.",
     "items": [
       {
-        "symbol": "die Berichterstattung",
-        "reading": "/diː bəˈʁɪçtʔɛɐ̯ˌʃtatʊŋ/",
-        "meaning": "Pemberitaan media",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Berichterstattung"
+        "symbol": "Nach der Verabschiedung",
+        "reading": "/naːx deːɐ̯ fɛɐ̯ˈapʃiːdʊŋ/",
+        "meaning": "Setelah pengesahan (ganti 'nachdem ... verabschiedet wurde')",
+        "mnemonic": "Preposisi 'nach' berpasangan dengan kasus Dativ. Untuk nomina feminin ('die Verabschiedung'), artikelnya menjadi 'der'.",
+        "speakText": "Nach der Verabschiedung des Gesetzes gelten neue Regeln."
       },
       {
-        "symbol": "die Meinungsfreiheit",
-        "reading": "/diː ˈmaɪ̯nʊŋsfʁaɪ̯haɪ̯t/",
-        "meaning": "Kebebasan berpendapat",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "die Meinungsfreiheit"
+        "symbol": "Wegen der unsicheren Speicherung",
+        "reading": "/ˈveːɡn̩ deːɐ̯ ˈʊnzɪçəʁən ˈʃpaɪ̯çəʁʊŋ/",
+        "meaning": "Karena penyimpanan yang tidak aman (ganti 'weil ...')",
+        "mnemonic": "'Wegen' menuntut kasus Genitiv dalam bahasa tulis resmi. Artikel feminin 'die' berubah menjadi 'der', dan adjektiva mendapat akhiran '-en'.",
+        "speakText": "Wegen der unsicheren Speicherung wurden die Daten gelöscht."
       },
       {
-        "symbol": "der Algorithmus",
-        "reading": "/deːɐ̯ alɡoˈʁɪtmʊs/",
-        "meaning": "Algoritma",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kata Benda level B2 bernuansa sistem — sering dipakai dalam diskusi, laporan, atau ujian Goethe B2.",
-        "speakText": "der Algorithmus"
+        "symbol": "Trotz der Proteste",
+        "reading": "/tʁɔts deːɐ̯ pʁoˈtɛstə/",
+        "meaning": "Meskipun ada aksi protes (ganti 'obwohl es ... gab')",
+        "mnemonic": "'Trotz' memakai Genitiv; untuk kata benda jamak 'die Proteste', bentuk Genitiv jamak adalah 'der Proteste'.",
+        "speakText": "Trotz der Proteste wurde die Plattform nicht abgeschaltet."
       },
       {
-        "symbol": "die Privatsphäre",
-        "reading": "/diː pʁiˈvaːtsfɛːʁə/",
-        "meaning": "Ranah privasi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'.",
-        "speakText": "die Privatsphäre"
+        "symbol": "Zum Schutz",
+        "reading": "/tsʊm ʃʊts/",
+        "meaning": "Untuk melindungi (ganti 'um ... zu schützen')",
+        "mnemonic": "Gabungan 'zu + dem' = 'zum' dipakai untuk menyatakan tujuan dalam gaya berita/hukum, diikuti nomina maskulin 'der Schutz'.",
+        "speakText": "Zum Schutz der Nutzer werden alle Daten verschlüsselt."
       },
       {
-        "symbol": "die Fehlinformation",
-        "reading": "/diː ˈfeːlʔɪnfɔʁmaˌtsi̯oːn/",
-        "meaning": "Misinformasi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Fehlinformation"
+        "symbol": "Bei der Einführung",
+        "reading": "/baɪ̯ deːɐ̯ ˈaɪ̯nfyːʁʊŋ/",
+        "meaning": "Saat peluncuran / pengenalan (ganti 'wenn ... eingeführt wird')",
+        "mnemonic": "Menggantikan anak kalimat waktu atau kondisi ('wenn/als'): 'bei + Dativ' ('die Einführung' menjadi 'bei der Einführung').",
+        "speakText": "Bei der Einführung der neuen App muss der Datenschutz beachtet werden."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-001",
-      "title": "Nominalisierung vs. Verbalisierung: Gaya Resmi & Berita",
+      "title": "Memadatkan Klausa ke Gaya Berita Resmi",
       "formula": "Nebensatz (weil/obwohl/während) ↔ Preposisi + Nomina (wegen/trotz/während + Genitiv)",
       "formulaReading": "weil es regnet → wegen des Regens • obwohl er müde war → trotz seiner Müdigkeit",
       "explanation": "Mengubah anak kalimat menjadi frasa nomina padat untuk laporan bisnis, berita, dan ujian Goethe B2.",
@@ -124,8 +124,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Wegen es gab einen Streik, kam ich spät.'; bentuk baku Jerman adalah 'Wegen eines Streiks kam ich spät.' — 'wegen' adalah preposisi yang wajib diikuti kata benda (Genitiv), bukan klausa berkali kerja; untuk klausa gunakan 'weil'."
   },
   "de-b2-u1-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe B2: Media Digital, Privasi & Masyarakat",
-    "subtitle": "Kosakata kritis membahas digitalisasi, perlindungan data (Datenschutz), dan media di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Nominalisierung vs. Verbalisierung: Gaya Resmi & Berita sebelum latihan.",
+    "headline": "Debat Literasi Media & Perlindungan Data",
+    "subtitle": "Siapkan kosakata kunci untuk menyimak opini podcast serta menyusun argumen kritis Goethe B2 tentang literasi media dan privasi digital.",
     "items": [
       {
         "symbol": "die Öffentlichkeit",
@@ -165,7 +165,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-001",
-      "title": "Nominalisierung vs. Verbalisierung: Gaya Resmi & Berita",
+      "title": "Memadatkan Klausa ke Gaya Berita Resmi",
       "formula": "Nebensatz (weil/obwohl/während) ↔ Preposisi + Nomina (wegen/trotz/während + Genitiv)",
       "formulaReading": "weil es regnet → wegen des Regens • obwohl er müde war → trotz seiner Müdigkeit",
       "explanation": "Mengubah anak kalimat menjadi frasa nomina padat untuk laporan bisnis, berita, dan ujian Goethe B2.",
@@ -185,8 +185,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Wegen es gab einen Streik, kam ich spät.'; bentuk baku Jerman adalah 'Wegen eines Streiks kam ich spät.' — 'wegen' adalah preposisi yang wajib diikuti kata benda (Genitiv), bukan klausa berkali kerja; untuk klausa gunakan 'weil'."
   },
   "de-b2-u2-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Relokasi, Visa Blue Card & Kontrak",
-    "subtitle": "Kosakata imigrasi Jerman (Aufenthaltstitel, Blaue Karte EU), pajak, dan hak pekerja. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjunktiv II Lampau (hätte / wäre + Partizip II): Evaluasi & Penyesalan sebelum latihan.",
+    "headline": "Kelola Blue Card, Visa & Kontrak",
+    "subtitle": "Pelajari istilah resmi imigrasi Jerman seperti Blaue Karte EU, kantor imigrasi, penyetaraan ijazah, dan izin tinggal sebelum latihan.",
     "items": [
       {
         "symbol": "der Aufenthaltstitel",
@@ -226,7 +226,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-002",
-      "title": "Konjunktiv II Lampau (hätte / wäre + Partizip II): Evaluasi & Penyesalan",
+      "title": "Mengevaluasi Keputusan & Skenario Lampau",
       "formula": "Wenn + ... + [Partizip II] + hätte/wäre, + hätte/wäre + [Subjekt] + ... + [Partizip II]",
       "formulaReading": "Wenn wir früher getestet hätten, wäre der Fehler nicht passiert.",
       "explanation": "Mengevaluasi skenario masa lalu yang tidak terjadi (post-mortem proyek, penyesalan, dan hipotesis sejarah).",
@@ -246,48 +246,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Wenn ich gewusst würde, hätte ich geholfen.'; bentuk baku Jerman adalah 'Wenn ich es gewusst hätte, hätte ich geholfen.' — Konjunktiv II masa lalu dibentuk dengan 'hätte/wäre + Partizip II', bukan 'würde'."
   },
   "de-b2-u2-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konjunktiv II Lampau (hätte / wäre + Partizip II): Evaluasi & Penyesalan",
-    "subtitle": "Kosakata imigrasi Jerman (Aufenthaltstitel, Blaue Karte EU), pajak, dan hak pekerja. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjunktiv II Lampau (hätte / wäre + Partizip II): Evaluasi & Penyesalan sebelum latihan.",
+    "headline": "Evaluasi Keputusan & Skenario Lampau",
+    "subtitle": "Kuasai bentuk lampau pengandaian ('hätte / wäre + Partizip II' dan modal ganda) untuk mengevaluasi keputusan serta menyampaikan penyesalan di masa lalu.",
     "items": [
       {
-        "symbol": "die Sozialversicherung",
-        "reading": "/diː zoˈtsi̯aːlfɛɐ̯ˌzɪçəʁʊŋ/",
-        "meaning": "Jaminan sosial wajib Jerman",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Sozialversicherung"
+        "symbol": "hätte ... bekommen",
+        "reading": "/ˈhɛtə bəˈkɔmən/",
+        "meaning": "seharusnya/akan telah menerima ('hätte + Partizip II')",
+        "mnemonic": "Bentuk pengandaian lampau untuk hampir semua kata kerja memakai 'hätte/hätten' + Partizip II di akhir kalimat.",
+        "speakText": "Wenn ich das gewusst hätte, hätte ich eine Antwort bekommen."
       },
       {
-        "symbol": "die Rentenversicherung",
-        "reading": "/diː ˈʁɛntn̩fɛɐ̯ˌzɪçəʁʊŋ/",
-        "meaning": "Asuransi dana pensiun",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Rentenversicherung"
+        "symbol": "wären ... angekommen",
+        "reading": "/ˈvɛːʁən ˈanɡəkɔmən/",
+        "meaning": "akan sudah tiba lebih cepat ('wäre + Partizip II')",
+        "mnemonic": "Kata kerja perpindahan tempat atau perubahan keadaan (seperti 'ankommen' dan 'umziehen') memakai 'wäre/wären', bukan 'hätte'.",
+        "speakText": "Ohne den Streik wären wir pünktlich in München angekommen."
       },
       {
-        "symbol": "die Steuererklärung",
-        "reading": "/diː ˈʃtɔɪ̯ɐʔɛɐ̯ˌklɛːʁʊŋ/",
-        "meaning": "Pelaporan pajak tahunan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Gabungan 'eu/äu' dibaca 'oi'.",
-        "speakText": "die Steuererklärung"
+        "symbol": "hätte ... lesen müssen",
+        "reading": "/ˈhɛtə ˈleːzn̩ ˈmʏsn̩/",
+        "meaning": "seharusnya sudah membaca (modal ganda lampau)",
+        "mnemonic": "Dengan verba modal lampau ('müssen/können/sollen'), selalu pakai 'hätte/hätten' + dua bentuk dasar (Infinitiv) berurutan di akhir.",
+        "speakText": "Sie hätte den Arbeitsvertrag vor der Unterschrift genau lesen müssen."
       },
       {
-        "symbol": "die Einkommensteuer",
-        "reading": "/diː ˈaɪ̯nkɔmənˌʃtɔɪ̯ɐ/",
-        "meaning": "Pajak penghasilan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Gabungan 'eu/äu' dibaca 'oi'.",
-        "speakText": "die Einkommensteuer"
+        "symbol": "Hätte ich ... doch eingereicht!",
+        "reading": "/ˈhɛtə ɪç dɔx ˈaɪ̯nɡəʁaɪ̯çt/",
+        "meaning": "Andai saja dulu saya mengajukannya!",
+        "mnemonic": "Kalimat penyesalan ringkas bisa membuang 'wenn' dan menempatkan 'Hätte/Wäre' di posisi pertama ditambah kata penegas 'doch'.",
+        "speakText": "Hätte ich die Unterlagen doch früher eingereicht!"
       },
       {
-        "symbol": "die Fristverlängerung",
-        "reading": "/diː ˈfʁɪstfɛɐ̯ˌlɛŋəʁʊŋ/",
-        "meaning": "Perpanjangan tenggat waktu",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'.",
-        "speakText": "die Fristverlängerung"
+        "symbol": "wäre ... umgezogen",
+        "reading": "/ˈvɛːʁə ˈʊmɡətsoːɡn̩/",
+        "meaning": "pasti sudah pindah ('umziehen' pakai 'wäre')",
+        "mnemonic": "Verba berawalan terpisah 'umziehen' (pindah rumah) membentuk lampau dengan 'sein', sehingga pengandaian lampaunya memakai 'wäre + umgezogen'.",
+        "speakText": "Wenn ich die Stelle bekommen hätte, wäre ich sofort nach Hamburg umgezogen."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-002",
-      "title": "Konjunktiv II Lampau (hätte / wäre + Partizip II): Evaluasi & Penyesalan",
+      "title": "Mengevaluasi Keputusan & Skenario Lampau",
       "formula": "Wenn + ... + [Partizip II] + hätte/wäre, + hätte/wäre + [Subjekt] + ... + [Partizip II]",
       "formulaReading": "Wenn wir früher getestet hätten, wäre der Fehler nicht passiert.",
       "explanation": "Mengevaluasi skenario masa lalu yang tidak terjadi (post-mortem proyek, penyesalan, dan hipotesis sejarah).",
@@ -307,8 +307,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Wenn ich gewusst würde, hätte ich geholfen.'; bentuk baku Jerman adalah 'Wenn ich es gewusst hätte, hätte ich geholfen.' — Konjunktiv II masa lalu dibentuk dengan 'hätte/wäre + Partizip II', bukan 'würde'."
   },
   "de-b2-u2-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe B2: Relokasi, Visa Blue Card & Kontrak",
-    "subtitle": "Kosakata imigrasi Jerman (Aufenthaltstitel, Blaue Karte EU), pajak, dan hak pekerja. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjunktiv II Lampau (hätte / wäre + Partizip II): Evaluasi & Penyesalan sebelum latihan.",
+    "headline": "Konsultasi Imigrasi & Evaluasi Kerja",
+    "subtitle": "Pelajari kata benda dan kata kerja administratif terpenting untuk menyimak konsultasi visa dan membahas perpanjangan kontrak di Jerman.",
     "items": [
       {
         "symbol": "die Bescheinigung",
@@ -348,7 +348,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-002",
-      "title": "Konjunktiv II Lampau (hätte / wäre + Partizip II): Evaluasi & Penyesalan",
+      "title": "Mengevaluasi Keputusan & Skenario Lampau",
       "formula": "Wenn + ... + [Partizip II] + hätte/wäre, + hätte/wäre + [Subjekt] + ... + [Partizip II]",
       "formulaReading": "Wenn wir früher getestet hätten, wäre der Fehler nicht passiert.",
       "explanation": "Mengevaluasi skenario masa lalu yang tidak terjadi (post-mortem proyek, penyesalan, dan hipotesis sejarah).",
@@ -368,8 +368,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Wenn ich gewusst würde, hätte ich geholfen.'; bentuk baku Jerman adalah 'Wenn ich es gewusst hätte, hätte ich geholfen.' — Konjunktiv II masa lalu dibentuk dengan 'hätte/wäre + Partizip II', bukan 'würde'."
   },
   "de-b2-u3-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Produk, Teknologi & Manajemen Proyek",
-    "subtitle": "Kosakata tim teknik, inovasi industri (Industrie 4.0), dan pengelolaan proyek di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Partizip I & Partizip II sebagai Kata Sifat (Partizipialattribute) sebelum latihan.",
+    "headline": "Kuasai Istilah Proyek & Inovasi Teknis",
+    "subtitle": "Kenali istilah utama tim teknik dan proyek di Jerman seperti antarmuka sistem, persyaratan, tonggak capaian, uji kelayakan, dan perbaikan bug.",
     "items": [
       {
         "symbol": "die Schnittstelle",
@@ -409,7 +409,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-003",
-      "title": "Partizip I & Partizip II sebagai Kata Sifat (Partizipialattribute)",
+      "title": "Meringkas Sifat Benda dengan Partisip",
       "formula": "Aktif/Sedang berlangsung: [Infinitiv + -d + akhiran Adj] | Pasif/Selesai: [Partizip II + akhiran Adj]",
       "formulaReading": "die wachsende Nachfrage (sedang tumbuh) • der unterschriebene Vertrag (yang sudah ditandatangani)",
       "explanation": "Memadatkan klausa relatif menjadi atribut partisip di depan kata benda—ciri khas bahasa Jerman B2–C2.",
@@ -429,48 +429,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Der gestern veröffentlichende Bericht liegt vor.'; bentuk baku Jerman adalah 'Der gestern veröffentlichte Bericht liegt vor.' — Laporan 'diterbitkan' (pasif & sudah selesai kemarin), sehingga wajib memakai Partizip II ('veröffentlichte')."
   },
   "de-b2-u3-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Partizip I & Partizip II sebagai Kata Sifat (Partizipialattribute)",
-    "subtitle": "Kosakata tim teknik, inovasi industri (Industrie 4.0), dan pengelolaan proyek di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Partizip I & Partizip II sebagai Kata Sifat (Partizipialattribute) sebelum latihan.",
+    "headline": "Ringkas Sifat Benda dengan Partisip",
+    "subtitle": "Pelajari cara memadatkan klausa keterangan menjadi kata sifat partisip aktif (-end) dan pasif (Partizip II) lengkap dengan akhiran kasusnya di depan kata benda.",
     "items": [
       {
-        "symbol": "die Wartung",
-        "reading": "/diː ˈvaʁtʊŋ/",
-        "meaning": "Pemeliharaan sistem",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Wartung"
+        "symbol": "die wachsende Nachfrage",
+        "reading": "/diː ˈvaksn̩də ˈnaːxfʁaːɡə/",
+        "meaning": "permintaan yang sedang tumbuh (Partisip I aktif)",
+        "mnemonic": "Partisip I ('wachsend' = sedang tumbuh) dipakai untuk proses aktif yang masih berlangsung. Sesudah 'die' Nominativ feminin, akhiran adjektivanya '-e'.",
+        "speakText": "Die wachsende Nachfrage erfordert schnellere Systeme."
       },
       {
-        "symbol": "die Skalierbarkeit",
-        "reading": "/diː skaˈliːɐ̯baːɐ̯kaɪ̯t/",
-        "meaning": "Skalabilitas sistem",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "die Skalierbarkeit"
+        "symbol": "die veröffentlichte Studie",
+        "reading": "/diː fɛɐ̯ˈʔœfn̩tlɪçtə ˈʃtuːdi̯ə/",
+        "meaning": "studi yang sudah dipublikasikan (Partisip II selesai)",
+        "mnemonic": "Partisip II ('veröffentlicht') dipakai karena aksinya sudah selesai dilakukan (makna pasif). Setelah 'die' Nominativ feminin, tambahkan '-e'.",
+        "speakText": "Die veröffentlichte Studie zeigt klare Ergebnisse."
       },
       {
-        "symbol": "die Qualitätssicherung",
-        "reading": "/diː kvaliˈtɛːtsˌzɪçəʁʊŋ/",
-        "meaning": "Penjaminan mutu (QA)",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'.",
-        "speakText": "die Qualitätssicherung"
+        "symbol": "den arbeitenden Entwickler",
+        "reading": "/deːn ˈaʁbaɪ̯tn̩dən ɛntˈvɪklɐ/",
+        "meaning": "pengembang yang sedang bekerja (maskulin Akkusativ)",
+        "mnemonic": "Objek maskulin sesudah preposisi atau verba Akkusativ memakai 'den' + akhiran '-en' pada partisip aktifnya ('den arbeitenden Entwickler').",
+        "speakText": "Wir unterstützen den dort arbeitenden Entwickler."
       },
       {
-        "symbol": "der Engpass",
-        "reading": "/deːɐ̯ ˈɛŋpas/",
-        "meaning": "Hambatan / bottleneck",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kosakata kunci level B2 yang sering muncul di bacaan resmi, dunia kerja, dan ujian Goethe B2.",
-        "speakText": "der Engpass"
+        "symbol": "mit den eingereichten Daten",
+        "reading": "/mɪt deːn ˈaɪ̯nɡəʁaɪ̯çtn̩ ˈdaːtn̩/",
+        "meaning": "dengan data yang sudah diserahkan (jamak Dativ)",
+        "mnemonic": "Partisip II jamak setelah 'den' (termasuk sesudah preposisi Dativ 'mit/bei/von') selalu berakhiran '-en': 'eingereichten'.",
+        "speakText": "Mit den eingereichten Daten können wir sofort testen."
       },
       {
-        "symbol": "die Ressourcen",
-        "reading": "/diː ʁeˈsʊʁsn̩/",
-        "meaning": "Sumber daya",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Ressourcen"
+        "symbol": "ein zufriedengestellter Kunde",
+        "reading": "/aɪ̯n tsuˈfʁiːdn̩ɡəˌʃtɛltɐ ˈkʊndə/",
+        "meaning": "pelanggan yang terpuaskan (maskulin setelah 'ein')",
+        "mnemonic": "Sesudah artikel tak tentu 'ein' untuk maskulin Nominativ ('der Kunde'), kata sifat atau partisip wajib membawa penanda '-er': 'zufriedengestellter'.",
+        "speakText": "Ein zufriedengestellter Kunde bleibt dem Unternehmen treu."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-003",
-      "title": "Partizip I & Partizip II sebagai Kata Sifat (Partizipialattribute)",
+      "title": "Meringkas Sifat Benda dengan Partisip",
       "formula": "Aktif/Sedang berlangsung: [Infinitiv + -d + akhiran Adj] | Pasif/Selesai: [Partizip II + akhiran Adj]",
       "formulaReading": "die wachsende Nachfrage (sedang tumbuh) • der unterschriebene Vertrag (yang sudah ditandatangani)",
       "explanation": "Memadatkan klausa relatif menjadi atribut partisip di depan kata benda—ciri khas bahasa Jerman B2–C2.",
@@ -490,8 +490,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Der gestern veröffentlichende Bericht liegt vor.'; bentuk baku Jerman adalah 'Der gestern veröffentlichte Bericht liegt vor.' — Laporan 'diterbitkan' (pasif & sudah selesai kemarin), sehingga wajib memakai Partizip II ('veröffentlichte')."
   },
   "de-b2-u3-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe B2: Produk, Teknologi & Manajemen Proyek",
-    "subtitle": "Kosakata tim teknik, inovasi industri (Industrie 4.0), dan pengelolaan proyek di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Partizip I & Partizip II sebagai Kata Sifat (Partizipialattribute) sebelum latihan.",
+    "headline": "Pimpin Rapat Sprint & Laporan Teknis",
+    "subtitle": "Kuasai kata kerja teknis dan kata sifat penting untuk memimpin diskusi sprint, mengoptimalkan sistem, serta menyusun laporan kemajuan di Jerman.",
     "items": [
       {
         "symbol": "optimieren",
@@ -531,7 +531,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-003",
-      "title": "Partizip I & Partizip II sebagai Kata Sifat (Partizipialattribute)",
+      "title": "Meringkas Sifat Benda dengan Partisip",
       "formula": "Aktif/Sedang berlangsung: [Infinitiv + -d + akhiran Adj] | Pasif/Selesai: [Partizip II + akhiran Adj]",
       "formulaReading": "die wachsende Nachfrage (sedang tumbuh) • der unterschriebene Vertrag (yang sudah ditandatangani)",
       "explanation": "Memadatkan klausa relatif menjadi atribut partisip di depan kata benda—ciri khas bahasa Jerman B2–C2.",
@@ -551,8 +551,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Der gestern veröffentlichende Bericht liegt vor.'; bentuk baku Jerman adalah 'Der gestern veröffentlichte Bericht liegt vor.' — Laporan 'diterbitkan' (pasif & sudah selesai kemarin), sehingga wajib memakai Partizip II ('veröffentlichte')."
   },
   "de-b2-u4-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Negosiasi, Klien & Komunikasi Bisnis",
-    "subtitle": "Kosakata menyusun penawaran bisnis, negosiasi kontrak, dan menangani keluhan klien. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Zustandspassiv vs. Vorgangspassiv (ist geöffnet vs. wird geöffnet) sebelum latihan.",
+    "headline": "Susun Penawaran, Pesanan & Kesepakatan",
+    "subtitle": "Pelajari kosakata negosiasi bisnis di Jerman mulai dari penyusunan penawaran resmi, pesanan proyek, estimasi waktu kirim, hingga kesepakatan tertulis.",
     "items": [
       {
         "symbol": "die Verhandlung",
@@ -592,7 +592,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-004",
-      "title": "Zustandspassiv vs. Vorgangspassiv (ist geöffnet vs. wird geöffnet)",
+      "title": "Membedakan Proses Kerja & Status Selesai",
       "formula": "Proses (Vorgang): werden + Partizip II | Keadaan Hasil (Zustand): sein + Partizip II",
       "formulaReading": "Die Tür wird geöffnet (sedang dibuka) • Die Tür ist geöffnet (dalam keadaan terbuka)",
       "explanation": "Membedakan kalimat pasif yang menekankan proses berlangsungnya tindakan vs. hasil akhir yang sudah tercipta.",
@@ -612,48 +612,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Das Gebäude ist letztes Jahr von einem Architekten gebaut.'; bentuk baku Jerman adalah 'Das Gebäude wurde letztes Jahr von einem Architekten gebaut.' — Adanya waktu lampau spesifik dan pelaku ('von einem Architekten') menekankan proses → wajib 'wurde gebaut'."
   },
   "de-b2-u4-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Zustandspassiv vs. Vorgangspassiv (ist geöffnet vs. wird geöffnet)",
-    "subtitle": "Kosakata menyusun penawaran bisnis, negosiasi kontrak, dan menangani keluhan klien. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Zustandspassiv vs. Vorgangspassiv (ist geöffnet vs. wird geöffnet) sebelum latihan.",
+    "headline": "Bedakan Proses Kerja & Status Selesai",
+    "subtitle": "Pahami perbedaan 'werden + Partizip II' (proses yang sedang dikerjakan) dengan 'sein + Partizip II' (status hasil yang sudah rampung) dalam konteks bisnis.",
     "items": [
       {
-        "symbol": "die Reklamation",
-        "reading": "/diː ʁeklamaˈtsi̯oːn/",
-        "meaning": "Keluhan / klaim cacat barang",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Reklamation"
+        "symbol": "Der Vertrag wird geprüft.",
+        "reading": "/deːɐ̯ fɛɐ̯ˈtʁaːk vɪʁt ɡəˈpʁyːft/",
+        "meaning": "Kontraknya sedang diperiksa (proses berjalan)",
+        "mnemonic": "'wird + Partizip II' (Vorgangspassiv) menekankan aksi atau proses pengerjaan yang saat ini masih berlangsung.",
+        "speakText": "Der Vertrag wird gerade von unserer Rechtsabteilung geprüft."
       },
       {
-        "symbol": "das Entgegenkommen",
-        "reading": "/das ɛntˈɡeːɡn̩kɔmən/",
-        "meaning": "Sikap kooperatif / kelonggaran",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Kata Benda level B2 bernuansa fleksibilitas — sering dipakai dalam diskusi, laporan, atau ujian Goethe B2.",
-        "speakText": "das Entgegenkommen"
+        "symbol": "Der Vertrag ist unterschrieben.",
+        "reading": "/deːɐ̯ fɛɐ̯ˈtʁaːk ɪst ʊntɐˈʃʁiːbn̩/",
+        "meaning": "Kontraknya sudah tertandatangani (status selesai)",
+        "mnemonic": "'ist + Partizip II' (Zustandspassiv) menggambarkan keadaan atau status akhir sesudah tindakan selesai dilakukan.",
+        "speakText": "Der Vertrag ist bereits von beiden Seiten unterschrieben."
       },
       {
-        "symbol": "der Einwand",
-        "reading": "/deːɐ̯ ˈaɪ̯nvant/",
-        "meaning": "Keberatan / sanggahan",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "der Einwand"
+        "symbol": "Die Rechnungen werden versendet.",
+        "reading": "/diː ˈʁɛçnʊŋən ˈveːɐ̯dn̩ fɛɐ̯ˈzɛndət/",
+        "meaning": "Faktur-faktur rutin/sedang dikirim (proses jamak)",
+        "mnemonic": "Untuk subjek jamak, bentuk proses memakai 'werden + Partizip II' (aksi berkala atau sedang diproses saat ini).",
+        "speakText": "Die Rechnungen werden jeden Monat automatisch versendet."
       },
       {
-        "symbol": "die Umsatzsteigerung",
-        "reading": "/diː ˈʊmzatsˌʃtaɪ̯ɡəʁʊŋ/",
-        "meaning": "Peningkatan pendapatan/omzet",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "die Umsatzsteigerung"
+        "symbol": "Das Büro ist geschlossen.",
+        "reading": "/das byˈʁoː ɪst ɡəˈʃlɔsn̩/",
+        "meaning": "Kantor dalam keadaan tutup (status hasil)",
+        "mnemonic": "Menunjukkan kondisi layanan saat ini sudah dalam keadaan tertutup (status hasil), bukan aksi menutup pintu oleh seseorang detik ini.",
+        "speakText": "Ab achtzehn Uhr ist das Büro leider geschlossen."
       },
       {
-        "symbol": "der Kunde",
-        "reading": "/deːɐ̯ ˈkʊndə/",
-        "meaning": "Pelanggan / klien",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kosakata kunci level B2 yang sering muncul di bacaan resmi, dunia kerja, dan ujian Goethe B2.",
-        "speakText": "der Kunde"
+        "symbol": "Die Bedingungen waren festgelegt.",
+        "reading": "/diː bəˈdɪŋʊŋən ˈvaːʁən ˈfɛstɡəleːkt/",
+        "meaning": "Ketentuan-ketentuan itu sudah ditetapkan sejak awal (status lampau)",
+        "mnemonic": "Untuk menggambarkan status yang sudah selesai pada waktu lampau, gunakan Präteritum dari 'sein' ('war / waren + Partizip II').",
+        "speakText": "Alle Lieferbedingungen waren schon vor dem Termin festgelegt."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-004",
-      "title": "Zustandspassiv vs. Vorgangspassiv (ist geöffnet vs. wird geöffnet)",
+      "title": "Membedakan Proses Kerja & Status Selesai",
       "formula": "Proses (Vorgang): werden + Partizip II | Keadaan Hasil (Zustand): sein + Partizip II",
       "formulaReading": "Die Tür wird geöffnet (sedang dibuka) • Die Tür ist geöffnet (dalam keadaan terbuka)",
       "explanation": "Membedakan kalimat pasif yang menekankan proses berlangsungnya tindakan vs. hasil akhir yang sudah tercipta.",
@@ -673,8 +673,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Das Gebäude ist letztes Jahr von einem Architekten gebaut.'; bentuk baku Jerman adalah 'Das Gebäude wurde letztes Jahr von einem Architekten gebaut.' — Adanya waktu lampau spesifik dan pelaku ('von einem Architekten') menekankan proses → wajib 'wurde gebaut'."
   },
   "de-b2-u4-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe B2: Negosiasi, Klien & Komunikasi Bisnis",
-    "subtitle": "Kosakata menyusun penawaran bisnis, negosiasi kontrak, dan menangani keluhan klien. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Zustandspassiv vs. Vorgangspassiv (ist geöffnet vs. wird geöffnet) sebelum latihan.",
+    "headline": "Negosiasi Kontrak & Tangani Klien",
+    "subtitle": "Latih ungkapan diplomatis untuk bernegosiasi dengan klien, memberi kelonggaran secara profesional, dan menyampaikan keberatan atau jaminan bisnis.",
     "items": [
       {
         "symbol": "verhandeln",
@@ -714,7 +714,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-004",
-      "title": "Zustandspassiv vs. Vorgangspassiv (ist geöffnet vs. wird geöffnet)",
+      "title": "Membedakan Proses Kerja & Status Selesai",
       "formula": "Proses (Vorgang): werden + Partizip II | Keadaan Hasil (Zustand): sein + Partizip II",
       "formulaReading": "Die Tür wird geöffnet (sedang dibuka) • Die Tür ist geöffnet (dalam keadaan terbuka)",
       "explanation": "Membedakan kalimat pasif yang menekankan proses berlangsungnya tindakan vs. hasil akhir yang sudah tercipta.",
@@ -734,8 +734,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Das Gebäude ist letztes Jahr von einem Architekten gebaut.'; bentuk baku Jerman adalah 'Das Gebäude wurde letztes Jahr von einem Architekten gebaut.' — Adanya waktu lampau spesifik dan pelaku ('von einem Architekten') menekankan proses → wajib 'wurde gebaut'."
   },
   "de-b2-u5-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Kepemimpinan, Evaluasi & Mentoring",
-    "subtitle": "Kosakata penilaian kinerja tahunan (Mitarbeitergespräch), umpan balik konstruktif, dan manajemen tim. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Alternatif Pasif (Passiversatzformen: sich lassen, -bar, sein + zu) sebelum latihan.",
+    "headline": "Evaluasi Kinerja, Mentoring & Apresiasi",
+    "subtitle": "Kuasai kosakata penting seputar sesi evaluasi tahunan karyawan, peran pimpinan tim, pemberian umpan balik, apresiasi, dan keterbukaan terhadap kritik.",
     "items": [
       {
         "symbol": "die Führungskraft",
@@ -775,7 +775,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-005",
-      "title": "Alternatif Pasif (Passiversatzformen: sich lassen, -bar, sein + zu)",
+      "title": "Memvariasikan Makna Pasif Secara Elegan",
       "formula": "kann gemacht werden ↔ lässt sich machen ↔ ist machbar ↔ ist zu machen",
       "formulaReading": "Das Problem lässt sich schnell lösen (/lɛst zɪç ʃnɛl ˈløːzn̩/)",
       "explanation": "Mengungkapkan makna pasif dan kemungkinan secara elegan tanpa mengulang 'werden' terus-menerus.",
@@ -795,48 +795,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Das Problem lässt man leicht lösen.'; bentuk baku Jerman adalah 'Das Problem lässt sich leicht lösen.' — Konstruksi alternatif pasif memakai kata kerja refleksif 'sich lassen' + subjek benda ('Das Problem lässt sich...')."
   },
   "de-b2-u5-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Alternatif Pasif (Passiversatzformen: sich lassen, -bar, sein + zu)",
-    "subtitle": "Kosakata penilaian kinerja tahunan (Mitarbeitergespräch), umpan balik konstruktif, dan manajemen tim. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Alternatif Pasif (Passiversatzformen: sich lassen, -bar, sein + zu) sebelum latihan.",
+    "headline": "Variasikan Makna Pasif Secara Elegan",
+    "subtitle": "Pelajari cara mengganti bentuk pasif standar memakai 'sich lassen', 'sein + zu + Infinitiv', serta akhiran '-bar' dan '-lich' agar kalimatmu terasa alami dan elegan.",
     "items": [
       {
-        "symbol": "die Zielvereinbarung",
-        "reading": "/diː ˈtsiːlfɛɐ̯ʔaɪ̯nˌbaːʁʊŋ/",
-        "meaning": "Kesepakatan target kerja",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "die Zielvereinbarung"
+        "symbol": "lässt sich lösen",
+        "reading": "/lɛst zɪç ˈløːzn̩/",
+        "meaning": "dapat diselesaikan (= kann gelöst werden)",
+        "mnemonic": "'sich lassen + Infinitiv' adalah cara elegan untuk menyatakan sesuatu bisa dilakukan tanpa mengulang verba modal 'können'.",
+        "speakText": "Dieser Konflikt lässt sich im offenen Gespräch gut lösen."
       },
       {
-        "symbol": "die Arbeitsbelastung",
-        "reading": "/diː ˈaʁbaɪ̯tsbəˌlastʊŋ/",
-        "meaning": "Beban kerja",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "die Arbeitsbelastung"
+        "symbol": "sind zu beachten",
+        "reading": "/zɪnt tsuː bəˈʔaxtn̩/",
+        "meaning": "harus/perlu diperhatikan (= müssen beachtet werden)",
+        "mnemonic": "Pola 'sein + zu + Infinitiv' ('ist/sind zu + Infinitiv') bermakna keharusan ('müssen/sollen') atau kemungkinan ('können').",
+        "speakText": "Die neuen Qualitätsstandards sind im Team genau zu beachten."
       },
       {
-        "symbol": "die Einarbeitung",
-        "reading": "/diː ˈaɪ̯nʔaʁbaɪ̯tʊŋ/",
-        "meaning": "Masa adaptasi karyawan baru",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "die Einarbeitung"
+        "symbol": "gut messbar",
+        "reading": "/ɡuːt ˈmɛsbaːɐ̯/",
+        "meaning": "dapat diukur dengan baik (= kann gemessen werden)",
+        "mnemonic": "Akhiran '-bar' pada akar kata kerja ('messen' → 'messbar') membentuk kata sifat bermakna 'dapat di-...'.",
+        "speakText": "Der Fortschritt des Projekts ist jetzt klar messbar."
       },
       {
-        "symbol": "der Konflikt",
-        "reading": "/deːɐ̯ kɔnˈflɪkt/",
-        "meaning": "Konflik",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kata Benda level B2 bernuansa perselisihan — sering dipakai dalam diskusi, laporan, atau ujian Goethe B2.",
-        "speakText": "der Konflikt"
+        "symbol": "leicht verständlich",
+        "reading": "/laɪ̯çt fɛɐ̯ˈʃtɛntlɪç/",
+        "meaning": "mudah dipahami (= kann leicht verstanden werden)",
+        "mnemonic": "Akhiran '-lich' pada kata sifat tertentu ('verständlich', 'erklärlich') juga menggantikan makna pasif 'dapat dipahami'.",
+        "speakText": "Sein Feedback im Mitarbeitergespräch war konstruktiv und leicht verständlich."
       },
       {
-        "symbol": "die Wertschätzung",
-        "reading": "/diː ˈveːɐ̯tʃɛtsʊŋ/",
-        "meaning": "Rasa hormat / apresiasi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'.",
-        "speakText": "die Wertschätzung"
+        "symbol": "schnell realisierbar",
+        "reading": "/ʃnɛl ʁealiˈziːɐ̯baːɐ̯/",
+        "meaning": "dapat segera direalisasikan (= kann realisiert werden)",
+        "mnemonic": "Gabungan kata kerja '-ieren' + akhiran '-bar' ('realisierbar', 'umsetzbar') sangat sering muncul dalam presentasi strategi B2.",
+        "speakText": "Der Vorschlag ist mit dem aktuellen Budget schnell realisierbar."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-005",
-      "title": "Alternatif Pasif (Passiversatzformen: sich lassen, -bar, sein + zu)",
+      "title": "Memvariasikan Makna Pasif Secara Elegan",
       "formula": "kann gemacht werden ↔ lässt sich machen ↔ ist machbar ↔ ist zu machen",
       "formulaReading": "Das Problem lässt sich schnell lösen (/lɛst zɪç ʃnɛl ˈløːzn̩/)",
       "explanation": "Mengungkapkan makna pasif dan kemungkinan secara elegan tanpa mengulang 'werden' terus-menerus.",
@@ -856,8 +856,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Das Problem lässt man leicht lösen.'; bentuk baku Jerman adalah 'Das Problem lässt sich leicht lösen.' — Konstruksi alternatif pasif memakai kata kerja refleksif 'sich lassen' + subjek benda ('Das Problem lässt sich...')."
   },
   "de-b2-u5-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe B2: Kepemimpinan, Evaluasi & Mentoring",
-    "subtitle": "Kosakata penilaian kinerja tahunan (Mitarbeitergespräch), umpan balik konstruktif, dan manajemen tim. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Alternatif Pasif (Passiversatzformen: sich lassen, -bar, sein + zu) sebelum latihan.",
+    "headline": "Beri Masukan Konstruktif & Bina Tim",
+    "subtitle": "Siapkan kosakata kunci untuk membahas pendelegasian tugas, pembinaan tim, serta penyampaian evaluasi yang konstruktif, transparan, dan mandiri.",
     "items": [
       {
         "symbol": "delegieren",
@@ -897,7 +897,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-005",
-      "title": "Alternatif Pasif (Passiversatzformen: sich lassen, -bar, sein + zu)",
+      "title": "Memvariasikan Makna Pasif Secara Elegan",
       "formula": "kann gemacht werden ↔ lässt sich machen ↔ ist machbar ↔ ist zu machen",
       "formulaReading": "Das Problem lässt sich schnell lösen (/lɛst zɪç ʃnɛl ˈløːzn̩/)",
       "explanation": "Mengungkapkan makna pasif dan kemungkinan secara elegan tanpa mengulang 'werden' terus-menerus.",
