@@ -3936,110 +3936,56 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich interessiere für Datenanalyse.'; bentuk baku Jerman adalah 'Ich interessiere mich für Datenanalyse.' — Kata kerja ini wajib disertai 'mich' agar kalimatnya utuh."
   },
   "de-a2-u6-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Kehidupan Kampus & Immatrikulation",
-    "subtitle": "Kosakata registrasi mahasiswa, kuliah, perpustakaan, dan kantin kampus (Mensa) di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Komparativ & Superlativ: Membandingkan Pilihan (als vs. wie) sebelum latihan.",
+    "headline": "Daftar Kuliah, Kantin & Perpus Kampus",
+    "subtitle": "Kenali istilah registrasi mahasiswa, auditorium, kantin Mensa, kartu mahasiswa, dan pinjam buku.",
     "items": [
       {
         "symbol": "die Immatrikulation",
         "reading": "/diː ɪmatʁikulaˈtsi̯oːn/",
         "meaning": "Registrasi resmi mahasiswa",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "Proses pendaftaran status resmi mahasiswa di universitas Jerman setelah surat penerimaan terbit.",
         "speakText": "die Immatrikulation"
-      },
-      {
-        "symbol": "das Semester",
-        "reading": "/das zeˈmɛstɐ/",
-        "meaning": "Semester kuliah",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Cocok dipakai untuk konteks WiSe / SoSe dalam percakapan sehari-hari di Jerman.",
-        "speakText": "das Semester"
-      },
-      {
-        "symbol": "die Vorlesung",
-        "reading": "/diː ˈfoːɐ̯leːzʊŋ/",
-        "meaning": "Kuliah tatap muka",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Vorlesung"
-      },
-      {
-        "symbol": "das Seminar",
-        "reading": "/das zemiˈnaːɐ̯/",
-        "meaning": "Kelas seminar / diskusi",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Cocok dipakai untuk konteks kelas diskusi dalam percakapan sehari-hari di Jerman.",
-        "speakText": "das Seminar"
-      },
-      {
-        "symbol": "der Hörsaal",
-        "reading": "/deːɐ̯ ˈhøːɐ̯zaːl/",
-        "meaning": "Ruang auditorium kuliah",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Latih vokal 'ö': bibir bulat 'o', ucapkan 'e'.",
-        "speakText": "der Hörsaal"
-      }
-    ],
-    "grammarSummary": {
-      "code": "GP-DE-A2-006",
-      "title": "Komparativ & Superlativ: Membandingkan Pilihan (als vs. wie)",
-      "formula": "Sama: so [Adj] wie • Lebih: [Adj]-er als • Paling: am [Adj]-sten / der [Adj]-ste",
-      "formulaReading": "größer als (/ˈɡʁøːsɐ als/) • genauso schnell wie • am besten",
-      "explanation": "Membandingkan dua hal atau menyatakan tingkat tertinggi, termasuk bentuk tak beraturan (gut → besser → am besten).",
-      "examples": [
-        {
-          "jp": "Leben in München ist teurer als in Leipzig.",
-          "reading": "/ˈleːbn̩ ɪn ˈmʏnçn̩ ɪst ˈtɔɪ̯ʁɐ als ɪn ˈlaɪ̯ptsɪç/",
-          "id": "Tinggal di München lebih mahal daripada di Leipzig."
-        },
-        {
-          "jp": "Dieser Vorschlag gefällt mir am besten.",
-          "reading": "/ˈdiːzɐ ˈfoːɐ̯ʃlaːk ɡəˈfɛlt miːɐ̯ am ˈbɛstn̩/",
-          "id": "Usulan ini yang paling saya sukai."
-        }
-      ]
-    },
-    "contrastiveTip": "Hindari 'Der Zug ist schneller wie der Bus.'; bentuk baku Jerman adalah 'Der Zug ist schneller als der Bus.' — Setelah bentuk lebih (Komparativ '-er'), bahasa Jerman baku wajib memakai 'als', bukan 'wie'."
-  },
-  "de-a2-u6-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Komparativ & Superlativ: Membandingkan Pilihan",
-    "subtitle": "Kosakata registrasi mahasiswa, kuliah, perpustakaan, dan kantin kampus (Mensa) di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Komparativ & Superlativ: Membandingkan Pilihan (als vs. wie) sebelum latihan.",
-    "items": [
-      {
-        "symbol": "die Mensa",
-        "reading": "/diː ˈmɛnza/",
-        "meaning": "Kantin mahasiswa",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Mensa"
-      },
-      {
-        "symbol": "die Bibliothek",
-        "reading": "/diː biblioˈteːk/",
-        "meaning": "Perpustakaan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Bibliothek"
       },
       {
         "symbol": "der Studentenausweis",
         "reading": "/deːɐ̯ ʃtuˈdɛntn̩ˌʔaʊ̯svaɪ̯s/",
         "meaning": "Kartu tanda mahasiswa",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Ingat diftong 'ei' selalu dibaca 'ai'.",
+        "mnemonic": "Diftong 'ei' selalu dibaca 'ai'. Kartu ini sekaligus berfungsi untuk makan subsidi di Mensa dan diskon museum.",
         "speakText": "der Studentenausweis"
       },
       {
-        "symbol": "das Semesterticket",
-        "reading": "/das zeˈmɛstɐˌtɪkət/",
-        "meaning": "Tiket transportasi mahasiswa",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Cocok dipakai untuk konteks tiket transit dalam percakapan sehari-hari di Jerman.",
-        "speakText": "das Semesterticket"
+        "symbol": "der Hörsaal",
+        "reading": "/deːɐ̯ ˈhøːɐ̯zaːl/",
+        "meaning": "Ruang auditorium kuliah",
+        "mnemonic": "Latih vokal 'ö': bibir bulat 'o', ucapkan 'e'. Ruang kuliah besar bertingkat, berbeda dari 'Seminarraum' untuk diskusi kecil.",
+        "speakText": "der Hörsaal"
       },
       {
-        "symbol": "die Klausur",
-        "reading": "/diː klaʊ̯ˈzuːɐ̯/",
-        "meaning": "Ujian tertulis mata kuliah",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Klausur"
+        "symbol": "die Mensa",
+        "reading": "/diː ˈmɛnza/",
+        "meaning": "Kantin kampus bersubsidi",
+        "mnemonic": "Kantin khusus mahasiswa di Jerman dengan harga makan siang jauh lebih murah dibanding restoran kota.",
+        "speakText": "die Mensa"
+      },
+      {
+        "symbol": "die Bibliothek",
+        "reading": "/diː biblioˈteːk/",
+        "meaning": "Perpustakaan kampus",
+        "mnemonic": "Kata kerja meminjam buku dari perpustakaan adalah 'ausleihen'.",
+        "speakText": "die Bibliothek"
+      },
+      {
+        "symbol": "das Semester",
+        "reading": "/das zeˈmɛstɐ/",
+        "meaning": "Semester kuliah (WiSe / SoSe)",
+        "mnemonic": "Tahun kuliah Jerman terbagi menjadi 'Wintersemester' (Oktober–Maret) dan 'Sommersemester' (April–September).",
+        "speakText": "das Semester"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A2-006",
-      "title": "Komparativ & Superlativ: Membandingkan Pilihan (als vs. wie)",
-      "formula": "Sama: so [Adj] wie • Lebih: [Adj]-er als • Paling: am [Adj]-sten / der [Adj]-ste",
+      "title": "Bandingkan Kota, Transportasi & Kualitas",
+      "formula": "Sama: so [Sifat] wie • Lebih: [Sifat]-er als • Paling: am [Sifat]-sten / der [Sifat]-ste",
       "formulaReading": "größer als (/ˈɡʁøːsɐ als/) • genauso schnell wie • am besten",
       "explanation": "Membandingkan dua hal atau menyatakan tingkat tertinggi, termasuk bentuk tak beraturan (gut → besser → am besten).",
       "examples": [
@@ -4055,52 +4001,113 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Der Zug ist schneller wie der Bus.'; bentuk baku Jerman adalah 'Der Zug ist schneller als der Bus.' — Setelah bentuk lebih (Komparativ '-er'), bahasa Jerman baku wajib memakai 'als', bukan 'wie'."
+    "contrastiveTip": "Hindari 'Der Zug ist schneller wie der Bus.'; bentuk baku Jerman adalah 'Der Zug ist schneller als der Bus.' — Setelah bentuk lebih ('-er'), bahasa Jerman selalu memakai 'als', bukan 'wie'."
+  },
+  "de-a2-u6-pola-kalimat": {
+    "headline": "Bandingkan Kota, Transportasi & Kualitas",
+    "subtitle": "Pahami beda memakai als vs. so ... wie, akhiran -er dan am ...-sten, serta bentuk khusus seperti besser.",
+    "items": [
+      {
+        "symbol": "teurer als",
+        "reading": "/ˈtɔɪ̯ʁɐ als/",
+        "meaning": "lebih mahal daripada",
+        "mnemonic": "Untuk membandingkan hal yang TIDAK setara ('lebih ... daripada'), selalu pakai akhiran '-er' diikuti 'als' (schneller als, billiger als).",
+        "speakText": "Das Leben ist teurer als dort."
+      },
+      {
+        "symbol": "genauso interessant wie",
+        "reading": "/ɡəˈnaʊ̯zoː ɪntəʁɛˈsant viː/",
+        "meaning": "sama menariknya dengan",
+        "mnemonic": "Jika dua hal SETARA, gunakan kata sifat bentuk dasar di antara 'so / genauso ... wie'.",
+        "speakText": "Der Kurs ist genauso interessant wie der Vormittagskurs."
+      },
+      {
+        "symbol": "gut → besser → am besten",
+        "reading": "/ɡuːt | ˈbɛsɐ | am ˈbɛstn̩/",
+        "meaning": "baik → lebih baik → paling baik",
+        "mnemonic": "Bentuk tak beraturan wajib hafal: 'gut → besser → am besten' dan 'gern → lieber → am liebsten'.",
+        "speakText": "Mein Referat war viel besser als das erste."
+      },
+      {
+        "symbol": "am billigsten",
+        "reading": "/am ˈbɪlɪçstn̩/",
+        "meaning": "paling murah (di akhir kalimat)",
+        "mnemonic": "Tingkat paling tinggi setelah kata kerja memakai pola 'am + [kata sifat]-sten' ('ist am billigsten').",
+        "speakText": "Der Kaffee in der Mensa ist am billigsten."
+      },
+      {
+        "symbol": "viel → mehr → weniger",
+        "reading": "/fiːl | meːɐ̯ | ˈveːnɪɡɐ/",
+        "meaning": "banyak → lebih banyak ↔ lebih sedikit",
+        "mnemonic": "Banyak kata sifat pendek bervokal a/o/u mendapat umlaut: 'groß → größer', sedangkan 'viel' menjadi 'mehr' dan lawannya 'weniger'.",
+        "speakText": "Ich habe mehr Kurse, aber weniger Stress."
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A2-006",
+      "title": "Bandingkan Kota, Transportasi & Kualitas",
+      "formula": "Sama: so [Sifat] wie • Lebih: [Sifat]-er als • Paling: am [Sifat]-sten / der [Sifat]-ste",
+      "formulaReading": "größer als (/ˈɡʁøːsɐ als/) • genauso schnell wie • am besten",
+      "explanation": "Membandingkan dua hal atau menyatakan tingkat tertinggi, termasuk bentuk tak beraturan (gut → besser → am besten).",
+      "examples": [
+        {
+          "jp": "Leben in München ist teurer als in Leipzig.",
+          "reading": "/ˈleːbn̩ ɪn ˈmʏnçn̩ ɪst ˈtɔɪ̯ʁɐ als ɪn ˈlaɪ̯ptsɪç/",
+          "id": "Tinggal di München lebih mahal daripada di Leipzig."
+        },
+        {
+          "jp": "Dieser Vorschlag gefällt mir am besten.",
+          "reading": "/ˈdiːzɐ ˈfoːɐ̯ʃlaːk ɡəˈfɛlt miːɐ̯ am ˈbɛstn̩/",
+          "id": "Usulan ini yang paling saya sukai."
+        }
+      ]
+    },
+    "contrastiveTip": "Hindari 'Der Zug ist schneller wie der Bus.'; bentuk baku Jerman adalah 'Der Zug ist schneller als der Bus.' — Setelah bentuk lebih ('-er'), bahasa Jerman selalu memakai 'als', bukan 'wie'."
   },
   "de-a2-u6-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe A2: Kehidupan Kampus & Immatrikulation",
-    "subtitle": "Kosakata registrasi mahasiswa, kuliah, perpustakaan, dan kantin kampus (Mensa) di Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Komparativ & Superlativ: Membandingkan Pilihan (als vs. wie) sebelum latihan.",
+    "headline": "Bandingkan Biaya Makan, Rute & Ujian",
+    "subtitle": "Latih perbandingan harga kantin, rute ke kampus, dan tingkatan cuaca maupun gunung tertinggi.",
     "items": [
       {
-        "symbol": "das Referat",
-        "reading": "/das ʁefeˈʁaːt/",
-        "meaning": "Presentasi makalah kuliah",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Cocok dipakai untuk konteks presentasi kelas dalam percakapan sehari-hari di Jerman.",
-        "speakText": "das Referat"
+        "symbol": "kalt → kälter",
+        "reading": "/kalt | ˈkɛltɐ/",
+        "meaning": "dingin → lebih dingin",
+        "mnemonic": "Kata sifat 1 suku kata bervokal 'a' mendapat umlaut 'ä' saat dibandingkan ('alt → älter', 'warm → wärmer').",
+        "speakText": "Heute ist es kälter als gestern."
       },
       {
-        "symbol": "die Sprechstunde",
-        "reading": "/diː ˈʃpʁɛçʃtʊndə/",
-        "meaning": "Jam konsultasi dosen",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Sprechstunde"
+        "symbol": "hoch → höher → am höchsten",
+        "reading": "/hoːx | ˈhøːɐ̯ | am ˈhøːçstn̩/",
+        "meaning": "tinggi → lebih tinggi → tertinggi",
+        "mnemonic": "Huruf 'c' menghilang pada 'höher', lalu kembali pada bentuk tertinggi ('der höchste Berg' / 'am höchsten').",
+        "speakText": "Die Zugspitze ist der höchste Berg Deutschlands."
       },
       {
-        "symbol": "das Stipendium",
-        "reading": "/das ʃtiˈpɛndi̯ʊm/",
-        "meaning": "Beasiswa",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Kosakata inti level A2 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
-        "speakText": "das Stipendium"
+        "symbol": "so nah am Campus wie",
+        "reading": "/zoː naː am ˈkampʊs viː/",
+        "meaning": "sama dekatnya ke kampus dengan",
+        "mnemonic": "Untuk setara pakai 'so nah ... wie'; sedangkan bentuk lebih dekat memakai 'näher als' ('nah → näher → am nächsten').",
+        "speakText": "Das Wohnheim liegt so nah am Campus wie meine Wohnung."
       },
       {
-        "symbol": "bestehen",
-        "reading": "/bəˈʃteːən/",
-        "meaning": "Lulus (ujian)",
-        "mnemonic": "Cocok dipakai untuk konteks lulus ujian dalam percakapan sehari-hari di Jerman.",
-        "speakText": "bestehen"
+        "symbol": "am ruhigsten / gesünder",
+        "reading": "/am ˈʁuːɪçstn̩ | ɡəˈzʏndɐ/",
+        "meaning": "paling tenang / lebih sehat",
+        "mnemonic": "'gesund → gesünder' mendapat umlaut 'ü'; keduanya langsung siap dipakai dalam percakapan kampus sehari-hari.",
+        "speakText": "Salat ist gesünder."
       },
       {
-        "symbol": "durchfallen",
-        "reading": "/ˈdʊʁçfalən/",
-        "meaning": "Gagal / tidak lulus ujian",
-        "mnemonic": "Kosakata inti level A2 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
-        "speakText": "durchfallen"
+        "symbol": "dreimal schneller als zu Fuß",
+        "reading": "/ˈdʁaɪ̯maːl ˈʃnɛlɐ als tsuː fuːs/",
+        "meaning": "tiga kali lebih cepat daripada jalan kaki",
+        "mnemonic": "Tambahkan angka pengali ('dreimal', 'doppelt') di depan kata perbandingan untuk menekankan selisihnya.",
+        "speakText": "Mit der U-Bahn bin ich dreimal schneller als zu Fuß."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A2-006",
-      "title": "Komparativ & Superlativ: Membandingkan Pilihan (als vs. wie)",
-      "formula": "Sama: so [Adj] wie • Lebih: [Adj]-er als • Paling: am [Adj]-sten / der [Adj]-ste",
+      "title": "Bandingkan Kota, Transportasi & Kualitas",
+      "formula": "Sama: so [Sifat] wie • Lebih: [Sifat]-er als • Paling: am [Sifat]-sten / der [Sifat]-ste",
       "formulaReading": "größer als (/ˈɡʁøːsɐ als/) • genauso schnell wie • am besten",
       "explanation": "Membandingkan dua hal atau menyatakan tingkat tertinggi, termasuk bentuk tak beraturan (gut → besser → am besten).",
       "examples": [
@@ -4116,51 +4123,58 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Der Zug ist schneller wie der Bus.'; bentuk baku Jerman adalah 'Der Zug ist schneller als der Bus.' — Setelah bentuk lebih (Komparativ '-er'), bahasa Jerman baku wajib memakai 'als', bukan 'wie'."
+    "contrastiveTip": "Hindari 'Der Zug ist schneller wie der Bus.'; bentuk baku Jerman adalah 'Der Zug ist schneller als der Bus.' — Setelah bentuk lebih ('-er'), bahasa Jerman selalu memakai 'als', bukan 'wie'."
   },
   "de-a2-u7-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Verba Refleksif & Berpreposisi",
-    "subtitle": "Pasangan verba + preposisi wajib yang menjadi fondasi tata bahasa Goethe A2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Deklinasi Kata Sifat Dasar (Adjektivdeklination setelah der & ein) sebelum latihan.",
+    "headline": "Pasangkan Kata Kerja & Kata Depan",
+    "subtitle": "Hafalkan pasangan alami seperti warten auf, teilnehmen an, denken an, dan sich freuen auf/über.",
     "items": [
-      {
-        "symbol": "sich freuen auf",
-        "reading": "/zɪç ˈfʁɔɪ̯ən aʊ̯f/",
-        "meaning": "Menantikan dengan gembira",
-        "mnemonic": "Gabungan 'eu/äu' dibaca 'oi'. Frasa praktis level A2 — hafalkan sebagai satu kesatuan agar langsung mengalir saat berbicara.",
-        "speakText": "sich freuen auf"
-      },
-      {
-        "symbol": "sich freuen über",
-        "reading": "/zɪç ˈfʁɔɪ̯ən ˈyːbɐ/",
-        "meaning": "Senang atas sesuatu",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Frasa praktis level A2 — hafalkan sebagai satu kesatuan agar langsung mengalir saat berbicara.",
-        "speakText": "sich freuen über"
-      },
-      {
-        "symbol": "sich interessieren für",
-        "reading": "/zɪç ɪntəʁɛˈsiːʁən fyːɐ̯/",
-        "meaning": "Tertarik pada",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Cocok dipakai untuk konteks + Akk dalam percakapan sehari-hari di Jerman.",
-        "speakText": "sich interessieren für"
-      },
       {
         "symbol": "warten auf",
         "reading": "/ˈvaʁtn̩ aʊ̯f/",
-        "meaning": "Menunggu",
-        "mnemonic": "Huruf 'w' diucapkan seperti 'v' halus. Cocok dipakai untuk konteks + Akk dalam percakapan sehari-hari di Jerman.",
-        "speakText": "warten auf"
+        "meaning": "menunggu seseorang / sesuatu",
+        "mnemonic": "Huruf 'w' dibaca 'v' halus. Selalu berpasangan dengan 'auf' ('Ich warte auf den Zug' = saya menunggu kereta).",
+        "speakText": "Ich warte auf den Zug."
+      },
+      {
+        "symbol": "teilnehmen an",
+        "reading": "/ˈtaɪ̯lneːmən an/",
+        "meaning": "ikut serta / berpartisipasi dalam",
+        "mnemonic": "Selalu berpasangan dengan 'an' + penerima bentuk dem/der ('Nimmst du an dem Sprachkurs teil?').",
+        "speakText": "Ich nehme an dem Sprachkurs teil."
       },
       {
         "symbol": "denken an",
         "reading": "/ˈdɛŋkn̩ an/",
-        "meaning": "Memikirkan / mengingat",
-        "mnemonic": "Cocok dipakai untuk konteks + Akk dalam percakapan sehari-hari di Jerman.",
-        "speakText": "denken an"
+        "meaning": "memikirkan / teringat akan",
+        "mnemonic": "Jangan tertukar dengan bahasa Inggris; 'think about/of' dalam bahasa Jerman memakai 'denken an' ('an Deutschland denken').",
+        "speakText": "Ich denke oft an Deutschland."
+      },
+      {
+        "symbol": "sich freuen auf / über",
+        "reading": "/zɪç ˈfʁɔɪ̯ən aʊ̯f | ˈyːbɐ/",
+        "meaning": "menantikan (akan datang) / senang atas (sudah terjadi)",
+        "mnemonic": "Pakai 'auf' untuk rencana masa depan (liburan bulan Agustus) dan 'über' untuk hal yang baru diterima (hadiah).",
+        "speakText": "Ich freue mich auf den Urlaub."
+      },
+      {
+        "symbol": "sprechen über / sich interessieren für",
+        "reading": "/ˈʃpʁɛçn̩ ˈyːbɐ | ɪntəʁɛˈsiːʁən fyːɐ̯/",
+        "meaning": "membicarakan sesuatu / tertarik pada",
+        "mnemonic": "Setiap pasangan kata depan ini tetap menempel saat membentuk pertanyaan ('Worüber?', 'Wofür?').",
+        "speakText": "Wir sprechen über den neuen Zeitplan."
+      },
+      {
+        "symbol": "sich bedanken für",
+        "reading": "/zɪç bəˈdaŋkn̩ fyːɐ̯/",
+        "meaning": "mengucapkan terima kasih atas",
+        "mnemonic": "Polanya: 'sich bedanken bei [orang] für [bantuan]' ('Wir bedanken uns herzlich für Ihre Hilfe!').",
+        "speakText": "Wir bedanken uns herzlich für Ihre Hilfe."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A2-007",
-      "title": "Deklinasi Kata Sifat Dasar (Adjektivdeklination setelah der & ein)",
+      "title": "Beri Akhiran Sifat Sebelum Kata Benda",
       "formula": "Setelah der/die/das: -e atau -en | Setelah ein/eine: tandai gender (ein neuer / eine neue / ein neues)",
       "formulaReading": "ein neuer Kollege • eine gute Idee • mit dem neuen Team",
       "explanation": "Menambahkan akhiran yang tepat pada kata sifat yang berdiri langsung di depan kata benda.",
@@ -4180,48 +4194,48 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich brauche ein neu Handy.'; bentuk baku Jerman adalah 'Ich brauche ein neues Handy.' — Kata sifat di depan kata benda wajib berakhiran; 'das Handy' (netral) setelah 'ein' memerlukan akhiran '-es'."
   },
   "de-a2-u7-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Deklinasi Kata Sifat Dasar (Adjektivdeklination)",
-    "subtitle": "Pasangan verba + preposisi wajib yang menjadi fondasi tata bahasa Goethe A2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Deklinasi Kata Sifat Dasar (Adjektivdeklination setelah der & ein) sebelum latihan.",
+    "headline": "Beri Akhiran Sifat Sebelum Kata Benda",
+    "subtitle": "Pelajari kapan kata sifat memakai akhiran -e, -es, -er, atau -en setelah der/die/das dan ein/eine.",
     "items": [
       {
-        "symbol": "sprechen über",
-        "reading": "/ˈʃpʁɛçn̩ ˈyːbɐ/",
-        "meaning": "Berbicara tentang",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Cocok dipakai untuk konteks + Akk dalam percakapan sehari-hari di Jerman.",
-        "speakText": "sprechen über"
+        "symbol": "der frische Kaffee",
+        "reading": "/deːɐ̯ ˈfʁɪʃə ˈkafe/",
+        "meaning": "kopi segar (subjek setelah der/die/das)",
+        "mnemonic": "Aturan dasar: setelah artikel tertentu 'der / die / das' di posisi subjek (serta 'die / das' objek langsung), kata sifat cukup berakhir '-e'.",
+        "speakText": "Der frische Kaffee schmeckt mir gut."
       },
       {
-        "symbol": "teilnehmen an",
-        "reading": "/ˈtaɪ̯lneːmən an/",
-        "meaning": "Ikut serta dalam",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks + Dat dalam percakapan sehari-hari di Jerman.",
-        "speakText": "teilnehmen an"
+        "symbol": "ein helles Zimmer",
+        "reading": "/aɪ̯n ˈhɛləs ˈtsɪmɐ/",
+        "meaning": "sebuah kamar yang terang (netral setelah ein)",
+        "mnemonic": "'ein' belum membedakan maskulin dan netral, sehingga benda netral ('das Zimmer') meminjamkan akhirannya ke kata sifat: '-es'.",
+        "speakText": "Wir haben ein helles Zimmer gefunden."
       },
       {
-        "symbol": "sich bedanken für",
-        "reading": "/zɪç bəˈdaŋkn̩ fyːɐ̯/",
-        "meaning": "Berterima kasih atas",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Cocok dipakai untuk konteks + Akk dalam percakapan sehari-hari di Jerman.",
-        "speakText": "sich bedanken für"
+        "symbol": "ein freundlicher Kollege",
+        "reading": "/aɪ̯n ˈfʁɔɪ̯ntlɪçɐ kɔˈleːɡə/",
+        "meaning": "seorang rekan kerja ramah (maskulin setelah ein)",
+        "mnemonic": "Pada subjek maskulin ('der Kollege'), setelah 'ein/mein', kata sifat mengambil akhiran '-er' sebagai penanda maskulin.",
+        "speakText": "Das ist ein sehr freundlicher Kollege."
       },
       {
-        "symbol": "sich entschuldigen für",
-        "reading": "/zɪç ɛntˈʃʊldɪɡn̩ fyːɐ̯/",
-        "meaning": "Meminta maaf atas",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Cocok dipakai untuk konteks + Akk dalam percakapan sehari-hari di Jerman.",
-        "speakText": "sich entschuldigen für"
+        "symbol": "einen warmen Pullover",
+        "reading": "/ˈaɪ̯nən ˈvaʁmən pʊˈloːvɐ/",
+        "meaning": "sebuah sweter hangat (objek langsung maskulin)",
+        "mnemonic": "Kabar baik: pada objek maskulin ('den / einen') DAN seluruh bentuk sesudah 'mit / in / zu' ('dem/einem/einer'), kata sifat SELALU berakhir '-en'!",
+        "speakText": "Ich suche einen warmen Pullover."
       },
       {
-        "symbol": "sich kümmern um",
-        "reading": "/zɪç ˈkʏmɐn ʊm/",
-        "meaning": "Mengurus / memperhatikan",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Cocok dipakai untuk konteks + Akk dalam percakapan sehari-hari di Jerman.",
-        "speakText": "sich kümmern um"
+        "symbol": "mit einem guten Freund / die neuen Kollegen",
+        "reading": "/mɪt ˈaɪ̯nəm ˈɡuːtn̩ fʁɔɪ̯nt | diː ˈnɔɪ̯ən kɔˈleːɡn̩/",
+        "meaning": "bersama teman baik / rekan-rekan baru itu",
+        "mnemonic": "Setelah 'dem/der/einem/einer' maupun artikel jamak 'die / meine / keine', akhiran kata sifatnya selalu '-en'.",
+        "speakText": "Die neuen Kollegen sprechen gut Deutsch."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A2-007",
-      "title": "Deklinasi Kata Sifat Dasar (Adjektivdeklination setelah der & ein)",
+      "title": "Beri Akhiran Sifat Sebelum Kata Benda",
       "formula": "Setelah der/die/das: -e atau -en | Setelah ein/eine: tandai gender (ein neuer / eine neue / ein neues)",
       "formulaReading": "ein neuer Kollege • eine gute Idee • mit dem neuen Team",
       "explanation": "Menambahkan akhiran yang tepat pada kata sifat yang berdiri langsung di depan kata benda.",
@@ -4241,48 +4255,48 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich brauche ein neu Handy.'; bentuk baku Jerman adalah 'Ich brauche ein neues Handy.' — Kata sifat di depan kata benda wajib berakhiran; 'das Handy' (netral) setelah 'ein' memerlukan akhiran '-es'."
   },
   "de-a2-u7-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe A2: Verba Refleksif & Berpreposisi",
-    "subtitle": "Pasangan verba + preposisi wajib yang menjadi fondasi tata bahasa Goethe A2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Deklinasi Kata Sifat Dasar (Adjektivdeklination setelah der & ein) sebelum latihan.",
+    "headline": "Ceritakan Kota, Menu & Benda Sekitar",
+    "subtitle": "Terapkan akhiran kata sifat alami saat memesan menu, memuji kota, dan menceritakan pengalaman.",
     "items": [
       {
-        "symbol": "sich treffen mit",
-        "reading": "/zɪç ˈtʁɛfn̩ mɪt/",
-        "meaning": "Bertemu dengan",
-        "mnemonic": "Cocok dipakai untuk konteks + Dat dalam percakapan sehari-hari di Jerman.",
-        "speakText": "sich treffen mit"
+        "symbol": "zur kleinen Geburtstagsparty",
+        "reading": "/tsuːɐ̯ ˈklaɪ̯nən ɡəˈbuːɐ̯tstaːksˌpaʁti/",
+        "meaning": "ke pesta ulang tahun kecil",
+        "mnemonic": "Setelah 'zur' ('zu der'), 'in einer', atau 'mit einer', semua kata sifat selalu memakai akhiran '-en'.",
+        "speakText": "Kommst du zur kleinen Geburtstagsparty?"
       },
       {
-        "symbol": "sich ärgern über",
-        "reading": "/zɪç ˈɛʁɡɐn ˈyːbɐ/",
-        "meaning": "Merasa kesal terhadap",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Cocok dipakai untuk konteks + Akk dalam percakapan sehari-hari di Jerman.",
-        "speakText": "sich ärgern über"
+        "symbol": "einen großen gemischten Salat",
+        "reading": "/ˈaɪ̯nən ˈɡʁoːsn̩ ɡəˈmɪʃtn̩ zaˈlaːt/",
+        "meaning": "satu salad campur porsi besar",
+        "mnemonic": "Bila ada dua kata sifat berurutan untuk objek maskulin ('der Salat'), keduanya sama-sama memakai '-en'.",
+        "speakText": "Ich hätte gern einen großen gemischten Salat."
       },
       {
-        "symbol": "fragen nach",
-        "reading": "/ˈfʁaːɡn̩ naːx/",
-        "meaning": "Menanyakan tentang",
-        "mnemonic": "Cocok dipakai untuk konteks + Dat dalam percakapan sehari-hari di Jerman.",
-        "speakText": "fragen nach"
+        "symbol": "ein kaltes Mineralwasser",
+        "reading": "/aɪ̯n ˈkaltəs mɪnəˈʁaːlvasɐ/",
+        "meaning": "satu air mineral dingin (netral)",
+        "mnemonic": "Kata benda netral ('das Wasser', 'das Fahrrad') setelah 'ein / mein' tetap memerlukan akhiran '-es'.",
+        "speakText": "Ich hätte gern ein kaltes Mineralwasser."
       },
       {
-        "symbol": "helfen bei",
-        "reading": "/ˈhɛlfn̩ baɪ̯/",
-        "meaning": "Membantu dalam hal",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks + Dat dalam percakapan sehari-hari di Jerman.",
-        "speakText": "helfen bei"
+        "symbol": "frische Brötchen",
+        "reading": "/ˈfʁɪʃə ˈbʁøːtçn̩/",
+        "meaning": "roti bun segar (jamak tanpa artikel)",
+        "mnemonic": "Jika benda jamak berdiri TANPA artikel di depannya ('die / meine'), kata sifat meminjam '-e' dari 'die' ('frische Brötchen').",
+        "speakText": "Wir kaufen jeden Samstag frische Brötchen."
       },
       {
-        "symbol": "anfangen mit",
-        "reading": "/ˈanfaŋən mɪt/",
-        "meaning": "Memulai dengan",
-        "mnemonic": "Cocok dipakai untuk konteks + Dat dalam percakapan sehari-hari di Jerman.",
-        "speakText": "anfangen mit"
+        "symbol": "eine wunderschöne alte Stadt",
+        "reading": "/ˈaɪ̯nə ˈvʊndɐʃøːnə ˈaltə ʃtat/",
+        "meaning": "sebuah kota tua yang sangat indah",
+        "mnemonic": "Setelah 'eine' untuk kata benda feminin ('die Stadt'), semua kata sifat yang berurutan memakai '-e'.",
+        "speakText": "Heidelberg ist eine wunderschöne alte Stadt."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A2-007",
-      "title": "Deklinasi Kata Sifat Dasar (Adjektivdeklination setelah der & ein)",
+      "title": "Beri Akhiran Sifat Sebelum Kata Benda",
       "formula": "Setelah der/die/das: -e atau -en | Setelah ein/eine: tandai gender (ein neuer / eine neue / ein neues)",
       "formulaReading": "ein neuer Kollege • eine gute Idee • mit dem neuen Team",
       "explanation": "Menambahkan akhiran yang tepat pada kata sifat yang berdiri langsung di depan kata benda.",
@@ -4302,48 +4316,48 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich brauche ein neu Handy.'; bentuk baku Jerman adalah 'Ich brauche ein neues Handy.' — Kata sifat di depan kata benda wajib berakhiran; 'das Handy' (netral) setelah 'ein' memerlukan akhiran '-es'."
   },
   "de-a2-u8-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Ungkapan Sosial & Layanan",
-    "subtitle": "Ekspresi sopan dan santai saat bersosialisasi, menawar bantuan, dan bernegosiasi ringan. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjunktiv II Sopan: könnten, würden, hätten, wären sebelum latihan.",
+    "headline": "Balas Maaf, Setuju & Tolak Halus",
+    "subtitle": "Kuasai respons sosial paling alami seperti Das macht nichts, Keine Ursache, Wie wäre es mit, dan Einverstanden.",
     "items": [
       {
         "symbol": "Es tut mir wirklich leid",
         "reading": "/ɛs tuːt miːɐ̯ ˈvɪʁklɪç laɪ̯t/",
         "meaning": "Saya sungguh-sungguh minta maaf",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks maaf tulus dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Diftong 'ei' selalu dibaca 'ai'. Cara tulus meminta maaf atas kelupaan atau keterlambatan.",
         "speakText": "Es tut mir wirklich leid"
       },
       {
         "symbol": "Das macht nichts",
         "reading": "/das maxt nɪçts/",
-        "meaning": "Tidak apa-apa",
-        "mnemonic": "Cocok dipakai untuk konteks memaafkan dalam percakapan sehari-hari di Jerman.",
+        "meaning": "Tidak apa-apa / jangan khawatir",
+        "mnemonic": "Balasan hangat yang langsung menenangkan ketika teman atau rekan kerja meminta maaf.",
         "speakText": "Das macht nichts"
       },
       {
         "symbol": "Keine Ursache",
         "reading": "/ˈkaɪ̯nə ˈuːɐ̯zaxə/",
         "meaning": "Sama-sama / tidak perlu sungkan",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks balasan terima kasih dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Alternatif sopan selain 'Gern geschehen!' setelah seseorang mengucapkan terima kasih tulus.",
         "speakText": "Keine Ursache"
       },
       {
         "symbol": "Wie wäre es mit...?",
         "reading": "/viː ˈvɛːʁə ɛs mɪt/",
         "meaning": "Bagaimana kalau kita...?",
-        "mnemonic": "Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'. Cocok dipakai untuk konteks usulan dalam percakapan sehari-hari di Jerman.",
-        "speakText": "Wie wäre es mit...?"
+        "mnemonic": "Huruf 'ä' dibaca 'e' terbuka. Sangat populer untuk mengajukan usulan waktu, tempat, atau ide jalan bersama.",
+        "speakText": "Wie wäre es mit einem Kaffee?"
       },
       {
         "symbol": "Einverstanden!",
         "reading": "/ˈaɪ̯nfɛɐ̯ʃtandn̩/",
         "meaning": "Setuju / sepakat!",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Kosakata inti level A2 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Diftong 'ei' dibaca 'ai'. Dipakai saat langsung menyetujui jadwal atau kesepakatan berdua.",
         "speakText": "Einverstanden!"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A2-008",
-      "title": "Konjunktiv II Sopan: könnten, würden, hätten, wären",
+      "title": "Ajukan Permintaan & Pesanan Lebih Sopan",
       "formula": "Könnten Sie + ... + [Infinitiv]? | Ich hätte gern... | Würden Sie bitte...?",
       "formulaReading": "Könnten Sie mir bitte helfen? (/ˈkœntn̩ ziː miːɐ̯ ˈbɪtə ˈhɛlfn̩/)",
       "explanation": "Melembutkan permintaan, saran, dan pengandaian sederhana agar terdengar sangat santun dan profesional.",
@@ -4360,51 +4374,112 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Ich habe gern ein Glas Wasser.'; bentuk baku Jerman adalah 'Ich hätte gern ein Glas Wasser.' — 'Ich hätte gern...' (Konjunktiv II) jauh lebih sopan dan alami untuk memesan atau meminta sesuatu."
+    "contrastiveTip": "Hindari 'Ich habe gern ein Glas Wasser.'; bentuk baku Jerman adalah 'Ich hätte gern ein Glas Wasser.' — Memakai 'Ich hätte gern...' terdengar jauh lebih sopan dan alami saat memesan."
   },
   "de-a2-u8-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konjunktiv II Sopan: könnten, würden, hätten, w",
-    "subtitle": "Ekspresi sopan dan santai saat bersosialisasi, menawar bantuan, dan bernegosiasi ringan. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjunktiv II Sopan: könnten, würden, hätten, wären sebelum latihan.",
+    "headline": "Ajukan Permintaan & Pesanan Lebih Sopan",
+    "subtitle": "Pelajari bentuk halus könnten, würden, hätten, wären, dan dürfte agar terdengar santun di kafe, hotel, atau kantor.",
     "items": [
       {
-        "symbol": "Das passt mir gut",
-        "reading": "/das past miːɐ̯ ɡuːt/",
-        "meaning": "Jadwal itu cocok untuk saya",
-        "mnemonic": "Cocok dipakai untuk konteks jadwal cocok dalam percakapan sehari-hari di Jerman.",
-        "speakText": "Das passt mir gut"
+        "symbol": "Ich hätte gern...",
+        "reading": "/ɪç ˈhɛtə ɡɛʁn/",
+        "meaning": "Saya ingin meminta / memesan...",
+        "mnemonic": "Dengan umlaut 'ä', 'Ich hätte gern...' menjadi cara paling sopan dan standar di restoran maupun loket layanan.",
+        "speakText": "Ich hätte gern ein Glas Orangensaft."
+      },
+      {
+        "symbol": "Könnten Sie mir helfen?",
+        "reading": "/ˈkœntn̩ ziː miːɐ̯ ˈhɛlfn̩/",
+        "meaning": "Sudikah / bisakah Anda membantu saya?",
+        "mnemonic": "Umlaut 'ö' pada 'Könnten' melembutkan nada kalimat sehingga jauh lebih hormat daripada 'Können Sie...'.",
+        "speakText": "Könnten Sie mir bitte kurz helfen?"
+      },
+      {
+        "symbol": "Ich würde gern... / Würden Sie...?",
+        "reading": "/ɪç ˈvʏʁdə ɡɛʁn | ˈvʏʁdn̩ ziː/",
+        "meaning": "Saya ingin... / Sudikah Anda...?",
+        "mnemonic": "Untuk mayoritas kata kerja aksi, gabungkan 'würde / würden' (dengan ü!) + bentuk dasar kata kerja di posisi akhir.",
+        "speakText": "Würden Sie das bitte wiederholen?"
+      },
+      {
+        "symbol": "Das wäre sehr schön!",
+        "reading": "/das ˈvɛːʁə zeːɐ̯ ʃøːn/",
+        "meaning": "Itu pasti sangat menyenangkan!",
+        "mnemonic": "Bentuk halus dari 'sein' adalah 'wäre / wären' — jangan pernah menggantinya dengan 'würde sein'.",
+        "speakText": "Das wäre wirklich sehr schön!"
+      },
+      {
+        "symbol": "Dürfte ich das Fenster öffnen?",
+        "reading": "/ˈdʏʁftə ɪç das ˈfɛnstɐ ˈœfnən/",
+        "meaning": "Bolehkah saya membuka jendela?",
+        "mnemonic": "'Dürfte ich...' lebih halus dan berhati-hati daripada 'Darf ich...' di ruangan rapat atau kereta.",
+        "speakText": "Dürfte ich hier kurz das Fenster öffnen?"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A2-008",
+      "title": "Ajukan Permintaan & Pesanan Lebih Sopan",
+      "formula": "Könnten Sie + ... + [Infinitiv]? | Ich hätte gern... | Würden Sie bitte...?",
+      "formulaReading": "Könnten Sie mir bitte helfen? (/ˈkœntn̩ ziː miːɐ̯ ˈbɪtə ˈhɛlfn̩/)",
+      "explanation": "Melembutkan permintaan, saran, dan pengandaian sederhana agar terdengar sangat santun dan profesional.",
+      "examples": [
+        {
+          "jp": "Könnten Sie mir bitte die Unterlagen per E-Mail senden?",
+          "reading": "/ˈkœntn̩ ziː miːɐ̯ ˈbɪtə diː ˈʊntɐlaːɡn̩ pɛɐ̯ ˈiːmeːl ˈzɛndn̩/",
+          "id": "Bisakah Anda mengirimkan berkas-berkas itu lewat email kepada saya?"
+        },
+        {
+          "jp": "Ich hätte gern einen Termin am Donnerstagvormittag.",
+          "reading": "/ɪç ˈhɛtə ɡɛʁn ˈaɪ̯nən tɛʁˈmiːn am ˈdɔnɐstaːkˌfoːɐ̯mɪtaːk/",
+          "id": "Saya ingin membuat janji pada Kamis pagi."
+        }
+      ]
+    },
+    "contrastiveTip": "Hindari 'Ich habe gern ein Glas Wasser.'; bentuk baku Jerman adalah 'Ich hätte gern ein Glas Wasser.' — Memakai 'Ich hätte gern...' terdengar jauh lebih sopan dan alami saat memesan."
+  },
+  "de-a2-u8-menyimak-bicara": {
+    "headline": "Beri Saran & Atur Jadwal Alternatif",
+    "subtitle": "Latih kalimat saran dengan solltest, menolak halus, dan meminta meja restoran atau kue secara ramah.",
+    "items": [
+      {
+        "symbol": "Wie wäre es stattdessen...?",
+        "reading": "/viː ˈvɛːʁə ɛs ʃtatˈdɛsn̩/",
+        "meaning": "Bagaimana kalau sebagai gantinya...?",
+        "mnemonic": "'stattdessen' (sebagai gantinya) sangat berguna untuk menawarkan waktu alternatif saat jadwal sebelumnya bentrok.",
+        "speakText": "Wie wäre es stattdessen am Mittwoch?"
+      },
+      {
+        "symbol": "Hätten Sie vielleicht...?",
+        "reading": "/ˈhɛtn̩ ziː fiˈlaɪ̯çt/",
+        "meaning": "Apakah Anda barangkali punya...?",
+        "mnemonic": "Menambahkan kata 'vielleicht' (mungkin/barangkali) bersama 'Hätten Sie' atau 'Könnten Sie' membuat permintaan jauh lebih ramah.",
+        "speakText": "Hätten Sie vielleicht noch einen Tisch frei?"
+      },
+      {
+        "symbol": "du solltest / Sie sollten",
+        "reading": "/duː ˈzɔltəst | ziː ˈzɔltn̩/",
+        "meaning": "kamu / Anda sebaiknya...",
+        "mnemonic": "Dipakai dokter, guru, maupun teman untuk memberi saran bermanfaat tanpa terkesan memerintah.",
+        "speakText": "Du solltest heute früher ins Bett gehen."
+      },
+      {
+        "symbol": "Das wäre eine wunderbare Idee!",
+        "reading": "/das ˈvɛːʁə ˈaɪ̯nə ˈvʊndɐbaːʁə iˈdeː/",
+        "meaning": "Itu akan menjadi ide yang luar biasa!",
+        "mnemonic": "Respons antusias dan sopan ketika menerima usulan rencana dari lawan bicara.",
+        "speakText": "Oh ja, das wäre eine wunderbare Idee!"
       },
       {
         "symbol": "Leider geht es nicht",
         "reading": "/ˈlaɪ̯dɐ ɡeːt ɛs nɪçt/",
         "meaning": "Sayangnya tidak bisa",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks menolak halus dalam percakapan sehari-hari di Jerman.",
-        "speakText": "Leider geht es nicht"
-      },
-      {
-        "symbol": "Könnten Sie das wiederholen?",
-        "reading": "/ˈkœntn̩ ziː das viːdɐˈhoːlən/",
-        "meaning": "Bisakah Anda mengulanginya?",
-        "mnemonic": "Latih vokal 'ö': bibir bulat 'o', ucapkan 'e'. Cocok dipakai untuk konteks klarifikasi dalam percakapan sehari-hari di Jerman.",
-        "speakText": "Könnten Sie das wiederholen?"
-      },
-      {
-        "symbol": "Ich habe eine Bitte",
-        "reading": "/ɪç ˈhaːbə ˈaɪ̯nə ˈbɪtə/",
-        "meaning": "Saya punya satu permintaan",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks meminta tolong dalam percakapan sehari-hari di Jerman.",
-        "speakText": "Ich habe eine Bitte"
-      },
-      {
-        "symbol": "Bescheid geben",
-        "reading": "/bəˈʃaɪ̯t ˈɡeːbn̩/",
-        "meaning": "Memberi tahu / mengabari",
-        "mnemonic": "Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut. Cocok dipakai untuk konteks memberi kabar dalam percakapan sehari-hari di Jerman.",
-        "speakText": "Bescheid geben"
+        "mnemonic": "Saat menolak ajakan, biasakan mendahulukan apresiasi ('Vielen Dank für die Einladung, aber leider geht es nicht').",
+        "speakText": "Vielen Dank, aber leider geht es nicht."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A2-008",
-      "title": "Konjunktiv II Sopan: könnten, würden, hätten, wären",
+      "title": "Ajukan Permintaan & Pesanan Lebih Sopan",
       "formula": "Könnten Sie + ... + [Infinitiv]? | Ich hätte gern... | Würden Sie bitte...?",
       "formulaReading": "Könnten Sie mir bitte helfen? (/ˈkœntn̩ ziː miːɐ̯ ˈbɪtə ˈhɛlfn̩/)",
       "explanation": "Melembutkan permintaan, saran, dan pengandaian sederhana agar terdengar sangat santun dan profesional.",
@@ -4421,112 +4496,58 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Ich habe gern ein Glas Wasser.'; bentuk baku Jerman adalah 'Ich hätte gern ein Glas Wasser.' — 'Ich hätte gern...' (Konjunktiv II) jauh lebih sopan dan alami untuk memesan atau meminta sesuatu."
-  },
-  "de-a2-u8-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe A2: Ungkapan Sosial & Layanan",
-    "subtitle": "Ekspresi sopan dan santai saat bersosialisasi, menawar bantuan, dan bernegosiasi ringan. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjunktiv II Sopan: könnten, würden, hätten, wären sebelum latihan.",
-    "items": [
-      {
-        "symbol": "Lust haben auf",
-        "reading": "/lʊst ˈhaːbn̩ aʊ̯f/",
-        "meaning": "Berminat / ingin melakukan",
-        "mnemonic": "Frasa praktis level A2 — hafalkan sebagai satu kesatuan agar langsung mengalir saat berbicara.",
-        "speakText": "Lust haben auf"
-      },
-      {
-        "symbol": "Recht haben",
-        "reading": "/ʁɛçt ˈhaːbn̩/",
-        "meaning": "Benar (pendapatnya)",
-        "mnemonic": "Cocok dipakai untuk konteks membenarkan dalam percakapan sehari-hari di Jerman.",
-        "speakText": "Recht haben"
-      },
-      {
-        "symbol": "im Voraus",
-        "reading": "/ɪm ˈfoːʁaʊ̯s/",
-        "meaning": "Sebelumnya (mis. terima kasih sebelumnya)",
-        "mnemonic": "Cocok dipakai untuk konteks di muka dalam percakapan sehari-hari di Jerman.",
-        "speakText": "im Voraus"
-      },
-      {
-        "symbol": "zum Glück",
-        "reading": "/tsʊm ɡlʏk/",
-        "meaning": "Untungnya / syukurlah",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Cocok dipakai untuk konteks lega dalam percakapan sehari-hari di Jerman.",
-        "speakText": "zum Glück"
-      },
-      {
-        "symbol": "auf jeden Fall",
-        "reading": "/aʊ̯f ˈjeːdn̩ fal/",
-        "meaning": "Pastinya / bagaimanapun juga",
-        "mnemonic": "Frasa praktis level A2 — hafalkan sebagai satu kesatuan agar langsung mengalir saat berbicara.",
-        "speakText": "auf jeden Fall"
-      }
-    ],
-    "grammarSummary": {
-      "code": "GP-DE-A2-008",
-      "title": "Konjunktiv II Sopan: könnten, würden, hätten, wären",
-      "formula": "Könnten Sie + ... + [Infinitiv]? | Ich hätte gern... | Würden Sie bitte...?",
-      "formulaReading": "Könnten Sie mir bitte helfen? (/ˈkœntn̩ ziː miːɐ̯ ˈbɪtə ˈhɛlfn̩/)",
-      "explanation": "Melembutkan permintaan, saran, dan pengandaian sederhana agar terdengar sangat santun dan profesional.",
-      "examples": [
-        {
-          "jp": "Könnten Sie mir bitte die Unterlagen per E-Mail senden?",
-          "reading": "/ˈkœntn̩ ziː miːɐ̯ ˈbɪtə diː ˈʊntɐlaːɡn̩ pɛɐ̯ ˈiːmeːl ˈzɛndn̩/",
-          "id": "Bisakah Anda mengirimkan berkas-berkas itu lewat email kepada saya?"
-        },
-        {
-          "jp": "Ich hätte gern einen Termin am Donnerstagvormittag.",
-          "reading": "/ɪç ˈhɛtə ɡɛʁn ˈaɪ̯nən tɛʁˈmiːn am ˈdɔnɐstaːkˌfoːɐ̯mɪtaːk/",
-          "id": "Saya ingin membuat janji pada Kamis pagi."
-        }
-      ]
-    },
-    "contrastiveTip": "Hindari 'Ich habe gern ein Glas Wasser.'; bentuk baku Jerman adalah 'Ich hätte gern ein Glas Wasser.' — 'Ich hätte gern...' (Konjunktiv II) jauh lebih sopan dan alami untuk memesan atau meminta sesuatu."
+    "contrastiveTip": "Hindari 'Ich habe gern ein Glas Wasser.'; bentuk baku Jerman adalah 'Ich hätte gern ein Glas Wasser.' — Memakai 'Ich hätte gern...' terdengar jauh lebih sopan dan alami saat memesan."
   },
   "de-a2-u9-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Kosakata Teks & Pengumuman Goethe",
-    "subtitle": "Kosakata kunci untuk membaca artikel pendek, email, dan papan informasi ujian Goethe A2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Pertanyaan Tidak Langsung (Indirekte Fragen: ob & W-Fragen) sebelum latihan.",
+    "headline": "Pahami Jam Buka, Harga & Acara",
+    "subtitle": "Kenali kosakata penting papan informasi Jerman seperti Öffnungszeiten, Eintritt, ermäßigt, dan Veranstaltung.",
     "items": [
       {
         "symbol": "die Öffnungszeiten",
         "reading": "/diː ˈœfnʊŋsˌtsaɪ̯tn̩/",
         "meaning": "Jam operasional buka",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Latih vokal 'ö': bibir bulat 'o', ucapkan 'e'.",
+        "mnemonic": "Latih vokal 'ö': bibir bulat 'o', ucapkan 'e'. Selalu berbentuk jamak sehingga pertanyaannya memakai 'sind' ('Wie sind Ihre Öffnungszeiten?').",
         "speakText": "die Öffnungszeiten"
       },
       {
         "symbol": "der Eintritt",
         "reading": "/deːɐ̯ ˈaɪ̯ntʁɪt/",
-        "meaning": "Biaya masuk / akses masuk",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Ingat diftong 'ei' selalu dibaca 'ai'.",
+        "meaning": "Biaya masuk / tiket masuk",
+        "mnemonic": "Diftong 'ei' dibaca 'ai'. Sering diikuti kata 'frei' atau 'kostenlos' pada papan pengumuman museum.",
         "speakText": "der Eintritt"
+      },
+      {
+        "symbol": "ermäßigt",
+        "reading": "/ɛɐ̯ˈmɛːsɪçt/",
+        "meaning": "Bertarif potongan (diskon pelajar/lansia)",
+        "mnemonic": "Huruf 'ß' selalu dibaca 's' tajam. Bentuk kata benda dari kata sifat ini adalah 'die Ermäßigung' (diskon/potongan).",
+        "speakText": "ermäßigt"
       },
       {
         "symbol": "kostenlos",
         "reading": "/ˈkɔstn̩loːs/",
         "meaning": "Gratis tanpa biaya",
-        "mnemonic": "Kosakata inti level A2 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Akhiran '-los' berarti 'tanpa' ('Kosten' + '-los' = bebas biaya).",
         "speakText": "kostenlos"
-      },
-      {
-        "symbol": "ermäßigt",
-        "reading": "/ɛɐ̯ˈmɛːsɪçt/",
-        "meaning": "Harga potongan (diskon pelajar)",
-        "mnemonic": "Huruf 'ß' selalu dibaca 's' tajam (bukan 'b'). Cocok dipakai untuk konteks diskon mahasiswa dalam percakapan sehari-hari di Jerman.",
-        "speakText": "ermäßigt"
       },
       {
         "symbol": "die Veranstaltung",
         "reading": "/diː fɛɐ̯ˈanʃtaltʊŋ/",
         "meaning": "Acara / kegiatan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "Istilah resmi untuk seminar, pameran, konser, maupun acara komunitas.",
         "speakText": "die Veranstaltung"
+      },
+      {
+        "symbol": "der Bericht / die Anmeldung",
+        "reading": "/deːɐ̯ bəˈʁɪçt | diː ˈanmɛldʊŋ/",
+        "meaning": "Laporan / pendaftaran acara",
+        "mnemonic": "Dua kosakata inti papan informasi kampus dan kerja ('vor der Veranstaltung' = sebelum acara dimulai).",
+        "speakText": "der aktuelle Bericht"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A2-009",
-      "title": "Pertanyaan Tidak Langsung (Indirekte Fragen: ob & W-Fragen)",
+      "title": "Tanya Informasi dengan Lebih Sopan",
       "formula": "[Pembuka Sopan], + ob / wo / wann / wie + [Subjekt] + ... + [Verb di Akhir]",
       "formulaReading": "Wissen Sie, ob der Zug pünktlich abfährt? (/ɔp deːɐ̯ tsuːk ... ˈapfɛːɐ̯t/)",
       "explanation": "Mengajukan pertanyaan secara lebih sopan menggunakan 'ob' (apakah) atau kata tanya W- dengan kata kerja di akhir.",
@@ -4546,48 +4567,48 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Wissen Sie, wann öffnet die Bibliothek?'; bentuk baku Jerman adalah 'Wissen Sie, wann die Bibliothek öffnet?' — Pada pertanyaan tidak langsung setelah 'wann', kata kerja 'öffnet' wajib berada di posisi paling akhir."
   },
   "de-a2-u9-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Pertanyaan Tidak Langsung (Indirekte Fragen: ob)",
-    "subtitle": "Kosakata kunci untuk membaca artikel pendek, email, dan papan informasi ujian Goethe A2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Pertanyaan Tidak Langsung (Indirekte Fragen: ob & W-Fragen) sebelum latihan.",
+    "headline": "Tanya Informasi dengan Lebih Sopan",
+    "subtitle": "Pelajari cara menyusun pertanyaan tidak langsung memakai ob (apakah) dan kata tanya seperti wo atau wann dengan kata kerja di akhir.",
     "items": [
       {
-        "symbol": "der Teilnehmer",
-        "reading": "/deːɐ̯ ˈtaɪ̯lneːmɐ/",
-        "meaning": "Peserta",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "der Teilnehmer"
+        "symbol": "Wissen Sie, ob...?",
+        "reading": "/ˈvɪsn̩ ziː ɔp/",
+        "meaning": "Apakah Anda tahu apakah...?",
+        "mnemonic": "Pertanyaan Ya/Tidak yang diselipkan ke kalimat sopan wajib memakai 'ob' (bukan 'wenn'!), lalu kata kerjanya pindah ke paling akhir.",
+        "speakText": "Wissen Sie, ob das Museum heute geöffnet hat?"
       },
       {
-        "symbol": "die Anmeldung",
-        "reading": "/diː ˈanmɛldʊŋ/",
-        "meaning": "Pendaftaran",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Anmeldung"
+        "symbol": "..., wann der ICE abfährt?",
+        "reading": "/van deːɐ̯ iːtseːˈʔeː ˈapfɛːɐ̯t/",
+        "meaning": "...kapan kereta ICE berangkat?",
+        "mnemonic": "Setelah kata tanya 'wann', kata kerja terpisah ('abfahren') kembali menyatu utuh menjadi 'abfährt' di posisi akhir.",
+        "speakText": "Können Sie mir sagen, wann der nächste ICE abfährt?"
       },
       {
-        "symbol": "der Bericht",
-        "reading": "/deːɐ̯ bəˈʁɪçt/",
-        "meaning": "Laporan / berita singkat",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kosakata inti level A2 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
-        "speakText": "der Bericht"
+        "symbol": "..., wo der Eingang ist",
+        "reading": "/voː deːɐ̯ ˈaɪ̯nɡaŋ ɪst/",
+        "meaning": "...di mana pintu masuknya berada",
+        "mnemonic": "Jangan tulis 'wo ist der Eingang'; di akhir anak kalimat tanya, 'ist' selalu menunggu di paling belakang.",
+        "speakText": "Ich weiß nicht, wo der Eingang zum Hörsaal ist."
       },
       {
-        "symbol": "die Erfahrung",
-        "reading": "/diː ɛɐ̯ˈfaːʁʊŋ/",
-        "meaning": "Pengalaman",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Erfahrung"
+        "symbol": "..., wie viel der Eintritt kostet?",
+        "reading": "/viː fiːl deːɐ̯ ˈaɪ̯ntʁɪt ˈkɔstət/",
+        "meaning": "...berapa harga tiket masuknya?",
+        "mnemonic": "Pasangan 'wie viel' (berapa) dan 'wie lange' (berapa lama) menjaga subjek dulu, barulah 'kostet' atau 'dauert' di akhir.",
+        "speakText": "Könnten Sie mir sagen, wie viel der Eintritt kostet?"
       },
       {
-        "symbol": "der Vorteil",
-        "reading": "/deːɐ̯ ˈfoːɐ̯taɪ̯l/",
-        "meaning": "Keuntungan / kelebihan",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "der Vorteil"
+        "symbol": "Könnten Sie mir sagen, ob...?",
+        "reading": "/ˈkœntn̩ ziː miːɐ̯ ˈzaːɡn̩ ɔp/",
+        "meaning": "Bisakah Anda memberi tahu saya apakah...?",
+        "mnemonic": "Pembuka super sopan di Jerman saat bertanya kepada petugas loket atau orang baru di jalan.",
+        "speakText": "Könnten Sie mir sagen, ob der Bus zum Bahnhof fährt?"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A2-009",
-      "title": "Pertanyaan Tidak Langsung (Indirekte Fragen: ob & W-Fragen)",
+      "title": "Tanya Informasi dengan Lebih Sopan",
       "formula": "[Pembuka Sopan], + ob / wo / wann / wie + [Subjekt] + ... + [Verb di Akhir]",
       "formulaReading": "Wissen Sie, ob der Zug pünktlich abfährt? (/ɔp deːɐ̯ tsuːk ... ˈapfɛːɐ̯t/)",
       "explanation": "Mengajukan pertanyaan secara lebih sopan menggunakan 'ob' (apakah) atau kata tanya W- dengan kata kerja di akhir.",
@@ -4607,48 +4628,48 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Wissen Sie, wann öffnet die Bibliothek?'; bentuk baku Jerman adalah 'Wissen Sie, wann die Bibliothek öffnet?' — Pada pertanyaan tidak langsung setelah 'wann', kata kerja 'öffnet' wajib berada di posisi paling akhir."
   },
   "de-a2-u9-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe A2: Kosakata Teks & Pengumuman Goethe",
-    "subtitle": "Kosakata kunci untuk membaca artikel pendek, email, dan papan informasi ujian Goethe A2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Pertanyaan Tidak Langsung (Indirekte Fragen: ob & W-Fragen) sebelum latihan.",
+    "headline": "Tanya Rute & Tarif di Loket",
+    "subtitle": "Praktikkan kalimat bertanya sopan tentang peron kereta, pemandu tur, toilet umum, dan diskon pelajar.",
     "items": [
       {
-        "symbol": "der Nachteil",
-        "reading": "/deːɐ̯ ˈnaːxtaɪ̯l/",
-        "meaning": "Kerugian / kekurangan",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "der Nachteil"
+        "symbol": "auf welchem Gleis der Zug ankommt",
+        "reading": "/aʊ̯f ˈvɛlçəm ɡlaɪ̯s deːɐ̯ tsuːk ˈankɔmt/",
+        "meaning": "di peron mana kereta tersebut tiba",
+        "mnemonic": "Jika kata tanya diawali preposisi ('auf welchem Gleis'), seluruh frasa tetap utuh di depan dan kata kerja ('ankommt') di akhir.",
+        "speakText": "Ich weiß noch nicht, auf welchem Gleis der Zug ankommt."
       },
       {
-        "symbol": "die Meinung",
-        "reading": "/diː ˈmaɪ̯nʊŋ/",
-        "meaning": "Pendapat / opini",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "die Meinung"
+        "symbol": "Wissen Sie, wer die Führung leitet?",
+        "reading": "/ˈvɪsn̩ ziː veːɐ̯ diː ˈfyːʁʊŋ ˈlaɪ̯tət/",
+        "meaning": "Apakah Anda tahu siapa yang memandu tur?",
+        "mnemonic": "Gunakan 'wer' saat menanyakan subjek orang ('siapa yang memimpin...'), bukan 'was' atau 'wen'.",
+        "speakText": "Wissen Sie zufällig, wer die Führung leitet?"
       },
       {
-        "symbol": "der Unterschied",
-        "reading": "/deːɐ̯ ˈʊntɐʃiːt/",
-        "meaning": "Perbedaan",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut.",
-        "speakText": "der Unterschied"
+        "symbol": "wo hier die Toilette ist?",
+        "reading": "/voː hiːɐ̯ diː to̯aˈlɛtə ɪst/",
+        "meaning": "di mana letak toilet di sini?",
+        "mnemonic": "Kalimat penyelamat di tempat umum: 'Entschuldigung, können Sie mir sagen, wo hier die Toilette ist?'.",
+        "speakText": "Können Sie mir sagen, wo hier die Toilette ist?"
+      },
+      {
+        "symbol": "Darf ich fragen, ob es... gibt?",
+        "reading": "/daʁf ɪç ˈfʁaːɡn̩ ɔp ɛs ɡiːpt/",
+        "meaning": "Boleh saya bertanya apakah ada...?",
+        "mnemonic": "Cara halus menanyakan potongan tarif mahasiswa ('eine Ermäßigung für Studierende') di loket tiket.",
+        "speakText": "Darf ich fragen, ob es eine Ermäßigung gibt?"
       },
       {
         "symbol": "empfehlen",
         "reading": "/ɛmˈpfeːlən/",
-        "meaning": "Merekomendasikan",
-        "mnemonic": "Cocok dipakai untuk konteks er empfiehlt dalam percakapan sehari-hari di Jerman.",
-        "speakText": "empfehlen"
-      },
-      {
-        "symbol": "vergleichen",
-        "reading": "/fɛɐ̯ˈɡlaɪ̯çn̩/",
-        "meaning": "Membandingkan",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Kosakata inti level A2 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
-        "speakText": "vergleichen"
+        "meaning": "merekomendasikan / menyarankan",
+        "mnemonic": "Perhatikan perubahan vokal khusus untuk 'du/er/sie': 'ich empfehle', tetapi 'er empfiehlt'.",
+        "speakText": "Welches Café können Sie mir empfehlen?"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A2-009",
-      "title": "Pertanyaan Tidak Langsung (Indirekte Fragen: ob & W-Fragen)",
+      "title": "Tanya Informasi dengan Lebih Sopan",
       "formula": "[Pembuka Sopan], + ob / wo / wann / wie + [Subjekt] + ... + [Verb di Akhir]",
       "formulaReading": "Wissen Sie, ob der Zug pünktlich abfährt? (/ɔp deːɐ̯ tsuːk ... ˈapfɛːɐ̯t/)",
       "explanation": "Mengajukan pertanyaan secara lebih sopan menggunakan 'ob' (apakah) atau kata tanya W- dengan kata kerja di akhir.",
@@ -4668,111 +4689,50 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Wissen Sie, wann öffnet die Bibliothek?'; bentuk baku Jerman adalah 'Wissen Sie, wann die Bibliothek öffnet?' — Pada pertanyaan tidak langsung setelah 'wann', kata kerja 'öffnet' wajib berada di posisi paling akhir."
   },
   "de-a2-u10-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Kata Penghubung & Deskripsi",
-    "subtitle": "Konektor inti dan kata sifat deskriptif untuk menyusun paragraf yang runtut di level A2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kata Kerja dengan Preposisi Tetap & da(r)- / wo(r)- (warten auf, denken an) sebelum latihan.",
+    "headline": "Rangkai Alasan, Kontras & Urutan Ide",
+    "subtitle": "Kuasai penghubung deshalb, trotzdem, außerdem, serta penanda urutan zuerst dan danach.",
     "items": [
-      {
-        "symbol": "weil",
-        "reading": "/vaɪ̯l/",
-        "meaning": "Karena",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks Verb di akhir dalam percakapan sehari-hari di Jerman.",
-        "speakText": "weil"
-      },
-      {
-        "symbol": "dass",
-        "reading": "/das/",
-        "meaning": "Bahwa",
-        "mnemonic": "Cocok dipakai untuk konteks Verb di akhir dalam percakapan sehari-hari di Jerman.",
-        "speakText": "dass"
-      },
-      {
-        "symbol": "wenn",
-        "reading": "/vɛn/",
-        "meaning": "Jika / apabila / ketika",
-        "mnemonic": "Huruf 'w' diucapkan seperti 'v' halus. Cocok dipakai untuk konteks syarat / berulang dalam percakapan sehari-hari di Jerman.",
-        "speakText": "wenn"
-      },
-      {
-        "symbol": "ob",
-        "reading": "/ɔp/",
-        "meaning": "Apakah",
-        "mnemonic": "Cocok dipakai untuk konteks pertanyaan tak langsung dalam percakapan sehari-hari di Jerman.",
-        "speakText": "ob"
-      },
       {
         "symbol": "deshalb",
         "reading": "/ˈdɛshalp/",
-        "meaning": "Oleh karena itu",
-        "mnemonic": "Cocok dipakai untuk konteks Verb posisi 2 dalam percakapan sehari-hari di Jerman.",
-        "speakText": "deshalb"
-      }
-    ],
-    "grammarSummary": {
-      "code": "GP-DE-A2-010",
-      "title": "Kata Kerja dengan Preposisi Tetap & da(r)- / wo(r)- (warten auf, denken an)",
-      "formula": "[Verb] + [Preposisi Tetap + Kasus] | Benda: da(r)+Präp • Tanya benda: wo(r)+Präp",
-      "formulaReading": "warten auf + Akk • sich freuen über • Worauf wartest du? Darauf!",
-      "explanation": "Menguasai pasangan wajib verba + preposisi beserta kasusnya, dan cara menggantikan benda dengan 'darauf/damit/wofür'.",
-      "examples": [
-        {
-          "jp": "Wir warten noch auf die Bestätigung der Universität.",
-          "reading": "/viːɐ̯ ˈvaʁtn̩ nɔx aʊ̯f diː bəˈʃtɛːtɪɡʊŋ/",
-          "id": "Kami masih menunggu konfirmasi dari universitas."
-        },
-        {
-          "jp": "Wofür interessieren Sie sich besonders? — Dafür interessiere ich mich sehr.",
-          "reading": "/voˈfyːɐ̯ ɪntəʁɛˈsiːʁən ziː zɪç/",
-          "id": "Apa yang paling Anda minati? — Hal itu sangat saya minati."
-        }
-      ]
-    },
-    "contrastiveTip": "Hindari 'Ich warte für den Bus seit zehn Minuten.'; bentuk baku Jerman adalah 'Ich warte seit zehn Minuten auf den Bus.' — 'warten' selalu berpasangan dengan preposisi 'auf' + Akkusativ ('auf den Bus')."
-  },
-  "de-a2-u10-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Kata Kerja dengan Preposisi Tetap & da(r)- / wo",
-    "subtitle": "Konektor inti dan kata sifat deskriptif untuk menyusun paragraf yang runtut di level A2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kata Kerja dengan Preposisi Tetap & da(r)- / wo(r)- (warten auf, denken an) sebelum latihan.",
-    "items": [
+        "meaning": "oleh karena itu (kata kerja langsung menyusul)",
+        "mnemonic": "Menyatakan akibat logis di awal klausa kedua dan langsung diikuti kata kerja ('deshalb musste ich...' / 'deshalb bleibt er...').",
+        "speakText": "Er ist krank, deshalb bleibt er zu Hause."
+      },
       {
         "symbol": "trotzdem",
         "reading": "/ˈtʁɔtsdeːm/",
-        "meaning": "Meskipun demikian",
-        "mnemonic": "Cocok dipakai untuk konteks Verb posisi 2 dalam percakapan sehari-hari di Jerman.",
-        "speakText": "trotzdem"
+        "meaning": "meskipun demikian (hasil berlawanan)",
+        "mnemonic": "Sama seperti 'deshalb', setelah 'Trotzdem' kata kerja berdiri tepat di belakangnya ('Trotzdem fahren viele Leute Rad').",
+        "speakText": "Es regnet. Trotzdem fahren wir Rad."
       },
       {
         "symbol": "außerdem",
         "reading": "/ˈaʊ̯sɐdeːm/",
-        "meaning": "Selain itu",
-        "mnemonic": "Huruf 'ß' selalu dibaca 's' tajam (bukan 'b'). Cocok dipakai untuk konteks tambahan info dalam percakapan sehari-hari di Jerman.",
-        "speakText": "außerdem"
+        "meaning": "selain itu (menambah informasi)",
+        "mnemonic": "Huruf 'ß' dibaca 's' tajam. Memperkaya paragraf dan argumen sambil menempatkan kata kerja tepat sesudahnya ('außerdem liegt sie...').",
+        "speakText": "Die Wohnung ist ruhig, außerdem liegt sie zentral."
       },
       {
-        "symbol": "zuerst",
-        "reading": "/tsuˈeːɐ̯st/",
-        "meaning": "Pertama-tama",
-        "mnemonic": "Huruf 'z' diucapkan tajam 'ts'. Cocok dipakai untuk konteks urutan 1 dalam percakapan sehari-hari di Jerman.",
-        "speakText": "zuerst"
-      },
-      {
-        "symbol": "danach",
-        "reading": "/daˈnaːx/",
-        "meaning": "Setelah itu",
-        "mnemonic": "Cocok dipakai untuk konteks urutan berikut dalam percakapan sehari-hari di Jerman.",
-        "speakText": "danach"
+        "symbol": "zuerst ... und danach",
+        "reading": "/tsuˈeːɐ̯st ... ʊnt daˈnaːx/",
+        "meaning": "pertama-tama ... lalu setelah itu",
+        "mnemonic": "Huruf 'z' diucapkan tajam 'ts'. Sangat efektif untuk menceritakan urutan langkah harian secara runtut.",
+        "speakText": "Zuerst melde ich mich an, danach eröffne ich ein Konto."
       },
       {
         "symbol": "schließlich",
         "reading": "/ˈʃliːslɪç/",
-        "meaning": "Akhirnya",
-        "mnemonic": "Huruf 'ß' selalu dibaca 's' tajam (bukan 'b'). Cocok dipakai untuk konteks penutup urutan dalam percakapan sehari-hari di Jerman.",
-        "speakText": "schließlich"
+        "meaning": "akhirnya / pada akhirnya",
+        "mnemonic": "Huruf 'ß' dibaca 's' tajam. Dipakai sebagai penutup rangkaian urutan kejadian atau cerita.",
+        "speakText": "Schließlich haben wir eine gute Lösung gefunden."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A2-010",
-      "title": "Kata Kerja dengan Preposisi Tetap & da(r)- / wo(r)- (warten auf, denken an)",
-      "formula": "[Verb] + [Preposisi Tetap + Kasus] | Benda: da(r)+Präp • Tanya benda: wo(r)+Präp",
-      "formulaReading": "warten auf + Akk • sich freuen über • Worauf wartest du? Darauf!",
+      "title": "Rujuk Benda & Topik Pakai da-/wo-",
+      "formula": "[Verb] + [Preposisi Tetap] | Benda: da(r)+Präp • Tanya benda: wo(r)+Präp",
+      "formulaReading": "warten auf • sich freuen über • Worauf wartest du? Darauf!",
       "explanation": "Menguasai pasangan wajib verba + preposisi beserta kasusnya, dan cara menggantikan benda dengan 'darauf/damit/wofür'.",
       "examples": [
         {
@@ -4787,53 +4747,53 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Ich warte für den Bus seit zehn Minuten.'; bentuk baku Jerman adalah 'Ich warte seit zehn Minuten auf den Bus.' — 'warten' selalu berpasangan dengan preposisi 'auf' + Akkusativ ('auf den Bus')."
+    "contrastiveTip": "Hindari 'Ich warte für den Bus seit zehn Minuten.'; bentuk baku Jerman adalah 'Ich warte seit zehn Minuten auf den Bus.' — Kata 'warten' selalu berpasangan dengan 'auf' ('auf den Bus')."
   },
-  "de-a2-u10-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe A2: Kata Penghubung & Deskripsi",
-    "subtitle": "Konektor inti dan kata sifat deskriptif untuk menyusun paragraf yang runtut di level A2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kata Kerja dengan Preposisi Tetap & da(r)- / wo(r)- (warten auf, denken an) sebelum latihan.",
+  "de-a2-u10-pola-kalimat": {
+    "headline": "Rujuk Benda & Topik Pakai da-/wo-",
+    "subtitle": "Pelajari kapan memakai darauf, darüber, wofür untuk benda vs. auf ihn untuk orang.",
     "items": [
       {
-        "symbol": "praktisch",
-        "reading": "/ˈpʁaktɪʃ/",
-        "meaning": "Praktis",
-        "mnemonic": "Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut. Cocok dipakai untuk konteks berguna dalam percakapan sehari-hari di Jerman.",
-        "speakText": "praktisch"
+        "symbol": "darauf",
+        "reading": "/daˈʁaʊ̯f/",
+        "meaning": "atas hal itu / menunggunya (benda)",
+        "mnemonic": "Untuk menggantikan BENDA setelah 'auf' (mis. 'auf die Antwort'), gabungkan 'da + r + auf = darauf' (sisipkan '-r-' sebelum huruf vokal!).",
+        "speakText": "Ich warte wirklich dringend darauf."
       },
       {
-        "symbol": "bequem",
-        "reading": "/bəˈkveːm/",
-        "meaning": "Nyaman",
-        "mnemonic": "Kosakata inti level A2 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
-        "speakText": "bequem"
+        "symbol": "daran / darüber / dafür",
+        "reading": "/daˈʁan | daˈʁyːbɐ | daˈfyːɐ̯/",
+        "meaning": "akan hal itu / atas itu / untuk itu (benda)",
+        "mnemonic": "'denken an → daran', 'sich freuen über → darüber', 'danken für → dafür' (tanpa '-r-' karena 'für' dimulai konsonan!).",
+        "speakText": "Vielen Dank dafür! Das ist sehr hilfreich."
       },
       {
-        "symbol": "notwendig",
-        "reading": "/ˈnoːtvɛndɪç/",
-        "meaning": "Diperlukan / wajib",
-        "mnemonic": "Kosakata inti level A2 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
-        "speakText": "notwendig"
+        "symbol": "Wofür? / Worüber?",
+        "reading": "/voˈfyːɐ̯ | voˈʁyːbɐ/",
+        "meaning": "Untuk apa? / Tentang apa? (topik/benda)",
+        "mnemonic": "Bahasa Jerman standar menanyakan topik/benda dengan 'wo(r)- + preposisi' ('Wofür interessieren Sie sich?'), bukan 'Für was?'.",
+        "speakText": "Worüber habt ihr so lange gesprochen?"
       },
       {
-        "symbol": "hilfreich",
-        "reading": "/ˈhɪlfʁaɪ̯ç/",
-        "meaning": "Sangat membantu",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Kosakata inti level A2 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
-        "speakText": "hilfreich"
+        "symbol": "Wovor?",
+        "reading": "/voˈfoːɐ̯/",
+        "meaning": "Khawatir / takut terhadap apa? (benda)",
+        "mnemonic": "Untuk preposisi berawalan konsonan seperti 'vor' ('Angst haben vor'), langsung tempelkan 'wo' tanpa '-r-'.",
+        "speakText": "Wovor hast du denn Angst?"
       },
       {
-        "symbol": "verständlich",
-        "reading": "/fɛɐ̯ˈʃtɛntlɪç/",
-        "meaning": "Mudah dipahami",
-        "mnemonic": "Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'. Cocok dipakai untuk konteks jelas dalam percakapan sehari-hari di Jerman.",
-        "speakText": "verständlich"
+        "symbol": "auf ihn / auf sie (Orang!)",
+        "reading": "/aʊ̯f iːn | aʊ̯f ziː/",
+        "meaning": "menunggunya (khusus merujuk ORANG)",
+        "mnemonic": "Jebakan besar A2: 'da(r)- / wo(r)-' HANYA untuk benda/kejadian! Untuk orang (mis. saudara laki-laki), wajib pakai preposisi + kata ganti orang ('auf ihn').",
+        "speakText": "Ich warte schon am Gleis auf ihn."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-A2-010",
-      "title": "Kata Kerja dengan Preposisi Tetap & da(r)- / wo(r)- (warten auf, denken an)",
-      "formula": "[Verb] + [Preposisi Tetap + Kasus] | Benda: da(r)+Präp • Tanya benda: wo(r)+Präp",
-      "formulaReading": "warten auf + Akk • sich freuen über • Worauf wartest du? Darauf!",
+      "title": "Rujuk Benda & Topik Pakai da-/wo-",
+      "formula": "[Verb] + [Preposisi Tetap] | Benda: da(r)+Präp • Tanya benda: wo(r)+Präp",
+      "formulaReading": "warten auf • sich freuen über • Worauf wartest du? Darauf!",
       "explanation": "Menguasai pasangan wajib verba + preposisi beserta kasusnya, dan cara menggantikan benda dengan 'darauf/damit/wofür'.",
       "examples": [
         {
@@ -4848,7 +4808,68 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Ich warte für den Bus seit zehn Minuten.'; bentuk baku Jerman adalah 'Ich warte seit zehn Minuten auf den Bus.' — 'warten' selalu berpasangan dengan preposisi 'auf' + Akkusativ ('auf den Bus')."
+    "contrastiveTip": "Hindari 'Ich warte für den Bus seit zehn Minuten.'; bentuk baku Jerman adalah 'Ich warte seit zehn Minuten auf den Bus.' — Kata 'warten' selalu berpasangan dengan 'auf' ('auf den Bus')."
+  },
+  "de-a2-u10-menyimak-bicara": {
+    "headline": "Bedakan Benda vs. Orang Saat Ngobrol",
+    "subtitle": "Praktikkan Womit, Worauf, Mit wem, dan ungkapan setuju dafür atau menolak terhadap rencana.",
+    "items": [
+      {
+        "symbol": "Womit fangen wir an?",
+        "reading": "/voˈmɪt ˈfaŋən viːɐ̯ an/",
+        "meaning": "Dengan apa kita mulai? (benda/tugas)",
+        "mnemonic": "Pasangan 'anfangen mit' membentuk kata tanya benda 'Womit?' — awalan 'an' tetap berdiri di paling akhir.",
+        "speakText": "Womit fangen wir heute an?"
+      },
+      {
+        "symbol": "Mit wem hast du gesprochen?",
+        "reading": "/mɪt veːm hast duː ɡəˈʃpʁɔxn̩/",
+        "meaning": "Dengan siapa kamu berbicara? (ORANG!)",
+        "mnemonic": "Jangan pernah pakai 'Womit?' untuk orang! Gunakan 'Mit wem?' (setelah 'mit') atau 'Auf wen?' / 'Für wen?'.",
+        "speakText": "Mit wem hast du gestern gesprochen?"
+      },
+      {
+        "symbol": "davon träumen",
+        "reading": "/daˈfɔn ˈtʁɔɪ̯mən/",
+        "meaning": "bermimpi untuk melakukan hal itu",
+        "mnemonic": "'träumen von' memakai pengganti 'davon', terutama saat menyambung ke klausa '..., eine Reise zu machen'.",
+        "speakText": "Ich träume schon lange davon."
+      },
+      {
+        "symbol": "sich darauf vorbereiten",
+        "reading": "/zɪç daˈʁaʊ̯f ˈfoːɐ̯bəʁaɪ̯tn̩/",
+        "meaning": "mempersiapkan diri menghadapinya",
+        "mnemonic": "Dalam 'sich vorbereiten auf', 'darauf' menggantikan ujian/acara sedangkan 'vor' menutup di belakang kalimat.",
+        "speakText": "Wir bereiten uns intensiv darauf vor."
+      },
+      {
+        "symbol": "Ich bin dafür!",
+        "reading": "/ɪç bɪn daˈfyːɐ̯/",
+        "meaning": "Saya setuju / mendukung rencana itu!",
+        "mnemonic": "Frasa singkat siap pakai untuk menyatakan setuju ('dafür sein') atau menentang ide ('dagegen sein').",
+        "speakText": "Ich bin auf jeden Fall dafür!"
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-A2-010",
+      "title": "Rujuk Benda & Topik Pakai da-/wo-",
+      "formula": "[Verb] + [Preposisi Tetap] | Benda: da(r)+Präp • Tanya benda: wo(r)+Präp",
+      "formulaReading": "warten auf • sich freuen über • Worauf wartest du? Darauf!",
+      "explanation": "Menguasai pasangan wajib verba + preposisi beserta kasusnya, dan cara menggantikan benda dengan 'darauf/damit/wofür'.",
+      "examples": [
+        {
+          "jp": "Wir warten noch auf die Bestätigung der Universität.",
+          "reading": "/viːɐ̯ ˈvaʁtn̩ nɔx aʊ̯f diː bəˈʃtɛːtɪɡʊŋ/",
+          "id": "Kami masih menunggu konfirmasi dari universitas."
+        },
+        {
+          "jp": "Wofür interessieren Sie sich besonders? — Dafür interessiere ich mich sehr.",
+          "reading": "/voˈfyːɐ̯ ɪntəʁɛˈsiːʁən ziː zɪç/",
+          "id": "Apa yang paling Anda minati? — Hal itu sangat saya minati."
+        }
+      ]
+    },
+    "contrastiveTip": "Hindari 'Ich warte für den Bus seit zehn Minuten.'; bentuk baku Jerman adalah 'Ich warte seit zehn Minuten auf den Bus.' — Kata 'warten' selalu berpasangan dengan 'auf' ('auf den Bus')."
   },
   "de-b1-u1-kosakata": {
     "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Keuangan, Bank & Sperrkonto",
