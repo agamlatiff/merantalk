@@ -306,7 +306,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       },
     ],
     contrastiveTip:
-      'Perhatikan perbedaan dua kata kerja tak beraturan: する menjadi できる, sedangkan 来る (kuru) menjadi 来られる (korareru).',
+      'Kata kerja tak beraturan: する -> できる dan 来る -> 来られる (korareru). Catatan partikel: bentuk baku potensial memakai が, namun を kadang muncul di percakapan fokus tempat/aksi (自転車を止められる).',
   },
 
   // Unit 5: GP-JA-N4-005 (～てあげる・～てくれる・～てもらう)
@@ -544,7 +544,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Pahami dua fungsi utama ～たら dalam panduan mesin, prakiraan cuaca, dan rencana harian: syarat pengandaian serta urutan "setelah".',
     items: [
       {
-        symbol: 'ボタンをおしたら切符が出ます',
+        symbol: 'ボタンを押したら切符が出ます',
         reading: 'botan o oshitara kippu ga demasu',
         meaning: 'Kalau tombol ditekan, tiket akan keluar',
         mnemonic: '押します diubah ke bentuk-た (押した) lalu ditambah ら menjadi 押したら.',
