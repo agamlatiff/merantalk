@@ -7543,7 +7543,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         symbol: 'Working remotely allows...',
         reading: '/ˈwɜːrkɪŋ rɪˈmoʊtli əˈlaʊz/',
         meaning: 'Bekerja jarak jauh memungkinkan...',
-        mnemonic: 'Pembuka esai opini penulisan esai bahasa Inggris yang sangat rapi dan akademik.',
+        mnemonic: 'Pembuka esai opini bahasa Inggris yang sangat rapi dan akademik.',
         speakText: 'Working remotely saves commuting time.',
       },
       {
@@ -8270,6 +8270,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'She hasn\'t replied to the invitation yet.',
       },
     ],
+    contrastiveTip: 'Begitu kamu menyebut waktu lampau yang sudah selesai (\'yesterday\', \'last spring\', \'in 2022\'), turunkan kalimat dari Present Perfect (\'have visited\') ke Past Simple (\'visited\')! Jangan lupa bedakan \'has gone\' (masih pergi) vs \'has been\' (sudah pulang).',
   },
   'en-a2-u6-kosakata-lanjut': {
     headline: 'Kata Kerja Pengalaman & Prestasi',
@@ -8304,6 +8305,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'So far, thirty students have signed up for the trip.',
       },
     ],
+    contrastiveTip: 'Saat menuliskan pencapaian di CV atau wawancara beasiswa, kuasai bentuk V3 tak beraturan (\'written, won, grown, chosen\') dan pakai penanda rentang \'so far / up to now\' untuk progres yang masih berjalan hingga kini.',
   },
   'en-a2-u6-praktik-terpadu': {
     headline: 'Bagikan Prestasi & Kisah Perjalanan',
@@ -8338,6 +8340,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Visiting the Grand Canyon has been unforgettable.',
       },
     ],
+    contrastiveTip: 'Di percakapan tim Amerika, gunakan \'just / already / yet\' untuk memantau status berkas dengan halus (\'Have you checked... yet?\') dan buka obrolan santai memakai \'What\'s the best ... you\'ve ever ...?\'.',
   },
   'en-a2-u7-kontras': {
     headline: 'Kontras Wajib, Bebas & Dilarang',
@@ -8372,6 +8375,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'You\'d better double-check the lab hours first.',
       },
     ],
+    contrastiveTip: 'JANGAN pernah menyamakan \'don\'t have to\' dengan \'must not\'! \'You don\'t have to pay\' artinya gratis atau opsional, sedangkan \'You must not\' dan \'aren\'t allowed to\' artinya dilarang keras.',
   },
   'en-a2-u7-kosakata-lanjut': {
     headline: 'Aturan Akademik, Tenggat & Etika',
@@ -8406,6 +8410,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Remember that client phone numbers are confidential.',
       },
     ],
+    contrastiveTip: 'Di kampus dan kantor AS, pahami empat istilah kebijakan utama: \'mandatory\' (wajib) vs \'optional\', \'attendance policy\' (aturan kehadiran), \'plagiarism\' (menyalin tanpa \'cite sources\'), dan \'confidential\' (data klien rahasia).',
   },
   'en-a2-u7-praktik-terpadu': {
     headline: 'Diskusikan Aturan & Beri Saran',
@@ -8440,6 +8445,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Exceptions require prior email approval from your manager.',
       },
     ],
+    contrastiveTip: 'Agar saran tidak terkesan menggurui, awali empati dengan \'If I were you, I\'d...\' atau \'Have you tried + V-ing?\', dan pastikan izin tertulis jika meminta pengecualian (\'exception\') aturan.',
   },
   'en-a2-u8-kontras': {
     headline: 'Tingkat Sopan: Can, Could & Would',
@@ -8474,6 +8480,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Do you mind if I borrow this chair?',
       },
     ],
+    contrastiveTip: 'Jebakan logika \'Would you mind...?\': karena artinya \'Apakah Anda keberatan?\', jawaban \'Yes\' justru menolak/keberatan! Jika kamu SETUJU membantu, jawab dengan hangat: \'No, not at all!\' atau \'Sure, go ahead!\'.',
   },
   'en-a2-u8-kosakata-lanjut': {
     headline: 'Frasa Kolaborasi & Minta Izin Kerja',
@@ -8508,6 +8515,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Could you take a quick look and give feedback?',
       },
     ],
+    contrastiveTip: 'Dalam pesan Slack dan email kantor AS, \'loop someone in\' berarti menyertakan rekan ke utas diskusi, \'reach out\' berarti menghubungi resmi, dan \'cover for someone\' berarti menggantikan tugas rekan yang izin sakit.',
   },
   'en-a2-u8-praktik-terpadu': {
     headline: 'Koordinasi Tugas Harian di Kantor',
@@ -8542,6 +8550,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'I\'m tied up until 3 PM, but I can help right after.',
       },
     ],
+    contrastiveTip: 'Saat tidak bisa langsung membantu permintaan mendadak, hindari berkata dingin \'No, I\'m busy\'—ungkapkan secara diplomatis memakai \'I\'m tied up right now, but I\'m free after...\' atau tambahkan \'No rush\' bila santai.',
   },
   'en-a2-u9-kontras': {
     headline: 'Pilih to + Kerja atau Akhiran -ing',
@@ -8576,6 +8585,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'I watch American news podcasts to improve my listening.',
       },
     ],
+    contrastiveTip: 'Hafalkan pasangan pola kata kerja: setelah kata kerja emosi/kebiasaan (\'enjoy, finish, avoid, mind\') dan kata depan (\'for, without, in\') wajib V-ing, sedangkan untuk tujuan tindakan gunakan \'to + kata kerja dasar\'—BUKAN \'for study\'!',
   },
   'en-a2-u9-kosakata-lanjut': {
     headline: 'Kebiasaan, Hobi & Target Aktivitas',
@@ -8610,6 +8620,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Despite the traffic, we managed to arrive on time.',
       },
     ],
+    contrastiveTip: 'Jebakan nomor satu email resmi: pada \'I look forward to...\' dan \'be used to...\', kata \'to\' adalah preposisi sehingga WAJIB disambung \'-ing\' (\'hearing / seeing\'), berbeda dari \'used to + V1\' untuk kebiasaan masa lalu.',
   },
   'en-a2-u9-praktik-terpadu': {
     headline: 'Presentasikan Kebiasaan & Target Kerja',
@@ -8644,6 +8655,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'To stay focused, I avoid checking social media while studying.',
       },
     ],
+    contrastiveTip: 'Saat membuka presentasi dengan aktivitas sebagai subjek (\'Speaking out loud...\', \'Listening to podcasts...\'), perlakukan selalu sebagai subjek TUNGGAL berakhiran \'-s\' (\'builds\', \'helps\', \'makes\').',
   },
   'en-a2-u10-kontras': {
     headline: 'Kontras Before, After, While & For',
@@ -8678,6 +8690,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Let\'s wait until the rain stops.',
       },
     ],
+    contrastiveTip: 'Dua hukum besi kalimat majemuk A2: (1) jangan pakai \'will\' setelah \'when / as soon as / until / before / once\' untuk masa depan, dan (2) bedakan \'while\' (+ klausa/V-ing), \'during\' (+ kata benda acara), dan \'for\' (+ angka durasi).',
   },
   'en-a2-u10-kosakata-lanjut': {
     headline: 'Penanda Transisi & Kronologi Kerja',
@@ -8712,6 +8725,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'After three revisions, we eventually approved the design.',
       },
     ],
+    contrastiveTip: 'Rangkai alur kerja paralel maupun bertahap tanpa mengulang \'and then\' terus-menerus: pakai \'once\' (begitu tahap selesai), \'meanwhile / in the meantime\' (tugas paralel bersamaan), dan \'eventually\' (hasil akhir setelah proses).',
   },
   'en-a2-u10-praktik-terpadu': {
     headline: 'Susun Laporan Proyek Kronologis',
@@ -8746,6 +8760,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Once you confirm the dates, we\'re ready to move forward.',
       },
     ],
+    contrastiveTip: 'Untuk laporan proyek ringkas saat dua aksi berbagi subjek yang sama, singkatkan klausa menjadi \'While analyzing...\' atau \'Before wrapping up...\', lalu tutup kesiapan tim dengan \'We\'re ready to move forward!\'.',
   },
   'en-b1-u1-kosakata': {
     headline: 'Kunci Utama Studi & Kerja Global: Apakah Jendela Waktunya Masih Terbuka?',
