@@ -1832,8 +1832,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Sollten Sie haben Fragen, schreiben Sie mir.'; bentuk baku Jerman adalah 'Sollten Sie Fragen haben, schreiben Sie mir.' — Pada inversi kondisional tanpa 'wenn', 'Sollten' di Posisi 1 dan Infinitiv 'haben' tetap di ujung klausa syarat."
   },
   "de-c1-u1-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Wacana Publik, Etika & Kebijakan",
-    "subtitle": "Kosakata tingkat lanjut untuk mendiskusikan etika AI, demokrasi, dan dilema kebijakan publik. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjunktiv I: Kalimat Tidak Langsung & Pelaporan Ilmiah/Jurnalistik sebelum latihan.",
+    "headline": "Wacana Etika Publik, AI & Demokrasi",
+    "subtitle": "Kenali istilah tingkat lanjut seputar kohesi sosial, kelayakan etis, kesejahteraan bersama, polarisasi masyarakat, dan tanggung jawab individu sebelum berlatih.",
     "items": [
       {
         "symbol": "der gesellschaftliche Zusammenhalt",
@@ -1873,7 +1873,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-001",
-      "title": "Konjunktiv I: Kalimat Tidak Langsung & Pelaporan Ilmiah/Jurnalistik",
+      "title": "Melaporkan Berita & Riset Secara Netral",
       "formula": "Stamm + -e (er/sie/es: sei, habe, komme, wolle, könne) | Pengganti jika sama Indikativ → Konjunktiv II",
       "formulaReading": "Die Ministerin erklärte, das Gesetz sei bereits in Arbeit (/zaɪ̯/).",
       "explanation": "Melaporkan pernyataan narasumber, hasil riset, atau berita secara netral dan objektif tanpa menyetujui atau membantah.",
@@ -1893,48 +1893,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Der Autor schreibt, dass die Methode ist effektiv.'; bentuk baku Jerman adalah 'Der Autor schreibt, die Methode sei effektiv.' — Dalam pelaporan akademik C1, gunakan Konjunktiv I ('sei') untuk menjaga jarak objektif dari klaim penulis."
   },
   "de-c1-u1-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konjunktiv I: Kalimat Tidak Langsung & Pelaporan Ilmiah/Jurnalistik",
-    "subtitle": "Kosakata tingkat lanjut untuk mendiskusikan etika AI, demokrasi, dan dilema kebijakan publik. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjunktiv I: Kalimat Tidak Langsung & Pelaporan Ilmiah/Jurnalistik sebelum latihan.",
+    "headline": "Laporkan Berita & Riset Secara Netral",
+    "subtitle": "Kuasai pola kalimat kutipan tidak langsung khas media dan karya ilmiah Jerman ('sei', 'erfülle', 'wolle', 'werde') beserta bentuk penggantinya untuk subjek jamak.",
     "items": [
       {
-        "symbol": "die Transparenzpflicht",
-        "reading": "/diː tʁanspaˈʁɛntspflɪçt/",
-        "meaning": "Kewajiban transparansi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Transparenzpflicht"
+        "symbol": "die Reform sei unerlässlich",
+        "reading": "/diː ʁeˈfɔʁm zaɪ̯ ˈʊnʔɛɐ̯ˌlɛslɪç/",
+        "meaning": "reformasi (dilaporkan) tak terelakkan ('sein' → 'sei')",
+        "mnemonic": "Untuk orang ketiga tunggal dalam kutipan netral, kata kerja 'sein' selalu berubah menjadi 'sei'.",
+        "speakText": "Die Ministerin erklärte, die Reform sei für das Gemeinwohl unerlässlich."
       },
       {
-        "symbol": "der Interessenkonflikt",
-        "reading": "/deːɐ̯ ɪntəˈʁɛsn̩kɔnˌflɪkt/",
-        "meaning": "Konflik kepentingan",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kosakata kunci level C1 yang sering muncul di bacaan resmi, dunia kerja, dan ujian Goethe C1.",
-        "speakText": "der Interessenkonflikt"
+        "symbol": "der Entwurf erfülle Standards",
+        "reading": "/deːɐ̯ ɛntˈvʊʁf ɛɐ̯ˈfʏlə ˈʃtandaʁts/",
+        "meaning": "rancangan (dikatakan) memenuhi standar (akar + '-e')",
+        "mnemonic": "Pada kata kerja beraturan maupun modal tunggal, ambil akar infinitif lalu tambahkan akhiran '-e' ('erfüll-e').",
+        "speakText": "Der Gutachter betonte, der Entwurf erfülle alle ethischen Standards."
       },
       {
-        "symbol": "die Verhältnismäßigkeit",
-        "reading": "/diː fɛɐ̯ˈhɛltnɪsmɛːsɪçkaɪ̯t/",
-        "meaning": "Proporsionalitas kebijakan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Huruf 'ß' selalu dibaca 's' tajam (bukan 'b').",
-        "speakText": "die Verhältnismäßigkeit"
+        "symbol": "sie hätten Belege gefunden",
+        "reading": "/ziː ˈhɛtn̩ bəˈleːɡə ɡəˈfʊndn̩/",
+        "meaning": "mereka (dilaporkan) menemukan bukti (bentuk pengganti jamak)",
+        "mnemonic": "Jika bentuk kutipan netral sama persis dengan bentuk langsung ('sie haben'), wajib beralih ke bentuk 'hätten / würden / könnten'.",
+        "speakText": "Die Forscher berichteten, sie hätten eindeutige Belege gefunden."
       },
       {
-        "symbol": "die Teilhabe",
-        "reading": "/diː ˈtaɪ̯lhaːbə/",
-        "meaning": "Partisipasi sosial/politik",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "die Teilhabe"
+        "symbol": "die Behörde wolle aufklären",
+        "reading": "/diː bəˈhøːʁdə ˈvɔlə ˈaʊ̯fˌklɛːʁən/",
+        "meaning": "otoritas (menyatakan) ingin mengusut ('wollen' → 'wolle')",
+        "mnemonic": "Vokal kata kerja modal tunggal bertahan seperti kata dasarnya tanpa perubahan bunyi ('wolle', 'könne', 'müsse').",
+        "speakText": "Der Sprecher teilte mit, die Behörde wolle den Vorfall umfassend aufklären."
       },
       {
-        "symbol": "die Regulierung",
-        "reading": "/diː ʁeɡuˈliːʁʊŋ/",
-        "meaning": "Regulasi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
-        "speakText": "die Regulierung"
+        "symbol": "sie werde ihn vorlegen",
+        "reading": "/ziː ˈveːɐ̯də iːn ˈfoːɐ̯ˌleːɡn̩/",
+        "meaning": "pihaknya (menyatakan) akan menyerahkannya ('werden' → 'werde')",
+        "mnemonic": "'werde' dipakai baik untuk laporan rencana mendatang maupun kalimat pasif berita ('werde ... beraten').",
+        "speakText": "Die Kommission kündigte an, sie werde den Bericht im Herbst vorlegen."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-001",
-      "title": "Konjunktiv I: Kalimat Tidak Langsung & Pelaporan Ilmiah/Jurnalistik",
+      "title": "Melaporkan Berita & Riset Secara Netral",
       "formula": "Stamm + -e (er/sie/es: sei, habe, komme, wolle, könne) | Pengganti jika sama Indikativ → Konjunktiv II",
       "formulaReading": "Die Ministerin erklärte, das Gesetz sei bereits in Arbeit (/zaɪ̯/).",
       "explanation": "Melaporkan pernyataan narasumber, hasil riset, atau berita secara netral dan objektif tanpa menyetujui atau membantah.",
@@ -1954,8 +1954,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Der Autor schreibt, dass die Methode ist effektiv.'; bentuk baku Jerman adalah 'Der Autor schreibt, die Methode sei effektiv.' — Dalam pelaporan akademik C1, gunakan Konjunktiv I ('sei') untuk menjaga jarak objektif dari klaim penulis."
   },
   "de-c1-u1-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe C1: Wacana Publik, Etika & Kebijakan",
-    "subtitle": "Kosakata tingkat lanjut untuk mendiskusikan etika AI, demokrasi, dan dilema kebijakan publik. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjunktiv I: Kalimat Tidak Langsung & Pelaporan Ilmiah/Jurnalistik sebelum latihan.",
+    "headline": "Bahas Kebijakan Publik & Laporan Netral",
+    "subtitle": "Siapkan kata kerja analitis dan kata sifat kritis untuk membedah isu kebijakan publik dan melaporkan pandangan narasumber secara objektif di ujian Goethe C1.",
     "items": [
       {
         "symbol": "abwägen",
@@ -1995,7 +1995,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-001",
-      "title": "Konjunktiv I: Kalimat Tidak Langsung & Pelaporan Ilmiah/Jurnalistik",
+      "title": "Melaporkan Berita & Riset Secara Netral",
       "formula": "Stamm + -e (er/sie/es: sei, habe, komme, wolle, könne) | Pengganti jika sama Indikativ → Konjunktiv II",
       "formulaReading": "Die Ministerin erklärte, das Gesetz sei bereits in Arbeit (/zaɪ̯/).",
       "explanation": "Melaporkan pernyataan narasumber, hasil riset, atau berita secara netral dan objektif tanpa menyetujui atau membantah.",
@@ -2015,8 +2015,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Der Autor schreibt, dass die Methode ist effektiv.'; bentuk baku Jerman adalah 'Der Autor schreibt, die Methode sei effektiv.' — Dalam pelaporan akademik C1, gunakan Konjunktiv I ('sei') untuk menjaga jarak objektif dari klaim penulis."
   },
   "de-c1-u2-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Psikologi, Refleksi & Kognisi",
-    "subtitle": "Kosakata ekspresif menggambarkan motivasi, bias kognitif, resiliensi, dan perilaku manusia. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Erweiterte Partizipialattribute (Atribut Partisip Diperluas) sebelum latihan.",
+    "headline": "Istilah Psikologi, Bias & Resiliensi",
+    "subtitle": "Pelajari kosakata psikologi dan refleksi diri C1 seperti bias kognitif, resiliensi, refleksi diri, persepsi, dan ketahanan mental menghadapi tekanan kerja.",
     "items": [
       {
         "symbol": "die Wahrnehmung",
@@ -2056,7 +2056,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-002",
-      "title": "Erweiterte Partizipialattribute (Atribut Partisip Diperluas)",
+      "title": "Memadatkan Keterangan Panjang Sebelum Benda",
       "formula": "[Artikel] + [Keterangan Waktu/Tempat/Agen] + [Partizip I/II + Akhiran Adj] + [Nomina]",
       "formulaReading": "die von dem Forschungsteam über zwei Jahre hinweg entwickelte Methode",
       "explanation": "Memadatkan klausa relatif kompleks beserta keterangan waktu/agen langsung di antara artikel dan kata benda.",
@@ -2076,48 +2076,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Die entwickelte von dem Team Software läuft stabil.'; bentuk baku Jerman adalah 'Die von dem Team entwickelte Software läuft stabil.' — Seluruh keterangan ('von dem Team') wajib berada DI DEPAN partisip ('entwickelte'), tepat di antara artikel dan kata benda."
   },
   "de-c1-u2-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Erweiterte Partizipialattribute (Atribut Partisip Diperluas)",
-    "subtitle": "Kosakata ekspresif menggambarkan motivasi, bias kognitif, resiliensi, dan perilaku manusia. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Erweiterte Partizipialattribute (Atribut Partisip Diperluas) sebelum latihan.",
+    "headline": "Padatkan Keterangan Panjang Sebelum Benda",
+    "subtitle": "Kuasai cara menyisipkan keterangan waktu, pelaku, dan cara di antara artikel dan kata benda menggunakan partisip aktif ('-end'), pasif, serta pola 'zu + Partizip I'.",
     "items": [
       {
-        "symbol": "die Überforderung",
-        "reading": "/diː yːbɐˈfɔʁdəʁʊŋ/",
-        "meaning": "Kelebihan beban mental",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'.",
-        "speakText": "die Überforderung"
+        "symbol": "die gestern veröffentlichte Studie",
+        "reading": "/diː ˈɡɛstɐn fɛɐ̯ˈʔœfn̩tlɪçtə ˈʃtuːdi̯ə/",
+        "meaning": "studi yang diterbitkan kemarin (makna pasif selesai)",
+        "mnemonic": "Selipkan keterangan waktu/tempat tepat setelah artikel ('die gestern ...'), lalu tutup dengan Partizip II + akhiran kasus ('veröffentlichte') sebelum nomina.",
+        "speakText": "Die gestern in einer Fachzeitschrift veröffentlichte Studie liefert neue Erkenntnisse."
       },
       {
-        "symbol": "der Antrieb",
-        "reading": "/deːɐ̯ ˈantʁiːp/",
-        "meaning": "Dorongan / motivasi internal",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kombinasi 'ie' dibaca 'i' panjang.",
-        "speakText": "der Antrieb"
+        "symbol": "unter Stress leidende Menschen",
+        "reading": "/ˈʊntɐ ʃtʁɛs ˈlaɪ̯dn̩də ˈmɛnʃn̩/",
+        "meaning": "orang yang menderita stres (Partizip I aktif jamak)",
+        "mnemonic": "Karena subjek melakukan aksinya sendiri, gunakan Partizip I ('leidend') + akhiran '-e' untuk jamak tanpa artikel.",
+        "speakText": "Dauerhaft unter hohem Stress leidende Menschen entwickeln häufiger Symptome."
       },
       {
-        "symbol": "die Empathie",
-        "reading": "/diː ɛmpaˈtiː/",
-        "meaning": "Empati",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
-        "speakText": "die Empathie"
+        "symbol": "ein schwer zu durchbrechendes Muster",
+        "reading": "/aɪ̯n ʃveːɐ̯ tsuː dʊʁçˈbʁɛçn̩dəs ˈmʊstɐ/",
+        "meaning": "pola yang sulit ditembus ('zu + Partizip I')",
+        "mnemonic": "Sesudah 'ein' untuk kata benda netral ('das Denkmuster'), kata sifat berakhiran '-es' dan menyatakan hal yang sulit/bisa dilakukan.",
+        "speakText": "Ein nur schwer zu durchbrechendes Denkmuster prägt viele Alltagsentscheidungen."
       },
       {
-        "symbol": "die Verhaltensweise",
-        "reading": "/diː fɛɐ̯ˈhaltn̩sˌvaɪ̯zə/",
-        "meaning": "Pola perilaku",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "die Verhaltensweise"
+        "symbol": "die empirisch belegten Ergebnisse",
+        "reading": "/diː ɛmˈpiːʁɪʃ bəˈleːktn̩ ɛɐ̯ˈɡeːpnɪsə/",
+        "meaning": "hasil yang terbukti secara empiris (jamak + 'die')",
+        "mnemonic": "Sesudah artikel tentu jamak 'die' pada Nominativ maupun Akkusativ, akhiran partisip selalu '-en'.",
+        "speakText": "Wir diskutierten über die empirisch belegten Ergebnisse."
       },
       {
-        "symbol": "die Achtsamkeit",
-        "reading": "/diː ˈaxtzamkaɪ̯t/",
-        "meaning": "Kesadaran penuh (mindfulness)",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "die Achtsamkeit"
+        "symbol": "der im Experiment beobachtete Effekt",
+        "reading": "/deːɐ̯ ɪm ɛkspɛʁiˈmɛnt bəˈʔoːpbaxtətə eˈfɛkt/",
+        "meaning": "efek yang diamati dalam eksperimen (uraian pasif)",
+        "mnemonic": "Jika diuraikan ke anak kalimat relatif, frasa ini sama dengan 'der Effekt, der im Experiment beobachtet wurde'.",
+        "speakText": "Der im Experiment beobachtete Effekt trat überraschend deutlich auf."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-002",
-      "title": "Erweiterte Partizipialattribute (Atribut Partisip Diperluas)",
+      "title": "Memadatkan Keterangan Panjang Sebelum Benda",
       "formula": "[Artikel] + [Keterangan Waktu/Tempat/Agen] + [Partizip I/II + Akhiran Adj] + [Nomina]",
       "formulaReading": "die von dem Forschungsteam über zwei Jahre hinweg entwickelte Methode",
       "explanation": "Memadatkan klausa relatif kompleks beserta keterangan waktu/agen langsung di antara artikel dan kata benda.",
@@ -2137,8 +2137,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Die entwickelte von dem Team Software läuft stabil.'; bentuk baku Jerman adalah 'Die von dem Team entwickelte Software läuft stabil.' — Seluruh keterangan ('von dem Team') wajib berada DI DEPAN partisip ('entwickelte'), tepat di antara artikel dan kata benda."
   },
   "de-c1-u2-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe C1: Psikologi, Refleksi & Kognisi",
-    "subtitle": "Kosakata ekspresif menggambarkan motivasi, bias kognitif, resiliensi, dan perilaku manusia. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Erweiterte Partizipialattribute (Atribut Partisip Diperluas) sebelum latihan.",
+    "headline": "Diskusi Psikologi & Frasa Ringkas C1",
+    "subtitle": "Kuasai kata kerja dan kata sifat psikologis untuk membahas mekanisme stres, motivasi intrinsik, dan cara pandang bernuansa dalam diskusi ilmiah.",
     "items": [
       {
         "symbol": "bewältigen",
@@ -2178,7 +2178,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-002",
-      "title": "Erweiterte Partizipialattribute (Atribut Partisip Diperluas)",
+      "title": "Memadatkan Keterangan Panjang Sebelum Benda",
       "formula": "[Artikel] + [Keterangan Waktu/Tempat/Agen] + [Partizip I/II + Akhiran Adj] + [Nomina]",
       "formulaReading": "die von dem Forschungsteam über zwei Jahre hinweg entwickelte Methode",
       "explanation": "Memadatkan klausa relatif kompleks beserta keterangan waktu/agen langsung di antara artikel dan kata benda.",
@@ -2198,8 +2198,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Die entwickelte von dem Team Software läuft stabil.'; bentuk baku Jerman adalah 'Die von dem Team entwickelte Software läuft stabil.' — Seluruh keterangan ('von dem Team') wajib berada DI DEPAN partisip ('entwickelte'), tepat di antara artikel dan kata benda."
   },
   "de-c1-u3-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Strategi Korporat & Ekspansi",
-    "subtitle": "Kosakata manajerial senior untuk analisis pasar, efisiensi operasional, dan tata kelola perusahaan. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Gerundiv (zu + Partizip I): Kewajiban & Kemungkinan dalam Frasa Nomina sebelum latihan.",
+    "headline": "Strategi Korporat, Rantai Nilai & Pasar",
+    "subtitle": "Kenali istilah manajemen senior di Jerman seperti jajaran direksi, rantai nilai bisnis, kelayakan ekonomi, restrukturisasi, dan penetrasi pasar.",
     "items": [
       {
         "symbol": "die Geschäftsführung",
@@ -2239,7 +2239,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-003",
-      "title": "Gerundiv (zu + Partizip I): Kewajiban & Kemungkinan dalam Frasa Nomina",
+      "title": "Menyatakan Wajib & Bisa di Depan Benda",
       "formula": "[Artikel] + (Keterangan) + zu + [Partizip I + Akhiran Adj] + [Nomina]",
       "formulaReading": "eine nicht zu unterschätzende Herausforderung (tantangan yang tidak boleh diremehkan)",
       "explanation": "Menyatakan bahwa suatu benda 'harus' atau 'dapat' dikenai tindakan secara pasif dalam satu frasa nomina ringkas.",
@@ -2259,48 +2259,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Die zu angehende Aufgabe ist dringend.'; bentuk baku Jerman adalah 'Die anzugehende Aufgabe ist dringend.' — Pada kata kerja terpisah ('angehen'), 'zu' tetap disisipkan di tengah: 'anzugehende'."
   },
   "de-c1-u3-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Gerundiv (zu + Partizip I): Kewajiban & Kemungkinan dalam Frasa Nomina",
-    "subtitle": "Kosakata manajerial senior untuk analisis pasar, efisiensi operasional, dan tata kelola perusahaan. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Gerundiv (zu + Partizip I): Kewajiban & Kemungkinan dalam Frasa Nomina sebelum latihan.",
+    "headline": "Nyatakan Wajib & Bisa di Depan Benda",
+    "subtitle": "Pelajari cara meringkas 'yang harus/bisa di-...' tepat di depan kata benda dengan menempatkan 'zu' pada kata kerja terpisah maupun tak terpisah.",
     "items": [
       {
-        "symbol": "die Risikobewertung",
-        "reading": "/diː ˈʁiːzikoˌbəveːɐ̯tʊŋ/",
-        "meaning": "Penilaian risiko",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Risikobewertung"
+        "symbol": "die einzureichende Bilanz",
+        "reading": "/diː ˈaɪ̯ntsuˌʁaɪ̯çn̩də biˈlants/",
+        "meaning": "neraca yang harus diserahkan (verba terpisah)",
+        "mnemonic": "Pada kata kerja berawalan terpisah ('einreichen', 'abbauen'), kata 'zu' menyisip di antara awalan dan batang kata: 'ein-zu-reichende'.",
+        "speakText": "Die bis Monatsende einzureichende Bilanz liegt nun den Prüfern vor."
       },
       {
-        "symbol": "die Synergie",
-        "reading": "/diː zynɛʁˈɡiː/",
-        "meaning": "Sinergi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
-        "speakText": "die Synergie"
+        "symbol": "eine kaum zu bewältigende Aufgabe",
+        "reading": "/ˈaɪ̯nə kaʊ̯m tsuː bəˈvɛltɪɡn̩də ˈaʊ̯fɡaːbə/",
+        "meaning": "tugas yang nyaris tak dapat diatasi (makna 'bisa')",
+        "mnemonic": "Bersama kata penanda kadar seperti 'kaum', 'schwer', atau 'leicht', pola ini bermakna kemungkinan pasif ('dapat di-...').",
+        "speakText": "Eine kaum zu bewältigende Herausforderung ist die gleichzeitige Expansion."
       },
       {
-        "symbol": "der Geschäftsbericht",
-        "reading": "/deːɐ̯ ɡəˈʃɛftsbəˌʁɪçt/",
-        "meaning": "Laporan keuangan tahunan",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'.",
-        "speakText": "der Geschäftsbericht"
+        "symbol": "das nicht zu unterschätzende Risiko",
+        "reading": "/das nɪçt tsuː ʊntɐˈʃɛtsn̩də ˈʁiːziko/",
+        "meaning": "risiko yang tak boleh diremehkan (tak terpisah)",
+        "mnemonic": "Untuk kata kerja berawalan tak terpisah ('unterschätzen'), 'zu' berdiri terpisah tepat di depan kata kerja ('zu unterschätzende').",
+        "speakText": "Das nicht zu unterschätzende Risiko einer Fehlinvestition muss beziffert werden."
       },
       {
-        "symbol": "die Planungssicherheit",
-        "reading": "/diː ˈplaːnʊŋsˌzɪçɐhaɪ̯t/",
-        "meaning": "Kepastian perencanaan bisnis",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "die Planungssicherheit"
+        "symbol": "mit den umzusetzenden Reformen",
+        "reading": "/mɪt deːn ˈʊmtsuˌzɛtsn̩dən ʁeˈfɔʁmən/",
+        "meaning": "dengan reformasi yang harus dijalankan (Dativ jamak)",
+        "mnemonic": "Sesudah 'mit den' (Dativ jamak), akhiran kata sifat kewajiban ini menjadi '-en': 'umzusetzenden'.",
+        "speakText": "Wir befassen uns heute mit den dringend umzusetzenden Reformen."
       },
       {
-        "symbol": "die Lieferkette",
-        "reading": "/diː ˈliːfɐkɛtə/",
-        "meaning": "Rantai pasok",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
-        "speakText": "die Lieferkette"
+        "symbol": "ein noch abzuschließender Vertrag",
+        "reading": "/aɪ̯n nɔx ˈaptsuˌʃliːsn̩dɐ fɛɐ̯ˈtʁaːk/",
+        "meaning": "kontrak yang masih harus disepakati (maskulin Nominativ)",
+        "mnemonic": "Sesudah 'ein' maskulin Nominativ, tambahkan akhiran '-er' ('abzuschließender'); maknanya selalu pasif dan belum selesai.",
+        "speakText": "Ein noch abzuschließender Vertrag regelt alle Bedingungen im Detail."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-003",
-      "title": "Gerundiv (zu + Partizip I): Kewajiban & Kemungkinan dalam Frasa Nomina",
+      "title": "Menyatakan Wajib & Bisa di Depan Benda",
       "formula": "[Artikel] + (Keterangan) + zu + [Partizip I + Akhiran Adj] + [Nomina]",
       "formulaReading": "eine nicht zu unterschätzende Herausforderung (tantangan yang tidak boleh diremehkan)",
       "explanation": "Menyatakan bahwa suatu benda 'harus' atau 'dapat' dikenai tindakan secara pasif dalam satu frasa nomina ringkas.",
@@ -2320,8 +2320,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Die zu angehende Aufgabe ist dringend.'; bentuk baku Jerman adalah 'Die anzugehende Aufgabe ist dringend.' — Pada kata kerja terpisah ('angehen'), 'zu' tetap disisipkan di tengah: 'anzugehende'."
   },
   "de-c1-u3-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe C1: Strategi Korporat & Ekspansi",
-    "subtitle": "Kosakata manajerial senior untuk analisis pasar, efisiensi operasional, dan tata kelola perusahaan. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Gerundiv (zu + Partizip I): Kewajiban & Kemungkinan dalam Frasa Nomina sebelum latihan.",
+    "headline": "Pimpin Rapat Strategi & Restrukturisasi",
+    "subtitle": "Latih kata kerja strategis dan kata sifat korporat kunci untuk memimpin rapat direksi serta mengevaluasi daya saing perusahaan.",
     "items": [
       {
         "symbol": "ausbauen",
@@ -2361,7 +2361,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-003",
-      "title": "Gerundiv (zu + Partizip I): Kewajiban & Kemungkinan dalam Frasa Nomina",
+      "title": "Menyatakan Wajib & Bisa di Depan Benda",
       "formula": "[Artikel] + (Keterangan) + zu + [Partizip I + Akhiran Adj] + [Nomina]",
       "formulaReading": "eine nicht zu unterschätzende Herausforderung (tantangan yang tidak boleh diremehkan)",
       "explanation": "Menyatakan bahwa suatu benda 'harus' atau 'dapat' dikenai tindakan secara pasif dalam satu frasa nomina ringkas.",
@@ -2381,8 +2381,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Die zu angehende Aufgabe ist dringend.'; bentuk baku Jerman adalah 'Die anzugehende Aufgabe ist dringend.' — Pada kata kerja terpisah ('angehen'), 'zu' tetap disisipkan di tengah: 'anzugehende'."
   },
   "de-c1-u4-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Beasiswa DAAD, Master & Riset S2/S3",
-    "subtitle": "Kosakata berwibawa untuk Motivationsschreiben DAAD, proposal tesis, dan kolokium akademik. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Preposisi Akademik Genitiv & Dativ Lanjutan (aufgrund, anhand, angesichts, mittels) sebelum latihan.",
+    "headline": "Beasiswa DAAD, Riset & Proposal Tesis",
+    "subtitle": "Kuasai istilah wajib dunia akademik Jerman mulai dari surat motivasi DAAD, kesenjangan riset, rumusan masalah, departemen profesor, hingga tesis.",
     "items": [
       {
         "symbol": "das Motivationsschreiben",
@@ -2422,7 +2422,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-004",
-      "title": "Preposisi Akademik Genitiv & Dativ Lanjutan (aufgrund, anhand, angesichts, mittels)",
+      "title": "Merujuk Data & Fakta ala Karya Ilmiah",
       "formula": "aufgrund / angesichts / anhand / mittels / ungeachtet + Genitiv | gemäß / zufolge + Dativ",
       "formulaReading": "aufgrund der aktuellen Datenlage • anhand eines konkreten Beispiels",
       "explanation": "Menggunakan preposisi presisi tinggi untuk menandai dasar bukti, metode, dan pertimbangan dalam tulisan ilmiah.",
@@ -2442,48 +2442,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Aufgrund dem Mangel an Zeit wurde der Termin verschoben.'; bentuk baku Jerman adalah 'Aufgrund des Mangels an Zeit wurde der Termin verschoben.' — 'aufgrund' dalam bahasa tulis baku menuntut kasus Genitiv ('des Mangels')."
   },
   "de-c1-u4-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Preposisi Akademik Genitiv & Dativ Lanjutan (aufgrund, anhand, angesichts, mittels)",
-    "subtitle": "Kosakata berwibawa untuk Motivationsschreiben DAAD, proposal tesis, dan kolokium akademik. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Preposisi Akademik Genitiv & Dativ Lanjutan (aufgrund, anhand, angesichts, mittels) sebelum latihan.",
+    "headline": "Rujuk Data & Fakta ala Karya Ilmiah",
+    "subtitle": "Pahami penggunaan preposisi tulis ilmiah ('anhand', 'angesichts', 'mangels', 'mittels', 'hinsichtlich' + Genitiv serta 'zufolge'/'entsprechend' + Dativ).",
     "items": [
       {
-        "symbol": "die Betreuung",
-        "reading": "/diː bəˈtʁɔɪ̯ʊŋ/",
-        "meaning": "Pembimbingan akademik",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Gabungan 'eu/äu' dibaca 'oi'.",
-        "speakText": "die Betreuung"
+        "symbol": "Anhand aktueller Messdaten",
+        "reading": "/anˈhant aktuˈɛlɐ ˈmɛsdaːtn̩/",
+        "meaning": "Berdasarkan data ukur terkini ('anhand + Genitiv')",
+        "mnemonic": "Menunjukkan instrumen, data, atau contoh yang menjadi bukti analisis; untuk jamak tanpa artikel, akhiran Genitivnya '-er'.",
+        "speakText": "Anhand aktueller Messdaten lässt sich der Trend eindeutig belegen."
       },
       {
-        "symbol": "das Kolloquium",
-        "reading": "/das kɔˈloːkvi̯ʊm/",
-        "meaning": "Kolokium / sidang diskusi riset",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Kata Benda level C1 bernuansa seminar tesis — sering dipakai dalam diskusi, laporan, atau ujian Goethe C1.",
-        "speakText": "das Kolloquium"
+        "symbol": "Angesichts des Klimawandels",
+        "reading": "/ˈanɡəzɪçts dɛs ˈkliːmaˌvandl̩s/",
+        "meaning": "Mengingat kenyataan perubahan iklim ('angesichts + Genitiv')",
+        "mnemonic": "Membuka argumen dengan menyoroti situasi penting atau kondisi nyata di hadapan kita ('des Klimawandels').",
+        "speakText": "Angesichts des Klimawandels gewinnt nachhaltige Stadtplanung an Dringlichkeit."
       },
       {
-        "symbol": "die Fachliteratur",
-        "reading": "/diː ˈfaxlɪtəʁaˌtuːɐ̯/",
-        "meaning": "Literatur ilmiah bidang terkait",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Fachliteratur"
+        "symbol": "Mangels ausreichender Finanzierung",
+        "reading": "/ˈmaŋl̩s ˈaʊ̯sʁaɪ̯çn̩dɐ finantsiːʁʊŋ/",
+        "meaning": "Karena kurangnya pendanaan ('mangels + Genitiv')",
+        "mnemonic": "Menyatakan alasan berupa ketiadaan atau kekurangan; nomina feminin tanpa artikel mendapat akhiran sifat Genitiv '-er'.",
+        "speakText": "Mangels ausreichender Finanzierung musste das Teilprojekt verschoben werden."
       },
       {
-        "symbol": "die Promotion",
-        "reading": "/diː pʁomoˈtsi̯oːn/",
-        "meaning": "Program doktoral (PhD)",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Promotion"
+        "symbol": "Den Ergebnissen zufolge",
+        "reading": "/deːn ɛɐ̯ˈɡeːpnɪsn̩ tsuˈfɔlɡə/",
+        "meaning": "Menurut hasil studi tersebut (postposisi + Dativ)",
+        "mnemonic": "Jika 'zufolge' diletakkan setelah kata benda sumber rujukan, kata bendanya wajib memakai kasus Dativ ('Den Ergebnissen ... zufolge').",
+        "speakText": "Den Ergebnissen der Studie zufolge steigt die Nachfrage weiter."
       },
       {
-        "symbol": "das Gutachten",
-        "reading": "/das ˈɡuːtʔaxtn̩/",
-        "meaning": "Surat penilaian ahli / rekomendasi",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Kata Benda level C1 bernuansa rekomendasi/review — sering dipakai dalam diskusi, laporan, atau ujian Goethe C1.",
-        "speakText": "das Gutachten"
+        "symbol": "Mittels moderner Verfahren",
+        "reading": "/ˈmɪtl̩s moˈdɛʁnɐ fɛɐ̯ˈfaːʁən/",
+        "meaning": "Dengan menggunakan metode modern ('mittels + Genitiv')",
+        "mnemonic": "Menandai alat, instrumen kuesioner, atau teknik analisis ilmiah dalam proposal riset dan jurnal.",
+        "speakText": "Mittels moderner Bildgebungsverfahren können Forschende Strukturen präziser analysieren."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-004",
-      "title": "Preposisi Akademik Genitiv & Dativ Lanjutan (aufgrund, anhand, angesichts, mittels)",
+      "title": "Merujuk Data & Fakta ala Karya Ilmiah",
       "formula": "aufgrund / angesichts / anhand / mittels / ungeachtet + Genitiv | gemäß / zufolge + Dativ",
       "formulaReading": "aufgrund der aktuellen Datenlage • anhand eines konkreten Beispiels",
       "explanation": "Menggunakan preposisi presisi tinggi untuk menandai dasar bukti, metode, dan pertimbangan dalam tulisan ilmiah.",
@@ -2503,8 +2503,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Aufgrund dem Mangel an Zeit wurde der Termin verschoben.'; bentuk baku Jerman adalah 'Aufgrund des Mangels an Zeit wurde der Termin verschoben.' — 'aufgrund' dalam bahasa tulis baku menuntut kasus Genitiv ('des Mangels')."
   },
   "de-c1-u4-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe C1: Beasiswa DAAD, Master & Riset S2/S3",
-    "subtitle": "Kosakata berwibawa untuk Motivationsschreiben DAAD, proposal tesis, dan kolokium akademik. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Preposisi Akademik Genitiv & Dativ Lanjutan (aufgrund, anhand, angesichts, mittels) sebelum latihan.",
+    "headline": "Tulis Esai DAAD & Kolokium Tesis",
+    "subtitle": "Siapkan kata kerja dan kata sifat akademik untuk memaparkan metodologi, mendalami topik riset, dan berdiskusi di kolokium master maupun doktoral.",
     "items": [
       {
         "symbol": "vertiefen",
@@ -2544,7 +2544,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-004",
-      "title": "Preposisi Akademik Genitiv & Dativ Lanjutan (aufgrund, anhand, angesichts, mittels)",
+      "title": "Merujuk Data & Fakta ala Karya Ilmiah",
       "formula": "aufgrund / angesichts / anhand / mittels / ungeachtet + Genitiv | gemäß / zufolge + Dativ",
       "formulaReading": "aufgrund der aktuellen Datenlage • anhand eines konkreten Beispiels",
       "explanation": "Menggunakan preposisi presisi tinggi untuk menandai dasar bukti, metode, dan pertimbangan dalam tulisan ilmiah.",
@@ -2564,8 +2564,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Aufgrund dem Mangel an Zeit wurde der Termin verschoben.'; bentuk baku Jerman adalah 'Aufgrund des Mangels an Zeit wurde der Termin verschoben.' — 'aufgrund' dalam bahasa tulis baku menuntut kasus Genitiv ('des Mangels')."
   },
   "de-c1-u5-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Verba Analitis & Diskursus",
-    "subtitle": "Kata kerja presisi tinggi yang dipakai akademisi, jurnalis, dan konsultan berbahasa Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konektor Diskursus Tingkat Lanjut (indem, insofern als, wenngleich, zumal) sebelum latihan.",
+    "headline": "Verba Analitis Esai & Jurnal Ilmiah",
+    "subtitle": "Pelajari kata kerja analitis C1 untuk membahas persoalan mendalam, memperkuat tesis dengan bukti, memperjelas hubungan, merelatifkan klaim, dan merumuskan inti.",
     "items": [
       {
         "symbol": "erörtern",
@@ -2605,7 +2605,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-005",
-      "title": "Konektor Diskursus Tingkat Lanjut (indem, insofern als, wenngleich, zumal)",
+      "title": "Merangkai Argumen Cara, Konsesi & Syarat",
       "formula": "indem (cara) • insofern als (sejauh) • wenngleich (meski) • zumal (terlebih karena)",
       "formulaReading": "Man spart Energie, indem man Prozesse automatisiert.",
       "explanation": "Menghubungkan argumen kompleks dengan nuansa cara, batasan ruang lingkup, konsesi halus, dan penguatan alasan.",
@@ -2625,48 +2625,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Man verbessert sein Deutsch, indem man liest täglich.'; bentuk baku Jerman adalah 'Man verbessert sein Deutsch, indem man täglich liest.' — 'indem' membentuk Nebensatz sehingga kata kerja terkonjugasi 'liest' wajib di posisi paling akhir."
   },
   "de-c1-u5-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konektor Diskursus Tingkat Lanjut (indem, insofern als, wenngleich, zumal)",
-    "subtitle": "Kata kerja presisi tinggi yang dipakai akademisi, jurnalis, dan konsultan berbahasa Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konektor Diskursus Tingkat Lanjut (indem, insofern als, wenngleich, zumal) sebelum latihan.",
+    "headline": "Rangkai Argumen Cara, Konsesi & Syarat",
+    "subtitle": "Kuasai kata penghubung argumen bernuansa ilmiah ('indem', 'zumal', 'wenngleich', 'obgleich', 'insofern als') untuk membangun paragraf esai C1 yang tajam.",
     "items": [
       {
-        "symbol": "einräumen",
-        "reading": "/ˈaɪ̯nʁɔɪ̯mən/",
-        "meaning": "Mengakui secara jujur (konsesi)",
-        "mnemonic": "Gabungan 'eu/äu' dibaca 'oi'. Kata Kerja level C1 bernuansa mengakui poin — sering dipakai dalam diskusi, laporan, atau ujian Goethe C1.",
-        "speakText": "einräumen"
+        "symbol": "indem sie Anlagen modernisieren",
+        "reading": "/ɪnˈdeːm ziː ˈanlaːɡn̩ modɛʁniˈziːʁən/",
+        "meaning": "dengan cara memodernisasi fasilitas ('indem' = cara)",
+        "mnemonic": "'indem' selalu menaruh kata kerja di akhir anak kalimat untuk menjelaskan cara atau mekanisme pencapaian klausa utama.",
+        "speakText": "Unternehmen sparen Energie, indem sie veraltete Anlagen modernisieren."
       },
       {
-        "symbol": "entkräften",
-        "reading": "/ɛntˈkʁɛftn̩/",
-        "meaning": "Mematahkan sanggahan/keberatan",
-        "mnemonic": "Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'. Kosakata kunci level C1 yang sering muncul di bacaan resmi, dunia kerja, dan ujian Goethe C1.",
-        "speakText": "entkräften"
+        "symbol": "zumal er kaum Kosten verursacht",
+        "reading": "/tsuˈmaːl eːɐ̯ kaʊ̯m ˈkɔstn̩ fɛɐ̯ˈʔuːɐ̯zaxt/",
+        "meaning": "terlebih lagi karena nyaris tak makan biaya ('zumal')",
+        "mnemonic": "Menambahkan alasan tambahan yang paling kuat dan menentukan di bagian akhir argumen.",
+        "speakText": "Der Vorschlag überzeugt, zumal er kaum zusätzliche Kosten verursacht."
       },
       {
-        "symbol": "ableiten",
-        "reading": "/ˈaplaɪ̯tn̩/",
-        "meaning": "Menyimpulkan / menurunkan dari data",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Kata Kerja level C1 bernuansa menurunkan simpulan — sering dipakai dalam diskusi, laporan, atau ujian Goethe C1.",
-        "speakText": "ableiten"
+        "symbol": "wenngleich die Datenbasis schmal ist",
+        "reading": "/vɛnˈɡlaɪ̯ç diː ˈdaːtn̩baːzɪs ʃmaːl ɪst/",
+        "meaning": "meskipun basis datanya sempit ('wenngleich' formal)",
+        "mnemonic": "Padanan resmi dari 'obwohl' dalam tulisan ilmiah untuk memberi catatan kritis yang berimbang terhadap suatu pujian.",
+        "speakText": "Die Studie ist wegweisend, wenngleich ihre Datenbasis noch schmal ist."
       },
       {
-        "symbol": "verknüpfen",
-        "reading": "/fɛɐ̯ˈknʏpfn̩/",
-        "meaning": "Menghubungkan konsep",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Kata Kerja level C1 bernuansa mengaitkan — sering dipakai dalam diskusi, laporan, atau ujian Goethe C1.",
-        "speakText": "verknüpfen"
+        "symbol": "insofern als die Umsetzung lückenhaft blieb",
+        "reading": "/ɪnzoˈfɛʁn als diː ˈʊmzɛtsʊŋ ˈlʏkn̩haft bliːp/",
+        "meaning": "sejauh bahwa penerapannya tetap pincang ('insofern als')",
+        "mnemonic": "Membatasi ruang lingkup keberlakuan suatu klaim hanya pada aspek tertentu (juga dapat dipisah menjadi 'insofern ..., als ...').",
+        "speakText": "Die Kritik ist berechtigt, insofern als die Umsetzung lückenhaft blieb."
       },
       {
-        "symbol": "einordnen",
-        "reading": "/ˈaɪ̯nʔɔʁdn̩ən/",
-        "meaning": "Menempatkan dalam konteks lebih luas",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Kata Kerja level C1 bernuansa memetakan konteks — sering dipakai dalam diskusi, laporan, atau ujian Goethe C1.",
-        "speakText": "einordnen"
+        "symbol": "Obgleich die Mehrheit zustimmte, ...",
+        "reading": "/ɔpˈɡlaɪ̯ç diː ˈmeːɐ̯haɪ̯t ˈtsuːʃtɪmtə/",
+        "meaning": "Meskipun mayoritas setuju, ... ('obgleich' konsesif)",
+        "mnemonic": "Dapat mengawali kalimat dengan anak kalimat lebih dulu (verba sebelum koma), lalu langsung disusul verba klausa utama.",
+        "speakText": "Obgleich die Mehrheit zustimmte, blieben erhebliche Zweifel bestehen."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-005",
-      "title": "Konektor Diskursus Tingkat Lanjut (indem, insofern als, wenngleich, zumal)",
+      "title": "Merangkai Argumen Cara, Konsesi & Syarat",
       "formula": "indem (cara) • insofern als (sejauh) • wenngleich (meski) • zumal (terlebih karena)",
       "formulaReading": "Man spart Energie, indem man Prozesse automatisiert.",
       "explanation": "Menghubungkan argumen kompleks dengan nuansa cara, batasan ruang lingkup, konsesi halus, dan penguatan alasan.",
@@ -2686,8 +2686,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Man verbessert sein Deutsch, indem man liest täglich.'; bentuk baku Jerman adalah 'Man verbessert sein Deutsch, indem man täglich liest.' — 'indem' membentuk Nebensatz sehingga kata kerja terkonjugasi 'liest' wajib di posisi paling akhir."
   },
   "de-c1-u5-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe C1: Verba Analitis & Diskursus",
-    "subtitle": "Kata kerja presisi tinggi yang dipakai akademisi, jurnalis, dan konsultan berbahasa Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konektor Diskursus Tingkat Lanjut (indem, insofern als, wenngleich, zumal) sebelum latihan.",
+    "headline": "Kupas Argumen Kritis ala Seminar C1",
+    "subtitle": "Lengkapi kosakata verba penjelas dan relasional untuk mengidentifikasi sebab-akibat, menangkal dampak buruk, dan merumuskan kritik terukur dalam seminar.",
     "items": [
       {
         "symbol": "nahelegen",
@@ -2727,7 +2727,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-C1-005",
-      "title": "Konektor Diskursus Tingkat Lanjut (indem, insofern als, wenngleich, zumal)",
+      "title": "Merangkai Argumen Cara, Konsesi & Syarat",
       "formula": "indem (cara) • insofern als (sejauh) • wenngleich (meski) • zumal (terlebih karena)",
       "formulaReading": "Man spart Energie, indem man Prozesse automatisiert.",
       "explanation": "Menghubungkan argumen kompleks dengan nuansa cara, batasan ruang lingkup, konsesi halus, dan penguatan alasan.",
