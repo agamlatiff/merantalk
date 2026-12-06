@@ -6945,7 +6945,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         symbol: 'You shouldn\'t skip meals.',
         reading: '/juː ˈʃʊdənt skɪp miːlz/',
         meaning: 'Sebaiknya kamu jangan melewatkan waktu makan.',
-        mnemonic: '\'Skip meals / skip breakfast\' adalah pasangan kata alami alami untuk \'terlambat/tidak makan\'.',
+        mnemonic: '\'Skip meals / skip breakfast\' adalah pasangan kata alami untuk \'terlambat/tidak makan\'.',
         speakText: 'You shouldn\'t stare at screens all night.',
       },
       {
@@ -7745,6 +7745,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'She graduated from college two years ago.',
       },
     ],
+    contrastiveTip: 'Hindari kesalahan klasik menyisipkan dua penanda lampau sekaligus (\'Did you went?\' atau \'I didn\'t saw\'). Begitu \'did / didn\'t\' muncul, kata kerja utamanya wajib kembali ke bentuk dasar murni!',
   },
   'en-a2-u1-kosakata-lanjut': {
     headline: 'Ekspresi Waktu & Cerita Lampau',
@@ -7779,6 +7780,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Our team built a prototype over the weekend.',
       },
     ],
+    contrastiveTip: 'Untuk menyebut selang waktu lampau sehari-hari di Amerika, kuasai pola \'... ago\' (\'a couple of weeks ago\', \'the day before yesterday\') dengan penunjuk waktu selalu diletakkan di akhir kalimat.',
   },
   'en-a2-u1-praktik-terpadu': {
     headline: 'Ceritakan Pengalaman Saat Wawancara',
@@ -7813,6 +7815,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'At first I felt shy, but later on I led weekly meetings.',
       },
     ],
+    contrastiveTip: 'Saat menceritakan pengalaman magang atau organisasi dalam wawancara AS, mulai dengan kata kerja aksi aktif (\'I handled\', \'I managed\', \'I led\') lalu tutup dengan pembelajaran lewat \'At first..., but later on...\'.',
   },
   'en-a2-u2-kontras': {
     headline: 'Kontras Going to, Will & Jadwal',
@@ -7847,6 +7850,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'I think the new policy will save time.',
       },
     ],
+    contrastiveTip: 'Bedakan tiga pola waktu depan dalam sekali lihat: rencana yang sudah dipersiapkan memakai \'am/is/are going to\', tawaran spontan detik itu memakai \'\'ll (will)\', dan jadwal resmi kereta atau kelas memakai Present Simple!',
   },
   'en-a2-u2-kosakata-lanjut': {
     headline: 'Frasa Beasiswa, Target & Proyek',
@@ -7881,6 +7885,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Passing the exam is a major milestone for me.',
       },
     ],
+    contrastiveTip: 'Untuk lamaran kuliah S2 atau beasiswa AS, bedakan \'student loan\' (pinjaman yang harus dibayar kembali) dengan \'grant / fellowship / tuition waiver\' (hibah pendidikan atau pembebasan biaya kuliah).',
   },
   'en-a2-u2-praktik-terpadu': {
     headline: 'Paparkan Rencana Studi & Karier',
@@ -7915,6 +7920,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'You can count on me to deliver the slides on time.',
       },
     ],
+    contrastiveTip: 'Rangkai kalimat tujuan masa depan yang berbobot dengan pola \'I plan to ... so that I can ...\' dan tutup komitmen kerja tim menggunakan frasa meyakinkan \'You can count on me to...\'.',
   },
   'en-a2-u3-kontras': {
     headline: 'Benda Terhitung vs Tak Terhitung',
@@ -7949,6 +7955,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'We still have a few boxes to unpack.',
       },
     ],
+    contrastiveTip: 'Ingat tiga kata benda tak terhitung yang paling sering menjebak pelajar: \'furniture\', \'luggage\', dan \'information\' tidak pernah ditambah \'-s\'! Gunakan \'How much...\' dan \'some furniture\' atau \'a few boxes\' sesuai jenis bendanya.',
   },
   'en-a2-u3-kosakata-lanjut': {
     headline: 'Fasilitas Gedung & Utilitas Sewa',
@@ -7983,6 +7990,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Ask the landlord before you sublet the room.',
       },
     ],
+    contrastiveTip: 'Sebelum menandatangani kontrak sewa apartemen di AS (\'lease\'), selalu pastikan tiga hal ini: apakah \'water and heating included\', ada \'in-unit laundry\', dan izin \'subletting\' jika pulang saat libur musim panas.',
   },
   'en-a2-u3-praktik-terpadu': {
     headline: 'Tur Apartemen & Lapor Kerusakan',
@@ -8017,6 +8025,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'You have permission to enter between 1 PM and 4 PM.',
       },
     ],
+    contrastiveTip: 'Saat melapor kerusakan ke kantor pengelola apartemen AS, sebutkan masalah (\'leaking / isn\'t working\') dan cantumkan \'permission to enter\' apabila teknisi diizinkan masuk saat kamu sedang kuliah atau bekerja.',
   },
   'en-a2-u4-kontras': {
     headline: 'Bandingkan Harga, Kualitas & Promo',
@@ -8051,6 +8060,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'This backpack is the lightest model in the store.',
       },
     ],
+    contrastiveTip: 'Jangan pernah menggabung \'more\' dengan akhiran \'-er\' (\'more cheaper\' SALAH)! Kata sifat pendek cukup memakai \'-er than\', kata panjang memakai \'more ... than\', serta bentuk tak beraturan \'better/worse than\' dan superlatif \'the best\'.',
   },
   'en-a2-u4-kosakata-lanjut': {
     headline: 'Istilah Kasir, Garansi & Pengiriman',
@@ -8085,6 +8095,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'One mug arrived cracked — it was damaged in transit.',
       },
     ],
+    contrastiveTip: 'Perbedaan kebijakan retur toko AS: pengembalian dengan \'original receipt\' dalam masa retur (\'within 30 days\') mengembalikan dana ke kartu, sedangkan tanpa struk biasanya hanya mendapat saldo belanja toko (\'store credit\').',
   },
   'en-a2-u4-praktik-terpadu': {
     headline: 'Ajukan Retur & Klaim Pesanan',
@@ -8119,6 +8130,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Could you email me a prepaid return label?',
       },
     ],
+    contrastiveTip: 'Mulai komplain atau penukaran di Customer Service dengan nada tenang (\'I\'d like to exchange...\'), cek status \'refund will clear in 3 to 5 business days\', dan cetak \'prepaid return label\' gratis untuk dikirim via UPS/USPS.',
   },
   'en-a2-u5-kontras': {
     headline: 'Bedakan Have, Feel & Hurts Klinik',
@@ -8153,6 +8165,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'I\'ve been feeling exhausted since Monday.',
       },
     ],
+    contrastiveTip: 'Jangan samakan pola keluhan tubuh: gejala kata benda memakai \'have a...\' (\'have a fever/cough\'), sensasi kata sifat memakai \'feel...\' (\'feel dizzy\'), dan bagian tubuh nyeri memakai \'hurts\' jika tunggal (\'My neck hurts\') atau \'hurt\' jika jamak (\'My knees hurt\').',
   },
   'en-a2-u5-kosakata-lanjut': {
     headline: 'Istilah Asuransi, Dosis & Gejala',
@@ -8187,6 +8200,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Schedule a follow-up visit if the fever lasts.',
       },
     ],
+    contrastiveTip: 'Saat mengambil obat resep di apotek AS seperti CVS atau Walgreens, tanyakan efek samping kantuk (\'drowsiness\'), cek apakah perlu diminum \'with food\', dan periksa nominal \'copay\' asuransimu.',
   },
   'en-a2-u5-praktik-terpadu': {
     headline: 'Konsultasi Klinik & Tebus Resep',
@@ -8221,6 +8235,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Could I get a doctor\'s note for my afternoon lab?',
       },
     ],
+    contrastiveTip: 'Trik hemat berobat di AS: tanyakan versi \'generic\' obat resep karena bahan aktifnya sama dengan harga jauh lebih murah, dan jangan lupa meminta \'doctor\'s note\' sebelum meninggalkan klinik untuk izin resmi kampus.',
   },
   'en-a2-u6-kontras': {
     headline: 'Lampau Selesai vs Hingga Kini',
