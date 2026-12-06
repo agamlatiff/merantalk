@@ -24,6 +24,10 @@ type activeLanguageCache interface {
 	SetActiveLanguage(ctx context.Context, userID string, languageID string, ttl time.Duration) error
 }
 
+type LeaderboardCacheInvalidator interface {
+	InvalidateWeeklyLeaderboard(ctx context.Context)
+}
+
 type usecase struct {
 	curriculumRepo   Repository
 	langRepo         language.Repository
@@ -31,9 +35,15 @@ type usecase struct {
 	userRepo         user.Repository
 	gamificationRepo gamification.Repository
 	cacheRepo        CurriculumCacheRepository
+	leaderboardCache LeaderboardCacheInvalidator
 	studyItemSvc     studyitem.Service
 	helper           *Helper
 	sfGroup          singleflight.Group
+}
+
+// WithLeaderboardCache attaches a weekly leaderboard cache invalidator for lesson completions.
+func (u *usecase) WithLeaderboardCache(invalidator LeaderboardCacheInvalidator) {
+	u.leaderboardCache = invalidator
 }
 
 // NewUsecaseWithCache creates a new Curriculum Usecase instance with curriculum Redis caching support
@@ -294,7 +304,9 @@ func (u *usecase) GetCurriculum(ctx context.Context, userID string, req *GetCurr
 	}
 	sfKey := fmt.Sprintf("%s:%s:%s", sfKeyPrefix, languageID, levelCode)
 	val, err, _ := u.sfGroup.Do(sfKey, func() (any, error) {
-		return u.getCurriculumInternal(ctx, userID, languageID, levelCode)
+		sfCtx, sfCancel := context.WithTimeout(context.WithoutCancel(ctx), 15*time.Second)
+		defer sfCancel()
+		return u.getCurriculumInternal(sfCtx, userID, languageID, levelCode)
 	})
 	if err != nil {
 		return nil, err
@@ -364,7 +376,7 @@ func (u *usecase) getCurriculumInternal(ctx context.Context, userID string, lang
 		canCache = false
 	}
 
-	// Load all proficiency levels for this language so clients can render the N5-N1 switcher
+	// Load all proficiency levels once (skipped if guest already loaded them? No — reuse cached lookup inside single call)
 	var availableLevels []language.ProficiencyLevel
 	if allLvls, lvlErr := u.langRepo.GetLevelsByLanguageID(ctx, enrollment.Language.ID); lvlErr == nil && len(allLvls) > 0 {
 		availableLevels = sortProficiencyLevels(allLvls)
@@ -384,8 +396,30 @@ func (u *usecase) getCurriculumInternal(ctx context.Context, userID string, lang
 			return nil, language.ErrProficiencyLevelNotFound
 		}
 	}
-	if accessErr := u.checkLevelAccess(ctx, userID, selectedLevel.Code); accessErr != nil {
-		return nil, accessErr
+
+	// Fetch user record once for Pro tier checks and cache TTL calculation (eliminates duplicate userRepo.GetByID).
+	var loadedUser *user.User
+	if !isGuest && u.userRepo != nil {
+		if usr, uErr := u.userRepo.GetByID(ctx, userID); uErr != nil {
+			if requiredTierForLevel(selectedLevel.Code) == "pro" {
+				return nil, fmt.Errorf("failed to verify user subscription tier: %w", uErr)
+			}
+		} else {
+			loadedUser = usr
+		}
+	}
+	if requiredTierForLevel(selectedLevel.Code) == "pro" {
+		if isGuest {
+			return nil, u.checkLevelAccess(ctx, userID, selectedLevel.Code)
+		}
+		if loadedUser == nil || !loadedUser.IsPro() {
+			normalizedCode := strings.ToUpper(strings.TrimSpace(selectedLevel.Code))
+			return nil, apperror.NewForbiddenError(
+				"PRO_REQUIRED_FOR_LEVEL",
+				fmt.Sprintf("Upgrade ke Merantalk Pro untuk membuka materi level %s.", normalizedCode),
+				map[string]any{"required_tier": "pro", "level_code": normalizedCode},
+			)
+		}
 	}
 
 	// Lookup cached curriculum for active tracks only; preserve the pre-DB cacheVer on miss.
@@ -463,7 +497,7 @@ func (u *usecase) getCurriculumInternal(ctx context.Context, userID string, lang
 			}
 		}
 		currentLessonID = nil
-	} else if u.isUserPro(ctx, userID) {
+	} else if loadedUser != nil && loadedUser.IsPro() {
 		var firstLessonID *string
 		var firstUncompletedID *string
 		for i := range unlockedUnits {
@@ -501,14 +535,12 @@ func (u *usecase) getCurriculumInternal(ctx context.Context, userID string, lang
 	// Cache curriculum response only if version lookup succeeded and epoch has not advanced during DB read
 	if u.cacheRepo != nil && canCache {
 		cacheTTL := 15 * time.Minute
-		if u.userRepo != nil {
-			if usr, uErr := u.userRepo.GetByID(ctx, userID); uErr == nil && usr != nil && usr.SubscriptionExpiresAt != nil {
-				remaining := time.Until(*usr.SubscriptionExpiresAt)
-				if remaining <= 0 {
-					cacheTTL = 0
-				} else if remaining < cacheTTL {
-					cacheTTL = remaining
-				}
+		if loadedUser != nil && loadedUser.SubscriptionExpiresAt != nil {
+			remaining := time.Until(*loadedUser.SubscriptionExpiresAt)
+			if remaining <= 0 {
+				cacheTTL = 0
+			} else if remaining < cacheTTL {
+				cacheTTL = remaining
 			}
 		}
 		if cacheTTL > 0 {
@@ -788,6 +820,9 @@ func (u *usecase) CompleteLesson(ctx context.Context, userID string, req *Comple
 	}
 
 	awardedBadges, extraBadgeXP := u.evaluateLessonBadges(ctx, userID, payload)
+	if u.leaderboardCache != nil && (payload.XPEarned > 0 || extraBadgeXP > 0) {
+		u.leaderboardCache.InvalidateWeeklyLeaderboard(ctx)
+	}
 	finalXP := payload.NewXP + extraBadgeXP
 	finalLevel := u.helper.CalculateLevel(finalXP)
 	finalStreak := payload.NewStreak

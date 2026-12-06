@@ -42,10 +42,20 @@ type transactionalFlashcardReviewer interface {
 	ReviewCardTx(ctx context.Context, userID string, cardID string, quality int, baseXP int, now time.Time, recordXP bool, meta map[string]any) (*ReviewCardTxResult, error)
 }
 
+type LeaderboardCacheInvalidator interface {
+	InvalidateWeeklyLeaderboard(ctx context.Context)
+}
+
 type usecase struct {
-	repo         Repository
-	userRepo     user.Repository
-	badgeAwarder BadgeAwarder
+	repo             Repository
+	userRepo         user.Repository
+	badgeAwarder     BadgeAwarder
+	leaderboardCache LeaderboardCacheInvalidator
+}
+
+// WithLeaderboardCache attaches a weekly leaderboard cache invalidator for SRS XP rewards.
+func (u *usecase) WithLeaderboardCache(invalidator LeaderboardCacheInvalidator) {
+	u.leaderboardCache = invalidator
 }
 
 // NewUsecase creates a new flashcard domain usecase.
@@ -343,10 +353,10 @@ func (u *usecase) ReviewCard(ctx context.Context, userID string, cardID string, 
 		}
 	}
 
+	badgeBonusXP := 0
 	if u.badgeAwarder != nil {
 		preBadgeXP := currentXP
 		badgeUnlocked := false
-		badgeBonusXP := 0
 		awardAndTrack := func(badgeKey string) {
 			ub, bErr := u.badgeAwarder.AwardBadge(ctx, userID, badgeKey, currentLevel)
 			if bErr == nil && ub != nil && ub.NewlyAwarded {
@@ -381,6 +391,10 @@ func (u *usecase) ReviewCard(ctx context.Context, userID string, cardID string, 
 				currentLevel = progression.CalculateLevel(currentXP)
 			}
 		}
+	}
+
+	if u.leaderboardCache != nil && (xpAwarded > 0 || badgeBonusXP > 0) {
+		u.leaderboardCache.InvalidateWeeklyLeaderboard(ctx)
 	}
 
 	return &ReviewCardResponse{

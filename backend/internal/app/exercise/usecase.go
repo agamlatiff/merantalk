@@ -18,6 +18,10 @@ import (
 	"merantalk/backend/internal/app/user"
 )
 
+type LeaderboardCacheInvalidator interface {
+	InvalidateWeeklyLeaderboard(ctx context.Context)
+}
+
 type usecase struct {
 	exerciseRepo     Repository
 	srsRepo          SRSRepository
@@ -27,7 +31,14 @@ type usecase struct {
 	accessChecker    LessonAccessChecker
 	cacheInvalidator CurriculumCacheInvalidator
 	badgeAwarder     BadgeAwarder
+	leaderboardCache LeaderboardCacheInvalidator
 	helper           *Helper
+}
+
+// WithLeaderboardCache attaches a weekly leaderboard cache invalidator for SRS & exam XP awards.
+func (u *usecase) WithLeaderboardCache(invalidator LeaderboardCacheInvalidator) *usecase {
+	u.leaderboardCache = invalidator
+	return u
 }
 
 // WithBadgeAwarder attaches an optional gamification badge awarder for readiness exam mastery badges.
@@ -402,6 +413,9 @@ func (u *usecase) ProcessReview(ctx context.Context, userID string, req *SubmitS
 		}
 		u.logActivitySafely(ctx, userID, "srs_review_completed", 0, srsMeta)
 		_ = u.awardStreakBadges(ctx, userID)
+		if u.leaderboardCache != nil && badgeXP > 0 {
+			u.leaderboardCache.InvalidateWeeklyLeaderboard(ctx)
+		}
 	}
 
 	return updatedReview, nil
@@ -1055,6 +1069,9 @@ func (u *usecase) SubmitExam(ctx context.Context, userID string, req *SubmitRead
 	u.logActivitySafely(ctx, userID, "readiness_exam_completed", 0, examMeta)
 	if streakBadges := u.awardStreakBadges(ctx, userID); len(streakBadges) > 0 {
 		awardedBadges = append(awardedBadges, streakBadges...)
+	}
+	if u.leaderboardCache != nil && (graded.isPassed || len(awardedBadges) > 0) {
+		u.leaderboardCache.InvalidateWeeklyLeaderboard(ctx)
 	}
 
 	return &ReadinessExamResponse{

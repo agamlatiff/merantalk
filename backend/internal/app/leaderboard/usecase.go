@@ -14,11 +14,19 @@ import (
 	"golang.org/x/sync/singleflight"
 )
 
-const leaderboardCacheTTL = 30 * time.Second
+const (
+	leaderboardCacheTTL     = 30 * time.Second
+	prevWeekRewardCacheTTL  = 5 * time.Minute
+)
 
 type cachedDivisionStandings struct {
 	Entries          []LeaderboardEntry `json:"entries"`
 	TotalCompetitors int                `json:"total_competitors"`
+}
+
+type cachedPrevWeekReward struct {
+	HasReward bool                 `json:"has_reward"`
+	Reward    *PendingWeeklyReward `json:"reward,omitempty"`
 }
 
 type usecase struct {
@@ -90,15 +98,17 @@ func (u *usecase) loadDivisionStandings(ctx context.Context, cfg DivisionConfig,
 	}
 
 	val, err, _ := u.sfGroup.Do(cacheKey, func() (any, error) {
+		sfCtx, sfCancel := context.WithTimeout(context.WithoutCancel(ctx), 15*time.Second)
+		defer sfCancel()
 		var (
 			entries          []LeaderboardEntry
 			totalCompetitors int
 			qErr             error
 		)
 		if metaReader, ok := u.leaderboardRepo.(DivisionMetaReader); ok {
-			entries, totalCompetitors, qErr = metaReader.GetDivisionStandingsWithTotal(ctx, cfg.MinXP, cfg.MaxXP, 50)
+			entries, totalCompetitors, qErr = metaReader.GetDivisionStandingsWithTotal(sfCtx, cfg.MinXP, cfg.MaxXP, 50)
 		} else {
-			entries, qErr = u.leaderboardRepo.GetDivisionStandings(ctx, cfg.MinXP, cfg.MaxXP, 50)
+			entries, qErr = u.leaderboardRepo.GetDivisionStandings(sfCtx, cfg.MinXP, cfg.MaxXP, 50)
 			totalCompetitors = len(entries)
 		}
 		if qErr != nil {
@@ -117,7 +127,7 @@ func (u *usecase) loadDivisionStandings(ctx context.Context, cfg DivisionConfig,
 		}
 		if u.rdb != nil && u.rdb.Client != nil {
 			if payload, mErr := json.Marshal(res); mErr == nil {
-				if setErr := u.rdb.Client.Set(ctx, cacheKey, payload, leaderboardCacheTTL).Err(); setErr != nil {
+				if setErr := u.rdb.Client.Set(sfCtx, cacheKey, payload, leaderboardCacheTTL).Err(); setErr != nil {
 					log.Printf("leaderboard: failed to write cache key %s: %v", cacheKey, setErr)
 				}
 			}
@@ -133,6 +143,60 @@ func (u *usecase) loadDivisionStandings(ctx context.Context, cfg DivisionConfig,
 	return copied, res.TotalCompetitors, nil
 }
 
+func (u *usecase) loadUserStanding(ctx context.Context, userID string, seasonWeek int) (*LeaderboardEntry, error) {
+	cacheKey := fmt.Sprintf("leaderboard:standing:v1:%s:%d", userID, seasonWeek)
+	if u.rdb != nil && u.rdb.Client != nil {
+		if raw, err := u.rdb.Client.Get(ctx, cacheKey).Bytes(); err == nil && len(raw) > 0 {
+			var cached LeaderboardEntry
+			if jsonErr := json.Unmarshal(raw, &cached); jsonErr == nil {
+				return &cached, nil
+			}
+		}
+	}
+
+	standing, err := u.leaderboardRepo.GetUserStanding(ctx, userID)
+	if err != nil || standing == nil {
+		return standing, err
+	}
+	if u.rdb != nil && u.rdb.Client != nil {
+		if payload, mErr := json.Marshal(standing); mErr == nil {
+			if setErr := u.rdb.Client.Set(ctx, cacheKey, payload, leaderboardCacheTTL).Err(); setErr != nil {
+				log.Printf("leaderboard: failed to write standing cache %s: %v", cacheKey, setErr)
+			}
+		}
+	}
+	return standing, nil
+}
+
+func (u *usecase) loadPreviousWeekReward(ctx context.Context, rewardReader WeeklyRewardRepository, userID string, prevYear, prevWeek int) (*PendingWeeklyReward, error) {
+	cacheKey := fmt.Sprintf("leaderboard:prevreward:v1:%s:%d:%d", userID, prevYear, prevWeek)
+	if u.rdb != nil && u.rdb.Client != nil {
+		if raw, err := u.rdb.Client.Get(ctx, cacheKey).Bytes(); err == nil && len(raw) > 0 {
+			var cached cachedPrevWeekReward
+			if jsonErr := json.Unmarshal(raw, &cached); jsonErr == nil {
+				if !cached.HasReward {
+					return nil, nil
+				}
+				return cached.Reward, nil
+			}
+		}
+	}
+
+	status, err := rewardReader.GetPreviousWeekRewardStatus(ctx, userID, prevYear, prevWeek)
+	if err != nil {
+		return nil, err
+	}
+	if u.rdb != nil && u.rdb.Client != nil {
+		wrapper := cachedPrevWeekReward{HasReward: status != nil, Reward: status}
+		if payload, mErr := json.Marshal(wrapper); mErr == nil {
+			if setErr := u.rdb.Client.Set(ctx, cacheKey, payload, prevWeekRewardCacheTTL).Err(); setErr != nil {
+				log.Printf("leaderboard: failed to write prev reward cache %s: %v", cacheKey, setErr)
+			}
+		}
+	}
+	return status, nil
+}
+
 // GetWeeklyLeaderboard orchestrates the weekly division standings and user rank
 func (u *usecase) GetWeeklyLeaderboard(
 	ctx context.Context,
@@ -145,7 +209,7 @@ func (u *usecase) GetWeeklyLeaderboard(
 
 	var preloadedStanding *LeaderboardEntry
 	if strings.TrimSpace(string(requestedDivision)) == "" && userID != "" {
-		if standing, err := u.leaderboardRepo.GetUserStanding(ctx, userID); err == nil && standing != nil {
+		if standing, err := u.loadUserStanding(ctx, userID, seasonWeek); err == nil && standing != nil {
 			preloadedStanding = standing
 			divisionXP := standing.TotalXP
 			if divisionXP == 0 && standing.WeeklyXP > 0 {
@@ -187,7 +251,7 @@ func (u *usecase) GetWeeklyLeaderboard(
 	if userID != "" && userRankItem == nil {
 		standing := preloadedStanding
 		if standing == nil {
-			if fetched, sErr := u.leaderboardRepo.GetUserStanding(ctx, userID); sErr == nil {
+			if fetched, sErr := u.loadUserStanding(ctx, userID, seasonWeek); sErr == nil {
 				standing = fetched
 			}
 		}
@@ -215,7 +279,7 @@ func (u *usecase) GetWeeklyLeaderboard(
 	if userID != "" {
 		if rewardReader, ok := u.leaderboardRepo.(WeeklyRewardRepository); ok {
 			prevYear, prevWeek := u.helper.PreviousSeasonISOWeek(wibNow)
-			if status, rErr := rewardReader.GetPreviousWeekRewardStatus(ctx, userID, prevYear, prevWeek); rErr != nil {
+			if status, rErr := u.loadPreviousWeekReward(ctx, rewardReader, userID, prevYear, prevWeek); rErr != nil {
 				log.Printf("leaderboard: failed to check last week reward for user %s: %v", userID, rErr)
 			} else if status != nil {
 				divCfg := u.helper.GetDivisionConfig(status.Division)
@@ -254,6 +318,12 @@ func (u *usecase) ClaimWeeklyReward(ctx context.Context, userID string) (*ClaimW
 	res, err := rewardRepo.ClaimPreviousWeekRewardTx(ctx, userID, prevYear, prevWeek)
 	if err != nil {
 		return nil, err
+	}
+	if u.rdb != nil && u.rdb.Client != nil {
+		cacheKey := fmt.Sprintf("leaderboard:prevreward:v1:%s:%d:%d", userID, prevYear, prevWeek)
+		if delErr := u.rdb.Client.Del(ctx, cacheKey).Err(); delErr != nil {
+			log.Printf("leaderboard: failed to invalidate prev reward cache %s: %v", cacheKey, delErr)
+		}
 	}
 	divCfg := u.helper.GetDivisionConfig(res.Reward.Division)
 	res.Reward.Division = divCfg.Division

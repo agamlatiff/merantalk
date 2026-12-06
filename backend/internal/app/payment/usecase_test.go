@@ -85,12 +85,19 @@ func (m *mockPaymentRepo) ApplyWebhookTx(_ context.Context, orderID, targetStatu
 	if parsedAmountIDR != t.AmountIDR {
 		return "", false, true, ErrInvalidWebhookPayload
 	}
+	if t.Status == "refunded" || t.Status == "cancelled" || t.Status == "expired" || t.Status == "failed" {
+		return t.UserID, false, true, nil
+	}
 	if t.Status == "paid" {
 		if targetStatus != "refunded" {
 			return t.UserID, false, true, nil
 		}
 		t.Status = "refunded"
-		return t.UserID, false, true, nil
+		m.proGranted[t.UserID] -= t.DurationDays
+		if m.proGranted[t.UserID] < 0 {
+			m.proGranted[t.UserID] = 0
+		}
+		return t.UserID, true, true, nil
 	}
 	t.Status = targetStatus
 	t.PaymentType = &paymentType
@@ -244,6 +251,30 @@ func TestPaymentUsecase_CheckoutAndWebhookSecurity(t *testing.T) {
 	}
 	if repo.txs[res1.OrderID].Status != "paid" {
 		t.Fatalf("expected status to remain paid, got %s", repo.txs[res1.OrderID].Status)
+	}
+
+	// 9. Refund revokes Pro + invalidates curriculum cache, and replay of old settlement cannot re-grant Pro
+	refundSig := ComputeMidtransSignature(res1.OrderID, "200", "49000.00", serverKey)
+	if err := uc.HandleMidtransWebhook(context.Background(), &MidtransWebhookRequest{
+		OrderID:           res1.OrderID,
+		StatusCode:        "200",
+		GrossAmount:       "49000.00",
+		SignatureKey:      refundSig,
+		TransactionStatus: "refund",
+		Currency:          "IDR",
+	}, nil); err != nil {
+		t.Fatalf("expected refund webhook to succeed, got %v", err)
+	}
+	if repo.txs[res1.OrderID].Status != "refunded" || repo.proGranted["user-1"] != 0 || len(cache.invalidated) != 2 {
+		t.Fatalf("expected refunded status, 0 Pro days, and 2 cache invalidations; got status=%s days=%d inv=%d",
+			repo.txs[res1.OrderID].Status, repo.proGranted["user-1"], len(cache.invalidated))
+	}
+	if err := uc.HandleMidtransWebhook(context.Background(), validWebhook, nil); err != nil {
+		t.Fatalf("expected replayed settlement after refund to be ignored safely, got %v", err)
+	}
+	if repo.txs[res1.OrderID].Status != "refunded" || repo.proGranted["user-1"] != 0 {
+		t.Fatalf("expected refunded terminal lock to block Pro re-grant, got status=%s days=%d",
+			repo.txs[res1.OrderID].Status, repo.proGranted["user-1"])
 	}
 }
 

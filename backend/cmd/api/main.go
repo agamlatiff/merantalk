@@ -97,9 +97,16 @@ func main() {
 	langUsecase := language.NewUsecaseFull(langRepo, curriculumCache, gamificationRepo).
 		WithLeaderboardCache(leaderboardCacheInvalidator)
 	curriculumUsecase := curriculum.NewUsecaseWithCache(curriculumRepo, langRepo, exerciseRepo, userRepo, gamificationRepo, curriculumCache)
+	if setter, ok := curriculumUsecase.(interface{ WithLeaderboardCache(curriculum.LeaderboardCacheInvalidator) }); ok {
+		setter.WithLeaderboardCache(leaderboardCacheInvalidator)
+	}
 	exerciseUsecase := exercise.NewUsecaseFull(exerciseRepo, srsRepo, examRepo, langRepo, userRepo, curriculumRepo, curriculumCache).
-		WithBadgeAwarder(gamificationRepo)
+		WithBadgeAwarder(gamificationRepo).
+		WithLeaderboardCache(leaderboardCacheInvalidator)
 	flashcardUsecase := flashcard.NewUsecaseWithBadges(flashcardRepo, userRepo, gamificationRepo)
+	if setter, ok := flashcardUsecase.(interface{ WithLeaderboardCache(flashcard.LeaderboardCacheInvalidator) }); ok {
+		setter.WithLeaderboardCache(leaderboardCacheInvalidator)
+	}
 	gamificationUsecase := gamification.NewUsecaseWithCaches(gamificationRepo, curriculumCache, leaderboardCacheInvalidator)
 	leaderboardUsecase := leaderboard.NewUsecaseWithCache(leaderboardRepo, rdb)
 

@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"strings"
+	"time"
 
 	"merantalk/backend/config"
 
@@ -90,11 +91,13 @@ func (u *usecase) Pronounce(ctx context.Context, rawText, rawLocale string) (*Pr
 		return nil, ErrAudioTTSNotConfigured
 	}
 
-	// Deduplicate concurrent requests for identical (locale, voice, text)
+	// Deduplicate concurrent requests for identical (locale, voice, text), detached from caller cancel
 	v, err, _ := u.sf.Do(contentHash, func() (any, error) {
+		sfCtx, sfCancel := context.WithTimeout(context.WithoutCancel(ctx), 25*time.Second)
+		defer sfCancel()
 		if u.repo != nil {
-			if existing, err := u.repo.GetByHash(ctx, contentHash); err == nil && existing != nil && existing.AudioURL != "" {
-				u.repo.SetCachedURL(ctx, contentHash, existing.AudioURL)
+			if existing, err := u.repo.GetByHash(sfCtx, contentHash); err == nil && existing != nil && existing.AudioURL != "" {
+				u.repo.SetCachedURL(sfCtx, contentHash, existing.AudioURL)
 				return &PronounceResponse{
 					AudioURL:    existing.AudioURL,
 					ContentHash: contentHash,
@@ -104,19 +107,19 @@ func (u *usecase) Pronounce(ctx context.Context, rawText, rawLocale string) (*Pr
 			}
 		}
 
-		mp3Bytes, synthErr := u.provider.SynthesizeMP3(ctx, normalizedText, locale, voiceID)
+		mp3Bytes, synthErr := u.provider.SynthesizeMP3(sfCtx, normalizedText, locale, voiceID)
 		if synthErr != nil || len(mp3Bytes) == 0 {
 			return nil, ErrSynthesisFailed
 		}
 
 		key := ObjectKey(locale, contentHash)
-		cdnURL, uploadErr := u.storage.PutPublicMP3(ctx, key, mp3Bytes)
+		cdnURL, uploadErr := u.storage.PutPublicMP3(sfCtx, key, mp3Bytes)
 		if uploadErr != nil || strings.TrimSpace(cdnURL) == "" {
 			return nil, ErrSynthesisFailed
 		}
 
 		if u.repo != nil {
-			saved, saveErr := u.repo.SaveAsset(ctx, &AudioAsset{
+			saved, saveErr := u.repo.SaveAsset(sfCtx, &AudioAsset{
 				ContentHash: contentHash,
 				Locale:      locale,
 				VoiceID:     voiceID,
@@ -127,7 +130,7 @@ func (u *usecase) Pronounce(ctx context.Context, rawText, rawLocale string) (*Pr
 			if saveErr == nil && saved != nil {
 				cdnURL = saved.AudioURL
 			}
-			u.repo.SetCachedURL(ctx, contentHash, cdnURL)
+			u.repo.SetCachedURL(sfCtx, contentHash, cdnURL)
 		}
 
 		return &PronounceResponse{

@@ -89,6 +89,22 @@ func (r *postgresRepository) CreatePendingOrder(ctx context.Context, t *Transact
 		return fmt.Errorf("acquire checkout advisory lock: %w", err)
 	}
 
+	var recentPending int
+	if err := tx.QueryRow(
+		ctx,
+		`SELECT COUNT(*)
+		 FROM payment_transactions
+		 WHERE user_id = $1::uuid
+		   AND status = 'pending'
+		   AND created_at >= NOW() - INTERVAL '15 minutes'`,
+		t.UserID,
+	).Scan(&recentPending); err != nil {
+		return fmt.Errorf("recheck pending orders under lock: %w", err)
+	}
+	if recentPending >= MaxActivePendingOrders {
+		return ErrTooManyPendingOrders
+	}
+
 	err = tx.QueryRow(
 		ctx,
 		`INSERT INTO payment_transactions (
@@ -214,8 +230,15 @@ func (r *postgresRepository) ApplyWebhookTx(
 		return "", false, true, ErrInvalidWebhookPayload
 	}
 
-	// Out-of-order & replay protection: once paid, never downgrade back to pending/expired/cancelled/failed,
-	// and never extend subscription twice. Only refund/chargeback can transition paid -> refunded.
+	// Out-of-order & replay protection: terminal statuses (paid, refunded, cancelled, expired, failed)
+	// cannot transition back to paid or pending. Only paid -> refunded is allowed.
+	if currentStat == "refunded" || currentStat == "cancelled" || currentStat == "expired" || currentStat == "failed" {
+		if err := tx.Commit(ctx); err != nil {
+			return "", false, true, fmt.Errorf("commit idempotent terminal webhook tx: %w", err)
+		}
+		return userID, false, true, nil
+	}
+
 	if currentStat == "paid" {
 		if targetStatus != "refunded" {
 			if err := tx.Commit(ctx); err != nil {
@@ -238,10 +261,31 @@ func (r *postgresRepository) ApplyWebhookTx(
 		if err != nil {
 			return "", false, true, fmt.Errorf("update refunded payment transaction: %w", err)
 		}
+		// Revoke or trim non-lifetime Pro subscription by refunded durationDays
+		tag, revErr := tx.Exec(
+			ctx,
+			`UPDATE users
+			 SET subscription_tier = CASE
+			         WHEN subscription_expires_at - ($2::int * INTERVAL '1 day') <= NOW() THEN 'free'
+			         ELSE 'pro'
+			     END,
+			     subscription_expires_at = CASE
+			         WHEN subscription_expires_at - ($2::int * INTERVAL '1 day') <= NOW() THEN NULL
+			         ELSE subscription_expires_at - ($2::int * INTERVAL '1 day')
+			     END,
+			     updated_at = NOW()
+			 WHERE id = $1::uuid
+			   AND subscription_tier = 'pro'
+			   AND subscription_expires_at IS NOT NULL`,
+			userID, durationDays,
+		)
+		if revErr != nil {
+			return "", false, true, fmt.Errorf("revoke refunded user pro subscription: %w", revErr)
+		}
 		if err := tx.Commit(ctx); err != nil {
 			return "", false, true, fmt.Errorf("commit refunded webhook tx: %w", err)
 		}
-		return userID, false, true, nil
+		return userID, tag.RowsAffected() > 0, true, nil
 	}
 
 	if targetStatus == "paid" {

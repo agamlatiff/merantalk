@@ -234,9 +234,12 @@ func (r *PostgresRepository) GetLessonsByLevelID(ctx context.Context, levelID st
 			FROM lessons l
 			JOIN units u ON l.unit_id = u.id
 			LEFT JOIN (
-				SELECT lesson_id, COUNT(*)::int AS total_exercises
-				FROM exercises
-				GROUP BY lesson_id
+				SELECT e.lesson_id, COUNT(*)::int AS total_exercises
+				FROM exercises e
+				JOIN lessons il ON il.id = e.lesson_id
+				JOIN units iu ON iu.id = il.unit_id
+				WHERE iu.level_id = $1::uuid AND iu.unit_type = 'curriculum'
+				GROUP BY e.lesson_id
 			) ex_stats ON ex_stats.lesson_id = l.id
 			WHERE u.level_id = $1::uuid AND u.unit_type = 'curriculum'
 			ORDER BY u.order_index ASC, u.id ASC, l.order_index ASC, l.id ASC
@@ -270,15 +273,22 @@ func (r *PostgresRepository) GetLessonsByLevelID(ctx context.Context, levelID st
 		JOIN units u ON l.unit_id = u.id
 		LEFT JOIN user_lesson_progress ulp ON l.id = ulp.lesson_id AND ulp.user_id = $2::uuid
 		LEFT JOIN (
-			SELECT lesson_id, COUNT(*)::int AS total_exercises
-			FROM exercises
-			GROUP BY lesson_id
+			SELECT e.lesson_id, COUNT(*)::int AS total_exercises
+			FROM exercises e
+			JOIN lessons il ON il.id = e.lesson_id
+			JOIN units iu ON iu.id = il.unit_id
+			WHERE iu.level_id = $1::uuid AND iu.unit_type = 'curriculum'
+			GROUP BY e.lesson_id
 		) ex_stats ON ex_stats.lesson_id = l.id
 		LEFT JOIN (
 			SELECT e.lesson_id, COUNT(DISTINCT e.id)::int AS completed_exercises
 			FROM user_exercise_attempts uea
 			JOIN exercises e ON e.id = uea.exercise_id
+			JOIN lessons il ON il.id = e.lesson_id
+			JOIN units iu ON iu.id = il.unit_id
 			WHERE uea.user_id = $2::uuid
+			  AND iu.level_id = $1::uuid
+			  AND iu.unit_type = 'curriculum'
 			  AND uea.is_correct = true
 			  AND COALESCE((uea.selected_answer->>'is_srs_review')::boolean, false) = false
 			GROUP BY e.lesson_id
