@@ -57,6 +57,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'zero',
       },
     ],
+    contrastiveTip: 'Tips kunci A1: Di formulir, bandara, atau panggilan telepon AS, orang langsung mengeja cepat nama dengan huruf A (\'ei\'), E (\'i\'), I (\'ai\'), dan Z (\'zi\')—hafalkan pasangan ini lebih dulu!',
   },
   'en-a1-u0-vokal-panjang': {
     headline: 'Bedakan Vokal Pendek dan Panjang',
@@ -91,6 +92,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'cup hot',
       },
     ],
+    contrastiveTip: 'Kunci membedakan minimal pairs seperti \'ship/sheep\' atau \'live/leave\' bukanlah volume suara, melainkan ketegangan bibir dan durasi vokal—latih di depan cermin 1 menit!',
   },
   'en-a1-u0-konsonan-khas': {
     headline: 'Ucapkan Bunyi th, sh, ch & ng',
@@ -125,6 +127,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'phone station',
       },
     ],
+    contrastiveTip: 'Jika lidah terasa canggung pada bunyi \'th\' (/θ/ atau /ð/), jangan menggantinya dengan \'t\' atau \'d\' terlalu cepat; keluarkan ujung lidah sedikit saja di antara gigi atas dan bawah.',
   },
   'en-a1-u0-huruf-bisu': {
     headline: 'Kenali Huruf Bisu yang Tak Dibaca',
@@ -159,6 +162,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'night',
       },
     ],
+    contrastiveTip: 'Jangan membaca setiap huruf seperti ejaan bahasa Indonesia! Hafalkan empat pola huruf bisu paling sering di level A1 (\'kn-\', \'wr-\', \'-igh\', dan \'h\' pada \'hour\') agar tidak ragu saat membaca.',
   },
   'en-a1-u0-tekanan-kata': {
     headline: 'Pola Tekanan Kata & Intonasi Alami',
@@ -193,6 +197,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Where are you from?',
       },
     ],
+    contrastiveTip: 'Di American English, tekanan suku kata lebih penting daripada membaca setiap huruf dengan jelas! Suku kata yang tidak ditekan hampir selalu meluncur ringan menjadi bunyi \'schwa\' (/ə/).',
   },
   'en-a1-u0-akhir-s-ed': {
     headline: 'Bunyi Akhir -s dan -ed yang Rapi',
@@ -227,6 +232,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'one card',
       },
     ],
+    contrastiveTip: 'Banyak pembelajar kehilangan kejelasan arti karena menelan akhiran \'-s\' jamak/verba atau menambah suku kata pada \'-ed\'. Ingat aturan emas: hanya T/D yang memunculkan bunyi \'-id\'!',
   },
   'en-a1-u1-kosakata': {
     headline: 'Sapa Teman Baru & Sebut Namamu',
@@ -1648,6 +1654,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'How about you?',
       },
     ],
+    contrastiveTip: 'Hindari menjawab sapaan \'How\'s it going?\' dengan kalimat kaku \'I am fine, thank you, and you?\'. Orang Amerika jauh lebih sering membalas singkat \'Doing well, thanks! How about you?\'.',
   },
   'en-a1-u1-kosakata-lanjut': {
     headline: 'Kenali Gelar, Sapaan Waktu & Perpisahan',
@@ -1682,6 +1689,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'my classmate',
       },
     ],
+    contrastiveTip: 'Perbedaan \'Good evening\' dan \'Good night\' sering terbalik bagi pembelajar Indonesia: selalu gunakan \'Good evening\' saat tiba/menyapa malam hari, dan \'Good night\' hanya saat berpamitan.',
   },
   'en-a1-u1-praktik-terpadu': {
     headline: 'Kenalkan Diri Secara Lengkap & Alami',
@@ -1716,6 +1724,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'I\'m based in Seattle.',
       },
     ],
+    contrastiveTip: 'Di budaya kerja dan kampus AS, memperkenalkan nama panggilan dengan \'Please call me...\' dianggap sangat ramah dan memudahkan lawan bicara mengingat namamu.',
   },
   'en-a1-u2-kontras': {
     headline: 'Beda work/works & don\'t/doesn\'t',
@@ -1750,6 +1759,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'at 8 a.m.',
       },
     ],
+    contrastiveTip: 'Kesalahan nomor satu pemula pada Present Simple adalah menulis \'She doesn\'t works\'. Ingat bahwa \'-s\' sudah pindah ke kata bantu \'doesn\'t\', jadi kata kerja utamanya kembali polos (\'work\')!',
   },
   'en-a1-u2-kosakata-lanjut': {
     headline: 'Kenali Bagian Hari & Rutinitas Malam',
@@ -1784,6 +1794,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'make dinner',
       },
     ],
+    contrastiveTip: 'Hafalkan pasangan tetap waktu bagian hari: \'in the morning / afternoon / evening\', tetapi khusus malam hari dan tengah hari wajib memakai \'at\' (\'at night\', \'at noon\').',
   },
   'en-a1-u2-praktik-terpadu': {
     headline: 'Bahas Jadwal Harian & Perbandingan Waktu',
@@ -1818,6 +1829,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'a 9-to-5 job',
       },
     ],
+    contrastiveTip: 'Saat menyebut jam di AS, cara paling praktis dan umum adalah menyebut angka jam lalu menitnya (\'eight fifteen\', \'seven thirty\') diikuti \'a.m.\' atau \'p.m.\' bila perlu.',
   },
   'en-a1-u3-kontras': {
     headline: 'Tanya Harga \'is this\' vs \'are these\'',
@@ -1852,6 +1864,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'the receipt',
       },
     ],
+    contrastiveTip: 'Ingat aturan suara, bukan huruf! \'University\' dimulai bunyi konsonan /j/ sehingga memakai \'a university\', sedangkan \'hour\' berbunyi vokal /ˈaʊər/ karena H bisu sehingga wajib memakai \'an hour\'.',
   },
   'en-a1-u3-kosakata-lanjut': {
     headline: 'Kenali Kasir, Pajak & Uang Kembalian AS',
@@ -1886,6 +1899,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'tap to pay',
       },
     ],
+    contrastiveTip: 'Di toko AS, jangan heran bila harga di kasir lebih tinggi daripada label rak—pajak penjualan (\'sales tax\') baru ditambahkan otomatis pada layar kasir saat checkout!',
   },
   'en-a1-u3-praktik-terpadu': {
     headline: 'Bandingkan Harga, Diskon & Pilihan Hemat',
@@ -1920,6 +1934,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'comes to $18',
       },
     ],
+    contrastiveTip: 'Perhatikan penulisan diskon: dalam Bahasa Indonesia kita berkata \'diskon 20%\', sedangkan dalam Bahasa Inggris persentasenya diletakkan di depan kata \'off\' (\'20% off\').',
   },
   'en-a1-u4-kontras': {
     headline: 'Pesan Sopan vs Langsung di Kafe',
@@ -1954,6 +1969,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Let\'s eat lunch.',
       },
     ],
+    contrastiveTip: 'Hindari membuka pesanan di kafe AS dengan \'Give me a coffee\' atau \'I want coffee\' karena terdengar memerintah. Gunakan \'Can I get...\' atau \'I\'d like..., please\' yang ramah namun tetap ringkas.',
   },
   'en-a1-u4-kosakata-lanjut': {
     headline: 'Kenali Ukuran Minuman, Susu & Tipping',
@@ -1988,6 +2004,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'no peanuts, please',
       },
     ],
+    contrastiveTip: 'Di restoran layanan meja di AS (bukan konter cepat saji), memberi tip 15–20% dari total sebelum pajak adalah etika sosial utama karena menjadi bagian utama penghasilan pramusaji.',
   },
   'en-a1-u4-praktik-terpadu': {
     headline: 'Pesan Makan Bersama & Tanya Rekomendasi',
@@ -2022,6 +2039,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Can we split the bill?',
       },
     ],
+    contrastiveTip: 'Jika ingin memesan air gratis di restoran Amerika tanpa membayar air botol kemasan, katakan saja \'Just tap water with ice, please.\'—air minum keran di restoran AS aman diminum.',
   },
   'en-a1-u5-kontras': {
     headline: 'Beda \'There is / are\' & Lokasi',
@@ -2056,6 +2074,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'across from the park',
       },
     ],
+    contrastiveTip: 'Jangan meniru kalimat Indonesia \'There have two ATMs\' (SALAH besar)! Untuk menyatakan keberadaan benda di suatu tempat, bahasa Inggris wajib memakai \'There is\' (tunggal) atau \'There are\' (jamak).',
   },
   'en-a1-u5-kosakata-lanjut': {
     headline: 'Kenali Blok Jalan, Transfer & Tiket Transit',
@@ -2090,6 +2109,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'at baggage claim',
       },
     ],
+    contrastiveTip: 'Di kota besar AS yang bertata grid seperti New York atau Chicago, orang lebih mengandalkan jumlah blok (\'walk three blocks\') dan arah kereta (\'Downtown / Uptown\') dibanding satuan meter.',
   },
   'en-a1-u5-praktik-terpadu': {
     headline: 'Praktik Tanya Arah & Info Transit',
@@ -2124,6 +2144,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'right around the corner',
       },
     ],
+    contrastiveTip: 'Hafalkan pasangan tetap transportasi umum: \'get on\' untuk naik dan \'get off\' untuk turun dari bus, subway, maupun pesawat—bukan \'go down\'!',
   },
   'en-a1-u6-kontras': {
     headline: 'Beda Kepemilikan \'s, My/Your/Their & Whose',
@@ -2158,6 +2179,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Whose bag is this?',
       },
     ],
+    contrastiveTip: 'Waspadai dua kata yang berbunyi persis sama (/huːz/): \'Whose\' menanyakan pemilik benda (\'Whose bag is this?\'), sedangkan \'Who\'s\' adalah singkatan dari \'Who is\' (\'Who\'s in Room 2?\').',
   },
   'en-a1-u6-kosakata-lanjut': {
     headline: 'Kenali Anggota Keluarga Besar & Karier',
@@ -2192,6 +2214,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'I\'m an only child.',
       },
     ],
+    contrastiveTip: 'Berbeda dengan bahasa Indonesia yang membedakan kakak/adik atau paman/bibi dari garis ayah-ibu secara rinci, bahasa Inggris memakai kata yang lebih payung seperti \'cousin\' dan memperjelas lewat \'older/younger\'.',
   },
   'en-a1-u6-praktik-terpadu': {
     headline: 'Ngobrol Hangat Soal Keluarga & Pekerjaan',
@@ -2226,6 +2249,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'happily married',
       },
     ],
+    contrastiveTip: 'Saat menanyakan profesi dengan sopan dalam obrolan santai AS, kalimat \'What do you do for a living?\' terdengar jauh lebih hangat dibanding \'What is your job?\'.',
   },
   'en-a1-u7-kontras': {
     headline: 'Beda Lafal \'can\' (/kən/) vs \'can\'t\' (/kænt/)',
@@ -2260,6 +2284,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Could you help me?',
       },
     ],
+    contrastiveTip: 'Rahasia telinga penutur AS membedakan \'can\' vs \'can\'t\' bukan pada bunyi akhir T yang sering tertelan, melainkan ritmenya: \'can\' lemah cepat (/kən/), sementara \'can\'t\' selalu tegas dan lebar (/kænt/).',
   },
   'en-a1-u7-kosakata-lanjut': {
     headline: 'Kenali Keahlian Kerja & Keterampilan Digital',
@@ -2294,6 +2319,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'give you a hand',
       },
     ],
+    contrastiveTip: 'Bedakan pasangan kata kerja transportasi dan teknologi sejak dini: kendaraan beroda empat seperti mobil memakai \'drive\', sedangkan sepeda/motor memakai \'ride\'.',
   },
   'en-a1-u7-praktik-terpadu': {
     headline: 'Minta Izin, Menolak Halus & Tolong Sopan',
@@ -2318,7 +2344,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         reading: '/ˈtaɪd ʌp/',
         meaning: 'Maaf, saya sedang agak sibuk/terikat tugas',
         mnemonic: 'Cara halus menolak bantuan mendadak di kantor tanpa kata keras \'No!\'.',
-        speakText: 'I\'m afraid I can\'t.',
+        speakText: 'I\'m sorry, I\'m a little tied up.',
       },
       {
         symbol: 'No problem at all!',
@@ -2328,6 +2354,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'No problem at all!',
       },
     ],
+    contrastiveTip: 'Saat menolak permintaan atau bantuan di dunia kerja AS, kombinasikan pembuka halus (\'I\'m afraid...\' atau \'I\'d love to, but...\') dengan alasan singkat atau alternatif waktu agar tetap menjaga hubungan kerja.',
   },
   'en-a1-u8-kontras': {
     headline: 'Beda Rutinitas vs Aksi Saat Ini',
