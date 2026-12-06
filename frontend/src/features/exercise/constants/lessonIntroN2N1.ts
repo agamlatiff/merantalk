@@ -6,7 +6,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
   // JLPT N2 — UNIT 1: ～にあたって / ～にあたり (GP-JA-N2-001)
   // ============================================================================
   'n2-u1-kosakata': {
-    headline: 'Kosakata Inti Peluncuran Proyek & Acara Resmi',
+    headline: 'Istilah Peluncuran Proyek & Acara Resmi',
     subtitle:
       'Kuasai empat istilah kunci bisnis dan upacara formal Jepang yang sering muncul saat pembukaan proyek, rapat eksekutif, dan penandatanganan kontrak.',
     items: [
@@ -158,7 +158,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
   // JLPT N2 — UNIT 2: ～に伴って / ～に伴い / ～に伴う (GP-JA-N2-002)
   // ============================================================================
   'n2-u2-kosakata': {
-    headline: 'Kosakata Tren Ekonomi & Perubahan Sosial',
+    headline: 'Istilah Tren Ekonomi & Perubahan Sosial',
     subtitle:
       'Pelajari istilah berita ekonomi dan demografi yang menjadi fondasi wacana perubahan masyarakat Jepang modern.',
     items: [
@@ -310,7 +310,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
   // JLPT N2 — UNIT 3: ～に限らず (GP-JA-N2-003)
   // ============================================================================
   'n2-u3-kosakata': {
-    headline: 'Kosakata Analisis Pasar & Keragaman Global',
+    headline: 'Istilah Analisis Pasar & Keragaman Global',
     subtitle:
       'Kuasai kata benda kunci untuk membahas segmentasi konsumen, lintas generasi, dan inklusivitas layanan.',
     items: [
@@ -462,7 +462,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
   // JLPT N2 — UNIT 4: ～わけにはいかない (GP-JA-N2-004)
   // ============================================================================
   'n2-u4-kosakata': {
-    headline: 'Kosakata Etika Kerja & Komitmen Profesional',
+    headline: 'Etika Kerja & Komitmen Profesional',
     subtitle:
       'Pahami kosakata kunci seputar kerahasiaan data, tenggat proyek, dan tanggung jawab posisi kerja di perusahaan Jepang.',
     items: [
@@ -614,7 +614,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
   // JLPT N2 — UNIT 5: ～ざるを得ない (GP-JA-N2-005)
   // ============================================================================
   'n2-u5-kosakata': {
-    headline: 'Kosakata Manajemen Krisis & Negosiasi',
+    headline: 'Bahasa Manajemen Krisis & Negosiasi',
     subtitle:
       'Siapkan kosakata inti korporat saat perusahaan menghadapi pembatalan proyek, penarikan pasar, dan keterbatasan anggaran.',
     items: [
@@ -766,7 +766,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
   // JLPT N2 — UNIT 6: ～にもかかわらず (GP-JA-N2-006)
   // ============================================================================
   'n2-u6-kosakata': {
-    headline: 'Kosakata Laporan Berita & Evaluasi Kontras',
+    headline: 'Diksi Laporan Berita & Evaluasi Kontras',
     subtitle:
       'Kuasai istilah berita dan administrasi yang sering muncul dalam laporan hasil tak terduga atau cuaca ekstrem.',
     items: [
@@ -918,7 +918,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
   // JLPT N2 — UNIT 7: ～上で (GP-JA-N2-007)
   // ============================================================================
   'n2-u7-kosakata': {
-    headline: 'Kosakata Rapat Strategi & Pengambilan Keputusan',
+    headline: 'Istilah Rapat Strategi & Keputusan Bisnis',
     subtitle:
       'Kuasai kata kerja dan nomina kunci yang menjadi tahap persiapan sebelum keputusan bisnis atau kontrak diambil.',
     items: [
@@ -1070,7 +1070,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
   // JLPT N2 — UNIT 8: ～つつある (GP-JA-N2-008)
   // ============================================================================
   'n2-u8-kosakata': {
-    headline: 'Kosakata Transformasi Industri & Lingkungan',
+    headline: 'Istilah Transformasi Industri & Lingkungan',
     subtitle:
       'Kenali kata benda perubahan yang menjadi tulang punggung artikel tren teknologi, pemulihan pasar, dan pergeseran budaya.',
     items: [
@@ -1222,7 +1222,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
   // JLPT N2 — UNIT 9: ～かねない (GP-JA-N2-009)
   // ============================================================================
   'n2-u9-kosakata': {
-    headline: 'Kosakata Manajemen Risiko & Peringatan',
+    headline: 'Diksi Manajemen Risiko & Peringatan',
     subtitle:
       'Pelajari istilah kunci keselamatan kerja, reputasi perusahaan, dan keamanan informasi yang sering disertai peringatan risiko.',
     items: [
@@ -1374,7 +1374,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
   // JLPT N2 — UNIT 10: Sonkeigo Baku (GP-JA-N2-010)
   // ============================================================================
   'n2-u10-kosakata': {
-    headline: 'Kosakata & Bentuk Khusus Sonkeigo Bisnis',
+    headline: 'Verba & Bentuk Khusus Sonkeigo Bisnis',
     subtitle:
       'Hafalkan bentuk hormat peninggi khusus (tokushu sonkeigo) untuk tindakan atasan, tamu, dan klien perusahaan Jepang.',
     items: [
@@ -1526,7 +1526,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
   // JLPT N1 — UNIT 1: ～に至って (GP-JA-N1-001)
   // ============================================================================
   'n1-u1-kosakata': {
-    headline: 'Kosakata Krisis, Skandal & Eskalasi N1',
+    headline: 'Diksi Krisis, Skandal & Eskalasi Berita',
     subtitle:
       'Kuasai kosakata editorial dan manajemen krisis tingkat lanjut yang sering muncul di berita ekonomi dan investigasi korporasi.',
     items: [
@@ -1678,7 +1678,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
   // JLPT N1 — UNIT 2: ～を余儀なくされる (GP-JA-N1-002)
   // ============================================================================
   'n1-u2-kosakata': {
-    headline: 'Kosakata Kebijakan, Bencana & Restrukturisasi',
+    headline: 'Istilah Kebijakan, Bencana & Restrukturisasi',
     subtitle:
       'Kuasai istilah ekonomi dan pemerintahan yang melatarbelakangi keputusan berat di luar kendali perusahaan.',
     items: [
@@ -1830,7 +1830,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
   // JLPT N1 — UNIT 3: ～とはいえ (GP-JA-N1-003)
   // ============================================================================
   'n1-u3-kosakata': {
-    headline: 'Kosakata Opini, Tajuk Rencana & Evaluasi Publik',
+    headline: 'Diksi Tajuk Rencana & Evaluasi Publik',
     subtitle:
       'Kuasai istilah analitis untuk membahas pro-kontra kebijakan, efektivitas program, dan keberlanjutan jangka panjang.',
     items: [
@@ -1982,7 +1982,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
   // JLPT N1 — UNIT 4: ～をもって (GP-JA-N1-004)
   // ============================================================================
   'n1-u4-kosakata': {
-    headline: 'Kosakata Pengumuman, Kontrak & Surat Resmi',
+    headline: 'Bahasa Pengumuman, Kontrak & Surat Resmi',
     subtitle:
       'Kuasai istilah administratif dan hukum yang hampir selalu hadir dalam surat edaran, SK jabatan, dan upacara penutupan.',
     items: [
@@ -2134,7 +2134,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
   // JLPT N1 — UNIT 5: ～極まりない (GP-JA-N1-005)
   // ============================================================================
   'n1-u5-kosakata': {
-    headline: 'Kosakata Kritik Tajam & Etika Publik',
+    headline: 'Diksi Kritik Tajam & Etika Publik',
     subtitle:
       'Kuasai kosakata evaluatif yang sering dipakai diplomat, jurnalis, dan tajuk rencana untuk mengecam tindakan tidak pantas.',
     items: [
@@ -2286,7 +2286,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
   // JLPT N1 — UNIT 6: ～なりに (GP-JA-N1-006)
   // ============================================================================
   'n1-u6-kosakata': {
-    headline: 'Kosakata Refleksi, Empati & Kepemimpinan',
+    headline: 'Ungkapan Refleksi, Empati & Kepemimpinan',
     subtitle:
       'Kuasai istilah bernuansa psikologis dan manajerial yang dipakai saat membahas upaya pribadi, inovasi tim, dan saling menghargai.',
     items: [
@@ -2438,7 +2438,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
   // JLPT N1 — UNIT 7: ～ずにはおかない (GP-JA-N1-007)
   // ============================================================================
   'n1-u7-kosakata': {
-    headline: 'Kosakata Dampak Sosial & Psikologi Publik',
+    headline: 'Istilah Dampak Sosial & Psikologi Publik',
     subtitle:
       'Kuasai istilah untuk menggambarkan reaksi kuat masyarakat, daya tarik karya seni, dan gelombang pujian maupun kritik.',
     items: [
@@ -2590,7 +2590,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
   // JLPT N1 — UNIT 8: ～ともなると (GP-JA-N1-008)
   // ============================================================================
   'n1-u8-kosakata': {
-    headline: 'Kosakata Eksekutif, Korporasi & Skala Besar',
+    headline: 'Istilah Eksekutif, Korporasi & Skala Besar',
     subtitle:
       'Kuasai istilah tingkat tinggi seputar perusahaan terbuka, dewan direksi, anggaran negara, dan standar global.',
     items: [
@@ -2742,7 +2742,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
   // JLPT N1 — UNIT 9: ～いかんによらず (GP-JA-N1-009)
   // ============================================================================
   'n1-u9-kosakata': {
-    headline: 'Kosakata Regulasi, Hukum & Kepatuhan',
+    headline: 'Istilah Regulasi, Hukum & Kepatuhan',
     subtitle:
       'Kuasai istilah legal dan tata kelola perusahaan yang muncul dalam kontrak kerja, syarat layanan, dan aturan kepatuhan.',
     items: [
@@ -2894,7 +2894,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
   // JLPT N1 — UNIT 10: ～に足る (GP-JA-N1-010)
   // ============================================================================
   'n1-u10-kosakata': {
-    headline: 'Kosakata Penilaian, Kredibilitas & Bukti Ilmiah',
+    headline: 'Diksi Penilaian, Kredibilitas & Bukti Ilmiah',
     subtitle:
       'Kuasai istilah akademik dan evaluatif untuk menilai bobot riset, kelayakan proposal investasi, dan reputasi profesional.',
     items: [
