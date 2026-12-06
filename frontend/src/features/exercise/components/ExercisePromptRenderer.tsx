@@ -853,7 +853,7 @@ export const ExercisePromptRenderer = ({
               <div className="flex items-center gap-2 text-emerald-800">
                 <CheckCircle weight="fill" className="w-5 h-5 text-emerald-600 shrink-0" />
                 <span className="text-xs sm:text-sm font-brand font-extrabold">
-                  Goresan selesai! Klik Periksa Jawaban.
+                  Goresan &amp; urutan sesuai! Klik Periksa Jawaban.
                 </span>
               </div>
               {!isLocked && (

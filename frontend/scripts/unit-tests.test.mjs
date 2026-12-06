@@ -29,6 +29,11 @@ import {
   resolveDefaultGuestLanguage,
 } from '../src/shared/constants/languageCatalog.ts'
 
+import {
+  evaluateInkAgainstGlyphMask,
+  validateKanaTrace,
+} from '../src/features/curriculum/utils/kanaTraceValidator.ts'
+
 describe('authRedirect utilities (AUTH-09)', () => {
   it('allows safe same-origin relative paths', () => {
     assert.equal(resolveSafeRedirectPath('/curriculum'), '/curriculum')
@@ -202,5 +207,152 @@ describe('resolveDefaultGuestLanguage SSOT sync', () => {
     assert.equal(meta.fallbackActive, true)
     assert.match(meta.examTag, /A1.*C2/)
     assert.deepEqual(getLanguageLevelsForFilter('de'), ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'])
+  })
+})
+
+describe('kanaTraceValidator stroke order, direction & mask checks', () => {
+  const guideA = [
+    { x: 28, y: 28, dir: 'right' },
+    { x: 48, y: 18, dir: 'down' },
+    { x: 58, y: 42, dir: 'loop' },
+  ]
+
+  const validStroke1 = [
+    { x: 52, y: 60 },
+    { x: 105, y: 55 },
+    { x: 145, y: 58 },
+  ]
+  const validStroke2 = [
+    { x: 100, y: 38 },
+    { x: 96, y: 95 },
+    { x: 102, y: 165 },
+  ]
+  const validStroke3Loop = [
+    { x: 122, y: 88 },
+    { x: 148, y: 112 },
+    { x: 138, y: 155 },
+    { x: 86, y: 152 },
+    { x: 78, y: 118 },
+    { x: 125, y: 102 },
+  ]
+
+  it('rejects missing or excess stroke counts immediately', () => {
+    const tooFew = validateKanaTrace({
+      strokes: [validStroke1, validStroke2],
+      expectedStrokeCount: 3,
+      guidePoints: guideA,
+    })
+    assert.equal(tooFew.isValid, false)
+    assert.equal(tooFew.reason, 'too_few_strokes')
+
+    const tooMany = validateKanaTrace({
+      strokes: [validStroke1, validStroke2, validStroke3Loop, validStroke1],
+      expectedStrokeCount: 3,
+      guidePoints: guideA,
+    })
+    assert.equal(tooMany.isValid, false)
+    assert.equal(tooMany.reason, 'too_many_strokes')
+  })
+
+  it('rejects swapped stroke order, reversed direction, and off-target starting points', () => {
+    // Swapped order: vertical stroke drawn first instead of horizontal stroke
+    const swapped = validateKanaTrace({
+      strokes: [validStroke2, validStroke1, validStroke3Loop],
+      expectedStrokeCount: 3,
+      guidePoints: guideA,
+    })
+    assert.equal(swapped.isValid, false)
+    assert.equal(swapped.reason, 'wrong_stroke_direction')
+    assert.equal(swapped.failedStrokeIndex, 0)
+
+    // Reversed stroke 1 (drawn right-to-left instead of left-to-right)
+    const reversed = validateKanaTrace({
+      strokes: [
+        [
+          { x: 145, y: 58 },
+          { x: 52, y: 60 },
+        ],
+        validStroke2,
+        validStroke3Loop,
+      ],
+      expectedStrokeCount: 3,
+      guidePoints: guideA,
+    })
+    assert.equal(reversed.isValid, false)
+
+    // Off-target stroke 2 on far right edge (like the bug screenshot)
+    const offSide = validateKanaTrace({
+      strokes: [
+        validStroke1,
+        [
+          { x: 175, y: 95 },
+          { x: 178, y: 175 },
+        ],
+        validStroke3Loop,
+      ],
+      expectedStrokeCount: 3,
+      guidePoints: guideA,
+    })
+    assert.equal(offSide.isValid, false)
+    assert.equal(offSide.reason, 'wrong_stroke_start')
+    assert.equal(offSide.failedStrokeIndex, 1)
+  })
+
+  it('accepts accurate tracing order including angled corner strokes like フ and mask overlap', () => {
+    const validA = validateKanaTrace({
+      strokes: [validStroke1, validStroke2, validStroke3Loop],
+      expectedStrokeCount: 3,
+      guidePoints: guideA,
+      maskEval: { userInkCells: 180, glyphCells: 210, precision: 0.91, coverage: 0.86 },
+    })
+    assert.equal(validA.isValid, true)
+
+    // Rejects off-target ink mask or low glyph coverage even if stroke order passed
+    const offTarget = validateKanaTrace({
+      strokes: [validStroke1, validStroke2, validStroke3Loop],
+      expectedStrokeCount: 3,
+      guidePoints: guideA,
+      maskEval: { userInkCells: 180, glyphCells: 210, precision: 0.35, coverage: 0.72 },
+    })
+    assert.equal(offTarget.isValid, false)
+    assert.equal(offTarget.reason, 'off_target')
+
+    // Corner stroke フ starts horizontal right then slices down-left
+    const validFu = validateKanaTrace({
+      strokes: [
+        [
+          { x: 50, y: 55 },
+          { x: 145, y: 55 },
+          { x: 110, y: 115 },
+          { x: 75, y: 165 },
+        ],
+      ],
+      expectedStrokeCount: 1,
+      guidePoints: [{ x: 24, y: 26, dir: 'right' }],
+    })
+    assert.equal(validFu.isValid, true)
+  })
+
+  it('evaluates synthetic RGBA glyph masks accurately on 210x210 buffers', () => {
+    const size = 210
+    const glyphRgba = new Uint8ClampedArray(size * size * 4)
+    const userRgba = new Uint8ClampedArray(size * size * 4)
+    for (let x = 60; x <= 140; x += 1) {
+      const idx = (105 * size + x) * 4 + 3
+      glyphRgba[idx] = 255
+      userRgba[idx] = 255
+    }
+    const matched = evaluateInkAgainstGlyphMask(userRgba, glyphRgba, size)
+    assert.ok(matched.precision > 0.9)
+    assert.ok(matched.coverage > 0.9)
+
+    const disjointUser = new Uint8ClampedArray(size * size * 4)
+    for (let x = 60; x <= 140; x += 1) {
+      const idx = (20 * size + x) * 4 + 3
+      disjointUser[idx] = 255
+    }
+    const mismatched = evaluateInkAgainstGlyphMask(disjointUser, glyphRgba, size)
+    assert.equal(mismatched.precision, 0)
+    assert.equal(mismatched.coverage, 0)
   })
 })

@@ -1,10 +1,27 @@
 import { useRef, useState, type FC, type PointerEvent } from 'react'
-import { Check, Eraser, Eye, EyeSlash, PencilSimple } from '@phosphor-icons/react'
+import {
+  ArrowCounterClockwise,
+  Check,
+  Eraser,
+  Eye,
+  EyeSlash,
+  PencilSimple,
+  Warning,
+} from '@phosphor-icons/react'
 import type { KanaScriptType } from '@/features/curriculum/types/curriculum'
 import {
   getKanaStrokeGuide,
   getStrokeArrowGlyph,
 } from '@/features/curriculum/constants/kanaStrokeGuides'
+import {
+  DEFAULT_CANVAS_SIZE,
+  MIN_CAPTURED_STROKE_PX,
+  evaluateInkAgainstGlyphMask,
+  measureStrokeLength,
+  validateKanaTrace,
+  validateSingleStrokeAgainstGuide,
+  type TraceStroke,
+} from '@/features/curriculum/utils/kanaTraceValidator'
 import { Button3D } from '@/shared/components/ui/Button3D'
 
 export interface KanaTracingPadProps {
@@ -19,8 +36,39 @@ export interface KanaTracingPadProps {
   onClearCanvas?: () => void
 }
 
+const STROKE_STYLE = {
+  color: '#1E40AF',
+  width: 10,
+}
+
+function redrawStrokesOnCanvas(canvas: HTMLCanvasElement, strokes: TraceStroke[]) {
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return
+  ctx.clearRect(0, 0, canvas.width, canvas.height)
+  ctx.strokeStyle = STROKE_STYLE.color
+  ctx.lineWidth = STROKE_STYLE.width
+  ctx.lineCap = 'round'
+  ctx.lineJoin = 'round'
+
+  for (const stroke of strokes) {
+    if (stroke.length === 0) continue
+    ctx.beginPath()
+    ctx.moveTo(stroke[0].x, stroke[0].y)
+    if (stroke.length === 1) {
+      ctx.lineTo(stroke[0].x + 0.01, stroke[0].y + 0.01)
+    } else {
+      for (let i = 1; i < stroke.length; i += 1) {
+        ctx.lineTo(stroke[i].x, stroke[i].y)
+      }
+    }
+    ctx.stroke()
+    ctx.closePath()
+  }
+}
+
 /**
- * Interactive HTML5 pointer/touch tracing canvas for practicing Kana stroke shapes.
+ * Interactive HTML5 pointer/touch tracing canvas validating Kana stroke count,
+ * starting positions, directions, and glyph-mask coverage against target characters.
  * Parent keys this component by `character` so drawing resets cleanly on character switch.
  */
 export const KanaTracingPad: FC<KanaTracingPadProps> = ({
@@ -35,21 +83,59 @@ export const KanaTracingPad: FC<KanaTracingPadProps> = ({
   onClearCanvas,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
+  const watermarkRef = useRef<HTMLSpanElement | null>(null)
   const isDrawingRef = useRef(false)
-  const [hasDrawn, setHasDrawn] = useState(false)
+  const activeStrokeRef = useRef<TraceStroke>([])
+  const [strokes, setStrokes] = useState<TraceStroke[]>([])
+  const [traceError, setTraceError] = useState<string | null>(null)
   const [showGuide, setShowGuide] = useState(true)
+
   const strokeGuide = getKanaStrokeGuide(character, script)
+  const isYoonPair = Array.from(character.trim()).length >= 2
+  const hasDrawn = strokes.length > 0
+  const expectedStrokes = strokeGuide.strokes
 
   const getCanvasPoint = (e: PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current
     if (!canvas) return null
     const rect = canvas.getBoundingClientRect()
+    if (rect.width <= 0 || rect.height <= 0) return null
     const scaleX = canvas.width / rect.width
     const scaleY = canvas.height / rect.height
     return {
       x: (e.clientX - rect.left) * scaleX,
       y: (e.clientY - rect.top) * scaleY,
     }
+  }
+
+  const computeMaskEvaluation = () => {
+    const userCanvas = canvasRef.current
+    const userCtx = userCanvas?.getContext('2d')
+    if (!userCanvas || !userCtx) return null
+
+    const maskCanvas = document.createElement('canvas')
+    maskCanvas.width = DEFAULT_CANVAS_SIZE
+    maskCanvas.height = DEFAULT_CANVAS_SIZE
+    const maskCtx = maskCanvas.getContext('2d')
+    if (!maskCtx) return null
+
+    const computed = watermarkRef.current
+      ? window.getComputedStyle(watermarkRef.current)
+      : null
+    const fontFamily = computed?.fontFamily || 'sans-serif'
+    const fontWeight = computed?.fontWeight || '700'
+    const fontSize = isYoonPair ? '88px' : '132px'
+
+    maskCtx.clearRect(0, 0, DEFAULT_CANVAS_SIZE, DEFAULT_CANVAS_SIZE)
+    maskCtx.fillStyle = '#000000'
+    maskCtx.font = `${fontWeight} ${fontSize} ${fontFamily}`
+    maskCtx.textAlign = 'center'
+    maskCtx.textBaseline = 'middle'
+    maskCtx.fillText(character, DEFAULT_CANVAS_SIZE / 2, DEFAULT_CANVAS_SIZE / 2)
+
+    const userRgba = userCtx.getImageData(0, 0, DEFAULT_CANVAS_SIZE, DEFAULT_CANVAS_SIZE).data
+    const glyphRgba = maskCtx.getImageData(0, 0, DEFAULT_CANVAS_SIZE, DEFAULT_CANVAS_SIZE).data
+    return evaluateInkAgainstGlyphMask(userRgba, glyphRgba, DEFAULT_CANVAS_SIZE)
   }
 
   const handlePointerDown = (e: PointerEvent<HTMLCanvasElement>) => {
@@ -61,10 +147,11 @@ export const KanaTracingPad: FC<KanaTracingPadProps> = ({
 
     canvas.setPointerCapture(e.pointerId)
     isDrawingRef.current = true
-    setHasDrawn(true)
+    activeStrokeRef.current = [pt]
+    setTraceError(null)
 
-    ctx.strokeStyle = '#1E40AF'
-    ctx.lineWidth = 10
+    ctx.strokeStyle = STROKE_STYLE.color
+    ctx.lineWidth = STROKE_STYLE.width
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
     ctx.beginPath()
@@ -79,14 +166,71 @@ export const KanaTracingPad: FC<KanaTracingPadProps> = ({
     const pt = getCanvasPoint(e)
     if (!ctx || !pt) return
 
+    activeStrokeRef.current.push(pt)
     ctx.lineTo(pt.x, pt.y)
     ctx.stroke()
   }
 
-  const stopDrawing = () => {
+  const finishStroke = () => {
     if (!isDrawingRef.current) return
     isDrawingRef.current = false
-    canvasRef.current?.getContext('2d')?.closePath()
+    const canvas = canvasRef.current
+    canvas?.getContext('2d')?.closePath()
+
+    const finished = activeStrokeRef.current
+    activeStrokeRef.current = []
+
+    if (finished.length === 0) return
+
+    // Discard accidental pointer taps so stray clicks do not inflate the stroke count
+    if (measureStrokeLength(finished) < MIN_CAPTURED_STROKE_PX) {
+      if (canvas) redrawStrokesOnCanvas(canvas, strokes)
+      return
+    }
+
+    const nextStrokes = [...strokes, finished]
+    setStrokes(nextStrokes)
+
+    if (isMastered) {
+      onClearCanvas?.()
+    }
+
+    const strokeIdx = nextStrokes.length - 1
+    if (nextStrokes.length > expectedStrokes) {
+      setTraceError(
+        `Goresan berlebih (${nextStrokes.length} dari ${expectedStrokes}). Klik Urungkan untuk menghapus tarikan terakhir.`
+      )
+      return
+    }
+
+    if (
+      strokeGuide.points.length === expectedStrokes &&
+      strokeIdx < strokeGuide.points.length
+    ) {
+      const immediate = validateSingleStrokeAgainstGuide(
+        finished,
+        strokeGuide.points[strokeIdx],
+        strokeIdx,
+        DEFAULT_CANVAS_SIZE
+      )
+      if (!immediate.isValid) {
+        setTraceError(`${immediate.message} Klik Urungkan untuk memperbaiki goresan ini.`)
+        return
+      }
+    }
+
+    setTraceError(null)
+  }
+
+  const handleUndo = () => {
+    if (disabled || strokes.length === 0) return
+    const nextStrokes = strokes.slice(0, -1)
+    setStrokes(nextStrokes)
+    setTraceError(null)
+    if (canvasRef.current) {
+      redrawStrokesOnCanvas(canvasRef.current, nextStrokes)
+    }
+    onClearCanvas?.()
   }
 
   const handleClear = () => {
@@ -95,11 +239,46 @@ export const KanaTracingPad: FC<KanaTracingPadProps> = ({
     const ctx = canvas?.getContext('2d')
     if (!canvas || !ctx) return
     ctx.clearRect(0, 0, canvas.width, canvas.height)
-    setHasDrawn(false)
+    setStrokes([])
+    setTraceError(null)
     onClearCanvas?.()
   }
 
-  const isYoonPair = Array.from(character.trim()).length >= 2
+  const handleConfirmPractice = () => {
+    if (!onMarkPracticed) return
+
+    // In reference practice mode (/kana), users may check off offline notebook writing if canvas is blank
+    if (!requireStrokeToConfirm && strokes.length === 0) {
+      setTraceError(null)
+      onMarkPracticed()
+      return
+    }
+
+    const maskEval = computeMaskEvaluation()
+    const validation = validateKanaTrace({
+      strokes,
+      expectedStrokeCount: expectedStrokes,
+      guidePoints: strokeGuide.points,
+      canvasSize: DEFAULT_CANVAS_SIZE,
+      maskEval,
+    })
+
+    if (!validation.isValid) {
+      setTraceError(validation.message)
+      return
+    }
+
+    setTraceError(null)
+    onMarkPracticed()
+  }
+
+  const isCountExact = strokes.length === expectedStrokes
+  const isCountOver = strokes.length > expectedStrokes
+  const countBadgeClass = isCountOver || traceError
+    ? 'bg-rose-50 border-rose-200 text-rose-700'
+    : isCountExact
+      ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+      : 'bg-blue-50 border-blue-200 text-blue-700'
 
   return (
     <div className="space-y-3">
@@ -109,8 +288,10 @@ export const KanaTracingPad: FC<KanaTracingPadProps> = ({
             <PencilSimple weight="bold" className="w-3.5 h-3.5 text-blue-600" />
             Kanvas Coba Tulis
           </span>
-          <span className="px-2 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[10px] font-brand font-black text-blue-700 tabular-nums">
-            {strokeGuide.strokes} Goresan
+          <span
+            className={`px-2 py-0.5 rounded-full border text-[10px] font-brand font-black tabular-nums transition-colors ${countBadgeClass}`}
+          >
+            {strokes.length}/{expectedStrokes} Goresan
           </span>
         </div>
 
@@ -120,7 +301,11 @@ export const KanaTracingPad: FC<KanaTracingPadProps> = ({
             onClick={() => setShowGuide((prev) => !prev)}
             className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:text-blue-800 px-2 py-1 rounded-lg hover:bg-blue-50 transition-colors cursor-pointer"
           >
-            {showGuide ? <EyeSlash weight="bold" className="w-3.5 h-3.5" /> : <Eye weight="bold" className="w-3.5 h-3.5" />}
+            {showGuide ? (
+              <EyeSlash weight="bold" className="w-3.5 h-3.5" />
+            ) : (
+              <Eye weight="bold" className="w-3.5 h-3.5" />
+            )}
             {strokeGuide.points.length > 0
               ? showGuide
                 ? 'Sembunyi Urutan'
@@ -128,6 +313,15 @@ export const KanaTracingPad: FC<KanaTracingPadProps> = ({
               : showGuide
                 ? 'Sembunyi Aturan'
                 : 'Aturan Goresan'}
+          </button>
+          <button
+            type="button"
+            disabled={disabled || strokes.length === 0}
+            onClick={handleUndo}
+            className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 hover:text-slate-900 px-2 py-1 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-default"
+          >
+            <ArrowCounterClockwise weight="bold" className="w-3.5 h-3.5" />
+            Urungkan
           </button>
           <button
             type="button"
@@ -141,7 +335,11 @@ export const KanaTracingPad: FC<KanaTracingPadProps> = ({
         </div>
       </div>
 
-      <div className="relative mx-auto w-[210px] h-[210px] rounded-2xl border-2 border-dashed border-slate-300 bg-[#FAFAF9] overflow-hidden shadow-inner">
+      <div
+        className={`relative mx-auto w-[210px] h-[210px] rounded-2xl border-2 border-dashed bg-[#FAFAF9] overflow-hidden shadow-inner transition-colors ${
+          traceError ? 'border-rose-300' : 'border-slate-300'
+        }`}
+      >
         {/* Crosshair center guide lines */}
         <div
           className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-px border-l border-dashed border-slate-200 pointer-events-none"
@@ -154,6 +352,7 @@ export const KanaTracingPad: FC<KanaTracingPadProps> = ({
 
         {/* Faint watermark guide character */}
         <span
+          ref={watermarkRef}
           className={`absolute inset-0 flex items-center justify-center font-sans font-bold text-slate-200/80 select-none pointer-events-none leading-none ${
             isYoonPair ? 'text-[88px] tracking-tighter' : 'text-[132px]'
           }`}
@@ -165,28 +364,38 @@ export const KanaTracingPad: FC<KanaTracingPadProps> = ({
         {/* Stroke-order numbered starting points */}
         {showGuide && strokeGuide.points.length > 0 && (
           <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
-            {strokeGuide.points.map((pt, idx) => (
-              <span
-                key={`${character}-pt-${idx}`}
-                style={{ left: `${pt.x}%`, top: `${pt.y}%` }}
-                className="absolute -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-blue-600/85 text-white text-[9px] font-brand font-black shadow-2xs leading-none"
-              >
-                <span>{idx + 1}</span>
-                <span>{getStrokeArrowGlyph(pt.dir)}</span>
-              </span>
-            ))}
+            {strokeGuide.points.map((pt, idx) => {
+              const isCompleted = idx < strokes.length
+              const isCurrent = idx === strokes.length
+              return (
+                <span
+                  key={`${character}-pt-${idx}`}
+                  style={{ left: `${pt.x}%`, top: `${pt.y}%` }}
+                  className={`absolute -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-brand font-black shadow-2xs leading-none transition-all ${
+                    isCompleted
+                      ? 'bg-emerald-500/80 text-white opacity-70'
+                      : isCurrent
+                        ? 'bg-blue-600 text-white ring-2 ring-blue-200 scale-110'
+                        : 'bg-blue-500/65 text-white'
+                  }`}
+                >
+                  <span>{idx + 1}</span>
+                  <span>{getStrokeArrowGlyph(pt.dir)}</span>
+                </span>
+              )
+            })}
           </div>
         )}
 
         <canvas
           ref={canvasRef}
-          width={210}
-          height={210}
+          width={DEFAULT_CANVAS_SIZE}
+          height={DEFAULT_CANVAS_SIZE}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
-          onPointerUp={stopDrawing}
-          onPointerCancel={stopDrawing}
-          onPointerLeave={stopDrawing}
+          onPointerUp={finishStroke}
+          onPointerCancel={finishStroke}
+          onPointerLeave={finishStroke}
           className="relative z-10 w-full h-full touch-none cursor-crosshair"
         />
       </div>
@@ -198,22 +407,38 @@ export const KanaTracingPad: FC<KanaTracingPadProps> = ({
         </p>
       )}
 
+      {traceError && (
+        <div
+          role="alert"
+          className="rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 flex items-start gap-2 text-rose-800"
+        >
+          <Warning weight="fill" className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+          <p className="text-xs font-bold leading-relaxed">{traceError}</p>
+        </div>
+      )}
+
       {onMarkPracticed && (
         <Button3D
           variant={isMastered ? 'emerald' : 'blue'}
           size="sm"
           fullWidth
-          disabled={disabled || isSaving || (requireStrokeToConfirm && !hasDrawn)}
+          disabled={
+            disabled ||
+            isSaving ||
+            (requireStrokeToConfirm && strokes.length < expectedStrokes)
+          }
           icon={<Check weight="bold" className="w-4 h-4" />}
-          onClick={onMarkPracticed}
+          onClick={handleConfirmPractice}
           className="text-xs"
         >
           {isSaving
             ? 'Menyimpan...'
             : actionLabel
-              ? hasDrawn
-                ? actionLabel
-                : 'Tulis huruf di kanvas dulu...'
+              ? strokes.length === 0
+                ? 'Tulis huruf di kanvas dulu...'
+                : strokes.length < expectedStrokes
+                  ? `Lengkapi goresan (${strokes.length}/${expectedStrokes})...`
+                  : actionLabel
               : hasDrawn
                 ? 'Simpan Latihan Tulis'
                 : 'Tandai Sudah Dilatih'}
