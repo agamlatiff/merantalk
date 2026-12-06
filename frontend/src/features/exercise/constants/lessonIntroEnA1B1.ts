@@ -3754,6 +3754,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'try it on',
       },
     ],
+    contrastiveTip: 'Kata pakaian yang berpasangan seperti \'pants\', \'jeans\', \'shorts\', dan \'shoes\' selalu berbentuk jamak dalam bahasa Inggris—pakai \'these/those\' dan \'are\', bukan \'is\'!',
   },
   'en-a1-u16-pola-kalimat': {
     headline: 'Jelaskan Ukuran Pas dengan too & one/ones',
@@ -3788,6 +3789,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'the white ones',
       },
     ],
+    contrastiveTip: 'Agar tidak mengulang kata benda saat memilih warna di toko, gunakan \'one\' untuk satu barang (\'the blue one\') dan \'ones\' untuk benda jamak (\'the black ones\').',
   },
   'en-a1-u16-kontras': {
     headline: 'Beda fit/suit & Ukuran AS',
@@ -3822,6 +3824,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'favorite color',
       },
     ],
+    contrastiveTip: 'Hafalkan bedanya \'fit\' vs \'match\': \'fit\' menilai ukuran di badan pas atau tidak, sedangkan \'match / look good\' menilai serasi tidaknya warna dan gaya.',
   },
   'en-a1-u16-kosakata-lanjut': {
     headline: 'Kenali Aksesori, Bahan & Cuci Baju',
@@ -3856,6 +3859,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'machine washable',
       },
     ],
+    contrastiveTip: 'Sebelum membeli sweter atau jaket di AS, cek label bagian dalam: \'machine washable\' berarti aman masuk mesin cuci biasa, sedangkan \'dry clean only\' butuh jasa khusus.',
   },
   'en-a1-u16-menyimak-bicara': {
     headline: 'Berbelanja Baju & Menukar Ukuran di Toko',
@@ -3890,6 +3894,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'such a good deal',
       },
     ],
+    contrastiveTip: 'Saat membeli hadiah pakaian di Amerika Serikat, minta \'gift receipt\' di kasir—struk ini menyembunyikan harga asli sehingga penerima bebas menukar ukuran!',
   },
   'en-a1-u16-praktik-terpadu': {
     headline: 'Memilih Gaya & Belanja Cerdas Sehari-hari',
@@ -3924,6 +3929,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'try both',
       },
     ],
+    contrastiveTip: 'Mayoritas kantor startup dan korporat modern di AS memakai aturan \'business casual\'—celana rapi atau jins bersih dengan kemeja/sweter tanpa perlu setelan jas formal.',
   },
   'en-a1-u17-kosakata': {
     headline: 'Kenali Ciri Fisik & Penampilan Wajah',
@@ -3958,6 +3964,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'warm smile',
       },
     ],
+    contrastiveTip: 'Bedakan kata kerjanya saat mendeskripsikan orang: tinggi badan & sifat memakai \'am/is/are\' (\'She is tall\'), rambut & jenggot memakai \'have/has\' (\'She has curly hair\'), sedangkan kacamata memakai \'wear\'.',
   },
   'en-a1-u17-pola-kalimat': {
     headline: 'Beda Pertanyaan Fisik vs Sifat Seseorang',
@@ -3968,21 +3975,21 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         reading: '/wʌt dʌz ʃiː lʊk laɪk/',
         meaning: 'Penampilan fisik / wajah / tinggi',
         mnemonic: 'Jawab: She\'s tall and has curly hair.',
-        speakText: 'look like = tampak seperti',
+        speakText: 'What does she look like?',
       },
       {
         symbol: 'What is she LIKE?',
         reading: '/wʌt ɪz ʃiː laɪk/',
         meaning: 'Sifat, karakter & kepribadian',
         mnemonic: 'Jawab: She\'s super kind, patient, and funny!',
-        speakText: 'is like = sifatnya seperti',
+        speakText: 'What is she like?',
       },
       {
         symbol: 'What does she LIKE?',
         reading: '/wʌt dʌz ʃiː laɪk/',
         meaning: 'Hobi / hal yang ia sukai',
         mnemonic: 'Jawab: She likes hiking and coffee!',
-        speakText: 'likes = menyukai',
+        speakText: 'What does she like?',
       },
       {
         symbol: 'be + adj | have + noun',
@@ -3992,6 +3999,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'is smart and kind',
       },
     ],
+    contrastiveTip: 'Hati-hati dengan tiga pertanyaan yang mirip sekali ini: \'look like?\' (fisik luar), \'is ... like?\' (karakter/sifat), dan \'like to do?\' (kesukaan/hobi).',
   },
   'en-a1-u17-kontras': {
     headline: 'Beda funny/fun & quiet/shy',
@@ -4026,6 +4034,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'honest person',
       },
     ],
+    contrastiveTip: 'Jangan tukar \'funny\' dan \'fun\'! Acara piknik atau permainan disebut \'fun\' (seru), sedangkan orang yang pandai melucu disebut \'funny\'—dan huruf H pada \'honest\' selalu bisu (/ˈɑːnəst/).',
   },
   'en-a1-u17-kosakata-lanjut': {
     headline: 'Kenali Gaya, Aksesori & Umur Relatif',
@@ -4060,6 +4069,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'bright smile',
       },
     ],
+    contrastiveTip: 'Dalam budaya Amerika, menebak atau menanyakan umur tepat tidak perlu dilakukan langsung; gunakan perkiraan sopan seperti \'in his late twenties\' atau \'in her thirties\'.',
   },
   'en-a1-u17-menyimak-bicara': {
     headline: 'Kenali Orang di Keramaian & Bandingkan Ciri',
@@ -4094,6 +4104,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'You can\'t miss her!',
       },
     ],
+    contrastiveTip: 'Trik cepat menunjuk seseorang di keramaian: pakai preposisi \'in\' untuk pakaian (\'the guy in the gray hoodie\') dan \'with\' untuk rambut, kacamata, atau tas bawaan.',
   },
   'en-a1-u17-praktik-terpadu': {
     headline: 'Perkenalkan Tokoh Panutan & Karakter Teman',
@@ -4128,6 +4139,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'meet in person',
       },
     ],
+    contrastiveTip: 'Setelah berkenalan daring lewat Zoom atau chat, ungkapan \'So nice to finally meet you in person!\' menjadi sapaan hangat yang sangat alami saat bertemu tatap muka.',
   },
   'en-a1-u18-kosakata': {
     headline: 'Kenali Bagian Tubuh & Keluhan Umum',
@@ -4162,6 +4174,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'at the pharmacy',
       },
     ],
+    contrastiveTip: 'Perhatikan dua jebakan ejaan keluhan kesehatan: akhiran \'-ache\' pada \'headache/toothache\' dibaca /eɪk/, sedangkan \'cough\' berujung bunyi /f/ (\'kof\')!',
   },
   'en-a1-u18-pola-kalimat': {
     headline: 'Saran & Keluhan Sakit',
@@ -4196,6 +4209,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Should I rest?',
       },
     ],
+    contrastiveTip: 'Saat menyampaikan bagian tubuh yang sakit, periksa jumlahnya: satu bagian memakai \'-s\' (\'My back hurts\'), sedangkan dua bagian jamak tidak memakai \'-s\' (\'My knees hurt\').',
   },
   'en-a1-u18-kontras': {
     headline: 'Urgent Care vs IGD & OTC',
@@ -4230,6 +4244,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'after meals',
       },
     ],
+    contrastiveTip: 'Pahami peta biaya layanan medis AS: untuk demam, radang tenggorokan, atau keseleo ringan, pergilah ke \'Urgent Care\' atau beli obat \'OTC\', bukan ke \'Emergency Room (ER)\' yang khusus kondisi gawat!',
   },
   'en-a1-u18-kosakata-lanjut': {
     headline: 'Kenali Obat, Gejala & Bagian Tubuh Lain',
@@ -4264,6 +4279,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'feel dizzy',
       },
     ],
+    contrastiveTip: 'Hafalkan huruf bisu pada dua bagian tubuh yang sering salah ucap: huruf W bisu pada \'wrist\' (/rɪst/) dan huruf K bisu pada \'knee\' (/niː/).',
   },
   'en-a1-u18-menyimak-bicara': {
     headline: 'Check-up Dokter & Izin Sakit di Kantor',
@@ -4298,6 +4314,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Feel better soon!',
       },
     ],
+    contrastiveTip: 'Di awal pemeriksaan dokter atau perawat di AS, sapaan klasik yang hampir pasti kamu dengar adalah \'What brings you in today?\'—jawab saja dengan gejala sejak kapan dirasakan (\'since yesterday\').',
   },
   'en-a1-u18-praktik-terpadu': {
     headline: 'Pesan Janji Klinik & Pesan Izin Profesional',
@@ -4332,6 +4349,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'take care',
       },
     ],
+    contrastiveTip: 'Saat mengirim email izin sakit singkat di kantor AS, subjek \'Out Sick Today\' langsung memberi tahu tim dengan jelas sebelum mereka membaca isi pesanmu.',
   },
   'en-a1-u19-kosakata': {
     headline: 'Kenali Negara, Kebangsaan & Bahasa Dunia',
@@ -4366,6 +4384,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'fluent in Spanish',
       },
     ],
+    contrastiveTip: 'Di bahasa Inggris, nama negara, kewarganegaraan, dan bahasa (\'Indonesian\', \'Japanese\', \'German\', \'Spanish\') wajib selalu diawali huruf kapital—berbeda dengan ejaan bahasa Indonesia.',
   },
   'en-a1-u19-pola-kalimat': {
     headline: 'Pakai \'the\' Khusus Negara Serikat & Kapital',
@@ -4400,6 +4419,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'I\'m bilingual.',
       },
     ],
+    contrastiveTip: 'Hanya negara gabungan atau jamak yang memakai \'the\' (\'the United States\', \'the UK\', \'the Philippines\'); negara tunggal serta nama bahasa (\'speak English\') selalu berdiri polos tanpa \'the\'!',
   },
   'en-a1-u19-kontras': {
     headline: 'Beda country, city & hometown',
@@ -4434,6 +4454,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'ask a local',
       },
     ],
+    contrastiveTip: 'Jangan meniru kalimat Indonesia \'study in abroad\' (SALAH)! Kata \'abroad\' sudah bermakna \'di/ke luar negeri\' sehingga langsung ditulis \'study abroad\' tanpa preposisi \'in\' atau \'to\'.',
   },
   'en-a1-u19-kosakata-lanjut': {
     headline: 'Kenali Budaya, Kuliner & Zona Waktu Dunia',
@@ -4468,6 +4489,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'a bit homesick',
       },
     ],
+    contrastiveTip: 'Ketika jadwal rapat melintasi samudra seperti Jakarta–New York, selalu cek \'time difference\' (sekitar 11–12 jam tergantung musim panas/dingin AS) agar tidak salah jam!',
   },
   'en-a1-u19-menyimak-bicara': {
     headline: 'Berbagi Budaya & Rintangan Bahasa',
@@ -4485,7 +4507,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         reading: '/ʌnˈlaɪk/',
         meaning: 'Berbeda dengan Indonesia,...',
         mnemonic: 'Penanda kontras sopan membandingkan kebiasaan dua negara.',
-        speakText: 'Unlike back home,...',
+        speakText: 'Unlike back home',
       },
       {
         symbol: 'What does that word mean?',
@@ -4502,6 +4524,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Your English is great!',
       },
     ],
+    contrastiveTip: 'Jangan malu bertanya jika ada ungkapan lokal baru yang terlewat—penutur asli AS sangat menghargai pertanyaan sopan \'Sorry, what does that word mean?\'.',
   },
   'en-a1-u19-praktik-terpadu': {
     headline: 'Pertukaran Budaya & Lintas Negara',
@@ -4536,6 +4559,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'exchange student',
       },
     ],
+    contrastiveTip: 'Pada kalimat \'known for\', huruf K selalu bisu (/noʊn/), begitu juga huruf S pada kata \'islands\' (/ˈaɪləndz/)—latih keduanya saat memperkenalkan budaya Indonesia!',
   },
   'en-a1-u20-kosakata': {
     headline: 'Penanda Waktu & Kondisi Kemarin',
@@ -4570,6 +4594,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'I was really tired',
       },
     ],
+    contrastiveTip: 'Hindari menerjemahkan \'tadi malam\' secara harfiah menjadi \'yesterday night\'—penutur asli bahasa Inggris selalu menggunakan \'last night\', dan menaruh \'ago\' setelah durasi (\'three hours ago\').',
   },
   'en-a1-u20-pola-was-were-ed': {
     headline: 'Menceritakan Kondisi & Aksi Kemarin',
@@ -4604,6 +4629,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'waited ten minutes',
       },
     ],
+    contrastiveTip: 'Kuasai bedanya dua pola lampau dasar: kondisi/posisi tanpa aksi memakai \'was/were\', sedangkan tindakan beraturan ditambah \'-ed\' dengan bunyi /-t/, /-d/, atau /-ɪd/ (hanya setelah T/D!).',
   },
   'en-a1-u20-kalimat-negatif-did': {
     headline: 'Menyangkal & Menjelaskan Yang Batal Kemarin',
@@ -4638,6 +4664,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'no problem at all',
       },
     ],
+    contrastiveTip: 'Kesalahan terbanyak saat menceritakan kejadian kemarin adalah menulis \'didn\'t saw\' atau \'didn\'t worked\'. Begitu sudah ada \'didn\'t\', kata kerjanya WAJIB kembali ke bentuk dasar polos!',
   },
   'en-a1-u20-latihan-tanya-kemarin': {
     headline: 'Bertanya Tentang Kejadian Masa Lalu',
@@ -4665,6 +4692,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'How was your trip?',
       },
     ],
+    contrastiveTip: 'Saat bertanya aktivitas kemarin dengan \'Did you...?\' maupun \'Where did you...?\', jaga kata kerja tetap polos tanpa \'-ed\'—sedangkan kondisi tetap memakai \'Was / Were\'.',
   },
   'en-a1-u20-menyimak-laporan-kemarin': {
     headline: 'Tangkap Cerita Aktivitas Kemarin',
@@ -4692,6 +4720,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'ended up staying',
       },
     ],
+    contrastiveTip: 'Ungkapan seperti \'It turned out great!\' (ternyata berakhir bagus) dan \'ended up + -ing\' (akhirnya malah...) langsung membuat cerita pengalaman kemarin terasa hidup alami.',
   },
   'en-a1-u20-praktik-terpadu': {
     headline: 'Bercerita Lengkap Tentang Hari Kemarin',
@@ -4702,7 +4731,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         reading: '/fɜːrst/ · /ðɛn/ · /ˈæftər ðæt/',
         meaning: 'Urutan cerita alami',
         mnemonic: 'Menyusun cerita kemarin agar rapi dan mudah diikuti.',
-        speakText: 'First I checked email...',
+        speakText: 'First I checked my email.',
       },
       {
         symbol: 'Luckily, ...',
@@ -4719,6 +4748,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'What a fun night!',
       },
     ],
+    contrastiveTip: 'Rangkai kisah kejadian kemarin berurutan menggunakan \'First..., then..., after that...\' dan selipkan \'Luckily,...\' sebelum menutup dengan ekspresi spontan \'What a long day!\'.',
   },
   'en-a1-u21-kosakata': {
     headline: 'Kata Kerja Utama Cerita Akhir Pekan',
@@ -4753,6 +4783,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'bought groceries',
       },
     ],
+    contrastiveTip: 'Tujuh kata kerja tak beraturan utama cerita akhir pekan (\'went, ate, had, saw, met, bought, took\') wajib dihafalkan berpasangan agar tidak tergoda menambah \'-ed\' (\'goed/buyed\' SALAH!).',
   },
   'en-a1-u21-pola-tak-beraturan': {
     headline: 'Membangun Cerita Akhir Pekan Yang Hidup',
@@ -4780,6 +4811,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'found a great spot',
       },
     ],
+    contrastiveTip: 'Waspadai huruf bisu dan bunyi vokal kata kerja tak beraturan: huruf W bisu pada \'wrote\' (/roʊt/), dan bunyi GH menghilang pada \'bought\' (/bɔːt/) serta \'caught\' (/kɔːt/).',
   },
   'en-a1-u21-kalimat-tanya-negatif': {
     headline: 'Bertanya & Menyangkal Pengalaman Lampau',
@@ -4807,6 +4839,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'I slept in till ten',
       },
     ],
+    contrastiveTip: 'Aturan emas yang sama tetap berlaku pada kata kerja tak beraturan: begitu ada \'did\' atau \'didn\'t\', \'went/bought/ate\' langsung kembali menjadi bentuk dasar \'go/buy/eat\'!',
   },
   'en-a1-u21-kosakata-wisata': {
     headline: 'Menceritakan Jalan-Jalan & Liburan Singkat',
@@ -4834,6 +4867,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'went sightseeing',
       },
     ],
+    contrastiveTip: 'Untuk menceritakan jalan-jalan akhir pekan di AS, bedakan \'drove\' (menyetir mobil) dan \'rode\' (mengendarai sepeda/kuda), serta ingat \'go sightseeing\' berarti berkeliling menikmati pemandangan.',
   },
   'en-a1-u21-menyimak-dialog': {
     headline: 'Tangkap Cerita Akhir Pekan Teman',
@@ -4861,6 +4895,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'stopped on the way back',
       },
     ],
+    contrastiveTip: 'Awali kabar kejutan akhir pekan dengan \'Guess what!\' atau \'Guess who I saw!\', dan gunakan \'It was worth it!\' jika hasil akhirnya tetap memuaskan meski harus antre.',
   },
   'en-a1-u21-praktik-terpadu': {
     headline: 'Bercerita Lisan Tentang Liburan Singkat',
@@ -4888,6 +4923,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'What did you get up to?',
       },
     ],
+    contrastiveTip: 'Hati-hati pada dua versi kata \'read\': dalam kalimat sekarang dibaca /riːd/, tetapi saat menceritakan kejadian kemarin ditulis sama (\'I read\') namun dibaca /rɛd/ seperti warna \'red\'!',
   },
   'en-a1-u22-kosakata': {
     headline: 'Sifat Untuk Membandingkan Produk & Tempat',
@@ -4922,6 +4958,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'more convenient',
       },
     ],
+    contrastiveTip: 'Cek pelafalan salah satu kata terpenting di unit ini: \'comfortable\' diucapkan ringkas 3 suku kata (\'kamf-ter-bəl\' /ˈkʌmftərbəl/), bukan empat suku kata penuh!',
   },
   'en-a1-u22-pola-perbandingan': {
     headline: 'Membandingkan Dua Barang atau Pilihan',
@@ -4949,6 +4986,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'much better than',
       },
     ],
+    contrastiveTip: 'Dilarang menggabungkan \'more\' dengan \'-er\' atau \'better\'! Kata sifat pendek memakai \'-er than\' (\'closer than\'), kata panjang memakai \'more ... than\', dan \'good/bad\' berubah menjadi \'better/worse than\'.',
   },
   'en-a1-u22-superlatif': {
     headline: 'Memilih Opsi Terbaik & Terhemat',
@@ -4976,6 +5014,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'the best coffee in town',
       },
     ],
+    contrastiveTip: 'Saat menyebut opsi peringkat nomor satu (\'paling cepat/baik/murah\'), jangan lupa selalu memasang kata sandang \'the\' di depan (\'the fastest\', \'the most convenient\', \'the best\').',
   },
   'en-a1-u22-belanja-pilihan': {
     headline: 'Membandingkan Spesifikasi, Ukuran & Harga',
@@ -5003,6 +5042,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'just as fast as',
       },
     ],
+    contrastiveTip: 'Jangan tukar posisi \'too\' dan \'enough\'! Kata \'too\' berdiri SEBELUM kata sifat (\'too expensive\'), sedangkan \'enough\' selalu berdiri SESUDAH kata sifat (\'light enough\').',
   },
   'en-a1-u22-menyimak-review': {
     headline: 'Cek Ulasan Hotel, Kafe & Rute',
@@ -5030,6 +5070,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'rather pick the closer one',
       },
     ],
+    contrastiveTip: 'Untuk menentukan pilihan pribadi dari dua ulasan hotel atau kafe, ungkapan \'I\'d rather + verb dasar\' terdengar jauh lebih alami dan luwes dibandingkan \'I choose more\'.',
   },
   'en-a1-u22-praktik-terpadu': {
     headline: 'Berdiskusi Menentukan Pilihan Terbaik',
@@ -5057,6 +5098,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'go with the blue one',
       },
     ],
+    contrastiveTip: 'Setelah membandingkan pro dan kontra dua rute atau harga, tutup keputusan bersama secara mantap namun santai memakai \'Let\'s go with that one!\'.',
   },
   'en-a1-u23-kosakata': {
     headline: 'Istilah Bandara & Resepsionis Hotel',
