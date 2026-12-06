@@ -5843,51 +5843,58 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Wenn ich zum ersten Mal in Berlin war, war es Winter.'; bentuk baku Jerman adalah 'Als ich zum ersten Mal in Berlin war, war es Winter.' — Kejadian 'pertama kali' terjadi sekali di masa lampau, sehingga wajib memakai 'Als', bukan 'Wenn'."
   },
   "de-b1-u6-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Verba Prefiks Kerja & Kolaborasi",
-    "subtitle": "Kata kerja berawalan (be-, ver-, er-, ab-, ein-) yang sangat produktif di dunia kerja Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kasus Genitiv & Preposisi wegen, trotz, während, innerhalb sebelum latihan.",
+    "headline": "Ajukan, Setujui & Serahkan Berkas Kerja",
+    "subtitle": "Pelajari kata kerja berawalan resmi di kampus dan kantor Jerman — mengajukan permohonan, menyerahkan berkas, menyetujui, hingga menuntaskan proyek.",
     "items": [
+      {
+        "symbol": "beantragen",
+        "reading": "/bəˈantʁaːɡn̩/",
+        "meaning": "Mengajukan permohonan (visa/beasiswa)",
+        "mnemonic": "Prefiks 'be-' tidak dipisah ('ich beantrage ein Stipendium'). Dipakai untuk mengajukan beasiswa DAAD, visa, atau cuti resmi.",
+        "speakText": "beantragen"
+      },
       {
         "symbol": "einreichen",
         "reading": "/ˈaɪ̯nʁaɪ̯çn̩/",
-        "meaning": "Menyerahkan / mengajukan (dokumen)",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks menyerahkan berkas dalam percakapan sehari-hari di Jerman.",
+        "meaning": "Menyerahkan / mengajukan dokumen",
+        "mnemonic": "Prefiks 'ein-' terpisah ('ich reiche die Unterlagen ein'). Umum di kampus dan imigrasi Jerman untuk menyerahkan berkas sebelum tenggat.",
         "speakText": "einreichen"
       },
       {
-        "symbol": "überprüfen",
-        "reading": "/yːbɐˈpʁyːfn̩/",
-        "meaning": "Memeriksa / memverifikasi",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Cocok dipakai untuk konteks memeriksa ulang dalam percakapan sehari-hari di Jerman.",
-        "speakText": "überprüfen"
+        "symbol": "genehmigen",
+        "reading": "/ɡəˈneːmɪɡn̩/",
+        "meaning": "Menyetujui / mengesahkan",
+        "mnemonic": "Prefiks 'ge-' tetap menyatu tanpa tambahan 'ge-' lagi di bentuk lampau ('hat genehmigt'). Lawan kata dari 'ablehnen'.",
+        "speakText": "genehmigen"
       },
       {
         "symbol": "vorbereiten",
         "reading": "/ˈfoːɐ̯bəʁaɪ̯tn̩/",
         "meaning": "Mempersiapkan",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks menyiapkan dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Prefiks 'vor-' terpisah di akhir kalimat ('Unser Team bereitet den Workshop vor'). Diftong 'ei' dibaca 'ai'.",
         "speakText": "vorbereiten"
       },
       {
         "symbol": "durchführen",
         "reading": "/ˈdʊʁçfyːʁən/",
         "meaning": "Melaksanakan (proyek/survei)",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Latih vokal 'ü'. Sering berpasangan dengan 'eine Umfrage durchführen' (melaksanakan survei) dan terpisah menjadi 'führt ... durch'.",
         "speakText": "durchführen"
       },
       {
         "symbol": "abschließen",
         "reading": "/ˈapʃliːsn̩/",
         "meaning": "Menyelesaikan / menutup kontrak",
-        "mnemonic": "Huruf 'ß' selalu dibaca 's' tajam (bukan 'b'). Cocok dipakai untuk konteks menuntaskan dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Prefiks 'ab-' terpisah dengan bentuk lampau 'hat abgeschlossen'. Dipakai saat menuntaskan proyek atau menandatangani kontrak.",
         "speakText": "abschließen"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B1-006",
-      "title": "Kasus Genitiv & Preposisi wegen, trotz, während, innerhalb",
-      "formula": "Mask/Netral: des (+ -(e)s di nomina) • Feminin/Plural: der",
+      "title": "Nyatakan Sebab, Kepemilikan & Tenggat",
+      "formula": "Mask/Netral: des / eines (+ -(e)s di nomina) • Feminin/Jamak: der / einer",
       "formulaReading": "wegen des Wetters (/ˈveːɡn̩ dɛs ˈvɛtɐs/) • trotz der Verspätung",
-      "explanation": "Menyatakan kepemilikan formal dan menguasai 4 preposisi utama Genitiv yang sangat sering muncul di teks B1–C1.",
+      "explanation": "Menyatakan kepemilikan resmi dan merangkai preposisi utama seperti 'wegen', 'trotz', 'während', dan 'innerhalb' dengan bentuk kata benda yang baku.",
       "examples": [
         {
           "jp": "Wegen des starken Regens fiel der Zug leider aus.",
@@ -5901,54 +5908,54 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Trotz dem schlechten Wetter gehen wir wandern.'; bentuk baku Jerman adalah 'Trotz des schlechten Wetters gehen wir wandern.' — Dalam bahasa Jerman tertulis baku (ujian Goethe/akademik), 'trotz' menuntut kasus Genitiv ('des schlechten Wetters')."
+    "contrastiveTip": "Hindari 'Trotz dem schlechten Wetter gehen wir wandern.'; bentuk baku Jerman adalah 'Trotz des schlechten Wetters gehen wir wandern.' — Dalam tulisan resmi maupun ujian B1, 'trotz' dan 'wegen' menuntut bentuk kepemilikan ('des schlechten Wetters')."
   },
   "de-b1-u6-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Kasus Genitiv & Preposisi wegen, trotz, während",
-    "subtitle": "Kata kerja berawalan (be-, ver-, er-, ab-, ein-) yang sangat produktif di dunia kerja Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kasus Genitiv & Preposisi wegen, trotz, während, innerhalb sebelum latihan.",
+    "headline": "Nyatakan Sebab, Kepemilikan & Tenggat",
+    "subtitle": "Pahami perubahan artikel (des, der, eines ...-s/-es) dan akhiran kata sifat '-en' setelah 'wegen', 'während', 'trotz', dan 'innerhalb'.",
     "items": [
       {
-        "symbol": "beantragen",
-        "reading": "/bəˈantʁaːɡn̩/",
-        "meaning": "Mengajukan permohonan (visa/beasiswa)",
-        "mnemonic": "Cocok dipakai untuk konteks mengajukan resmi dalam percakapan sehari-hari di Jerman.",
-        "speakText": "beantragen"
+        "symbol": "wegen des starken Regens",
+        "reading": "/ˈveːɡn̩ dɛs ˈʃtaʁkn̩ ˈʁeːɡn̩s/",
+        "meaning": "karena hujan yang lebat (maskulin: des + -s)",
+        "mnemonic": "'der Regen' (maskulin) setelah 'wegen' berubah menjadi 'des starken Regens': artikel 'des', kata sifat '-en', nomina mendapat '-s'.",
+        "speakText": "Wegen des starken Regens hatte unser Zug Verspätung."
       },
       {
-        "symbol": "genehmigen",
-        "reading": "/ɡəˈneːmɪɡn̩/",
-        "meaning": "Menyetujui / mengesahkan",
-        "mnemonic": "Cocok dipakai untuk konteks menyetujui resmi dalam percakapan sehari-hari di Jerman.",
-        "speakText": "genehmigen"
+        "symbol": "während der schriftlichen Prüfung",
+        "reading": "/ˈvɛːʁənt deːɐ̯ ˈʃʁɪftlɪçn̩ ˈpʁyːfʊŋ/",
+        "meaning": "selama ujian tertulis berlangsung (feminin: der)",
+        "mnemonic": "Untuk kata benda feminin seperti 'die Prüfung' maupun jamak, artikel berubah menjadi 'der / einer' dan kata sifat mendapat '-en'.",
+        "speakText": "Während der schriftlichen Prüfung gilt Handyverbot."
       },
       {
-        "symbol": "ablehnen",
-        "reading": "/ˈapleːnən/",
-        "meaning": "Menolak (usulan/lamaran)",
-        "mnemonic": "Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
-        "speakText": "ablehnen"
+        "symbol": "innerhalb eines Jahres",
+        "reading": "/ˈɪnɐhalp ˈaɪ̯nəs ˈjaːʁəs/",
+        "meaning": "dalam kurun waktu satu tahun (netral: -es)",
+        "mnemonic": "Kata benda maskulin dan netral satu suku kata seperti 'das Jahr' atau 'der Tag' mendapat akhiran '-es' ('eines Jahres', 'des Tages').",
+        "speakText": "Wir beenden das Projekt innerhalb eines Jahres."
       },
       {
-        "symbol": "vorschlagen",
-        "reading": "/ˈfoːɐ̯ʃlaːɡn̩/",
-        "meaning": "Mengusulkan",
-        "mnemonic": "Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut. Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
-        "speakText": "vorschlagen"
+        "symbol": "Trotz des schlechten Wetters",
+        "reading": "/tʁɔts dɛs ˈʃlɛçtn̩ ˈvɛtɐs/",
+        "meaning": "Meskipun cuacanya buruk (netral: des + -s)",
+        "mnemonic": "'das Wetter' (netral) mengikuti aturan yang sama seperti maskulin: 'des schlechten Wetters'.",
+        "speakText": "Trotz des schlechten Wetters sind wir pünktlich losgefahren."
       },
       {
-        "symbol": "umsetzen",
-        "reading": "/ˈʊmzɛtsn̩/",
-        "meaning": "Mengimplementasikan",
-        "mnemonic": "Cocok dipakai untuk konteks mengeksekusi dalam percakapan sehari-hari di Jerman.",
-        "speakText": "umsetzen"
+        "symbol": "Das Büro der Direktorin",
+        "reading": "/das byˈʁoː deːɐ̯ diˈʁɛktoːʁɪn/",
+        "meaning": "Kantor milik ibu direktur (kepemilikan)",
+        "mnemonic": "Hubungan kepemilikan dua kata benda menggunakan 'der' untuk pemilik feminin ('der Direktorin' — tanpa akhiran '-s').",
+        "speakText": "Das Büro der Direktorin befindet sich im fünften Stock."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B1-006",
-      "title": "Kasus Genitiv & Preposisi wegen, trotz, während, innerhalb",
-      "formula": "Mask/Netral: des (+ -(e)s di nomina) • Feminin/Plural: der",
+      "title": "Nyatakan Sebab, Kepemilikan & Tenggat",
+      "formula": "Mask/Netral: des / eines (+ -(e)s di nomina) • Feminin/Jamak: der / einer",
       "formulaReading": "wegen des Wetters (/ˈveːɡn̩ dɛs ˈvɛtɐs/) • trotz der Verspätung",
-      "explanation": "Menyatakan kepemilikan formal dan menguasai 4 preposisi utama Genitiv yang sangat sering muncul di teks B1–C1.",
+      "explanation": "Menyatakan kepemilikan resmi dan merangkai preposisi utama seperti 'wegen', 'trotz', 'während', dan 'innerhalb' dengan bentuk kata benda yang baku.",
       "examples": [
         {
           "jp": "Wegen des starken Regens fiel der Zug leider aus.",
@@ -5962,54 +5969,61 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Trotz dem schlechten Wetter gehen wir wandern.'; bentuk baku Jerman adalah 'Trotz des schlechten Wetters gehen wir wandern.' — Dalam bahasa Jerman tertulis baku (ujian Goethe/akademik), 'trotz' menuntut kasus Genitiv ('des schlechten Wetters')."
+    "contrastiveTip": "Hindari 'Trotz dem schlechten Wetter gehen wir wandern.'; bentuk baku Jerman adalah 'Trotz des schlechten Wetters gehen wir wandern.' — Dalam tulisan resmi maupun ujian B1, 'trotz' dan 'wegen' menuntut bentuk kepemilikan ('des schlechten Wetters')."
   },
   "de-b1-u6-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe B1: Verba Prefiks Kerja & Kolaborasi",
-    "subtitle": "Kata kerja berawalan (be-, ver-, er-, ab-, ein-) yang sangat produktif di dunia kerja Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kasus Genitiv & Preposisi wegen, trotz, während, innerhalb sebelum latihan.",
+    "headline": "Pahami Instruksi Resmi & Tenggat Kerja",
+    "subtitle": "Lengkapi kosakata kata kerja evaluasi kerja — menghindari kesalahan, memperbaiki mutu, mendukung tim, hingga memeriksa ulang angka.",
     "items": [
+      {
+        "symbol": "überprüfen",
+        "reading": "/yːbɐˈpʁyːfn̩/",
+        "meaning": "Memeriksa / memverifikasi ulang",
+        "mnemonic": "Prefiks 'über-' pada verba ini TAK terpisah ('ich überprüfe die Zahlen', bentuk lampau 'hat überprüft' tanpa 'ge-').",
+        "speakText": "überprüfen"
+      },
       {
         "symbol": "vermeiden",
         "reading": "/fɛɐ̯ˈmaɪ̯dn̩/",
         "meaning": "Menghindari (kesalahan)",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Prefiks 'ver-' tak terpisah; diftong 'ei' dibaca 'ai'. Umum dipakai dalam frasa 'Fehler vermeiden'.",
         "speakText": "vermeiden"
       },
       {
         "symbol": "verbessern",
         "reading": "/fɛɐ̯ˈbɛsɐn/",
         "meaning": "Memperbaiki / meningkatkan",
-        "mnemonic": "Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Prefiks 'ver-' selalu merubah kata sifat menjadi tindakan meningkat ('besser' → 'verbessern').",
         "speakText": "verbessern"
       },
       {
         "symbol": "unterstützen",
         "reading": "/ʊntɐˈʃtʏtsn̩/",
         "meaning": "Mendukung",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Latih vokal 'ü'. Pada konteks bantuan kerja tim, 'unterstützen' dipakai secara tak terpisah ('ich unterstütze Sie').",
         "speakText": "unterstützen"
       },
       {
         "symbol": "berichten",
         "reading": "/bəˈʁɪçtn̩/",
         "meaning": "Melaporkan",
-        "mnemonic": "Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Sering berpasangan dengan 'über + objek' untuk melaporkan perkembangan proyek atau kejadian resmi.",
         "speakText": "berichten"
       },
       {
         "symbol": "zusammenfassen",
         "reading": "/tsuˈzamənˌfasn̩/",
         "meaning": "Merangkum",
-        "mnemonic": "Huruf 'z' diucapkan tajam 'ts'. Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Huruf 'z' diucapkan tajam 'ts'. Prefiks terpisah ('Ich fasse die Ergebnisse zusammen').",
         "speakText": "zusammenfassen"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B1-006",
-      "title": "Kasus Genitiv & Preposisi wegen, trotz, während, innerhalb",
-      "formula": "Mask/Netral: des (+ -(e)s di nomina) • Feminin/Plural: der",
+      "title": "Nyatakan Sebab, Kepemilikan & Tenggat",
+      "formula": "Mask/Netral: des / eines (+ -(e)s di nomina) • Feminin/Jamak: der / einer",
       "formulaReading": "wegen des Wetters (/ˈveːɡn̩ dɛs ˈvɛtɐs/) • trotz der Verspätung",
-      "explanation": "Menyatakan kepemilikan formal dan menguasai 4 preposisi utama Genitiv yang sangat sering muncul di teks B1–C1.",
+      "explanation": "Menyatakan kepemilikan resmi dan merangkai preposisi utama seperti 'wegen', 'trotz', 'während', dan 'innerhalb' dengan bentuk kata benda yang baku.",
       "examples": [
         {
           "jp": "Wegen des starken Regens fiel der Zug leider aus.",
@@ -6023,54 +6037,61 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Trotz dem schlechten Wetter gehen wir wandern.'; bentuk baku Jerman adalah 'Trotz des schlechten Wetters gehen wir wandern.' — Dalam bahasa Jerman tertulis baku (ujian Goethe/akademik), 'trotz' menuntut kasus Genitiv ('des schlechten Wetters')."
+    "contrastiveTip": "Hindari 'Trotz dem schlechten Wetter gehen wir wandern.'; bentuk baku Jerman adalah 'Trotz des schlechten Wetters gehen wir wandern.' — Dalam tulisan resmi maupun ujian B1, 'trotz' dan 'wegen' menuntut bentuk kepemilikan ('des schlechten Wetters')."
   },
   "de-b1-u7-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Partikel Modal & Idiom Harian",
-    "subtitle": "Idiom populer dan frasa berpartikel modal yang sering terdengar di kantor dan kampus Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjungsi Berpasangan (Zweiteilige Konnektoren: sowohl .. als auch, weder .. noch) sebelum latihan.",
+    "headline": "Pahami Idiom Rapat & Diskusi Kantor",
+    "subtitle": "Pelajari ungkapan inti penutur asli Jerman dalam rapat — langsung ke inti masalah, memberi kabar, hingga menyatakan logis.",
     "items": [
       {
         "symbol": "auf den Punkt bringen",
         "reading": "/aʊ̯f deːn pʊŋkt ˈbʁɪŋən/",
         "meaning": "Menyampaikan tepat ke pokok masalah",
-        "mnemonic": "Cocok dipakai untuk konteks langsung inti dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Idiom populer di rapat kerja Jerman untuk memuji ringkasan yang langsung tepat sasaran.",
         "speakText": "auf den Punkt bringen"
-      },
-      {
-        "symbol": "im Großen und Ganzen",
-        "reading": "/ɪm ˈɡʁoːsn̩ ʊnt ˈɡantsn̩/",
-        "meaning": "Secara garis besar",
-        "mnemonic": "Huruf 'ß' selalu dibaca 's' tajam (bukan 'b'). Frasa praktis level B1 — hafalkan sebagai satu kesatuan agar langsung mengalir saat berbicara.",
-        "speakText": "im Großen und Ganzen"
-      },
-      {
-        "symbol": "keine Ahnung haben",
-        "reading": "/ˈkaɪ̯nə ˈaːnʊŋ ˈhaːbn̩/",
-        "meaning": "Sama sekali tidak tahu",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks santai dalam percakapan sehari-hari di Jerman.",
-        "speakText": "keine Ahnung haben"
       },
       {
         "symbol": "Bescheid wissen",
         "reading": "/bəˈʃaɪ̯t ˈvɪsn̩/",
         "meaning": "Sudah mengetahui / paham situasinya",
-        "mnemonic": "Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut. Cocok dipakai untuk konteks sudah paham dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "'Bescheid wissen' = sudah terinformasi, sedangkan 'Bescheid geben/sagen' = memberi tahu kabar.",
         "speakText": "Bescheid wissen"
+      },
+      {
+        "symbol": "Sinn ergeben",
+        "reading": "/zɪn ɛɐ̯ˈɡeːbn̩/",
+        "meaning": "Masuk akal / logis",
+        "mnemonic": "Ungkapan baku untuk menilai ide yang logis ('Dieser Vorschlag ergibt wirklich Sinn').",
+        "speakText": "Sinn ergeben"
+      },
+      {
+        "symbol": "im Großen und Ganzen",
+        "reading": "/ɪm ˈɡʁoːsn̩ ʊnt ˈɡantsn̩/",
+        "meaning": "Secara garis besar",
+        "mnemonic": "Huruf 'ß' dibaca 's' tajam. Sangat berguna untuk merangkum penilaian umum dalam diskusi atau rapat.",
+        "speakText": "im Großen und Ganzen"
       },
       {
         "symbol": "auf dem Laufenden bleiben",
         "reading": "/aʊ̯f deːm ˈlaʊ̯fn̩dn̩ ˈblaɪ̯bn̩/",
         "meaning": "Tetap mengikuti perkembangan terbaru",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks up-to-date dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Berarti selalu 'up-to-date' dengan berita terbaru atau perkembangan proyek tim.",
         "speakText": "auf dem Laufenden bleiben"
+      },
+      {
+        "symbol": "im Blick behalten",
+        "reading": "/ɪm blɪk bəˈhaltn̩/",
+        "meaning": "Terus memantau / mengawasi",
+        "mnemonic": "Sering digunakan bersama anggaran atau jadwal ('die Kosten im Blick behalten').",
+        "speakText": "im Blick behalten"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B1-007",
-      "title": "Konjungsi Berpasangan (Zweiteilige Konnektoren: sowohl ... als auch, weder ... noch)",
-      "formula": "sowohl A als auch B (keduanya) • weder A noch B (tidak keduanya) • zwar A, aber B",
+      "title": "Timbang Pilihan, Koreksi & Perbandingan",
+      "formula": "sowohl A als auch B • weder A noch B • nicht nur A, sondern auch B • je ..., desto ...",
       "formulaReading": "Ich spreche sowohl Englisch als auch Deutsch.",
-      "explanation": "Menghubungkan dua gagasan sejajar, pilihan eksklusif, atau konsesi terstruktur agar argumen terdengar matang.",
+      "explanation": "Menghubungkan dua gagasan sejajar, penyangkalan ganda, pilihan eksklusif, atau koreksi terstruktur agar argumen lebih tajam.",
       "examples": [
         {
           "jp": "Die Stelle erfordert sowohl Teamfähigkeit als auch Eigeninitiative.",
@@ -6084,54 +6105,54 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Ich habe weder Zeit noch kein Geld.'; bentuk baku Jerman adalah 'Ich habe weder Zeit noch Geld.' — 'weder ... noch' sudah bermakna 'tidak ... maupun tidak ...', sehingga tidak boleh digabung dengan 'kein/nicht'."
+    "contrastiveTip": "Hindari 'Ich habe weder Zeit noch kein Geld.'; bentuk baku Jerman adalah 'Ich habe weder Zeit noch Geld.' — 'weder ... noch' sudah menyangkal kedua unsur sehingga dilarang menambahkan 'kein' atau 'nicht'."
   },
   "de-b1-u7-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konjungsi Berpasangan (Zweiteilige Konnektoren:)",
-    "subtitle": "Idiom populer dan frasa berpartikel modal yang sering terdengar di kantor dan kampus Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjungsi Berpasangan (Zweiteilige Konnektoren: sowohl .. als auch, weder .. noch) sebelum latihan.",
+    "headline": "Timbang Pilihan, Koreksi & Perbandingan",
+    "subtitle": "Kuasai konjungsi berpasangan inti — 'sowohl ... als auch', 'weder ... noch', 'nicht nur ... sondern auch', 'entweder ... oder', dan 'je ... desto'.",
     "items": [
       {
-        "symbol": "etwas im Blick behalten",
-        "reading": "/ɪm blɪk bəˈhaltn̩/",
-        "meaning": "Terus memantau sesuatu",
-        "mnemonic": "Frasa praktis level B1 — hafalkan sebagai satu kesatuan agar langsung mengalir saat berbicara.",
-        "speakText": "etwas im Blick behalten"
+        "symbol": "sowohl Zeit als auch Geld",
+        "reading": "/zoˈvoːl tsaɪ̯t als aʊ̯x ɡɛlt/",
+        "meaning": "baik waktu maupun uang (keduanya)",
+        "mnemonic": "Pasangan tetapnya selalu 'sowohl ... als auch' (tanpa tanda koma sebelum 'als auch').",
+        "speakText": "Das Büro bietet sowohl eine Küche als auch einen Garten."
       },
       {
-        "symbol": "eine Rolle spielen",
-        "reading": "/ˈaɪ̯nə ˈʁɔlə ˈʃpiːlən/",
-        "meaning": "Berperan penting",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks berpengaruh dalam percakapan sehari-hari di Jerman.",
-        "speakText": "eine Rolle spielen"
+        "symbol": "weder Zeit noch Lust",
+        "reading": "/ˈveːdɐ tsaɪ̯t nɔx lʊst/",
+        "meaning": "tidak punya waktu maupun keinginan",
+        "mnemonic": "Menyangkal dua hal sekaligus ('weder ... noch ...') tanpa menambahkan kata negatif lain seperti 'nicht' atau 'kein'.",
+        "speakText": "Leider habe ich heute weder Zeit noch Lust."
       },
       {
-        "symbol": "Sinn ergeben",
-        "reading": "/zɪn ɛɐ̯ˈɡeːbn̩/",
-        "meaning": "Masuk akal",
-        "mnemonic": "Cocok dipakai untuk konteks logis dalam percakapan sehari-hari di Jerman.",
-        "speakText": "Sinn ergeben"
+        "symbol": "nicht nur ... sondern auch ...",
+        "reading": "/nɪçt nuːɐ̯ ˈzɔndɐn aʊ̯x/",
+        "meaning": "bukan hanya ..., melainkan juga ...",
+        "mnemonic": "Menekankan tambahan poin yang sering lebih berbobot; wajib memakai tanda koma sebelum 'sondern'.",
+        "speakText": "Der Kurs ist nicht nur sehr lehrreich, sondern auch unterhaltsam."
       },
       {
-        "symbol": "in Ordnung sein",
-        "reading": "/ɪn ˈɔʁdnʊŋ zaɪ̯n/",
-        "meaning": "Baik-baik saja / disetujui",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks oke/beres dalam percakapan sehari-hari di Jerman.",
-        "speakText": "in Ordnung sein"
+        "symbol": "entweder ... oder ...",
+        "reading": "/ˈɛntveːdɐ ˈoːdɐ/",
+        "meaning": "antara ... atau ... (salah satu pilihan)",
+        "mnemonic": "Menyajikan dua pilihan yang saling mengecualikan ('entweder digital hochladen oder per Post schicken').",
+        "speakText": "Wir nehmen entweder den schnellen Zug oder ein Mietauto."
       },
       {
-        "symbol": "Schritt für Schritt",
-        "reading": "/ʃʁɪt fyːɐ̯ ʃʁɪt/",
-        "meaning": "Langkah demi langkah",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Cocok dipakai untuk konteks bertahap dalam percakapan sehari-hari di Jerman.",
-        "speakText": "Schritt für Schritt"
+        "symbol": "Je mehr ..., desto sicherer ...",
+        "reading": "/jeː meːɐ̯ ˈdɛsto ˈzɪçəʁɐ/",
+        "meaning": "Semakin ..., semakin ... (berbanding lurus)",
+        "mnemonic": "Pada bagian 'Je', kata kerja mundur ke akhir klausa; sesudah 'desto + sifat', kata kerja berdiri tepat di sebelah kata sifat ('desto sicherer wirst du').",
+        "speakText": "Je mehr du sprichst, desto sicherer wirst du."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B1-007",
-      "title": "Konjungsi Berpasangan (Zweiteilige Konnektoren: sowohl ... als auch, weder ... noch)",
-      "formula": "sowohl A als auch B (keduanya) • weder A noch B (tidak keduanya) • zwar A, aber B",
+      "title": "Timbang Pilihan, Koreksi & Perbandingan",
+      "formula": "sowohl A als auch B • weder A noch B • nicht nur A, sondern auch B • je ..., desto ...",
       "formulaReading": "Ich spreche sowohl Englisch als auch Deutsch.",
-      "explanation": "Menghubungkan dua gagasan sejajar, pilihan eksklusif, atau konsesi terstruktur agar argumen terdengar matang.",
+      "explanation": "Menghubungkan dua gagasan sejajar, penyangkalan ganda, pilihan eksklusif, atau koreksi terstruktur agar argumen lebih tajam.",
       "examples": [
         {
           "jp": "Die Stelle erfordert sowohl Teamfähigkeit als auch Eigeninitiative.",
@@ -6145,54 +6166,61 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Ich habe weder Zeit noch kein Geld.'; bentuk baku Jerman adalah 'Ich habe weder Zeit noch Geld.' — 'weder ... noch' sudah bermakna 'tidak ... maupun tidak ...', sehingga tidak boleh digabung dengan 'kein/nicht'."
+    "contrastiveTip": "Hindari 'Ich habe weder Zeit noch kein Geld.'; bentuk baku Jerman adalah 'Ich habe weder Zeit noch Geld.' — 'weder ... noch' sudah menyangkal kedua unsur sehingga dilarang menambahkan 'kein' atau 'nicht'."
   },
   "de-b1-u7-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe B1: Partikel Modal & Idiom Harian",
-    "subtitle": "Idiom populer dan frasa berpartikel modal yang sering terdengar di kantor dan kampus Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjungsi Berpasangan (Zweiteilige Konnektoren: sowohl .. als auch, weder .. noch) sebelum latihan.",
+    "headline": "Berdiskusi Pro-Kontra & Buat Kesimpulan",
+    "subtitle": "Latih ungkapan opini dan penyeimbang sudut pandang — 'einerseits ... andererseits', 'zwar ... aber', dan 'meiner Meinung nach'.",
     "items": [
       {
-        "symbol": "unter anderem",
-        "reading": "/ˈʊntɐ ˈandəʁəm/",
-        "meaning": "Antara lain",
-        "mnemonic": "Cocok dipakai untuk konteks singkat: u. a. dalam percakapan sehari-hari di Jerman.",
-        "speakText": "unter anderem"
+        "symbol": "einerseits ... andererseits",
+        "reading": "/ˈaɪ̯nɐzaɪ̯ts ˈandəʁɐzaɪ̯ts/",
+        "meaning": "Di satu sisi ... di sisi lain",
+        "mnemonic": "Tulang punggung diskusi pro-kontra: keduanya memicu kata kerja langsung setelah penandanya ('Einerseits ist ..., andererseits braucht man ...').",
+        "speakText": "Einerseits ist es flexibel, andererseits braucht man Disziplin."
+      },
+      {
+        "symbol": "zwar ..., aber ...",
+        "reading": "/tsvaːɐ̯ ˈaːbɐ/",
+        "meaning": "memang ..., tetapi ...",
+        "mnemonic": "Mengakui satu kekurangan/fakta terlebih dahulu lalu menyeimbangkannya dengan keunggulan di klausa 'aber'.",
+        "speakText": "Die Wohnung liegt zwar außerhalb, aber die Bahn fährt oft."
       },
       {
         "symbol": "im Grunde genommen",
         "reading": "/ɪm ˈɡʁʊndə ɡəˈnɔmən/",
         "meaning": "Pada dasarnya",
-        "mnemonic": "Frasa praktis level B1 — hafalkan sebagai satu kesatuan agar langsung mengalir saat berbicara.",
+        "mnemonic": "Frasa alami saat merangkum inti pandangan pribadi dalam debat santun.",
         "speakText": "im Grunde genommen"
       },
       {
         "symbol": "ehrlich gesagt",
         "reading": "/ˈeːɐ̯lɪç ɡəˈzaːkt/",
         "meaning": "Sejujurnya",
-        "mnemonic": "Cocok dipakai untuk konteks jujur saja dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Penanda pembuka kalimat jujur (memicu inversi V2: 'Ehrlich gesagt finde ich ...').",
         "speakText": "ehrlich gesagt"
       },
       {
         "symbol": "meiner Meinung nach",
         "reading": "/ˈmaɪ̯nɐ ˈmaɪ̯nʊŋ naːx/",
         "meaning": "Menurut pendapat saya",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks opini dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Gunakan 'Meiner Meinung nach' — jangan menerjemahkan langsung menjadi 'in meiner Meinung'.",
         "speakText": "meiner Meinung nach"
       },
       {
-        "symbol": "Daumen drücken",
-        "reading": "/ˈdaʊ̯mən ˈdʁʏkn̩/",
-        "meaning": "Mendoakan semoga berhasil",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Cocok dipakai untuk konteks budaya Jerman dalam percakapan sehari-hari di Jerman.",
-        "speakText": "Daumen drücken"
+        "symbol": "eine Rolle spielen",
+        "reading": "/ˈaɪ̯nə ˈʁɔlə ˈʃpiːlən/",
+        "meaning": "Memegang peranan penting",
+        "mnemonic": "Ungkapan kunci esai B1 saat menjelaskan faktor yang sangat menentukan ('eine große Rolle spielen').",
+        "speakText": "eine Rolle spielen"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B1-007",
-      "title": "Konjungsi Berpasangan (Zweiteilige Konnektoren: sowohl ... als auch, weder ... noch)",
-      "formula": "sowohl A als auch B (keduanya) • weder A noch B (tidak keduanya) • zwar A, aber B",
+      "title": "Timbang Pilihan, Koreksi & Perbandingan",
+      "formula": "sowohl A als auch B • weder A noch B • nicht nur A, sondern auch B • je ..., desto ...",
       "formulaReading": "Ich spreche sowohl Englisch als auch Deutsch.",
-      "explanation": "Menghubungkan dua gagasan sejajar, pilihan eksklusif, atau konsesi terstruktur agar argumen terdengar matang.",
+      "explanation": "Menghubungkan dua gagasan sejajar, penyangkalan ganda, pilihan eksklusif, atau koreksi terstruktur agar argumen lebih tajam.",
       "examples": [
         {
           "jp": "Die Stelle erfordert sowohl Teamfähigkeit als auch Eigeninitiative.",
@@ -6206,54 +6234,61 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Ich habe weder Zeit noch kein Geld.'; bentuk baku Jerman adalah 'Ich habe weder Zeit noch Geld.' — 'weder ... noch' sudah bermakna 'tidak ... maupun tidak ...', sehingga tidak boleh digabung dengan 'kein/nicht'."
+    "contrastiveTip": "Hindari 'Ich habe weder Zeit noch kein Geld.'; bentuk baku Jerman adalah 'Ich habe weder Zeit noch Geld.' — 'weder ... noch' sudah menyangkal kedua unsur sehingga dilarang menambahkan 'kein' atau 'nicht'."
   },
   "de-b1-u8-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Kolokasi Verba + Nomina",
-    "subtitle": "Pasangan kata kerja dan kata benda baku agar bahasa Jermanmu terdengar alami tanpa terjemahan kaku. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjunktiv II untuk Pengandaian (Wenn ich .. hätte/wäre, würde ich ..) sebelum latihan.",
+    "headline": "Kuasai Pasangan Kata Kerja & Benda",
+    "subtitle": "Hafalkan pasangan baku kata kerja dan kata benda Jerman — mengambil keputusan, mengajukan permohonan, bertenggang rasa, dan membuat janji.",
     "items": [
       {
         "symbol": "eine Entscheidung treffen",
         "reading": "/ˈaɪ̯nə ɛntˈʃaɪ̯dʊŋ ˈtʁɛfn̩/",
         "meaning": "Mengambil keputusan",
-        "mnemonic": "Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut. Cocok dipakai untuk konteks memutuskan dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Jangan memakai 'machen' untuk keputusan — pasangan baku Jerman wajib 'eine Entscheidung treffen'.",
         "speakText": "eine Entscheidung treffen"
       },
       {
         "symbol": "einen Antrag stellen",
         "reading": "/ˈaɪ̯nən ˈantʁaːk ˈʃtɛlən/",
         "meaning": "Mengajukan permohonan resmi",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Frasa praktis level B1 — hafalkan sebagai satu kesatuan agar langsung mengalir saat berbicara.",
+        "mnemonic": "Baik permohonan ('Antrag') maupun pertanyaan ('Frage') selalu dipasangkan dengan 'stellen'.",
         "speakText": "einen Antrag stellen"
+      },
+      {
+        "symbol": "Rücksicht nehmen auf",
+        "reading": "/ˈʁʏkzɪçt ˈneːmən aʊ̯f/",
+        "meaning": "Bertenggang rasa / mempertimbangkan",
+        "mnemonic": "Latih vokal 'ü'. Berpasangan tetap dengan 'auf + objek' (mis. 'Rücksicht auf die Nachbarn nehmen').",
+        "speakText": "Rücksicht nehmen auf"
       },
       {
         "symbol": "eine Frage stellen",
         "reading": "/ˈaɪ̯nə ˈfʁaːɡə ˈʃtɛlən/",
         "meaning": "Mengajukan pertanyaan",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks bertanya dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Hindari 'eine Frage fragen' — penutur asli selalu mengatakan 'eine Frage stellen'.",
         "speakText": "eine Frage stellen"
       },
       {
         "symbol": "einen Vorschlag machen",
         "reading": "/ˈaɪ̯nən ˈfoːɐ̯ʃlaːk ˈmaxn̩/",
         "meaning": "Memberikan usulan",
-        "mnemonic": "Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut. Cocok dipakai untuk konteks mengusulkan dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "'einen Vorschlag machen' (memberi usulan) berbeda dengan 'eine Entscheidung treffen' (memutuskan).",
         "speakText": "einen Vorschlag machen"
       },
       {
         "symbol": "einen Termin vereinbaren",
         "reading": "/ˈaɪ̯nən tɛʁˈmiːn fɛɐ̯ˈaɪ̯nbaːʁən/",
-        "meaning": "Membuat janji temu",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Frasa praktis level B1 — hafalkan sebagai satu kesatuan agar langsung mengalir saat berbicara.",
+        "meaning": "Membuat janji temu resmi",
+        "mnemonic": "Untuk konteks profesional atau kantor, 'einen Termin vereinbaren' terdengar lebih formal daripada 'machen'.",
         "speakText": "einen Termin vereinbaren"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B1-008",
-      "title": "Konjunktiv II untuk Pengandaian (Wenn ich ... hätte/wäre, würde ich ...)",
+      "title": "Ungkapkan Harapan & Skenario Pengandaian",
       "formula": "Wenn + [Subjekt] + ... + [hätte / wäre / könnte], + [würde / hätte / wäre] + [Subjekt] + ...",
       "formulaReading": "Wenn ich mehr Zeit hätte, würde ich noch mehr lesen.",
-      "explanation": "Mengungkapkan skenario hipotesis, harapan, dan syarat tidak nyata pada masa kini atau masa depan.",
+      "explanation": "Mengungkapkan skenario pengandaian, harapan, saran santun, serta penyesalan atas hal yang tidak terjadi.",
       "examples": [
         {
           "jp": "Wenn wir ein größeres Budget hätten, könnten wir zwei Entwickler einstellen.",
@@ -6263,119 +6298,119 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         {
           "jp": "An deiner Stelle würde ich das Stipendium sofort beantragen.",
           "reading": "/an ˈdaɪ̯nɐ ˈʃtɛlə ˈvʏʁdə ɪç das ʃtiˈpɛndi̯ʊm zoˈfɔʁt bəˈantʁaːɡn̩/",
-          "id": "Jika aku berada di posisimu, aku akan langsung mengajukan beasiswa itu."
+          "id": "Seandainya saya di posisimu, saya akan langsung mengajukan beasiswa itu."
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Wenn ich reich bin, würde ich eine Stiftung gründen.'; bentuk baku Jerman adalah 'Wenn ich reich wäre, würde ich eine Stiftung gründen.' — Kedua sisi pengandaian tidak nyata harus konsisten memakai Konjunktiv II ('wäre' + 'würde gründen')."
+    "contrastiveTip": "Hindari 'Wenn ich reich bin, würde ich eine Stiftung gründen.'; bentuk baku Jerman adalah 'Wenn ich reich wäre, würde ich eine Stiftung gründen.' — Kedua sisi pengandaian harus konsisten memakai bentuk pengandaian ('wäre' + 'würde gründen')."
   },
   "de-b1-u8-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konjunktiv II untuk Pengandaian (Wenn ich .. h)",
-    "subtitle": "Pasangan kata kerja dan kata benda baku agar bahasa Jermanmu terdengar alami tanpa terjemahan kaku. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjunktiv II untuk Pengandaian (Wenn ich .. hätte/wäre, würde ich ..) sebelum latihan.",
+    "headline": "Ungkapkan Harapan & Skenario Pengandaian",
+    "subtitle": "Kuasai bentuk pengandaian 'wäre', 'hätte', 'könnte', dan 'würde' untuk berandai-andai baik dengan maupun tanpa 'wenn'.",
+    "items": [
+      {
+        "symbol": "Wenn ich mutiger wäre",
+        "reading": "/vɛn ɪç ˈmuːtɪɡɐ ˈvɛːʁə/",
+        "meaning": "Seandainya saya lebih berani (pengandaian sein)",
+        "mnemonic": "Jangan memakai 'würde sein' — kata kerja 'sein' dalam pengandaian langsung berubah menjadi 'wäre / wärst / wären'.",
+        "speakText": "Wenn ich jetzt mutiger wäre, würde ich mich sofort bewerben."
+      },
+      {
+        "symbol": "Wenn wir mehr Budget hätten",
+        "reading": "/vɛn viːɐ̯ meːɐ̯ byˈdʒeː ˈhɛtn̩/",
+        "meaning": "Seandainya kami punya anggaran lebih (pengandaian haben)",
+        "mnemonic": "Perhatikan umlaut 'ä': 'hätte / hätten' adalah bentuk pengandaian (bukan bentuk lampau biasa 'hatte' tanpa umlaut).",
+        "speakText": "Wenn wir ein höheres Budget hätten, könnten wir Entwickler einstellen."
+      },
+      {
+        "symbol": "würde ich nach Potsdam fahren",
+        "reading": "/ˈvʏʁdə ɪç naːx ˈpɔtsdam ˈfaːʁən/",
+        "meaning": "saya akan pergi ke Potsdam (klausa akibat)",
+        "mnemonic": "Jika kalimat dimulai dengan 'Wenn ...', tepat setelah koma wajib taruh kata kerja pengandaian dulu ('würde ich'), bukan 'ich würde'.",
+        "speakText": "Wenn ich nicht arbeiten müsste, würde ich nach Potsdam fahren."
+      },
+      {
+        "symbol": "könnte ich dir helfen",
+        "reading": "/ˈkœntə ɪç diːɐ̯ ˈhɛlfn̩/",
+        "meaning": "saya bisa membantumu (modal pengandaian)",
+        "mnemonic": "Kata kerja modal juga memakai umlaut pada bentuk pengandaian: 'könnte' (bisa), 'müsste' (harus), 'sollte' (sebaiknya).",
+        "speakText": "Wenn ich mehr Zeit hätte, könnte ich dir sehr gern helfen."
+      },
+      {
+        "symbol": "Wäre der Zug nicht spät",
+        "reading": "/ˈvɛːʁə deːɐ̯ tsuːk nɪçt ʃpɛːt/",
+        "meaning": "Seandainya kereta tidak terlambat (tanpa wenn)",
+        "mnemonic": "Bentuk ringkas yang sering muncul di B1: hilangkan 'wenn', lalu taruh 'Wäre' / 'Hätte' langsung di awal kalimat.",
+        "speakText": "Wäre der Zug nicht zu spät, wären wir pünktlich beim Meeting."
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-B1-008",
+      "title": "Ungkapkan Harapan & Skenario Pengandaian",
+      "formula": "Wenn + [Subjekt] + ... + [hätte / wäre / könnte], + [würde / hätte / wäre] + [Subjekt] + ...",
+      "formulaReading": "Wenn ich mehr Zeit hätte, würde ich noch mehr lesen.",
+      "explanation": "Mengungkapkan skenario pengandaian, harapan, saran santun, serta penyesalan atas hal yang tidak terjadi.",
+      "examples": [
+        {
+          "jp": "Wenn wir ein größeres Budget hätten, könnten wir zwei Entwickler einstellen.",
+          "reading": "/vɛn viːɐ̯ aɪ̯n ˈɡʁøːsəʁəs byˈdʒeː ˈhɛtn̩/",
+          "id": "Seandainya kita punya anggaran lebih besar, kita bisa merekrut dua pengembang."
+        },
+        {
+          "jp": "An deiner Stelle würde ich das Stipendium sofort beantragen.",
+          "reading": "/an ˈdaɪ̯nɐ ˈʃtɛlə ˈvʏʁdə ɪç das ʃtiˈpɛndi̯ʊm zoˈfɔʁt bəˈantʁaːɡn̩/",
+          "id": "Seandainya saya di posisimu, saya akan langsung mengajukan beasiswa itu."
+        }
+      ]
+    },
+    "contrastiveTip": "Hindari 'Wenn ich reich bin, würde ich eine Stiftung gründen.'; bentuk baku Jerman adalah 'Wenn ich reich wäre, würde ich eine Stiftung gründen.' — Kedua sisi pengandaian harus konsisten memakai bentuk pengandaian ('wäre' + 'würde gründen')."
+  },
+  "de-b1-u8-menyimak-bicara": {
+    "headline": "Beri Saran Santun & Bahas Penyesalan",
+    "subtitle": "Pelajari frasa kolokasi profesional lain serta pola pengandaian masa lampau dan saran ('Wenn ich an deiner Stelle wäre').",
     "items": [
       {
         "symbol": "Verantwortung übernehmen",
         "reading": "/fɛɐ̯ˈantvɔʁtʊŋ yːbɐˈneːmən/",
         "meaning": "Mengambil tanggung jawab",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Cocok dipakai untuk konteks amanah dalam percakapan sehari-hari di Jerman.",
+        "mnemonic": "Latih vokal 'ü'. Kolokasi penting dalam wawancara untuk menegaskan integritas saat memimpin proyek.",
         "speakText": "Verantwortung übernehmen"
-      },
-      {
-        "symbol": "Rücksicht nehmen auf",
-        "reading": "/ˈʁʏkzɪçt ˈneːmən aʊ̯f/",
-        "meaning": "Mempertimbangkan / bertenggang rasa",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Cocok dipakai untuk konteks peduli dalam percakapan sehari-hari di Jerman.",
-        "speakText": "Rücksicht nehmen auf"
       },
       {
         "symbol": "einen Kompromiss finden",
         "reading": "/ˈaɪ̯nən kɔmpʁoˈmɪs ˈfɪndn̩/",
-        "meaning": "Menemukan jalan tengah",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks sepakat dalam percakapan sehari-hari di Jerman.",
+        "meaning": "Menemukan jalan tengah / kompromi",
+        "mnemonic": "Dipakai ketika dua pendapat berbeda perlu bertemu pada solusi bersama yang diterima semua pihak.",
         "speakText": "einen Kompromiss finden"
-      },
-      {
-        "symbol": "Einfluss haben auf",
-        "reading": "/ˈaɪ̯nflʊs ˈhaːbn̩ aʊ̯f/",
-        "meaning": "Memiliki pengaruh terhadap",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Frasa praktis level B1 — hafalkan sebagai satu kesatuan agar langsung mengalir saat berbicara.",
-        "speakText": "Einfluss haben auf"
-      },
-      {
-        "symbol": "Fortschritte machen",
-        "reading": "/ˈfɔʁtʃʁɪtə ˈmaxn̩/",
-        "meaning": "Membuat kemajuan",
-        "mnemonic": "Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut. Frasa praktis level B1 — hafalkan sebagai satu kesatuan agar langsung mengalir saat berbicara.",
-        "speakText": "Fortschritte machen"
-      }
-    ],
-    "grammarSummary": {
-      "code": "GP-DE-B1-008",
-      "title": "Konjunktiv II untuk Pengandaian (Wenn ich ... hätte/wäre, würde ich ...)",
-      "formula": "Wenn + [Subjekt] + ... + [hätte / wäre / könnte], + [würde / hätte / wäre] + [Subjekt] + ...",
-      "formulaReading": "Wenn ich mehr Zeit hätte, würde ich noch mehr lesen.",
-      "explanation": "Mengungkapkan skenario hipotesis, harapan, dan syarat tidak nyata pada masa kini atau masa depan.",
-      "examples": [
-        {
-          "jp": "Wenn wir ein größeres Budget hätten, könnten wir zwei Entwickler einstellen.",
-          "reading": "/vɛn viːɐ̯ aɪ̯n ˈɡʁøːsəʁəs byˈdʒeː ˈhɛtn̩/",
-          "id": "Seandainya kita punya anggaran lebih besar, kita bisa merekrut dua pengembang."
-        },
-        {
-          "jp": "An deiner Stelle würde ich das Stipendium sofort beantragen.",
-          "reading": "/an ˈdaɪ̯nɐ ˈʃtɛlə ˈvʏʁdə ɪç das ʃtiˈpɛndi̯ʊm zoˈfɔʁt bəˈantʁaːɡn̩/",
-          "id": "Jika aku berada di posisimu, aku akan langsung mengajukan beasiswa itu."
-        }
-      ]
-    },
-    "contrastiveTip": "Hindari 'Wenn ich reich bin, würde ich eine Stiftung gründen.'; bentuk baku Jerman adalah 'Wenn ich reich wäre, würde ich eine Stiftung gründen.' — Kedua sisi pengandaian tidak nyata harus konsisten memakai Konjunktiv II ('wäre' + 'würde gründen')."
-  },
-  "de-b1-u8-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe B1: Kolokasi Verba + Nomina",
-    "subtitle": "Pasangan kata kerja dan kata benda baku agar bahasa Jermanmu terdengar alami tanpa terjemahan kaku. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjunktiv II untuk Pengandaian (Wenn ich .. hätte/wäre, würde ich ..) sebelum latihan.",
-    "items": [
-      {
-        "symbol": "Kontakt aufnehmen",
-        "reading": "/kɔnˈtakt ˈaʊ̯fneːmən/",
-        "meaning": "Menjalin kontak / menghubungi",
-        "mnemonic": "Frasa praktis level B1 — hafalkan sebagai satu kesatuan agar langsung mengalir saat berbicara.",
-        "speakText": "Kontakt aufnehmen"
       },
       {
         "symbol": "eine Lösung finden",
         "reading": "/ˈaɪ̯nə ˈløːzʊŋ ˈfɪndn̩/",
         "meaning": "Menemukan solusi",
-        "mnemonic": "Latih vokal 'ö': bibir bulat 'o', ucapkan 'e'. Frasa praktis level B1 — hafalkan sebagai satu kesatuan agar langsung mengalir saat berbicara.",
+        "mnemonic": "Latih vokal 'ö'. Pasangan verba baku Jerman untuk 'menemukan jalan keluar' tetaplah 'finden'.",
         "speakText": "eine Lösung finden"
       },
       {
-        "symbol": "einen Beitrag leisten",
-        "reading": "/ˈaɪ̯nən ˈbaɪ̯tʁaːk ˈlaɪ̯stn̩/",
-        "meaning": "Memberikan kontribusi",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Frasa praktis level B1 — hafalkan sebagai satu kesatuan agar langsung mengalir saat berbicara.",
-        "speakText": "einen Beitrag leisten"
-      },
-      {
-        "symbol": "Wert legen auf",
-        "reading": "/veːɐ̯t ˈleːɡn̩ aʊ̯f/",
-        "meaning": "Menaruh perhatian besar pada",
-        "mnemonic": "Huruf 'w' diucapkan seperti 'v' halus. Cocok dipakai untuk konteks mengutamakan dalam percakapan sehari-hari di Jerman.",
-        "speakText": "Wert legen auf"
+        "symbol": "an deiner Stelle wäre",
+        "reading": "/an ˈdaɪ̯nɐ ˈʃtɛlə ˈvɛːʁə/",
+        "meaning": "seandainya saya berada di posisimu",
+        "mnemonic": "Ungkapan terbaik memberi saran dengan santun saat berdiskusi ('Wenn ich an deiner Stelle wäre, würde ich ...').",
+        "speakText": "Wenn ich an deiner Stelle wäre, würde ich das machen."
       },
       {
         "symbol": "zur Verfügung stehen",
         "reading": "/tsuːɐ̯ fɛɐ̯ˈfyːɡʊŋ ˈʃteːən/",
-        "meaning": "Tersedia / siap digunakan",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Frasa praktis level B1 — hafalkan sebagai satu kesatuan agar langsung mengalir saat berbicara.",
+        "meaning": "Tersedia / siap sedia membantu",
+        "mnemonic": "Kalimat penutup surat dan rapat yang sangat sopan ('Ich stehe Ihnen gern für Fragen zur Verfügung').",
         "speakText": "zur Verfügung stehen"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B1-008",
-      "title": "Konjunktiv II untuk Pengandaian (Wenn ich ... hätte/wäre, würde ich ...)",
+      "title": "Ungkapkan Harapan & Skenario Pengandaian",
       "formula": "Wenn + [Subjekt] + ... + [hätte / wäre / könnte], + [würde / hätte / wäre] + [Subjekt] + ...",
       "formulaReading": "Wenn ich mehr Zeit hätte, würde ich noch mehr lesen.",
-      "explanation": "Mengungkapkan skenario hipotesis, harapan, dan syarat tidak nyata pada masa kini atau masa depan.",
+      "explanation": "Mengungkapkan skenario pengandaian, harapan, saran santun, serta penyesalan atas hal yang tidak terjadi.",
       "examples": [
         {
           "jp": "Wenn wir ein größeres Budget hätten, könnten wir zwei Entwickler einstellen.",
@@ -6385,119 +6420,65 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         {
           "jp": "An deiner Stelle würde ich das Stipendium sofort beantragen.",
           "reading": "/an ˈdaɪ̯nɐ ˈʃtɛlə ˈvʏʁdə ɪç das ʃtiˈpɛndi̯ʊm zoˈfɔʁt bəˈantʁaːɡn̩/",
-          "id": "Jika aku berada di posisimu, aku akan langsung mengajukan beasiswa itu."
+          "id": "Seandainya saya di posisimu, saya akan langsung mengajukan beasiswa itu."
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Wenn ich reich bin, würde ich eine Stiftung gründen.'; bentuk baku Jerman adalah 'Wenn ich reich wäre, würde ich eine Stiftung gründen.' — Kedua sisi pengandaian tidak nyata harus konsisten memakai Konjunktiv II ('wäre' + 'würde gründen')."
+    "contrastiveTip": "Hindari 'Wenn ich reich bin, würde ich eine Stiftung gründen.'; bentuk baku Jerman adalah 'Wenn ich reich wäre, würde ich eine Stiftung gründen.' — Kedua sisi pengandaian harus konsisten memakai bentuk pengandaian ('wäre' + 'würde gründen')."
   },
   "de-b1-u9-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Percakapan & Radio Goethe Hören",
-    "subtitle": "Kosakata khas dialog, wawancara radio, dan pengumuman pada ujian Goethe-Zertifikat B1. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Futur I (werden + Infinitiv): Prediksi, Janji & Niat Tegas sebelum latihan.",
+    "headline": "Ikuti Wawancara & Berita Radio Jerman",
+    "subtitle": "Pelajari istilah tokoh dan format siaran radio ujian menyimak B1 — pembawa acara, narasumber pakar, acara siaran, hingga jajak pendapat.",
     "items": [
       {
         "symbol": "der Moderator",
         "reading": "/deːɐ̯ modeˈʁaːtoːɐ̯/",
-        "meaning": "Pembawa acara / moderator",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "meaning": "Pembawa acara / pemandu siaran",
+        "mnemonic": "Artikel maskulin 'der' — membuka acara radio maupun memandu diskusi dengan tamu dan pendengar.",
         "speakText": "der Moderator"
       },
       {
-        "symbol": "der Zuhörer",
-        "reading": "/deːɐ̯ ˈtsuːhøːʁɐ/",
-        "meaning": "Pendengar (radio/acara)",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Latih vokal 'ö': bibir bulat 'o', ucapkan 'e'.",
-        "speakText": "der Zuhörer"
-      },
-      {
-        "symbol": "der Gast",
-        "reading": "/deːɐ̯ ɡast/",
-        "meaning": "Tamu / narasumber",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
-        "speakText": "der Gast"
+        "symbol": "der Experte",
+        "reading": "/deːɐ̯ ɛksˈpɛʁtə/",
+        "meaning": "Pakar / narasumber ahli",
+        "mnemonic": "Perhatian khusus: 'der Experte' mendapat akhiran '-n' saat bukan subjek ('mit einem bekannten Experten').",
+        "speakText": "der Experte"
       },
       {
         "symbol": "die Sendung",
         "reading": "/diː ˈzɛndʊŋ/",
         "meaning": "Acara siaran radio/TV",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "Artikel feminin 'die' — berarti tayangan program ('In unserer heutigen Sendung ...'), bukan paket pos.",
         "speakText": "die Sendung"
+      },
+      {
+        "symbol": "der Zuhörer",
+        "reading": "/deːɐ̯ ˈtsuːhøːʁɐ/",
+        "meaning": "Pendengar (radio/acara)",
+        "mnemonic": "Latih vokal 'ö'. Sapaan pembukaan klasik di radio: 'Liebe Zuhörerinnen und Zuhörer!'",
+        "speakText": "der Zuhörer"
       },
       {
         "symbol": "das Interview",
         "reading": "/das ˈɪntɐvjuː/",
         "meaning": "Wawancara",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "Artikel netral 'das' — sering berpasangan dengan 'ein Interview über + topik' atau 'im Interview sagen'.",
         "speakText": "das Interview"
-      }
-    ],
-    "grammarSummary": {
-      "code": "GP-DE-B1-009",
-      "title": "Futur I (werden + Infinitiv): Prediksi, Janji & Niat Tegas",
-      "formula": "[Subjekt] + werden (Posisi 2) + ... + [Infinitiv di Akhir]",
-      "formulaReading": "Wir werden die Lösung rechtzeitig liefern (/ˈveːɐ̯dn̩ ... ˈliːfɐn/)",
-      "explanation": "Menyatakan perkiraan masa depan, janji resmi, rencana jangka panjang, atau dugaan kuat tentang masa kini.",
-      "examples": [
-        {
-          "jp": "In fünf Jahren wird künstliche Intelligenz viele Arbeitsabläufe verändern.",
-          "reading": "/ɪn fʏnf ˈjaːʁən vɪʁt ˈkʏnstlɪçə ɪntɛliˈɡɛnts/",
-          "id": "Dalam lima tahun, kecerdasan buatan akan mengubah banyak alur kerja."
-        },
-        {
-          "jp": "Ich werde mich morgen sofort darum kümmern.",
-          "reading": "/ɪç ˈveːɐ̯də mɪç ˈmɔʁɡn̩ zoˈfɔʁt daˈʁʊm ˈkʏmɐn/",
-          "id": "Besok saya akan langsung mengurus hal itu."
-        }
-      ]
-    },
-    "contrastiveTip": "Hindari 'Ich werde morgen nach Hamburg gefahren.'; bentuk baku Jerman adalah 'Ich werde morgen nach Hamburg fahren.' — Futur I wajib memakai kata kerja bentuk dasar (Infinitiv: 'fahren'), bukan Partizip II ('gefahren')."
-  },
-  "de-b1-u9-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Futur I (werden + Infinitiv): Prediksi, Janji &",
-    "subtitle": "Kosakata khas dialog, wawancara radio, dan pengumuman pada ujian Goethe-Zertifikat B1. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Futur I (werden + Infinitiv): Prediksi, Janji & Niat Tegas sebelum latihan.",
-    "items": [
-      {
-        "symbol": "der Experte",
-        "reading": "/deːɐ̯ ɛksˈpɛʁtə/",
-        "meaning": "Pakar / ahli",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
-        "speakText": "der Experte"
       },
       {
         "symbol": "die Umfrage",
         "reading": "/diː ˈʊmfʁaːɡə/",
         "meaning": "Survei / jajak pendapat",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "Artikel feminin 'die' — sering hadir bersama kata kerja 'veröffentlichen' (menerbitkan hasil survei).",
         "speakText": "die Umfrage"
-      },
-      {
-        "symbol": "der Ratschlag",
-        "reading": "/deːɐ̯ ˈʁaːtʃlaːk/",
-        "meaning": "Nasihat / saran",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut.",
-        "speakText": "der Ratschlag"
-      },
-      {
-        "symbol": "die Bedingung",
-        "reading": "/diː bəˈdɪŋʊŋ/",
-        "meaning": "Persyaratan / kondisi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Bedingung"
-      },
-      {
-        "symbol": "die Ausnahme",
-        "reading": "/diː ˈaʊ̯snaːmə/",
-        "meaning": "Pengecualian",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Ausnahme"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B1-009",
-      "title": "Futur I (werden + Infinitiv): Prediksi, Janji & Niat Tegas",
-      "formula": "[Subjekt] + werden (Posisi 2) + ... + [Infinitiv di Akhir]",
+      "title": "Buat Prediksi, Janji & Dugaan Logis",
+      "formula": "[Subjekt] + werden terkonjugasi (Posisi 2) + ... + [Infinitiv di Akhir]",
       "formulaReading": "Wir werden die Lösung rechtzeitig liefern (/ˈveːɐ̯dn̩ ... ˈliːfɐn/)",
-      "explanation": "Menyatakan perkiraan masa depan, janji resmi, rencana jangka panjang, atau dugaan kuat tentang masa kini.",
+      "explanation": "Menyatakan perkiraan masa depan, janji resmi, rencana jangka panjang, serta dugaan kuat mengenai situasi saat ini.",
       "examples": [
         {
           "jp": "In fünf Jahren wird künstliche Intelligenz viele Arbeitsabläufe verändern.",
@@ -6511,54 +6492,122 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Ich werde morgen nach Hamburg gefahren.'; bentuk baku Jerman adalah 'Ich werde morgen nach Hamburg fahren.' — Futur I wajib memakai kata kerja bentuk dasar (Infinitiv: 'fahren'), bukan Partizip II ('gefahren')."
+    "contrastiveTip": "Hindari 'Ich werde morgen nach Hamburg gefahren.'; bentuk baku Jerman adalah 'Ich werde morgen nach Hamburg fahren.' — Untuk menyatakan rencana masa depan, selalu gunakan bentuk dasar ('fahren') di akhir kalimat, bukan 'gefahren'."
+  },
+  "de-b1-u9-pola-kalimat": {
+    "headline": "Buat Prediksi, Janji & Dugaan Logis",
+    "subtitle": "Kuasai konjugasi 'werden' (werde, wirst, wird, werden, werdet) bersama kata kerja bentuk dasar di akhir kalimat untuk janji, ramalan, dan dugaan.",
+    "items": [
+      {
+        "symbol": "Ich werde die Analyse senden",
+        "reading": "/ɪç ˈveːɐ̯də diː anaˈlyːzə ˈzɛndn̩/",
+        "meaning": "Saya akan mengirimkan analisisnya (janji tegas)",
+        "mnemonic": "Untuk subjek 'ich', gunakan 'werde' di posisi 2 dan tutup kalimat dengan kata kerja dasar ('senden').",
+        "speakText": "Ich werde Ihnen die Analyse bis morgen senden."
+      },
+      {
+        "symbol": "Es wird morgen regnen",
+        "reading": "/ɛs vɪʁt ˈmɔʁɡn̩ ˈʁeːɡnən/",
+        "meaning": "Besok akan turun hujan (ramalan tunggal)",
+        "mnemonic": "Untuk subjek 'er/sie/es', 'werden' berubah vokal menjadi 'wird' (tanpa akhiran '-et').",
+        "speakText": "Laut Wetterbericht wird es morgen den ganzen Tag regnen."
+      },
+      {
+        "symbol": "Er wird jetzt wohl sitzen",
+        "reading": "/eːɐ̯ vɪʁt jɛtst voːl ˈzɪtsn̩/",
+        "meaning": "Dia pasti sekarang sedang duduk (dugaan kuat)",
+        "mnemonic": "Ditambah kata 'wohl' atau 'sicher', bentuk masa depan ini dipakai menduga apa yang sedang terjadi sekarang; ujungnya tetap bentuk dasar ('sitzen').",
+        "speakText": "Er wird jetzt wohl noch in der Vorlesung sitzen."
+      },
+      {
+        "symbol": "du wirst Fortschritte machen",
+        "reading": "/duː vɪʁst ˈfɔʁtʃʁɪtə ˈmaxn̩/",
+        "meaning": "kamu akan membuat kemajuan (bentuk 'du')",
+        "mnemonic": "Perhatian khusus: untuk subjek 'du', bentuk tak beraturannya adalah 'wirst' (tanpa huruf 'd'), sedangkan untuk 'ihr' adalah 'werdet'.",
+        "speakText": "Wenn du täglich übst, wirst du riesige Fortschritte machen."
+      },
+      {
+        "symbol": "In Zukunft werden wir lernen",
+        "reading": "/ɪn ˈtsuːkʊnft ˈveːɐ̯dn̩ viːɐ̯ ˈlɛʁnən/",
+        "meaning": "Di masa depan kami akan belajar (jamak)",
+        "mnemonic": "Untuk 'wir' dan 'sie/Sie', gunakan 'werden'; jika keterangan waktu ditaruh di awal kalimat, 'werden' mendahului subjek.",
+        "speakText": "Nächstes Jahr werde ich hoffentlich in München studieren."
+      }
+    ],
+    "grammarSummary": {
+      "code": "GP-DE-B1-009",
+      "title": "Buat Prediksi, Janji & Dugaan Logis",
+      "formula": "[Subjekt] + werden terkonjugasi (Posisi 2) + ... + [Infinitiv di Akhir]",
+      "formulaReading": "Wir werden die Lösung rechtzeitig liefern (/ˈveːɐ̯dn̩ ... ˈliːfɐn/)",
+      "explanation": "Menyatakan perkiraan masa depan, janji resmi, rencana jangka panjang, serta dugaan kuat mengenai situasi saat ini.",
+      "examples": [
+        {
+          "jp": "In fünf Jahren wird künstliche Intelligenz viele Arbeitsabläufe verändern.",
+          "reading": "/ɪn fʏnf ˈjaːʁən vɪʁt ˈkʏnstlɪçə ɪntɛliˈɡɛnts/",
+          "id": "Dalam lima tahun, kecerdasan buatan akan mengubah banyak alur kerja."
+        },
+        {
+          "jp": "Ich werde mich morgen sofort darum kümmern.",
+          "reading": "/ɪç ˈveːɐ̯də mɪç ˈmɔʁɡn̩ zoˈfɔʁt daˈʁʊm ˈkʏmɐn/",
+          "id": "Besok saya akan langsung mengurus hal itu."
+        }
+      ]
+    },
+    "contrastiveTip": "Hindari 'Ich werde morgen nach Hamburg gefahren.'; bentuk baku Jerman adalah 'Ich werde morgen nach Hamburg fahren.' — Untuk menyatakan rencana masa depan, selalu gunakan bentuk dasar ('fahren') di akhir kalimat, bukan 'gefahren'."
   },
   "de-b1-u9-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe B1: Percakapan & Radio Goethe Hören",
-    "subtitle": "Kosakata khas dialog, wawancara radio, dan pengumuman pada ujian Goethe-Zertifikat B1. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Futur I (werden + Infinitiv): Prediksi, Janji & Niat Tegas sebelum latihan.",
+    "headline": "Tangkap Maksud Siaran & Beri Komitmen",
+    "subtitle": "Pelajari kosakata berita radio dan wawancara — nasihat, penyebab, akibat, serta verba penekanan opini.",
     "items": [
+      {
+        "symbol": "der Ratschlag",
+        "reading": "/deːɐ̯ ˈʁaːtʃlaːk/",
+        "meaning": "Nasihat / saran",
+        "mnemonic": "Ungkapan kunci: 'einen Ratschlag geben' atau 'auf Ratschlag + ...' (atas saran seseorang).",
+        "speakText": "der Ratschlag"
+      },
       {
         "symbol": "der Hinweis",
         "reading": "/deːɐ̯ ˈhɪnvaɪ̯s/",
         "meaning": "Petunjuk / catatan penting",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Ingat diftong 'ei' selalu dibaca 'ai'.",
+        "mnemonic": "Diftong 'ei' dibaca 'ai'. Sering muncul di pengumuman resmi radio atau soal ujian tertulis.",
         "speakText": "der Hinweis"
       },
       {
         "symbol": "die Ursache",
         "reading": "/diː ˈuːɐ̯zaxə/",
-        "meaning": "Penyebab",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "meaning": "Penyebab / akar masalah",
+        "mnemonic": "Artikel feminin 'die' — digunakan saat membahas penyebab fenomena sosial atau masalah dalam wawancara.",
         "speakText": "die Ursache"
       },
       {
         "symbol": "die Folge",
         "reading": "/diː ˈfɔlɡə/",
         "meaning": "Akibat / konsekuensi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "Pasangan alami 'die Ursache und die Folge' (sebab dan akibat dalam analisis siaran berita).",
         "speakText": "die Folge"
       },
       {
         "symbol": "erwähnen",
         "reading": "/ɛɐ̯ˈvɛːnən/",
-        "meaning": "Menyebutkan",
-        "mnemonic": "Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'. Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "meaning": "Menyebutkan / menyinggung",
+        "mnemonic": "Huruf 'ä' dibaca 'e' terbuka. Penting saat menyimak apa yang sempat disinggung narasumber.",
         "speakText": "erwähnen"
       },
       {
         "symbol": "betonen",
         "reading": "/bəˈtoːnən/",
         "meaning": "Menekankan",
-        "mnemonic": "Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Prefiks 'be-' tak terpisah ('Er betont diesen Punkt'). Dipakai saat narasumber menyoroti poin penting.",
         "speakText": "betonen"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B1-009",
-      "title": "Futur I (werden + Infinitiv): Prediksi, Janji & Niat Tegas",
-      "formula": "[Subjekt] + werden (Posisi 2) + ... + [Infinitiv di Akhir]",
+      "title": "Buat Prediksi, Janji & Dugaan Logis",
+      "formula": "[Subjekt] + werden terkonjugasi (Posisi 2) + ... + [Infinitiv di Akhir]",
       "formulaReading": "Wir werden die Lösung rechtzeitig liefern (/ˈveːɐ̯dn̩ ... ˈliːfɐn/)",
-      "explanation": "Menyatakan perkiraan masa depan, janji resmi, rencana jangka panjang, atau dugaan kuat tentang masa kini.",
+      "explanation": "Menyatakan perkiraan masa depan, janji resmi, rencana jangka panjang, serta dugaan kuat mengenai situasi saat ini.",
       "examples": [
         {
           "jp": "In fünf Jahren wird künstliche Intelligenz viele Arbeitsabläufe verändern.",
@@ -6572,54 +6621,61 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Ich werde morgen nach Hamburg gefahren.'; bentuk baku Jerman adalah 'Ich werde morgen nach Hamburg fahren.' — Futur I wajib memakai kata kerja bentuk dasar (Infinitiv: 'fahren'), bukan Partizip II ('gefahren')."
+    "contrastiveTip": "Hindari 'Ich werde morgen nach Hamburg gefahren.'; bentuk baku Jerman adalah 'Ich werde morgen nach Hamburg fahren.' — Untuk menyatakan rencana masa depan, selalu gunakan bentuk dasar ('fahren') di akhir kalimat, bukan 'gefahren'."
   },
   "de-b1-u10-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Kosakata Inti Esai & Opini Goethe",
-    "subtitle": "Kata kunci argumen, struktur opini, dan kohesi teks untuk ujian menulis Goethe B1. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Partikel Modal Harian (doch, mal, ja, halt, eben) sebelum latihan.",
+    "headline": "Susun Sudut Pandang & Alasan Esai",
+    "subtitle": "Pelajari kata kunci penulisan opini B1 — sudut pandang, alasan logis, keterkaitan konteks, argumen utama, dan arti penting.",
     "items": [
-      {
-        "symbol": "das Argument",
-        "reading": "/das aʁɡuˈmɛnt/",
-        "meaning": "Argumen",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Cocok dipakai untuk konteks alasan logis dalam percakapan sehari-hari di Jerman.",
-        "speakText": "das Argument"
-      },
       {
         "symbol": "der Standpunkt",
         "reading": "/deːɐ̯ ˈʃtantpʊŋkt/",
         "meaning": "Sudut pandang / pendirian",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kosakata inti level B1 yang sangat sering terdengar dalam keseharian di negara berbahasa Jerman.",
+        "mnemonic": "Artikel maskulin 'der' — berpasangan dengan 'einen Standpunkt vertreten' (membela atau menyampaikan sudut pandang dalam debat).",
         "speakText": "der Standpunkt"
       },
       {
         "symbol": "die Begründung",
         "reading": "/diː bəˈɡʁʏndʊŋ/",
-        "meaning": "Alasan / justifikasi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'.",
+        "meaning": "Alasan / justifikasi logis",
+        "mnemonic": "Artikel feminin 'die' — latih vokal 'ü'. Dalam menulis esai opini, setiap pendapat wajib disertai 'Begründung'.",
         "speakText": "die Begründung"
       },
       {
-        "symbol": "das Thema",
-        "reading": "/das ˈteːma/",
-        "meaning": "Topik / tema",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Cocok dipakai untuk konteks topik bahasan dalam percakapan sehari-hari di Jerman.",
-        "speakText": "das Thema"
+        "symbol": "der Zusammenhang",
+        "reading": "/deːɐ̯ tsuˈzamənhaŋ/",
+        "meaning": "Keterkaitan / konteks",
+        "mnemonic": "Artikel maskulin 'der' — sering hadir dalam ungkapan 'im sozialen Zusammenhang' (dalam konteks sosial).",
+        "speakText": "der Zusammenhang"
+      },
+      {
+        "symbol": "das Argument",
+        "reading": "/das aʁɡuˈmɛnt/",
+        "meaning": "Argumen",
+        "mnemonic": "Artikel netral 'das' — bentuk 'das Hauptargument' menandai alasan terkuat yang mendukung pendapat Anda.",
+        "speakText": "das Argument"
       },
       {
         "symbol": "die Bedeutung",
         "reading": "/diː bəˈdɔɪ̯tʊŋ/",
         "meaning": "Arti penting / makna",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Gabungan 'eu/äu' dibaca 'oi'.",
+        "mnemonic": "Artikel feminin 'die' — frasa bernilai tinggi dalam diskusi: 'an Bedeutung gewinnen' (semakin bertambah penting).",
         "speakText": "die Bedeutung"
+      },
+      {
+        "symbol": "das Thema",
+        "reading": "/das ˈteːma/",
+        "meaning": "Topik / tema bahasan",
+        "mnemonic": "Artikel netral 'das' — jamaknya adalah 'die Themen'. Dipakai di kalimat pembuka maupun simpulan esai.",
+        "speakText": "das Thema"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B1-010",
-      "title": "Partikel Modal Harian (doch, mal, ja, halt, eben)",
-      "formula": "[Subjekt] + [Verb] + [Partikel Modal di Mittelfeld] + ...",
+      "title": "Perhalus Ajakan, Tanya & Penegasan",
+      "formula": "[Subjekt] + [Verb] + [doch / mal / ja / halt / eben / denn] + ...",
       "formulaReading": "Komm doch mal vorbei! (/kɔm dɔx maːl foːɐ̯ˈbaɪ̯/)",
-      "explanation": "Menambahkan nuansa keramahan, penekanan, keheranan, atau empati khas percakapan penutur asli Jerman.",
+      "explanation": "Menambahkan nuansa keramahan, penekanan hangat, keheranan, atau sikap pasrah realistis agar percakapan Jerman terdengar sangat alami.",
       "examples": [
         {
           "jp": "Schauen Sie sich das doch mal in Ruhe an!",
@@ -6633,54 +6689,54 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Gib mir das Buch! (terlalu keras)'; bentuk baku Jerman adalah 'Gib mir doch bitte mal das Buch!' — Penambahan 'doch bitte mal' mengubah perintah kaku menjadi permintaan santai yang hangat."
+    "contrastiveTip": "Hindari 'Gib mir das Buch!'; tambahkan 'doch' dan 'mal' menjadi 'Gib mir doch bitte mal das Buch!' agar permintaan tidak terdengar seperti perintah keras."
   },
   "de-b1-u10-pola-kalimat": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Partikel Modal Harian (doch, mal, ja, halt, ebe)",
-    "subtitle": "Kata kunci argumen, struktur opini, dan kohesi teks untuk ujian menulis Goethe B1. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Partikel Modal Harian (doch, mal, ja, halt, eben) sebelum latihan.",
+    "headline": "Perhalus Ajakan, Tanya & Penegasan",
+    "subtitle": "Bedakan nuansa khas penutur asli Jerman saat memakai 'mal', 'ja', 'doch', 'halt', dan 'denn' di tengah kalimat.",
     "items": [
       {
-        "symbol": "der Zusammenhang",
-        "reading": "/deːɐ̯ tsuˈzamənhaŋ/",
-        "meaning": "Keterkaitan / konteks",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Huruf 'z' diucapkan tajam 'ts'.",
-        "speakText": "der Zusammenhang"
+        "symbol": "Schau mal kurz darauf",
+        "reading": "/ʃaʊ̯ maːl kʊʁts daˈʁaʊ̯f/",
+        "meaning": "Coba lihat sebentar saja ya (memperhalus permintaan)",
+        "mnemonic": "'mal' (ringkasan dari 'einmal') membuat permintaan atau suruhan terdengar ringan, santai, dan akrab.",
+        "speakText": "Schau mal bitte kurz auf meinen Text!"
       },
       {
-        "symbol": "einerseits ... andererseits",
-        "reading": "/ˈaɪ̯nɐzaɪ̯ts ˈandəʁɐzaɪ̯ts/",
-        "meaning": "Di satu sisi ... di sisi lain",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Cocok dipakai untuk konteks seimbang dalam percakapan sehari-hari di Jerman.",
-        "speakText": "einerseits ... andererseits"
+        "symbol": "Du sprichst ja fließend",
+        "reading": "/duː ʃpʁɪçst jaː ˈfliːsn̩t/",
+        "meaning": "Wah kamu ternyata bicara lancar ya (keterkejutan / fakta bersama)",
+        "mnemonic": "Di tengah kalimat pernyataan, 'ja' menandai fakta yang sudah sama-sama diketahui atau kejutan positif.",
+        "speakText": "Wie schön! Du sprichst ja schon richtig fließend Deutsch!"
       },
       {
-        "symbol": "obwohl",
-        "reading": "/ɔpˈvoːl/",
-        "meaning": "Meskipun",
-        "mnemonic": "Cocok dipakai untuk konteks konsesi dalam percakapan sehari-hari di Jerman.",
-        "speakText": "obwohl"
+        "symbol": "Frag doch einfach nach",
+        "reading": "/fʁaːk dɔx ˈaɪ̯nfax naːx/",
+        "meaning": "Tanyakan saja langsung kok (dorongan hangat)",
+        "mnemonic": "'doch' pada kalimat ajakan atau perintah mengubah kesan mendesak menjadi dorongan yang hangat dan mengundang.",
+        "speakText": "Setzen Sie sich doch erst einmal und trinken Sie etwas!"
       },
       {
-        "symbol": "während",
-        "reading": "/ˈvɛːʁənt/",
-        "meaning": "Sementara / selama",
-        "mnemonic": "Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'. Cocok dipakai untuk konteks kontras / waktu dalam percakapan sehari-hari di Jerman.",
-        "speakText": "während"
+        "symbol": "Das ist halt leider normal",
+        "reading": "/das ɪst halt ˈlaɪ̯dɐ nɔʁˈmaːl/",
+        "meaning": "Itu memang sudah biasa terjadi (pasrah realistis)",
+        "mnemonic": "'halt' atau 'eben' menunjukkan penerimaan tenang terhadap kenyataan yang tidak bisa diubah.",
+        "speakText": "Tja, das ist im Berufsverkehr halt leider normal."
       },
       {
-        "symbol": "damit",
-        "reading": "/daˈmɪt/",
-        "meaning": "Agar / supaya",
-        "mnemonic": "Cocok dipakai untuk konteks tujuan beda subjek dalam percakapan sehari-hari di Jerman.",
-        "speakText": "damit"
+        "symbol": "Was machst du denn hier?",
+        "reading": "/vas maxst duː dɛn hiːɐ̯/",
+        "meaning": "Lho, kamu sedang apa di sini? (tanya penuh minat)",
+        "mnemonic": "'denn' dipakai khusus dalam kalimat tanya untuk menunjukkan rasa ingin tahu atau keterkejutan yang ramah.",
+        "speakText": "Was machst du denn schon hier am Samstagmorgen?"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B1-010",
-      "title": "Partikel Modal Harian (doch, mal, ja, halt, eben)",
-      "formula": "[Subjekt] + [Verb] + [Partikel Modal di Mittelfeld] + ...",
+      "title": "Perhalus Ajakan, Tanya & Penegasan",
+      "formula": "[Subjekt] + [Verb] + [doch / mal / ja / halt / eben / denn] + ...",
       "formulaReading": "Komm doch mal vorbei! (/kɔm dɔx maːl foːɐ̯ˈbaɪ̯/)",
-      "explanation": "Menambahkan nuansa keramahan, penekanan, keheranan, atau empati khas percakapan penutur asli Jerman.",
+      "explanation": "Menambahkan nuansa keramahan, penekanan hangat, keheranan, atau sikap pasrah realistis agar percakapan Jerman terdengar sangat alami.",
       "examples": [
         {
           "jp": "Schauen Sie sich das doch mal in Ruhe an!",
@@ -6694,54 +6750,61 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Gib mir das Buch! (terlalu keras)'; bentuk baku Jerman adalah 'Gib mir doch bitte mal das Buch!' — Penambahan 'doch bitte mal' mengubah perintah kaku menjadi permintaan santai yang hangat."
+    "contrastiveTip": "Hindari 'Gib mir das Buch!'; tambahkan 'doch' dan 'mal' menjadi 'Gib mir doch bitte mal das Buch!' agar permintaan tidak terdengar seperti perintah keras."
   },
   "de-b1-u10-menyimak-bicara": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe B1: Kosakata Inti Esai & Opini Goethe",
-    "subtitle": "Kata kunci argumen, struktur opini, dan kohesi teks untuk ujian menulis Goethe B1. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Partikel Modal Harian (doch, mal, ja, halt, eben) sebelum latihan.",
+    "headline": "Bantah Halus & Simpulkan Topik Diskusi",
+    "subtitle": "Kuasai jawaban bantahan positif 'Doch!', izin santai 'ruhig', peringatan tegas 'bloß', serta verba menyetujui dan menyanggah.",
     "items": [
       {
-        "symbol": "stattdessen",
-        "reading": "/ʃtatˈdɛsn̩/",
-        "meaning": "Sebagai gantinya",
-        "mnemonic": "Cocok dipakai untuk konteks alternatif dalam percakapan sehari-hari di Jerman.",
-        "speakText": "stattdessen"
+        "symbol": "Doch, natürlich!",
+        "reading": "/dɔx naˈtyːɐ̯lɪç/",
+        "meaning": "Tentu saja iya! (membantah pertanyaan negatif)",
+        "mnemonic": "Aturan emas: jika pertanyaan mengandung kata sangkal ('nicht', 'kein', 'noch nie'), jawaban 'ya / justru iya' wajib memakai 'Doch!', bukan 'Ja!'.",
+        "speakText": "Kommst du nicht mit? Doch, natürlich komme ich mit!"
+      },
+      {
+        "symbol": "Du kannst ruhig nehmen",
+        "reading": "/duː kanst ˈʁuːɪç ˈneːmən/",
+        "meaning": "Ambil saja, jangan sungkan (izin hangat)",
+        "mnemonic": "Sebagai kata penegas percakapan, 'ruhig' memberi izin atau menenangkan lawan bicara agar tidak merasa canggung.",
+        "speakText": "Du kannst ruhig noch ein Stück Kuchen nehmen!"
       },
       {
         "symbol": "allerdings",
         "reading": "/ˈalɐdɪŋs/",
-        "meaning": "Namun demikian",
-        "mnemonic": "Cocok dipakai untuk konteks catatan kontras dalam percakapan sehari-hari di Jerman.",
+        "meaning": "Namun demikian (catatan kontras)",
+        "mnemonic": "Menambahkan catatan atau pengecualian realistis saat mengulas dua sisi topik.",
         "speakText": "allerdings"
       },
       {
         "symbol": "zustimmen",
         "reading": "/ˈtsuːʃtɪmən/",
-        "meaning": "Menyetujui",
-        "mnemonic": "Huruf 'z' diucapkan tajam 'ts'. Cocok dipakai untuk konteks + Dat dalam percakapan sehari-hari di Jerman.",
+        "meaning": "Menyetujui (+ penerima)",
+        "mnemonic": "Prefiks 'zu-' terpisah; objek orang atau pendapat yang disetujui memakai bentuk penerima ('Ich stimme Ihnen zu').",
         "speakText": "zustimmen"
       },
       {
         "symbol": "widersprechen",
         "reading": "/viːdɐˈʃpʁɛçn̩/",
-        "meaning": "Menyanggah / tidak setuju",
-        "mnemonic": "Huruf 'w' diucapkan seperti 'v' halus. Cocok dipakai untuk konteks + Dat dalam percakapan sehari-hari di Jerman.",
+        "meaning": "Menyanggah / tidak setuju (+ penerima)",
+        "mnemonic": "Huruf 'w' dibaca 'v' lembut; 'widersprechen' tak terpisah dan diikuti penerima ('Ich muss dir leider widersprechen').",
         "speakText": "widersprechen"
       },
       {
-        "symbol": "zusammenhängen",
-        "reading": "/tsuˈzamənˌhɛŋən/",
-        "meaning": "Saling berkaitan dengan",
-        "mnemonic": "Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'. Cocok dipakai untuk konteks + mit dalam percakapan sehari-hari di Jerman.",
-        "speakText": "zusammenhängen"
+        "symbol": "Zusammenfassend lässt sich sagen",
+        "reading": "/tsuˈzamənˌfasn̩t lɛst zɪç ˈzaːɡn̩/",
+        "meaning": "Sebagai kesimpulan dapat dikatakan",
+        "mnemonic": "Kalimat penutup berkelas tinggi untuk merangkum esai maupun presentasi ujian berbicara B1.",
+        "speakText": "Zusammenfassend lässt sich sagen, dass beide Aspekte wichtig sind."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B1-010",
-      "title": "Partikel Modal Harian (doch, mal, ja, halt, eben)",
-      "formula": "[Subjekt] + [Verb] + [Partikel Modal di Mittelfeld] + ...",
+      "title": "Perhalus Ajakan, Tanya & Penegasan",
+      "formula": "[Subjekt] + [Verb] + [doch / mal / ja / halt / eben / denn] + ...",
       "formulaReading": "Komm doch mal vorbei! (/kɔm dɔx maːl foːɐ̯ˈbaɪ̯/)",
-      "explanation": "Menambahkan nuansa keramahan, penekanan, keheranan, atau empati khas percakapan penutur asli Jerman.",
+      "explanation": "Menambahkan nuansa keramahan, penekanan hangat, keheranan, atau sikap pasrah realistis agar percakapan Jerman terdengar sangat alami.",
       "examples": [
         {
           "jp": "Schauen Sie sich das doch mal in Ruhe an!",
@@ -6755,7 +6818,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         }
       ]
     },
-    "contrastiveTip": "Hindari 'Gib mir das Buch! (terlalu keras)'; bentuk baku Jerman adalah 'Gib mir doch bitte mal das Buch!' — Penambahan 'doch bitte mal' mengubah perintah kaku menjadi permintaan santai yang hangat."
+    "contrastiveTip": "Hindari 'Gib mir das Buch!'; tambahkan 'doch' dan 'mal' menjadi 'Gib mir doch bitte mal das Buch!' agar permintaan tidak terdengar seperti perintah keras."
   },
   "de-a1-u0-alfabet-az": {
     "headline": "Baca Abjad A–Z & Eja Namamu",
