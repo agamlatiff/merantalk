@@ -2389,6 +2389,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'I want coffee.',
       },
     ],
+    contrastiveTip: 'Kata kerja pikiran/kebutuhan seperti \'need\', \'want\', \'know\', dan \'understand\' TIDAK lazim memakai \'-ing\' meski terjadi saat ini (\'I need help right now\', bukan \'I am needing\').',
   },
   'en-a1-u8-kosakata-lanjut': {
     headline: 'Kenali Status Telepon, Macet & Agenda Rapat',
@@ -2423,6 +2424,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'getting ready',
       },
     ],
+    contrastiveTip: 'Untuk memberi kabar singkat saat di jalan, gunakan \'I\'m on my way!\' (sedang jalan) atau \'I\'m stuck in traffic\' (terjebak macet)—keduanya memakai preposisi \'on\' dan \'in\' yang tetap.',
   },
   'en-a1-u8-praktik-terpadu': {
     headline: 'Melaporkan Progres Kerja & Kejadian Sekitar',
@@ -2457,6 +2459,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'taking a class this fall',
       },
     ],
+    contrastiveTip: 'Selain aksi detik ini, pola \'am/is/are + -ing\' juga dipakai untuk agenda/proyek sementara minggu atau semester ini (\'This semester I\'m taking three classes\').',
   },
   'en-a1-u9-kontras': {
     headline: 'Beda Preposisi \'in\', \'on\' & \'at\' Waktu',
@@ -2491,6 +2494,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'next Saturday',
       },
     ],
+    contrastiveTip: 'Hafalkan aturan nol preposisi: sebelum \'this\', \'next\', \'last\', atau \'every\', JANGAN tambahkan \'in/on/at\' (\'next Saturday\', bukan \'on next Saturday\').',
   },
   'en-a1-u9-kosakata-lanjut': {
     headline: 'Kenali Suhu Fahrenheit, Hujan & Pakaian Cuaca',
@@ -2525,6 +2529,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Bundle up!',
       },
     ],
+    contrastiveTip: 'Di laporan cuaca AS, angka suhu memakai skala Fahrenheit: 32°F berarti titik beku salju (0°C), sekitar 70°F sejuk nyaman, dan di atas 90°F terasa panas terik!',
   },
   'en-a1-u9-praktik-terpadu': {
     headline: 'Susun Rencana Akhir Pekan Bersama Teman',
@@ -2559,6 +2564,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Sounds like a plan!',
       },
     ],
+    contrastiveTip: 'Perbedaan struktur ajakan: \'How about + Verb-ing\' (\'How about having coffee?\'), sedangkan \'Why don\'t we + Verb 1\' (\'Why don\'t we grab coffee?\') memakai kata kerja polos.',
   },
   'en-a1-u10-kontras': {
     headline: 'Beda \'Who\', \'Which\', \'When\' & \'Why\'',
@@ -2593,6 +2599,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'talk to them',
       },
     ],
+    contrastiveTip: 'Jangan bingung memilih kata tanya: gunakan \'Which\' bila opsinya sudah jelas/terbatas di depan mata, sedangkan setelah preposisi (\'to, for, with\') wajib memakai objek (\'me, him, her, us, them\').',
   },
   'en-a1-u10-kosakata-lanjut': {
     headline: 'Kenali Tugas, Tenggat & Perpustakaan Kampus',
@@ -2627,6 +2634,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'in the conference room',
       },
     ],
+    contrastiveTip: 'Di kampus Amerika Serikat, kata \'office hours\' bukan jam operasional kantor, melainkan jadwal mingguan khusus ketika profesor duduk terbuka di ruangannya untuk konsultasi mahasiswa!',
   },
   'en-a1-u10-praktik-terpadu': {
     headline: 'Praktik Pesan Kerja & Konfirmasi Jadwal',
@@ -2644,7 +2652,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         reading: '/kwɪk ˈkwɛstʃən/',
         meaning: 'Pertanyaan singkat... (pembuka chat/email ramah)',
         mnemonic: 'Sangat populer di budaya kerja AS sebelum langsung bertanya poin utama.',
-        speakText: 'Quick question about...',
+        speakText: 'Quick question about tomorrow.',
       },
       {
         symbol: 'Sounds good, thanks for confirming!',
@@ -2661,6 +2669,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Let me know!',
       },
     ],
+    contrastiveTip: 'Saat membalas chat atau email rekan di AS, kalimat ringkas seperti \'Quick question—are we still on for 2 p.m.?\' dinilai sopan, efisien, dan langsung ke inti.',
   },
   'en-a1-u11-kosakata': {
     headline: 'Kenali Ruangan Rumah & Apartemen AS',
@@ -2695,6 +2704,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'elevator',
       },
     ],
+    contrastiveTip: 'Di Amerika Serikat, hunian apartemen bertingkat memakai kata \'elevator\' (lift) dan \'closet\' (lemari dinding tanam), serta lantai dasar disebut \'first floor\' (bukan ground floor).',
   },
   'en-a1-u11-pola-kalimat': {
     headline: 'Pakai some dan any di Rumah',
@@ -2729,6 +2739,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'a couch',
       },
     ],
+    contrastiveTip: 'Kunci cepat membedakan \'some\' vs \'any\': gunakan \'some\' di kalimat berita positif, dan ganti dengan \'any\' begitu kalimatnya menyangkal (\'aren\'t any\') atau bertanya (\'Are there any...?\').',
   },
   'en-a1-u11-kontras': {
     headline: 'Beda \'studio\', \'1-bedroom\' & \'roommate\'',
@@ -2763,6 +2774,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'my roommate',
       },
     ],
+    contrastiveTip: 'Di iklan sewa apartemen AS, istilah \'roommate\' dipakai baik untuk teman sekamar maupun teman berbagi apartemen (sedangkan di Inggris lebih sering disebut flatmate).',
   },
   'en-a1-u11-kosakata-lanjut': {
     headline: 'Kenali Perabot Kamar & Dapur Harian',
@@ -2797,6 +2809,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'power outlet',
       },
     ],
+    contrastiveTip: 'Dalam bahasa lisan sehari-hari AS, kata \'refrigerator\' hampir selalu disingkat menjadi \'fridge\', dan lubang colokan dinding disebut \'outlet\' (atau \'power outlet\').',
   },
   'en-a1-u11-menyimak-bicara': {
     headline: 'Tanya Fasilitas & Survei Apartemen Sewa',
@@ -2807,7 +2820,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         reading: '/eɪ siː / ˈhiːtɪŋ/',
         meaning: 'Pendingin ruangan (AC) / pemanas musim dingin',
         mnemonic: 'Pertanyaan wajib saat sewa unit di kota empat musim.',
-        speakText: 'central A/C',
+        speakText: 'central air conditioning',
       },
       {
         symbol: 'parking spot / garage',
@@ -2831,6 +2844,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'take a look around',
       },
     ],
+    contrastiveTip: 'Saat survei apartemen di kota empat musim AS, pastikan menanyakan apakah biaya \'heating\' (pemanas), air, dan \'parking spot\' sudah termasuk sewa atau dibayar terpisah.',
   },
   'en-a1-u11-praktik-terpadu': {
     headline: 'Menata Kamar & Mengajak Teman Berkunjung',
@@ -2865,6 +2879,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'hang up your coat',
       },
     ],
+    contrastiveTip: 'Menyambut teman datang berkunjung dengan \'Make yourself at home!\' membuat tamu langsung merasa nyaman—ini padanan hangat dari \'anggap saja rumah sendiri\'.',
   },
   'en-a1-u12-kosakata': {
     headline: 'Kenali Buah, Sayur, Daging & Susu',
@@ -2899,6 +2914,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'bread and eggs',
       },
     ],
+    contrastiveTip: 'Di Inggris/Amerika, kata hewannya berbeda dengan daging masakannya di meja: sapi hidup adalah \'cow\', tetapi dagingnya disebut \'beef\'; begitu pula buah segar utuh di supermarket disebut \'produce\'.',
   },
   'en-a1-u12-pola-kalimat': {
     headline: 'Beda Terhitung vs Tak Terhitung di Dapur',
@@ -2933,6 +2949,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'no salt left',
       },
     ],
+    contrastiveTip: 'Benda curah/cair seperti \'rice\', \'bread\', \'cheese\', dan \'milk\' tidak bisa ditambah \'-s\' di belakangnya dan selalu berpasangan dengan bentuk tunggal (\'There is some milk\', bukan \'There are milks\').',
   },
   'en-a1-u12-kontras': {
     headline: 'Beda \'a few\' vs \'a little\'',
@@ -2967,6 +2984,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'fresh vegetables',
       },
     ],
+    contrastiveTip: 'Aturan mudah membedakan jumlah kecil: pakai \'a few\' untuk benda yang bisa dihitung satu per satu (\'a few bananas\'), dan pakai \'a little\' untuk cairan/bubuk/bumbu (\'a little salt\').',
   },
   'en-a1-u12-kosakata-lanjut': {
     headline: 'Kenali Alat Masak & Cara Memasak',
@@ -3001,6 +3019,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'chopped garlic',
       },
     ],
+    contrastiveTip: 'Hati-hati pada pelafalan bahan dapur populer \'salmon\' (/ˈsæmən/): huruf L di tengah kata ini BISU total sehingga tidak dibaca \'sal-mon\'!',
   },
   'en-a1-u12-menyimak-bicara': {
     headline: 'Masak Bareng & Cek Isi Kulkas Rumah',
@@ -3035,6 +3054,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'Dinner is ready!',
       },
     ],
+    contrastiveTip: 'Bila alergi bahan tertentu saat diundang makan, sampaikan sopan sejak awal memakai \'I\'m allergic to...\'—dan gunakan \'Help yourself!\' untuk mempersilakan tamu mengambil makanan.',
   },
   'en-a1-u12-praktik-terpadu': {
     headline: 'Susun Menu Harian & Resep Cepat A1',
@@ -3069,6 +3089,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'heat up leftovers',
       },
     ],
+    contrastiveTip: 'Saat merangkai langkah resep, pakai penanda urut \'First... Next... Finally...\' dan ingat kata \'leftovers\' (sisa makanan layak santap ulang) selalu berbentuk jamak memakai \'-s\'!',
   },
   'en-a1-u13-kosakata': {
     headline: 'Kenali Kemasan & Satuan Belanja AS',
@@ -3103,6 +3124,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'one pound',
       },
     ],
+    contrastiveTip: 'Timbangan supermarket AS memakai satuan pon (\'pound / lb\', sekitar 454 gram) alih-alih kilogram, serta menjual telur per kotak isi 12 (\'a dozen eggs\' tanpa kata \'of\').',
   },
   'en-a1-u13-pola-kalimat': {
     headline: 'Tanya Jumlah: How much/many',
@@ -3137,6 +3159,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'push a cart',
       },
     ],
+    contrastiveTip: 'Meski susu atau tepung tak terhitung memakai \'How much\', begitu benda itu dimasukkan ke wadah/kemasan seperti botol atau karton (\'cartons of milk\'), pertanyaannya langsung memakai \'How many\'!',
   },
   'en-a1-u13-kontras': {
     headline: 'Beda \'aisle\', \'self-checkout\' & Label Tanggal',
@@ -3171,6 +3194,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'store brand',
       },
     ],
+    contrastiveTip: 'Hafalkan dua trik penting belanja di AS: huruf S pada kata \'aisle\' (lorong toko) BISU dibaca /aɪl/, dan label tanggal kedaluwarsa memakai urutan Bulan/Tanggal (MM/DD)!',
   },
   'en-a1-u13-kosakata-lanjut': {
     headline: 'Kenali Kategori Lorong & Produk Beku AS',
@@ -3205,6 +3229,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'reusable tote bag',
       },
     ],
+    contrastiveTip: 'Banyak supermarket AS menawarkan diskon langsung hanya dengan mengetikkan nomor telepon akun member (\'loyalty program\') di layar kasir tanpa perlu membawa kartu fisik.',
   },
   'en-a1-u13-menyimak-bicara': {
     headline: 'Negosiasi Daftar Belanja & Menu Hemat',
@@ -3239,6 +3264,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'on a tight budget',
       },
     ],
+    contrastiveTip: 'Ungkapan \'split the groceries\' memudahkan teman serumah membagi rata struk belanja mingguan, sementara merek sendiri milik supermarket (\'store brand\') biasanya paling hemat.',
   },
   'en-a1-u13-praktik-terpadu': {
     headline: 'Transaksi Lengkap di Grocery Store AS',
@@ -3273,6 +3299,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'That\'ll be all.',
       },
     ],
+    contrastiveTip: 'Jangan kaget jika layar mesin debit kasir supermarket AS menanyakan \'Cash back?\'—itu layanan menarik uang tunai tambahan dari kasir, pilih \'No\' bila tidak membutuhkan uang tunai.',
   },
   'en-a1-u14-kosakata': {
     headline: 'Kenali Hobi, Musik & Olahraga Populer',
@@ -3307,6 +3334,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'play soccer',
       },
     ],
+    contrastiveTip: 'Di Amerika Serikat, olahraga sepak bola kaki resmi disebut \'soccer\', sedangkan kata \'football\' di AS merujuk pada American football!',
   },
   'en-a1-u14-pola-kalimat': {
     headline: 'Ceritakan Tingkat Kesukaan dengan -ing',
@@ -3341,6 +3369,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'good at drawing',
       },
     ],
+    contrastiveTip: 'Setelah kata kerja perasaan seperti \'enjoy\', \'don\'t mind\', \'can\'t stand\', atau sesudah preposisi (\'good at\'), kata kerjanya wajib berakhiran \'-ing\' (\'I enjoy cooking\', bukan \'to cook\').',
   },
   'en-a1-u14-kontras': {
     headline: 'Beda play, do, dan go',
@@ -3375,6 +3404,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'prefer tea to coffee',
       },
     ],
+    contrastiveTip: 'Rumus tiga verba olahraga: \'play\' untuk bola/raket/instrumen musik, \'go + -ing\' untuk aktivitas berpindah keluar rumah (\'go hiking/swimming\'), dan \'do\' untuk yoga/senam/bela diri.',
   },
   'en-a1-u14-kosakata-lanjut': {
     headline: 'Genre Film, Musik & Acara',
@@ -3409,6 +3439,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'really into cooking',
       },
     ],
+    contrastiveTip: 'Untuk mengatakan kamu sangat menggemari hobi tertentu dalam obrolan santai di AS, frasa \'I\'m really into [hobi]\' terdengar jauh lebih alami dan modern daripada \'My hobby is...\'.',
   },
   'en-a1-u14-menyimak-bicara': {
     headline: 'Ajak Teman Olahraga & Bagikan Minat',
@@ -3443,6 +3474,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'not really my thing',
       },
     ],
+    contrastiveTip: 'Jika ingin menolak ajakan hobi tanpa terdengar ketus, katakan \'It\'s not really my thing\' atau bila mengajak teman pemula ikut mencoba, dorong dengan \'Give it a try!\'.',
   },
   'en-a1-u14-praktik-terpadu': {
     headline: 'Diskusi Komunitas Hobi & Janji Latihan',
@@ -3477,6 +3509,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'same interests',
       },
     ],
+    contrastiveTip: 'Saat mencari komunitas hobi baru di kampus atau kota di AS, cek keterangan apakah kegiatannya berlabel \'beginner-friendly\' agar pemula pun tetap nyaman bergabung.',
   },
   'en-a1-u15-kosakata': {
     headline: 'Kenali Skala Frekuensi Harian',
@@ -3511,6 +3544,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'never skip breakfast',
       },
     ],
+    contrastiveTip: 'Urutkan kata frekuensi untuk memastikan maksud pembicara: \'always\' (100%), \'usually\' (~80%), \'often\' (~60%), \'sometimes\' (~40%), \'rarely/hardly ever\' (<10%), hingga \'never\' (0%).',
   },
   'en-a1-u15-pola-kalimat': {
     headline: 'Letakkan Kata Frekuensi di Posisi Tepat',
@@ -3545,6 +3579,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'every other day',
       },
     ],
+    contrastiveTip: 'Aturan posisi kata frekuensi sangat konsisten: berdiri SEBELUM kata kerja aksi (\'He often cooks\'), tetapi berdiri SESUDAH to be (\'He is always on time\').',
   },
   'en-a1-u15-kontras': {
     headline: 'Beda \'hardly ever\' vs \'never\'',
@@ -3553,9 +3588,9 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
       {
         symbol: 'never + Verb positif (NO don\'t!)',
         reading: '/ˈnɛvər/',
-        meaning: 'He never eats pork.',
-        mnemonic: 'Jangan gabungkan \'doesn\'t\' dengan \'never\'!',
-        speakText: 'Salah: \'He doesn\'t never eat\'. Benar: \'He never eats\'.',
+        meaning: 'Tidak pernah + verba positif (hindari ganda negatif!)',
+        mnemonic: 'Salah: \'He doesn\'t never eat\'. Benar: \'He never eats pork.\'',
+        speakText: 'He never eats pork.',
       },
       {
         symbol: 'hardly ever (~2–5%)',
@@ -3579,6 +3614,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'How often?',
       },
     ],
+    contrastiveTip: 'Hindari ganda negatif seperti \'He doesn\'t never eat breakfast\' (SALAH). Kata \'never\' dan \'hardly ever\' sudah bermakna negatif sehingga wajib dipasangkan dengan verba positif!',
   },
   'en-a1-u15-kosakata-lanjut': {
     headline: 'Kenali Kebiasaan Hidup Sehat & Produktif',
@@ -3613,6 +3649,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'drink water',
       },
     ],
+    contrastiveTip: 'Kebiasaan positif seperti \'never skip breakfast\' (tidak melewatkan sarapan) dan \'stay hydrated\' (cukup minum air) sangat sering dibahas dalam topik kesehatan dan produktivitas harian.',
   },
   'en-a1-u15-menyimak-bicara': {
     headline: 'Survei Kebiasaan Harian & Ngobrol Gaya Hidup',
@@ -3647,6 +3684,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'on a typical Tuesday',
       },
     ],
+    contrastiveTip: 'Jangan salah hitung: \'once in a while\' berarti sesekali saja (kadang kala), bukan berarti satu kali berturut-turut; dan untuk menanyakan seberapa sering, gunakan \'How often...?\'.',
   },
   'en-a1-u15-praktik-terpadu': {
     headline: 'Bandingkan Kebiasaan Sehat & Evaluasi Diri',
@@ -3681,6 +3719,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         speakText: 'keep it up',
       },
     ],
+    contrastiveTip: 'Ungkapan kerja \'cut back on\' sangat berguna untuk menceritakan resolusi atau perubahan gaya hidup yang ingin dikurangi bertahap (\'cut back on caffeine / social media\').',
   },
   'en-a1-u16-kosakata': {
     headline: 'Kenali Busana, Warna & Kamar Pas',
