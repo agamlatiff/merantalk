@@ -9336,7 +9336,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         symbol: 'Jangan ulangi kata ganti! (No Double Pronoun)',
         reading: '/noʊ ˈdʌbəl/',
         meaning: 'DILARANG mengulang \'he/it\' di dalam bagian penjelas \'yang\'!',
-        mnemonic: 'SALAH: \'The candidtate who he called...\' -> BENAR: \'The candidate who called...\'',
+        mnemonic: 'SALAH: \'The candidate who he called...\' -> BENAR: \'The candidate who called...\'',
         speakText: 'Here is the dataset that shows the trend.',
       },
       {
