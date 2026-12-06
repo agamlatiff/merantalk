@@ -38,6 +38,13 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         mnemonic: 'Verba 結ぶ (mengikat) adalah kolokasi baku bisnis N2 untuk pengesahan perjanjian kerja atau dagang.',
         speakText: '契約を結ぶ',
       },
+      {
+        symbol: '立ち上げ',
+        reading: 'tachiage',
+        meaning: 'Perintisan / peluncuran (bisnis atau proyek)',
+        mnemonic: 'Bentuk kata benda dari verba 立ち上げる (memulai/merintis inisiatif baru).',
+        speakText: '新規事業の立ち上げにあたり予算案が策定された',
+      },
     ],
     contrastiveTip:
       'Jangan tertukar 実施 (jisshi: pelaksanaan program resmi) dengan 実験 (jikken: eksperimen laboratorium) atau 実行 (jikkou: eksekusi rencana pribadi/sistem).',
@@ -189,6 +196,13 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Permintaan pasar meningkat',
         mnemonic: '需要 (permintaan) berpasangan dengan 供給 (kyoukyuu: pasokan) dalam analisis ekonomi.',
         speakText: '需要が高まる',
+      },
+      {
+        symbol: '集中',
+        reading: 'shuuchuu',
+        meaning: 'Pemusatan / konsentrasi (penduduk, perhatian)',
+        mnemonic: 'Selain bermakna fokus belajar, di berita demografi dipakai untuk 人口集中 (konsentrasi penduduk).',
+        speakText: '都市部への人口集中に伴い住宅価格が上がっている',
       },
     ],
     contrastiveTip:
@@ -342,6 +356,13 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         mnemonic: 'Istilah tren pendidikan modern (recurrent education) bagi kalangan 社会人.',
         speakText: '学び直し',
       },
+      {
+        symbol: '評価',
+        reading: 'hyouka',
+        meaning: 'Penilaian / apresiasi / evaluasi',
+        mnemonic: 'Kolokasi N2: 高い評価を得る (memperoleh penilaian atau reputasi tinggi).',
+        speakText: 'この映画は海外でも高い評価を得ている',
+      },
     ],
     contrastiveTip:
       'Jangan tertukar 世代 (sedai: generasi usia) dengan 時代 (jidai: era/zaman sejarah).',
@@ -493,6 +514,13 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Mengingkari janji',
         mnemonic: 'Sering dipadukan dengan わけにはいかない untuk menegaskan integritas pribadi.',
         speakText: '約束を破る',
+      },
+      {
+        symbol: '放置',
+        reading: 'houchi',
+        meaning: 'Pembiaran / menelantarkan masalah',
+        mnemonic: 'Sering muncul bersama わけにはいかない untuk menegaskan masalah tidak boleh didiamkan.',
+        speakText: '曖昧なまま放置するわけにはいかない',
       },
     ],
     contrastiveTip:
@@ -646,6 +674,13 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         mnemonic: 'Gangguan rantai pasok (供給の遅れ) sering menjadi penyebab keputusan darurat.',
         speakText: '部品の供給',
       },
+      {
+        symbol: '短縮',
+        reading: 'tanshuku',
+        meaning: 'Pemendekan / penyingkatan (durasi / jam)',
+        mnemonic: 'Dipakai untuk memotong durasi (時間の短縮), berbeda dengan 縮小 (skala ruang/organisasi).',
+        speakText: '人手不足により営業時間の短縮をせざるを得なくなった',
+      },
     ],
     contrastiveTip:
       'Jangan tertukar 中止 (chuushi: dibatalkan) dengan 延期 (enki: ditunda ke waktu lain) atau 中断 (chuudan: dihentikan sementara).',
@@ -798,6 +833,13 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         mnemonic: 'Sering menjadi fakta kontras setelah kondisi sulit seperti hujan lebat atau kemacetan.',
         speakText: '時間通りに到着する',
       },
+      {
+        symbol: '努力',
+        reading: 'doryoku',
+        meaning: 'Upaya keras / kerja keras',
+        mnemonic: 'Dalam teks resmi N2 sering dipasangkan dengan kata sifat 懸命な (sungguh-sungguh).',
+        speakText: '懸命な努力にもかかわらず合意に至らなかった',
+      },
     ],
     contrastiveTip:
       'Jangan tertukar 検証 (kenshou: verifikasi/pembuktian menyeluruh) dengan 検査 (kensa: inspeksi fisik/medis/kualitas rutin).',
@@ -949,6 +991,13 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Jadwal resmi yang sudah ditetapkan',
         mnemonic: '正式な (seishiki na: resmi/sah) kontras dengan 仮の (kari no: sementara/tentatif).',
         speakText: '正式なスケジュール',
+      },
+      {
+        symbol: '把握',
+        reading: 'haaku',
+        meaning: 'Penguasaan / pemahaman menyeluruh atas kondisi',
+        mnemonic: 'Lebih analitis dari 理解; menekankan pemahaman situasi, fakta, atau masalah terkini secara akurat.',
+        speakText: '現状の課題を正確に把握した上で計画を立てよう',
       },
     ],
     contrastiveTip:
@@ -1244,7 +1293,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         symbol: '漏洩',
         reading: 'rouei',
         meaning: 'Kebocoran (data rahasia atau informasi)',
-        mnemonic: '情報漏洩 (jouhou roue) adalah istilah wajib di dunia TI dan kepatuhan perusahaan Jepang.',
+        mnemonic: '情報漏洩 (jouhou rouei) adalah istilah wajib di dunia TI dan kepatuhan perusahaan Jepang.',
         speakText: '漏洩',
       },
       {
@@ -1253,6 +1302,13 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Melalaikan pemeriksaan/inspeksi berkala',
         mnemonic: '怠る (okotaru: melalaikan kewajiban) sering menjadi pemicu bahaya sebelum ～かねない.',
         speakText: '点検を怠る',
+      },
+      {
+        symbol: '低下',
+        reading: 'teika',
+        meaning: 'Penurunan (kualitas, semangat, tingkat)',
+        mnemonic: 'Sering dipasangkan dengan ～しかねない untuk memperingatkan turunnya mutu atau moral tim.',
+        speakText: '軽率な行動はチームの士気を低下しかねない',
       },
     ],
     contrastiveTip:
@@ -1405,6 +1461,13 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Datang / berkunjung (hormat)',
         mnemonic: 'Sangat lazim saat menanyakan jadwal kedatangan klien ke kantor kita.',
         speakText: 'お越しになる',
+      },
+      {
+        symbol: 'お休みになる',
+        reading: 'oyasumi ni naru',
+        meaning: 'Beristirahat / tidur (bahasa hormat untuk lawan bicara)',
+        mnemonic: 'Bentuk permintaan sopannya memakai お休みください.',
+        speakText: '今夜はゆっくりお休みください',
       },
     ],
     contrastiveTip:
