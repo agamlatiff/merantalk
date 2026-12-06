@@ -196,7 +196,7 @@ export const AppLeftSidebar = () => {
       {/* ── MOBILE BOTTOM NAVIGATION BAR (Clean Light Mode) ── */}
       <nav
         aria-label="Navigasi seluler"
-        className="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t-2 border-slate-200/90 px-4 py-2 z-40 flex items-center justify-around shadow-sm"
+        className="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t-2 border-slate-200/90 px-2 py-2 z-40 flex items-center justify-between sm:justify-around gap-1 overflow-x-auto shadow-sm"
       >
         {navItems.map((item) => {
           const Icon = item.icon
@@ -208,7 +208,7 @@ export const AppLeftSidebar = () => {
               data-tour={item.tourId}
               aria-label={item.label}
               onClick={(e) => handleNavClick(e, item.requiresAuth)}
-              className={`flex flex-col items-center gap-0.5 p-1.5 rounded-xl transition-all relative ${
+              className={`flex flex-col items-center gap-0.5 p-1.5 min-w-[48px] shrink-0 rounded-xl transition-all relative ${
                 item.isActive ? 'text-blue-600 font-bold' : 'text-slate-500'
               }`}
             >

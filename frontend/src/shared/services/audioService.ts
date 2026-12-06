@@ -602,13 +602,15 @@ class AudioService {
           }
         }
         this.resolvedAudioUrlCache.set(cacheKey, audioURL)
+        this.cloudTtsEnabled = true
         return audioURL
       }
       return null
     } catch (err: unknown) {
       if (axios.isAxiosError(err)) {
         const status = err.response?.status
-        const code = (err.response?.data as { error?: { code?: string } } | undefined)?.error?.code
+        const payload = err.response?.data as { code?: string; error?: { code?: string } } | undefined
+        const code = payload?.code || payload?.error?.code
         if (status === 503 || code === 'AUDIO_TTS_UNAVAILABLE') {
           this.cloudTtsUnavailableUntil = Date.now() + 5 * 60_000
         }
@@ -663,7 +665,7 @@ class AudioService {
       return
     }
 
-    if (spokenText && this.cloudTtsEnabled === true && Date.now() >= this.cloudTtsUnavailableUntil) {
+    if (spokenText && this.cloudTtsEnabled !== false && Date.now() >= this.cloudTtsUnavailableUntil) {
       void this.fetchCloudPronunciationURL(spokenText, lang).then((resolvedURL) => {
         if (seq !== this.speechSequenceId) return
         if (resolvedURL) {

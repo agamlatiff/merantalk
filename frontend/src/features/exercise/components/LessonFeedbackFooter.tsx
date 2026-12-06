@@ -1,5 +1,5 @@
 import type { SubmitExerciseAnswerResponse } from '@/features/exercise/types/exercise'
-import type { LessonIntroItem } from '@/features/exercise/constants/lessonIntroCards'
+import type { LessonIntroItem } from '@/features/exercise/constants/lessonIntroUtils'
 import { useActiveSpeechLocale } from '@/features/exercise/hooks/useActiveSpeechLocale'
 import { Button3D } from '@/shared/components/ui/Button3D'
 import { audioService } from '@/shared/services/audioService'

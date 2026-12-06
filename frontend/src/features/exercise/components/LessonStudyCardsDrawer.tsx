@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { KanaScriptType } from '@/features/curriculum/types/curriculum'
-import type { LessonIntroItem } from '@/features/exercise/constants/lessonIntroCards'
+import type { LessonIntroItem } from '@/features/exercise/constants/lessonIntroUtils'
 import { useActiveSpeechLocale } from '@/features/exercise/hooks/useActiveSpeechLocale'
 import { audioService } from '@/shared/services/audioService'
 import { triggerHaptic } from '@/shared/utils/haptics'

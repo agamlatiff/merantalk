@@ -18,10 +18,10 @@ import { LessonStudyCardsDrawer } from '@/features/exercise/components/LessonStu
 import { LessonIntroView } from '@/features/exercise/components/LessonIntroView'
 import {
   buildClientFallbackHint,
-  buildDynamicLessonIntroDeck,
   buildInterleavedStudyBatches,
   findMatchingStudyItem,
-} from '@/features/exercise/constants/lessonIntroCards'
+} from '@/features/exercise/constants/lessonIntroUtils'
+import { buildLazyDynamicLessonIntroDeck } from '@/features/exercise/constants/lessonIntroLoader'
 import { audioService } from '@/shared/services/audioService'
 import { useAudioStore } from '@/shared/store/audioStore'
 import { useActiveSpeechLocale } from '@/features/exercise/hooks/useActiveSpeechLocale'
@@ -99,7 +99,7 @@ const LearnWorkspaceContent = ({ lessonId }: { lessonId?: string }) => {
   } = useLearnWorkspace(lessonId)
 
   const introDeck = useMemo(
-    () => (isCheckpoint || !lesson ? null : buildDynamicLessonIntroDeck(lesson)),
+    () => (isCheckpoint || !lesson ? null : buildLazyDynamicLessonIntroDeck(lesson)),
     [isCheckpoint, lesson]
   )
 

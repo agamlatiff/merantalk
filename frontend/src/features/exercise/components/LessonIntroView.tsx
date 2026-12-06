@@ -1,13 +1,14 @@
-import { useEffect, useRef, useState, type FC, type TouchEvent } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type FC, type TouchEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
-  CaretLeft,
-  CaretRight,
+  Check,
   CheckCircle,
+  Eye,
+  EyeSlash,
   Lightbulb,
   SpeakerHigh,
   Sparkle,
@@ -16,8 +17,10 @@ import {
 } from '@phosphor-icons/react'
 import type {
   LessonIntroDeck,
+  LessonIntroGrammarSummary,
+  LessonIntroItem,
   StudyBatchSegment,
-} from '@/features/exercise/constants/lessonIntroCards'
+} from '@/features/exercise/constants/lessonIntroUtils'
 import {
   ExerciseSessionHeader,
   type TimelineStepSegment,
@@ -34,11 +37,30 @@ const SLOW_SPEECH_RATE = 0.58
 
 type IntroSlideId = 'vocab' | 'grammar' | 'tips'
 
+type BatchStudyStep =
+  | { kind: 'item'; key: string; label: string; item: LessonIntroItem; itemIdx: number }
+  | { kind: 'grammar'; key: string; label: string; grammar: LessonIntroGrammarSummary }
+
 const SLIDE_TABS: Array<{ id: IntroSlideId; step: number; label: string }> = [
   { id: 'vocab', step: 1, label: 'Aksara & Kosakata' },
   { id: 'grammar', step: 2, label: 'Rumus & Pola' },
   { id: 'tips', step: 3, label: 'Jangan Tertukar!' },
 ]
+
+function getSymbolSizeClass(symbol: string): string {
+  const len = Array.from(symbol.trim()).length
+  if (len <= 3) return 'text-6xl sm:text-7xl leading-none tracking-tight'
+  if (len <= 10) return 'text-3xl sm:text-5xl leading-tight tracking-tight'
+  if (len <= 22) return 'text-2xl sm:text-3xl leading-snug'
+  return 'text-xl sm:text-2xl leading-snug'
+}
+
+function getPillLabel(symbol: string): string {
+  const clean = symbol.trim()
+  const chars = Array.from(clean)
+  if (chars.length <= 12) return clean
+  return `${chars.slice(0, 11).join('')}…`
+}
 
 export interface LessonIntroViewProps {
   lessonTitle: string
@@ -53,19 +75,22 @@ export interface LessonIntroViewProps {
 }
 
 /**
- * Learn-Before-Quiz introduction & interleaved mini-batch view (Opsi A):
- * - In interleaved mode (`batch` provided), presents 2 focused cards before each 2-3 question block
- *   inside one unified progress bar.
- * - Automatically pronounces card 1 then card 2 sequentially when `autoPlayVoice` is enabled.
+ * Learn-Before-Quiz focused study view:
+ * - Strictly separates beginner primer steps from study cards so learners focus on one task per screen.
+ * - Steps cleanly card-by-card with tap-to-hear 1.0x/0.6x audio, active-recall meaning toggle, and grammar focus.
  */
-export const LessonIntroView: FC<LessonIntroViewProps> = ({
+export const LessonIntroView: FC<LessonIntroViewProps> = (props) => {
+  const resetKey = `${props.lessonTitle}::${props.batch?.batchNumber ?? 'legacy'}`
+  return <LessonIntroViewInner key={resetKey} {...props} />
+}
+
+const LessonIntroViewInner: FC<LessonIntroViewProps> = ({
   lessonTitle,
   xpReward,
   deck,
   batch,
   progressPercent,
   counterLabel,
-  timelineSteps,
   onExit,
   onStartQuiz,
 }) => {
@@ -77,19 +102,157 @@ export const LessonIntroView: FC<LessonIntroViewProps> = ({
   const [guideStep, setGuideStep] = useState(0)
   const [guideDirection, setGuideDirection] = useState(1)
   const [guideDismissed, setGuideDismissed] = useState(false)
+  const [studyStepIdx, setStudyStepIdx] = useState(0)
+  const [studyDirection, setStudyDirection] = useState(1)
+  const [visitedStepIndices, setVisitedStepIndices] = useState<number[]>([0])
+  const [hideMeaning, setHideMeaning] = useState(false)
+
   const guideTouchStartXRef = useRef<number | null>(null)
   const manualInteractedRef = useRef(false)
   const speechLocale = useActiveSpeechLocale()
+
+  const batchNumber = batch?.batchNumber ?? 1
+  const hasBeginnerGuide =
+    Boolean(batch) &&
+    batchNumber === 1 &&
+    Boolean(deck.zeroBeginnerGuide && deck.zeroBeginnerGuide.cards.length > 0)
+  const isShowingGuide = hasBeginnerGuide && !guideDismissed
+
+  const studySteps: BatchStudyStep[] = useMemo(() => {
+    if (!batch) return []
+    const steps: BatchStudyStep[] = batch.items.map((item, idx) => ({
+      kind: 'item',
+      key: `item-${idx}-${item.symbol}`,
+      label: getPillLabel(item.symbol),
+      item,
+      itemIdx: idx,
+    }))
+    if (batch.grammarSummary) {
+      steps.push({
+        kind: 'grammar',
+        key: `grammar-${batch.grammarSummary.code}`,
+        label: 'Rumus Pola',
+        grammar: batch.grammarSummary,
+      })
+    }
+    return steps
+  }, [batch])
+
+  const safeStudyIdx = Math.min(Math.max(studyStepIdx, 0), Math.max(0, studySteps.length - 1))
+  const activeStudyStep = studySteps[safeStudyIdx] ?? null
+  const isLastStudyStep = studySteps.length === 0 || safeStudyIdx >= studySteps.length - 1
 
   const toggleIpaKey = (key: string) => {
     setRevealedIpaKeys((prev) => ({ ...prev, [key]: !prev[key] }))
   }
 
-  const renderReadingChip = (reading: string, key: string) => {
+  const handlePlay = useCallback(
+    (key: string, text: string, rate?: number) => {
+      if (!text.trim()) return
+      manualInteractedRef.current = true
+      triggerHaptic('tap')
+      audioService.stopSpeech()
+      setPlayingKey(key)
+      const clear = () => setPlayingKey((prev) => (prev === key ? null : prev))
+      audioService.speakLanguage(text, speechLocale, clear, clear, rate)
+    },
+    [speechLocale]
+  )
+
+  const markVisitedStep = useCallback((idx: number) => {
+    setVisitedStepIndices((prev) => (prev.includes(idx) ? prev : [...prev, idx]))
+  }, [])
+
+  const goToStudyStep = useCallback(
+    (nextIdx: number) => {
+      if (studySteps.length === 0) return
+      const clamped = Math.min(Math.max(nextIdx, 0), studySteps.length - 1)
+      if (clamped === safeStudyIdx) return
+      triggerHaptic('tap')
+      audioService.stopSpeech()
+      setPlayingKey(null)
+      setStudyDirection(clamped > safeStudyIdx ? 1 : -1)
+      setStudyStepIdx(clamped)
+      setHideMeaning(false)
+      markVisitedStep(clamped)
+    },
+    [markVisitedStep, safeStudyIdx, studySteps.length]
+  )
+
+  // Auto-play ONLY the currently focused item card, and never while the beginner primer is open
+  const activeFocusedSpeakText =
+    !isShowingGuide && activeStudyStep?.kind === 'item'
+      ? activeStudyStep.item.speakText
+      : ''
+  const activeFocusedPlayKey =
+    activeStudyStep?.kind === 'item'
+      ? `batch-${batchNumber}-normal-${activeStudyStep.itemIdx}`
+      : ''
+
+  useEffect(() => {
+    manualInteractedRef.current = false
+    if (!activeFocusedSpeakText || !activeFocusedPlayKey) return
+
+    let cancelled = false
+    const startTimer = window.setTimeout(() => {
+      if (cancelled || manualInteractedRef.current) return
+      const { autoPlayVoice, audioMode } = useAudioStore.getState()
+      if (!autoPlayVoice || audioMode === 'muted') return
+
+      audioService.stopSpeech()
+      setPlayingKey(activeFocusedPlayKey)
+      const finish = () =>
+        setPlayingKey((prev) => (prev === activeFocusedPlayKey ? null : prev))
+      audioService.speakLanguage(activeFocusedSpeakText, speechLocale, finish, finish)
+    }, 220)
+
+    return () => {
+      cancelled = true
+      window.clearTimeout(startTimer)
+      audioService.stopSpeech()
+    }
+  }, [activeFocusedPlayKey, activeFocusedSpeakText, speechLocale])
+
+  // Keyboard arrow navigation within guide steps or study cards
+  useEffect(() => {
+    if (!batch) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return
+      const target = event.target as HTMLElement | null
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return
+
+      if (isShowingGuide && deck.zeroBeginnerGuide) {
+        const total = deck.zeroBeginnerGuide.cards.length
+        if (event.key === 'ArrowRight' && guideStep < total - 1) {
+          event.preventDefault()
+          setGuideDirection(1)
+          setGuideStep((s) => Math.min(total - 1, s + 1))
+        } else if (event.key === 'ArrowLeft' && guideStep > 0) {
+          event.preventDefault()
+          setGuideDirection(-1)
+          setGuideStep((s) => Math.max(0, s - 1))
+        }
+        return
+      }
+
+      if (event.key === 'ArrowRight' && safeStudyIdx < studySteps.length - 1) {
+        event.preventDefault()
+        goToStudyStep(safeStudyIdx + 1)
+      } else if (event.key === 'ArrowLeft' && safeStudyIdx > 0) {
+        event.preventDefault()
+        goToStudyStep(safeStudyIdx - 1)
+      }
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [batch, deck.zeroBeginnerGuide, goToStudyStep, guideStep, isShowingGuide, safeStudyIdx, studySteps.length])
+
+  const renderReadingChip = (reading: string, key: string, centered = false) => {
     if (!reading.trim()) return null
     if (!isIpaText(reading)) {
       return (
-        <span className="inline-block px-2.5 py-0.5 rounded-lg bg-blue-50 border border-blue-200 text-xs font-brand font-black text-blue-700">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-xs sm:text-sm font-brand font-black text-blue-700">
           {reading}
         </span>
       )
@@ -97,290 +260,104 @@ export const LessonIntroView: FC<LessonIntroViewProps> = ({
 
     const isOpen = Boolean(revealedIpaKeys[key])
     return (
-      <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+      <div className={`flex flex-wrap items-center gap-2 ${centered ? 'justify-center' : ''}`}>
         {isOpen && (
-          <span className="inline-block px-2.5 py-0.5 rounded-lg bg-blue-50 border border-blue-200 text-xs font-mono font-bold text-blue-700">
+          <span className="inline-block px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-mono font-bold text-blue-700">
             {reading}
           </span>
         )}
         <button
           type="button"
           onClick={() => toggleIpaKey(key)}
-          className="inline-flex items-center px-2.5 py-0.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-200 text-[11px] font-brand font-bold text-slate-600 hover:text-blue-700 transition-colors cursor-pointer"
+          className="inline-flex items-center px-3 py-1 rounded-full border border-slate-200 bg-white hover:bg-blue-50 hover:border-blue-200 text-[11px] font-brand font-bold text-slate-600 hover:text-blue-700 transition-colors cursor-pointer"
         >
-          {isOpen ? 'Sembunyikan' : 'Panduan Baca'}
+          {isOpen ? 'Sembunyikan Panduan Baca' : 'Lihat Panduan Baca'}
         </button>
       </div>
     )
   }
 
-  const handlePlay = (key: string, text: string, rate?: number) => {
-    manualInteractedRef.current = true
-    triggerHaptic('tap')
-    audioService.stopSpeech()
-    setPlayingKey(key)
-    const clear = () => setPlayingKey((prev) => (prev === key ? null : prev))
-    audioService.speakLanguage(text, speechLocale, clear, clear, rate)
+  const renderScriptHelperLink = () => {
+    if (deck.kanaLinkScript) {
+      return (
+        <Link
+          to={`/kana/${deck.kanaLinkScript}`}
+          className="inline-flex items-center gap-1.5 text-xs font-brand font-black text-emerald-700 hover:text-emerald-800 px-3 py-2 rounded-xl hover:bg-emerald-50 transition-colors"
+        >
+          <Translate weight="bold" className="w-4 h-4" />
+          Tabel{' '}
+          {deck.kanaLinkScript === 'katakana'
+            ? 'Katakana'
+            : deck.kanaLinkScript === 'kanji'
+              ? 'Kanji'
+              : 'Hiragana'}
+        </Link>
+      )
+    }
+    if (speechLocale === 'de-DE') {
+      return (
+        <Link
+          to="/alfabet/de"
+          className="inline-flex items-center gap-1.5 text-xs font-brand font-black text-blue-700 hover:text-blue-800 px-3 py-2 rounded-xl hover:bg-blue-50 transition-colors"
+        >
+          <Translate weight="bold" className="w-4 h-4" />
+          Huruf &amp; Bunyi Jerman
+        </Link>
+      )
+    }
+    if (speechLocale === 'en-US') {
+      return (
+        <Link
+          to="/alfabet/en"
+          className="inline-flex items-center gap-1.5 text-xs font-brand font-black text-blue-700 hover:text-blue-800 px-3 py-2 rounded-xl hover:bg-blue-50 transition-colors"
+        >
+          <Translate weight="bold" className="w-4 h-4" />
+          Bunyi &amp; Ejaan Inggris
+        </Link>
+      )
+    }
+    return null
   }
 
-  const displayedItems = batch ? batch.items : deck.items
-  const batchNumber = batch?.batchNumber ?? 1
-  const leadSpeakText = displayedItems[0]?.speakText ?? ''
-  const secondSpeakText = displayedItems[1]?.speakText ?? ''
-
-  const renderZeroBeginnerGuide = () => {
-    if (
-      batchNumber !== 1 ||
-      !deck.zeroBeginnerGuide ||
-      deck.zeroBeginnerGuide.cards.length === 0
-    ) {
-      return null
-    }
-
+  // Focused Single-Phase Interleaved Mode
+  if (batch) {
+    const resolvedProgress = typeof progressPercent === 'number' ? progressPercent : 10
+    const resolvedCounter =
+      counterLabel || `Materi ${batch.batchNumber}/${batch.totalBatches}`
     const guide = deck.zeroBeginnerGuide
-    const totalSteps = guide.cards.length
-    const safeStep = Math.min(Math.max(guideStep, 0), totalSteps - 1)
-    const activeCard = guide.cards[safeStep]
-    const isFirstStep = safeStep === 0
-    const isLastStep = safeStep === totalSteps - 1
+    const guideTotal = guide?.cards.length ?? 0
+    const safeGuideStep = Math.min(Math.max(guideStep, 0), Math.max(0, guideTotal - 1))
+    const activeGuideCard = guide?.cards[safeGuideStep]
+    const isLastGuideStep = safeGuideStep >= guideTotal - 1
 
-    const goToStep = (nextIdx: number) => {
-      const clamped = Math.min(Math.max(nextIdx, 0), totalSteps - 1)
-      if (clamped === safeStep) return
+    const goToGuideStep = (nextIdx: number) => {
+      if (guideTotal === 0) return
+      const clamped = Math.min(Math.max(nextIdx, 0), guideTotal - 1)
+      if (clamped === safeGuideStep) return
       triggerHaptic('tap')
-      setGuideDirection(clamped > safeStep ? 1 : -1)
+      setGuideDirection(clamped > safeGuideStep ? 1 : -1)
       setGuideStep(clamped)
     }
 
-    const handleDismissGuide = () => {
-      triggerHaptic('tap')
-      setGuideDismissed(true)
-    }
-
-    const handleReopenGuide = () => {
-      triggerHaptic('tap')
-      setGuideStep(0)
-      setGuideDirection(1)
-      setGuideDismissed(false)
-    }
-
-    const handleTouchStart = (e: TouchEvent<HTMLElement>) => {
+    const handleGuideTouchStart = (e: TouchEvent<HTMLElement>) => {
       guideTouchStartXRef.current = e.touches[0]?.clientX ?? null
     }
 
-    const handleTouchEnd = (e: TouchEvent<HTMLElement>) => {
+    const handleGuideTouchEnd = (e: TouchEvent<HTMLElement>) => {
       const startX = guideTouchStartXRef.current
       guideTouchStartXRef.current = null
       if (startX === null) return
       const endX = e.changedTouches[0]?.clientX ?? startX
       const deltaX = endX - startX
-      if (deltaX <= -44 && !isLastStep) {
-        goToStep(safeStep + 1)
-      } else if (deltaX >= 44 && !isFirstStep) {
-        goToStep(safeStep - 1)
+      if (deltaX <= -44 && !isLastGuideStep) {
+        goToGuideStep(safeGuideStep + 1)
+      } else if (deltaX >= 44 && safeGuideStep > 0) {
+        goToGuideStep(safeGuideStep - 1)
       }
     }
 
-    if (guideDismissed) {
-      return (
-        <div className="flex items-center justify-between gap-3 rounded-2xl bg-white/80 border border-slate-200/80 px-4 py-2.5">
-          <div className="flex items-center gap-2 min-w-0">
-            <CheckCircle weight="fill" className="w-4 h-4 text-emerald-500 shrink-0" />
-            <span className="text-xs font-bold text-slate-600 truncate">
-              {guide.title}
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={handleReopenGuide}
-            className="text-xs font-brand font-black text-blue-600 hover:text-blue-700 shrink-0 cursor-pointer transition-colors"
-          >
-            Lihat lagi
-          </button>
-        </div>
-      )
-    }
-
-    return (
-      <section
-        aria-label={guide.title}
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-        className="bg-white rounded-3xl border border-slate-200/90 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.12)] overflow-hidden"
-      >
-        {/* Top stepper bar */}
-        <div className="flex items-center justify-between gap-3 px-5 pt-4 pb-3 border-b border-slate-100">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-50 text-blue-600 shrink-0">
-              <Sparkle weight="fill" className="w-3.5 h-3.5" />
-            </span>
-            <div className="min-w-0">
-              <p className="text-[10px] font-brand font-black uppercase tracking-wider text-blue-600 leading-none">
-                Mulai dari 0 · Langkah {safeStep + 1} dari {totalSteps}
-              </p>
-              <h2 className="text-xs sm:text-sm font-brand font-extrabold text-slate-800 truncate mt-0.5">
-                {guide.title}
-              </h2>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleDismissGuide}
-            className="text-xs font-bold text-slate-400 hover:text-slate-700 px-2 py-1 rounded-lg hover:bg-slate-100/80 transition-colors shrink-0 cursor-pointer"
-          >
-            Lewati
-          </button>
-        </div>
-
-        {/* Single focused slide body */}
-        <div className="px-5 py-4 sm:px-6 sm:py-5 min-h-[152px] flex flex-col justify-center">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={`${activeCard.badge}-${safeStep}`}
-              initial={{ opacity: 0, x: guideDirection * 18 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: guideDirection * -18 }}
-              transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="space-y-3"
-            >
-              <div className="space-y-1.5">
-                <span className="inline-block text-[11px] font-brand font-black uppercase tracking-wider text-emerald-600">
-                  {activeCard.badge}
-                </span>
-                <h3 className="text-base sm:text-lg font-brand font-black text-slate-900 leading-snug">
-                  {activeCard.heading}
-                </h3>
-                <p className="text-xs sm:text-sm font-medium text-slate-600 leading-relaxed max-w-2xl">
-                  {activeCard.description}
-                </p>
-              </div>
-
-              <div className="inline-flex flex-wrap items-center gap-2 rounded-2xl bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-800">
-                <span className="text-[10px] font-brand font-black uppercase tracking-wider text-slate-400">
-                  Contoh
-                </span>
-                <span className="text-slate-900 break-words">{activeCard.example}</span>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-        {/* Bottom stepper controls & progress dots */}
-        <div className="flex items-center justify-between gap-3 px-5 py-3 bg-slate-50/70 border-t border-slate-100">
-          <div className="flex items-center gap-1.5" role="tablist" aria-label="Langkah panduan pemula">
-            {guide.cards.map((card, idx) => {
-              const isActive = idx === safeStep
-              const isCompleted = idx < safeStep
-              return (
-                <button
-                  key={`dot-${card.badge}-${idx}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-label={`Langkah ${idx + 1}: ${card.heading}`}
-                  onClick={() => goToStep(idx)}
-                  className={`h-2 rounded-full transition-all cursor-pointer ${
-                    isActive
-                      ? 'w-7 bg-blue-600'
-                      : isCompleted
-                        ? 'w-2.5 bg-blue-300 hover:bg-blue-400'
-                        : 'w-2.5 bg-slate-200 hover:bg-slate-300'
-                  }`}
-                />
-              )
-            })}
-          </div>
-
-          <div className="flex items-center gap-2">
-            {!isFirstStep && (
-              <button
-                type="button"
-                onClick={() => goToStep(safeStep - 1)}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-brand font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-200/70 transition-colors cursor-pointer"
-              >
-                <CaretLeft weight="bold" className="w-3.5 h-3.5" />
-                Kembali
-              </button>
-            )}
-
-            {isLastStep ? (
-              <button
-                type="button"
-                onClick={handleDismissGuide}
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-brand font-black shadow-xs transition-colors cursor-pointer"
-              >
-                <CheckCircle weight="fill" className="w-4 h-4" />
-                Paham, Lanjut!
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => goToStep(safeStep + 1)}
-                className="inline-flex items-center gap-1 px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-brand font-black shadow-xs transition-colors cursor-pointer"
-              >
-                Lanjut
-                <CaretRight weight="bold" className="w-3.5 h-3.5" />
-              </button>
-            )}
-          </div>
-        </div>
-      </section>
-    )
-  }
-
-  // Auto-play card 1 then card 2 sequentially when a study batch opens
-  useEffect(() => {
-    manualInteractedRef.current = false
-    if (!leadSpeakText) return
-
-    let cancelled = false
-    let followUpTimer: number | null = null
-    const firstKey = batch ? `batch-${batchNumber}-normal-0` : 'normal-0'
-    const secondKey = batch ? `batch-${batchNumber}-normal-1` : 'normal-1'
-
-    const startTimer = window.setTimeout(() => {
-      if (cancelled || manualInteractedRef.current) return
-      const { autoPlayVoice, audioMode } = useAudioStore.getState()
-      if (!autoPlayVoice || audioMode === 'muted') return
-
-      audioService.stopSpeech()
-      setPlayingKey(firstKey)
-
-      const finishFirst = () => {
-        setPlayingKey((prev) => (prev === firstKey ? null : prev))
-        if (cancelled || manualInteractedRef.current || !secondSpeakText || !batch) {
-          return
-        }
-        followUpTimer = window.setTimeout(() => {
-          if (cancelled || manualInteractedRef.current) return
-          const latest = useAudioStore.getState()
-          if (!latest.autoPlayVoice || latest.audioMode === 'muted') return
-          setPlayingKey(secondKey)
-          const clearSecond = () =>
-            setPlayingKey((prev) => (prev === secondKey ? null : prev))
-          audioService.speakLanguage(secondSpeakText, speechLocale, clearSecond, clearSecond)
-        }, 650)
-      }
-
-      audioService.speakLanguage(leadSpeakText, speechLocale, finishFirst, finishFirst)
-    }, 220)
-
-    return () => {
-      cancelled = true
-      window.clearTimeout(startTimer)
-      if (followUpTimer !== null) {
-        window.clearTimeout(followUpTimer)
-      }
-      audioService.stopSpeech()
-    }
-  }, [batch, batchNumber, leadSpeakText, secondSpeakText, speechLocale])
-
-  // Interleaved mini-batch mode (Opsi A)
-  if (batch) {
-    const resolvedProgress = typeof progressPercent === 'number' ? progressPercent : 10
-    const resolvedCounter =
-      counterLabel || `Materi ${batch.batchNumber}/${batch.totalBatches}`
+    const nextStudyLabel =
+      safeStudyIdx + 1 < studySteps.length ? studySteps[safeStudyIdx + 1].label : ''
 
     return (
       <div className="min-h-screen h-screen flex flex-col bg-[#FAFAF9] text-slate-900 font-sans overflow-hidden">
@@ -393,7 +370,6 @@ export const LessonIntroView: FC<LessonIntroViewProps> = ({
           progressPercent={resolvedProgress}
           progressFillClass="bg-blue-500"
           counterLabel={resolvedCounter}
-          timelineSteps={timelineSteps}
           rightSlot={
             <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-black text-amber-700 shrink-0">
               <Sparkle weight="fill" className="w-4 h-4 text-amber-500" />+{xpReward} XP
@@ -401,261 +377,570 @@ export const LessonIntroView: FC<LessonIntroViewProps> = ({
           }
         />
 
-        <main className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 sm:py-7">
-          <div className="max-w-3xl mx-auto space-y-5 pb-6">
-            {/* Clean Editorial Batch Header (No heavy outer box) */}
-            <header className="flex items-center gap-3.5 sm:gap-4 px-1 pt-0.5">
-              <KodiCharacter
-                emotion="studying"
-                size={56}
-                interactive={false}
-                className="shrink-0"
-              />
-              <div className="space-y-0.5 min-w-0">
-                <p className="text-[11px] font-brand font-extrabold text-blue-600 truncate">
-                  Tahap Materi {batch.batchNumber}/{batch.totalBatches}
-                  <span className="text-slate-300 mx-1.5">·</span>
-                  <span className="text-slate-500 font-bold">{lessonTitle}</span>
-                </p>
-                <h1 className="text-lg sm:text-xl font-brand font-black text-slate-900 leading-tight">
-                  {batch.batchNumber === 1
-                    ? 'Kenali Dulu Sebelum Latihan'
-                    : 'Materi Baru Untuk Soal Berikutnya'}
-                </h1>
-                <p className="text-xs sm:text-sm font-medium text-slate-500 leading-snug">
-                  {displayedItems.length > 0
-                    ? 'Dengarkan pelafalannya (Normal atau 0.6×) lalu langsung praktik.'
-                    : 'Pahami pola kalimat kunci berikut sebelum langsung mengerjakan soal latihan.'}
-                </p>
-              </div>
-            </header>
-
-            {/* Zero-Beginner Opening Guide (Batch 1 Only) */}
-            {renderZeroBeginnerGuide()}
-
-            {/* 2-Card Focused Study Grid (Equal-height balanced cards) */}
-            {displayedItems.length > 0 && (
-              <div
-                className={`grid grid-cols-1 ${
-                  displayedItems.length > 1 ? 'sm:grid-cols-2' : ''
-                } gap-4 items-stretch`}
+        <main className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 sm:py-8 flex flex-col">
+          <div className="max-w-xl w-full mx-auto my-auto space-y-4">
+            {isShowingGuide && guide && activeGuideCard ? (
+              /* PHASE 1: Dedicated Centered Zero-Beginner Primer (Zero Clutter Below) */
+              <section
+                aria-label={guide.title}
+                onTouchStart={handleGuideTouchStart}
+                onTouchEnd={handleGuideTouchEnd}
+                className="bg-white rounded-3xl border border-slate-200/90 shadow-[0_10px_32px_-16px_rgba(15,23,42,0.14)] overflow-hidden"
               >
-                {displayedItems.map((item, idx) => {
-                  const normalKey = `batch-${batchNumber}-normal-${idx}`
-                  const slowKey = `batch-${batchNumber}-slow-${idx}`
-                  const isPlaying = playingKey === normalKey || playingKey === slowKey
-
-                  return (
-                    <div
-                      key={`${item.symbol}-${idx}`}
-                      className={`h-full bg-white rounded-3xl border p-5 shadow-[0_4px_18px_-10px_rgba(15,23,42,0.12)] flex flex-col justify-between gap-4 transition-all ${
-                        isPlaying
-                          ? 'border-blue-400 ring-2 ring-blue-100 -translate-y-0.5'
-                          : 'border-slate-200/90 hover:border-slate-300'
-                      }`}
-                    >
-                      {/* Top: Word + Audio buttons + Meaning */}
-                      <div className="space-y-2.5">
-                        <div className="flex items-start justify-between gap-3">
-                          <span className="text-xl sm:text-2xl font-brand font-black text-slate-900 leading-snug tracking-tight break-words">
-                            {item.symbol}
-                          </span>
-
-                          <div className="flex items-center gap-1.5 shrink-0 pt-0.5">
-                            <button
-                              type="button"
-                              onClick={() => handlePlay(normalKey, item.speakText)}
-                              aria-label={`Putar suara ${item.symbol}`}
-                              className={`h-9 px-3 rounded-full text-[11px] font-brand font-black inline-flex items-center gap-1.5 transition-all cursor-pointer ${
-                                playingKey === normalKey
-                                  ? 'bg-blue-600 text-white shadow-sm'
-                                  : 'bg-blue-50 text-blue-700 hover:bg-blue-100'
-                              }`}
-                            >
-                              <SpeakerHigh weight="fill" className="w-3.5 h-3.5" />
-                              Dengar
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                handlePlay(slowKey, item.speakText, SLOW_SPEECH_RATE)
-                              }
-                              aria-label={`Putar pelan ${item.symbol}`}
-                              className={`h-9 px-2.5 rounded-full border text-[11px] font-brand font-black transition-all cursor-pointer ${
-                                playingKey === slowKey
-                                  ? 'bg-blue-600 border-blue-600 text-white'
-                                  : 'bg-white border-slate-200 text-slate-600 hover:border-blue-300 hover:text-blue-700'
-                              }`}
-                            >
-                              0.6×
-                            </button>
-                          </div>
-                        </div>
-
-                        <div className="space-y-1.5">
-                          <p className="text-sm font-bold text-slate-700 leading-snug">
-                            {item.meaning}
-                          </p>
-                          {renderReadingChip(item.reading, `batch-${batchNumber}-ipa-${idx}`)}
-                        </div>
-                      </div>
-
-                      {/* Bottom-anchored subtle tip */}
-                      <div className="rounded-2xl bg-amber-50/55 border border-amber-200/60 px-3.5 py-2.5 flex items-start gap-2">
-                        <Lightbulb
-                          weight="fill"
-                          className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5"
-                        />
-                        <p className="text-[11px] sm:text-xs font-medium text-amber-950/90 leading-relaxed">
-                          {item.mnemonic}
-                        </p>
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-            )}
-
-            {/* Clean Light Editorial Grammar Formula Card */}
-            {batch.grammarSummary && (
-              <div className="bg-white rounded-3xl border border-slate-200/90 p-5 shadow-[0_4px_18px_-10px_rgba(15,23,42,0.1)] space-y-3.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="w-7 h-7 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                      <BookOpen weight="bold" className="w-4 h-4" />
-                    </span>
+                <div className="flex items-center justify-between gap-3 px-5 sm:px-6 pt-5 pb-4 border-b border-slate-100">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <KodiCharacter
+                      emotion="happy"
+                      size={44}
+                      interactive={false}
+                      className="shrink-0"
+                    />
                     <div className="min-w-0">
-                      <p className="text-[10px] font-brand font-black uppercase tracking-wider text-blue-600 leading-none">
-                        Rumus Pola
+                      <p className="text-[11px] font-brand font-black uppercase tracking-wider text-blue-600 leading-none">
+                        Bekal Pemula · {safeGuideStep + 1} dari {guideTotal}
                       </p>
-                      <h2 className="text-xs sm:text-sm font-brand font-black text-slate-900 truncate mt-0.5">
-                        {batch.grammarSummary.title}
-                      </h2>
+                      <h1 className="text-sm sm:text-base font-brand font-extrabold text-slate-800 truncate mt-1">
+                        {guide.title}
+                      </h1>
                     </div>
                   </div>
-                  <Link
-                    to={`/grammar/${batch.grammarSummary.code}`}
-                    className="text-xs font-brand font-bold text-blue-600 hover:text-blue-700 hover:underline shrink-0"
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      triggerHaptic('tap')
+                      setGuideDismissed(true)
+                    }}
+                    className="text-xs font-brand font-bold text-slate-500 hover:text-slate-900 px-2.5 py-1.5 rounded-xl hover:bg-slate-100 transition-colors shrink-0 cursor-pointer"
                   >
-                    Detail Lengkap →
-                  </Link>
+                    Lewati
+                  </button>
                 </div>
 
-                <div className="rounded-2xl bg-gradient-to-br from-slate-50 via-white to-blue-50/50 border border-slate-200/80 px-4 py-3.5 space-y-2.5">
-                  <p className="text-sm sm:text-base font-brand font-black text-slate-900 tracking-tight leading-relaxed">
-                    {batch.grammarSummary.formula}
-                  </p>
+                <div className="px-6 py-7 sm:px-8 sm:py-8 min-h-[220px] flex flex-col justify-center">
+                  <MotionConfig reducedMotion="user">
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.div
+                        key={`${activeGuideCard.badge}-${safeGuideStep}`}
+                        initial={{ opacity: 0, x: guideDirection * 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: guideDirection * -20 }}
+                        transition={{ duration: 0.18, ease: 'easeOut' }}
+                        className="space-y-4"
+                      >
+                        <span className="inline-flex items-center px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-brand font-black uppercase tracking-wider text-emerald-700">
+                          {activeGuideCard.badge}
+                        </span>
 
-                  {batch.grammarSummary.examples?.[0] && (
-                    <div className="pt-2 border-t border-slate-200/70 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-xs">
-                      <span className="text-[10px] font-brand font-black uppercase tracking-wider text-emerald-600">
-                        Contoh
-                      </span>
-                      <span className="font-bold text-slate-900">
-                        {batch.grammarSummary.examples[0].jp}
-                      </span>
-                      <span className="text-slate-500">
-                        — {batch.grammarSummary.examples[0].id}
-                      </span>
-                    </div>
-                  )}
-
-                  {batch.grammarSummary.formulaReading &&
-                    (isIpaText(batch.grammarSummary.formulaReading) ? (
-                      <div className="pt-0.5 flex flex-wrap items-center gap-2">
-                        {revealedIpaKeys[`batch-${batchNumber}-formula-ipa`] && (
-                          <p className="text-xs font-mono font-semibold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-lg">
-                            {batch.grammarSummary.formulaReading}
+                        <div className="space-y-2">
+                          <h2 className="text-xl sm:text-2xl font-brand font-black text-slate-900 leading-snug">
+                            {activeGuideCard.heading}
+                          </h2>
+                          <p className="text-sm sm:text-base font-medium text-slate-600 leading-relaxed">
+                            {activeGuideCard.description}
                           </p>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => toggleIpaKey(`batch-${batchNumber}-formula-ipa`)}
-                          className="text-[11px] font-brand font-bold text-slate-500 hover:text-blue-700 underline underline-offset-2 cursor-pointer"
-                        >
-                          {revealedIpaKeys[`batch-${batchNumber}-formula-ipa`]
-                            ? 'Sembunyikan Panduan Baca'
-                            : 'Lihat Panduan Baca'}
-                        </button>
-                      </div>
-                    ) : (
-                      <p className="text-xs font-semibold text-slate-600">
-                        Cara baca: {batch.grammarSummary.formulaReading}
-                      </p>
-                    ))}
+                        </div>
+
+                        <div className="rounded-2xl bg-slate-50 border border-slate-200/80 px-4 py-3 space-y-1">
+                          <p className="text-[10px] font-brand font-black uppercase tracking-wider text-slate-400">
+                            Contoh Nyata
+                          </p>
+                          <p className="text-sm font-bold text-slate-800 leading-relaxed break-words">
+                            {activeGuideCard.example}
+                          </p>
+                        </div>
+                      </motion.div>
+                    </AnimatePresence>
+                  </MotionConfig>
                 </div>
 
-                <p className="text-xs font-medium text-slate-600 leading-relaxed">
-                  {batch.grammarSummary.explanation}
-                </p>
-              </div>
-            )}
+                <div className="px-6 py-3.5 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between gap-3">
+                  <div
+                    className="flex items-center gap-2"
+                    role="tablist"
+                    aria-label="Langkah panduan pemula"
+                  >
+                    {guide.cards.map((card, idx) => {
+                      const isActive = idx === safeGuideStep
+                      const isCompleted = idx < safeGuideStep
+                      return (
+                        <button
+                          key={`guide-dot-${card.badge}-${idx}`}
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
+                          aria-label={`Langkah ${idx + 1}: ${card.heading}`}
+                          onClick={() => goToGuideStep(idx)}
+                          className={`h-2 rounded-full transition-all cursor-pointer ${
+                            isActive
+                              ? 'w-8 bg-blue-600'
+                              : isCompleted
+                                ? 'w-3 bg-blue-300 hover:bg-blue-400'
+                                : 'w-3 bg-slate-200 hover:bg-slate-300'
+                          }`}
+                        />
+                      )
+                    })}
+                  </div>
+                  <span className="text-[11px] font-bold text-slate-400">
+                    Geser atau pakai panah ← →
+                  </span>
+                </div>
+              </section>
+            ) : (
+              /* PHASE 2: One-Card-Per-Screen Interactive Study Focus */
+              <>
+                {/* Compact context header */}
+                <header className="flex items-center justify-between gap-3 px-1">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <KodiCharacter
+                      emotion="studying"
+                      size={44}
+                      interactive={false}
+                      className="shrink-0"
+                    />
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-brand font-extrabold text-blue-600 truncate">
+                        {resolvedCounter} · {lessonTitle}
+                      </p>
+                      <h1 className="text-base sm:text-lg font-brand font-black text-slate-900 leading-tight truncate">
+                        {activeStudyStep?.kind === 'grammar'
+                          ? 'Pahami Pola Kalimat Ini'
+                          : 'Dengarkan & Hafalkan Satu per Satu'}
+                      </h1>
+                    </div>
+                  </div>
 
-            {/* Contrastive Warning Tip on Final Batch */}
-            {batch.contrastiveTip && (
-              <div className="bg-amber-50/90 rounded-2xl border-2 border-amber-300/90 px-4 py-3 flex items-start gap-2.5">
-                <Warning weight="fill" className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                <p className="text-xs font-semibold text-amber-950 leading-relaxed">
-                  <span className="font-black">Catatan Penting: </span>
-                  {batch.contrastiveTip}
-                </p>
-              </div>
+                  {hasBeginnerGuide && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        triggerHaptic('tap')
+                        audioService.stopSpeech()
+                        setPlayingKey(null)
+                        setGuideStep(0)
+                        setGuideDismissed(false)
+                      }}
+                      className="text-xs font-brand font-bold text-blue-600 hover:text-blue-700 px-2.5 py-1.5 rounded-xl bg-blue-50/70 hover:bg-blue-100/80 transition-colors shrink-0 cursor-pointer"
+                    >
+                      Panduan 0
+                    </button>
+                  )}
+                </header>
+
+                {/* Compact pill switcher for cards in this batch */}
+                {studySteps.length > 1 && (
+                  <div
+                    role="tablist"
+                    aria-label="Pilih kartu materi"
+                    className="flex flex-wrap items-center gap-2"
+                  >
+                    {studySteps.map((step, idx) => {
+                      const isActive = idx === safeStudyIdx
+                      const isVisited = visitedStepIndices.includes(idx)
+                      return (
+                        <button
+                          key={step.key}
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
+                          onClick={() => goToStudyStep(idx)}
+                          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-brand font-black border transition-all cursor-pointer ${
+                            isActive
+                              ? 'bg-blue-600 border-blue-600 text-white shadow-sm'
+                              : isVisited
+                                ? 'bg-white border-emerald-200 text-slate-700 hover:border-blue-300'
+                                : 'bg-white border-slate-200 text-slate-500 hover:border-slate-300 hover:text-slate-800'
+                          }`}
+                        >
+                          <span
+                            className={`w-4 h-4 rounded-full text-[10px] flex items-center justify-center shrink-0 ${
+                              isActive
+                                ? 'bg-white/20 text-white'
+                                : isVisited
+                                  ? 'bg-emerald-100 text-emerald-700'
+                                  : 'bg-slate-100 text-slate-500'
+                            }`}
+                          >
+                            {!isActive && isVisited ? (
+                              <Check weight="bold" className="w-2.5 h-2.5" />
+                            ) : (
+                              idx + 1
+                            )}
+                          </span>
+                          <span>{step.label}</span>
+                        </button>
+                      )
+                    })}
+                  </div>
+                )}
+
+                {/* Focused Hero Card */}
+                {activeStudyStep && (
+                  <MotionConfig reducedMotion="user">
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.div
+                        key={activeStudyStep.key}
+                        initial={{ opacity: 0, x: studyDirection * 18 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: studyDirection * -18 }}
+                        transition={{ duration: 0.16, ease: 'easeOut' }}
+                      >
+                        {activeStudyStep.kind === 'item' ? (
+                          <article
+                            className={`bg-white rounded-3xl border overflow-hidden shadow-[0_10px_32px_-16px_rgba(15,23,42,0.14)] transition-colors ${
+                              playingKey === `batch-${batchNumber}-normal-${activeStudyStep.itemIdx}` ||
+                              playingKey === `batch-${batchNumber}-slow-${activeStudyStep.itemIdx}`
+                                ? 'border-blue-400 ring-2 ring-blue-100'
+                                : 'border-slate-200/90'
+                            }`}
+                          >
+                            {/* Card utility strip */}
+                            <div className="flex items-center justify-between gap-2 px-5 pt-4 pb-2">
+                              <span className="text-[11px] font-brand font-black uppercase tracking-wider text-slate-400">
+                                Kartu {activeStudyStep.itemIdx + 1} dari {batch.items.length}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  triggerHaptic('tap')
+                                  setHideMeaning((prev) => !prev)
+                                }}
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-brand font-bold text-slate-500 hover:text-blue-700 hover:bg-blue-50 transition-colors cursor-pointer"
+                              >
+                                {hideMeaning ? (
+                                  <>
+                                    <Eye weight="bold" className="w-3.5 h-3.5" />
+                                    Lihat Arti
+                                  </>
+                                ) : (
+                                  <>
+                                    <EyeSlash weight="bold" className="w-3.5 h-3.5" />
+                                    Tutup Arti (Uji Diri)
+                                  </>
+                                )}
+                              </button>
+                            </div>
+
+                            {/* Hero specimen + audio focus */}
+                            <div className="px-6 pt-3 pb-6 text-center bg-gradient-to-b from-white to-slate-50/70 border-b border-slate-100 space-y-4">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handlePlay(
+                                    `batch-${batchNumber}-normal-${activeStudyStep.itemIdx}`,
+                                    activeStudyStep.item.speakText
+                                  )
+                                }
+                                aria-label={`Putar pengucapan ${activeStudyStep.item.symbol}`}
+                                className="w-full py-3 px-2 rounded-2xl hover:bg-blue-50/50 active:scale-[0.99] transition-all cursor-pointer group"
+                              >
+                                <span
+                                  className={`block font-brand font-black text-slate-900 break-words ${getSymbolSizeClass(
+                                    activeStudyStep.item.symbol
+                                  )}`}
+                                >
+                                  {activeStudyStep.item.symbol}
+                                </span>
+                                <span className="inline-block mt-2 text-[11px] font-semibold text-slate-400 group-hover:text-blue-600 transition-colors">
+                                  Ketuk huruf/kata untuk dengar lagi
+                                </span>
+                              </button>
+
+                              {!hideMeaning &&
+                                renderReadingChip(
+                                  activeStudyStep.item.reading,
+                                  `batch-${batchNumber}-ipa-${activeStudyStep.itemIdx}`,
+                                  true
+                                )}
+
+                              <div className="flex items-center justify-center gap-2.5 pt-1">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    handlePlay(
+                                      `batch-${batchNumber}-normal-${activeStudyStep.itemIdx}`,
+                                      activeStudyStep.item.speakText
+                                    )
+                                  }
+                                  className={`h-10 px-5 rounded-full text-xs font-brand font-black inline-flex items-center gap-2 transition-all cursor-pointer ${
+                                    playingKey === `batch-${batchNumber}-normal-${activeStudyStep.itemIdx}`
+                                      ? 'bg-blue-600 text-white shadow-sm'
+                                      : 'bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200/70'
+                                  }`}
+                                >
+                                  <SpeakerHigh weight="fill" className="w-4 h-4" />
+                                  {playingKey === `batch-${batchNumber}-normal-${activeStudyStep.itemIdx}`
+                                    ? 'Memutar...'
+                                    : 'Dengar Normal'}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    handlePlay(
+                                      `batch-${batchNumber}-slow-${activeStudyStep.itemIdx}`,
+                                      activeStudyStep.item.speakText,
+                                      SLOW_SPEECH_RATE
+                                    )
+                                  }
+                                  className={`h-10 px-4 rounded-full border text-xs font-brand font-black transition-all cursor-pointer ${
+                                    playingKey === `batch-${batchNumber}-slow-${activeStudyStep.itemIdx}`
+                                      ? 'bg-blue-600 border-blue-600 text-white shadow-sm'
+                                      : 'bg-white border-slate-200 text-slate-600 hover:border-blue-300 hover:text-blue-700'
+                                  }`}
+                                >
+                                  0.6× Pelan
+                                </button>
+                              </div>
+                            </div>
+
+                            {/* Meaning & mnemonic anchor */}
+                            <div className="p-5 sm:p-6 space-y-3">
+                              {hideMeaning ? (
+                                <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 px-4 py-4 text-center space-y-2">
+                                  <p className="text-xs sm:text-sm font-semibold text-slate-600">
+                                    Mode uji diri aktif — ingat bunyi &amp; artinya dulu!
+                                  </p>
+                                  <button
+                                    type="button"
+                                    onClick={() => setHideMeaning(false)}
+                                    className="text-xs font-brand font-black text-blue-600 hover:underline cursor-pointer"
+                                  >
+                                    Tampilkan Jawaban &amp; Trik Ingat
+                                  </button>
+                                </div>
+                              ) : (
+                                <>
+                                  <div className="space-y-0.5 text-center sm:text-left">
+                                    <p className="text-[10px] font-brand font-black uppercase tracking-wider text-slate-400">
+                                      Arti &amp; Cara Baca
+                                    </p>
+                                    <p className="text-base sm:text-lg font-brand font-black text-slate-900 leading-snug">
+                                      {activeStudyStep.item.meaning}
+                                    </p>
+                                  </div>
+
+                                  <div className="rounded-2xl bg-amber-50/65 border border-amber-200/70 px-4 py-3 flex items-start gap-2.5">
+                                    <Lightbulb
+                                      weight="fill"
+                                      className="w-4 h-4 text-amber-500 shrink-0 mt-0.5"
+                                    />
+                                    <p className="text-xs sm:text-[13px] font-medium text-amber-950/90 leading-relaxed">
+                                      {activeStudyStep.item.mnemonic}
+                                    </p>
+                                  </div>
+                                </>
+                              )}
+                            </div>
+                          </article>
+                        ) : (
+                          /* Dedicated Grammar Focus Card */
+                          <article className="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-[0_10px_32px_-16px_rgba(15,23,42,0.14)] space-y-4">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <div className="flex items-center gap-2.5 min-w-0">
+                                <span className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                                  <BookOpen weight="bold" className="w-4 h-4" />
+                                </span>
+                                <div className="min-w-0">
+                                  <p className="text-[10px] font-brand font-black uppercase tracking-wider text-blue-600 leading-none">
+                                    Rumus Pola · {activeStudyStep.grammar.code}
+                                  </p>
+                                  <h2 className="text-sm sm:text-base font-brand font-black text-slate-900 truncate mt-0.5">
+                                    {activeStudyStep.grammar.title}
+                                  </h2>
+                                </div>
+                              </div>
+                              <Link
+                                to={`/grammar/${activeStudyStep.grammar.code}`}
+                                className="text-xs font-brand font-bold text-blue-600 hover:text-blue-700 hover:underline shrink-0"
+                              >
+                                Detail Lengkap →
+                              </Link>
+                            </div>
+
+                            <div className="rounded-2xl bg-slate-900 text-white px-4 py-4 space-y-1.5">
+                              <p className="text-[10px] font-brand font-black uppercase tracking-wider text-emerald-300">
+                                Susunan Kalimat
+                              </p>
+                              <p className="text-base sm:text-lg font-brand font-black tracking-tight leading-relaxed">
+                                {activeStudyStep.grammar.formula}
+                              </p>
+                              {activeStudyStep.grammar.formulaReading &&
+                                (isIpaText(activeStudyStep.grammar.formulaReading) ? (
+                                  <div className="pt-0.5 flex flex-wrap items-center gap-2">
+                                    {revealedIpaKeys[`batch-${batchNumber}-formula-ipa`] && (
+                                      <p className="text-xs font-mono font-semibold text-blue-200">
+                                        {activeStudyStep.grammar.formulaReading}
+                                      </p>
+                                    )}
+                                    <button
+                                      type="button"
+                                      onClick={() => toggleIpaKey(`batch-${batchNumber}-formula-ipa`)}
+                                      className="text-[11px] font-brand font-bold text-blue-300 hover:text-blue-200 underline underline-offset-2 cursor-pointer"
+                                    >
+                                      {revealedIpaKeys[`batch-${batchNumber}-formula-ipa`]
+                                        ? 'Sembunyikan Panduan Baca'
+                                        : 'Lihat Panduan Baca'}
+                                    </button>
+                                  </div>
+                                ) : (
+                                  <p className="text-xs font-semibold text-slate-300">
+                                    Cara baca: {activeStudyStep.grammar.formulaReading}
+                                  </p>
+                                ))}
+                            </div>
+
+                            <p className="text-xs sm:text-sm font-medium text-slate-600 leading-relaxed">
+                              {activeStudyStep.grammar.explanation}
+                            </p>
+
+                            {activeStudyStep.grammar.examples?.[0] && (
+                              <div className="rounded-2xl bg-slate-50 border border-slate-200/80 px-4 py-3 flex items-center justify-between gap-3">
+                                <div className="min-w-0 space-y-0.5">
+                                  <p className="text-[10px] font-brand font-black uppercase tracking-wider text-emerald-600">
+                                    Contoh Nyata
+                                  </p>
+                                  <p className="text-sm font-black text-slate-900 break-words">
+                                    {activeStudyStep.grammar.examples[0].jp}
+                                  </p>
+                                  <p className="text-xs text-slate-600">
+                                    {activeStudyStep.grammar.examples[0].id}
+                                  </p>
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    handlePlay(
+                                      `batch-${batchNumber}-grammar-ex`,
+                                      activeStudyStep.grammar.examples![0].jp
+                                    )
+                                  }
+                                  aria-label="Putar contoh kalimat"
+                                  className={`h-9 px-3 rounded-full text-xs font-brand font-black inline-flex items-center gap-1.5 shrink-0 transition-all cursor-pointer ${
+                                    playingKey === `batch-${batchNumber}-grammar-ex`
+                                      ? 'bg-blue-600 text-white'
+                                      : 'bg-blue-50 text-blue-700 hover:bg-blue-100'
+                                  }`}
+                                >
+                                  <SpeakerHigh weight="fill" className="w-3.5 h-3.5" />
+                                  Dengar
+                                </button>
+                              </div>
+                            )}
+                          </article>
+                        )}
+                      </motion.div>
+                    </AnimatePresence>
+                  </MotionConfig>
+                )}
+
+                {isLastStudyStep && batch.contrastiveTip && (
+                  <div className="bg-amber-50/90 rounded-2xl border border-amber-300/90 px-4 py-3 flex items-start gap-2.5">
+                    <Warning weight="fill" className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                    <p className="text-xs font-semibold text-amber-950 leading-relaxed">
+                      <span className="font-black">Catatan Penting: </span>
+                      {batch.contrastiveTip}
+                    </p>
+                  </div>
+                )}
+              </>
             )}
           </div>
         </main>
 
+        {/* Single Unambiguous Bottom Action Bar */}
         <footer className="shrink-0 bg-white border-t-2 border-slate-200 px-4 sm:px-6 py-4">
-          <div className="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-start">
-              {deck.kanaLinkScript ? (
-                <Link
-                  to={`/kana/${deck.kanaLinkScript}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-brand font-black text-emerald-700 hover:text-emerald-800 px-3 py-2 rounded-xl hover:bg-emerald-50 transition-colors"
+          <div className="max-w-xl mx-auto flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
+            <div className="flex items-center justify-between sm:justify-start gap-3 w-full sm:w-auto">
+              {isShowingGuide ? (
+                safeGuideStep > 0 ? (
+                  <button
+                    type="button"
+                    onClick={() => goToGuideStep(safeGuideStep - 1)}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-brand font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
+                  >
+                    <ArrowLeft weight="bold" className="w-4 h-4" />
+                    Kembali
+                  </button>
+                ) : (
+                  renderScriptHelperLink() ?? (
+                    <span className="text-xs font-semibold text-slate-400">
+                      Panduan singkat
+                    </span>
+                  )
+                )
+              ) : safeStudyIdx > 0 ? (
+                <button
+                  type="button"
+                  onClick={() => goToStudyStep(safeStudyIdx - 1)}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-brand font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
                 >
-                  <Translate weight="bold" className="w-4 h-4" />
-                  Tabel{' '}
-                  {deck.kanaLinkScript === 'katakana'
-                    ? 'Katakana'
-                    : deck.kanaLinkScript === 'kanji'
-                      ? 'Kanji'
-                      : 'Hiragana'}
-                </Link>
-              ) : speechLocale === 'de-DE' ? (
-                <Link
-                  to="/alfabet/de"
-                  className="inline-flex items-center gap-1.5 text-xs font-brand font-black text-blue-700 hover:text-blue-800 px-3 py-2 rounded-xl hover:bg-blue-50 transition-colors"
-                >
-                  <Translate weight="bold" className="w-4 h-4" />
-                  Huruf &amp; Bunyi Jerman (Ä Ö Ü ß)
-                </Link>
-              ) : speechLocale === 'en-US' ? (
-                <Link
-                  to="/alfabet/en"
-                  className="inline-flex items-center gap-1.5 text-xs font-brand font-black text-blue-700 hover:text-blue-800 px-3 py-2 rounded-xl hover:bg-blue-50 transition-colors"
-                >
-                  <Translate weight="bold" className="w-4 h-4" />
-                  Bunyi &amp; Ejaan Inggris (th, sh, A–Z)
-                </Link>
+                  <ArrowLeft weight="bold" className="w-4 h-4" />
+                  Kartu Sebelumnya
+                </button>
               ) : (
-                <span className="text-xs font-semibold text-slate-500">
-                  {resolvedCounter}
-                </span>
+                renderScriptHelperLink()
+              )}
+
+              {(isShowingGuide || !isLastStudyStep) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    triggerHaptic('tap')
+                    audioService.stopSpeech()
+                    onStartQuiz()
+                  }}
+                  className="text-xs font-brand font-bold text-slate-500 hover:text-blue-700 px-2.5 py-1.5 rounded-lg hover:bg-blue-50 transition-colors cursor-pointer"
+                >
+                  Langsung Latihan →
+                </button>
               )}
             </div>
 
-            <Button3D
-              variant="emerald"
-              size="lg"
-              onClick={() => {
-                triggerHaptic('tap')
-                audioService.stopSpeech()
-                onStartQuiz()
-              }}
-              className="w-full sm:w-auto text-sm"
-            >
-              <span>Lanjut ke Soal Latihan</span>
-              <ArrowRight weight="bold" className="w-4 h-4" />
-            </Button3D>
+            {isShowingGuide ? (
+              <Button3D
+                variant={isLastGuideStep ? 'emerald' : 'blue'}
+                size="lg"
+                onClick={() => {
+                  triggerHaptic('tap')
+                  if (isLastGuideStep) {
+                    setGuideDismissed(true)
+                  } else {
+                    goToGuideStep(safeGuideStep + 1)
+                  }
+                }}
+                className="w-full sm:w-auto text-sm"
+              >
+                <span>
+                  {isLastGuideStep ? 'Mulai Kenalan Materi' : 'Lanjut Tips Berikutnya'}
+                </span>
+                <ArrowRight weight="bold" className="w-4 h-4" />
+              </Button3D>
+            ) : !isLastStudyStep ? (
+              <Button3D
+                variant="blue"
+                size="lg"
+                onClick={() => goToStudyStep(safeStudyIdx + 1)}
+                className="w-full sm:w-auto text-sm"
+              >
+                <span>Lanjut: {nextStudyLabel}</span>
+                <ArrowRight weight="bold" className="w-4 h-4" />
+              </Button3D>
+            ) : (
+              <Button3D
+                variant="emerald"
+                size="lg"
+                onClick={() => {
+                  triggerHaptic('tap')
+                  audioService.stopSpeech()
+                  onStartQuiz()
+                }}
+                className="w-full sm:w-auto text-sm"
+              >
+                <span>Mulai Soal Latihan</span>
+                <ArrowRight weight="bold" className="w-4 h-4" />
+              </Button3D>
+            )}
           </div>
         </footer>
       </div>
@@ -763,7 +1048,6 @@ export const LessonIntroView: FC<LessonIntroViewProps> = ({
 
           {activeSlide === 'vocab' && (
             <div className="space-y-4">
-              {renderZeroBeginnerGuide()}
               {deck.items.length > 0 ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {deck.items.map((item, idx) => {
@@ -1024,18 +1308,12 @@ export const LessonIntroView: FC<LessonIntroViewProps> = ({
                 <ArrowLeft weight="bold" className="w-4 h-4" />
                 Sebelumnya
               </button>
-            ) : deck.kanaLinkScript ? (
-              <Link
-                to={`/kana/${deck.kanaLinkScript}`}
-                className="inline-flex items-center gap-1.5 text-xs font-brand font-black text-emerald-700 hover:text-emerald-800 px-3 py-2 rounded-xl hover:bg-emerald-50 transition-colors"
-              >
-                <Translate weight="bold" className="w-4 h-4" />
-                Tabel {deck.kanaLinkScript === 'katakana' ? 'Katakana' : deck.kanaLinkScript === 'kanji' ? 'Kanji' : 'Hiragana'}
-              </Link>
             ) : (
-              <span className="text-xs font-medium text-slate-500">
-                Langkah {currentSlideIndex + 1} dari 3
-              </span>
+              renderScriptHelperLink() ?? (
+                <span className="text-xs font-medium text-slate-500">
+                  Langkah {currentSlideIndex + 1} dari 3
+                </span>
+              )
             )}
 
             <button

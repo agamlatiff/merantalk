@@ -188,6 +188,9 @@ export const ExercisePromptRenderer = ({
 }: ExercisePromptRendererProps) => {
   const activeLanguageCode = useActiveLanguageCode()
   const isJapanese = supportsKanaBoard(activeLanguageCode)
+  const targetLanguageLabel = activeLanguageCode.startsWith('de')
+    ? 'Bahasa Jerman'
+    : 'Bahasa Inggris'
   const [manualTypingExerciseId, setManualTypingExerciseId] = useState<string | null>(null)
   const [romajiShownExerciseId, setRomajiShownExerciseId] = useState<string | null>(null)
   const [ipaGuideExerciseId, setIpaGuideExerciseId] = useState<string | null>(null)
@@ -731,7 +734,7 @@ export const ExercisePromptRenderer = ({
               >
                 {isJapanese
                   ? 'Ketik Bacaan (Romaji atau Hiragana)'
-                  : 'Ketik Kalimat dalam Bahasa Inggris'}
+                  : `Ketik Kalimat dalam ${targetLanguageLabel}`}
               </label>
               <input
                 id={`speaking-manual-${exercise.id}`}
@@ -893,7 +896,7 @@ export const ExercisePromptRenderer = ({
               <PencilSimple weight="bold" className="w-4 h-4 text-blue-600" />
               {isJapanese
                 ? 'Ketik jawaban dalam Hiragana, Kanji, atau Romaji'
-                : 'Ketik jawaban dalam Bahasa Inggris'}
+                : `Ketik jawaban dalam ${targetLanguageLabel}`}
             </label>
             <input
               id={`free-typing-${exercise.id}`}

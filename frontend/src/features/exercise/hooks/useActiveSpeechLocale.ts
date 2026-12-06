@@ -40,6 +40,17 @@ export const useActiveLanguageCode = (): string => {
   return useMemo(() => {
     if (!isGuest) {
       const enrollments = enrollmentsQuery.data ?? []
+      if (routeLanguageId) {
+        const requested = routeLanguageId.trim().toLowerCase()
+        const matched = enrollments.find(
+          (item) =>
+            item.language_id?.toLowerCase() === requested ||
+            item.language?.code?.trim().toLowerCase() === requested
+        )
+        if (matched?.language?.code) {
+          return matched.language.code.trim().toLowerCase()
+        }
+      }
       const active = enrollments.find((item) => item.is_active) ?? enrollments[0]
       return active?.language?.code?.trim().toLowerCase() || 'ja'
     }

@@ -353,15 +353,47 @@ export const FlashcardPage = () => {
   const levelCounts = useMemo<Record<string, number>>(() => {
     const raw = deckPages?.pages[0]?.level_counts
     const counts: Record<string, number> = {
-      ALL: raw?.ALL ?? 0,
+      ALL: 0,
     }
+    let accessibleAllCount = 0
     for (const code of levelCodes) {
-      counts[code] = raw?.[code] ?? 0
+      const c = raw?.[code] ?? 0
+      counts[code] = c
+      if (checkLevelAccess(code, { isAuthenticated, isPro }).allowed) {
+        accessibleAllCount += c
+      }
     }
+    counts.ALL = raw ? accessibleAllCount : 0
     return counts
-  }, [deckPages, levelCodes])
+  }, [deckPages, isAuthenticated, isPro, levelCodes])
 
-  const totalFilteredCount = deckPages?.pages[0]?.total_count ?? loadedDecks.length
+  const totalFilteredCount =
+    levelFilter === 'ALL'
+      ? Math.max(levelCounts.ALL, loadedDecks.length)
+      : (deckPages?.pages[0]?.total_count ?? loadedDecks.length)
+
+  useEffect(() => {
+    if (
+      mode === 'lobby' &&
+      levelFilter === 'ALL' &&
+      loadedDecks.length === 0 &&
+      hasNextPage &&
+      !isFetchingNextPage &&
+      !decksLoading &&
+      !decksError
+    ) {
+      void fetchNextPage()
+    }
+  }, [
+    decksError,
+    decksLoading,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    levelFilter,
+    loadedDecks.length,
+    mode,
+  ])
 
   useEffect(() => {
     if (mode !== 'lobby' || !hasNextPage || isFetchingNextPage) return
@@ -1433,7 +1465,7 @@ export const FlashcardPage = () => {
                 Coba Muat Ulang
               </Button3D>
             </div>
-          ) : loadedDecks.length === 0 ? (
+          ) : loadedDecks.length === 0 && !hasNextPage ? (
             <div className="bg-white border-2 border-slate-200/90 rounded-3xl p-8 text-center space-y-3 shadow-[0_4px_0_0_#E2E8F0]">
               <div className="flex justify-center">
                 <KodiCharacter emotion="curious" size={88} interactive />

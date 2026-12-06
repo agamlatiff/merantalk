@@ -20,8 +20,10 @@ import { invalidateLearningSessionCaches } from '@/features/exercise/utils/sessi
 import {
   computeElapsedSeconds,
   resolveExerciseSpokenText,
+  resolveSpeechLocale,
 } from '@/features/exercise/utils/exerciseHelpers'
-import { isCheckpointLesson } from '@/features/exercise/constants/lessonIntroCards'
+import { isCheckpointLesson } from '@/features/exercise/constants/lessonIntroUtils'
+import { ensureIntroDecksLoaded } from '@/features/exercise/constants/lessonIntroLoader'
 import type {
   LessonCompletionNavigationState,
   SubmitExerciseAnswerResponse,
@@ -95,7 +97,7 @@ export const useLearnWorkspace = (id?: string) => {
   const queryClient = useQueryClient()
   const updateUser = useAuthStore((state) => state.updateUser)
   const isAuthenticated = useAuthStore((state) =>
-    Boolean(state.isAuthenticated && state.user)
+    Boolean(state.isAuthenticated && (state.refreshToken || state.accessToken) && state.user)
   )
   const userId = useAuthStore((state) => state.user?.id ?? 'anonymous')
   const isGuest = !isAuthenticated
@@ -128,7 +130,11 @@ export const useLearnWorkspace = (id?: string) => {
 
   const lessonQuery = useQuery({
     queryKey: [...LESSON_DETAIL_QUERY_KEY, userId, id],
-    queryFn: ({ signal }) => curriculumService.getLessonDetail(id!, { signal }),
+    queryFn: async ({ signal }) => {
+      const detail = await curriculumService.getLessonDetail(id!, { signal })
+      await ensureIntroDecksLoaded(detail.slug)
+      return detail
+    },
     enabled: Boolean(id),
     retry: false,
   })
@@ -149,7 +155,14 @@ export const useLearnWorkspace = (id?: string) => {
   const currentExercise = exercises[safeIndex] ?? null
   const currentExerciseType = currentExercise?.exercise_type ?? ''
 
-  const speechLocale = useActiveSpeechLocale()
+  const activeSpeechLocale = useActiveSpeechLocale()
+  const speechLocale = useMemo(() => {
+    const slug = (lesson?.slug || id || '').toLowerCase()
+    if (slug.startsWith('en-') || slug.startsWith('en_')) return resolveSpeechLocale('en-us')
+    if (slug.startsWith('de-') || slug.startsWith('de_')) return resolveSpeechLocale('de')
+    if (/^n[1-5]-/.test(slug)) return resolveSpeechLocale('ja')
+    return activeSpeechLocale
+  }, [activeSpeechLocale, id, lesson?.slug])
   const [isFinishingSession, setIsFinishingSession] = useState(false)
 
   const {

@@ -37,8 +37,8 @@ import { extractApiErrorMessage } from '@/shared/services/api'
 import {
   useActiveLanguageCode,
   useActiveLanguageId,
-  useActiveSpeechLocale,
 } from '@/features/exercise/hooks/useActiveSpeechLocale'
+import { resolveSpeechLocale } from '@/features/exercise/utils/exerciseHelpers'
 import { getDefaultBeginnerLevel } from '@/shared/constants/languageCatalog'
 import { audioService } from '@/shared/services/audioService'
 import { triggerHaptic } from '@/shared/utils/haptics'
@@ -100,13 +100,18 @@ export const GrammarDetailPage = () => {
   const userIdKey = userData.user?.id ?? 'anonymous'
   const activeLanguageCode = useActiveLanguageCode()
   const activeLanguageId = useActiveLanguageId()
-  const speechLocale = useActiveSpeechLocale()
   const effectiveLanguageCode =
     targetId.startsWith('en-') || targetId.startsWith('gp-en-')
       ? 'en-us'
       : targetId.startsWith('de-') || targetId.startsWith('gp-de-')
         ? 'de'
         : activeLanguageCode
+  const speechLocale = resolveSpeechLocale(effectiveLanguageCode)
+  const effectiveHtmlLang = effectiveLanguageCode.startsWith('ja')
+    ? 'ja'
+    : effectiveLanguageCode.startsWith('de')
+      ? 'de'
+      : 'en'
   const isCefrGrammar =
     effectiveLanguageCode.startsWith('en') ||
     effectiveLanguageCode === 'de' ||
@@ -723,7 +728,7 @@ export const GrammarDetailPage = () => {
                                   }`}
                                 >
                                   <span
-                                    lang="ja"
+                                    lang={effectiveHtmlLang}
                                     className="block text-lg sm:text-2xl font-bold text-slate-900 leading-snug"
                                   >
                                     {tok.jp}

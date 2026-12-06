@@ -257,19 +257,22 @@ export const CurriculumPage = () => {
           )}
 
           {/* ── GUEST PREVIEW MODE WELCOME BANNER ── */}
-          {status.isGuest && !status.isGuestBannerDismissed && (
-            <div className="bg-gradient-to-r from-blue-50 via-sky-50/75 to-white border-2 border-blue-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
-              <div className="flex items-start gap-2.5 min-w-0">
-                <Sparkle weight="fill" className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
-                <div className="min-w-0">
-                  <p className="font-brand font-black text-xs sm:text-sm text-slate-900">
-                    Mode Coba Tanpa Login Aktif — Unit 1 Terbuka Penuh!
-                  </p>
-                  <p className="text-xs text-slate-600 font-medium">
-                    Klik pelajaran Unit 1 di bawah untuk langsung belajar. Daftar akun gratis kapan saja untuk menyimpan XP &amp; membuka seluruh unit lanjutan.
-                  </p>
+          {status.isGuest && !status.isGuestBannerDismissed && (() => {
+            const firstUnitNum =
+              curriculum.data?.units?.some((u) => u.order_index === 0) ? 0 : 1
+            return (
+              <div className="bg-gradient-to-r from-blue-50 via-sky-50/75 to-white border-2 border-blue-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+                <div className="flex items-start gap-2.5 min-w-0">
+                  <Sparkle weight="fill" className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
+                  <div className="min-w-0">
+                    <p className="font-brand font-black text-xs sm:text-sm text-slate-900">
+                      Mode Coba Tanpa Login Aktif — Unit {firstUnitNum} Terbuka Penuh!
+                    </p>
+                    <p className="text-xs text-slate-600 font-medium">
+                      Klik pelajaran Unit {firstUnitNum} di bawah untuk langsung belajar. Daftar akun gratis kapan saja untuk menyimpan XP &amp; membuka seluruh unit lanjutan.
+                    </p>
+                  </div>
                 </div>
-              </div>
               <div className="flex items-center gap-2 shrink-0">
                 <Link
                   to="/register?from=guest"
@@ -288,7 +291,8 @@ export const CurriculumPage = () => {
                 </button>
               </div>
             </div>
-          )}
+            )
+          })()}
 
           {/* ── INACTIVE LANGUAGE ACTIVATION BANNER ── */}
           {curriculum.isViewingInactiveTrack && activeLanguage && (

@@ -152,7 +152,7 @@ export const GrammarPage = () => {
 
   const levelCounts = useMemo(() => {
     const counts: Record<string, number> = {
-      ALL: grammarPoints.length,
+      ALL: 0,
     }
     for (const code of levelCodes) {
       counts[code] = 0
@@ -160,21 +160,33 @@ export const GrammarPage = () => {
     for (const point of grammarPoints) {
       const code = (point.level_code ?? defaultLevel).toUpperCase()
       counts[code] = (counts[code] ?? 0) + 1
+      if (checkLevelAccess(code, { isAuthenticated, isPro }).allowed) {
+        counts.ALL += 1
+      }
     }
     return counts
-  }, [defaultLevel, grammarPoints, levelCodes])
+  }, [defaultLevel, grammarPoints, isAuthenticated, isPro, levelCodes])
 
   const levelMasteryStats = useMemo(() => {
     const matching =
       levelFilter === 'ALL'
-        ? grammarPoints
-        : grammarPoints.filter((p) => (p.level_code ?? defaultLevel).toUpperCase() === levelFilter)
+        ? grammarPoints.filter((p) =>
+            checkLevelAccess((p.level_code ?? defaultLevel).toUpperCase(), {
+              isAuthenticated,
+              isPro,
+            }).allowed
+          )
+        : checkLevelAccess(levelFilter, { isAuthenticated, isPro }).allowed
+          ? grammarPoints.filter(
+              (p) => (p.level_code ?? defaultLevel).toUpperCase() === levelFilter
+            )
+          : []
     const understoodCount = matching.filter((p) => p.is_understood).length
     return {
       understoodCount,
       totalInLevel: matching.length,
     }
-  }, [defaultLevel, grammarPoints, levelFilter])
+  }, [defaultLevel, grammarPoints, isAuthenticated, isPro, levelFilter])
 
   const categoryOptions = useMemo(() => {
     const seen = new Set<string>()
@@ -194,10 +206,11 @@ export const GrammarPage = () => {
     () =>
       grammarPoints.filter((point) => {
         const levelCode = (point.level_code ?? defaultLevel).toUpperCase()
+        if (!checkLevelAccess(levelCode, { isAuthenticated, isPro }).allowed) return false
         if (levelFilter !== 'ALL' && levelCode !== levelFilter) return false
         return isGrammarPointDueForReview(point)
       }),
-    [defaultLevel, grammarPoints, levelFilter]
+    [defaultLevel, grammarPoints, isAuthenticated, isPro, levelFilter]
   )
 
   const filteredPoints = useMemo(() => {

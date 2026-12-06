@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { useAuthStore } from '@/features/auth/store/authStore'
@@ -11,10 +11,12 @@ import {
   curriculumService,
   LESSON_DETAIL_QUERY_KEY,
 } from '@/features/curriculum/services/curriculumService'
+import type { LessonIntroItem } from '@/features/exercise/constants/lessonIntroUtils'
 import {
-  buildDynamicLessonIntroDeck,
-  type LessonIntroItem,
-} from '@/features/exercise/constants/lessonIntroCards'
+  buildLazyDynamicLessonIntroDeck,
+  ensureIntroDecksLoaded,
+} from '@/features/exercise/constants/lessonIntroLoader'
+import { resolveSpeechLocale } from '@/features/exercise/utils/exerciseHelpers'
 import type { LessonCompletionNavigationState } from '@/features/exercise/types/exercise'
 import { audioEngine } from '@/shared/utils/audio'
 import { triggerHaptic } from '@/shared/utils/haptics'
@@ -45,8 +47,9 @@ export const useLessonCompletePage = () => {
     () => getGuestTotalXp(guestLessons),
     [guestLessons]
   )
-  const speechLocale = useActiveSpeechLocale()
+  const defaultSpeechLocale = useActiveSpeechLocale()
   const activeLanguageCode = useActiveLanguageCode()
+  const [introChunkVersion, setIntroChunkVersion] = useState(0)
   const fanfarePlayedRef = useRef(false)
 
   const rawState = (location.state ?? null) as LessonCompletionNavigationState | null
@@ -57,7 +60,11 @@ export const useLessonCompletePage = () => {
 
   const fallbackLessonQuery = useQuery({
     queryKey: [...LESSON_DETAIL_QUERY_KEY, user?.id ?? 'anonymous', id],
-    queryFn: ({ signal }) => curriculumService.getLessonDetail(id!, { signal }),
+    queryFn: async ({ signal }) => {
+      const detail = await curriculumService.getLessonDetail(id!, { signal })
+      await ensureIntroDecksLoaded(detail.slug)
+      return detail
+    },
     enabled: state === null && Boolean(id),
     retry: false,
   })
@@ -87,6 +94,26 @@ export const useLessonCompletePage = () => {
   const completionResult = state?.completionResult
   const lesson = state?.lesson ?? fallbackLessonQuery.data ?? null
 
+  useEffect(() => {
+    const slug = lesson?.slug
+    if (!slug) return
+    let cancelled = false
+    void ensureIntroDecksLoaded(slug).then(() => {
+      if (!cancelled) setIntroChunkVersion((v) => v + 1)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [lesson?.slug])
+
+  const speechLocale = useMemo(() => {
+    const slug = (lesson?.slug || id || '').toLowerCase()
+    if (slug.startsWith('en-') || slug.startsWith('en_')) return resolveSpeechLocale('en-us')
+    if (slug.startsWith('de-') || slug.startsWith('de_')) return resolveSpeechLocale('de')
+    if (/^n[1-5]-/.test(slug)) return resolveSpeechLocale('ja')
+    return defaultSpeechLocale
+  }, [defaultSpeechLocale, id, lesson?.slug])
+
   const isGuestTrial = Boolean(state?.isGuestTrial || (isGuest && guestFallback))
   const lessonTitle = lesson?.title ?? guestFallback?.lessonTitle ?? 'Pelajaran Kurikulum'
   const xpEarned =
@@ -113,8 +140,8 @@ export const useLessonCompletePage = () => {
   const awardedBadges = completionResult?.awarded_badges ?? []
 
   const learnedItems: LessonIntroItem[] = useMemo(() => {
-    if (!lesson) return []
-    const deck = buildDynamicLessonIntroDeck(lesson)
+    if (!lesson || introChunkVersion < 0) return []
+    const deck = buildLazyDynamicLessonIntroDeck(lesson)
     if (deck?.items && deck.items.length > 0) {
       return deck.items.slice(0, 6)
     }
@@ -125,7 +152,7 @@ export const useLessonCompletePage = () => {
       mnemonic: item.mnemonic,
       speakText: item.speak_text || item.symbol,
     }))
-  }, [lesson])
+  }, [lesson, introChunkVersion])
 
   const handleNextLesson = useCallback(() => {
     triggerHaptic('success')

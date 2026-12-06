@@ -20,9 +20,11 @@ import {
   resolveMapCategoryTokens,
   MAP_MODAL_TOKENS,
 } from "@/features/curriculum/tokens/curriculumTokens"
-import { NODE_PREVIEWS_N4_N3 } from '@/features/exercise/constants/lessonIntroN4N3'
-import { NODE_PREVIEWS_N2_N1 } from '@/features/exercise/constants/lessonIntroN2N1'
-import { NODE_PREVIEWS_N4_N1_EXPANSION } from '@/features/exercise/constants/lessonIntroN4N1Expansion'
+import {
+  NODE_PREVIEWS_N4_N3,
+  NODE_PREVIEWS_N2_N1,
+  NODE_PREVIEWS_N4_N1_EXPANSION,
+} from '@/features/exercise/constants/nodePreviewsRegistry'
 import { CurriculumModalNodeIcon } from './CurriculumNodeIcon'
 
 export interface CurriculumNodeDetailModalProps {

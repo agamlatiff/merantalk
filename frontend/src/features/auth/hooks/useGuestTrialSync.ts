@@ -54,6 +54,7 @@ async function replayGuestTrialLessons(
     }
 
     let anyAttemptAccepted = false
+    let hasTransientAttemptError = false
     for (const attempt of lesson.attempts) {
       try {
         await exerciseService.submitAnswer({
@@ -62,12 +63,19 @@ async function replayGuestTrialLessons(
           time_spent_seconds: attempt.timeSpentSeconds,
         })
         anyAttemptAccepted = true
-      } catch {
-        // Ignore individual locked/inactive-track/already-completed errors cleanly
+      } catch (attemptErr) {
+        if (!axios.isAxiosError(attemptErr) || !attemptErr.response || attemptErr.response.status >= 500) {
+          hasTransientAttemptError = true
+        }
       }
     }
 
-    if (!anyAttemptAccepted) continue
+    if (!anyAttemptAccepted) {
+      if (!hasTransientAttemptError) {
+        obsoleteLessonIds.push(lesson.lessonId)
+      }
+      continue
+    }
 
     try {
       const completion = await curriculumService.completeLesson(lesson.lessonId, {
