@@ -1,6 +1,6 @@
 import type { LessonIntroDeck } from './lessonIntroCards'
 
-export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
+export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> =  {
   "de-b2-u1-kosakata": {
     "headline": "Bahasa Media, Privasi & Sumber Data",
     "subtitle": "Kenali kosakata inti seputar digitalisasi, banjir informasi, kredibilitas media, dan perlindungan data pribadi di Jerman sebelum berlatih.",
@@ -3662,48 +3662,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich fahre nach Berlin mit dem Zug morgen wegen der Arbeit.'; bentuk baku Jerman adalah 'Ich fahre morgen wegen der Arbeit mit dem Zug nach Berlin.' — Urutan alami Te-Ka-Mo-Lo menempatkan Temporal ('morgen') → Kausal ('wegen der Arbeit') → Modal ('mit dem Zug') → Lokal ('nach Berlin')."
   },
   "de-c2-u1-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Nuansa Nada, Ironi & Pragmatik",
-    "subtitle": "Kosakata presisi tinggi untuk menangkap sindiran halus, understatement, dan ketajaman sosial C2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Ausklammerung & Nachfeld: Ritme Kalimat Kompleks Gaya Editorial sebelum latihan.",
+    "headline": "Tangkap Ironi, Makna Ganda & Understatement",
+    "subtitle": "Pahami kosakata retoris seputar puncak gagasan tajam, makna ganda tersirat, ironi editorial, dan pernyataan merendah tingkat C2.",
     "items": [
       {
         "symbol": "die Pointe",
         "reading": "/diː ˈpo̯ɛ̃ːtə/",
         "meaning": "Puncak gagasan tajam / punchline",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "'die Pointe' — penekanan gaya tajam di akhir lelucon, esai, atau pidato ('auf den Punkt bringen').",
         "speakText": "die Pointe"
       },
       {
         "symbol": "die Doppelbödigkeit",
         "reading": "/diː ˈdɔpl̩bøːdɪçkaɪ̯t/",
         "meaning": "Makna ganda yang tersirat",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Latih vokal 'ö': bibir bulat 'o', ucapkan 'e'.",
+        "mnemonic": "'die Doppelbödigkeit' — gaya sastra berlapis: makna permukaan tampak polos, makna kedua menohok.",
         "speakText": "die Doppelbödigkeit"
       },
       {
         "symbol": "die Ironie",
         "reading": "/diː iʁoˈniː/",
         "meaning": "Ironi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
+        "mnemonic": "'die Ironie' — kolokasi editorial khas: 'mit beißender Ironie' (dengan ironi yang tajam menusuk).",
         "speakText": "die Ironie"
       },
       {
         "symbol": "die Untertreibung",
         "reading": "/diː ʊntɐˈtʁaɪ̯bʊŋ/",
         "meaning": "Pernyataan merendah / understatement",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
+        "mnemonic": "'die Untertreibung' — meremehkan krisis besar seolah sepele ('eine maßlose Untertreibung').",
         "speakText": "die Untertreibung"
       },
       {
         "symbol": "der Unterton",
         "reading": "/deːɐ̯ ˈʊntɐtoːn/",
         "meaning": "Nada tersirat di balik ucapan",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kosakata kunci level C2 yang sering muncul di bacaan resmi, dunia kerja, dan ujian Goethe C2.",
+        "mnemonic": "'der Unterton' — sering dipakai bersama 'mitschwingen': 'ein kritischer Unterton schwingt mit'.",
         "speakText": "der Unterton"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-001",
-      "title": "Ausklammerung & Nachfeld: Ritme Kalimat Kompleks Gaya Editorial",
+      "title": "Tempatkan Unsur Panjang di Luar Kurung",
       "formula": "[Vorfeld] + [Linke Klammer] + [Mittelfeld] + [Rechte Klammer] + [Nachfeld: Perbandingan / Frasa Panjang]",
       "formulaReading": "Man hat sich intensiver damit befasst als je zuvor.",
       "explanation": "Memindahkan unsur perbandingan atau frasa preposisional panjang ke luar kurung kalimat (Nachfeld) demi kejelasan ritme.",
@@ -3723,48 +3723,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Er hat als alle anderen Bewerber aus der ganzen Region besser abgeschnitten.'; bentuk baku Jerman adalah 'Er hat besser abgeschnitten als alle anderen Bewerber aus der ganzen Region.' — Memindahkan frasa perbandingan panjang ke Nachfeld ('als alle anderen...') membuat kalimat jauh lebih jernih dan idiomatis."
   },
   "de-c2-u1-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Ausklammerung & Nachfeld: Ritme Kalimat Kompleks Gaya Editorial",
-    "subtitle": "Kosakata presisi tinggi untuk menangkap sindiran halus, understatement, dan ketajaman sosial C2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Ausklammerung & Nachfeld: Ritme Kalimat Kompleks Gaya Editorial sebelum latihan.",
+    "headline": "Tempatkan Unsur Panjang di Luar Kurung",
+    "subtitle": "Kuasai penempatan perbandingan atau frasa preposisional panjang di luar kurung kalimat (Nachfeld) agar kalimat kompleks tetap mengalir jernih.",
     "items": [
       {
-        "symbol": "die Spitzfindigkeit",
-        "reading": "/diː ˈʃpɪtsfɪndɪçkaɪ̯t/",
-        "meaning": "Perdebatan detail yang berbelit",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "die Spitzfindigkeit"
+        "symbol": "hat weit mehr ausgelöst als erwartet",
+        "reading": "/hat vaɪ̯t meːɐ̯ ˈaʊ̯sɡəˌløːst als ɛɐ̯ˈvaʁtət/",
+        "meaning": "Perbandingan panjang pindah ke luar kurung kalimat",
+        "mnemonic": "Letakkan frasa 'als ...' atau 'wie ...' di Nachfeld setelah Partizip II ('ausgelöst') agar kurung kalimat tidak menumpuk.",
+        "speakText": "Der Vortrag hat weit mehr Kontroversen ausgelöst als ursprünglich erwartet."
       },
       {
-        "symbol": "die Schlagfertigkeit",
-        "reading": "/diː ˈʃlaːkfɛʁtɪçkaɪ̯t/",
-        "meaning": "Ketangkasan menjawab dengan cerdas",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut.",
-        "speakText": "die Schlagfertigkeit"
+        "symbol": "haben stundenlang diskutiert über die Folgen",
+        "reading": "/ˈhaːbn̩ ˈʃtʊndn̩laŋ dɪskuˈtiːɐ̯t yːbɐ diː ˈfɔlɡn̩/",
+        "meaning": "Frasa preposisional berat di belakang Partizip II",
+        "mnemonic": "Frasa panjang dengan preposisi ('über die langfristigen Folgen ...') lebih jelas ditempatkan setelah kata kerja akhir.",
+        "speakText": "Wir haben im Ausschuss stundenlang diskutiert über die langfristigen Folgen der neuen Medienregulierung."
       },
       {
-        "symbol": "der Zynismus",
-        "reading": "/deːɐ̯ tsyˈnɪsmʊs/",
-        "meaning": "Sinisme",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Huruf 'z' diucapkan tajam 'ts'.",
-        "speakText": "der Zynismus"
+        "symbol": "hätte niemals gerechnet mit einer Verschiebung",
+        "reading": "/ˈhɛtə ˈniːmaːls ɡəˈʁɛçnət mɪt ˈaɪ̯nɐ fɛɐ̯ˈʃiːbʊŋ/",
+        "meaning": "Penekanan klimaks retoris di akhir kalimat",
+        "mnemonic": "Mengeluarkan objek preposisional panjang ('mit einer derart schnellen...') memberi tekanan dramatis gaya pidato.",
+        "speakText": "Niemand hätte damals gerechnet mit einer derart schnellen Verschiebung der politischen Mehrheiten."
       },
       {
-        "symbol": "die Gelassenheit",
-        "reading": "/diː ɡəˈlasn̩haɪ̯t/",
-        "meaning": "Ketenangan batin yang matang",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "die Gelassenheit"
+        "symbol": "sich nicht einschüchtern ließ von Angriffen",
+        "reading": "/zɪç nɪçt ˈaɪ̯nʃʏçtɐn liːs fɔn ˈanɡʁɪfn̩/",
+        "meaning": "Nachfeld juga sah sesudah verba akhir anak kalimat",
+        "mnemonic": "Di anak kalimat ber-dass, frasa panjang ('von den scharfen Angriffen...') tetap boleh keluar ke kanan verba akhir ('ließ').",
+        "speakText": "Es ist bemerkenswert, dass sie sich nicht einschüchtern ließ von den scharfen Angriffen in den sozialen Medien."
       },
       {
-        "symbol": "die Befangenheit",
-        "reading": "/diː bəˈfaŋənhaɪ̯t/",
-        "meaning": "Keberpihakan / ketidakobjektifan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "die Befangenheit"
+        "symbol": "Batas wajib: objek singkat tetap di Mittelfeld",
+        "reading": "/ˈdas buːx blaɪ̯pt ɪm ˈmɪtl̩fɛlt/",
+        "meaning": "Objek pendek tanpa perluasan tidak dipindah ke Nachfeld",
+        "mnemonic": "Jangan keluarkan objek Akkusativ/Dativ pendek seperti 'das Buch' atau 'ihm' ke belakang Partizip II.",
+        "speakText": "Er hat das Buch gestern noch gründlich gelesen."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-001",
-      "title": "Ausklammerung & Nachfeld: Ritme Kalimat Kompleks Gaya Editorial",
+      "title": "Tempatkan Unsur Panjang di Luar Kurung",
       "formula": "[Vorfeld] + [Linke Klammer] + [Mittelfeld] + [Rechte Klammer] + [Nachfeld: Perbandingan / Frasa Panjang]",
       "formulaReading": "Man hat sich intensiver damit befasst als je zuvor.",
       "explanation": "Memindahkan unsur perbandingan atau frasa preposisional panjang ke luar kurung kalimat (Nachfeld) demi kejelasan ritme.",
@@ -3784,48 +3784,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Er hat als alle anderen Bewerber aus der ganzen Region besser abgeschnitten.'; bentuk baku Jerman adalah 'Er hat besser abgeschnitten als alle anderen Bewerber aus der ganzen Region.' — Memindahkan frasa perbandingan panjang ke Nachfeld ('als alle anderen...') membuat kalimat jauh lebih jernih dan idiomatis."
   },
   "de-c2-u1-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe C2: Nuansa Nada, Ironi & Pragmatik",
-    "subtitle": "Kosakata presisi tinggi untuk menangkap sindiran halus, understatement, dan ketajaman sosial C2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Ausklammerung & Nachfeld: Ritme Kalimat Kompleks Gaya Editorial sebelum latihan.",
+    "headline": "Kupas Nada Kritis dalam Diskusi C2",
+    "subtitle": "Asah kepekaan menangkap sindiran halus dan nada tersirat pembicara berbahasa Jerman sebelum memasuki diskusi tingkat Goethe C2.",
     "items": [
       {
         "symbol": "durchschauen",
         "reading": "/dʊʁçˈʃaʊ̯ən/",
         "meaning": "Menangkap maksud tersembunyi",
-        "mnemonic": "Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut. Kata Kerja level C2 bernuansa membaca niat — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'durchschauen' (tak terpisah bila bermakna kiasan) — langsung menembus dan membaca motif tersembunyi.",
         "speakText": "durchschauen"
       },
       {
         "symbol": "anklingen lassen",
         "reading": "/ˈanklɪŋən ˈlasn̩/",
         "meaning": "Menyiratkan secara halus",
-        "mnemonic": "Ungkapan/kolokasi autentik level C2 untuk memperkaya argumen tulisan maupun presentasi Goethe C2.",
+        "mnemonic": "'anklingen lassen' — menyentil sebuah isu atau kritik secara halus tanpa menyebutnya gamblang.",
         "speakText": "anklingen lassen"
       },
       {
         "symbol": "süffisant",
         "reading": "/zʏfiˈzant/",
         "meaning": "Dengan nada menyindir halus",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Kata Sifat level C2 bernuansa puas menyindir — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'süffisant' — sering dipasangkan dengan senyum atau komentar ('süffisantes Lächeln' / sindiran puas diri).",
         "speakText": "süffisant"
       },
       {
         "symbol": "hintergründig",
         "reading": "/ˈhɪntɐɡʁʏndɪç/",
         "meaning": "Penuh makna tersembunyi",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Kata Sifat level C2 bernuansa bermakna dalam — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'hintergründig' — humor atau kritik penuh lapisan makna yang menuntut pendengar membaca antarbaris.",
         "speakText": "hintergründig"
       },
       {
         "symbol": "pointiert",
         "reading": "/po̯ɛ̃ˈtiːɐ̯t/",
         "meaning": "Tajam, ringkas, dan tepat sasaran",
-        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Kata Sifat level C2 bernuansa tajam & ringkas — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'pointiert' — merumuskan gagasan rumit secara ringkas, tajam, dan berkesan dalam satu kalimat.",
         "speakText": "pointiert"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-001",
-      "title": "Ausklammerung & Nachfeld: Ritme Kalimat Kompleks Gaya Editorial",
+      "title": "Tempatkan Unsur Panjang di Luar Kurung",
       "formula": "[Vorfeld] + [Linke Klammer] + [Mittelfeld] + [Rechte Klammer] + [Nachfeld: Perbandingan / Frasa Panjang]",
       "formulaReading": "Man hat sich intensiver damit befasst als je zuvor.",
       "explanation": "Memindahkan unsur perbandingan atau frasa preposisional panjang ke luar kurung kalimat (Nachfeld) demi kejelasan ritme.",
@@ -3845,48 +3845,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Er hat als alle anderen Bewerber aus der ganzen Region besser abgeschnitten.'; bentuk baku Jerman adalah 'Er hat besser abgeschnitten als alle anderen Bewerber aus der ganzen Region.' — Memindahkan frasa perbandingan panjang ke Nachfeld ('als alle anderen...') membuat kalimat jauh lebih jernih dan idiomatis."
   },
   "de-c2-u2-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Filsafat, Budaya & Kehidupan Modern",
-    "subtitle": "Kosakata literer setara esais Jerman untuk membahas makna hidup, seni, dan perubahan zaman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjunktiv I & II Lanjut dalam Diskursus Kritis & Referat (sei/würde/hätte) sebelum latihan.",
+    "headline": "Esai Filsafat, Budaya & Semangat Zaman",
+    "subtitle": "Kuasai istilah filsafat dan esai budaya seputar kedewasaan berpikir, keterasingan modern, kefanaan, dan semangat zaman.",
     "items": [
       {
         "symbol": "der Zeitgeist",
         "reading": "/deːɐ̯ ˈtsaɪ̯tɡaɪ̯st/",
         "meaning": "Semangat / kecenderungan zaman",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Ingat diftong 'ei' selalu dibaca 'ai'.",
+        "mnemonic": "'der Zeitgeist' — maskulin ('den Zeitgeist treffen/einfangen'); istilah Jerman yang juga diserap global.",
         "speakText": "der Zeitgeist"
       },
       {
         "symbol": "die Entfremdung",
         "reading": "/diː ɛntˈfʁɛmdʊŋ/",
         "meaning": "Keterasingan (alienasi)",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "'die Entfremdung' — berpasangan dengan 'von + Dativ': keterasingan individu dari kerja atau komunitas.",
         "speakText": "die Entfremdung"
       },
       {
         "symbol": "die Schnelllebigkeit",
         "reading": "/diː ˈʃnɛlːeːbɪçkaɪ̯t/",
         "meaning": "Ritme kehidupan yang serba cepat",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut.",
+        "mnemonic": "'die Schnelllebigkeit' — ejaan tiga huruf 'l' berturut-turut ('schnell' + 'lebig' + '-keit').",
         "speakText": "die Schnelllebigkeit"
       },
       {
         "symbol": "die Vergänglichkeit",
         "reading": "/diː fɛɐ̯ˈɡɛŋlɪçkaɪ̯t/",
         "meaning": "Kefanaan / sifat sementara",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'.",
+        "mnemonic": "'die Vergänglichkeit' — pasangan makna tradisional bersama 'Beständigkeit' (ketetapan/kelanggengan).",
         "speakText": "die Vergänglichkeit"
       },
       {
         "symbol": "die Mündigkeit",
         "reading": "/diː ˈmʏndɪçkaɪ̯t/",
         "meaning": "Kedewasaan berpikir mandiri",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'.",
+        "mnemonic": "'die Mündigkeit' — konsep kunci Pencerahan Kant (lawan kata: 'Unmündigkeit' = ketidakdewasaan berpikir).",
         "speakText": "die Mündigkeit"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-002",
-      "title": "Konjunktiv I & II Lanjut dalam Diskursus Kritis & Referat (sei/würde/hätte)",
+      "title": "Bedakan Kutipan Ilmiah & Jarak Skeptis",
       "formula": "Konjunktiv I murni (er möge, man nehme, es bleibe) • Skeptisisme halus via Konjunktiv II",
       "formulaReading": "Es sei dahingestellt, ob dieser Ansatz langfristig trägt.",
       "explanation": "Menguasai bentuk Konjunktiv I berkelas sastra/akademik serta pergantian sadar ke Konjunktiv II untuk menyiratkan keraguan.",
@@ -3906,48 +3906,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Es ist dahingestellt, ob das stimmt (kurang idiomatis).'; bentuk baku Jerman adalah 'Es sei dahingestellt, ob das zutrifft.' — Ungkapan akademik baku 'Es sei dahingestellt' selalu menggunakan Konjunktiv I 'sei'."
   },
   "de-c2-u2-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konjunktiv I & II Lanjut dalam Diskursus Kritis & Referat (sei/würde/hätte)",
-    "subtitle": "Kosakata literer setara esais Jerman untuk membahas makna hidup, seni, dan perubahan zaman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjunktiv I & II Lanjut dalam Diskursus Kritis & Referat (sei/würde/hätte) sebelum latihan.",
+    "headline": "Bedakan Kutipan Ilmiah & Jarak Skeptis",
+    "subtitle": "Bedakan bentuk kutipan ilmiah netral dari bentuk pengandaian pengungkap skeptisisme saat merujuk gagasan penulis atau pemikir lain.",
     "items": [
       {
-        "symbol": "die Weltoffenheit",
-        "reading": "/diː ˈvɛltʔɔfn̩haɪ̯t/",
-        "meaning": "Keterbukaan terhadap dunia",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "die Weltoffenheit"
+        "symbol": "die Moderne bringe Freiheit und Entfremdung",
+        "reading": "/diː moˈdɛʁnə ˈbʁɪŋə ˈfʁaɪ̯haɪ̯t/",
+        "meaning": "Kutipan netral 3. Sg. menjaga jarak objektif (akar + '-e')",
+        "mnemonic": "Gunakan akhiran '-e' ('bringe', 'gehe', 'halte') agar berbeda jelas dari bentuk langsung 'bringt/geht/hält'.",
+        "speakText": "Der Autor legt dar, die Moderne bringe den Menschen zugleich Freiheit und Entfremdung."
       },
       {
-        "symbol": "die Zerrissenheit",
-        "reading": "/diː tsɛɐ̯ˈʁɪsn̩haɪ̯t/",
-        "meaning": "Keterbelahan batin / dilema",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "die Zerrissenheit"
+        "symbol": "die Technik könnte alle Fragen lösen",
+        "reading": "/diː ˈtɛçnɪk ˈkœntə ˈalə ˈfʁaːɡn̩ ˈløːzn̩/",
+        "meaning": "Pengandaian 'könnte/hätte' menyiratkan keraguan pembicara",
+        "mnemonic": "Meski bentuk 'könne' sah, beralih ke 'könnte' menandakan penulis skeptis terhadap klaim tersebut (Distanzierung).",
+        "speakText": "Der Kritiker behauptet, die Technik könnte allein alle Sinnfragen lösen."
       },
       {
-        "symbol": "die Sinnstiftung",
-        "reading": "/diː ˈzɪnʃtɪftʊŋ/",
-        "meaning": "Penciptaan makna hidup",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Sinnstiftung"
+        "symbol": "diese Deutung sei widerlegt worden",
+        "reading": "/ˈdiːzə ˈdɔɪ̯tʊŋ zaɪ̯ viːdɐˈleːkt ˈvɔʁdn̩/",
+        "meaning": "Laporan netral kala lampau pasif memakai 'sei ... worden'",
+        "mnemonic": "Bentuk Perfekt Passiv dalam laporan akademik tidak memakai 'ist', melainkan 'sei' di posisi akhir/kedua.",
+        "speakText": "Der Historiker verweist darauf, diese Deutung sei schon im neunzehnten Jahrhundert widerlegt worden."
       },
       {
-        "symbol": "der Paradigmenwechsel",
-        "reading": "/paʁaˈdɪɡmənˌvɛksl̩/",
-        "meaning": "Pergeseran paradigma",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kata Benda level C2 bernuansa geser paradigma — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
-        "speakText": "der Paradigmenwechsel"
+        "symbol": "es gehe ihm um Mündigkeit",
+        "reading": "/ɛs ˈɡeːə iːm ʊm ˈmʏndɪçkaɪ̯t/",
+        "meaning": "Konstruksi referat tanpa 'dass' pada verba 'gehen'",
+        "mnemonic": "Langsung rangkai verba laporan + koma + klausa kutipan dengan 'gehe' untuk alur akademik yang ringkas.",
+        "speakText": "Der Philosoph schreibt, es gehe ihm nicht um bloße Nostalgie, sondern um Mündigkeit."
       },
       {
-        "symbol": "die Dialektik",
-        "reading": "/diː diaˈlɛktɪk/",
-        "meaning": "Dialektika pemikiran",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Dialektik"
+        "symbol": "wenn man Effizienz kennte, ginge Wesentliches verloren",
+        "reading": "/ˈkɛntə ˈɡɪŋə fɛɐ̯ˈloːʁən/",
+        "meaning": "Bentuk pengandaian sintetis bergaya sastra tanpa 'würde'",
+        "mnemonic": "Dalam esai C2, bentuk sintetis 'kennte', 'ginge', atau 'verfügte' lebih elegan daripada 'würde + Infinitiv'.",
+        "speakText": "Wenn die Gesellschaft nur noch Effizienz kennte, ginge ihr menschlicher Kern verloren."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-002",
-      "title": "Konjunktiv I & II Lanjut dalam Diskursus Kritis & Referat (sei/würde/hätte)",
+      "title": "Bedakan Kutipan Ilmiah & Jarak Skeptis",
       "formula": "Konjunktiv I murni (er möge, man nehme, es bleibe) • Skeptisisme halus via Konjunktiv II",
       "formulaReading": "Es sei dahingestellt, ob dieser Ansatz langfristig trägt.",
       "explanation": "Menguasai bentuk Konjunktiv I berkelas sastra/akademik serta pergantian sadar ke Konjunktiv II untuk menyiratkan keraguan.",
@@ -3967,48 +3967,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Es ist dahingestellt, ob das stimmt (kurang idiomatis).'; bentuk baku Jerman adalah 'Es sei dahingestellt, ob das zutrifft.' — Ungkapan akademik baku 'Es sei dahingestellt' selalu menggunakan Konjunktiv I 'sei'."
   },
   "de-c2-u2-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe C2: Filsafat, Budaya & Kehidupan Modern",
-    "subtitle": "Kosakata literer setara esais Jerman untuk membahas makna hidup, seni, dan perubahan zaman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konjunktiv I & II Lanjut dalam Diskursus Kritis & Referat (sei/würde/hätte) sebelum latihan.",
+    "headline": "Kupas Kritik Budaya dalam Forum C2",
+    "subtitle": "Siapkan verba dan adjektiva kritis untuk mengupas argumen filsafat, seni, dan masyarakat modern dalam diskusi Goethe C2.",
     "items": [
       {
         "symbol": "vergegenwärtigen",
         "reading": "/fɛɐ̯ˈɡeːɡn̩vɛʁtɪɡn̩/",
         "meaning": "Menyadari/membayangkan dengan jelas",
-        "mnemonic": "Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'. Kata Kerja level C2 bernuansa menyadari penuh — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'sich etwas (Acc) vergegenwärtigen' — menghadirkan sesuatu secara jernih dan sadar ke dalam pikiran.",
         "speakText": "vergegenwärtigen"
       },
       {
         "symbol": "entlarven",
         "reading": "/ɛntˈlaʁfn̩/",
         "meaning": "Membongkar kepalsuan/ilusi",
-        "mnemonic": "Kata Kerja level C2 bernuansa membongkar ilusi — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'entlarven' — membongkar kepura-puraan atau ilusi retoris ('als Scheinargument entlarven').",
         "speakText": "entlarven"
       },
       {
         "symbol": "unabdingbar",
         "reading": "/ʊnʔapˈdɪŋbaːɐ̯/",
         "meaning": "Mutlak diperlukan",
-        "mnemonic": "Kata Sifat level C2 bernuansa mutlak tak terelakkan — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'unabdingbar' — lebih formal daripada 'unbedingt nötig'; lazim sebagai predikat atau atribut.",
         "speakText": "unabdingbar"
       },
       {
         "symbol": "flüchtig",
         "reading": "/ˈflʏçtɪç/",
         "meaning": "Singkat / mudah berlalu",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Kata Sifat level C2 bernuansa sekilas/fana — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'flüchtig' — dapat bermakna 'singkat berlalu' (momen fana) maupun 'sepintas lalu' (penilaian dangkal).",
         "speakText": "flüchtig"
       },
       {
         "symbol": "tiefsinnig",
         "reading": "/ˈtiːfzɪnɪç/",
         "meaning": "Berpemikiran mendalam",
-        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Kata Sifat level C2 bernuansa filosofis — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'tiefsinnig' — kontras langsung dengan 'oberflächlich' (dangkal) atau 'platt' dalam kritik budaya.",
         "speakText": "tiefsinnig"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-002",
-      "title": "Konjunktiv I & II Lanjut dalam Diskursus Kritis & Referat (sei/würde/hätte)",
+      "title": "Bedakan Kutipan Ilmiah & Jarak Skeptis",
       "formula": "Konjunktiv I murni (er möge, man nehme, es bleibe) • Skeptisisme halus via Konjunktiv II",
       "formulaReading": "Es sei dahingestellt, ob dieser Ansatz langfristig trägt.",
       "explanation": "Menguasai bentuk Konjunktiv I berkelas sastra/akademik serta pergantian sadar ke Konjunktiv II untuk menyiratkan keraguan.",
@@ -4028,48 +4028,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Es ist dahingestellt, ob das stimmt (kurang idiomatis).'; bentuk baku Jerman adalah 'Es sei dahingestellt, ob das zutrifft.' — Ungkapan akademik baku 'Es sei dahingestellt' selalu menggunakan Konjunktiv I 'sei'."
   },
   "de-c2-u3-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Retorika Eksekutif, Direksi & Diplomasi",
-    "subtitle": "Kosakata tingkat C-Suite (Vorstand), komunikasi krisis, dan diplomasi pemangku kepentingan. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Klausa Konsesif & Kondisional Emfatik (wie ... auch immer, mag ... noch so, gesetzt den Fall) sebelum latihan.",
+    "headline": "Istilah Direksi, Pengawasan & Krisis",
+    "subtitle": "Kenali istilah inti tata kelola perusahaan dua tingkat (Vorstand, Aufsichtsrat), koordinasi utama, dampak jangka panjang, dan komunikasi krisis.",
     "items": [
       {
         "symbol": "der Vorstand",
         "reading": "/deːɐ̯ ˈfoːɐ̯ʃtant/",
         "meaning": "Dewan direksi eksekutif",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kosakata kunci level C2 yang sering muncul di bacaan resmi, dunia kerja, dan ujian Goethe C2.",
+        "mnemonic": "'der Vorstand' — menjalankan operasional harian perusahaan (AG); diawasi oleh 'der Aufsichtsrat'.",
         "speakText": "der Vorstand"
       },
       {
         "symbol": "der Aufsichtsrat",
         "reading": "/deːɐ̯ ˈaʊ̯fzɪçtsʁaːt/",
         "meaning": "Dewan komisaris pengawas",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kosakata kunci level C2 yang sering muncul di bacaan resmi, dunia kerja, dan ujian Goethe C2.",
+        "mnemonic": "'der Aufsichtsrat' — dewan komisaris dalam sistem dualistis Jerman yang mengawasi serta mengangkat direksi.",
         "speakText": "der Aufsichtsrat"
       },
       {
         "symbol": "die Krisenkommunikation",
         "reading": "/diː ˈkʁiːzn̩kɔmunikaˌtsi̯oːn/",
         "meaning": "Komunikasi penanganan krisis",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "'die Krisenkommunikation' — kolokasi eksekutif: 'eine besonnene Krisenkommunikation einleiten'.",
         "speakText": "die Krisenkommunikation"
       },
       {
         "symbol": "die Federführung",
         "reading": "/diː ˈfeːdɐfyːʁʊŋ/",
         "meaning": "Kepemimpinan / koordinasi utama",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'.",
+        "mnemonic": "'die Federführung' — ungkapannya 'die Federführung übernehmen' atau 'unter der Federführung von ...'.",
         "speakText": "die Federführung"
       },
       {
         "symbol": "die Tragweite",
         "reading": "/diː ˈtʁaːkvaɪ̯tə/",
         "meaning": "Cakupan dampak jangka panjang",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
+        "mnemonic": "'die Tragweite' — kolokasi tinggi: 'die volle Tragweite einer Entscheidung erfassen' (memahami dampak penuh).",
         "speakText": "die Tragweite"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-003",
-      "title": "Klausa Konsesif & Kondisional Emfatik (wie ... auch immer, mag ... noch so, gesetzt den Fall)",
+      "title": "Rumuskan Konsesi & Syarat Tegas Eksekutif",
       "formula": "Wie [Adj] + [Subjekt] + auch (immer) + [Verb] | Mag + [Subjekt] + noch so [Adj] + sein",
       "formulaReading": "So verlockend das Angebot auch klingen mag, birgt es erhebliche Risiken.",
       "explanation": "Membentuk konsesi bernuansa retoris tinggi dan syarat hipotetis formal dalam debat tingkat eksekutif dan sastra.",
@@ -4089,48 +4089,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Wie gut die Idee auch ist, aber sie kostet zu viel.'; bentuk baku Jerman adalah 'So gut die Idee auch sein mag, sie ist kaum finanzierbar.' — Setelah klausa konsesif 'So ... auch' / 'Wie ... auch', jangan menambahkan 'aber' yang berlebihan di klausa utama."
   },
   "de-c2-u3-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Klausa Konsesif & Kondisional Emfatik (wie ... auch immer, mag ... noch so, sofern)",
-    "subtitle": "Kosakata tingkat C-Suite (Vorstand), komunikasi krisis, dan diplomasi pemangku kepentingan. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Klausa Konsesif & Kondisional Emfatik (wie ... auch immer, mag ... noch so, gesetzt den Fall) sebelum latihan.",
+    "headline": "Rumuskan Konsesi & Syarat Tegas Eksekutif",
+    "subtitle": "Pelajari pola konsesi emfatik ('wie ... auch immer', 'mag ... noch so') dan syarat hukum formal ('sofern', 'es sei denn', 'für den Fall, dass').",
     "items": [
       {
-        "symbol": "die Handlungsfähigkeit",
-        "reading": "/diː ˈhandlʊŋsfɛːɪçkaɪ̯t/",
-        "meaning": "Kapasitas mengambil tindakan efektif",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'.",
-        "speakText": "die Handlungsfähigkeit"
+        "symbol": "Wie die Verhandlungen auch immer verlaufen",
+        "reading": "/viː diː fɛɐ̯ˈhandlʊŋən aʊ̯x ˈɪmɐ fɛɐ̯ˈlaʊ̯fn̩/",
+        "meaning": "Bagaimanapun jalannya perundingan (konsesi terbuka)",
+        "mnemonic": "Polanya 'Wie / Welche + ... + auch immer + [verba di akhir]'; hindari menambahkan 'aber' pada klausa utama.",
+        "speakText": "Wie die Verhandlungen auch immer verlaufen, wir bleiben gesprächsbereit."
       },
       {
-        "symbol": "der Schulterschluss",
-        "reading": "/deːɐ̯ ˈʃʊltɐʃlʊs/",
-        "meaning": "Solidaritas / aliansi strategis erat",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut.",
-        "speakText": "der Schulterschluss"
+        "symbol": "Mag der Druck noch so groß sein",
+        "reading": "/maːk deːɐ̯ dʁʊk nɔx zoː ɡʁoːs zaɪ̯n/",
+        "meaning": "Betapapun besarnya tekanan pasar (gaya retoris eksekutif)",
+        "mnemonic": "Bentuk terbalik 'Mag + Subjek + noch so + Adjektiv + sein' langsung menonjolkan skala hambatan.",
+        "speakText": "Mag der Druck der Märkte noch so groß sein, der Vorstand hält an seinen Prinzipien fest."
       },
       {
-        "symbol": "die Beschlussfassung",
-        "reading": "/diː bəˈʃlʊsfasʊŋ/",
-        "meaning": "Pengambilan ketetapan resmi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut.",
-        "speakText": "die Beschlussfassung"
+        "symbol": "sofern alle Arbeitsplätze erhalten bleiben",
+        "reading": "/zoˈfɛʁn ˈalə ˈaʁbaɪ̯tsplɛtsə ɛɐ̯ˈhaltn̩ ˈblaɪ̯bn̩/",
+        "meaning": "Asalkan / dengan syarat tegas (+ verba di akhir)",
+        "mnemonic": "'sofern' sepadan dengan 'unter der Bedingung, dass' dan menuntut posisi kata kerja akhir di anak kalimat.",
+        "speakText": "Wir unterstützen die Fusion, sofern alle Arbeitsplätze am Standort erhalten bleiben."
       },
       {
-        "symbol": "die Rückendeckung",
-        "reading": "/diː ˈʁʏkn̩dɛkʊŋ/",
-        "meaning": "Dukungan penuh dari pimpinan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'.",
-        "speakText": "die Rückendeckung"
+        "symbol": "es sei denn, er wird gekündigt",
+        "reading": "/ɛs zaɪ̯ dɛn eːɐ̯ vɪʁt ɡəˈkʏndɪçt/",
+        "meaning": "Kecuali jika (+ susunan kalimat induk V2)",
+        "mnemonic": "Sesudah 'es sei denn,' ikuti urutan kalimat utama dengan verba konjugasi di posisi ke-2 ('er wird ...').",
+        "speakText": "Der Vertrag verlängert sich automatisch, es sei denn, er wird fristgerecht gekündigt."
       },
       {
-        "symbol": "die Schadensbegrenzung",
-        "reading": "/diː ˈʃaːdn̩sbəˌɡʁɛntsʊŋ/",
-        "meaning": "Pembatasan / mitigasi kerugian",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut.",
-        "speakText": "die Schadensbegrenzung"
+        "symbol": "Für den Fall, dass Verhandlungen scheitern",
+        "reading": "/fyːɐ̯ deːn fal das fɛɐ̯ˈhandlʊŋən ˈʃaɪ̯tɐn/",
+        "meaning": "Sekiranya terjadi skenario darurat tertentu",
+        "mnemonic": "Ungkapan kontrak dan manajemen krisis untuk memetakan rencana cadangan apabila negosiasi buntu.",
+        "speakText": "Für den Fall, dass die Verhandlungen scheitern, liegt bereits ein Notfallplan bereit."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-003",
-      "title": "Klausa Konsesif & Kondisional Emfatik (wie ... auch immer, mag ... noch so, gesetzt den Fall)",
+      "title": "Rumuskan Konsesi & Syarat Tegas Eksekutif",
       "formula": "Wie [Adj] + [Subjekt] + auch (immer) + [Verb] | Mag + [Subjekt] + noch so [Adj] + sein",
       "formulaReading": "So verlockend das Angebot auch klingen mag, birgt es erhebliche Risiken.",
       "explanation": "Membentuk konsesi bernuansa retoris tinggi dan syarat hipotetis formal dalam debat tingkat eksekutif dan sastra.",
@@ -4150,48 +4150,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Wie gut die Idee auch ist, aber sie kostet zu viel.'; bentuk baku Jerman adalah 'So gut die Idee auch sein mag, sie ist kaum finanzierbar.' — Setelah klausa konsesif 'So ... auch' / 'Wie ... auch', jangan menambahkan 'aber' yang berlebihan di klausa utama."
   },
   "de-c2-u3-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe C2: Retorika Eksekutif, Direksi & Diplomasi",
-    "subtitle": "Kosakata tingkat C-Suite (Vorstand), komunikasi krisis, dan diplomasi pemangku kepentingan. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Klausa Konsesif & Kondisional Emfatik (wie ... auch immer, mag ... noch so, gesetzt den Fall) sebelum latihan.",
+    "headline": "Pimpin Sidang Direksi & Negosiasi Krisis",
+    "subtitle": "Kuasai diksi kepemimpinan strategis untuk memimpin rapat direksi, mengendalikan krisis, dan berdiplomasi di forum tingkat tinggi.",
     "items": [
       {
         "symbol": "konsolidieren",
         "reading": "/kɔnzoliˈdiːʁən/",
         "meaning": "Mengkonsolidasikan",
-        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Kata Kerja level C2 bernuansa memantapkan — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'konsolidieren' — menyatukan atau memperkuat posisi finansial maupun aliansi setelah ekspansi/krisis.",
         "speakText": "konsolidieren"
       },
       {
         "symbol": "verantworten",
         "reading": "/fɛɐ̯ˈantvɔʁtn̩/",
         "meaning": "Mempertanggungjawabkan penuh",
-        "mnemonic": "Kata Kerja level C2 bernuansa menanggung — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'etwas verantworten' — tanpa preposisi berarti menanggung akuntabilitas penuh atas suatu kebijakan.",
         "speakText": "verantworten"
       },
       {
         "symbol": "eindämmen",
         "reading": "/ˈaɪ̯ndɛmən/",
         "meaning": "Membendung / mengendalikan krisis",
-        "mnemonic": "Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'. Kata Kerja level C2 bernuansa membendung krisis — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'eindämmen' — membendung risiko atau krisis ('Risiken frühzeitig eindämmen') sebelum meluas.",
         "speakText": "eindämmen"
       },
       {
         "symbol": "federführend",
         "reading": "/ˈfeːdɐfyːʁənt/",
         "meaning": "Memimpin koordinasi utama",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Kata Sifat level C2 bernuansa pemegang kendali — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'federführend' — dipakai sebagai adjektiva/adverbia: 'federführend an der Reform mitwirken'.",
         "speakText": "federführend"
       },
       {
         "symbol": "weitsichtig",
         "reading": "/ˈvaɪ̯tzɪçtɪç/",
         "meaning": "Berpandangan jauh ke depan",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Kosakata kunci level C2 yang sering muncul di bacaan resmi, dunia kerja, dan ujian Goethe C2.",
+        "mnemonic": "'weitsichtig' — menggambarkan pemimpin berwawasan jauh ke depan ('eine weitsichtige Entscheidung').",
         "speakText": "weitsichtig"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-003",
-      "title": "Klausa Konsesif & Kondisional Emfatik (wie ... auch immer, mag ... noch so, gesetzt den Fall)",
+      "title": "Rumuskan Konsesi & Syarat Tegas Eksekutif",
       "formula": "Wie [Adj] + [Subjekt] + auch (immer) + [Verb] | Mag + [Subjekt] + noch so [Adj] + sein",
       "formulaReading": "So verlockend das Angebot auch klingen mag, birgt es erhebliche Risiken.",
       "explanation": "Membentuk konsesi bernuansa retoris tinggi dan syarat hipotetis formal dalam debat tingkat eksekutif dan sastra.",
@@ -4211,48 +4211,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Wie gut die Idee auch ist, aber sie kostet zu viel.'; bentuk baku Jerman adalah 'So gut die Idee auch sein mag, sie ist kaum finanzierbar.' — Setelah klausa konsesif 'So ... auch' / 'Wie ... auch', jangan menambahkan 'aber' yang berlebihan di klausa utama."
   },
   "de-c2-u4-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Hukum Kontrak, Regulasi & Tata Kelola",
-    "subtitle": "Kosakata hukum bisnis, kekayaan intelektual, dan perjanjian formal berbahasa Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Funktionsverbgefüge & Idiomatik Tingkat Tinggi (in Abrede stellen, Rechnung tragen) sebelum latihan.",
+    "headline": "Hukum Kontrak, Liabilitas & Hak Cipta",
+    "subtitle": "Pahami istilah kunci kontrak bisnis dan regulasi mengenai landasan hukum, klausul, kewajiban kerahasiaan, hak cipta, dan liabilitas.",
     "items": [
       {
         "symbol": "die Rechtsgrundlage",
         "reading": "/diː ˈʁɛçtsɡʁʊntˌlaːɡə/",
         "meaning": "Landasan hukum",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "'die Rechtsgrundlage' — sering muncul dalam formulasi negatif: 'ohne eindeutige Rechtsgrundlage'.",
         "speakText": "die Rechtsgrundlage"
       },
       {
         "symbol": "die Haftung",
         "reading": "/diː ˈhaftʊŋ/",
         "meaning": "Tanggung jawab hukum (liabilitas)",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "'die Haftung' — kolokasi kontrak baku: 'die Haftung ausschließen' atau 'Haftung übernehmen'.",
         "speakText": "die Haftung"
       },
       {
         "symbol": "das Urheberrecht",
         "reading": "/das ˈuːɐ̯heːbɐʁɛçt/",
         "meaning": "Hak cipta",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Kosakata kunci level C2 yang sering muncul di bacaan resmi, dunia kerja, dan ujian Goethe C2.",
+        "mnemonic": "'das Urheberrecht' — berjenis netral ('das')! Bedakan dari 'das Patentrecht' atau 'das Markenrecht'.",
         "speakText": "das Urheberrecht"
       },
       {
         "symbol": "die Verschwiegenheitspflicht",
         "reading": "/diː fɛɐ̯ˈʃviːɡn̩haɪ̯tspflɪçt/",
         "meaning": "Kewajiban kerahasiaan (NDA)",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut.",
+        "mnemonic": "'die Verschwiegenheitspflicht' — padanan Jerman untuk NDA; berpasangan dengan 'unterliegen (+ Dativ)'.",
         "speakText": "die Verschwiegenheitspflicht"
       },
       {
         "symbol": "die Klausel",
         "reading": "/diː ˈklaʊ̯zl̩/",
         "meaning": "Klausul perjanjian",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
+        "mnemonic": "'die Klausel' — dapat dicoret sebelum penandatanganan ('eine Klausel streichen lassen / anfechten').",
         "speakText": "die Klausel"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-004",
-      "title": "Funktionsverbgefüge & Idiomatik Tingkat Tinggi (in Abrede stellen, Rechnung tragen)",
+      "title": "Padukan Verba-Nomina Resmi ala Hukum",
       "formula": "in Abrede stellen • Rechnung tragen (+ Dat) • Folge leisten (+ Dat) • zum Ausdruck bringen",
       "formulaReading": "Wir müssen den demografischen Veränderungen Rechnung tragen.",
       "explanation": "Menguasai ungkapan verba-nomina tingkat C2 untuk bahasa hukum, diplomasi, direksi, dan karya ilmiah.",
@@ -4272,48 +4272,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Der Plan trägt die Risiken Rechnung.'; bentuk baku Jerman adalah 'Der Plan trägt den Risiken Rechnung.' — 'Rechnung tragen' selalu menuntut kasus Dativ ('den Risiken', bukan Akkusativ 'die Risiken')."
   },
   "de-c2-u4-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Funktionsverbgefüge & Idiomatik Tingkat Tinggi (in Abrede stellen, Rechnung tragen)",
-    "subtitle": "Kosakata hukum bisnis, kekayaan intelektual, dan perjanjian formal berbahasa Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Funktionsverbgefüge & Idiomatik Tingkat Tinggi (in Abrede stellen, Rechnung tragen) sebelum latihan.",
+    "headline": "Padukan Verba-Nomina Resmi ala Hukum",
+    "subtitle": "Kuasai pasangan verba-nomina resmi khas hukum, kontrak, dan birokrasi Jerman agar tulisan maupun ucapan terdengar otoritatif.",
     "items": [
       {
-        "symbol": "die Schiedsstelle",
-        "reading": "/diː ˈʃiːtsʃtɛlə/",
-        "meaning": "Lembaga arbitrase / mediasi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut.",
-        "speakText": "die Schiedsstelle"
+        "symbol": "Vorwürfe entschieden in Abrede stellen",
+        "reading": "/ˈfoːɐ̯vʏʁfə ɪn ˈapʁeːdə ˈʃtɛln̩/",
+        "meaning": "Menyangkal atau membantah tuduhan secara resmi",
+        "mnemonic": "Padanan formal C2 untuk 'bestreiten'; pasangan kata tetapnya selalu memakai preposisi 'in Abrede'.",
+        "speakText": "Der Beklagte stellte sämtliche Vorwürfe entschieden in Abrede."
       },
       {
-        "symbol": "der Rechtsweg",
-        "reading": "/deːɐ̯ ˈʁɛçtsveːk/",
-        "meaning": "Jalur proses hukum",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kata Benda level C2 bernuansa jalur hukum — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
-        "speakText": "der Rechtsweg"
+        "symbol": "den Bedenken rechtlich Rechnung tragen",
+        "reading": "/deːn bəˈdɛŋkn̩ ˈʁɛçnʊŋ ˈtʁaːɡn̩/",
+        "meaning": "Memperhitungkan atau mengakomodasi keberatan (+ Dativ)",
+        "mnemonic": "Objek yang diakomodasi wajib berbentuk Dativ ('den Bedenken', 'der Entwicklung'), bukan Akkusativ.",
+        "speakText": "Der neue Gesetzentwurf trägt den Bedenken der Datenschützer Rechnung."
       },
       {
-        "symbol": "die Verjährung",
-        "reading": "/diː fɛɐ̯ˈjɛːʁʊŋ/",
-        "meaning": "Masa kedaluwarsa tuntutan hukum",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'.",
-        "speakText": "die Verjährung"
+        "symbol": "das Urteil ist in Rechtskraft erwachsen",
+        "reading": "/das ˈʊʁtaɪ̯l ɪst ɪn ˈʁɛçtskʁaft ɛɐ̯ˈvaksn̩/",
+        "meaning": "Putusan telah berkekuatan hukum tetap",
+        "mnemonic": "Menggunakan kata bantu 'sein' ('ist ... erwachsen') ketika tenggat banding berakhir tanpa sanggahan.",
+        "speakText": "Das Gerichtsurteil ist nach Ablauf der Frist in Rechtskraft erwachsen."
       },
       {
-        "symbol": "die Satzung",
-        "reading": "/diː ˈzatsʊŋ/",
-        "meaning": "Anggaran dasar organisasi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Satzung"
+        "symbol": "gerichtlichen Rechtsschutz in Anspruch nehmen",
+        "reading": "/ˈʁɛçtʃʊts ɪn ˈanʃpʁʊx ˈneːmən/",
+        "meaning": "Menggunakan atau menempuh perlindungan hukum",
+        "mnemonic": "'in Anspruch nehmen' berarti memanfaatkan hak atau layanan resmi yang dijamin oleh undang-undang.",
+        "speakText": "Der Lizenznehmer kann im Streitfall gerichtlichen Rechtsschutz in Anspruch nehmen."
       },
       {
-        "symbol": "die Rechtssicherheit",
-        "reading": "/diː ˈʁɛçtszɪçɐhaɪ̯t/",
-        "meaning": "Kepastian hukum",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Ingat diftong 'ei' selalu dibaca 'ai'.",
-        "speakText": "die Rechtssicherheit"
+        "symbol": "die alte Verordnung tritt außer Kraft",
+        "reading": "/tʁɪt ˈaʊ̯sɐ kʁaft/",
+        "meaning": "Peraturan lama berhenti berlaku resmi",
+        "mnemonic": "Lawan kata resminya adalah 'in Kraft treten' (mulai berlaku) dan 'außer Kraft setzen' (mencabut secara aktif).",
+        "speakText": "Mit dem Inkrafttreten der Neuregelung tritt die alte Verordnung außer Kraft."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-004",
-      "title": "Funktionsverbgefüge & Idiomatik Tingkat Tinggi (in Abrede stellen, Rechnung tragen)",
+      "title": "Padukan Verba-Nomina Resmi ala Hukum",
       "formula": "in Abrede stellen • Rechnung tragen (+ Dat) • Folge leisten (+ Dat) • zum Ausdruck bringen",
       "formulaReading": "Wir müssen den demografischen Veränderungen Rechnung tragen.",
       "explanation": "Menguasai ungkapan verba-nomina tingkat C2 untuk bahasa hukum, diplomasi, direksi, dan karya ilmiah.",
@@ -4333,48 +4333,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Der Plan trägt die Risiken Rechnung.'; bentuk baku Jerman adalah 'Der Plan trägt den Risiken Rechnung.' — 'Rechnung tragen' selalu menuntut kasus Dativ ('den Risiken', bukan Akkusativ 'die Risiken')."
   },
   "de-c2-u4-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe C2: Hukum Kontrak, Regulasi & Tata Kelola",
-    "subtitle": "Kosakata hukum bisnis, kekayaan intelektual, dan perjanjian formal berbahasa Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Funktionsverbgefüge & Idiomatik Tingkat Tinggi (in Abrede stellen, Rechnung tragen) sebelum latihan.",
+    "headline": "Telaah Sengketa & Klausul Perjanjian C2",
+    "subtitle": "Latih kosakata kepatuhan hukum untuk menilai keabsahan kontrak, pembatalan klausul, dan mekanisme penyelesaian sengketa.",
     "items": [
       {
         "symbol": "anfechten",
         "reading": "/ˈanfɛçtn̩/",
         "meaning": "Menggugat keabsahan keputusan",
-        "mnemonic": "Kata Kerja level C2 bernuansa menggugat sahnya — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'anfechten' (ficht an, focht an, angefochten) — menggugat sahnya kontrak, klausul, atau putusan secara hukum.",
         "speakText": "anfechten"
       },
       {
         "symbol": "gewähren",
         "reading": "/ɡəˈvɛːʁən/",
         "meaning": "Memberikan / mengabulkan hak",
-        "mnemonic": "Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'. Kata Kerja level C2 bernuansa memberikan hak — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'gewähren' — mengabulkan atau memberikan hak/jangka waktu ('Frist / Akteneinsicht gewähren').",
         "speakText": "gewähren"
       },
       {
         "symbol": "untersagen",
         "reading": "/ʊntɐˈzaːɡn̩/",
         "meaning": "Melarang secara hukum",
-        "mnemonic": "Kata Kerja level C2 bernuansa melarang resmi — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'untersagen' — larangan formal bernada yuridis yang lebih kuat daripada sekadar 'verbieten'.",
         "speakText": "untersagen"
       },
       {
         "symbol": "rechtskräftig",
         "reading": "/ˈʁɛçtskʁɛftɪç/",
         "meaning": "Berkekuatan hukum tetap",
-        "mnemonic": "Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'. Kata Sifat level C2 bernuansa inkrah — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'rechtskräftig' — putusan telah final dan tidak dapat dibanding lagi ('rechtskräftiges Urteil').",
         "speakText": "rechtskräftig"
       },
       {
         "symbol": "nichtig",
         "reading": "/ˈnɪçtɪç/",
         "meaning": "Batal demi hukum / tidak sah",
-        "mnemonic": "Kosakata kunci level C2 yang sering muncul di bacaan resmi, dunia kerja, dan ujian Goethe C2.",
+        "mnemonic": "'nichtig' — batal demi hukum sejak awal ('von Anfang an nichtig'), lebih mutlak daripada 'unwirksam'.",
         "speakText": "nichtig"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-004",
-      "title": "Funktionsverbgefüge & Idiomatik Tingkat Tinggi (in Abrede stellen, Rechnung tragen)",
+      "title": "Padukan Verba-Nomina Resmi ala Hukum",
       "formula": "in Abrede stellen • Rechnung tragen (+ Dat) • Folge leisten (+ Dat) • zum Ausdruck bringen",
       "formulaReading": "Wir müssen den demografischen Veränderungen Rechnung tragen.",
       "explanation": "Menguasai ungkapan verba-nomina tingkat C2 untuk bahasa hukum, diplomasi, direksi, dan karya ilmiah.",
@@ -4394,48 +4394,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Der Plan trägt die Risiken Rechnung.'; bentuk baku Jerman adalah 'Der Plan trägt den Risiken Rechnung.' — 'Rechnung tragen' selalu menuntut kasus Dativ ('den Risiken', bukan Akkusativ 'die Risiken')."
   },
   "de-c2-u5-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Idiom Eksekutif & Negosiasi",
-    "subtitle": "Idiom tajam bernuansa tinggi yang dipakai pimpinan, diplomat, dan komentator politik Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Klausa Partisip Lepas & Konstruksi Absolut (Partizipialkonstruktionen) sebelum latihan.",
+    "headline": "Idiom Negosiasi, Standar Ganda & Politik",
+    "subtitle": "Kuasai idiom eksekutif dan politik seputar penentu keseimbangan, standar ganda, posisi tawar, serta sanggahan resmi.",
     "items": [
       {
         "symbol": "in Abrede stellen",
         "reading": "/ɪn ˈapʁeːdə ˈʃtɛlən/",
         "meaning": "Menyangkal secara resmi",
-        "mnemonic": "Ungkapan/kolokasi autentik level C2 untuk memperkaya argumen tulisan maupun presentasi Goethe C2.",
+        "mnemonic": "'in Abrede stellen' — padanan hukum/formal C2 untuk 'bestreiten'; objeknya berada dalam Akkusativ.",
         "speakText": "in Abrede stellen"
       },
       {
         "symbol": "Rechnung tragen",
         "reading": "/ˈʁɛçnʊŋ ˈtʁaːɡn̩/",
         "meaning": "Memperhitungkan / mengakomodasi",
-        "mnemonic": "Ungkapan level C2 bernuansa + Dat — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'Rechnung tragen (+ Dativ)' — selalu menuntut kasus Dativ ('den Risiken Rechnung tragen', bukan 'die').",
         "speakText": "Rechnung tragen"
       },
       {
         "symbol": "den Kürzeren ziehen",
         "reading": "/deːn ˈkʏʁtsəʁən ˈtsiːən/",
         "meaning": "Berada di pihak yang dirugikan",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Ungkapan level C2 bernuansa kalah posisi — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'den Kürzeren ziehen' — berada di pihak yang kalah/terdesak dalam tawar-menawar atau kompetisi.",
         "speakText": "den Kürzeren ziehen"
       },
       {
         "symbol": "das Zünglein an der Waage sein",
         "reading": "/ˈtsʏŋlaɪ̯n an deːɐ̯ ˈvaːɡə/",
         "meaning": "Menjadi penentu akhir keseimbangan",
-        "mnemonic": "Artikel netral 'das' — bentuk Nominativ dan Akkusativ-nya selalu sama. Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'.",
+        "mnemonic": "'das Zünglein an der Waage sein/bilden' — fraksi atau faktor kecil yang menentukan arah akhir keseimbangan.",
         "speakText": "das Zünglein an der Waage sein"
       },
       {
         "symbol": "mit zweierlei Maß messen",
         "reading": "/mɪt ˈtsvaɪ̯ɐlaɪ̯ maːs ˈmɛsn̩/",
         "meaning": "Menerapkan standar ganda",
-        "mnemonic": "Huruf 'ß' selalu dibaca 's' tajam (bukan 'b'). Ungkapan/kolokasi autentik level C2 untuk memperkaya argumen tulisan maupun presentasi Goethe C2.",
+        "mnemonic": "'mit zweierlei Maß messen' — berlaku curang karena menilai pihak berbeda dengan tolok ukur berbeda.",
         "speakText": "mit zweierlei Maß messen"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-005",
-      "title": "Klausa Partisip Lepas & Konstruksi Absolut (Partizipialkonstruktionen)",
+      "title": "Padatkan Kalimat Pakai Klausa Partisip",
       "formula": "[Partizip II / I + Keterangan], + [Verb di Posisi 2 / Subjekt] ... | [Akkusativ Absolut]",
       "formulaReading": "Genau genommen handelt es sich um ein strukturelles Defizit.",
       "explanation": "Menggunakan konstruksi partisip lepas dan absolut di awal kalimat untuk kompresi gaya bahasa esai dan sastra.",
@@ -4455,48 +4455,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Abgesehen von den Kosten, aber das Konzept überzeugt.'; bentuk baku Jerman adalah 'Abgesehen von den Kosten überzeugt das Konzept vollends.' — Setelah frasa partisip di awal kalimat, langsung lanjutkan dengan kata kerja Posisi 2 tanpa 'aber'."
   },
   "de-c2-u5-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Klausa Partisip Lepas & Konstruksi Absolut (Partizipialkonstruktionen)",
-    "subtitle": "Idiom tajam bernuansa tinggi yang dipakai pimpinan, diplomat, dan komentator politik Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Klausa Partisip Lepas & Konstruksi Absolut (Partizipialkonstruktionen) sebelum latihan.",
+    "headline": "Padatkan Kalimat Pakai Klausa Partisip",
+    "subtitle": "Padatkan keterangan sebab, waktu, syarat, dan konsesi menjadi klausa partisip lepas atau konstruksi absolut bergaya esai C2.",
     "items": [
       {
-        "symbol": "den Bogen überspannen",
-        "reading": "/deːn ˈboːɡn̩ yːbɐˈʃpanən/",
-        "meaning": "Bertindak melampaui batas toleransi",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Ungkapan level C2 bernuansa keterlaluan — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
-        "speakText": "den Bogen überspannen"
+        "symbol": "Von den Forderungen überrumpelt, zog man ab",
+        "reading": "/fɔn deːn ˈfɔʁdəʁʊŋən yːbɐˈʁʊmpl̩t/",
+        "meaning": "Partizip II lepas pasif menggantikan anak kalimat sebab",
+        "mnemonic": "Pastikan subjek yang dikenai Partizip II ('überrumpelt') sama dengan subjek klausa utama sesudah koma.",
+        "speakText": "Von den Forderungen der Gegenseite überrumpelt, zog sich der Konzern überraschend zurück."
       },
       {
-        "symbol": "etwas auf die lange Bank schieben",
-        "reading": "/aʊ̯f diː ˈlaŋə baŋk ˈʃiːbn̩/",
-        "meaning": "Terus menunda-nunda urusan penting",
-        "mnemonic": "Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut. Ungkapan/kolokasi autentik level C2 untuk memperkaya argumen tulisan maupun presentasi Goethe C2.",
-        "speakText": "etwas auf die lange Bank schieben"
+        "symbol": "Die Zahlen im Kopf behaltend, betrat sie",
+        "reading": "/diː ˈtsaːln̩ ɪm kɔpf bəˈhaltənt/",
+        "meaning": "Partizip I tanpa akhiran deklinasi untuk aksi bersamaan",
+        "mnemonic": "Partizip I ('behaltend') tidak mendapat '-e' maupun '-en' bila dipakai bebas sebagai klausa partisip di awal kalimat.",
+        "speakText": "Die wichtigsten Zahlen souverän im Kopf behaltend, betrat die Verhandlungsführerin den Saal."
       },
       {
-        "symbol": "reinen Wein einschenken",
-        "reading": "/ˈʁaɪ̯nən vaɪ̯n ˈaɪ̯nʃɛŋkn̩/",
-        "meaning": "Mengatakan kebenaran pahit apa adanya",
-        "mnemonic": "Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut. Ungkapan level C2 bernuansa terus terang — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
-        "speakText": "reinen Wein einschenken"
+        "symbol": "Alle Risiken sorgfältig abgewogen, stimmte man zu",
+        "reading": "/ˈalə ˈʁiːzɪkn̩ ˈzɔʁkfɛltɪç ˈapɡəvoːɡn̩/",
+        "meaning": "Konstruksi absolut (Akkusativ + Partizip II)",
+        "mnemonic": "Subjek implisit Partizip II ('Risiken') berbeda dari subjek utama ('Aufsichtsrat') dan memadatkan makna 'nachdem...'.",
+        "speakText": "Alle Risiken sorgfältig abgewogen, stimmte der Aufsichtsrat dem Entwurf schließlich zu."
       },
       {
-        "symbol": "ein zweischneidiges Schwert",
-        "reading": "/ˈtsvaɪ̯ʃnaɪ̯dɪɡəs ʃveːɐ̯t/",
-        "meaning": "Pedang bermata dua",
-        "mnemonic": "Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut. Ungkapan level C2 bernuansa dua sisi — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
-        "speakText": "ein zweischneidiges Schwert"
+        "symbol": "Richtig umgesetzt, verspricht es Synergieeffekte",
+        "reading": "/ˈʁɪçtɪç ˈʊmɡəzɛtst/",
+        "meaning": "Klausa partisip singkat bernuansa syarat ('Jika diterapkan...')",
+        "mnemonic": "Kompresi kondisional bergaya laporan direksi untuk menyingkat 'Wenn sie richtig umgesetzt wird'.",
+        "speakText": "Richtig umgesetzt, verspricht die neue Allianz erhebliche Synergieeffekte."
       },
       {
-        "symbol": "auf tönernen Füßen stehen",
-        "reading": "/aʊ̯f ˈtøːnɐnən ˈfyːsn̩ ˈʃteːən/",
-        "meaning": "Berdiri di atas fondasi yang sangat rapuh",
-        "mnemonic": "Huruf 'ß' selalu dibaca 's' tajam (bukan 'b'). Ungkapan/kolokasi autentik level C2 untuk memperkaya argumen tulisan maupun presentasi Goethe C2.",
-        "speakText": "auf tönernen Füßen stehen"
+        "symbol": "Heftig kritisiert, bewahrte er Gelassenheit",
+        "reading": "/ˈhɛftɪç kʁitiˈziːɐ̯t/",
+        "meaning": "Klausa partisip konsesif ('Meskipun dikritik tajam')",
+        "mnemonic": "Memadatkan 'Obwohl er heftig kritisiert wurde' menjadi pembuka kalimat dramatis dua kata saja.",
+        "speakText": "Heftig kritisiert, verlor der Diplomat keinen Augenblick seine Gelassenheit."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-005",
-      "title": "Klausa Partisip Lepas & Konstruksi Absolut (Partizipialkonstruktionen)",
+      "title": "Padatkan Kalimat Pakai Klausa Partisip",
       "formula": "[Partizip II / I + Keterangan], + [Verb di Posisi 2 / Subjekt] ... | [Akkusativ Absolut]",
       "formulaReading": "Genau genommen handelt es sich um ein strukturelles Defizit.",
       "explanation": "Menggunakan konstruksi partisip lepas dan absolut di awal kalimat untuk kompresi gaya bahasa esai dan sastra.",
@@ -4516,48 +4516,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Abgesehen von den Kosten, aber das Konzept überzeugt.'; bentuk baku Jerman adalah 'Abgesehen von den Kosten überzeugt das Konzept vollends.' — Setelah frasa partisip di awal kalimat, langsung lanjutkan dengan kata kerja Posisi 2 tanpa 'aber'."
   },
   "de-c2-u5-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe C2: Idiom Eksekutif & Negosiasi",
-    "subtitle": "Idiom tajam bernuansa tinggi yang dipakai pimpinan, diplomat, dan komentator politik Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Klausa Partisip Lepas & Konstruksi Absolut (Partizipialkonstruktionen) sebelum latihan.",
+    "headline": "Negosiasi C2 dengan Idiom Eksekutif",
+    "subtitle": "Terapkan idiom tingkat pimpinan untuk menyatakan sikap tegas, memicu kesepakatan, dan membaca dinamika negosiasi tingkat C2.",
     "items": [
       {
         "symbol": "über jeden Zweifel erhaben",
         "reading": "/ˈyːbɐ ˈjeːdn̩ ˈtsvaɪ̯fl̩ ɛɐ̯ˈhaːbn̩/",
         "meaning": "Tidak diragukan lagi integritasnya",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Ungkapan level C2 bernuansa tak diragukan — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'über jeden Zweifel erhaben' — integritas atau kredibilitas yang sama sekali tidak patut diragukan.",
         "speakText": "über jeden Zweifel erhaben"
       },
       {
         "symbol": "den Stein ins Rollen bringen",
         "reading": "/deːn ʃtaɪ̯n ɪns ˈʁɔlən ˈbʁɪŋən/",
         "meaning": "Memicu rangkaian peristiwa besar",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Ungkapan level C2 bernuansa pemicu — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'den Stein ins Rollen bringen' — memicu rantai peristiwa besar lewat satu keputusan atau pengungkapan awal.",
         "speakText": "den Stein ins Rollen bringen"
       },
       {
         "symbol": "in trockenen Tüchern sein",
         "reading": "/ɪn ˈtʁɔkənən ˈtyːçɐn zaɪ̯n/",
         "meaning": "Sudah aman dan pasti tercapai",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Ungkapan level C2 bernuansa aman tuntas — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'in trockenen Tüchern sein' — kesepakatan sudah beres, aman, dan tuntas secara meyakinkan.",
         "speakText": "in trockenen Tüchern sein"
       },
       {
         "symbol": "keinen Hehl machen aus",
         "reading": "/ˈkaɪ̯nən heːl ˈmaxn̩ aʊ̯s/",
         "meaning": "Tidak menyembunyikan sikapnya tentang",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Ungkapan level C2 bernuansa terbuka — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'keinen Hehl machen aus (+ Dativ)' — menyatakan secara terbuka tanpa ditutup-tutupi sedikit pun.",
         "speakText": "keinen Hehl machen aus"
       },
       {
         "symbol": "Farbe bekennen",
         "reading": "/ˈfaʁbə bəˈkɛnən/",
         "meaning": "Menyatakan pendirian dengan tegas",
-        "mnemonic": "Ungkapan level C2 bernuansa ambil sikap jelas — sering dipakai dalam diskusi, laporan, atau ujian Goethe C2.",
+        "mnemonic": "'Farbe bekennen' — keluar dari posisi abu-abu dan berani mengambil sikap jelas dalam rapat/debat.",
         "speakText": "Farbe bekennen"
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-C2-005",
-      "title": "Klausa Partisip Lepas & Konstruksi Absolut (Partizipialkonstruktionen)",
+      "title": "Padatkan Kalimat Pakai Klausa Partisip",
       "formula": "[Partizip II / I + Keterangan], + [Verb di Posisi 2 / Subjekt] ... | [Akkusativ Absolut]",
       "formulaReading": "Genau genommen handelt es sich um ein strukturelles Defizit.",
       "explanation": "Menggunakan konstruksi partisip lepas dan absolut di awal kalimat untuk kompresi gaya bahasa esai dan sastra.",
