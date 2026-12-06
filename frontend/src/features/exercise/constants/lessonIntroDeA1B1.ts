@@ -11132,7 +11132,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
       {
         symbol: 'der Hausmeister',
         reading: '/deːɐ̯ ˈhaʊ̯sˌmaɪ̯stɐ/',
-        meaning: 'Penjaga / teknisi gedung gedung',
+        meaning: 'Penjaga / teknisi gedung',
         mnemonic: 'Kontak utama kalau pemanas mati atau bohlam tangga putus.',
         speakText: 'der Hausmeister',
       },
