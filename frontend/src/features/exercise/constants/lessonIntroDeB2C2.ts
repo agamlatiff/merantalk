@@ -917,8 +917,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Das Problem lässt man leicht lösen.'; bentuk baku Jerman adalah 'Das Problem lässt sich leicht lösen.' — Konstruksi alternatif pasif memakai kata kerja refleksif 'sich lassen' + subjek benda ('Das Problem lässt sich...')."
   },
   "de-b2-u6-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Funktionsverbgefüge Profesional",
-    "subtitle": "Kolokasi verba-nomina resmi tingkat B2 yang sering diuji dalam Goethe B2 & dunia kerja. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Penggunaan Subjektif Modalverben (muss, dürfte, könnte, soll, will) sebelum latihan.",
+    "headline": "Kolokasi Resmi Dunia Kerja & Kebijakan",
+    "subtitle": "Kuasai kolokasi kata kerja dan nomina resmi Jerman untuk mempertimbangkan opsi, memberlakukan aturan, mengangkat topik rapat, dan memberi tanggapan.",
     "items": [
       {
         "symbol": "in Betracht ziehen",
@@ -958,7 +958,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-006",
-      "title": "Penggunaan Subjektif Modalverben (muss, dürfte, könnte, soll, will)",
+      "title": "Membedakan Dugaan Pasti, Rumor & Klaim",
       "formula": "muss (95% pasti) • dürfte (75% kemungkinan) • könnte (50%) • soll (katanya) • will (mengaku)",
       "formulaReading": "Er dürfte bereits im Büro sein (/ˈdʏʁftə ... zaɪ̯n/) • Sie soll sehr kompetent sein.",
       "explanation": "Menyatakan tingkat keyakinan pembicara, dugaan logis, atau klaim pihak lain dengan presisi tinggi.",
@@ -978,48 +978,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Er soll das Projekt allein geleitet haben (berarti: dia wajib memimpin).'; bentuk baku Jerman adalah 'Er soll das Projekt allein geleitet haben (berarti: kabarnya dia memimpin proyek itu sendiri).' — 'sollen + Infinitiv Perfekt' menyatakan informasi dari pihak lain (hearsay), bukan kewajiban."
   },
   "de-b2-u6-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Penggunaan Subjektif Modalverben (muss, dürfte, könnte, soll, will)",
-    "subtitle": "Kolokasi verba-nomina resmi tingkat B2 yang sering diuji dalam Goethe B2 & dunia kerja. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Penggunaan Subjektif Modalverben (muss, dürfte, könnte, soll, will) sebelum latihan.",
+    "headline": "Bedakan Dugaan Pasti, Rumor & Klaim",
+    "subtitle": "Pahami perbedaan nuansa keyakinan memakai modal kerja subjektif ('muss', 'dürfte', 'könnte', 'soll', 'will') untuk masa kini maupun lampau.",
     "items": [
       {
-        "symbol": "in Anspruch nehmen",
-        "reading": "/ɪn ˈanʃpʁʊx ˈneːmən/",
-        "meaning": "Memanfaatkan / memakan (waktu/layanan)",
-        "mnemonic": "Ungkapan level B2 bernuansa memakai waktu/jasa — sering dipakai dalam diskusi, laporan, atau ujian Goethe B2.",
-        "speakText": "in Anspruch nehmen"
+        "symbol": "muss ... da sein",
+        "reading": "/mʊs daː zaɪ̯n/",
+        "meaning": "pasti masih ada di sana (dugaan ~95%)",
+        "mnemonic": "'muss + Infinitiv' menyatakan kesimpulan logis yang hampir pasti benar berdasarkan bukti nyata saat ini.",
+        "speakText": "Das Licht brennt noch — die Chefin muss noch da sein."
       },
       {
-        "symbol": "zum Abschluss bringen",
-        "reading": "/tsʊm ˈapʃlʊs ˈbʁɪŋən/",
-        "meaning": "Menyelesaikan hingga tuntas",
-        "mnemonic": "Trigraf 'sch' menyatu menjadi bunyi 'sy' lembut. Ungkapan level B2 bernuansa merampungkan — sering dipakai dalam diskusi, laporan, atau ujian Goethe B2.",
-        "speakText": "zum Abschluss bringen"
+        "symbol": "dürfte ... fertig sein",
+        "reading": "/ˈdʏʁftə ˈfɛʁtɪç zaɪ̯n/",
+        "meaning": "kemungkinan besar sudah selesai (~75%)",
+        "mnemonic": "Bentuk Konjunktiv II 'dürfte' dipakai untuk perkiraan yang sangat masuk akal atau optimistis yang beralasan.",
+        "speakText": "Der neue Vertrag dürfte bis morgen fertig sein."
       },
       {
-        "symbol": "einen Überblick verschaffen",
-        "reading": "/ˈaɪ̯nən ˈyːbɐblɪk fɛɐ̯ˈʃafn̩/",
-        "meaning": "Mendapatkan gambaran menyeluruh",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Ungkapan/kolokasi autentik level B2 untuk memperkaya argumen tulisan maupun presentasi Goethe B2.",
-        "speakText": "einen Überblick verschaffen"
+        "symbol": "könnte entstanden sein",
+        "reading": "/ˈkœntə ɛntˈʃtandn̩ zaɪ̯n/",
+        "meaning": "mungkin saja terjadi di masa lalu (~50%)",
+        "mnemonic": "'könnte + Partizip II + haben/sein' mengungkapkan hipotesis terbuka mengenai sebab kejadian di masa lampau.",
+        "speakText": "Der Fehler könnte bei der Datenübertragung entstanden sein."
       },
       {
-        "symbol": "zur Diskussion stellen",
-        "reading": "/tsuːɐ̯ dɪskʊˈsi̯oːn ˈʃtɛlən/",
-        "meaning": "Mengajukan untuk didiskusikan",
-        "mnemonic": "Huruf 'z' diucapkan tajam 'ts'. Ungkapan level B2 bernuansa bahas — sering dipakai dalam diskusi, laporan, atau ujian Goethe B2.",
-        "speakText": "zur Diskussion stellen"
+        "symbol": "soll eröffnen",
+        "reading": "/zɔl ɛɐ̯ˈʔœfnən/",
+        "meaning": "kabarnya akan membuka (laporan pihak lain)",
+        "mnemonic": "'soll + Infinitiv' menyampaikan kabar atau berita dari pihak ketiga tanpa pembicara menjamin kebenarannya.",
+        "speakText": "Das Unternehmen soll demnächst einen neuen Standort eröffnen."
       },
       {
-        "symbol": "in Frage kommen",
-        "reading": "/ɪn ˈfʁaːɡə ˈkɔmən/",
-        "meaning": "Masuk hitungan / layak dipertimbangkan",
-        "mnemonic": "Ungkapan level B2 bernuansa layak dipilih — sering dipakai dalam diskusi, laporan, atau ujian Goethe B2.",
-        "speakText": "in Frage kommen"
+        "symbol": "will gearbeitet haben",
+        "reading": "/vɪl ɡəˈʔaʁbaɪ̯tət ˈhaːbn̩/",
+        "meaning": "mengklaim dirinya telah bekerja (skeptis)",
+        "mnemonic": "'will + Infinitiv Perfekt' menandakan subjek sendiri yang mengklaim sesuatu, namun pembicara merasa ragu.",
+        "speakText": "Der Bewerber will fünf Jahre in der Schweiz gearbeitet haben."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-006",
-      "title": "Penggunaan Subjektif Modalverben (muss, dürfte, könnte, soll, will)",
+      "title": "Membedakan Dugaan Pasti, Rumor & Klaim",
       "formula": "muss (95% pasti) • dürfte (75% kemungkinan) • könnte (50%) • soll (katanya) • will (mengaku)",
       "formulaReading": "Er dürfte bereits im Büro sein (/ˈdʏʁftə ... zaɪ̯n/) • Sie soll sehr kompetent sein.",
       "explanation": "Menyatakan tingkat keyakinan pembicara, dugaan logis, atau klaim pihak lain dengan presisi tinggi.",
@@ -1039,8 +1039,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Er soll das Projekt allein geleitet haben (berarti: dia wajib memimpin).'; bentuk baku Jerman adalah 'Er soll das Projekt allein geleitet haben (berarti: kabarnya dia memimpin proyek itu sendiri).' — 'sollen + Infinitiv Perfekt' menyatakan informasi dari pihak lain (hearsay), bukan kewajiban."
   },
   "de-b2-u6-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe B2: Funktionsverbgefüge Profesional",
-    "subtitle": "Kolokasi verba-nomina resmi tingkat B2 yang sering diuji dalam Goethe B2 & dunia kerja. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Penggunaan Subjektif Modalverben (muss, dürfte, könnte, soll, will) sebelum latihan.",
+    "headline": "Debat Kebijakan dengan Kalimat Resmi",
+    "subtitle": "Siapkan ungkapan resmi kunci untuk menyimak siaran berita dan menanggapi usulan kebijakan secara diplomatis dalam diskusi Goethe B2.",
     "items": [
       {
         "symbol": "in Frage stellen",
@@ -1080,7 +1080,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-006",
-      "title": "Penggunaan Subjektif Modalverben (muss, dürfte, könnte, soll, will)",
+      "title": "Membedakan Dugaan Pasti, Rumor & Klaim",
       "formula": "muss (95% pasti) • dürfte (75% kemungkinan) • könnte (50%) • soll (katanya) • will (mengaku)",
       "formulaReading": "Er dürfte bereits im Büro sein (/ˈdʏʁftə ... zaɪ̯n/) • Sie soll sehr kompetent sein.",
       "explanation": "Menyatakan tingkat keyakinan pembicara, dugaan logis, atau klaim pihak lain dengan presisi tinggi.",
@@ -1100,8 +1100,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Er soll das Projekt allein geleitet haben (berarti: dia wajib memimpin).'; bentuk baku Jerman adalah 'Er soll das Projekt allein geleitet haben (berarti: kabarnya dia memimpin proyek itu sendiri).' — 'sollen + Infinitiv Perfekt' menyatakan informasi dari pihak lain (hearsay), bukan kewajiban."
   },
   "de-b2-u7-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Idiom & Nuansa Komunikasi",
-    "subtitle": "Idiom khas Jerman yang sering muncul dalam rapat bisnis, berita, dan percakapan profesional. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konektor Kausal, Konsekutif & Final (deshalb, sodass, damit, infolgedessen) sebelum latihan.",
+    "headline": "Idiom Populer Rapat & Bisnis Jerman",
+    "subtitle": "Pelajari idiom kerja Jerman paling sering dipakai untuk menjaga alur diskusi, menegur asumsi keliru, bertindak tuntas, dan berani memulai tugas baru.",
     "items": [
       {
         "symbol": "den roten Faden verlieren",
@@ -1141,7 +1141,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-007",
-      "title": "Konektor Kausal, Konsekutif & Final (deshalb, sodass, damit, infolgedessen)",
+      "title": "Menghubungkan Alasan, Akibat & Tujuan",
       "formula": "Hauptsatz: deshalb / daher / infolgedessen | Nebensatz: sodass / damit / zumal",
       "formulaReading": "Die Nachfrage steigt, sodass wir die Kapazität erweitern müssen.",
       "explanation": "Membangun alur sebab-akibat dan tujuan antarkalimat secara kohesif dalam esai dan presentasi.",
@@ -1161,48 +1161,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich schicke dir die Folien, um du sie lesen kannst.'; bentuk baku Jerman adalah 'Ich schicke dir die Folien, damit du sie lesen kannst.' — Karena subjek berubah dari 'ich' menjadi 'du', tidak boleh memakai 'um...zu'; wajib memakai 'damit'."
   },
   "de-b2-u7-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Konektor Kausal, Konsekutif & Final (deshalb, sodass, damit, infolgedessen)",
-    "subtitle": "Idiom khas Jerman yang sering muncul dalam rapat bisnis, berita, dan percakapan profesional. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konektor Kausal, Konsekutif & Final (deshalb, sodass, damit, infolgedessen) sebelum latihan.",
+    "headline": "Hubungkan Alasan, Akibat & Tujuan",
+    "subtitle": "Kuasai perbedaan posisi kata kerja antara kata sambung anak kalimat ('sodass', 'damit') dengan penghubung posisi pertama ('deshalb', 'daher', 'infolgedessen').",
     "items": [
       {
-        "symbol": "am Ball bleiben",
-        "reading": "/am bal ˈblaɪ̯bn̩/",
-        "meaning": "Tetap tekun mengikuti / tidak menyerah",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Ungkapan level B2 bernuansa konsisten — sering dipakai dalam diskusi, laporan, atau ujian Goethe B2.",
-        "speakText": "am Ball bleiben"
+        "symbol": "so ..., dass ...",
+        "reading": "/zoː das/",
+        "meaning": "begitu ..., sehingga ... (verba di akhir)",
+        "mnemonic": "Sesudah pola 'so + kata sifat' di klausa utama, gunakan 'dass' untuk memperkenalkan akibat yang langsung terjadi.",
+        "speakText": "Der Vortrag war so gut strukturiert, dass niemand den roten Faden verlor."
       },
       {
-        "symbol": "unter Zeitdruck stehen",
-        "reading": "/ˈʊntɐ ˈtsaɪ̯tdʁʊk ˈʃteːən/",
-        "meaning": "Berada di bawah tekanan tenggat",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Ungkapan level B2 bernuansa terburu waktu — sering dipakai dalam diskusi, laporan, atau ujian Goethe B2.",
-        "speakText": "unter Zeitdruck stehen"
+        "symbol": "..., sodass ...",
+        "reading": "/zoˈdas/",
+        "meaning": "sehingga (akibat langsung, verba di akhir)",
+        "mnemonic": "Menghubungkan klausa penyebab dan akibat secara langsung tanpa 'so' di depan; kata kerja anak kalimat tetap berada di posisi terakhir.",
+        "speakText": "Die Bahn hatte eine Stunde Verspätung, sodass wir den Beginn verpassten."
       },
       {
-        "symbol": "grünes Licht geben",
-        "reading": "/ˈɡʁyːnəs lɪçt ˈɡeːbn̩/",
-        "meaning": "Memberikan persetujuan resmi",
-        "mnemonic": "Latih vokal 'ü': bibir bulat 'u', ucapkan 'i'. Ungkapan level B2 bernuansa lampu hijau — sering dipakai dalam diskusi, laporan, atau ujian Goethe B2.",
-        "speakText": "grünes Licht geben"
+        "symbol": "; infolgedessen ...",
+        "reading": "/ɪnˈfɔlɡəˌdɛsn̩/",
+        "meaning": "akibatnya (penghubung formal, verba V2)",
+        "mnemonic": "'infolgedessen' berdiri di posisi pertama sesudah titik atau titik koma dan langsung menarik kata kerja di posisi kedua.",
+        "speakText": "Die Nachfrage brach ein; infolgedessen musste das Werk sparen."
       },
       {
-        "symbol": "auf der Hand liegen",
-        "reading": "/aʊ̯f deːɐ̯ hant ˈliːɡn̩/",
-        "meaning": "Sudah sangat jelas / tampak nyata",
-        "mnemonic": "Kombinasi 'ie' dibaca 'i' panjang. Ungkapan/kolokasi autentik level B2 untuk memperkaya argumen tulisan maupun presentasi Goethe B2.",
-        "speakText": "auf der Hand liegen"
+        "symbol": ", damit ...",
+        "reading": "/daˈmɪt/",
+        "meaning": "agar (tujuan dengan dua subjek berbeda)",
+        "mnemonic": "Gunakan 'damit' (verba di akhir) ketika pelaku di klausa utama berbeda dengan pelaku di klausa tujuan ('ich' vs. 'Sie').",
+        "speakText": "Ich schicke Ihnen die Folien vorab, damit Sie sich gut vorbereiten können."
       },
       {
-        "symbol": "auf einen Nenner kommen",
-        "reading": "/aʊ̯f ˈaɪ̯nən ˈnɛnɐ ˈkɔmən/",
-        "meaning": "Mencapai kata sepakat",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Ungkapan/kolokasi autentik level B2 untuk memperkaya argumen tulisan maupun presentasi Goethe B2.",
-        "speakText": "auf einen Nenner kommen"
+        "symbol": "; deshalb / daher ...",
+        "reading": "/ˈdɛshalp ˈdaːheːɐ̯/",
+        "meaning": "oleh karena itu (alasan formal, verba V2)",
+        "mnemonic": "Setelah titik koma atau titik, 'deshalb' dan 'daher' menempati posisi pertama, diikuti langsung oleh kata kerja sebelum subjek.",
+        "speakText": "Das Team hat das Budget überzogen; deshalb müssen wir einige Ausgaben streichen."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-007",
-      "title": "Konektor Kausal, Konsekutif & Final (deshalb, sodass, damit, infolgedessen)",
+      "title": "Menghubungkan Alasan, Akibat & Tujuan",
       "formula": "Hauptsatz: deshalb / daher / infolgedessen | Nebensatz: sodass / damit / zumal",
       "formulaReading": "Die Nachfrage steigt, sodass wir die Kapazität erweitern müssen.",
       "explanation": "Membangun alur sebab-akibat dan tujuan antarkalimat secara kohesif dalam esai dan presentasi.",
@@ -1222,8 +1222,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich schicke dir die Folien, um du sie lesen kannst.'; bentuk baku Jerman adalah 'Ich schicke dir die Folien, damit du sie lesen kannst.' — Karena subjek berubah dari 'ich' menjadi 'du', tidak boleh memakai 'um...zu'; wajib memakai 'damit'."
   },
   "de-b2-u7-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe B2: Idiom & Nuansa Komunikasi",
-    "subtitle": "Idiom khas Jerman yang sering muncul dalam rapat bisnis, berita, dan percakapan profesional. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Konektor Kausal, Konsekutif & Final (deshalb, sodass, damit, infolgedessen) sebelum latihan.",
+    "headline": "Diskusi Solusi dengan Idiom & Alasan",
+    "subtitle": "Latih idiom kolaborasi tim serta penghubung sebab-akibat bertingkat untuk memoderasi rapat dan meyakinkan lawan bicara.",
     "items": [
       {
         "symbol": "etwas auf Eis legen",
@@ -1263,7 +1263,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-007",
-      "title": "Konektor Kausal, Konsekutif & Final (deshalb, sodass, damit, infolgedessen)",
+      "title": "Menghubungkan Alasan, Akibat & Tujuan",
       "formula": "Hauptsatz: deshalb / daher / infolgedessen | Nebensatz: sodass / damit / zumal",
       "formulaReading": "Die Nachfrage steigt, sodass wir die Kapazität erweitern müssen.",
       "explanation": "Membangun alur sebab-akibat dan tujuan antarkalimat secara kohesif dalam esai dan presentasi.",
@@ -1283,8 +1283,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich schicke dir die Folien, um du sie lesen kannst.'; bentuk baku Jerman adalah 'Ich schicke dir die Folien, damit du sie lesen kannst.' — Karena subjek berubah dari 'ich' menjadi 'du', tidak boleh memakai 'um...zu'; wajib memakai 'damit'."
   },
   "de-b2-u8-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Sains, Energi & Ekologi Goethe",
-    "subtitle": "Kosakata bacaan populer tentang energi terbarukan (Energiewende), iklim, dan riset Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Funktionsverbgefüge (Kolokasi Verba-Nomina Resmi: eine Entscheidung treffen) sebelum latihan.",
+    "headline": "Istilah Transisi Energi, Iklim & Riset",
+    "subtitle": "Kenali kosakata bacaan ilmiah Goethe B2 seputar Energiewende, emisi gas rumah kaca, perubahan iklim, energi terbarukan, dan riset teknologi bersih.",
     "items": [
       {
         "symbol": "die Energiewende",
@@ -1324,7 +1324,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-008",
-      "title": "Funktionsverbgefüge (Kolokasi Verba-Nomina Resmi: eine Entscheidung treffen)",
+      "title": "Merangkai Kolokasi Baku Laporan Resmi",
       "formula": "[Nomina Aksi] + [Verba Fungsional Tetap: treffen, stellen, nehmen, bringen, stehen]",
       "formulaReading": "eine Entscheidung treffen • zur Verfügung stehen • in Betracht ziehen",
       "explanation": "Menggunakan frasa verba-nomina baku yang menjadi standar bahasa administrasi, bisnis, dan jurnalistik Jerman.",
@@ -1344,48 +1344,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich muss heute einen Antrag machen.'; bentuk baku Jerman adalah 'Ich muss heute einen Antrag stellen.' — Kolokasi baku untuk mengajukan permohonan resmi adalah 'einen Antrag stellen'."
   },
   "de-b2-u8-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Funktionsverbgefüge (Kolokasi Verba-Nomina Resmi: eine Entscheidung treffen)",
-    "subtitle": "Kosakata bacaan populer tentang energi terbarukan (Energiewende), iklim, dan riset Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Funktionsverbgefüge (Kolokasi Verba-Nomina Resmi: eine Entscheidung treffen) sebelum latihan.",
+    "headline": "Rangkai Kolokasi Baku Laporan Resmi",
+    "subtitle": "Kuasai pasangan kata kerja dan nomina resmi Jerman ('zur Verfügung stellen', 'in Frage stellen', 'in Kauf nehmen', 'eine Entscheidung treffen') agar tulisanmu berstandar B2.",
     "items": [
       {
-        "symbol": "die Erkenntnis",
-        "reading": "/diː ɛɐ̯ˈkɛntnɪs/",
-        "meaning": "Temuan / wawasan ilmiah",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Erkenntnis"
+        "symbol": "zur Verfügung stellen",
+        "reading": "/tsuːɐ̯ fɛɐ̯ˈfyːɡʊŋ ˈʃtɛlən/",
+        "meaning": "menyediakan (dana / data / fasilitas)",
+        "mnemonic": "Bentuk aktifnya memakai 'stellen' ('etwas zur Verfügung stellen'), sedangkan kondisi 'tersedia' memakai 'stehen'.",
+        "speakText": "Die Stadt stellt Fördermittel für Solaranlagen zur Verfügung."
       },
       {
-        "symbol": "der Rohstoff",
-        "reading": "/deːɐ̯ ˈʁoːʃtɔf/",
-        "meaning": "Bahan mentah / sumber daya alam",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kata Benda level B2 bernuansa bahan baku — sering dipakai dalam diskusi, laporan, atau ujian Goethe B2.",
-        "speakText": "der Rohstoff"
+        "symbol": "in Frage stellen",
+        "reading": "/ɪn ˈfʁaːɡə ˈʃtɛlən/",
+        "meaning": "mempertanyakan atau meragukan",
+        "mnemonic": "Sering muncul dalam debat kebijakan dan bacaan ilmiah untuk menguji atau meragukan urgensi maupun kesahihan suatu klaim.",
+        "speakText": "Niemand stellt die Dringlichkeit des Klimaschutzes ernsthaft in Frage."
       },
       {
-        "symbol": "die Artenvielfalt",
-        "reading": "/diː ˈaʁtn̩ˌfiːlfalt/",
-        "meaning": "Keanekaragaman hayati",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Kombinasi 'ie' dibaca 'i' panjang.",
-        "speakText": "die Artenvielfalt"
+        "symbol": "in Betrieb nehmen",
+        "reading": "/ɪn bəˈtʁiːp ˈneːmən/",
+        "meaning": "mulai mengoperasikan mesin atau pembangkit",
+        "mnemonic": "Untuk bentuk pasif memakai 'wurde in Betrieb genommen'; jika subjek fasilitasnya sendiri yang mulai berjalan, pakai 'in Betrieb gehen'.",
+        "speakText": "Der neue Windpark in der Nordsee wurde gestern in Betrieb genommen."
       },
       {
-        "symbol": "die Umweltbelastung",
-        "reading": "/diː ˈʊmvɛltbəˌlastʊŋ/",
-        "meaning": "Beban pencemaran lingkungan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Umweltbelastung"
+        "symbol": "in Kauf nehmen",
+        "reading": "/ɪn kaʊ̯f ˈneːmən/",
+        "meaning": "menerima risiko atau konsekuensi",
+        "mnemonic": "Banyak dipakai dalam analisis kebijakan ketika pencapaian suatu tujuan menuntut pengorbanan sementara ('Risiken in Kauf nehmen').",
+        "speakText": "Für schnellen Profit wurden erhebliche Umweltschäden in Kauf genommen."
       },
       {
-        "symbol": "der Verbrauch",
-        "reading": "/deːɐ̯ fɛɐ̯ˈbʁaʊ̯x/",
-        "meaning": "Konsumsi / pemakaian",
-        "mnemonic": "Artikel maskulin 'der' (berubah jadi 'den' saat jadi objek Akkusativ). Kata Benda level B2 bernuansa konsumsi energi — sering dipakai dalam diskusi, laporan, atau ujian Goethe B2.",
-        "speakText": "der Verbrauch"
+        "symbol": "eine Entscheidung treffen",
+        "reading": "/ˈaɪ̯nə ɛntˈʃaɪ̯dʊŋ ˈtʁɛfn̩/",
+        "meaning": "mengambil keputusan (bukan 'machen')",
+        "mnemonic": "Pasangan kata kerja bakunya wajib 'treffen' bersama 'eine Entscheidung', sama halnya 'einen Beitrag leisten' untuk memberi kontribusi.",
+        "speakText": "Das Parlament muss bald eine klare Entscheidung über den Kohleausstieg treffen."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-008",
-      "title": "Funktionsverbgefüge (Kolokasi Verba-Nomina Resmi: eine Entscheidung treffen)",
+      "title": "Merangkai Kolokasi Baku Laporan Resmi",
       "formula": "[Nomina Aksi] + [Verba Fungsional Tetap: treffen, stellen, nehmen, bringen, stehen]",
       "formulaReading": "eine Entscheidung treffen • zur Verfügung stehen • in Betracht ziehen",
       "explanation": "Menggunakan frasa verba-nomina baku yang menjadi standar bahasa administrasi, bisnis, dan jurnalistik Jerman.",
@@ -1405,8 +1405,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich muss heute einen Antrag machen.'; bentuk baku Jerman adalah 'Ich muss heute einen Antrag stellen.' — Kolokasi baku untuk mengajukan permohonan resmi adalah 'einen Antrag stellen'."
   },
   "de-b2-u8-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe B2: Sains, Energi & Ekologi Goethe",
-    "subtitle": "Kosakata bacaan populer tentang energi terbarukan (Energiewende), iklim, dan riset Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Funktionsverbgefüge (Kolokasi Verba-Nomina Resmi: eine Entscheidung treffen) sebelum latihan.",
+    "headline": "Bahas Energi Hijau dengan Gaya Resmi",
+    "subtitle": "Lengkapi bekal kosakata ekologi dan pendanaan riset untuk menyusun argumen seimbang dalam membaca maupun berbicara tentang iklim dan energi.",
     "items": [
       {
         "symbol": "die Förderung",
@@ -1446,7 +1446,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-008",
-      "title": "Funktionsverbgefüge (Kolokasi Verba-Nomina Resmi: eine Entscheidung treffen)",
+      "title": "Merangkai Kolokasi Baku Laporan Resmi",
       "formula": "[Nomina Aksi] + [Verba Fungsional Tetap: treffen, stellen, nehmen, bringen, stehen]",
       "formulaReading": "eine Entscheidung treffen • zur Verfügung stehen • in Betracht ziehen",
       "explanation": "Menggunakan frasa verba-nomina baku yang menjadi standar bahasa administrasi, bisnis, dan jurnalistik Jerman.",
@@ -1466,8 +1466,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Ich muss heute einen Antrag machen.'; bentuk baku Jerman adalah 'Ich muss heute einen Antrag stellen.' — Kolokasi baku untuk mengajukan permohonan resmi adalah 'einen Antrag stellen'."
   },
   "de-b2-u9-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Ekonomi, Pendidikan & Sosial Goethe",
-    "subtitle": "Kosakata artikel berita ekonomi, pasar tenaga kerja, dan sistem pendidikan Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kalimat Proporsional & Perbandingan: je ... desto / umso sebelum latihan.",
+    "headline": "Isu Tenaga Kerja, Ekonomi & Pendidikan",
+    "subtitle": "Pelajari istilah inti artikel berita Jerman tentang kelangkaan tenaga ahli, perubahan demografi, pasar kerja, dan kesetaraan peluang pendidikan.",
     "items": [
       {
         "symbol": "der Fachkräftemangel",
@@ -1507,7 +1507,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-009",
-      "title": "Kalimat Proporsional & Perbandingan: je ... desto / umso",
+      "title": "Membandingkan Tren: Semakin ..., Semakin ...",
       "formula": "Je + [Komparativ] + ... + [Verb di Akhir], + desto / umso + [Komparativ] + [Verb di Posisi 2] + [Subjekt]",
       "formulaReading": "Je früher wir beginnen, desto besser wird das Ergebnis.",
       "explanation": "Menyatakan hubungan korelasi ('semakin ..., semakin ...') dengan struktur terbalik yang presisi.",
@@ -1527,48 +1527,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Je mehr ich lerne, desto ich verstehe mehr.'; bentuk baku Jerman adalah 'Je mehr ich lerne, desto mehr verstehe ich.' — Setelah 'desto', bentuk Komparativ ('mehr') harus langsung diikuti kata kerja terkonjugasi ('verstehe ich')."
   },
   "de-b2-u9-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Kalimat Proporsional & Perbandingan: je ... desto / umso",
-    "subtitle": "Kosakata artikel berita ekonomi, pasar tenaga kerja, dan sistem pendidikan Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kalimat Proporsional & Perbandingan: je ... desto / umso sebelum latihan.",
+    "headline": "Bandingkan Tren: Semakin ..., Semakin ...",
+    "subtitle": "Kuasai struktur korelasi 'je ..., desto / umso ...' beserta aturan urutan kata terbalik, serta pembedaan perbandingan setara ('wie') dan tidak setara ('als').",
     "items": [
       {
-        "symbol": "die Bildungspolitik",
-        "reading": "/diː ˈbɪldʊŋspoliˌtiːk/",
-        "meaning": "Kebijakan pendidikan",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Bildungspolitik"
+        "symbol": "Je früher ..., desto besser",
+        "reading": "/jeː ˈfʁyːɐ ˈdɛsto ˈbɛsɐ/",
+        "meaning": "Semakin dini ..., semakin baik ...",
+        "mnemonic": "Klausa 'je' adalah anak kalimat (verba di akhir), diikuti 'desto' + bentuk perbandingan + kata kerja di klausa utama.",
+        "speakText": "Je früher Kinder gefördert werden, desto besser sind ihre Bildungschancen."
       },
       {
-        "symbol": "die Wettbewerbsfähigkeit",
-        "reading": "/diː ˈvɛtbəvɛʁpsˌfɛːɪçkaɪ̯t/",
-        "meaning": "Daya saing ekonomi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ. Huruf 'ä' dibaca 'e' terbuka seperti pada kata 'bebek'.",
-        "speakText": "die Wettbewerbsfähigkeit"
+        "symbol": "desto stärker ist sie",
+        "reading": "/ˈdɛsto ˈʃtɛʁkɐ ɪst ziː/",
+        "meaning": "semakin banyak ia dicari (verba langsung menyusul)",
+        "mnemonic": "Aturan penting B2: tepat setelah 'desto/umso + kata sifat lebih', kata kerja terkonjugasi ('ist/wird/finden') wajib berdiri sebelum subjek.",
+        "speakText": "Je qualifizierter die Bewerberin ist, desto stärker ist sie gefragt."
       },
       {
-        "symbol": "die Kaufkraft",
-        "reading": "/diː ˈkaʊ̯fkʁaft/",
-        "meaning": "Daya beli masyarakat",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Kaufkraft"
+        "symbol": "Je älter ..., umso dringender",
+        "reading": "/jeː ˈɛltɐ ˈʊmzo ˈdʁɪŋəndɐ/",
+        "meaning": "Semakin menua ..., semakin mendesak ...",
+        "mnemonic": "'umso' adalah sinonim baku yang sama kuatnya dengan 'desto' dalam ragam tulis berita maupun presentasi ekonomi.",
+        "speakText": "Je älter die Gesellschaft wird, umso dringender braucht das Land Fachkräfte."
       },
       {
-        "symbol": "die Nachfrage",
-        "reading": "/diː ˈnaːxfʁaːɡə/",
-        "meaning": "Permintaan pasar",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Nachfrage"
+        "symbol": "genauso angesehen wie",
+        "reading": "/ɡəˈnaʊ̯zo ˈanɡəzeːən viː/",
+        "meaning": "sama dihormatinya seperti (setara pakai 'wie')",
+        "mnemonic": "Untuk perbandingan setara ('so/genauso + kata sifat polos'), pakai 'wie'; hanya bentuk lebih (-er) yang memakai 'als'.",
+        "speakText": "Die duale Ausbildung ist genauso angesehen wie ein Hochschulstudium."
       },
       {
-        "symbol": "die Investition",
-        "reading": "/diː ɪnvɛstiˈtsi̯oːn/",
-        "meaning": "Investasi",
-        "mnemonic": "Artikel feminin/jamak 'die' — tetap 'die' pada Nominativ maupun Akkusativ.",
-        "speakText": "die Investition"
+        "symbol": "knapper als",
+        "reading": "/ˈknapɐ als/",
+        "meaning": "lebih terbatas daripada (komparatif pakai 'als')",
+        "mnemonic": "Setelah bentuk perbandingan lebih berakhiran '-er' ('knapper', 'niedriger', 'höher'), bahasa Jerman selalu memakai 'als'.",
+        "speakText": "In Großstädten ist der Wohnraum deutlich knapper als in ländlichen Regionen."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-009",
-      "title": "Kalimat Proporsional & Perbandingan: je ... desto / umso",
+      "title": "Membandingkan Tren: Semakin ..., Semakin ...",
       "formula": "Je + [Komparativ] + ... + [Verb di Akhir], + desto / umso + [Komparativ] + [Verb di Posisi 2] + [Subjekt]",
       "formulaReading": "Je früher wir beginnen, desto besser wird das Ergebnis.",
       "explanation": "Menyatakan hubungan korelasi ('semakin ..., semakin ...') dengan struktur terbalik yang presisi.",
@@ -1588,8 +1588,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Je mehr ich lerne, desto ich verstehe mehr.'; bentuk baku Jerman adalah 'Je mehr ich lerne, desto mehr verstehe ich.' — Setelah 'desto', bentuk Komparativ ('mehr') harus langsung diikuti kata kerja terkonjugasi ('verstehe ich')."
   },
   "de-b2-u9-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe B2: Ekonomi, Pendidikan & Sosial Goethe",
-    "subtitle": "Kosakata artikel berita ekonomi, pasar tenaga kerja, dan sistem pendidikan Jerman. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Kalimat Proporsional & Perbandingan: je ... desto / umso sebelum latihan.",
+    "headline": "Analisis Tren Ekonomi & Sosial Jerman",
+    "subtitle": "Kuasai kosakata kemakmuran, globalisasi, dan upaya memacu pertumbuhan agar siap membandingkan tren sosial-ekonomi di ujian Goethe B2.",
     "items": [
       {
         "symbol": "der Wohlstand",
@@ -1629,7 +1629,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-009",
-      "title": "Kalimat Proporsional & Perbandingan: je ... desto / umso",
+      "title": "Membandingkan Tren: Semakin ..., Semakin ...",
       "formula": "Je + [Komparativ] + ... + [Verb di Akhir], + desto / umso + [Komparativ] + [Verb di Posisi 2] + [Subjekt]",
       "formulaReading": "Je früher wir beginnen, desto besser wird das Ergebnis.",
       "explanation": "Menyatakan hubungan korelasi ('semakin ..., semakin ...') dengan struktur terbalik yang presisi.",
@@ -1649,8 +1649,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Je mehr ich lerne, desto ich verstehe mehr.'; bentuk baku Jerman adalah 'Je mehr ich lerne, desto mehr verstehe ich.' — Setelah 'desto', bentuk Komparativ ('mehr') harus langsung diikuti kata kerja terkonjugasi ('verstehe ich')."
   },
   "de-b2-u10-kosakata": {
-    "headline": "Pahami Materi Dulu: Kosakata & Pelafalan Jerman: Transisi & Argumen Goethe Schreiben/Sprechen",
-    "subtitle": "Verba pelaporan dan frasa penghubung terstruktur untuk esai forum dan diskusi Goethe B2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Klausa Pengandaian Tanpa wenn & als ob (Irreale Vergleiche) sebelum latihan.",
+    "headline": "Transisi Argumen Esai & Diskusi B2",
+    "subtitle": "Pelajari kata transisi esai dan presentasi profesional ('demzufolge', 'dennoch', 'darüber hinaus', 'im Gegensatz zu', 'daraus folgt') sebelum latihan.",
     "items": [
       {
         "symbol": "daraus folgt",
@@ -1690,7 +1690,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-010",
-      "title": "Klausa Pengandaian Tanpa wenn & als ob (Irreale Vergleiche)",
+      "title": "Menyusun Syarat Formal & Kesan Imajiner",
       "formula": "Inversi: [Hätte / Wäre / Sollte] + [Subjekt] + ... | Perbandingan: als ob + ... + [Konjunktiv II di Akhir]",
       "formulaReading": "Sollte es Rückfragen geben, melden Sie sich gern. • Er tut so, als ob er alles wüsste.",
       "explanation": "Menghilangkan 'wenn' melalui inversi formal pada korespondensi bisnis serta membuat perbandingan imajiner dengan 'als ob'.",
@@ -1710,48 +1710,48 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Sollten Sie haben Fragen, schreiben Sie mir.'; bentuk baku Jerman adalah 'Sollten Sie Fragen haben, schreiben Sie mir.' — Pada inversi kondisional tanpa 'wenn', 'Sollten' di Posisi 1 dan Infinitiv 'haben' tetap di ujung klausa syarat."
   },
   "de-b2-u10-tata-bahasa": {
-    "headline": "Pahami Materi Dulu: Struktur & Tata Bahasa: Klausa Pengandaian Tanpa wenn & als ob (Irreale Vergleiche)",
-    "subtitle": "Verba pelaporan dan frasa penghubung terstruktur untuk esai forum dan diskusi Goethe B2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Klausa Pengandaian Tanpa wenn & als ob (Irreale Vergleiche) sebelum latihan.",
+    "headline": "Susun Syarat Formal & Kesan Imajiner",
+    "subtitle": "Kuasai pengandaian formal bisnis tanpa kata 'wenn' ('Sollten Sie...', 'Hätten wir...') serta perbandingan imajiner memakai 'als ob' dan bentuk ringkas 'als + Konjunktiv II'.",
     "items": [
       {
-        "symbol": "hingegen",
-        "reading": "/hɪnˈɡeːɡn̩/",
-        "meaning": "Sebaliknya",
-        "mnemonic": "Kosakata kunci level B2 yang sering muncul di bacaan resmi, dunia kerja, dan ujian Goethe B2.",
-        "speakText": "hingegen"
+        "symbol": "Sollten Sie Fragen haben, ...",
+        "reading": "/ˈzɔltn̩ ziː ˈfʁaːɡn̩ ˈhaːbn̩/",
+        "meaning": "Apabila Anda memiliki pertanyaan, ... (syarat formal)",
+        "mnemonic": "Dalam email dan kontrak bisnis, buang 'wenn' dan letakkan 'Sollte/Sollten' di posisi pertama untuk nada sopan namun resmi.",
+        "speakText": "Sollten Sie weitere Fragen haben, stehen wir Ihnen jederzeit zur Verfügung."
       },
       {
-        "symbol": "sodass",
-        "reading": "/zoˈdas/",
-        "meaning": "Sehingga",
-        "mnemonic": "Konjungsi level B2 bernuansa akibat — sering dipakai dalam diskusi, laporan, atau ujian Goethe B2.",
-        "speakText": "sodass"
+        "symbol": "Hätten wir mehr Budget, ...",
+        "reading": "/ˈhɛtn̩ viːɐ̯ meːɐ̯ byˈdʒeː/",
+        "meaning": "Seandainya kita punya anggaran lebih, ...",
+        "mnemonic": "Menggantikan 'Wenn wir mehr Budget hätten': letakkan 'Hätten' atau 'Wären' di awal, lalu balas dengan 'könnten/würden/wären'.",
+        "speakText": "Hätten wir mehr Budget, könnten wir das Projekt sofort ausweiten."
       },
       {
-        "symbol": "sofern",
-        "reading": "/zoˈfɛʁn/",
-        "meaning": "Asalkan / sepanjang",
-        "mnemonic": "Konjungsi level B2 bernuansa syarat formal — sering dipakai dalam diskusi, laporan, atau ujian Goethe B2.",
-        "speakText": "sofern"
+        "symbol": "Wäre die Finanzierung gesichert, ...",
+        "reading": "/ˈvɛːʁə diː finantsiːʁʊŋ ɡəˈzɪçɐt/",
+        "meaning": "Seandainya pendanaannya terjamin, ...",
+        "mnemonic": "Variasi elegan untuk syarat tak nyata berbentuk status hasil: mulai langsung dengan 'Wäre + subjek + Partizip II'.",
+        "speakText": "Wäre die Finanzierung gesichert, ließe sich der Plan sofort umsetzen."
       },
       {
-        "symbol": "zum Beispiel",
-        "reading": "/tsʊm ˈbaɪ̯ʃpiːl/",
-        "meaning": "Sebagai contoh",
-        "mnemonic": "Ingat diftong 'ei' selalu dibaca 'ai'. Ungkapan level B2 bernuansa ilustrasi — sering dipakai dalam diskusi, laporan, atau ujian Goethe B2.",
-        "speakText": "zum Beispiel"
+        "symbol": "als ob er geforscht hätte",
+        "reading": "/als ɔp eːɐ̯ ɡəˈfɔʁʃt ˈhɛtə/",
+        "meaning": "seolah-olah dia telah meneliti (verba di akhir)",
+        "mnemonic": "Setelah 'als ob' ('seolah-olah'), kata kerja berada di akhir anak kalimat dan berbentuk Konjunktiv II ('hätte/wäre/könnte').",
+        "speakText": "Er spricht so souverän, als ob er jahrelang geforscht hätte."
       },
       {
-        "symbol": "abschließend",
-        "reading": "/ˈapʃliːsn̩t/",
-        "meaning": "Sebagai penutup",
-        "mnemonic": "Huruf 'ß' selalu dibaca 's' tajam (bukan 'b'). Kosakata kunci level B2 yang sering muncul di bacaan resmi, dunia kerja, dan ujian Goethe B2.",
-        "speakText": "abschließend"
+        "symbol": "als hätte sie es bemerkt",
+        "reading": "/als ˈhɛtə ziː ɛs bəˈmɛʁkt/",
+        "meaning": "seolah-olah dia menyadarinya (inversi tanpa 'ob')",
+        "mnemonic": "Jika kata 'ob' dihilangkan dan cukup memakai 'als', verba Konjunktiv II ('hätte/wäre/würde') langsung berdiri tepat sesudah 'als'.",
+        "speakText": "Sie tat so, als hätte sie den Fehler gar nicht bemerkt."
       }
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-010",
-      "title": "Klausa Pengandaian Tanpa wenn & als ob (Irreale Vergleiche)",
+      "title": "Menyusun Syarat Formal & Kesan Imajiner",
       "formula": "Inversi: [Hätte / Wäre / Sollte] + [Subjekt] + ... | Perbandingan: als ob + ... + [Konjunktiv II di Akhir]",
       "formulaReading": "Sollte es Rückfragen geben, melden Sie sich gern. • Er tut so, als ob er alles wüsste.",
       "explanation": "Menghilangkan 'wenn' melalui inversi formal pada korespondensi bisnis serta membuat perbandingan imajiner dengan 'als ob'.",
@@ -1771,8 +1771,8 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     "contrastiveTip": "Hindari 'Sollten Sie haben Fragen, schreiben Sie mir.'; bentuk baku Jerman adalah 'Sollten Sie Fragen haben, schreiben Sie mir.' — Pada inversi kondisional tanpa 'wenn', 'Sollten' di Posisi 1 dan Infinitiv 'haben' tetap di ujung klausa syarat."
   },
   "de-b2-u10-diskusi-goethe": {
-    "headline": "Pahami Materi Dulu: Menyimak & Bicara Goethe B2: Transisi & Argumen Goethe Schreiben/Sprechen",
-    "subtitle": "Verba pelaporan dan frasa penghubung terstruktur untuk esai forum dan diskusi Goethe B2. Kuasai kosakata, pelafalan standar Jerman (Hochdeutsch), dan pola Klausa Pengandaian Tanpa wenn & als ob (Irreale Vergleiche) sebelum latihan.",
+    "headline": "Tulis Esai & Surat Resmi Goethe B2",
+    "subtitle": "Siapkan kata kerja analitis kunci untuk menyoroti poin, membuktikan klaim, membantah argumen, dan menimbang pro-kontra dalam esai serta diskusi B2.",
     "items": [
       {
         "symbol": "hervorheben",
@@ -1812,7 +1812,7 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     "grammarSummary": {
       "code": "GP-DE-B2-010",
-      "title": "Klausa Pengandaian Tanpa wenn & als ob (Irreale Vergleiche)",
+      "title": "Menyusun Syarat Formal & Kesan Imajiner",
       "formula": "Inversi: [Hätte / Wäre / Sollte] + [Subjekt] + ... | Perbandingan: als ob + ... + [Konjunktiv II di Akhir]",
       "formulaReading": "Sollte es Rückfragen geben, melden Sie sich gern. • Er tut so, als ob er alles wüsste.",
       "explanation": "Menghilangkan 'wenn' melalui inversi formal pada korespondensi bisnis serta membuat perbandingan imajiner dengan 'als ob'.",
