@@ -9680,7 +9680,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         { jp: 'Leo might not join our morning meeting today because he has a dentist appointment.', reading: '/ˈliːoʊ maɪt nɑːt dʒɔɪn ˈaʊər ˈmɔːrnɪŋ ˈmiːtɪŋ təˈdeɪ bɪˈkɔːz hiː hæz ə ˈdentɪst əˈpɔɪntmənt/', id: 'Leo mungkin tidak ikut rapat pagi hari ini karena dia ada janji dokter gigi.' },
       ],
     },
-    contrastiveTip: 'Tips gaya sains ujian bahasa Inggris: ilmuwan dan akademisi sangat jarang membuat klaim mutlak 100%; mereka hampir selalu memakai \'bahasa yang hati-hati language\' dengan \'may / might / could suggest that...\' agar argumen ilmiahnya akurat dan hati-hati!',
+    contrastiveTip: 'Tips gaya sains ujian bahasa Inggris: ilmuwan dan akademisi sangat jarang membuat klaim mutlak 100%; mereka hampir selalu memakai \'hedging language (bahasa yang hati-hati)\' dengan \'may / might / could suggest that...\' agar argumen ilmiahnya akurat dan hati-hati!',
   },
   'en-b1-u7-menyimak-bicara': {
     headline: 'Mengatur Nada Keyakinan dari 0% hingga 95% seperti Profesional AS!',
@@ -9960,7 +9960,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
   },
   'en-b1-u9-menyimak-bicara': {
     headline: 'Bukan Cuma untuk Bertanya: Gunakan Pola Urutan Lurus (Subjek + Kata Kerja) Ini di Pernyataan Rapat!',
-    subtitle: 'Pola \'Wh- + Subject + Verb\' sebenarnya bernama kalimat penjelas di tengah kalimat—dan dipakai setiap menit dalam rapat bisnis maupun kuliah ujian bahasa Inggris untuk menjelaskan ketidakpastian atau fokus diskusi!',
+    subtitle: 'Pola \'Wh- + Subject + Verb\' berfungsi sebagai bagian kalimat penjelas di tengah kalimat—dan dipakai setiap menit dalam rapat bisnis maupun kuliah ujian bahasa Inggris untuk menjelaskan ketidakpastian atau fokus diskusi!',
     items: [
       {
         symbol: 'I\'m not sure where / why [S + V].',
@@ -10097,7 +10097,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Hindari menulis \'Because ..., so ...\' dalam satu kalimat (\'Because I was tired, so I slept early\' -> SALAH!). Sama seperti \'Although... but...\', pilih SATU saja: \'Because I was tired, I slept early\' ATAU \'I was tired, so I slept early\'!',
   },
   'en-b1-u10-menyimak-bicara': {
-    headline: 'Menjahit Argumen Setara penulisan esai bahasa Inggris & Presentasi Eksekutif!',
+    headline: 'Menjahit Argumen Setara Penulisan Esai & Presentasi Eksekutif!',
     subtitle: 'Di puncak level B1 menuju B2, bedakan penghubung DALAM SATU KALIMAT (although, whereas) dengan kata transisi PEMBUKA KALIMAT BARU (However, Therefore, Moreover)!',
     items: [
       {
@@ -10140,6 +10140,6 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         { jp: 'Public transit reduces urban emissions; moreover, it lowers household transportation costs.', reading: '/ˈpʌblɪk ˈtrænzɪt rɪˈduːsɪz ˈɜːrbən ɪˈmɪʃənz; mɔːrˈoʊvər, ɪt ˈloʊərz ˈhaʊshoʊld ˌtrænspərˈteɪʃən kɔːsts/', id: 'Transportasi umum menekan emisi perkotaan; terlebih lagi, hal itu menurunkan biaya transportasi rumah tangga.' },
       ],
     },
-    contrastiveTip: 'Selamat! Menguasai \'whereas\', \'; however,\', dan \'; moreover,\' akan langsung mendongkrak kerapian alur (alur tulisan) tulisan bahasa Inggrismu dari gaya kalimat patah-patah ke standar akademik universitas AS!',
+    contrastiveTip: 'Selamat! Menguasai \'whereas\', \'; however,\', dan \'; moreover,\' akan langsung mendongkrak kerapian alur tulisan bahasa Inggrismu dari gaya kalimat patah-patah ke standar akademik universitas AS!',
   },
 }
