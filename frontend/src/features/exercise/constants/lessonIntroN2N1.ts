@@ -1621,6 +1621,13 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         mnemonic: 'Istilah baku konferensi pers perusahaan Jepang setiap kali menanggapi skandal atau kecelakaan.',
         speakText: '再発防止策',
       },
+      {
+        symbol: '締結',
+        reading: 'teiketsu',
+        meaning: 'Penandatanganan / pengesahan resmi (perjanjian, traktat)',
+        mnemonic: 'Kolokasi wajib N1: 条約の締結に至る (mencapai penandatanganan perjanjian).',
+        speakText: '長年の交渉の末、平和条約の締結に至った',
+      },
     ],
     contrastiveTip:
       'Jangan tertukar 発覚 (hakkaku: terbongkarnya hal buruk/rahasia) dengan 発見 (hakken: penemuan ilmiah atau benda hilang yang netral/positif).',
@@ -1772,6 +1779,20 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Perubahan haluan / arah kebijakan secara drastis',
         mnemonic: '転換 (tenkan) berarti berbalik arah atau bertransformasi ke strategi baru.',
         speakText: '方針転換',
+      },
+      {
+        symbol: '撤退',
+        reading: 'tettai',
+        meaning: 'Penarikan diri / mundur dari pasar atau proyek',
+        mnemonic: 'Lawan kata dari 進出 (ekspansi masuk ke pasar baru).',
+        speakText: '採算が取れないため海外市場からの撤退を決定した',
+      },
+      {
+        symbol: '削減',
+        reading: 'sakugen',
+        meaning: 'Pemangkasan / pengurangan (personel, anggaran, emisi)',
+        mnemonic: 'Sering dipasangkan dengan ～を余儀なくされた saat perusahaan melakukan efisiensi darurat.',
+        speakText: '業績悪化のため人員の削減を余儀なくされた',
       },
     ],
     contrastiveTip:
@@ -1925,6 +1946,13 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         mnemonic: '暫定 (sementara menunggu keputusan tetap) + 措置 (tindakan resmi pemerintah/lembaga).',
         speakText: '暫定措置',
       },
+      {
+        symbol: '合意',
+        reading: 'goui',
+        meaning: 'Kesepakatan / konsensus bersama',
+        mnemonic: 'Frasa editorial N1: 暫定的な合意とはいえ (meskipun baru kesepakatan sementara).',
+        speakText: '暫定的な合意とはいえ対話が再開された意義は大きい',
+      },
     ],
     contrastiveTip:
       'Jangan tertukar 実効性 (jikkousei: daya guna/efektivitas kebijakan) dengan 実現性 (jitsugensei: kelayakan untuk diwujudkan/feasibility).',
@@ -2077,6 +2105,13 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         mnemonic: 'Ungkapan resmi pidato penutupan acara: 滞りなく閉会とさせていただきます.',
         speakText: '滞りなく',
       },
+      {
+        symbol: '閉会',
+        reading: 'heikai',
+        meaning: 'Penutupan resmi (rapat, seminar, upacara)',
+        mnemonic: 'Pasangan lawan kata dari 開会 (pembukaan resmi).',
+        speakText: '本日の会議はこれをもって閉会といたします',
+      },
     ],
     contrastiveTip:
       'Perhatikan bacaan 施行: untuk pemberlakuan hukum/aturan dibaca "shikou", sedangkan untuk pengerjaan proyek konstruksi (施工) dibaca "sekou".',
@@ -2228,6 +2263,13 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Sangat / teramat tidak pantas',
         mnemonic: '極めて (kiwamete: teramat sangat) berbagi kanji yang sama dengan 極まりない.',
         speakText: '極めて不適切',
+      },
+      {
+        symbol: '悪質',
+        reading: 'akushitsu',
+        meaning: 'Tercela / jahat / berniat buruk',
+        mnemonic: 'Sering berkolokasi dengan 極まりない untuk mengecam pelanggaran berat.',
+        speakText: '根拠のない誹謗中傷は悪質極まりない行為だ',
       },
     ],
     contrastiveTip:
@@ -2457,7 +2499,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
       },
     ],
     contrastiveTip:
-      'Jangan tertukar ～なりに (dengan caranya sendiri meski belum sempurna) dengan ～なりに vs ～なりに (pengulangan pola "jika terbatas, ya sesuai keterbatasannya").',
+      'Pola ～なりに bisa dipakai langsung setelah kata benda (自分なりに = sesuai cara sendiri) maupun dalam struktur pengulangan AならAなりに ("jika memang A, ya sesuai kondisi A itu").',
   },
   'n1-u6-bicara-rakit': {
     headline: 'Bicara & Rakit Refleksi Diri yang Matang',
@@ -2532,6 +2574,13 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Menuai / dibanjiri pujian luas',
         mnemonic: '浴びる (bermandikan) secara kiasan berarti menerima pujian (称賛) atau kritik (批判) bertubi-tubi.',
         speakText: '称賛を浴びる',
+      },
+      {
+        symbol: '波紋',
+        reading: 'hamon',
+        meaning: 'Riak gelombang kontroversi / dampak meluas di publik',
+        mnemonic: 'Idiom N1: 大きな波紋を呼ぶ (mengundang perdebatan/reaksi luas).',
+        speakText: 'この法案の可決は社会全体に大きな波紋を呼ばずにはおかない',
       },
     ],
     contrastiveTip:
@@ -2685,6 +2734,13 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         mnemonic: '厳重 (genjuu: ketat/berlapis) sering muncul saat KTT atau pertemuan kepala negara.',
         speakText: '厳重な警備体制',
       },
+      {
+        symbol: '戦略',
+        reading: 'senryaku',
+        meaning: 'Strategi jangka panjang',
+        mnemonic: 'Kolokasi N1: 経営戦略を描く (merancang strategi manajemen).',
+        speakText: '役員クラスともなると長期的な経営戦略を描く力が求められる',
+      },
     ],
     contrastiveTip:
       'Perhatikan bacaan 取締役: dibaca "torishimariyaku" (bukan torishimari-shoku). Kata ini wajib dikenal untuk membaca berita bisnis Jepang.',
@@ -2837,6 +2893,13 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         mnemonic: '守秘義務を負う (memikul kewajiban kerahasiaan) adalah klausul baku di setiap kontrak kerja Jepang.',
         speakText: '守秘義務',
       },
+      {
+        symbol: '違約金',
+        reading: 'iyakukin',
+        meaning: 'Denda pelanggaran kontrak / penalti',
+        mnemonic: '違約 (melanggar janji/kontrak) + 金 (uang denda).',
+        speakText: '理由のいかんによらず契約違反には違約金が科される',
+      },
     ],
     contrastiveTip:
       'Jangan tertukar 公平 (kouhei: adil tanpa berat sebelah dalam aturan/penilaian) dengan 平等 (byoudou: setara/sama rata dalam hak dan perlakuan).',
@@ -2988,6 +3051,20 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Layak / pantas mendapatkan penghargaan atau penilaian tinggi',
         mnemonic: 'Sinonim dekat dari ～に足る yang juga sangat sering muncul di bacaan N1.',
         speakText: '評価に値する',
+      },
+      {
+        symbol: '検証',
+        reading: 'kenshou',
+        meaning: 'Verifikasi / pengujian kebenaran hipotesis atau data',
+        mnemonic: 'Kolokasi ilmiah: 妥当性を徹底的に検証する (memverifikasi keabsahan secara menyeluruh).',
+        speakText: '仮説の妥当性を実験によって徹底的に検証した',
+      },
+      {
+        symbol: '信頼',
+        reading: 'shinrai',
+        meaning: 'Kepercayaan yang mendalam (basis kredibilitas)',
+        mnemonic: 'Kolokasi wajib N1: 信頼に足る (benar-benar layak dipercaya).',
+        speakText: 'この報告書は十分に信頼に足る資料です',
       },
     ],
     contrastiveTip:
