@@ -1861,7 +1861,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
         symbol: '証拠がある以上、事実を認めざるを得ない',
         reading: 'shouko ga aru ijou, jijitsu o mitomezaru o enai',
         meaning: 'Karena sudah ada bukti, mau tidak mau harus mengakui faktanya',
-        mnemonic: '認める (Golongan 2): buang る tambah ざるを得ない menjadi 認めざるを得ない.',
+        mnemonic: '認める (Grup 2): buang る tambah ざるを得ない menjadi 認めざるを得ない.',
         speakText: '証拠がある以上、事実を認めざるを得ない',
       },
       {
@@ -1878,7 +1878,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
   'n2-u5-praktik-terpadu': {
     headline: 'Praktik Terpadu: Solusi Darurat & Negosiasi',
     subtitle:
-      'Latih membentuk ～ざるを得ない untuk Golongan 1, 2, dan する dalam skenario penyesuaian anggaran, jadwal, dan kompromi kerja.',
+      'Latih membentuk ～ざるを得ない untuk Grup 1, 2, dan する dalam skenario penyesuaian anggaran, jadwal, dan kompromi kerja.',
     items: [
       {
         symbol: '予算不足のため規模を縮小せざるを得ない',
