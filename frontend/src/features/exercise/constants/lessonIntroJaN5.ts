@@ -113,7 +113,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         symbol: "いけ",
         reading: "i-ke",
         meaning: "Kolam",
-        mnemonic: "い (i) + け (ke) — kebalikan urutan hurufnya adalah き/え (eki = stasiun)!",
+        mnemonic: "い (i) + け (ke) — bedakan dengan えき (eki = stasiun kereta).",
         speakText: "いけ",
       },
       {
@@ -770,7 +770,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         symbol: "わ",
         reading: "wa",
         meaning: "Suku kata \"wa\" (di kata わたし = saya)",
-        mnemonic: "Tiang kiri + lengkungan lebar terbuka ke bawah — tidak bersimpul seperti ね atau れ.",
+        mnemonic: "Tiang kiri + lengkungan lebar terbuka ke bawah — tidak bersimpul seperti ね atau berujung naik seperti れ.",
         speakText: "わ",
       },
       {
@@ -1341,7 +1341,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         symbol: "～ですか",
         reading: "... desu ka",
         meaning: "Apakah ...? (kalimat tanya sopan)",
-        mnemonic: "Tambahkan partikel か di akhir kalimat tanpa perlu tanda tanya wajib.",
+        mnemonic: "Tambahkan partikel か di akhir kalimat sopan (tanpa wajib memakai tanda tanya '?' dalam tulisan baku).",
         speakText: "あなた も インドネシアじん ですか",
       },
       {
@@ -1655,7 +1655,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
     contrastiveTip: "Partikel の punya 2 fungsi di unit ini: pemilik orang (わたしのほん) dan keterangan jenis (にほんごのほん).",
   },
   'n5-profesi-kanji-manusia': {
-    headline: "Kenali Kanji Orang & Keluarga",
+    headline: "Kenali 8 Kanji Orang & Keluarga",
     subtitle: "Pelajari arti dan cara menulis 4 Kanji inti (人, 女, 子, 男) serta bentuk dasar 父, 母, dan 家族.",
     kanaLinkScript: 'kanji',
     items: [
@@ -1713,7 +1713,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         symbol: "おかあさん",
         reading: "okaasan",
         meaning: "Ibu (milik orang lain / panggilan langsung)",
-        mnemonic: "Pakai awalan お + あかあ + さん untuk menyebut ibu orang lain dengan hormat.",
+        mnemonic: "Pakai awalan お + かあ + さん untuk menyebut ibu orang lain dengan hormat.",
         speakText: "おかあさん",
       },
       {
@@ -1774,8 +1774,8 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         speakText: "いしゃ",
       },
       {
-        symbol: "禁止: nama + さん",
-        reading: "tanpa -san untuk diri sendiri",
+        symbol: "わたしは たなか です",
+        reading: "watashi wa tanaka desu (tanpa -san)",
         meaning: "Jangan pernah menambah ～さん pada nama sendiri",
         mnemonic: "Sebut cukup \"わたしは たなか です\", jangan \"わたしは たなかさん です\".",
         speakText: "わたしはたなかです",
@@ -1946,7 +1946,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
       },
       {
         symbol: "こちら は たなかさん です",
-        reading: "kochira wa tanakasan desu",
+        reading: "kochira wa tanaka-san desu",
         meaning: "Ini adalah Tuan Tanaka",
         mnemonic: "Struktur baku memperkenalkan rekan: こちら は [Nama + さん] です.",
         speakText: "こちらはたなかさんです",

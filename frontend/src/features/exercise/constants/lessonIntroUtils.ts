@@ -176,7 +176,7 @@ export const INLINE_LESSON_INTRO_DECKS: Record<string, LessonIntroDeck> = {
       {
         symbol: 'それ は いぬ です',
         reading: 'sore wa inu desu',
-        meaning: 'Itu adalah anjing (ね こ = kucing)',
+        meaning: 'Itu adalah anjing (ねこ = kucing)',
         mnemonic: 'それ (itu, dekat pendengar) + は + benda (いぬ anjing / ねこ kucing) + です.',
         speakText: 'それ は いぬ です',
       },
