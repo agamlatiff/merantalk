@@ -1756,7 +1756,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Bedakan ～ことにする (keputusan satu kali yang tegas) dengan ～ようにする (usaha bertahap atau pembiasaan rutin agar terbiasa melakukannya).',
   },
   'n3-u1-dengar-baca': {
-    headline: 'Simak & Baca Gaya Hidup Sehat di Jepang',
+    headline: 'Simak & Baca Gaya Hidup di Jepang',
     subtitle:
       'Tangkap detail kebiasaan ramah lingkungan, pengecekan nutrisi bento konbini, dan etika bertanya di tempat kerja.',
     items: [
@@ -1973,7 +1973,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Di bahasa Jepang, bahkan keputusan pribadi seperti pernikahan sering diumumkan memakai ～ことになりました (結婚することになりました) agar terdengar rendah hati dan halus.',
   },
   'n3-u2-bicara-rakit': {
-    headline: 'Latih Menyampaikan Pengumuman Kerja & Kabar Resmi',
+    headline: 'Latih Pengumuman Kerja & Kabar Resmi',
     subtitle:
       'Susun dan ucapkan pengumuman pernikahan, jadwal rapat tetap, serta penunjukan penanggung jawab klien.',
     items: [
@@ -2116,7 +2116,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Perhatikan sambungan: Kata Benda + のおかげで, Kata Sifat-な + なおかげで, Kata Sifat-い / Kata Kerja biasa + おかげで. Dan selalu untuk hasil POSITIF!',
   },
   'n3-u3-dengar-baca': {
-    headline: 'Simak & Baca Ungkapan Apresiasi & Rasa Syukur',
+    headline: 'Simak & Baca Apresiasi & Rasa Syukur',
     subtitle:
       'Tangkap contoh hasil positif dari berangkat lebih awal, memakai aplikasi kamus, hingga bantuan petugas stasiun.',
     items: [
@@ -3009,7 +3009,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Jangan tertukar bentuk pasif dan potensial pada kata kerja kelompok 2 (keduanya memakai ～られる)! Bedakan lewat partikel pelaku に (pasif: 先生に褒められた) vs objek が (potensial).',
   },
   'n3-u8-dengar-baca': {
-    headline: 'Simak & Baca Kalimat Pasif di Berita & Kantor',
+    headline: 'Simak & Baca Berita & Kalimat Pasif',
     subtitle:
       'Tangkap inti informasi dalam pengumuman kebijakan perusahaan, persetujuan rapat direksi, dan keluhan di bioskop.',
     items: [
@@ -3046,7 +3046,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Pada pasif yang menjelaskan karya cipta atau penemuan besar (buku, gedung, teori), penanda pelakunya memakai によって, bukan sekadar に.',
   },
   'n3-u8-bicara-rakit': {
-    headline: 'Latih Menceritakan Pengalaman dengan Kalimat Pasif',
+    headline: 'Latih Cerita Pengalaman Kalimat Pasif',
     subtitle:
       'Ucapkan dan rangkai kalimat saat diminta tolong senior, kehujanan di jalan pulang, dan jadwal rapat tahunan.',
     items: [
@@ -3369,7 +3369,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Ingat variasi bentuknya: によって (sebelum kata kerja/predikat), による (sebelum kata benda), dan によっては ("tergantung kasusnya, ada kalanya...").',
   },
   'n3-u10-dengar-baca': {
-    headline: 'Simak & Baca Perbedaan Budaya & Fakta Resmi',
+    headline: 'Simak & Baca Budaya & Fakta Resmi',
     subtitle:
       'Latih membedakan nuansa によって (perbedaan aturan daerah, hasil voting juri, dan dampak kebijakan kerja) dalam teks formal.',
     items: [
@@ -3406,7 +3406,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       'Jangan tertukar によって ("tergantung / melalui / oleh") dengan によると ("menurut sumber informasi...", yang selalu diikuti ～そうだ atau ～という).',
   },
   'n3-u10-bicara-rakit': {
-    headline: 'Latih Menyusun Analisis & Ungkapan Siap JLPT N3',
+    headline: 'Latih Analisis & Ungkapan Siap N3',
     subtitle:
       'Ucapkan dan rangkai tiga penggunaan utama ～によって: perbedaan sudut pandang, penyelesaian masalah, dan kemungkinan perubahan rencana.',
     items: [

@@ -771,7 +771,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 1: GP-JA-N3-001 (～ようにする / ～ようにしている)
   'n3-u1-baca-konteks': {
-    headline: 'Baca Konteks: Artikel Gaya Hidup & Kebiasaan Positif',
+    headline: 'Baca Konteks: Gaya Hidup & Kebiasaan',
     subtitle:
       'Amati pemakaian ～ようにする dan ～ようにしている dalam artikel kesehatan, wawancara atlet, serta tips produktivitas kerja.',
     items: [
@@ -808,7 +808,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Bedakan ～ようにする (berusaha membiasakan diri secara sadar) dengan ～ようになる (perubahan kemampuan atau kondisi yang terjadi seiring waktu).',
   },
   'n3-u1-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Membangun Komitmen & Rutinitas Harian',
+    headline: 'Praktik Terpadu: Komitmen & Rutinitas',
     subtitle:
       'Latih menyatakan resolusi baru dengan ～ようにします dan menjelaskan rutinitas yang sudah berjalan dengan ～ようにしています.',
     items: [
@@ -847,7 +847,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 2: GP-JA-N3-002 (～ことになる / ～ことになっている)
   'n3-u2-baca-konteks': {
-    headline: 'Baca Konteks: Pengumuman Kantor & Tata Tertib Lembaga',
+    headline: 'Baca Konteks: Pengumuman & Tata Tertib',
     subtitle:
       'Pahami bagaimana ～ことになる menyatakan keputusan organisasi, sedangkan ～ことになっている menjelaskan aturan yang berlaku umum.',
     items: [
@@ -884,7 +884,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Bedakan ～ことにする (keputusan pribadi pembicara sendiri) dengan ～ことになる (keputusan pihak luar/organisasi, atau cara merendah saat mengumumkan keputusan pribadi).',
   },
   'n3-u2-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Menyampaikan Keputusan & Aturan Kerja',
+    headline: 'Praktik Terpadu: Keputusan & Aturan',
     subtitle:
       'Terapkan ～ことになりました dan ～ことになっています saat mengumumkan perubahan jadwal, aturan tim, atau rencana resmi.',
     items: [
@@ -923,7 +923,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 3: GP-JA-N3-003 (～おかげで)
   'n3-u3-baca-konteks': {
-    headline: 'Baca Konteks: Pidato Apresiasi & Kisah Keberhasilan',
+    headline: 'Baca Konteks: Apresiasi & Keberhasilan',
     subtitle:
       'Cermati struktur ～おかげで dalam kata sambutan, surat ucapan terima kasih, dan ulasan pencapaian positif di Jepang.',
     items: [
@@ -960,7 +960,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Jangan pakai ～おかげで untuk hasil buruk kecuali bermaksud menyindir (sarkasme); untuk penyebab hasil negatif gunakan ～せいで.',
   },
   'n3-u3-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Mengungkapkan Syukur & Kredit Tim',
+    headline: 'Praktik Terpadu: Syukur & Kredit Tim',
     subtitle:
       'Latih merangkai kalimat terima kasih yang tulus dengan ～おかげで dan sapaan hangat おかげさまで dalam percakapan profesional.',
     items: [
@@ -1036,7 +1036,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Dalam laporan bisnis sangat resmi, ～せいで kadang terdengar seperti menyalahkan; untuk laporan objektif kepada klien, pilih ～のため atau ～により.',
   },
   'n3-u4-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Menjelaskan Penyebab Masalah & Dugaan',
+    headline: 'Praktik Terpadu: Penyebab & Dugaan',
     subtitle:
       'Latih membedakan penyebab pasti (～せいで), kesimpulan akhir (～せいだ), dan dugaan halus (～せいか) dalam dialog nyata.',
     items: [
@@ -1075,7 +1075,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 5: GP-JA-N3-005 (～に対して / ～に対する)
   'n3-u5-baca-konteks': {
-    headline: 'Baca Konteks: Opini Publik, Layanan & Data Perbandingan',
+    headline: 'Baca Konteks: Opini & Data Perbandingan',
     subtitle:
       'Pahami dua peran penting ～に対して dalam artikel berita dan laporan bisnis: sasaran sikap/tindakan serta perbandingan dua hal kontras.',
     items: [
@@ -1151,7 +1151,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 6: GP-JA-N3-006 (～うちに / ～ないうちに)
   'n3-u6-baca-konteks': {
-    headline: 'Baca Konteks: Cerita Pengalaman & Pesan Memanfaatkan Waktu',
+    headline: 'Baca Konteks: Kisah Momen & Perubahan',
     subtitle:
       'Kenali dua nuansa ～うちに dalam bacaan N3: bertindak mumpung keadaan belum berubah, dan perubahan alami yang terjadi di tengah proses.',
     items: [
@@ -1188,7 +1188,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Bedakan ～間に (fokus pada rentang waktu pasti dari awal sampai akhir) dengan ～うちに (ada rasa urgensi karena kondisi bisa segera berubah).',
   },
   'n3-u6-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Mengambil Kesempatan & Mengamati Perubahan',
+    headline: 'Praktik Terpadu: Kesempatan & Perubahan',
     subtitle:
       'Rangkai kalimat tentang memanfaatkan momen terbaik serta menceritakan perubahan yang terjadi secara bertahap dengan ～うちに.',
     items: [
@@ -1227,7 +1227,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 7: GP-JA-N3-007 (～はずだ / ～はずがない)
   'n3-u7-baca-konteks': {
-    headline: 'Baca Konteks: Verifikasi Jadwal, Logika & Dugaan Kuat',
+    headline: 'Baca Konteks: Verifikasi & Dugaan Logis',
     subtitle:
       'Pahami cara pembicara Jepang menyampaikan keyakinan berbasis bukti dengan ～はずだ, penyangkalan logis ～はずがない, dan kekecewaan ～はずなのに.',
     items: [
@@ -1264,7 +1264,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Jangan gunakan ～はずだ untuk tebakan tanpa dasar atau prediksi cuaca spontan; gunakan ～だろう / ～でしょう untuk perkiraan umum.',
   },
   'n3-u7-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Mengonfirmasi Fakta & Menyanggah Logis',
+    headline: 'Praktik Terpadu: Konfirmasi & Sanggah Logis',
     subtitle:
       'Latih menggunakan ～はずだ, ～はずがない, dan ～はずだった dalam situasi cek pesanan, verifikasi dokumen, dan diskusi tim.',
     items: [
@@ -1303,7 +1303,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 8: GP-JA-N3-008 (Bentuk Pasif ～られる / ～される)
   'n3-u8-baca-konteks': {
-    headline: 'Baca Konteks: Berita Budaya, Sejarah & Pasif Penderitaan',
+    headline: 'Baca Konteks: Berita & Pasif Penderitaan',
     subtitle:
       'Kenali penggunaan kalimat pasif pada artikel berita, penjelasan bangunan bersejarah, serta cerita kejadian tak terduga.',
     items: [
@@ -1340,7 +1340,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Jika menyebutkan pencipta karya (buku, lagu, lukisan, penemuan), gunakan partikel によって (bukan に), misalnya 紫式部によって書かれた.',
   },
   'n3-u8-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Menceritakan Pengalaman dengan Bentuk Pasif',
+    headline: 'Praktik Terpadu: Pengalaman Kalimat Pasif',
     subtitle:
       'Latih mengubah kata kerja Golongan 1, 2, dan 3 ke bentuk pasif untuk menceritakan pujian, tugas, maupun kejadian tidak nyaman.',
     items: [
@@ -1379,7 +1379,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 9: GP-JA-N3-009 (～たばかり)
   'n3-u9-baca-konteks': {
-    headline: 'Baca Konteks: Kisah Adaptasi, Pekerjaan Baru & Berita Hangat',
+    headline: 'Baca Konteks: Adaptasi & Pengalaman Baru',
     subtitle:
       'Pahami nuansa subjektif ～たばかり yang menyatakan suatu peristiwa terasa masih sangat baru bagi pembicara meski sudah lewat beberapa hari atau bulan.',
     items: [
@@ -1416,7 +1416,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Bedakan ～たばかり (terasa baru menurut pembicara, bisa kemarin atau bulan lalu) dengan ～たところ (benar-benar baru saja selesai beberapa detik/menit lalu).',
   },
   'n3-u9-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Memperkenalkan Diri & Situasi Baru',
+    headline: 'Praktik Terpadu: Perkenalan & Hal Baru',
     subtitle:
       'Latih memakai ～たばかり dan ～たばかりの untuk menjelaskan pengalaman awal kerja, pindah rumah, atau kegiatan yang baru selesai.',
     items: [
@@ -1455,7 +1455,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 10: GP-JA-N3-010 (～によって / ～による / ～によっては)
   'n3-u10-baca-konteks': {
-    headline: 'Baca Konteks: Artikel Budaya, Metode & Penyebab Resmi',
+    headline: 'Baca Konteks: Budaya & Penyebab Resmi',
     subtitle:
       'Kuasai empat fungsi ～によって dalam teks berita dan esai N3: variasi (tergantung), penyebab resmi, cara/metode, dan pencipta karya.',
     items: [
@@ -1492,7 +1492,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Bedakan ～によって (menjelaskan keragaman secara umum) dengan ～によっては (menyoroti pengecualian atau kasus tertentu, misalnya 人によっては).',
   },
   'n3-u10-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Analisis Budaya & Penutup JLPT N3',
+    headline: 'Praktik Terpadu: Budaya & Penutup N3',
     subtitle:
       'Latih membedakan ～によって, ～による, dan ～によっては saat menjelaskan perbedaan kebiasaan, hasil penelitian, serta prosedur resmi.',
     items: [
