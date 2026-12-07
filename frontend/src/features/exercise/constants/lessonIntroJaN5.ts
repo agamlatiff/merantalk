@@ -7369,7 +7369,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
       {
         symbol: "見たり 読んだり します",
         reading: "mitari yondari shimasu",
-        meaning: "Menonton, membaca, dll.",
+        meaning: "Menonton, membaca, dan lain-lain",
         mnemonic: "映画を見たり 本を読んだり します.",
         speakText: "みたりよんだりします",
       },
@@ -7412,7 +7412,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
       {
         symbol: "読んだり、見たり します",
         reading: "yondari, mitari shimasu",
-        meaning: "Membaca, menonton, dll.",
+        meaning: "Membaca, menonton, dan lain-lain",
         mnemonic: "本を 読んだり、テレビを 見たり します.",
         speakText: "ほんをよんだりテレビをみたりします",
       },
@@ -7447,7 +7447,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
       {
         symbol: "～たり したい です",
         reading: "-tari shitai desu",
-        meaning: "Ingin melakukan A, B, dll.",
+        meaning: "Ingin melakukan A, B, dan lain-lain",
         mnemonic: "テニスを したり、えいがを みたり したい です.",
         speakText: "テニスをしたりえいがをみたりしたいです",
       },
@@ -7576,7 +7576,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
       {
         symbol: "海へ 行ったり、山へ 登ったり",
         reading: "umi e ittari, yama e nobottari",
-        meaning: "Pergi ke pantai, mendaki gunung, dll.",
+        meaning: "Pergi ke pantai, mendaki gunung, dan lain-lain",
         mnemonic: "うみ (pantai/laut) dan やま (gunung) memakai partikel arah へ atau に.",
         speakText: "うみへいったりやまにのぼったりしました",
       },
@@ -7590,7 +7590,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
       {
         symbol: "読んだり、見たり",
         reading: "yondari, mitari",
-        meaning: "Membaca, menonton, dll.",
+        meaning: "Membaca, menonton, dan lain-lain",
         mnemonic: "にちよう日は 本を 読んだり、えいがを 見たり しました.",
         speakText: "ほんをよんだりえいがをみたりしました",
       },
