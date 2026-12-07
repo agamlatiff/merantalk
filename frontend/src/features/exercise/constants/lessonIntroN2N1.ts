@@ -694,7 +694,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         symbol: '変更せざるを得ない',
         reading: 'henkou sezaru o enai',
         meaning: 'Terpaksa harus mengubah (rencana)',
-        mnemonic: 'Pengecualian wajib hapal: する berubah menjadi せざるを得ない (bukan しざるを得ない).',
+        mnemonic: 'Pengecualian wajib hafal: する berubah menjadi せざるを得ない (bukan しざるを得ない).',
         speakText: '変更せざるを得ない',
       },
       {
@@ -1308,7 +1308,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         reading: 'teika',
         meaning: 'Penurunan (kualitas, semangat, tingkat)',
         mnemonic: 'Sering dipasangkan dengan ～しかねない untuk memperingatkan turunnya mutu atau moral tim.',
-        speakText: '軽率な行動はチームの士気を低下しかねない',
+        speakText: '軽率な行動はチームの士気が低下しかねない',
       },
     ],
     contrastiveTip:

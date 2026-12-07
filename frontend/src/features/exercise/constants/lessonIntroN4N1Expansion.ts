@@ -1535,7 +1535,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 1: GP-JA-N2-001 (～にあたって / ～にあたり)
   'n2-u1-baca-konteks': {
-    headline: 'Baca Konteks: Sambutan Resmi & Pengumuman Peluncuran',
+    headline: 'Baca Konteks: Sambutan & Peluncuran Resmi',
     subtitle:
       'Telaah pemakaian ～にあたって dan ～にあたり pada siaran pers perusahaan, panduan registrasi proyek, dan teks sambutan formal N2.',
     items: [
@@ -1572,7 +1572,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Bedakan ～にあたって (menjelang momen penting/positif yang direncanakan) dengan ～に際して (pada saat suatu kejadian formal, baik positif maupun darurat/netral).',
   },
   'n2-u1-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Pidato Pembukaan & Proposal Strategis',
+    headline: 'Praktik Terpadu: Pidato & Proposal Proyek',
     subtitle:
       'Latih menyusun ucapan sambutan, arahan proyek, dan email transisi kerja menggunakan ～にあたって / ～にあたり dengan register bisnis N2.',
     items: [
@@ -1611,7 +1611,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 2: GP-JA-N2-002 (～に伴って / ～に伴い / ～に伴う)
   'n2-u2-baca-konteks': {
-    headline: 'Baca Konteks: Berita Ekonomi & Analisis Tren Masyarakat',
+    headline: 'Baca Konteks: Berita Ekonomi & Tren Sosial',
     subtitle:
       'Amati pola sebab-akibat beriringan ～に伴って, ～に伴い, dan ～に伴う dalam laporan berita ekonomi, demografi, dan kebijakan publik.',
     items: [
@@ -1648,7 +1648,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Bedakan ～に伴って (diikuti klausa/verba) dengan ～に伴う (wajib diikuti kata benda seperti リスク, 変化, 増加, 影響).',
   },
   'n2-u2-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Memaparkan Dampak Perubahan & Kebijakan',
+    headline: 'Praktik Terpadu: Dampak Perubahan Sosial',
     subtitle:
       'Latih merangkai analisis bisnis dan pengumuman operasional menggunakan ～に伴って, ～に伴い, dan ～に伴う secara tepat.',
     items: [
@@ -1687,7 +1687,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 3: GP-JA-N2-003 (～に限らず)
   'n2-u3-baca-konteks': {
-    headline: 'Baca Konteks: Esai Tren Global & Keragaman Pasar',
+    headline: 'Baca Konteks: Tren Global & Keragaman Pasar',
     subtitle:
       'Pahami bagaimana ～に限らず memperluas cakupan argumen dari satu contoh sempit ke jangkauan yang jauh lebih luas dalam artikel N2.',
     items: [
@@ -1724,7 +1724,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Bedakan ～に限らず (tidak terbatas pada A, melainkan juga B/semua) dengan ～に限って (justru khusus pada saat/orang itu saja terjadi hal tak terduga).',
   },
   'n2-u3-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Menyusun Argumen Inklusif & Presentasi',
+    headline: 'Praktik Terpadu: Argumen Inklusif & Pasar',
     subtitle:
       'Latih memakai ～に限らず untuk mempresentasikan jangkauan layanan, tren industri, dan prinsip universal secara meyakinkan.',
     items: [
@@ -1763,7 +1763,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 4: GP-JA-N2-004 (～わけにはいかない / ～ないわけにはいかない)
   'n2-u4-baca-konteks': {
-    headline: 'Baca Konteks: Dilema Profesional & Etika Tanggung Jawab',
+    headline: 'Baca Konteks: Dilema & Etika Tanggung Jawab',
     subtitle:
       'Cermati bagaimana ～わけにはいかない menyatakan ketidakmungkinan secara moral/sosial, sedangkan ～ないわけにはいかない menyatakan kewajiban tak terelakkan.',
     items: [
@@ -1800,7 +1800,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Bedakan ～わけにはいかない (tidak bisa karena norma, tanggung jawab, atau perasaan) dengan ～ことができない (tidak bisa secara fisik atau kemampuan teknis).',
   },
   'n2-u4-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Menyatakan Batasan & Komitmen Kerja',
+    headline: 'Praktik Terpadu: Batasan & Komitmen Kerja',
     subtitle:
       'Latih membedakan penolakan berprinsip (V-るわけにはいかない) dan keharusan sosial (V-ないわけにはいかない) dalam percakapan kantor.',
     items: [
@@ -1839,7 +1839,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 5: GP-JA-N2-005 (～ざるを得ない)
   'n2-u5-baca-konteks': {
-    headline: 'Baca Konteks: Keputusan Sulit, Krisis & Laporan Bisnis',
+    headline: 'Baca Konteks: Krisis & Keputusan Sulit Bisnis',
     subtitle:
       'Pelajari nuansa formal ～ざるを得ない yang menyatakan keterpaksaan mengambil langkah berat karena keadaan tidak memberi pilihan lain.',
     items: [
@@ -1876,7 +1876,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Hafalkan konjugasi khusus ～ざるを得ない: bentuk-ない tanpa ない + ざるを得ない, KECUALI する yang menjadi せざるを得ない (bukan しざるを得ない).',
   },
   'n2-u5-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Merumuskan Solusi Darurat & Negosiasi',
+    headline: 'Praktik Terpadu: Solusi Darurat & Negosiasi',
     subtitle:
       'Latih membentuk ～ざるを得ない untuk Golongan 1, 2, dan する dalam skenario penyesuaian anggaran, jadwal, dan kompromi kerja.',
     items: [
@@ -1915,7 +1915,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 6: GP-JA-N2-006 (～にもかかわらず)
   'n2-u6-baca-konteks': {
-    headline: 'Baca Konteks: Tajuk Berita Kontras & Surat Apresiasi',
+    headline: 'Baca Konteks: Berita Kontras & Apresiasi',
     subtitle:
       'Pahami pemakaian ～にもかかわらず untuk menyatakan hasil tak terduga yang bertolak belakang dengan kondisi sebelumnya dalam teks formal N2.',
     items: [
@@ -1952,7 +1952,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Jangan tertukar ～にもかかわらず (meskipun A, tetap terjadi B yang kontras) dengan ～にかかわらず (tanpa memandang A — berlaku untuk semua kategori, misalnya 年齢にかかわらず).',
   },
   'n2-u6-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Menyatakan Kontras Kuat & Penghormatan',
+    headline: 'Praktik Terpadu: Kontras Kuat & Apresiasi',
     subtitle:
       'Latih menyusun kalimat kontras formal dengan ～にもかかわらず serta kata penghubung antarkalimat それにもかかわらず.',
     items: [
@@ -1991,7 +1991,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 7: GP-JA-N2-007 (～上で)
   'n2-u7-baca-konteks': {
-    headline: 'Baca Konteks: Prosedur Keputusan & Prinsip Profesional',
+    headline: 'Baca Konteks: Prosedur Keputusan Profesional',
     subtitle:
       'Kuasai dua fungsi utama ～上で dalam dokumen bisnis N2: urutan "setelah melakukan A, barulah B" (V-た上で) dan syarat "dalam rangka/hal A" (V-る上で / Nの上で).',
     items: [
@@ -2028,7 +2028,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Perhatikan tense sebelum 上で: V-た上で berarti "setelah selesai A, lalu B", sedangkan V-る上で berarti "dalam hal/proses A, hal B sangat penting".',
   },
   'n2-u7-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Merancang Alur Keputusan & Evaluasi',
+    headline: 'Praktik Terpadu: Alur Keputusan & Evaluasi',
     subtitle:
       'Latih menggunakan V-た上で untuk alur kerja berurutan dan V-る上で / Nの上で untuk menjelaskan faktor kunci keberhasilan.',
     items: [
@@ -2067,7 +2067,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 8: GP-JA-N2-008 (～つつある)
   'n2-u8-baca-konteks': {
-    headline: 'Baca Konteks: Laporan Transformasi & Pergeseran Zaman',
+    headline: 'Baca Konteks: Transformasi & Tren Zaman',
     subtitle:
       'Kenali gaya bahasa tulisan/berita ～つつある untuk menggambarkan perubahan bertahap yang sedang berlangsung di masyarakat dan industri.',
     items: [
@@ -2104,7 +2104,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Jangan tertukar ～つつある (sedang berubah secara bertahap) dengan ～つつも (meskipun merasa/tahu A, tetap melakukan B yang berlawanan).',
   },
   'n2-u8-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Mendeskripsikan Tren & Kemajuan Proyek',
+    headline: 'Praktik Terpadu: Laporan Progres & Tren',
     subtitle:
       'Latih merangkai laporan kemajuan dan pengamatan tren modern memakai ～つつある dengan kata kerja perubahan yang tepat.',
     items: [
@@ -2143,7 +2143,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 9: GP-JA-N2-009 (～かねない)
   'n2-u9-baca-konteks': {
-    headline: 'Baca Konteks: Peringatan Risiko & Analisis Dampak Negatif',
+    headline: 'Baca Konteks: Peringatan & Dampak Risiko',
     subtitle:
       'Pahami nuansa kekhawatiran ～かねない dalam laporan manajemen risiko, berita keselamatan, dan tajuk peringatan N2.',
     items: [
@@ -2180,7 +2180,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Jangan tertukar ～かねない (berisiko terjadi hal buruk) dengan ～かねる (sulit/tidak sanggup melakukan — penolakan halus bisnis, misalnya お答えしかねます).',
   },
   'n2-u9-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Menyampaikan Peringatan & Mitigasi Risiko',
+    headline: 'Praktik Terpadu: Peringatan & Mitigasi Risiko',
     subtitle:
       'Latih mengemukakan potensi bahaya dan dampak buruk secara profesional memakai ～かねない dalam diskusi keselamatan dan proyek.',
     items: [
@@ -2219,7 +2219,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 10: GP-JA-N2-010 (Sonkeigo Baku)
   'n2-u10-baca-konteks': {
-    headline: 'Baca Konteks: Korespondensi Klien & Protokol Sonkeigo N2',
+    headline: 'Baca Konteks: Korespondensi & Sonkeigo N2',
     subtitle:
       'Pahami struktur bahasa hormat (Sonkeigo) untuk meninggikan tindakan klien, atasan, dan tamu dalam email bisnis serta dialog layanan.',
     items: [
@@ -2256,7 +2256,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Hati-hati terhadap Keigo ganda (二重敬語): jangan menulis お読みになられる atau ご覧になられる; cukup お読みになる dan ご覧になる.',
   },
   'n2-u10-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Komunikasi Eksekutif & Penutup JLPT N2',
+    headline: 'Praktik Terpadu: Komunikasi Eksekutif N2',
     subtitle:
       'Latih membedakan Sonkeigo (untuk lawan bicara/atasan) dan Kenjougo (untuk diri sendiri) dalam skenario rapat dan penyambutan tamu N2.',
     items: [
