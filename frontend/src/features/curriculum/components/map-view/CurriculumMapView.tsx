@@ -56,11 +56,20 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
     handleCloseModal,
   } = useCurriculumMapView({ curriculum, isGuest })
 
-  const { unitSummaryById, unitIndexByNumber, activeUnit, activeUnitIndex } = useMemo(() => {
+  const {
+    unitSummaryById,
+    unitIndexByNumber,
+    activeUnit,
+    activeUnitIndex,
+    totalCompletedParts,
+    totalAllParts,
+  } = useMemo(() => {
     const summaryMap = new Map<string, UnitSummary>()
     const indexByNumberMap = new Map<number, number>()
     let firstActiveIndex = -1
     let lastUnlockedIndex = -1
+    let totalDone = 0
+    let totalParts = 0
 
     for (let i = 0; i < units.length; i++) {
       const unit = units[i]
@@ -84,6 +93,8 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
       }
 
       const totalCount = unit.parts.length
+      totalDone += doneCount
+      totalParts += totalCount
       const isAllCompleted = totalCount > 0 && doneCount === totalCount
 
       summaryMap.set(unit.id, {
@@ -116,6 +127,8 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
       unitIndexByNumber: indexByNumberMap,
       activeUnit: resolvedActiveIndex >= 0 ? units[resolvedActiveIndex] : null,
       activeUnitIndex: resolvedActiveIndex,
+      totalCompletedParts: totalDone,
+      totalAllParts: totalParts,
     }
   }, [units])
 
@@ -144,7 +157,7 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
   useEffect(() => {
     if (typeof window === 'undefined') return
     const handleScroll = () => {
-      const shouldShow = window.scrollY > 360
+      const shouldShow = window.scrollY > 300
       setShowFloatingNav(shouldShow)
       if (!shouldShow) {
         setIsQuickJumpOpen(false)
@@ -214,20 +227,35 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
       <div
         role="status"
         aria-label="Memuat peta kurikulum"
-        className="space-y-6"
+        className="space-y-4"
       >
-        <div className="h-14 rounded-2xl bg-white border-2 border-slate-200/90 shadow-[0_3px_0_0_#E2E8F0] animate-pulse" />
         <div className={MAP_STAGE_TOKENS.canvasContainer}>
-          {[1, 2].map((skeletonIdx) => (
-            <div key={skeletonIdx} className="space-y-6 py-4">
-              <div className="h-24 rounded-3xl bg-blue-100/70 border-2 border-blue-200/60 animate-pulse" />
-              <div className="flex flex-col items-center gap-6 py-2">
-                <div className="w-18 h-18 rounded-full bg-slate-200/80 animate-pulse" />
-                <div className="w-18 h-18 rounded-full bg-slate-200/80 translate-x-10 animate-pulse" />
-                <div className="w-18 h-18 rounded-full bg-slate-200/80 -translate-x-8 animate-pulse" />
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200/80 animate-pulse">
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-xl bg-slate-200/80" />
+              <div className="space-y-1.5">
+                <div className="h-3.5 w-24 rounded-md bg-slate-200/80" />
+                <div className="h-2.5 w-32 rounded-md bg-slate-100" />
               </div>
             </div>
-          ))}
+            <div className="flex items-center gap-2">
+              <div className="h-8 w-44 rounded-xl bg-slate-100 border border-slate-200/80" />
+              <div className="h-8 w-28 rounded-xl bg-blue-100/70" />
+            </div>
+          </div>
+
+          <div className={MAP_STAGE_TOKENS.unitsStack}>
+            {[1, 2].map((skeletonIdx) => (
+              <div key={skeletonIdx} className="space-y-6 py-2">
+                <div className="h-24 rounded-3xl bg-blue-100/70 border-2 border-blue-200/60 animate-pulse" />
+                <div className="flex flex-col items-center gap-6 py-2">
+                  <div className="w-18 h-18 rounded-full bg-slate-200/80 animate-pulse" />
+                  <div className="w-18 h-18 rounded-full bg-slate-200/80 translate-x-10 animate-pulse" />
+                  <div className="w-18 h-18 rounded-full bg-slate-200/80 -translate-x-8 animate-pulse" />
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     )
@@ -238,7 +266,7 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
     units.length > 0 ? Math.round((effectiveVisibleCount / units.length) * 100) : 0
 
   return (
-    <div className={`space-y-8 sm:space-y-12 select-none ${className}`}>
+    <div className={`space-y-4 select-none ${className}`}>
       {/* ── INTERACTIVE LESSON MODAL ── */}
       <CurriculumNodeDetailModal
         node={activeModalNode}
@@ -250,55 +278,6 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
         isActivatingTrack={isActivatingTrack}
         onActivateTrack={onActivateTrack}
       />
-
-      {/* ── QUICK UNIT & ACTIVE LESSON JUMP BAR ── */}
-      {units.length > 1 && !hasError && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-white border-2 border-slate-200/90 rounded-2xl p-3 sm:px-3.5 sm:py-2.5 shadow-[0_3px_0_0_#E2E8F0]">
-          <div className="flex items-center gap-2 min-w-0 w-full sm:w-auto sm:flex-1">
-            <ListNumbers weight="bold" className="w-4 h-4 text-blue-600 shrink-0" />
-            <label htmlFor="map-unit-jump-select" className="sr-only">
-              Pilih Unit Kurikulum
-            </label>
-            <select
-              id="map-unit-jump-select"
-              aria-label="Pilih Unit Kurikulum"
-              value=""
-              onChange={(e) => {
-                const unitNo = Number.parseInt(e.target.value, 10)
-                if (Number.isFinite(unitNo)) {
-                  scrollToUnit(unitNo)
-                }
-              }}
-              className="w-full sm:max-w-xs truncate rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 sm:py-1.5 text-xs font-brand font-bold text-slate-700 focus:outline-none focus:border-blue-500 cursor-pointer"
-            >
-              <option value="" disabled>
-                Lompat ke Unit (1–{units.length})...
-              </option>
-              {units.map((u) => {
-                const summary = unitSummaryById.get(u.id)
-                const doneCount = summary?.doneCount ?? 0
-                const totalCount = summary?.totalCount ?? u.parts.length
-                return (
-                  <option key={u.id} value={u.unitNumber}>
-                    Unit {u.unitNumber}: {u.title} ({doneCount}/{totalCount})
-                  </option>
-                )
-              })}
-            </select>
-          </div>
-
-          {activeUnit && (
-            <button
-              type="button"
-              onClick={scrollToActiveLesson}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-xs font-brand font-black text-blue-700 transition-colors cursor-pointer shrink-0"
-            >
-              <Crosshair weight="bold" className="w-3.5 h-3.5" />
-              <span>Lompat ke Aktif · Unit {activeUnit.unitNumber}</span>
-            </button>
-          )}
-        </div>
-      )}
 
       {/* ── UNIFIED ADVENTURE GAME STAGE ── */}
       {units.length === 0 && hasError ? null : (
@@ -328,51 +307,118 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
             </div>
           ) : (
             <>
-              {visibleUnits.map((unit) => (
-                <CurriculumMapUnitSection
-                  key={unit.id}
-                  unit={unit}
-                  onNodeClick={handleNodeClick}
-                  onStartLesson={onStartLesson}
-                />
-              ))}
-
-              {/* ── PROGRESSIVE UNIT BATCHING FOOTER ── */}
-              {effectiveVisibleCount < units.length && (
-                <div className="bg-white border-2 border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-[0_4px_0_0_#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="space-y-2 min-w-0">
-                    <p className="font-brand font-black text-sm text-slate-800">
-                      Menampilkan {effectiveVisibleCount} dari {units.length} unit
-                    </p>
-                    <div className="w-full sm:w-56 h-2 rounded-full bg-slate-100 overflow-hidden border border-slate-200/80">
-                      <div
-                        className="h-full bg-blue-600 rounded-full transition-all duration-300"
-                        style={{ width: `${batchProgressPercent}%` }}
-                      />
-                    </div>
+              {/* ── INTEGRATED MAP CANVAS HEADER & QUICK NAVIGATION ── */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200/80">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-8 h-8 rounded-xl bg-blue-50 border border-blue-200/80 text-blue-600 flex items-center justify-center shrink-0">
+                    <ListNumbers weight="bold" className="w-4 h-4" />
                   </div>
-
-                  <div className="flex flex-wrap items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setVisibleCount((c) => Math.min(units.length, c + 5))
-                      }
-                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white border-2 border-blue-700 shadow-[0_3px_0_0_#1D4ED8] text-xs font-brand font-black transition-all active:translate-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                    >
-                      <CaretDown weight="bold" className="w-3.5 h-3.5 shrink-0" />
-                      <span>Tampilkan 5 Unit Berikutnya</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setVisibleCount(units.length)}
-                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 border-2 border-slate-200 shadow-[0_3px_0_0_#E2E8F0] text-xs font-brand font-black transition-all active:translate-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                    >
-                      <span>Tampilkan Semua ({remainingUnitsCount} lagi)</span>
-                    </button>
+                  <div className="min-w-0">
+                    <p className="font-brand font-black text-xs sm:text-sm text-slate-900 leading-tight">
+                      Peta Belajar
+                    </p>
+                    <p className="text-[11px] font-semibold text-slate-500 tabular-nums">
+                      {units.length} Unit · {totalCompletedParts}/{totalAllParts} Selesai
+                    </p>
                   </div>
                 </div>
-              )}
+
+                {units.length > 1 && (
+                  <div className="flex items-center gap-2 w-full sm:w-auto">
+                    <div className="flex-1 sm:flex-initial min-w-0 sm:w-52">
+                      <label htmlFor="map-unit-jump-select" className="sr-only">
+                        Pilih Unit Kurikulum
+                      </label>
+                      <select
+                        id="map-unit-jump-select"
+                        aria-label="Pilih Unit Kurikulum"
+                        value=""
+                        onChange={(e) => {
+                          const unitNo = Number.parseInt(e.target.value, 10)
+                          if (Number.isFinite(unitNo)) {
+                            scrollToUnit(unitNo)
+                          }
+                        }}
+                        className="w-full truncate rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100/70 px-3 py-2 sm:py-1.5 text-xs font-brand font-bold text-slate-700 focus:outline-none focus:border-blue-500 cursor-pointer transition-colors"
+                      >
+                        <option value="" disabled>
+                          Lompat ke Unit...
+                        </option>
+                        {units.map((u) => {
+                          const summary = unitSummaryById.get(u.id)
+                          const doneCount = summary?.doneCount ?? 0
+                          const totalCount = summary?.totalCount ?? u.parts.length
+                          return (
+                            <option key={u.id} value={u.unitNumber}>
+                              Unit {u.unitNumber}: {u.title} ({doneCount}/{totalCount})
+                            </option>
+                          )
+                        })}
+                      </select>
+                    </div>
+
+                    {activeUnit && (
+                      <button
+                        type="button"
+                        onClick={scrollToActiveLesson}
+                        aria-label={`Lompat ke pelajaran aktif di Unit ${activeUnit.unitNumber}`}
+                        className="inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-xs font-brand font-black text-blue-700 transition-colors cursor-pointer shrink-0 active:translate-y-0.5"
+                      >
+                        <Crosshair weight="bold" className="w-3.5 h-3.5 shrink-0" />
+                        <span>Aktif · Unit {activeUnit.unitNumber}</span>
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <div className={MAP_STAGE_TOKENS.unitsStack}>
+                {visibleUnits.map((unit) => (
+                  <CurriculumMapUnitSection
+                    key={unit.id}
+                    unit={unit}
+                    onNodeClick={handleNodeClick}
+                    onStartLesson={onStartLesson}
+                  />
+                ))}
+
+                {/* ── PROGRESSIVE UNIT BATCHING FOOTER ── */}
+                {effectiveVisibleCount < units.length && (
+                  <div className="bg-white border-2 border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-[0_4px_0_0_#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="space-y-2 min-w-0">
+                      <p className="font-brand font-black text-sm text-slate-800">
+                        Menampilkan {effectiveVisibleCount} dari {units.length} unit
+                      </p>
+                      <div className="w-full sm:w-56 h-2 rounded-full bg-slate-100 overflow-hidden border border-slate-200/80">
+                        <div
+                          className="h-full bg-blue-600 rounded-full transition-all duration-300"
+                          style={{ width: `${batchProgressPercent}%` }}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setVisibleCount((c) => Math.min(units.length, c + 5))
+                        }
+                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white border-2 border-blue-700 shadow-[0_3px_0_0_#1D4ED8] text-xs font-brand font-black transition-all active:translate-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                      >
+                        <CaretDown weight="bold" className="w-3.5 h-3.5 shrink-0" />
+                        <span>Tampilkan 5 Unit Berikutnya</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setVisibleCount(units.length)}
+                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 border-2 border-slate-200 shadow-[0_3px_0_0_#E2E8F0] text-xs font-brand font-black transition-all active:translate-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                      >
+                        <span>Tampilkan Semua ({remainingUnitsCount} lagi)</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
             </>
           )}
         </div>

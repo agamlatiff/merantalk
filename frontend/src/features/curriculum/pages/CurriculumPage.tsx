@@ -211,7 +211,7 @@ export const CurriculumPage = () => {
       {/* ── 2. MAIN APP CANVAS (CENTER STAGE + RIGHT SIDEBAR) ── */}
       <div className="flex-1 min-w-0 flex flex-col xl:flex-row pb-20 md:pb-8 xl:pb-0">
         {/* ══════ CENTER CONTENT STAGE ══════ */}
-        <main className="flex-1 min-w-0 px-3.5 sm:px-8 py-5 sm:py-6 pb-12 space-y-6">
+        <main className="flex-1 min-w-0 px-3.5 sm:px-8 py-4 sm:py-5 pb-12 space-y-4 sm:space-y-5">
           {/* ── CONTEXTUAL TOP BAR ── */}
           <AppTopBar
             activeTrack={curriculum.currentLanguageId}
@@ -341,118 +341,134 @@ export const CurriculumPage = () => {
             </div>
           )}
 
-          {/* ── LEVEL SWITCHER (5-Column JLPT or 6-Column CEFR) ── */}
-          {curriculum.availableLevelCodes.length > 1 && (
-            <section
-              aria-label="Pilih level kurikulum"
-              className="bg-white border-2 border-slate-200/90 rounded-2xl p-2 shadow-[0_4px_0_0_#E2E8F0]"
-            >
-              <div
-                role="group"
-                aria-label="Level kurikulum"
-                className={`grid gap-1.5 sm:gap-2 ${
-                  curriculum.availableLevelCodes.length === 6
-                    ? 'grid-cols-3 sm:grid-cols-6'
-                    : 'grid-cols-5'
-                }`}
-              >
-                {curriculum.availableLevelCodes.map((code) => {
-                  const isActive = curriculum.selectedLevelCode === code
-                  const access = checkLevelAccess(code, {
-                    isAuthenticated: !status.isGuest,
-                    isPro: status.isPro,
-                  })
-                  const isProTier = access.requiredTier === 'pro'
-                  const subLabel = LEVEL_TRACK_SUBLABELS[code] ?? 'Level'
+          {/* ── UNIFIED LEVEL CONTROL & READINESS EXAM CARD ── */}
+          {(() => {
+            const hasLevelSwitcher = curriculum.availableLevelCodes.length > 1
+            const hasReadinessShortcut = Boolean(
+              !status.isGuest &&
+                activeLanguage?.code &&
+                curriculum.selectedLevelCode &&
+                curriculum.levelAccess.allowed
+            )
 
-                  return (
-                    <button
-                      key={code}
-                      type="button"
-                      disabled={status.isSwitchingLanguage}
-                      aria-pressed={isActive}
-                      onClick={() => actions.handleSelectLevel(code)}
-                      className={`flex flex-col items-center sm:items-start justify-center px-1.5 py-2 sm:px-3 sm:py-2.5 rounded-xl border-2 text-center sm:text-left transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 min-w-0 ${
-                        isActive
-                          ? 'bg-blue-600 text-white border-blue-700 shadow-[0_3px_0_0_#1D4ED8]'
-                          : !access.allowed
-                            ? 'bg-slate-50/90 text-slate-600 border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 hover:text-slate-800'
-                            : 'bg-white text-slate-800 border-slate-200 hover:border-blue-300 hover:bg-blue-50/50'
+            if (!hasLevelSwitcher && !hasReadinessShortcut) {
+              return null
+            }
+
+            return (
+              <section
+                aria-label="Pilih level kurikulum"
+                className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-[0_4px_0_0_#E2E8F0] overflow-hidden"
+              >
+                {hasLevelSwitcher && (
+                  <div className="p-2">
+                    <div
+                      role="group"
+                      aria-label="Level kurikulum"
+                      className={`grid gap-1.5 sm:gap-2 ${
+                        curriculum.availableLevelCodes.length === 6
+                          ? 'grid-cols-3 sm:grid-cols-6'
+                          : 'grid-cols-5'
                       }`}
                     >
-                      <div className="w-full flex items-center justify-center sm:justify-between gap-1">
-                        <span className="font-brand font-black text-xs sm:text-sm leading-none tracking-tight">
-                          {code}
-                        </span>
-                        {isActive && status.isFetching && !status.isLoading ? (
-                          <span
-                            aria-hidden="true"
-                            className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full border-2 border-blue-200 border-t-white animate-spin shrink-0"
-                          />
-                        ) : isProTier ? (
-                          <Crown
-                            weight="fill"
-                            className={`w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 ${
-                              isActive
-                                ? 'text-amber-200'
-                                : !access.allowed
-                                  ? 'text-amber-500'
-                                  : 'text-amber-500/80'
-                            }`}
-                            aria-label="Khusus Pro"
-                          />
-                        ) : !access.allowed ? (
-                          <LockSimple
-                            weight="bold"
-                            className={`w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 ${
-                              isActive ? 'text-blue-100' : 'text-slate-400'
-                            }`}
-                            aria-label="Perlu masuk"
-                          />
-                        ) : null}
-                      </div>
-                      <span
-                        className={`hidden sm:block mt-1 text-[11px] font-semibold leading-tight truncate w-full ${
-                          isActive ? 'text-blue-100' : 'text-slate-500'
-                        }`}
-                      >
-                        {subLabel}
-                      </span>
-                    </button>
-                  )
-                })}
-              </div>
-            </section>
-          )}
+                      {curriculum.availableLevelCodes.map((code) => {
+                        const isActive = curriculum.selectedLevelCode === code
+                        const access = checkLevelAccess(code, {
+                          isAuthenticated: !status.isGuest,
+                          isPro: status.isPro,
+                        })
+                        const isProTier = access.requiredTier === 'pro'
+                        const subLabel = LEVEL_TRACK_SUBLABELS[code] ?? 'Level'
 
-          {/* ── READINESS EXAM TEST-OUT SHORTCUT BAR ── */}
-          {!status.isGuest &&
-            activeLanguage?.code &&
-            curriculum.selectedLevelCode &&
-            curriculum.levelAccess.allowed && (
-              <div className="bg-gradient-to-r from-amber-50/90 via-white to-blue-50/60 border-2 border-amber-200/90 rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-[0_3px_0_0_#FDE68A]">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-amber-100 border border-amber-300/80 text-amber-700 flex items-center justify-center shrink-0">
-                    <Certificate weight="fill" className="w-5 h-5" />
+                        return (
+                          <button
+                            key={code}
+                            type="button"
+                            disabled={status.isSwitchingLanguage}
+                            aria-pressed={isActive}
+                            onClick={() => actions.handleSelectLevel(code)}
+                            className={`flex flex-col items-center sm:items-start justify-center px-1.5 py-1.5 sm:px-3 sm:py-2 rounded-xl border-2 text-center sm:text-left transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 min-w-0 ${
+                              isActive
+                                ? 'bg-blue-600 text-white border-blue-700 shadow-[0_3px_0_0_#1D4ED8]'
+                                : !access.allowed
+                                  ? 'bg-slate-50/90 text-slate-600 border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 hover:text-slate-800'
+                                  : 'bg-white text-slate-800 border-slate-200 hover:border-blue-300 hover:bg-blue-50/50'
+                            }`}
+                          >
+                            <div className="w-full flex items-center justify-center sm:justify-between gap-1">
+                              <span className="font-brand font-black text-xs sm:text-sm leading-none tracking-tight">
+                                {code}
+                              </span>
+                              {isActive && status.isFetching && !status.isLoading ? (
+                                <span
+                                  aria-hidden="true"
+                                  className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full border-2 border-blue-200 border-t-white animate-spin shrink-0"
+                                />
+                              ) : isProTier ? (
+                                <Crown
+                                  weight="fill"
+                                  className={`w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 ${
+                                    isActive
+                                      ? 'text-amber-200'
+                                      : !access.allowed
+                                        ? 'text-amber-500'
+                                        : 'text-amber-500/80'
+                                  }`}
+                                  aria-label="Khusus Pro"
+                                />
+                              ) : !access.allowed ? (
+                                <LockSimple
+                                  weight="bold"
+                                  className={`w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 ${
+                                    isActive ? 'text-blue-100' : 'text-slate-400'
+                                  }`}
+                                  aria-label="Perlu masuk"
+                                />
+                              ) : null}
+                            </div>
+                            <span
+                              className={`hidden sm:block mt-0.5 text-[11px] font-semibold leading-tight truncate w-full ${
+                                isActive ? 'text-blue-100' : 'text-slate-500'
+                              }`}
+                            >
+                              {subLabel}
+                            </span>
+                          </button>
+                        )
+                      })}
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <p className="font-brand font-black text-xs sm:text-sm text-slate-900 leading-tight">
-                      Sudah siap uji kemampuan level {curriculum.selectedLevelCode}?
-                    </p>
-                    <p className="text-[11px] sm:text-xs font-medium text-slate-600">
-                      Langsung ikut ujian kesiapan untuk lompat level tanpa perlu scroll ke unit terakhir.
-                    </p>
+                )}
+
+                {hasReadinessShortcut && activeLanguage?.code && curriculum.selectedLevelCode && (
+                  <div
+                    className={`bg-gradient-to-r from-amber-50/80 via-amber-50/35 to-white px-3 py-2 sm:px-3.5 sm:py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${
+                      hasLevelSwitcher ? 'border-t border-slate-200/80' : ''
+                    }`}
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      <div className="w-7 h-7 rounded-lg bg-amber-100 border border-amber-300/80 text-amber-700 flex items-center justify-center shrink-0">
+                        <Certificate weight="fill" className="w-4 h-4" />
+                      </div>
+                      <p className="text-xs font-medium text-slate-600 min-w-0 leading-snug">
+                        <span className="font-brand font-black text-slate-900">
+                          Siap uji level {curriculum.selectedLevelCode}?
+                        </span>{' '}
+                        <span>Ikuti ujian kesiapan untuk langsung lompat level.</span>
+                      </p>
+                    </div>
+                    <Link
+                      to={`/exam/${encodeURIComponent(activeLanguage.code.trim().toLowerCase())}/${encodeURIComponent(curriculum.selectedLevelCode.trim().toLowerCase())}`}
+                      className={`${BUTTON_3D_TOKENS.base} ${BUTTON_3D_TOKENS.variants.amber} px-3.5 py-1.5 min-h-[34px] rounded-xl text-[11px] sm:text-xs gap-1.5 shadow-[0_3px_0_0_#B45309] hover:shadow-[0_4px_0_0_#B45309] shrink-0`}
+                    >
+                      <Certificate weight="bold" className="w-3.5 h-3.5 shrink-0" />
+                      <span>Ujian Kesiapan {curriculum.selectedLevelCode}</span>
+                    </Link>
                   </div>
-                </div>
-                <Link
-                  to={`/exam/${encodeURIComponent(activeLanguage.code.trim().toLowerCase())}/${encodeURIComponent(curriculum.selectedLevelCode.trim().toLowerCase())}`}
-                  className={`${BUTTON_3D_TOKENS.base} ${BUTTON_3D_TOKENS.variants.amber} ${BUTTON_3D_TOKENS.sizes.sm} text-xs shrink-0`}
-                >
-                  <Certificate weight="bold" className="w-4 h-4 shrink-0" />
-                  <span>Tantang Ujian Kesiapan {curriculum.selectedLevelCode}</span>
-                </Link>
-              </div>
-            )}
+                )}
+              </section>
+            )
+          })()}
 
           {/* ── ZERO-BEGINNER WELCOME CARD ("BARU MULAI DARI 0?") ── */}
           {showZeroBeginnerCard && (
