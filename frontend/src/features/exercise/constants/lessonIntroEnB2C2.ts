@@ -154,7 +154,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
       examples: [
         {
           jp: 'We forgot to factor in currency changes when estimating year-end revenue.',
-          reading: '/wi fərˈɡɑːt tə ˈfæktər ɪn ˈkɜːrənsi ˌflʌktʃuˈeɪʃənz wɛn prəˈdʒɛktɪŋ/',
+          reading: '/wi fərˈɡɑːt tə ˈfæktər ɪn ˈkɜːrənsi ˈtʃeɪndʒɪz wɛn ˈɛstəˌmeɪtɪŋ ˈjɪrˌɛnd ˈrɛvəˌnuː/',
           id: 'Kami lupa memperhitungkan perubahan mata uang saat memperkirakan pendapatan akhir tahun.',
         },
         {
@@ -197,7 +197,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
       {
         symbol: 'cross-functional alignment',
         reading: '/ˌkrɔːsˈfʌŋkʃənəl əˈlaɪnmənt/',
-        meaning: ' Keselarasan kerja antar-divisi (produk, teknik, desain, bisnis)',
+        meaning: 'Keselarasan kerja antar-divisi (produk, teknik, desain, bisnis)',
         mnemonic: 'Kata kunci utama rekruter perusahaan multinasional saat menilai kolaborasi kandidat senior.',
         speakText: 'cross-functional alignment',
       },
@@ -211,7 +211,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
       examples: [
         {
           jp: 'Automating quality checks cut delivery turnaround time by 40 percent.',
-          reading: '/ˈɔːtəˌmeɪtɪŋ ˌkjuːˈeɪ tʃɛks kʌt rɪˈliːs ˈtɜːrnəˌraʊnd taɪm baɪ ˈfɔːrti pərˈsɛnt/',
+          reading: '/ˈɔːtəˌmeɪtɪŋ ˈkwɑːləti tʃɛks kʌt dɪˈlɪvəri ˈtɜːrnəˌraʊnd taɪm baɪ ˈfɔːrti pərˈsɛnt/',
           id: 'Otomatisasi pemeriksaan kualitas memangkas waktu penyelesaian kerja sebesar 40 persen.',
         },
         {
@@ -232,14 +232,14 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/hæd bɪn ˈluːzɪŋ/',
         meaning: 'Telah terus-menerus kehilangan (sebelum saya bertindak)',
         mnemonic: 'Sempurna untuk bagian Situation: menggambarkan masalah kronis yang sudah berjalan sebelum Anda turun tangan.',
-        speakText: 'had been losing (Past Perfect Continuous)',
+        speakText: 'had been losing',
       },
       {
         symbol: 'was preparing (Past Continuous)',
         reading: '/wʌz prɪˈpɛrɪŋ/',
         meaning: 'Sedang mempersiapkan (latar kejadian yang sedang berlangsung)',
         mnemonic: 'Memberi konteks aktivitas tim tepat ketika insiden atau tantangan baru muncul.',
-        speakText: 'was preparing (Past Continuous)',
+        speakText: 'was preparing',
       },
       {
         symbol: 'spearheaded & launched (Simple Past)',
@@ -253,7 +253,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/hæd ˈnɛvər ˈdɑːkjəmɛntɪd/',
         meaning: 'Belum pernah mendokumentasikan sebelumnya',
         mnemonic: 'Menjelaskan kondisi akar masalah yang mendahului titik waktu cerita utama Anda.',
-        speakText: 'had never documented (Past Perfect)',
+        speakText: 'had never documented',
       },
     ],
     grammarSummary: {
@@ -265,8 +265,8 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
       examples: [
         {
           jp: 'Customer cancellations had been climbing for six months before I reviewed the welcome process.',
-          reading: '/ˈkʌstəmər tʃɜːrn hæd bɪn ˈklaɪmɪŋ fɔːr tuː ˈkwɔːrtərz bɪˈfɔːr aɪ ˈɔːdɪtɪd/',
-          id: 'Tingkat berhentinya pelanggan telah terus naik selama dua kuartal sebelum saya mengaudit alur orientasi.',
+          reading: '/ˈkʌstəmər ˌkænsəˈleɪʃənz hæd bɪn ˈklaɪmɪŋ fɔːr sɪks mʌnθs bɪˈfɔːr aɪ rɪˈvjuːd ðə ˈwɛlkəm ˈprɑːsɛs/',
+          id: 'Pembatalan pelanggan telah terus meningkat selama enam bulan sebelum saya meninjau proses orientasi awal.',
         },
         {
           jp: 'While our team was migrating the database, we uncovered a critical indexing flaw.',
@@ -335,7 +335,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
   // Level B2 — UNIT 3 (GP-EN-B2-003)
   // ===========================================================================
   'en-us-b2-u3-kosakata': {
-    headline: 'Penanda Struktur Kuliah (Lecture Signposts) di ujian bahasa Inggris internasional',
+    headline: 'Penanda Struktur Kuliah (Lecture Signposts) di Ujian Bahasa Inggris Internasional',
     subtitle: 'Profesor di kampus Amerika tidak berbicara seperti buku teks kaku; mereka memberi sinyal transisi lisan sebelum menyampaikan ide utama ujian.',
     items: [
       {
@@ -443,7 +443,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Ingat rumus emas: sesudah kata depan (\'of whether\', \'about how\', \'to which\'), jangan pernah gunakan \'if\' untuk arti \'apakah\' — wajib gunakan \'whether\'!',
   },
   'en-us-b2-u3-diskusi-toefl': {
-    headline: 'Kerangka Merangkum Kuliah Akademik (latihan merangkum kuliah secara lisan)',
+    headline: 'Kerangka Merangkum Kuliah Akademik secara Lisan',
     subtitle: 'Latih transisi lisan bernilai tinggi untuk merangkum definisi konsep beserta dua contoh eksperimen profesor dalam 60 detik.',
     items: [
       {
@@ -600,8 +600,8 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         },
         {
           jp: 'Even if we were to hire five helpers today, training would take weeks.',
-          reading: '/ˈiːvən ɪf wi wɜːr tə ˈhaɪər faɪv ˈkɑːntræktərz təˈdeɪ ˈɔːnˌbɔːrdɪŋ wʊd teɪk wiːks/',
-          id: 'Bahkan seandainya pun kita merekrut lima kontraktor hari ini, proses orientasi tetap akan memakan berminggu-minggu.',
+          reading: '/ˈiːvən ɪf wi wɜːr tə ˈhaɪər faɪv ˈhɛlpərz təˈdeɪ ˈtreɪnɪŋ wʊd teɪk wiːks/',
+          id: 'Bahkan seandainya pun kita merekrut lima tenaga pembantu hari ini, pelatihan tetap akan memakan berminggu-minggu.',
         },
       ],
     },
@@ -687,7 +687,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/ˈnɪtˌpɪk/',
         meaning: 'Komentar koreksi gaya/detail kecil yang tidak menghalangi persetujuan PR',
         mnemonic: 'Saat memberi ulasan kerja di AS, mengawali catatan dengan \'Nit:\' memberi tahu rekan bahwa saran itu kecil/opsional, bukan hambatan utama.',
-        speakText: 'nitpick (nit:)',
+        speakText: 'nitpick',
       },
       {
         symbol: 'single point of failure',
@@ -711,7 +711,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         },
         {
           jp: 'Let\'s have the assistant run a final check before publishing.',
-          reading: '/lɛts hæv ðə ˌsiːˈaɪ ˈpaɪpˌlaɪn rʌn ˌɪntəˈɡreɪʃən tɛsts bɪˈfɔːr ˈmɜːrdʒɪŋ/',
+          reading: '/lɛts hæv ði əˈsɪstənt rʌn ə ˈfaɪnəl tʃɛk bɪˈfɔːr ˈpʌblɪʃɪŋ/',
           id: 'Mari minta asisten menjalankan pemeriksaan akhir sebelum dipublikasikan.',
         },
       ],
@@ -727,14 +727,14 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/hæv ðə ˈsɜːrvɪs riːˈtraɪ/',
         meaning: 'Mengatur layanan agar mencoba ulang (have + pelaku/sistem + V1)',
         mnemonic: 'Jika objek sesudah \'have\' adalah PELAKU aksi, gunakan kata kerja dasar murni (V1 tanpa \'to\')!',
-        speakText: 'have the service retry (Active Causative)',
+        speakText: 'have the service retry',
       },
       {
         symbol: 'get the payload compressed (Passive Causative)',
         reading: '/ɡɛt ðə ˈpeɪˌloʊd kəmˈprɛst/',
         meaning: 'Membuat muatan data dikompresi (get/have + objek sasaran + V3)',
         mnemonic: 'Jika objek sesudah \'have/get\' adalah SASARAN yang dikenai tindakan, wajib gunakan bentuk V3!',
-        speakText: 'get the payload compressed (Passive Causative)',
+        speakText: 'get the payload compressed',
       },
       {
         symbol: 'must be invalidated',
@@ -814,7 +814,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
       examples: [
         {
           jp: 'The clearer your project summary is, the faster reviewers can help you.',
-          reading: '/ðə ˈklɪrər jʊr pʊl rɪˈkwɛst dɪˈskrɪpʃən ɪz ðə ˈfæstər rɪˈvjuːərz kæn ʌnˈblɑːk juː/',
+          reading: '/ðə ˈklɪrər jʊr ˈprɑːdʒɛkt ˈsʌməri ɪz ðə ˈfæstər rɪˈvjuːərz kæn hɛlp juː/',
           id: 'Semakin jelas ringkasan proyek Anda, semakin cepat peninjau dapat membantu Anda.',
         },
         {
