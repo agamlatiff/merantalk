@@ -6413,7 +6413,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         symbol: "かわない (う→わ)",
         reading: "kawanai",
         meaning: "Tidak membeli (かいます → かわない)",
-        mnemonic: "Pengecualian WAJIB: bunyi い di Grup 1 sebelum ます berubah menjadi わ (BUKAN あ) → かいません becomes かわない!",
+        mnemonic: "Pengecualian WAJIB: bunyi い di Grup 1 sebelum ます berubah menjadi わ (BUKAN あ) → かいません menjadi かわない!",
         speakText: "かわない",
       },
       {
@@ -6427,7 +6427,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         symbol: "わすれないで ください",
         reading: "wasurenaide kudasai",
         meaning: "Tolong jangan lupa",
-        mnemonic: "Grup 2 mudah: ganti ます menjadi ない → わすれません becomes わすれない.",
+        mnemonic: "Grup 2 mudah: ganti ます menjadi ない → わすれません menjadi わすれない.",
         speakText: "わすれないでください",
       },
       {
@@ -6448,7 +6448,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         symbol: "書かない (き→か)",
         reading: "kakanai",
         meaning: "Tidak menulis (書きます → 書かない)",
-        mnemonic: "Tolong jangan merokok = ここで たばこを 吸わないで ください.",
+        mnemonic: "Grup 1 (き→か): 書きます → 書かない. Untuk larangan halus pakai ～ないでください: ここで たばこを 吸わないで ください.",
         speakText: "かかない",
       },
     ],
