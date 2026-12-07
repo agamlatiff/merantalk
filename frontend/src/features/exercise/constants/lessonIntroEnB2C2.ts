@@ -1663,14 +1663,14 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/nɑːt ˈoʊnli dɪd ... bʌt ... ˈɔːlsoʊ/',
         meaning: 'Tidak hanya melakukan A, tetapi juga melakukan B',
         mnemonic: 'Senjata nomor satu untuk meraih skor tertinggi Grammatical Range pada penulisan esai bahasa Inggris & esai LPDP!',
-        speakText: 'Not only did..., but ... also',
+        speakText: 'Not only did it cut costs, but it also raised quality.',
       },
       {
         symbol: 'Seldom / Rarely have...',
         reading: '/ˈsɛldəm hæv/',
         meaning: 'Sangat jarang sepanjang sejarah terjadi...',
         mnemonic: 'Mengangkat pernyataan biasa (\'Researchers have seldom seen...\') menjadi pembuka paragraf yang berwibawa.',
-        speakText: 'Seldom / Rarely have...',
+        speakText: 'Seldom have researchers seen such progress.',
       },
       {
         symbol: 'Under no circumstances should...',
@@ -1717,28 +1717,28 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/nɑːt ʌnˈtɪl ... dɪd .../',
         meaning: 'Baru setelah [kejadian A berlangsung], barulah [kejadian B terjadi]',
         mnemonic: 'Jebakan maut ujian: JANGAN pembalikan urutan bagian kalimat sesudah \'until\'! Simpan pembalikan urutan \'did\' untuk bagian utama kalimat sesudah keterangan waktunya selesai!',
-        speakText: 'Not until [S + V] did [Main S + V1]',
+        speakText: 'Not until dawn did the storm subside.',
       },
       {
         symbol: 'Only after [NP / S+V] were we able to...',
         reading: '/ˈoʊnli ˈæftər ... wɜːr wi ˈeɪbəl tuː/',
         meaning: 'Hanya sesudah [tahap A selesai], barulah kami mampu...',
         mnemonic: 'Sangat kuat untuk menceritakan terobosan riset atau pemecahan bug pelik di wawancara senior.',
-        speakText: 'Only after [NP / S+V] were we able to...',
+        speakText: 'Only after reviewing the logs were we able to proceed.',
       },
       {
         symbol: 'No sooner had [S + V3] than [S + V2]',
         reading: '/noʊ ˈsuːnər hæd ... ðæn .../',
         meaning: 'Begitu [A baru saja selesai], seketika itu pula [B langsung terjadi]',
         mnemonic: 'Pasangan wajib \'No sooner\' adalah \'THAN\' (bukan \'when\'!). Sedangkan \'Hardly / Scarcely had...\' berpasangan dengan \'WHEN\'!',
-        speakText: 'No sooner had [S + V3] than [S + V2]',
+        speakText: 'No sooner had the patch deployed than traffic recovered.',
       },
       {
         symbol: 'Only by [V-ing] can [S + V1]',
         reading: '/ˈoʊnli baɪ ... kæn .../',
         meaning: 'Hanya dengan cara [melakukan X], barulah [subjek] dapat...',
-        mnemonic: 'Kalimat tesis rekomendasi kebijakan yang sangat meyakinkan di paragraf penutup esai esai beasiswa & bahasa Inggris.',
-        speakText: 'Only by [V-ing] can [S + V1]',
+        mnemonic: 'Kalimat tesis rekomendasi kebijakan yang sangat meyakinkan di paragraf penutup esai beasiswa & bahasa Inggris.',
+        speakText: 'Only by measuring outcomes can we improve policy.',
       },
     ],
     grammarSummary: {
@@ -1797,7 +1797,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     grammarSummary: {
       code: 'GP-EN-C1-001',
-      title: '\'So/Such\' Emphatic Pembalikan urutan, \'Nor\' Continuation & pembalikan urutan keterangan tempat',
+      title: 'Pembalikan Urutan Penekanan (\'So/Such\'), \'Nor\', & Keterangan Tempat',
       formula: 'So + Adj + be + S + that... | Nor + Aux + S + V | Place Phrase + Kata Kerja Tanpa Objek + Subject',
       formulaReading: 'At the heart of the controversy lies an unresolved ethical dilemma.',
       explanation: 'Tiga pola elitis C1–C2: (1) \'So severe was the drought that...\', (2) \'Nor + Aux + S + V\' untuk menyambung bagian kalimat negatif kedua, dan (3) Pembalikan urutan tempat \'At the center of X stands/lies Y\' (tanpa kata bantu \'do\'!) untuk memperkenalkan topik utama secara anggun.',
@@ -1828,21 +1828,21 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/ɪt ɪz ɪmˈpɛrətɪv ðæt/',
         meaning: 'Sangat mutlak / mendesak bahwa [subjek melakukan sesuatu]',
         mnemonic: 'Meski subjeknya tunggal (\'the governor\', \'each hospital\'), kata kerjanya TANPA -s: \'that each hospital maintain\'!',
-        speakText: 'It is imperative that [S + V1]',
+        speakText: 'It is imperative that each hospital maintain records.',
       },
       {
         symbol: 'stipulate that [S + be + V3]',
         reading: '/ˈstɪpjəˌleɪt ðæt/',
         meaning: 'Mensyaratkan secara tegas di dalam pasal kontrak/aturan bahwa...',
         mnemonic: 'Untuk kalimat bentuk pasif anjuran resmi, gunakan \'be\' murni (BUKAN is/are/was): \'stipulates that all bids be sealed\'!',
-        speakText: 'stipulate that [S + be + V3]',
+        speakText: 'Rules stipulate that all vendor bids be sealed.',
       },
       {
         symbol: 'mandate that [S + not + V1]',
         reading: '/ˈmændeɪt ðæt/',
         meaning: 'Mewajibkan lewat regulasi resmi agar [subjek TIDAK melakukan...]',
-        mnemonic: 'Bentuk bentuk negatif anjuran resmi super ringkas: langsung \'not + V1\' TANPA \'does not / do not\' (\'that a judge not hold shares\')!',
-        speakText: 'mandate that [S + not + V1]',
+        mnemonic: 'Bentuk negatif anjuran resmi super ringkas: langsung \'not + V1\' TANPA \'does not / do not\' (\'that a judge not hold shares\')!',
+        speakText: 'Ethics canons mandate that a judge not hold shares.',
       },
       {
         symbol: 'paramount',
@@ -1861,8 +1861,8 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
       examples: [
         {
           jp: 'Federal guidelines mandate that every clinical trial submit its protocol upfront.',
-          reading: '/ˈfɛdərəl ˈɡaɪdˌlaɪnz ˈmændeɪt ðæt ˈɛvri ˈklɪnɪkəl ˈtraɪəl ˈrɛdʒɪstər ɪts ˈproʊtəˌkɔːl/',
-          id: 'Pedoman federal mewajibkan setiap uji klinis mendaftarkan protokolnya di muka.',
+          reading: '/ˈfɛdərəl ˈɡaɪdˌlaɪnz ˈmændeɪt ðæt ˈɛvri ˈklɪnɪkəl ˈtraɪəl səbˈmɪt ɪts ˈproʊtəˌkɔːl ʌpˈfrʌnt/',
+          id: 'Pedoman federal mewajibkan setiap uji klinis menyerahkan protokolnya di muka.',
         },
         {
           jp: 'Ethics rules require that a board member not vote on related-party transactions.',
@@ -1882,28 +1882,28 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/səɡˈdʒɛsts ðæt/',
         meaning: 'Data menunjukkan fakta (indikatif \'is/was\') vs. Komite mengusulkan tindakan (pola V1 murni \'be\')',
         mnemonic: 'Cek maknanya! \'Fossil data suggests that the lake WAS deep\' (bukan usulan agar danau menjadi dalam, melainkan bukti fakta!).',
-        speakText: 'suggests that X is (Bukti) vs. suggest that X be (Usul)',
+        speakText: 'Data suggests the leak occurred; we suggest it be replaced.',
       },
       {
         symbol: 'insisted that he was innocent (Klaim Fakta)',
         reading: '/ɪnˈsɪstɪd ðæt hi wʌz ˈɪnəsənt/',
         meaning: 'Bersikeras menyatakan fakta bahwa ia tidak bersalah (Indikatif)',
         mnemonic: 'Bandingkan dengan \'insisted that he resign\' (menuntut agar ia mundur → pola anjuran V1 murni)!',
-        speakText: 'insisted that he was innocent (Klaim Fakta)',
+        speakText: 'insisted that he was innocent',
       },
       {
         symbol: 'lest [S + V1 / should V1]',
         reading: '/lɛst/',
         meaning: 'Agar jangan sampai / dikhawatirkan akan...',
         mnemonic: 'Kata hubung formal C1–C2 yang memicu pola anjuran V1 murni (\'Diversify suppliers lest a single port strike halt production\').',
-        speakText: 'lest [S + V1 / should V1]',
+        speakText: 'Diversify suppliers lest a single strike halt production.',
       },
       {
         symbol: 'It is high time [S + V2]',
         reading: '/ɪt ɪz haɪ taɪm/',
         meaning: 'Sudah saatnya (bahkan agak terlambat) bagi subjek untuk segera bertindak!',
         mnemonic: 'Berbeda dari \'imperative that + V1\', frasa \'It is (high) time + S\' memakai bentuk lampau pengandaian (V2), mis. \'It is high time we modernized the grid\'!',
-        speakText: 'It is high time [S + V2]',
+        speakText: 'It is high time municipal governments modernized the grid.',
       },
     ],
     grammarSummary: {
@@ -1986,7 +1986,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
   // ===========================================================================
   'en-us-c1-u3-kosakata': {
     headline: 'Cara Berbicara Hati-Hati & Tidak Terlalu Mutlak: Mengapa Ilmuwan Jarang Berkata \'100% Pasti\'',
-    subtitle: 'Dalam jurnal internasional dan esai esai bahasa Inggris tingkat mahir, klaim kasar tanpa kualifikasi (\'Remote work destroys culture\') dianggap naif. Bahasa yang hati-hati justru menunjukkan ketajaman intelektual!',
+    subtitle: 'Dalam jurnal internasional dan esai bahasa Inggris tingkat mahir, klaim kasar tanpa kualifikasi (\'Remote work destroys culture\') dianggap naif. Bahasa yang hati-hati justru menunjukkan ketajaman intelektual!',
     items: [
       {
         symbol: 'arguably',
@@ -2054,7 +2054,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/ˌɪnsoʊˈfɑːr æz/',
         meaning: 'Sejauh mana / hanya dalam batas bahwa...',
         mnemonic: 'Membatasi validitas argumen secara presisi: \'GDP is useful insofar as it tracks output, not well-being\'.',
-        speakText: 'insofar as / inasmuch as',
+        speakText: 'insofar as, inasmuch as',
       },
       {
         symbol: 'cannot be extrapolated to',
@@ -2115,7 +2115,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/teɪk wɪð ə ɡreɪn ʌv sɔːlt/',
         meaning: 'Menyikapi klaim secara kritis dan tidak langsung menelannya mentah-mentah',
         mnemonic: 'Idiom klasik diskusi kampus AS saat meninjau sumber sejarah yang bias atau klaim pemasaran.',
-        speakText: 'take [claim] with a grain of salt',
+        speakText: 'take the claim with a grain of salt',
       },
       {
         symbol: 'premature to conclude',
@@ -2212,7 +2212,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/ɪt wʌz ˈdʊrɪŋ ... ðæt aɪ fɜːrst/',
         meaning: 'Justru pada masa [pengalaman X] itulah saya pertama kali...',
         mnemonic: 'Menyorot konteks lapangan tempat kesadaran riset Anda lahir dengan fokus tajam.',
-        speakText: 'It was during [X] that I first...',
+        speakText: 'It was during fieldwork that I first noticed the gap.',
       },
       {
         symbol: 'It is precisely this intersection that...',
@@ -2226,14 +2226,14 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/nɑːt ʌnˈtɪl aɪ lɛd ... dɪd aɪ əˈpriːʃiˌeɪt/',
         meaning: 'Baru setelah saya memimpin [X], saya benar-benar memahami...',
         mnemonic: 'Memadukan refleksi pertumbuhan kepemimpinan dengan pembalikan urutan C1 dari Unit 1!',
-        speakText: 'Not until I led [X] did I appreciate...',
+        speakText: 'Not until I led the rollout did I appreciate scale.',
       },
       {
         symbol: 'What sets [Program] apart is...',
         reading: '/wʌt sɛts ... əˈpɑːrt ɪz/',
         meaning: 'Hal yang membedakan [Program Kampus] secara unggul dibanding yang lain adalah...',
         mnemonic: 'Kalimat pujian spesifik nan berkelas untuk paragraf \'Why This Program\' di SoP.',
-        speakText: 'What sets [Program] apart is...',
+        speakText: 'What sets this program apart is its field mentorship.',
       },
     ],
     grammarSummary: {
@@ -2270,8 +2270,8 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
       },
       {
         symbol: 'flexible model',
-        reading: '/ˈskeɪləbəl ˈbluːˌprɪnt/',
-        meaning: 'Cetak biru percontohan yang dapat direplikasi ke skala provinsi/nasional',
+        reading: '/ˈflɛksəbəl ˈmɑːdəl/',
+        meaning: 'Model percontohan yang lentur dan dapat direplikasi ke skala provinsi/nasional',
         mnemonic: 'Mulailah dari proyek percontohan realistis di satu daerah, lalu jadikan model fleksibel yang bisa ditiru di tempat lain!',
         speakText: 'flexible model',
       },
@@ -2284,8 +2284,8 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
       },
       {
         symbol: 'align goals across partners',
-        reading: '/əˈlaɪn ɪnˈsɛntɪvz əˈkrɔːs ˈsteɪkˌhoʊldərz/',
-        meaning: 'Menyelaraskan kepentingan/insentif seluruh pemangku kepentingan agar mau bekerja sama',
+        reading: '/əˈlaɪn ɡoʊlz əˈkrɔːs ˈpɑːrtnərz/',
+        meaning: 'Menyelaraskan tujuan seluruh mitra agar mau bekerja sama',
         mnemonic: 'Menunjukkan kematangan kepemimpinan sistemik di atas rata-rata pelamar.',
         speakText: 'align goals across partners',
       },
@@ -2377,14 +2377,14 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/nɑːt soʊ mʌtʃ ... æz .../',
         meaning: 'Bukanlah terutama [A], melainkan lebih tepat disebut [B]',
         mnemonic: 'Koreksi konseptual super tajam di latihan membaca & menulis: \'The crisis was not so much a lack of grain as a failure of rail distribution\'!',
-        speakText: 'not so much [A] as [B]',
+        speakText: 'not so much raw cost as reliability',
       },
       {
         symbol: 'Much as [S + V], ...',
         reading: '/mʌtʃ æz .../',
         meaning: 'Meskipun sangat diakui bahwa [S + V], ...',
         mnemonic: 'Pembuka konsesi C1 yang elegan di awal kalimat, setara dengan \'Although ... very much\'.',
-        speakText: 'Much as [S + V], ...',
+        speakText: 'Much as classical models value stability, markets swing widely.',
       },
       {
         symbol: 'inasmuch as',
