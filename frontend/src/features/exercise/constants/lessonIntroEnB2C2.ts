@@ -3428,7 +3428,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/ˈɪnsəˌleɪt ... frʌm/',
         meaning: 'Melindungi / menyekat [sistem/ekonomi] agar kebal dari guncangan luar',
         mnemonic: 'Metafora termal/listrik yang menjadi kosakata inti bank sentral dan arsitektur sistem.',
-        speakText: 'insulate [X] from [shocks]',
+        speakText: 'insulate markets from shocks',
       },
       {
         symbol: 'spillover effect',
@@ -3507,7 +3507,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
       title: 'Authoritative Mandates & Scheduled Protocol (\'be + to V1 / to be V3\')',
       formula: 'Mandate/Schedule: [Subject] + am/is/are + (not) + to V1 • Passive Prohibition: [Subject] + is/are not + to be V3',
       formulaReading: 'All visitors are to wear dosimeters. • Embargoed data is not to be shared prior to 9 a.m. EST.',
-      explanation: 'Konstruksi \'be + to-bentuk \'to + V1\'\' mengemban dua fungsi formal utama di masa kini: (1) menyatakan jadwal kenegaraan/korporat yang telah dikunci (\'The summit is to convene in Geneva\'), dan (2) menyampaikan perintah atau larangan aturan yang tidak membuka ruang tawar-menawar (\'No raw patient identifiers are to leave this enclave\').',
+      explanation: 'Konstruksi \'be + to + V1\' mengemban dua fungsi formal utama di masa kini: (1) menyatakan jadwal kenegaraan/korporat yang telah dikunci (\'The summit is to convene in Geneva\'), dan (2) menyampaikan perintah atau larangan aturan yang tidak membuka ruang tawar-menawar (\'No raw patient identifiers are to leave this enclave\').',
       examples: [
         {
           jp: 'Under the consent decree, all third-party brokers are to purge biometric records within thirty days.',
@@ -3532,7 +3532,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/ɪf ... ɪz tuː/',
         meaning: 'Jika [Subjek] memang ingin berhasil mencapai [Tujuan besar], maka...',
         mnemonic: 'Setara \'In order for S to achieve Goal\': menuntut kata bantu kuat (\'must / need to\') di bagian utama kalimat!',
-        speakText: 'If [S] is to [achieve Goal],',
+        speakText: 'If a nation is to compete,',
       },
       {
         symbol: 'was soon to become',
@@ -3553,7 +3553,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/wʌz tə həv/',
         meaning: 'Tadinya dijadwalkan akan [melakukan sesuatu], TETAPI batal terlaksana!',
         mnemonic: 'Perhatikan bentuk \'to have + V3\' \'was to HAVE opened\': menandakan rencana resmi masa lalu yang GAGAL terjadi!',
-        speakText: 'was to have [V3]',
+        speakText: 'was to have convened',
       },
     ],
     grammarSummary: {
@@ -3586,7 +3586,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/ˈʌʃər ɪn/',
         meaning: 'Mengantarkan masuk / membuka gerbang bagi dimulainya suatu babak baru',
         mnemonic: 'Kata kerja sejarah dan inovasi yang jauh lebih hidup daripada \'start a new era\'.',
-        speakText: 'usher in [a new era]',
+        speakText: 'usher in a new era',
       },
       {
         symbol: 'come to fruition',
@@ -3615,7 +3615,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
       title: 'Inverting \'Were + S + to V1\' with Purpose \'If + S + be + to V1\'',
       formula: 'Vision Framing: If we are to usher in [Goal], we must embark upon [Action] today.',
       formulaReading: 'That obscure 1947 lab demo was to usher in the solid-state revolution.',
-      explanation: 'Mengombinasikan kosakata titik balik (\'watershed moment\', \'usher in\', \'come to fruition\') dengan struktur \'be + to-bentuk \'to + V1\'\' memberikan bobot retoris tingkat pidato kunci (*keynote address*) dan esai beasiswa paling kompetitif.',
+      explanation: 'Mengombinasikan kosakata titik balik (\'watershed moment\', \'usher in\', \'come to fruition\') dengan struktur \'be + to + V1\' memberikan bobot retoris tingkat pidato kunci (*keynote address*) dan esai beasiswa paling kompetitif.',
       examples: [
         {
           jp: 'Bell Labs\' 1947 point-contact transistor was to usher in the information age.',
@@ -3697,21 +3697,21 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/ði ˈɔːdɪt kəmˈpliːtɪd/',
         meaning: 'Begitu / karena audit telah rampung, [induk kalimat bergerak maju]',
         mnemonic: '\'The audit\' dielesaikan (pasif -> V3 \'completed\'), lalu disusul koma + subjek induk kalimat.',
-        speakText: 'The audit completed, [S + V]',
+        speakText: 'The audit completed, work resumed.',
       },
       {
         symbol: 'Its battery depleted, [the probe...]',
         reading: '/ɪts ˈbætəri dɪˈpliːtɪd/',
         meaning: 'Karena baterainya telah terkuras habis, [wahana antariksa itu...]',
         mnemonic: 'Sangat padat untuk artikel sains: menggantikan \'Because its battery had been depleted,\'.',
-        speakText: 'Its battery depleted, [the probe...]',
+        speakText: 'Its battery depleted, the probe fell silent.',
       },
       {
         symbol: 'With [NP] + V-ing / V3,',
         reading: '/wɪð .../',
         meaning: 'Mengingat / seiring dengan [Subjek] yang sedang V-ing / telah di-V3,',
         mnemonic: 'Menambahkan \'With\' di depan kalimat latar ringkas membuatnya terdengar luwes baik di tulisan maupun bicara!',
-        speakText: 'With [NP] + V-ing / V3,',
+        speakText: 'With reserves dwindling, utilities adapted.',
       },
       {
         symbol: 'Her tenure having expired,',
@@ -3740,7 +3740,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         },
       ],
     },
-    contrastiveTip: 'Waspadai soal jebakan struktur ujian bahasa Inggris tingkat lanjut: *\'The treaty was ratified, delegates celebrated\'* adalah SALAH (*comma splice*: dua kalimat utuh cuma dipisah koma)! Buang \'was\' -> \'The treaty ratified, delegates celebrated\' (BENAR, kalimat latar ringkas)!',
+    contrastiveTip: 'Waspadai soal jebakan struktur tata bahasa tingkat lanjut: *\'The treaty was ratified, delegates celebrated\'* adalah SALAH (*comma splice*: dua kalimat utuh cuma dipisah koma)! Buang \'was\' -> \'The treaty ratified, delegates celebrated\' (BENAR, kalimat latar ringkas)!',
   },
   'en-us-c2-u3-diskusi-toefl': {
     headline: 'Kosakata Perubahan Lanskap, Ekologi & Ekonomi Makro C2',
@@ -3821,8 +3821,8 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         symbol: 'for all its [merits / hype],',
         reading: '/fɔːr ɔːl ɪts/',
         meaning: 'Terlepas dari segala [keunggulan / kehebohannya], (jangan terkecoh menerjemahkan \'untuk semua\'!)',
-        mnemonic: 'JEBAKAN ujian bahasa Inggris READING KLASIK: \'For all his wealth, he lived simply\' artinya \'MESKIPUN sangat kaya\', BUKAN \'karena kekayaannya\'!',
-        speakText: 'for all its [merits / hype],',
+        mnemonic: 'JEBAKAN BACAAN AKADEMIK KLASIK: \'For all his wealth, he lived simply\' artinya \'MESKIPUN sangat kaya\', BUKAN \'karena kekayaannya\'!',
+        speakText: 'for all its merits,',
       },
       {
         symbol: 'laudable',
@@ -3883,7 +3883,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/haʊˈɛvər .../',
         meaning: 'Se-[sifat/cara] apa pun Subjek melakukan sesuatu, (setara \'No matter how Adj/Adv\')',
         mnemonic: 'Jangan tertukar \'However, [comma]\' (= namun) dengan \'However sophisticated the cipher is,\' (= secanggih apa pun sandinya)!',
-        speakText: 'However [Adj/Adv] + S + V,',
+        speakText: 'However complex the problem is,',
       },
     ],
     grammarSummary: {
@@ -3923,14 +3923,14 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/noʊ ˌpænəˈsiːə/',
         meaning: 'Bukan obat mujarab penyembuh segala masalah (menolak solusi tunggal yang disederhanakan)',
         mnemonic: 'Kosakata emas penulisan esai bahasa Inggris untuk menyanggah klaim bahwa satu teknologi bisa menyelesaikan segalanya!',
-        speakText: 'no panacea (for)',
+        speakText: 'no panacea for',
       },
       {
         symbol: 'temper enthusiasm (with realism)',
         reading: '/ˈtɛmpər ɪnˈθuːziˌæzəm/',
         meaning: 'Menyeimbangkan / meredam antusiasme berlebih dengan kacamata realisme',
         mnemonic: 'Dari metalurgi (\'tempering steel\' agar tidak getas): menyeimbangkan optimisme dengan kehati-hatian.',
-        speakText: 'temper enthusiasm (with realism)',
+        speakText: 'temper enthusiasm with realism',
       },
       {
         symbol: 'a far cry from',
@@ -3994,7 +3994,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/teɪk ... æt feɪs ˈvæljuː/',
         meaning: 'Menelan mentah-mentah suatu klaim sesuai tampilan luarnya tanpa menguji kebenarannya',
         mnemonic: 'Peneliti C2 TIDAK menerima angka pemasaran vendor \'at face value\'!',
-        speakText: 'take [a claim] at face value',
+        speakText: 'take a claim at face value',
       },
     ],
     grammarSummary: {
@@ -4002,7 +4002,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
       title: 'Lexical Evidentiality & Authorial Skepticism (\'purport to\' / \'ostensibly\')',
       formula: '[Subject] + purports to + V1 (skeptical claim) • Ostensibly + [Surface Claim], [Actual Reality]',
       formulaReading: 'The supplement purports to reverse cellular aging, yet double-blind trials show no effect.',
-      explanation: 'Soal *Rhetorical Purpose & Attitude* tersulit di ujian bahasa Inggris internasional menguji apakah Anda peka terhadap penanda jarak bukti (*evidential markers*). Kata \'demonstrate / establish\' menandakan penulis SETUJU bukti kuat; kata \'suggest / indicate\' bersifat netral; sedangkan \'purport to / ostensibly / putative / so-called\' menandakan penulis SKEPTIS terhadap klaim tersebut!',
+      explanation: 'Soal *Rhetorical Purpose & Attitude* tersulit di ujian akademik internasional menguji apakah Anda peka terhadap penanda jarak bukti (*evidential markers*). Kata \'demonstrate / establish\' menandakan penulis SETUJU bukti kuat; kata \'suggest / indicate\' bersifat netral; sedangkan \'purport to / ostensibly / putative / so-called\' menandakan penulis SKEPTIS terhadap klaim tersebut!',
       examples: [
         {
           jp: 'The browser extension purports to anonymize traffic while quietly harvesting browsing histories.',
@@ -4027,28 +4027,28 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/ɪz əˈlɛdʒd tə həv/',
         meaning: 'Diduga (saat ini oleh jaksa/pihak lain) TELAH melakukan [aksi di masa lalu]',
         mnemonic: 'Perhatikan lafal \'alleged\' hanya DUA suku kata: /əˈlɛdʒd/ (uh-LEJD, BUKAN *uh-lej-id*)!',
-        speakText: 'is alleged to have [V3]',
+        speakText: 'is alleged to have traded',
       },
       {
         symbol: 'is thought to have been [V3]',
         reading: '/ɪz θɔːt tə həv bɪn/',
         meaning: 'Diperkirakan para ahli TELAH di-[pasif] pada masa lampau',
         mnemonic: 'Bentuk \'to have been + V3\' (pasif lampau): \'The fresco is thought to have been painted in 1460\'!',
-        speakText: 'is thought to have been [V3]',
+        speakText: 'is thought to have been built',
       },
       {
         symbol: 'is rumored to be [V-ing]',
         reading: '/ɪz ˈruːmərd tə bi/',
         meaning: 'Dikabarkan SEDANG melakukan [proses yang berlangsung detik/minggu ini]',
         mnemonic: 'Bentuk \'to be + V-ing\' (sedang berlangsung) mengunci makna kejadian yang sedang berjalan saat berita diturunkan.',
-        speakText: 'is rumored to be [V-ing]',
+        speakText: 'is rumored to be negotiating',
       },
       {
         symbol: 'appears to have [V3]',
         reading: '/əˈpɪrz tə həv/',
         meaning: 'Tampaknya (berdasarkan bukti fisik sekarang) telah mengalami/melakukan [kejadian lampau]',
         mnemonic: 'Sangat objektif untuk laporan evaluasi masalah teknis dan analisis forensik ilmiah!',
-        speakText: 'appears to have [V3]',
+        speakText: 'appears to have failed',
       },
     ],
     grammarSummary: {
@@ -4056,7 +4056,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
       title: 'Evidential Passive Matrix (Simple, Progressive, Perfect & Passive-Perfect Infinitives)',
       formula: '[S] + is said/thought/alleged + { to V1 (umum) | to be V-ing (sedang) | to have V3 (lampau aktif) | to have been V3 (lampau pasif) }',
       formulaReading: 'The manuscript is believed to have been forged in the 1890s.',
-      explanation: 'Kuasai empat pola waktu dengan \'to\' sesudah \'is believed / alleged / reported / estimated\': (1) Keadaan kini/rutin -> \'to hold reserves\'; (2) Sedang berlangsung sekarang -> \'to be negotiating a merger\'; (3) Aksi lampau oleh subjek -> \'to have siphoned funds\'; (4) Aksi lampau yang dialami subjek secara pasif -> \'to have been forged\'!',
+      explanation: 'Kuasai empat pola waktu infinitif (*to + verb*) sesudah \'is believed / alleged / reported / estimated\': (1) Keadaan kini/rutin -> \'to hold reserves\'; (2) Sedang berlangsung sekarang -> \'to be negotiating a merger\'; (3) Aksi lampau oleh subjek -> \'to have siphoned funds\'; (4) Aksi lampau yang dialami subjek secara pasif -> \'to have been forged\'!',
       examples: [
         {
           jp: 'The threat group is alleged to have exfiltrated source code via a compromised VPN appliance.',
@@ -4081,7 +4081,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/ə ˈpɔːsəti ʌv/',
         meaning: 'Kelangkaan / sangat minimnya jumlah bukti atau data yang memadai',
         mnemonic: 'Kata benda C2 super-elegan pengganti \'a lack / shortage of\': \'a paucity of longitudinal trials\'.',
-        speakText: 'a paucity of [evidence / data]',
+        speakText: 'a paucity of evidence',
       },
       {
         symbol: 'uncorroborated',
