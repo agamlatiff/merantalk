@@ -73,6 +73,7 @@ import { useAudioStore } from '@/shared/store/audioStore'
 import { TierUpgradeBanner } from '@/shared/components/ui/TierUpgradeBanner'
 import {
   getDefaultBeginnerLevel,
+  getLanguageCatalogMeta,
   getLanguageLevelsForFilter,
   supportsKanaBoard,
 } from '@/shared/constants/languageCatalog'
@@ -162,6 +163,10 @@ export const FlashcardPage = () => {
   const updateUser = useAuthStore((state) => state.updateUser)
   const userIdKey = userData.user?.id ?? 'anonymous'
   const activeLanguageCode = useActiveLanguageCode()
+  const activeLanguageMeta = useMemo(
+    () => getLanguageCatalogMeta(activeLanguageCode),
+    [activeLanguageCode]
+  )
   const isJapaneseTrack = supportsKanaBoard(activeLanguageCode)
   const levelCodes = useMemo(
     () => getLanguageLevelsForFilter(activeLanguageCode),
@@ -1167,12 +1172,18 @@ export const FlashcardPage = () => {
   // ── HYBRID FLASHCARD LOBBY ──
   const totalDue = dueQueue?.total_due ?? 0
   const totalLearned = dueQueue?.total_learned ?? 0
-  const examBadgePrefix = isJapaneseTrack ? 'JLPT' : 'CEFR'
+  const examBadgePrefix = isJapaneseTrack
+    ? 'JLPT'
+    : activeLanguageCode.startsWith('zh')
+      ? 'HSK'
+      : 'CEFR'
   const heroRangeText = isJapaneseTrack
     ? 'JLPT N5 hingga N1'
     : isGermanTrack
       ? `CEFR ${levelCodes[0] ?? 'A1'} hingga ${levelCodes[levelCodes.length - 1] ?? 'C2'} (Goethe-Zertifikat)`
-      : `CEFR ${levelCodes[0] ?? 'A1'} hingga ${levelCodes[levelCodes.length - 1] ?? 'C2'} (TOEFL iBT)`
+      : activeLanguageCode.startsWith('zh')
+        ? `${levelCodes[0] ?? 'HSK1'} hingga ${levelCodes[levelCodes.length - 1] ?? 'HSK6'}`
+        : `CEFR ${levelCodes[0] ?? 'A1'} hingga ${levelCodes[levelCodes.length - 1] ?? 'C2'} (${activeLanguageMeta.examShort})`
 
   return (
     <div className="min-h-screen bg-[#FAFAF9] text-slate-900 font-sans flex selection:bg-blue-600/20">
@@ -1191,24 +1202,31 @@ export const FlashcardPage = () => {
         <section className="relative rounded-3xl border-2 border-slate-200/90 bg-gradient-to-br from-sky-50/75 via-white to-blue-50/45 shadow-[0_4px_0_0_#E2E8F0] overflow-hidden">
           <div className="h-1.5 w-full bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-500" />
 
-          {/* Subtle Japanese Seigaiha Background Pattern */}
-          <svg
-            className="absolute inset-0 w-full h-full text-sky-700 opacity-[0.055] pointer-events-none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            <defs>
-              <pattern id={heroPatternId} width="48" height="24" patternUnits="userSpaceOnUse">
-                <path
-                  d="M0 24A12 12 0 0 1 24 24M24 24A12 12 0 0 1 48 24M12 12A12 12 0 0 1 36 12"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.2"
-                />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill={`url(#${heroPatternId})`} />
-          </svg>
+          {/* Conditional Hero Background Motif: Seigaiha waves for Japanese, clean geometric grid for Latin tracks */}
+          {isJapaneseTrack ? (
+            <svg
+              className="absolute inset-0 w-full h-full text-sky-700 opacity-[0.055] pointer-events-none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <defs>
+                <pattern id={heroPatternId} width="48" height="24" patternUnits="userSpaceOnUse">
+                  <path
+                    d="M0 24A12 12 0 0 1 24 24M24 24A12 12 0 0 1 48 24M12 12A12 12 0 0 1 36 12"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.2"
+                  />
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill={`url(#${heroPatternId})`} />
+            </svg>
+          ) : (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 opacity-45 pointer-events-none bg-[radial-gradient(#BAE6FD_1.2px,transparent_1.2px)] [background-size:20px_20px]"
+            />
+          )}
 
           <div className="relative z-10 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
             {/* Left Info */}
@@ -1298,13 +1316,6 @@ export const FlashcardPage = () => {
               MULAI ULASAN ({Math.min(totalDue, dueQueue?.cards.length ?? totalDue)} KARTU)
             </Button3D>
           </section>
-        ) : totalDue === 0 && totalLearned > 0 ? (
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 px-4 py-2.5 flex items-center gap-2.5 text-xs font-semibold text-emerald-800">
-            <CheckCircle weight="fill" className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span>
-              Semua <strong>{totalLearned}</strong> kartu terjaga — belum ada kartu yang perlu diulas saat ini.
-            </span>
-          </div>
         ) : null}
 
         {sessionError && (
@@ -1313,46 +1324,69 @@ export const FlashcardPage = () => {
           </div>
         )}
 
-        {/* Lobby View Switcher: Decks vs. Review History & Schedule */}
-        <div className="flex items-center gap-2 border-b border-slate-200/80 pb-3">
-          <button
-            type="button"
-            onClick={() => setLobbyTab('decks')}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-2xl text-xs sm:text-sm font-brand font-black transition-all cursor-pointer ${
-              lobbyTab === 'decks'
-                ? 'bg-blue-600 text-white shadow-[0_3px_0_0_#1D4ED8]'
-                : 'bg-white text-slate-600 border-2 border-slate-200 hover:border-blue-300 hover:text-blue-600'
-            }`}
+        {/* Unified Lobby View Switcher + Compact Safe Status Chip */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div
+            role="tablist"
+            aria-label="Tampilan Flashcard"
+            className="inline-flex items-center gap-1 p-1 rounded-2xl bg-slate-100/90 border border-slate-200/80 shadow-inner w-fit"
           >
-            <Cards weight="fill" className="w-4 h-4" />
-            <span>Dek &amp; Ulasan</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setLobbyTab('history')}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-2xl text-xs sm:text-sm font-brand font-black transition-all cursor-pointer ${
-              lobbyTab === 'history'
-                ? 'bg-blue-600 text-white shadow-[0_3px_0_0_#1D4ED8]'
-                : 'bg-white text-slate-600 border-2 border-slate-200 hover:border-blue-300 hover:text-blue-600'
-            }`}
-          >
-            <ClockClockwise weight="fill" className="w-4 h-4" />
-            <span>Riwayat &amp; Jadwal</span>
-            {totalDue > 0 && (
-              <span
-                className={`px-1.5 py-0.5 rounded-full text-[10px] font-black ${
-                  lobbyTab === 'history' ? 'bg-white/20 text-white' : 'bg-amber-100 text-amber-800'
-                }`}
-              >
-                {totalDue}
+            <button
+              type="button"
+              role="tab"
+              aria-selected={lobbyTab === 'decks'}
+              onClick={() => setLobbyTab('decks')}
+              className={`inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-brand font-black transition-all cursor-pointer ${
+                lobbyTab === 'decks'
+                  ? 'bg-[#2563EB] text-white shadow-[0_2px_0_0_#1D4ED8]'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'
+              }`}
+            >
+              <Cards weight="fill" className="w-4 h-4 shrink-0" />
+              <span>Dek &amp; Ulasan</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={lobbyTab === 'history'}
+              onClick={() => setLobbyTab('history')}
+              className={`inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-brand font-black transition-all cursor-pointer ${
+                lobbyTab === 'history'
+                  ? 'bg-[#2563EB] text-white shadow-[0_2px_0_0_#1D4ED8]'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'
+              }`}
+            >
+              <ClockClockwise weight="fill" className="w-4 h-4 shrink-0" />
+              <span>Riwayat &amp; Jadwal</span>
+              {totalDue > 0 && (
+                <span
+                  className={`px-1.5 py-0.5 rounded-full text-[10px] font-black leading-none ${
+                    lobbyTab === 'history'
+                      ? 'bg-white/20 text-white'
+                      : 'bg-amber-100 text-amber-800 border border-amber-200'
+                  }`}
+                >
+                  {totalDue}
+                </span>
+              )}
+            </button>
+          </div>
+
+          {userData.isAuthenticated && !dueLoading && totalDue === 0 && totalLearned > 0 && (
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-200/90 bg-emerald-50/75 text-xs font-semibold text-emerald-800 w-fit">
+              <CheckCircle weight="fill" className="w-4 h-4 text-emerald-600 shrink-0" />
+              <span>
+                Semua <strong>{totalLearned}</strong> kartu aman
               </span>
-            )}
-          </button>
+            </div>
+          )}
         </div>
 
         {lobbyTab === 'history' ? (
           <FlashcardHistoryPanel
+            key={activeLanguageCode}
             isAuthenticated={userData.isAuthenticated}
+            languageName={activeLanguageMeta.shortName}
             isLoading={historyLoading}
             isError={historyError}
             history={reviewHistory}
@@ -1360,6 +1394,7 @@ export const FlashcardPage = () => {
             onStartDueReview={
               totalDue > 0 && (dueQueue?.cards.length ?? 0) > 0 ? startDueReviewSession : undefined
             }
+            onOpenDecks={() => setLobbyTab('decks')}
             onOpenDeckById={(deckId) => {
               setLobbyTab('decks')
               handledDeckParamRef.current = null
