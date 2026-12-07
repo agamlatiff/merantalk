@@ -29,6 +29,7 @@ export const FlashcardFlipCard: FC<FlashcardFlipCardProps> = ({
   const [shownIpaCardId, setShownIpaCardId] = useState<string | null>(null)
   const [audioWarningByCard, setAudioWarningByCard] = useState<{ id: string; msg: string } | null>(null)
   const isCharacterCard = card.part_of_speech.toLowerCase().includes('huruf')
+  const isExplanatoryMeaning = card.back_meaning.trim().length > 32
   const readingIsIpa = isIpaText(card.reading)
   const isIpaVisible = shownIpaCardId === card.id
   const activeAudioWarning = audioWarningByCard?.id === card.id ? audioWarningByCard.msg : null
@@ -68,7 +69,7 @@ export const FlashcardFlipCard: FC<FlashcardFlipCardProps> = ({
         style={{ perspective: '1200px' }}
       >
         <motion.div
-          className="relative w-full min-h-[340px] sm:min-h-[370px]"
+          className="relative w-full min-h-[360px] sm:min-h-[390px]"
           initial={false}
           animate={{ rotateY: isFlipped ? 180 : 0 }}
           transition={{ type: 'spring', stiffness: 260, damping: 24, mass: 0.9 }}
@@ -207,8 +208,14 @@ export const FlashcardFlipCard: FC<FlashcardFlipCardProps> = ({
               </div>
             </div>
 
-            <div className="relative z-10 flex flex-col items-center text-center space-y-2.5 my-auto py-4 pointer-events-none">
-              <p className={`${isCharacterCard ? 'text-2xl font-black text-slate-700' : 'text-sm font-bold text-slate-500'}`}>
+            <div className="relative z-10 flex flex-col items-center text-center space-y-2.5 my-auto py-3 pointer-events-none">
+              <p
+                className={
+                  isCharacterCard
+                    ? 'text-3xl sm:text-4xl font-brand font-black text-slate-900 leading-none'
+                    : 'text-sm font-bold text-slate-500'
+                }
+              >
                 {card.front_text}
               </p>
               {card.reading &&
@@ -232,13 +239,21 @@ export const FlashcardFlipCard: FC<FlashcardFlipCardProps> = ({
                     </button>
                   </div>
                 ) : (
-                  <p className="text-sm sm:text-base font-mono font-bold text-blue-600 px-3 py-1 rounded-xl bg-blue-50/80 border border-blue-100">
+                  <p className="text-xs sm:text-sm font-mono font-bold text-blue-700 px-3.5 py-1.5 rounded-xl bg-blue-50/85 border border-blue-200/75 max-w-sm leading-snug">
                     {card.reading}
                   </p>
                 ))}
-              <h3 className="text-2xl sm:text-3xl font-brand font-black text-slate-900 leading-snug">
-                {card.back_meaning}
-              </h3>
+              {isExplanatoryMeaning ? (
+                <div className="w-full max-w-sm rounded-2xl border border-slate-200/80 bg-slate-50/85 px-4 py-3">
+                  <p className="text-sm sm:text-[15px] font-semibold text-slate-700 leading-relaxed">
+                    {card.back_meaning}
+                  </p>
+                </div>
+              ) : (
+                <h3 className="text-2xl sm:text-3xl font-brand font-black text-slate-900 leading-snug">
+                  {card.back_meaning}
+                </h3>
+              )}
             </div>
 
             <div className="relative z-10 flex items-center justify-center gap-1.5 text-xs font-brand font-bold text-slate-500 pointer-events-none">

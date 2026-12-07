@@ -13,6 +13,7 @@ import {
 } from '@phosphor-icons/react'
 import { Button3D } from '@/shared/components/ui/Button3D'
 import { Skeleton } from '@/shared/components/ui/Skeleton'
+import { formatReviewIntervalDays } from '@/features/flashcard/utils/reviewScheduler'
 import type {
   FlashcardReviewHistoryResponse,
   FlashcardScheduledCardItem,
@@ -104,11 +105,9 @@ function formatNextReviewLabel(iso?: string | null): { text: string; isDue: bool
   if (diffHr < 24) {
     return { text: `${diffHr} jam lagi`, isDue: false }
   }
-  const diffDay = Math.round(diffHr / 24)
+  const diffDay = Math.max(1, Math.round(diffMs / 86_400_000))
   if (diffDay === 1) return { text: 'Besok', isDue: false }
-  if (diffDay < 30) return { text: `${diffDay} hari lagi`, isDue: false }
-  const months = Math.max(1, Math.round(diffDay / 30))
-  return { text: `${months} bln lagi`, isDue: false }
+  return { text: `${formatReviewIntervalDays(diffDay)} lagi`, isDue: false }
 }
 
 /**
@@ -672,7 +671,7 @@ export const FlashcardHistoryPanel = ({
                             {card.jlpt_level}
                           </span>
                           <span className="text-[11px] font-medium text-slate-400">
-                            {card.repetitions}× ulas • muncul tiap {card.interval_days} hari
+                            {card.repetitions}× ulas • muncul tiap {formatReviewIntervalDays(card.interval_days)}
                           </span>
                         </div>
                         <p className="text-xs text-slate-600 font-medium">

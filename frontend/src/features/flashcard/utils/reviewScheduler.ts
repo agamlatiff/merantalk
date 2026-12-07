@@ -7,18 +7,20 @@ export interface ReviewIntervalPreviews {
   easy: string
 }
 
-/** Formats day intervals into concise Indonesian review interval labels. */
+/** Formats day intervals into precise compound Indonesian duration labels (e.g. `1 bln 20 hari`). */
 export function formatReviewIntervalDays(days: number): string {
-  if (days >= 365) {
-    const years = days / 365
-    const rounded = Number.isInteger(years) ? String(years) : years.toFixed(1).replace(/\.0$/, '')
-    return `${rounded} thn`
+  const totalDays = Math.max(1, Math.round(days))
+  if (totalDays >= 365) {
+    const years = Math.floor(totalDays / 365)
+    const remainingMonths = Math.floor((totalDays % 365) / 30)
+    return remainingMonths > 0 ? `${years} thn ${remainingMonths} bln` : `${years} thn`
   }
-  if (days >= 30) {
-    const months = Math.max(1, Math.round(days / 30))
-    return `${months} bln`
+  if (totalDays >= 30) {
+    const months = Math.floor(totalDays / 30)
+    const remainingDays = totalDays % 30
+    return remainingDays > 0 ? `${months} bln ${remainingDays} hari` : `${months} bln`
   }
-  return `${Math.max(1, days)} hr`
+  return `${totalDays} hari`
 }
 
 const MAX_SM2_INTERVAL_DAYS = 3650

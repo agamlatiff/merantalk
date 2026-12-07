@@ -34,6 +34,11 @@ import {
   validateKanaTrace,
 } from '../src/features/curriculum/utils/kanaTraceValidator.ts'
 
+import {
+  formatReviewIntervalDays,
+  previewReviewIntervals,
+} from '../src/features/flashcard/utils/reviewScheduler.ts'
+
 describe('authRedirect utilities (AUTH-09)', () => {
   it('allows safe same-origin relative paths', () => {
     assert.equal(resolveSafeRedirectPath('/curriculum'), '/curriculum')
@@ -354,5 +359,38 @@ describe('kanaTraceValidator stroke order, direction & mask checks', () => {
     const mismatched = evaluateInkAgainstGlyphMask(disjointUser, glyphRgba, size)
     assert.equal(mismatched.precision, 0)
     assert.equal(mismatched.coverage, 0)
+  })
+})
+
+describe('reviewScheduler precise Indonesian interval formatting', () => {
+  it('formats days, compound month+day, and year+month without hr/hours ambiguity', () => {
+    assert.equal(formatReviewIntervalDays(1), '1 hari')
+    assert.equal(formatReviewIntervalDays(24), '24 hari')
+    assert.equal(formatReviewIntervalDays(30), '1 bln')
+    assert.equal(formatReviewIntervalDays(50), '1 bln 20 hari')
+    assert.equal(formatReviewIntervalDays(65), '2 bln 5 hari')
+    assert.equal(formatReviewIntervalDays(365), '1 thn')
+    assert.equal(formatReviewIntervalDays(400), '1 thn 1 bln')
+  })
+
+  it('keeps Ingat and Mudah visually distinct for experienced cards', () => {
+    const experiencedCard = {
+      id: 'c-1',
+      deck_id: 'd-1',
+      front_text: 'さ',
+      reading: 'sa',
+      back_meaning: 'Dibaca sa',
+      part_of_speech: 'Huruf Hiragana',
+      sort_order: 1,
+      ease_factor: 2.5,
+      interval_days: 20,
+      repetitions: 3,
+    }
+    const previews = previewReviewIntervals(experiencedCard)
+    assert.equal(previews.again, '1 mnt')
+    assert.equal(previews.hard, '24 hari')
+    assert.equal(previews.good, '1 bln 20 hari')
+    assert.equal(previews.easy, '2 bln 5 hari')
+    assert.notEqual(previews.good, previews.easy)
   })
 })
