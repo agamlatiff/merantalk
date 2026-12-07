@@ -3190,7 +3190,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
       {
         symbol: "えいが",
         reading: "eiga",
-        meaning: "Film / Bioskop",
+        meaning: "Film",
         mnemonic: "Contoh: こんばん えいがを みます (Malam ini menonton film).",
         speakText: "えいが",
       },
