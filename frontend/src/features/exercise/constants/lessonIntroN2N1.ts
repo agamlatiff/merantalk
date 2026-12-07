@@ -2942,7 +2942,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
       'Jangan sampai terbalik! いかんによらず / いかんにかかわらず = TANPA memandang kondisi; sedangkan いかんで / いかんによっては = TERGANTUNG pada kondisi!',
   },
   'n1-u9-dengar-baca': {
-    headline: 'Klausul Hukum, Kebijakan Tiket & Kepatuhan Publik',
+    headline: 'Klausul Hukum, Tiket & Kepatuhan Publik',
     subtitle:
       'Kenali bahasa formal syarat transaksi dan penolakan halus berbasis kebijakan yang sering terdengar di pengumuman resmi.',
     items: [

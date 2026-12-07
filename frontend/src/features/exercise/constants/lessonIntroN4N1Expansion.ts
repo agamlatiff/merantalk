@@ -2299,7 +2299,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 1: GP-JA-N1-001 (～に至って / ～に至っては / ～に至るまで)
   'n1-u1-baca-konteks': {
-    headline: 'Baca Konteks: Tajuk Analisis Krisis & Laporan Investigasi',
+    headline: 'Baca Konteks: Krisis & Laporan Investigasi',
     subtitle:
       'Telaah nuansa tinggi ～に至って (mencapai titik genting), ～に至っては (contoh paling ekstrem), dan ～に至るまで (mencakup hingga detail terkecil) dalam editorial N1.',
     items: [
@@ -2336,7 +2336,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Bedakan ～に至って (baru pada tahap genting itu terjadi perubahan) dengan ～に至っては (menyoroti satu contoh paling ekstrem/parah di antara banyak kasus).',
   },
   'n1-u1-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Merangkum Kronologi & Analisis Mendalam N1',
+    headline: 'Praktik Terpadu: Kronologi & Analisis N1',
     subtitle:
       'Latih menggunakan ～に至った経緯, ～に至るまで, dan ～に至っては dalam presentasi eksekutif dan penulisan esai formal N1.',
     items: [
@@ -2375,7 +2375,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 2: GP-JA-N1-002 (～を余儀なくされる / ～を余儀なくさせる)
   'n1-u2-baca-konteks': {
-    headline: 'Baca Konteks: Berita Bencana, Restrukturisasi & Kebijakan Darurat',
+    headline: 'Baca Konteks: Bencana & Kebijakan Darurat',
     subtitle:
       'Pahami struktur formal ～を余儀なくされる dalam laporan pers dan dokumen ekonomi saat pihak terkait terpaksa menempuh langkah di luar keinginan.',
     items: [
@@ -2412,7 +2412,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Ingat perbedaan struktur kelas kata: ～ざるを得ない memakai Kata Kerja (変更せざるを得ない), sedangkan ～を余儀なくされる wajib memakai Kata Benda (変更を余儀なくされる).',
   },
   'n1-u2-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Menyusun Laporan Dampak & Respons Krisis',
+    headline: 'Praktik Terpadu: Dampak & Respons Krisis',
     subtitle:
       'Latih membedakan bentuk pasif ～を余儀なくされる dan kausatif ～を余儀なくさせる untuk menyusun ringkasan berita dan memo krisis N1.',
     items: [
@@ -2451,7 +2451,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 3: GP-JA-N1-003 (～とはいえ / ～とはいうものの)
   'n1-u3-baca-konteks': {
-    headline: 'Baca Konteks: Editorial Berimbang & Evaluasi Kritis',
+    headline: 'Baca Konteks: Editorial & Evaluasi Kritis',
     subtitle:
       'Amati cara penulis Jepang mengakui sebuah fakta lalu melontarkan catatan kritis menggunakan ～とはいえ dan ～とはいうものの dalam kolom opini N1.',
     items: [
@@ -2488,7 +2488,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Bedakan ～とはいえ (mengakui kebenaran fakta A secara objektif, tetapi menekankan batasannya di B) dengan ～にもかかわらず (kontras mengejutkan/di luar dugaan).',
   },
   'n1-u3-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Merumuskan Argumen Bernuansa & Konsesi',
+    headline: 'Praktik Terpadu: Argumen Bernuansa N1',
     subtitle:
       'Latih menyusun kritik konstruktif dan evaluasi seimbang memakai ～とはいえ dalam rapat strategi, ulasan riset, dan esai N1.',
     items: [
@@ -2527,7 +2527,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 4: GP-JA-N1-004 (～をもって / ～をもちまして)
   'n1-u4-baca-konteks': {
-    headline: 'Baca Konteks: Surat Resmi, Pemberitahuan & Penutupan Acara',
+    headline: 'Baca Konteks: Surat & Pengumuman Resmi',
     subtitle:
       'Kenali dua fungsi resmi ～をもって dalam dokumen legal dan seremonial Jepang: batas waktu/penutupan resmi serta cara/sarana pelaksanaan.',
     items: [
@@ -2564,7 +2564,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Jangan pakai ～をもって untuk alat harian biasa (salah: 箸をもって食べる); pola ini khusus untuk sarana resmi/abstrak (書面, 誠意, 責任) atau batas waktu formal.',
   },
   'n1-u4-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Protokol Pengumuman & Korespondensi Formal',
+    headline: 'Praktik Terpadu: Protokol & Surat Resmi',
     subtitle:
       'Latih menyusun kalimat pemberitahuan resmi, sambutan penutupan, dan pernyataan sikap kerja memakai ～をもって / ～をもちまして.',
     items: [
@@ -2603,7 +2603,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 5: GP-JA-N1-005 (～極まりない / ～極まる / ～の極み)
   'n1-u5-baca-konteks': {
-    headline: 'Baca Konteks: Kritik Tajam, Opini Publik & Emosi Ekstrem',
+    headline: 'Baca Konteks: Kritik Tajam & Opini Publik',
     subtitle:
       'Pahami daya tekan retoris ～極まりない, ～極まる, dan ～の極み dalam tajuk kritik, pernyataan resmi, serta karya sastra N1.',
     items: [
@@ -2640,7 +2640,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Hati-hati: akhiran ない pada ～極まりない BUKAN bermakna negatif ("tidak"), melainkan bermakna "tak berbatas / sangat ekstrem" (sangat + kata sifat).',
   },
   'n1-u5-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Mengkritik Tegas & Mengekspresikan Puncak Rasa',
+    headline: 'Praktik Terpadu: Kritik Tegas & Apresiasi',
     subtitle:
       'Latih memilih pasangan kosakata yang tepat untuk ～極まりない, ～極まる, dan ～の極み sesuai nuansa kritik atau penghormatan.',
     items: [
@@ -2679,7 +2679,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 6: GP-JA-N1-006 (～なりに / ～なりの)
   'n1-u6-baca-konteks': {
-    headline: 'Baca Konteks: Esai Refleksi, Empati & Kepemimpinan',
+    headline: 'Baca Konteks: Refleksi & Kepemimpinan',
     subtitle:
       'Pahami kehalusan makna ～なりに dan ～なりの yang mengakui keterbatasan suatu pihak sekaligus menghargai usaha terbaik sesuai kapasitasnya.',
     items: [
@@ -2716,7 +2716,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Jangan tertukar ～なりに (sesuai kemampuan/posisi masing-masing, sering ada nuansa "meski belum ideal") dengan ～なりに terhadap atasan — hindari memuji atasan dengan 社長なりに karena bisa terkesan merendahkan.',
   },
   'n1-u6-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Menyampaikan Perspektif & Menghargai Proses',
+    headline: 'Praktik Terpadu: Perspektif & Empati N1',
     subtitle:
       'Latih merangkai kalimat empatik dan reflektif memakai ～なりに, ～なりの, serta struktur pengulangan A は A なりに.',
     items: [
@@ -2755,7 +2755,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 7: GP-JA-N1-007 (～ずにはおかない / ～ないではおかない)
   'n1-u7-baca-konteks': {
-    headline: 'Baca Konteks: Resensi Karya, Pidato & Dampak Sosial',
+    headline: 'Baca Konteks: Resensi Karya & Dampak Sosial',
     subtitle:
       'Pahami kekuatan retoris ～ずにはおかない dalam ulasan seni, artikel budaya, dan berita yang menekankan dampak besar yang pasti timbul.',
     items: [
@@ -2792,7 +2792,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Bedakan ～ずにはおかない (pasti memicu dampak kuat pada orang lain / tekad tak tergoyahkan) dengan ～ずにはいられない (dorongan batin diri sendiri yang tak tertahankan, misalnya 笑わずにはいられない).',
   },
   'n1-u7-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Mengevaluasi Pengaruh & Menyatakan Tekad',
+    headline: 'Praktik Terpadu: Analisis Dampak & Tekad',
     subtitle:
       'Latih membedakan konjugasi ～ずにはおかない dan ～ないではおかない serta memilih kata kerja pemicu dampak yang alami di level N1.',
     items: [
@@ -2831,7 +2831,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 8: GP-JA-N1-008 (～ともなると / ～ともなれば)
   'n1-u8-baca-konteks': {
-    headline: 'Baca Konteks: Skala Eksekutif, Industri & Perubahan Musim',
+    headline: 'Baca Konteks: Skala Eksekutif & Industri',
     subtitle:
       'Amati pemakaian ～ともなると dan ～ともなれば untuk menekankan konsekuensi khusus yang otomatis muncul begitu mencapai taraf, jabatan, atau skala tertentu.',
     items: [
@@ -2868,7 +2868,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Bedakan ～ともなると (khusus untuk taraf tinggi, skala besar, atau waktu puncak) dengan ～になると (perubahan kondisi biasa secara netral, misalnya 夕方になると涼しい).',
   },
   'n1-u8-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Membandingkan Standar & Skala Besar',
+    headline: 'Praktik Terpadu: Standar & Skala Besar',
     subtitle:
       'Latih menyusun argumen mengenai ekspektasi jabatan, proyek nasional, dan kualitas kelas atas menggunakan ～ともなると / ～ともなれば.',
     items: [
@@ -2907,7 +2907,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 9: GP-JA-N1-009 (～いかんによらず / ～いかんにかかわらず / ～いかんによっては)
   'n1-u9-baca-konteks': {
-    headline: 'Baca Konteks: Klausul Hukum, Kebijakan & Kepatuhan Resmi',
+    headline: 'Baca Konteks: Klausul & Kepatuhan Resmi',
     subtitle:
       'Kuasai perbedaan tegas antara ～いかんによらず / ～いかんにかかわらず (tanpa memandang) dan ～いかんによっては / ～いかんで (bergantung pada hasil/kondisi) dalam dokumen hukum N1.',
     items: [
@@ -2944,7 +2944,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Jangan sampai terbalik di ujian JLPT N1: ～いかんによらず / ～いかんにかかわらず = TIDAK bergantung pada (tanpa memandang), sedangkan ～いかんで / ～いかんによっては = BERGANTUNG pada.',
   },
   'n1-u9-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Merumuskan Ketentuan & Prinsip Keadilan',
+    headline: 'Praktik Terpadu: Ketentuan & Keadilan N1',
     subtitle:
       'Latih menerapkan ～いかんによらず, ～いかんにかかわらず, dan ～いかんによっては dalam syarat layanan, kode etik, dan laporan kebijakan.',
     items: [
@@ -2983,7 +2983,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
 
   // Unit 10: GP-JA-N1-010 (～に足る / ～に足りない)
   'n1-u10-baca-konteks': {
-    headline: 'Baca Konteks: Evaluasi Akademik, Kredibilitas & Penutup N1',
+    headline: 'Baca Konteks: Kredibilitas & Evaluasi N1',
     subtitle:
       'Kuasai ungkapan penilaian bermartabat ～に足る (layak/patut) dan ～に足りない (tidak layak / remeh) dalam jurnal akademik, kritik ilmiah, dan laporan eksekutif.',
     items: [
@@ -3020,7 +3020,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       'Bedakan ～に足る (layak karena memenuhi standar kepercayaan/kualitas tinggi) dengan ～に値する (bernilai tinggi atau setimpal untuk mendapat penghargaan/hukuman).',
   },
   'n1-u10-praktik-terpadu': {
-    headline: 'Praktik Terpadu: Penilaian Kritis & Kesiapan Mastery JLPT N1',
+    headline: 'Praktik Terpadu: Penilaian Kritis N1',
     subtitle:
       'Latih membedakan ～に足る, ～に足りない, dan idiom 取るに足りない untuk menyusun penilaian objektif berkelas akademik sebagai penutup lintasan N1.',
     items: [
