@@ -4145,7 +4145,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/səˈfaɪs ɪt tə seɪ/',
         meaning: 'Cukuplah dikatakan bahwa... (tanpa perlu membeberkan detail sensitif/panjang lebar)',
         mnemonic: 'Perhatikan lafal kata kerja \'suffice\' berakhiran /s/ tajam (/səˈfaɪs/), dan bentuknya \'Suffice\' tanpa \'-s\'!',
-        speakText: 'Suffice it to say (that)...',
+        speakText: 'Suffice it to say',
       },
       {
         symbol: 'Come what may,',
@@ -4164,15 +4164,15 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     grammarSummary: {
       code: 'GP-EN-C2-006',
-      title: 'Fixed Formulaic pola anjuran V1 murnis (\'Be that as it may\' / \'Suffice it to say\')',
+      title: 'Fixed Formulaic Expressions (\'Be that as it may\' / \'Suffice it to say\')',
       formula: 'Be that as it may, [Kalimat Utama] • Suffice it to say (that) + [S + V] • Far be it from [Obj] to + V1',
       formulaReading: 'Be that as it may, our deadline stands. • Suffice it to say, the audit uncovered gaps.',
-      explanation: 'Ungkapan ungkapan baku klasik bersifat beku (*frozen idioms*): jangan pernah mengubah \'Be\' menjadi \'Is\', atau \'Suffice\' menjadi *\'Suffices\'*! Mengubah satu huruf saja langsung merusak kealamian ungkapan di telinga penutur asli.',
+      explanation: 'Ungkapan-ungkapan baku klasik bersifat beku (*frozen idioms*): jangan pernah mengubah \'Be\' menjadi \'Is\', atau \'Suffice\' menjadi *\'Suffices\'*! Mengubah satu huruf saja langsung merusak kealamian ungkapan di telinga penutur asli.',
       examples: [
         {
           jp: 'Supplier delays hurt spring sales; be that as it may, we must finish the safety update tonight.',
-          reading: '/ˈvɛndər dɪˈleɪz hɜːrt kjuː tuː biː ðæt æz ɪt meɪ wi mʌst ʃɪp ðə sɪˈkjʊrəti pætʃ təˈnaɪt/',
-          id: 'Keterlambatan pemasok memang merugikan penjualan; biarpun demikian, kita wajib menyelesaikan pembaruan keamanan malam ini.',
+          reading: '/səˈplaɪər dɪˈleɪz hɜːrt sprɪŋ seɪlz biː ðæt æz ɪt meɪ wi mʌst ˈfɪnɪʃ ðə ˈseɪfti ˈʌpˌdeɪt təˈnaɪt/',
+          id: 'Keterlambatan pemasok memang merugikan penjualan musim semi; biarpun demikian, kita wajib menyelesaikan pembaruan keselamatan malam ini.',
         },
         {
           jp: 'NDA rules bar specifics, so suffice it to say that due diligence ended abruptly.',
@@ -4192,21 +4192,21 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/biː ɪt ... ɔːr/',
         meaning: 'Baik itu berupa [X] maupun [Y] (= whether it is X or Y)',
         mnemonic: 'Gunakan \'be it\' untuk rujukan tunggal/abstrak, dan \'be they\' jika merujuk langsung ke benda jamak (\'be they startups or conglomerates\')!',
-        speakText: 'be it [X] or [Y]',
+        speakText: 'be it urban or rural',
       },
       {
         symbol: 'If..., so be it.',
         reading: '/soʊ biː ɪt/',
         meaning: 'Jika memang harus demikian konsekuensinya, terjadilah / kami siap menerimanya.',
         mnemonic: 'Penutup kalimat penerimaan konsekuensi prinsipil yang sangat kuat.',
-        speakText: 'If..., so be it.',
+        speakText: 'If so, then so be it.',
       },
       {
         symbol: 'Heaven forbid (that) S + V1',
         reading: '/ˈhɛvən fərˈbɪd/',
         meaning: 'Jangan sampai terjadi bahwa... (harapan kuat mencegah skenario buruk)',
-        mnemonic: 'Diikuti pola V1 murni V1 murni: \'Heaven forbid that a dam fail during peak monsoon\'.',
-        speakText: 'Heaven forbid (that) S + V1',
+        mnemonic: 'Diikuti kata kerja bentuk dasar V1 murni: \'Heaven forbid that a dam fail during peak monsoon\'.',
+        speakText: 'Heaven forbid that should happen',
       },
       {
         symbol: 'as it were',
@@ -4225,8 +4225,8 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
       examples: [
         {
           jp: 'No essential service—be it payments, login, or messaging—may launch without safety checks.',
-          reading: '/noʊ ˈkrɪtɪkəl ˈsɜːrvɪs biː ɪt ˈpeɪmənts aɪˈdɛntəti ɔːr ˈmɛsɪdʒɪŋ meɪ dɪˈplɔɪ wɪˈðaʊt kəˈnɛri tʃɛks/',
-          id: 'Tidak satu pun layanan kritis—baik pembayaran, identitas, maupun perpesanan—boleh dirilis tanpa pemeriksaan kenari.',
+          reading: '/noʊ ɪˈsɛnʃəl ˈsɜːrvɪs biː ɪt ˈpeɪmənts ˈlɔːɡɪn ɔːr ˈmɛsɪdʒɪŋ meɪ lɔːntʃ wɪˈðaʊt ˈseɪfti tʃɛks/',
+          id: 'Tidak satu pun layanan esensial—baik pembayaran, masuk akun, maupun perpesanan—boleh diluncurkan tanpa pemeriksaan keselamatan.',
         },
         {
           jp: 'Central banks act as the market\'s shock absorber, as it were, during liquidity panics.',
@@ -4260,7 +4260,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/lɛt ðə ˈrɛkərd rɪˈflɛkt/',
         meaning: 'Mohon dicatat secara resmi di dalam risalah rapat/sidang bahwa...',
         mnemonic: 'Ungkapan hukum dan tata kelola direksi AS saat anggota dewan ingin mencatatkan posisi resminya.',
-        speakText: 'let the record reflect (that)',
+        speakText: 'let the record reflect',
       },
       {
         symbol: 'in no uncertain terms',
@@ -4303,14 +4303,14 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/ə ʃɪft ðæt/',
         meaning: '—sebuah pergeseran yang... (merangkum seluruh bagian kalimat di depannya menjadi satu kata benda tajam!)',
         mnemonic: 'Ganti \', which caused Y\' yang lembek dengan \'—a shift / bottleneck / miscalculation that triggered Y\'!',
-        speakText: '—a shift that...',
+        speakText: 'a shift that reshaped the market',
       },
       {
         symbol: 'A linchpin of [System], [Subject]',
         reading: '/ə ˈlɪntʃˌpɪn ʌv/',
         meaning: 'Sebagai pasak penyangga utama dari [Sistem], [Subjek tepat di belakang koma]...',
         mnemonic: 'Linchpin = pasak pengunci roda kereta; jika dicabut, seluruh sistem lepas berantakan!',
-        speakText: 'A linchpin of [System], [Subject]',
+        speakText: 'A linchpin of global trade',
       },
       {
         symbol: 'a hallmark of',
@@ -4349,7 +4349,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Dalam standar penulisan akademik AS ketat (APA/Chicago/GMAT), hindari `, which` untuk merujuk ke seluruh kejadian kalimat (\'He missed the flight, which ruined the pitch\'); ubah menjadi \'He missed the flight—a delay that ruined the pitch\'!',
   },
   'en-us-c2-u7-tata-bahasa': {
-    headline: 'Mengulang Kata Kunci untuk Memperpanjang Napas Kalimat (*Mengulang Kata Kunci untuk Menjelaskan*)',
+    headline: 'Mengulang Kata Kunci untuk Memperpanjang Napas Kalimat (*Resumptive Repetition*)',
     subtitle: 'Bagaimana cara menulis kalimat 35 kata yang tetap sejernih kristal? Tangkap kembali kata benda, kata sifat, atau kata kerja penting menjelang akhir kalimat, lalu kembangkan!',
     items: [
       {
@@ -4357,21 +4357,21 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/... ðæt/',
         meaning: 'Pengulangan kata benda kunci (*resumptive noun*) untuk menambahkan bagian penjelas \'yang\' mendalam tanpa tersesat',
         mnemonic: 'Contoh: \'We face a trust deficit, a deficit that no PR campaign alone can close\'.',
-        speakText: '..., [Noun] that...',
+        speakText: 'a deficit that no campaign can close',
       },
       {
         symbol: '..., [Adjective] enough to...',
         reading: '/... ɪˈnʌf tuː/',
         meaning: 'Pengulangan kata sifat kunci (*resumptive adjective*) untuk merinci konsekuensi sifatnya',
         mnemonic: 'Contoh: \'The mesh must be resilient—resilient enough to survive triple-node failure\'.',
-        speakText: '..., [Adjective] enough to...',
+        speakText: 'resilient enough to survive',
       },
       {
         symbol: '..., a threshold beyond which...',
         reading: '/ə ˈθrɛʃˌhoʊld bɪˈjɑːnd wɪtʃ/',
         meaning: '..., sebuah ambang batas yang apabila dilampaui maka... (*summative + kata depan + which*)',
         mnemonic: 'Menggabungkan kata benda perangkum dengan kalimat penjelas pakai kata depan + which C1/C2!',
-        speakText: '..., a threshold beyond which...',
+        speakText: 'a threshold beyond which risks grow',
       },
       {
         symbol: 'cascade',
@@ -4404,7 +4404,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
   },
   'en-us-c2-u7-diskusi-toefl': {
     headline: 'Menghindari Kalimat Patah-Patah (*Choppy Prose*) sekaligus Menghindari *Run-On*',
-    subtitle: 'Gabungkan aposisi, tanda pisah, dan kosakata struktur sistemik untuk menghasilkan paragraf esai Esai Tingkat Mahir yang matang.',
+    subtitle: 'Gabungkan aposisi, tanda pisah, dan kosakata struktur sistemik untuk menghasilkan paragraf esai tingkat mahir yang matang.',
     items: [
       {
         symbol: 'at the crossroads of',
@@ -4468,7 +4468,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/ˌɪnsoʊˈfɑːr æz/',
         meaning: 'Sejauh mana / hanya dalam batas bahwa... (membatasi derajat keberlakuan klaim)',
         mnemonic: 'Ditulis SATU kata di American English modern (\'insofar as\', bukan tiga kata terpisah di gaya lama).',
-        speakText: 'insofar as (+ S + V)',
+        speakText: 'insofar as',
       },
       {
         symbol: 'notwithstanding',
@@ -4482,7 +4482,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/ˌviːzəˈviː/',
         meaning: 'Dibandingkan dengan / dalam hubungannya berhadapan dengan...',
         mnemonic: 'Lafalkan tanpa bunyi \'s\' di ujung: /ˌviːzəˈviː/ (\'Dollar strength vis-à-vis emerging currencies\').',
-        speakText: 'vis-à-vis (+ Noun)',
+        speakText: 'vis-à-vis',
       },
       {
         symbol: 'by the same token,',
@@ -4506,8 +4506,8 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         },
         {
           jp: 'Supply bottlenecks notwithstanding, seasonal deliveries topped estimates by eight percent.',
-          reading: '/səˈplaɪ ˈbɑːtəlˌnɛks ˌnɑːtwɪðˈstændɪŋ ˈkwɔːrtərli dɪˈlɪvəriz tɑːpt ˈɡaɪdəns baɪ eɪt pərˈsɛnt/',
-          id: 'Terlepas dari kemacetan pasokan, pengiriman kuartalan melampaui proyeksi sebesar delapan persen.',
+          reading: '/səˈplaɪ ˈbɑːtəlˌnɛks ˌnɑːtwɪðˈstændɪŋ ˈsiːzənəl dɪˈlɪvəriz tɑːpt ˈɛstəməts baɪ eɪt pərˈsɛnt/',
+          id: 'Terlepas dari kemacetan pasokan, pengiriman musiman melampaui perkiraan sebesar delapan persen.',
         },
       ],
     },
@@ -4522,28 +4522,28 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/ˌɪnəzˈmʌtʃ æz/',
         meaning: 'Mengingat kenyataan bahwa / sejauh dan karena... (alasan formal yang membatasi klaim)',
         mnemonic: 'Satu kata sambung (\'inasmuch\') + \'as\': menggabungkan nuansa \'because\' dan \'to the degree that\'.',
-        speakText: 'inasmuch as (+ S + V)',
+        speakText: 'inasmuch as',
       },
       {
         symbol: 'to the extent that (+ S + V)',
         reading: '/tə ði ɪkˈstɛnt ðæt/',
         meaning: 'Sampai pada tingkat di mana / sejauh bahwa... (proporsional)',
         mnemonic: 'Dapat dibalik ke depan: \'To the extent that inflation cools, real wages recover\'.',
-        speakText: 'to the extent that (+ S + V)',
+        speakText: 'to the extent that',
       },
       {
         symbol: 'save for / save that',
         reading: '/seɪv fɔːr ... seɪv ðæt/',
         meaning: 'Kecuali untuk (+ Noun) / kecuali bahwa (+ Kalimat Utuh) — pengecualian formal sastra/hukum',
         mnemonic: 'Hati-hati di bacaan artikel panjang: \'save for two coastal enclaves\' berarti \'EXCEPT for two enclaves\', BUKAN \'menabung/menyelamatkan\'!',
-        speakText: 'save for / save that',
+        speakText: 'save for, save that',
       },
       {
         symbol: 'absent (+ Noun Phrase)',
         reading: '/ˈæbsənt/',
         meaning: 'Tanpa adanya / jika tidak terdapat... (kata depan legal-eksekutif Amerika!)',
         mnemonic: 'Penggunaan khas US Supreme Court & pimpinan perusahaan: \'Absent congressional action, the tax credit expires\' (= Without congressional action)!',
-        speakText: 'absent (+ Noun Phrase)',
+        speakText: 'absent',
       },
     ],
     grammarSummary: {
@@ -4569,7 +4569,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
   },
   'en-us-c2-u8-diskusi-toefl': {
     headline: 'Membedakan Realitas Lapangan vs. Aturan Tertulis (*De Facto, De Jure, Per Se*)',
-    subtitle: ' Empat istilah klasik serapan hukum-ekonomi yang telah menyatu sepenuhnya ke dalam bahasa Inggris akademik C2 dan ujian bahasa Inggris internasional.',
+    subtitle: 'Empat istilah klasik serapan hukum-ekonomi yang telah menyatu sepenuhnya ke dalam bahasa Inggris akademik C2 dan diskusi profesional.',
     items: [
       {
         symbol: 'de facto vs. de jure',
@@ -4583,7 +4583,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/pɜːr seɪ/',
         meaning: 'Bukan [buruk/terlarang] pada dirinya sendiri secara hakiki (melainkan bergantung pada konteks/cara pakainya!)',
         mnemonic: 'Sangat presisi untuk membedakan alat dari penyalahgunaannya: \'Debt is not harmful per se\'.',
-        speakText: 'not [bad/illegal] per se',
+        speakText: 'not harmful per se',
       },
       {
         symbol: 'a statutory carve-out',
@@ -4633,14 +4633,14 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/kʌm daʊn tuː ... bɔɪl daʊn tuː/',
         meaning: 'Pada intinya mengerucut / bergantung pada satu faktor penentu paling mendasar',
         mnemonic: '\'It all comes down to unit economics\' = setelah semua dibedah, inti penentunya adalah ekonomi unit!',
-        speakText: 'come down to / boil down to',
+        speakText: 'come down to, boil down to',
       },
       {
         symbol: 'live up to [the hype / promise]',
         reading: '/lɪv ʌp tuː/',
         meaning: 'Terbukti memenuhi standar tinggi atau ekspektasi besar yang dijanjikan',
         mnemonic: 'Sangat sering muncul di latihan mendengarkan percakapan & kuliah & ulasan riset: \'failed to live up to early clinical promise\'.',
-        speakText: 'live up to [the hype / promise]',
+        speakText: 'live up to expectations',
       },
       {
         symbol: 'do away with',
@@ -4666,13 +4666,13 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
       examples: [
         {
           jp: 'Ultimately, long-term customer loyalty comes down to solving daily problems.',
-          reading: '/ˈʌltəmətli ˈɛntərˌpraɪz sæs rɪˈtɛnʃən kʌmz daʊn tə ˈsɑːlvɪŋ ˈdeɪli ˈwɜːrkˌfloʊ peɪn/',
+          reading: '/ˈʌltəmətli ˈlɔːŋ tɜːrm ˈkʌstəmər ˈlɔɪəlti kʌmz daʊn tə ˈsɑːlvɪŋ ˈdeɪli ˈprɑːbləmz/',
           id: 'Pada akhirnya, kesetiaan pelanggan jangka panjang mengerucut pada penyelesaian masalah sehari-hari.',
         },
         {
           jp: 'Outdated paper fees slowed registration, so the ministry did away with them entirely.',
-          reading: '/ˈlɛɡəsi stæmp ˈduːtiz sloʊd ˈɑːnˌbɔːrdɪŋ soʊ ðə ˈmɪnɪstri dɪd əˈweɪ wɪð ðɛm ɪnˈtaɪərli/',
-          id: 'Bea meterai fisik lawas memperlambat orientasi, sehingga kementerian menghapuskannya sama sekali.',
+          reading: '/ˌaʊtˈdeɪtɪd ˈpeɪpər fiːz sloʊd ˌrɛdʒəˈstreɪʃən soʊ ðə ˈmɪnɪstri dɪd əˈweɪ wɪð ðɛm ɪnˈtaɪərli/',
+          id: 'Biaya berkas kertas usang memperlambat pendaftaran, sehingga kementerian menghapuskannya sama sekali.',
         },
       ],
     },
@@ -4687,28 +4687,28 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/feɪs ʌp tuː/',
         meaning: 'Berani menghadapi dan mengakui kenyataan pahit yang selama ini dihindari',
         mnemonic: 'Diikuti benda atau V-ing: \'Boards must face up to writing down stranded assets\'.',
-        speakText: 'face up to (+ NP / V-ing)',
+        speakText: 'face up to',
       },
       {
         symbol: 'fall back on (+ NP / V-ing)',
         reading: '/fɔːl bæk ɑːn/',
         meaning: 'Kembali mengandalkan sistem cadangan atau keahlian lama saat rencana utama gagal',
         mnemonic: 'Sangat lazim dalam rekayasa keandalan (*resilience*) dan strategi karier.',
-        speakText: 'fall back on (+ NP / V-ing)',
+        speakText: 'fall back on',
       },
       {
         symbol: 'brush up on (+ NP)',
         reading: '/brʌʃ ʌp ɑːn/',
         meaning: 'Menyegarkan kembali penguasaan keterampilan/bahasa yang agak berkarat sebelum dipakai',
         mnemonic: '\'Brush up on econometrics before starting your PhD coursework\'.',
-        speakText: 'brush up on (+ NP)',
+        speakText: 'brush up on',
       },
       {
         symbol: 'put up with / be done away with',
         reading: '/pʊt ʌp wɪð ... bi dʌn əˈweɪ wɪð/',
         meaning: 'Menoleransi gangguan / dihapuskan (ketiga kata tetap berurutan utuh dalam pasif!)',
         mnemonic: 'Pasif: \'Paper customs manifests have been DONE AWAY WITH\'—partikel \'away\' dan \'with\' tetap menempel utuh!',
-        speakText: 'put up with / be done away with',
+        speakText: 'put up with, be done away with',
       },
     ],
     grammarSummary: {
@@ -4741,28 +4741,28 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/oʊn ʌp tuː/',
         meaning: 'Mengakui kesalahan atau kelalaian secara ksatria dan terbuka tanpa mencari kambing hitam',
         mnemonic: 'Inti dari evaluasi jujur tanpa saling menyalahkan dan integritas akademik: \'owned up to miscalibrating the sensor\'.',
-        speakText: 'own up to (+ NP / V-ing)',
+        speakText: 'own up to',
       },
       {
         symbol: 'follow through on (+ NP)',
         reading: '/ˈfɑːloʊ θruː ɑːn/',
         meaning: 'Menuntaskan janji, komitmen, atau rencana hingga benar-benar selesai tereksekusi',
         mnemonic: 'Dari gerakan ayunan penuh raket/golf sesudah memukul bola: tidak berhenti setengah jalan!',
-        speakText: 'follow through on (+ NP)',
+        speakText: 'follow through on',
       },
       {
         symbol: 'measure up to (+ NP)',
         reading: '/ˈmɛʒər ʌp tuː/',
         meaning: 'Mampu menyamai / memenuhi tolok ukur mutu pesaing atau standar ketat',
         mnemonic: 'Mirip \'live up to\', namun lebih fokus membandingkan kualitas objektif terhadap tolok ukur (*benchmark*).',
-        speakText: 'measure up to (+ NP)',
+        speakText: 'measure up to',
       },
       {
         symbol: 'get around to (+ V-ing)',
         reading: '/ɡɛt əˈraʊnd tuː/',
         meaning: 'Akhirnya sempat meluangkan waktu untuk mengerjakan tugas yang lama tertunda',
         mnemonic: 'Selalu diikuti NP atau V-ing: \'never got around to refactoring the auth module\'!',
-        speakText: 'get around to (+ V-ing)',
+        speakText: 'get around to',
       },
     ],
     grammarSummary: {
@@ -4798,21 +4798,21 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/lɛs əˈbaʊt ... ðæn əˈbaʊt/',
         meaning: 'Bukan terutama soal [X], melainkan jauh lebih merupakan persoalan [Y]',
         mnemonic: 'Tidak menyangkal X 100%, tetapi menggeser titik berat analisis secara jauh lebih cerdas daripada \'not X, but Y\'!',
-        speakText: 'less about [X] than about [Y]',
+        speakText: 'less about cost than about quality',
       },
       {
         symbol: 'at once [Adj A] and [Adj B]',
         reading: '/æt wʌns ... ænd/',
         meaning: 'Sekaligus bersifat [A] dan [B] pada saat yang bersamaan (untuk dua sifat kontras/paradoks!)',
         mnemonic: 'JEBAKAN C2: Di prosa sastra/akademik, \'at once\' sebelum dua kata sifat berarti \'SIMULTANEOUSLY\' (\'at once fragile and resilient\'), BUKAN \'segera\'!',
-        speakText: 'at once [Adj A] and [Adj B]',
+        speakText: 'at once fragile and resilient',
       },
       {
         symbol: 'What matters is not [A], but [B]',
         reading: '/wʌt ˈmætərz ɪz nɑːt ... bʌt/',
         meaning: 'Hal yang sesungguhnya menentukan bukanlah [A], melainkan [B]',
         mnemonic: 'Pola penegas kontras \'What ... is ...\' untuk mengunci pesan utama presentasi eksekutif dan wawancara beasiswa.',
-        speakText: 'What matters is not [A], but [B]',
+        speakText: 'What matters is not speed, but accuracy.',
       },
       {
         symbol: 'stand the test of time',
@@ -4844,7 +4844,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Ingat: pada \'less about X THAN about Y\', gunakan kata pembanding \'than\' (ejaan \'a\'), jangan pernah terpleset menulis \'then\'!',
   },
   'en-us-c2-u10-tata-bahasa': {
-    headline: 'Hukum Suku Kata menanjak (*Tricolon Crescendo*) & Pembalikan Cermin (*Chiasmus*)',
+    headline: 'Hukum Suku Kata Menanjak (*Tricolon Crescendo*) & Pembalikan Cermin (*Chiasmus*)',
     subtitle: 'Mengapa kalimat pidato Abraham Lincoln, JFK, dan Barack Obama terdengar begitu memukau? Rahasianya adalah irama tiga serangkai yang memanjang di bagian akhir!',
     items: [
       {
@@ -4852,28 +4852,28 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/traɪˈkoʊlən krəˈʃɛndoʊ/',
         meaning: 'Rangkaian tiga unsur paralel yang disusun dari suku kata pendek ke frasa terpanjang di akhir',
         mnemonic: 'Bandingkan: \'accurate, reproducible, and fast\' (antiklimaks jatuh!) vs. \'fast, accurate, and independently reproducible\' (klimaks menanjak!).',
-        speakText: 'Tricolon Crescendo (A, B, and C)',
+        speakText: 'Tricolon Crescendo',
       },
       {
         symbol: 'not because [A], but because [B]',
         reading: '/nɑːt bɪˈkɔːz ... bʌt bɪˈkɔːz/',
         meaning: 'Bukan karena [alasan dangkal A], melainkan karena [alasan prinsipil B]',
         mnemonic: 'Bagian kalimat antitesis kausal paling klasik dalam pidato publik Amerika (ingat pidato Bulan JFK!).',
-        speakText: 'not because [A], but because [B]',
+        speakText: 'not because it is easy, but because it is right',
       },
       {
         symbol: 'Antimetabole / Chiasmus',
         reading: '/ˌæntɪməˈtæbəli ... kaɪˈæzməs/',
         meaning: 'Pembalikan cermin urutan kata kunci (`A -> B` menjadi `B -> A`) untuk daya ingat abadi',
         mnemonic: 'Contoh teknis modern: \'We shape our tools, and thereafter our tools shape us\' (Marshall McLuhan/Culkin).',
-        speakText: 'Antimetabole / Chiasmus',
+        speakText: 'Antimetabole, Chiasmus',
       },
       {
         symbol: 'anaphora (deliberate repetition)',
         reading: '/əˈnæfərə/',
         meaning: 'Pengulangan frasa pembuka yang disengaja pada bagian kalimat berurutan untuk membangun gelombang emosi/logika',
         mnemonic: '\'To invest in water is to invest in health; to neglect it is to mortgage our future\'.',
-        speakText: 'anaphora (deliberate repetition)',
+        speakText: 'anaphora',
       },
     ],
     grammarSummary: {
@@ -4913,7 +4913,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/tʃɑːrt ə ... kɔːrs/',
         meaning: 'Memetakan haluan / arah kebijakan strategis menembus perairan yang belum terpetakan',
         mnemonic: 'Metafora navigasi maritim yang sangat anggun untuk esai kebijakan publik dan strategi korporat.',
-        speakText: 'chart a [pragmatic] course',
+        speakText: 'chart a pragmatic course',
       },
       {
         symbol: 'leave an indelible mark on',
@@ -4932,10 +4932,10 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     grammarSummary: {
       code: 'GP-EN-C2-010',
-      title: 'Master Synthesis: Combining Pembalikan Urutan Mahir, Framing & Antithesis',
+      title: 'Sintesis Puncak: Menggabungkan Pembalikan Urutan, Pembingkaian & Antitesis',
       formula: 'If [Generation/Institution] is to rise to the occasion, we must chart a course defined not by [Fear], but by [Vision].',
       formulaReading: 'Bridging the divide between lab and clinic leaves an indelible mark on public health.',
-      explanation: 'Anda kini memegang seluruh pola kalimat tertinggi bahasa Inggris Amerika: Pengandaian Resmi Tanpa \'If\', Pola Resmi \'is/are to + V1\', *Nominative Absolutes*, Pola \'Meskipun\' dengan Kata Sifat di Depan, *Evidential Passives*, *Formulaic pola anjuran V1 murni*, Sisipan Perangkum & Pengulang Kata Kunci, *Precision Framing*, *Three-Word Verbs*, dan *Rhetorical Antithesis*. Gunakan secara selektif—satu atau dua struktur puncak per paragraf membuat tulisan Anda bersinar alami!',
+      explanation: 'Anda kini memegang seluruh pola kalimat tertinggi bahasa Inggris Amerika: Pengandaian Resmi Tanpa \'If\', Pola Resmi \'is/are to + V1\', *Nominative Absolutes*, Pola \'Meskipun\' dengan Kata Sifat di Depan, *Evidential Passives*, *Ungkapan Baku Klasik*, Sisipan Perangkum & Pengulang Kata Kunci, *Precision Framing*, *Three-Word Verbs*, dan *Rhetorical Antithesis*. Gunakan secara selektif—satu atau dua struktur puncak per paragraf membuat tulisan Anda bersinar alami!',
       examples: [
         {
           jp: 'If our generation is to rise to the climate occasion, we must bridge the divide between frontier science and municipal finance.',
