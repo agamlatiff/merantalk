@@ -2502,7 +2502,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/spiːk tuː/',
         meaning: 'Menjelaskan / memberi tanggapan berwenang mengenai satu aspek spesifik',
         mnemonic: 'Idiom ruang direksi AS: \'I can speak to the engineering timeline, while our CFO will cover margins\'.',
-        speakText: 'speak to [a specific aspect]',
+        speakText: 'I can speak to the engineering timeline.',
       },
       {
         symbol: 'get ahead of the narrative',
@@ -2526,8 +2526,8 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         },
         {
           jp: 'I cannot comment on unannounced deals, though I can speak to our long-term research plan.',
-          reading: '/aɪ ˈkænɑːt ˈkɑːmɛnt ɑːn ˌʌnəˈnaʊnst ˌɛmændˈeɪ ðoʊ aɪ kæn spiːk tuː ˈaʊər ɔːrˈɡænɪk/',
-          id: 'Saya tidak dapat mengomentari merger yang belum diumumkan, namun saya dapat menjelaskan peta jalan riset internal kami.',
+          reading: '/aɪ ˈkænɑːt ˈkɑːmɛnt ɑːn ˌʌnəˈnaʊnst diːlz ðoʊ aɪ kæn spiːk tuː ˈaʊər lɔːŋ tɜːrm rɪˈsɜːrtʃ plæn/',
+          id: 'Saya tidak dapat mengomentari kesepakatan yang belum diumumkan, namun saya dapat menjelaskan rencana riset jangka panjang kami.',
         },
       ],
     },
@@ -2542,7 +2542,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/meɪk ɪt ˈfiːzəbəl tuː/',
         meaning: 'Membuat [tindakan] menjadi layak dijalankan (WAJIB ada \'it\'!)',
         mnemonic: 'Rumus besi C1: make / find / deem / consider + IT + Adjective/Noun + to V1 / kalimat \'that...\'!',
-        speakText: 'make it feasible to [V1]',
+        speakText: 'make it feasible to scale',
       },
       {
         symbol: 'deem it prudent to',
@@ -2588,7 +2588,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Cek selalu setiap kali menulis \'make / find + kata sifat + to V1\': sudahkah ada kata \'IT\' di tengahnya? (\'find IT challenging to...\', \'made IT clear that...\')!',
   },
   'en-us-c1-u6-diskusi-toefl': {
-    headline: 'Menjawab Pertanyaan Kritis pada Sidang Tesis, Konferensi & Debat ujian bahasa Inggris',
+    headline: 'Menjawab Pertanyaan Kritis pada Sidang Tesis, Konferensi & Debat Akademik',
     subtitle: 'Saat penguji menembakkan celah metodologi di konferensi internasional, gunakan frasa akademik C1 untuk memvalidasi pertanyaan, memperjelas batasan, dan mengaitkannya ke riset lanjutan.',
     items: [
       {
@@ -2653,28 +2653,28 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/prəˌlɪfəˈreɪʃən/',
         meaning: 'Perkembangbiakan / menjamurnya jumlah sesuatu secara sangat pesat',
         mnemonic: 'Misalnya \'the rapid proliferation of unlicensed fintech apps\' — jauh lebih padat daripada \'apps multiplied fast\'.',
-        speakText: 'proliferation (from proliferate)',
+        speakText: 'proliferation',
       },
       {
         symbol: 'attrition (from wear down)',
         reading: '/əˈtrɪʃən/',
         meaning: 'Penyusutan bertahap jumlah anggota/karyawan/responden karena keluar satu per satu',
         mnemonic: 'Dipakai baik di HR (\'employee attrition\') maupun metodologi riset (\'participant attrition in longitudinal trials\').',
-        speakText: 'attrition (from wear down)',
+        speakText: 'attrition',
       },
       {
         symbol: 'disparity (from disparate)',
         reading: '/dɪˈspærəti/',
         meaning: 'Kesenjangan / ketimpangan mencolok antara dua kelompok',
         mnemonic: 'Pasangan kata alami akademik utama: \'stark disparities in maternal mortality across provinces\'.',
-        speakText: 'disparity (from disparate)',
+        speakText: 'disparity',
       },
       {
         symbol: 'adherence to (from adhere to)',
         reading: '/ədˈhɪrəns tuː/',
         meaning: 'Kepatuhan / ketaatan konsisten terhadap protokol atau pedoman',
         mnemonic: 'Tetap mewarisi kata depan kata kerja asalnya: \'adhere TO\' → \'strict adherence TO clinical protocols\'!',
-        speakText: 'adherence to (from adhere to)',
+        speakText: 'adherence to',
       },
     ],
     grammarSummary: {
@@ -2707,7 +2707,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/ðɪs dɪˈskrɛpənsi/',
         meaning: 'Ketidaksesuaian data ini (merangkum seluruh kalimat sebelumnya secara presisi)',
         mnemonic: 'Ubah \'This confused scientists\' (samar!) menjadi \'This discrepancy prompted scientists to recalibrate\' (tajam!).',
-        speakText: 'This discrepancy (Summary Noun)',
+        speakText: 'This discrepancy',
       },
       {
         symbol: 'Such fragmentation',
@@ -2768,7 +2768,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/pʊt ˈsɪmpli/ • /ɪn pleɪn tɜːrmz/',
         meaning: 'Singkat kata / dengan bahasa sederhana yang mudah dicerna',
         mnemonic: 'Jembatan emas presenter eksekutif sesudah menyebutkan istilah teknis berat kepada audiens non-spesialis.',
-        speakText: 'put simply / in plain terms',
+        speakText: 'put simply, in plain terms',
       },
       {
         symbol: 'spell out the implications',
@@ -2790,7 +2790,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
       title: 'Menyesuaikan Gaya Bahasa: Tulisan Padat ↔ Bicara Luwes',
       formula: 'Written Text: [Thermoregulatory vasoconstriction] → Spoken Paraphrase: Put simply, blood vessels narrow to retain heat.',
       formulaReading: 'What this technical white paper boils down to is how fast batteries charge in winter.',
-      explanation: 'Pada latihan merangkum bacaan secara lisan, kotak bacaan sengaja ditulis dengan pengubahan aksi jadi kata benda berat (\'asymmetrical information asymmetry in secondary markets\'). Jika Anda membacakannya mentah-mentah, skor bicara Anda turun. Ubah menjadi kalimat aktif jernih: \'Put simply, sellers know far more about product defects than buyers do\'!',
+      explanation: 'Pada latihan merangkum bacaan secara lisan, kotak bacaan sengaja ditulis dengan pengubahan aksi jadi kata benda berat (\'information asymmetry in secondary markets\'). Jika Anda membacakannya mentah-mentah, skor bicara Anda turun. Ubah menjadi kalimat aktif jernih: \'Put simply, sellers know far more about product defects than buyers do\'!',
       examples: [
         {
           jp: 'Put simply, dynamic pricing adjusts transit fares whenever rush-hour demand spikes.',
@@ -2799,8 +2799,8 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         },
         {
           jp: 'Strip away the legal jargon, and the rule boils down to shared responsibility.',
-          reading: '/strɪp əˈweɪ ðə ˈliːɡəl ˈdʒɑːrɡən ænd ðə klɔːz bɔɪlz daʊn tə ʃɛrd ˌlaɪəˈbɪləti/',
-          id: 'Tanggalkan jargon hukumnya, maka pasal tersebut pada intinya bermuara pada pembagian tanggung jawab.',
+          reading: '/strɪp əˈweɪ ðə ˈliːɡəl ˈdʒɑːrɡən ænd ðə ruːl bɔɪlz daʊn tə ʃɛrd rɪˌspɑːnsəˈbɪləti/',
+          id: 'Tanggalkan jargon hukumnya, maka aturan tersebut pada intinya bermuara pada tanggung jawab bersama.',
         },
       ],
     },
@@ -2818,7 +2818,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/fɑːr frʌm ˈtrɪviəl/ • /noʊ smɔːl fiːt/',
         meaning: 'Sama sekali bukan hal sepele (= sangat rumit / pencapaian luar biasa besar!)',
         mnemonic: 'Litotes C1: menegasikan lawan katanya untuk menghasilkan penekanan elegan (\'Migrating zero-downtime is no small feat\').',
-        speakText: 'far from trivial / no small feat',
+        speakText: 'far from trivial, no small feat',
       },
       {
         symbol: 'room for refinement',
@@ -2879,14 +2879,14 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/aɪd ˈræðər nɑːt rʌʃ/',
         meaning: 'Saya sendiri lebih memilih untuk tidak terburu-buru (subjek sama → V1 murni)',
         mnemonic: 'Bandingkan: tanpa subjek baru (\'I\'d rather wait\' = V1) vs. dengan subjek baru (\'I\'d rather YOU waited\' = V2)!',
-        speakText: 'I\'d rather not rush (Same Subject)',
+        speakText: 'I\'d rather not rush',
       },
       {
         symbol: 'much less / let alone',
         reading: '/mʌtʃ lɛs/ • /lɛt əˈloʊn/',
         meaning: 'Apalagi / terlebih lagi mustahil untuk... (sesudah pernyataan negatif/sulit)',
         mnemonic: '\'The sensor barely survives room humidity, much less tropical monsoons!\'',
-        speakText: 'much less / let alone',
+        speakText: 'much less, let alone',
       },
       {
         symbol: 'With all due respect,',
@@ -3037,28 +3037,28 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/nɑːt ˈoʊnli ɪn ... bʌt ˈɔːlsoʊ ɪn/',
         meaning: 'Tidak hanya dalam X, tetapi juga dalam Y (kata depan wajib sejajar!)',
         mnemonic: 'Jika \'not only\' mendahului \'in\', maka \'but also\' WAJIB mendahului \'in\' juga!',
-        speakText: 'not only in X, but also in Y',
+        speakText: 'not only in theory, but also in practice',
       },
       {
         symbol: 'that of / those of',
         reading: '/ðæt ʌv ... ðoʊz ʌv/',
         meaning: 'Milik / tingkat dari... (kata ganti penunjuk pembanding tunggal vs. jamak)',
         mnemonic: 'Jangan membandingkan \'Indonesia\'s GDP\' langsung dengan \'Malaysia\'; bandingkan dengan \'THAT OF Malaysia\'!',
-        speakText: 'that of / those of',
+        speakText: 'that of, those of',
       },
       {
         symbol: 'whether by V-ing or by V-ing',
         reading: '/ˈwɛðər baɪ ... ɔːr baɪ/',
         meaning: 'Baik dengan cara ... maupun dengan cara ... (korelatif simetris)',
         mnemonic: 'Pasangan \'whether\' adalah \'or\' (bukan \'and\'), dengan bentuk V-ing yang kembar.',
-        speakText: 'whether by V-ing or by V-ing',
+        speakText: 'whether by scaling or by caching',
       },
       {
         symbol: 'neither X nor Y',
         reading: '/ˈniːðər ... nɔːr/',
         meaning: 'Bukan X maupun Y (kata kerja mengikuti subjek terdekat dengan \'nor\')',
         mnemonic: 'Dalam US English, \'neither\' lazim dilafalkan /ˈniːðər/.',
-        speakText: 'neither X nor Y',
+        speakText: 'neither cost nor speed',
       },
     ],
     grammarSummary: {
@@ -3091,7 +3091,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/æz mʌtʃ ə ˈmætər ʌv ... æz ʌv/',
         meaning: 'Sama besarnya merupakan persoalan X sebagaimana persoalan Y',
         mnemonic: 'Menunjukkan kedewasaan analisis bahwa suatu masalah tidak berdimensi tunggal.',
-        speakText: 'as much a matter of X as of Y',
+        speakText: 'as much a matter of trust as of price',
       },
       {
         symbol: 'strike a delicate balance between',
@@ -3105,7 +3105,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/stɛm nɑːt frʌm ... bʌt frʌm/',
         meaning: 'Berakar/bersumber bukan dari X, melainkan dari Y',
         mnemonic: 'Mengarahkan ulang diagnosis akar masalah secara tajam dan paralel.',
-        speakText: 'stem not from X, but from Y',
+        speakText: 'stem not from chance, but from design',
       },
       {
         symbol: 'in tandem with',
@@ -3148,14 +3148,14 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/duː soʊ ... ˈduːɪŋ soʊ/',
         meaning: 'Melakukan tindakan tersebut (menggantikan seluruh predikat kata kerja aksi + objek sebelumnya)',
         mnemonic: 'Jauh lebih formal dan jernih daripada \'do it\' dalam esai bahasa Inggris, dokumen teknis, dan kontrak.',
-        speakText: 'do so / doing so',
+        speakText: 'do so, doing so',
       },
       {
         symbol: 'if so, ... / if not, ...',
         reading: '/ɪf soʊ ... ɪf nɑːt/',
         meaning: 'Jika demikian, ... / jika tidak demikian, ... (menggantikan seluruh bagian kalimat syarat)',
         mnemonic: 'Memangkas 8–12 kata pengulangan menjadi dua kata transisi yang sangat tajam!',
-        speakText: 'if so, ... / if not, ...',
+        speakText: 'if so, otherwise if not',
       },
       {
         symbol: 'the former ... the latter',
@@ -3181,8 +3181,8 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
       examples: [
         {
           jp: 'The team wanted to retire the old system, and by year-end they finally did so.',
-          reading: '/ˌɛndʒəˈnɪrz ˈwɑːntɪd tə ˈdɛprəˌkeɪt ðə viː wʌn ˈɛndˌpɔɪnt ænd ɪn kjuː fɔːr ðeɪ ˈfaɪnəli dɪd soʊ/',
-          id: 'Para insinyur ingin memensiunkan titik akhir v1, dan pada kuartal keempat mereka akhirnya melakukannya.',
+          reading: '/ðə tiːm ˈwɑːntɪd tə rɪˈtaɪər ði oʊld ˈsɪstəm ænd baɪ ˈjɪrˌɛnd ðeɪ ˈfaɪnəli dɪd soʊ/',
+          id: 'Tim ingin memensiunkan sistem lama tersebut, dan pada akhir tahun mereka akhirnya melakukannya.',
         },
         {
           jp: 'Verify whether the token has expired; if so, trigger a silent refresh.',
@@ -3202,14 +3202,14 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/aɪ bɪˈliːv soʊ ... aɪ səˈspɛkt nɑːt/',
         meaning: 'Saya kira demikian / saya duga tidak demikian (substitusi bagian kalimat opini)',
         mnemonic: 'Kata kerja seperti \'believe, think, suppose, expect\' memakai \'don\'t think so\' ATAU sangat formal \'I believe not / suspect not\'; \'hope\' & \'guess\' SELALU memakai \'I hope not / I guess not\'!',
-        speakText: 'I believe so / I suspect not',
+        speakText: 'I believe so, I suspect not',
       },
       {
         symbol: 'can—and indeed must—[V1]',
         reading: '/kæn ænd ɪnˈdiːd mʌst/',
         meaning: 'Bisa—dan memang wajib—[melakukan sesuatu] (pemangkasan kata kerja berulang)',
         mnemonic: 'Karena kedua modal (\'can\' dan \'must\') sama-sama diikuti V1 murni, kata kerja utamanya cukup disebut SATU kali di akhir!',
-        speakText: 'can—and indeed must—[V1]',
+        speakText: 'can, and indeed must, act now',
       },
       {
         symbol: 'opt not to',
@@ -3223,7 +3223,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/ɪf ˈɛni ... ɪf ˈɛvər/',
         meaning: 'Kalaupun ada (sangat sedikit) / kalaupun pernah terjadi (sangat jarang)',
         mnemonic: 'Bagian kalimat ringkas tanpa kata berulang yang sangat padat: \'Few, if any, startups survive without product-market fit\'.',
-        speakText: 'if any / if ever',
+        speakText: 'if any, if ever',
       },
     ],
     grammarSummary: {
