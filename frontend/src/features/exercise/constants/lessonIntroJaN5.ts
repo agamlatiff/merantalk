@@ -7562,7 +7562,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
       {
         symbol: "のぼった ことが あります",
         reading: "nobotta koto ga arimasu",
-        meaning: "Pernah mendaki (kontras dgn のぼりました)",
+        meaning: "Pernah mendaki (kontras dengan のぼりました)",
         mnemonic: "Salah: のぼりましたことが; Benar: のぼった ことが あります.",
         speakText: "ふじさんにのぼったことがあります",
       },
