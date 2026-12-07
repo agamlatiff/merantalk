@@ -831,7 +831,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
   // ===========================================================================
   'en-us-b2-u6-kosakata': {
     headline: 'Kosakata Evaluasi Proyek & Analisis Akar Masalah',
-    subtitle: 'Pelajari istilah profesional Amerika untuk meninjau keberhasilan maupun kegagalan proyek secara objektif tanpa saling menyalahkan (evaluasi objektif tanpa saling menyalahkan).',
+    subtitle: 'Pelajari istilah profesional Amerika untuk meninjau keberhasilan maupun kegagalan proyek secara objektif tanpa saling menyalahkan (blameless post-mortem).',
     items: [
       {
         symbol: 'foresight',
@@ -1049,7 +1049,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Bedakan V-ing vs V3 di awal kalimat dengan melihat SUBJEK bagian utama kalimatnya: jika subjek melakukan aksi → V-ing; jika subjek dikenai aksi → V3!',
   },
   'en-us-b2-u7-tata-bahasa': {
-    headline: 'Aturan Subjek Identik: Mengeliminasi Subjek Tidak Nyambungs',
+    headline: 'Aturan Subjek Identik: Menghindari Subjek Pembuka yang Tidak Selaras',
     subtitle: 'Jebakan tata bahasa nomor satu pada esai pascasarjana, GMAT, dan penulisan esai bahasa Inggris adalah pembuka kalimat V-ing/V3 yang subjeknya tidak cocok dengan subjek bagian utama kalimat!',
     items: [
       {
@@ -1057,12 +1057,12 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/ˈwɔːkɪŋ ˈɪntuː ðə læb/',
         meaning: 'Contoh Subjek Tidak Nyambung: seolah-olah \'sampel\' yang berjalan kaki masuk ke lab!',
         mnemonic: 'Subjek tepat sesudah koma WAJIB pelaku dari aksi partisip di depan koma (\'Walking into the lab, the researcher noticed...\').',
-        speakText: 'Walking into the lab, the samples... (SALAH!)',
+        speakText: 'Walking into the lab, the samples...',
       },
       {
         symbol: 'Once approved, the plan...',
-        reading: '/wʌns dɪˈplɔɪd ðə pætʃ/',
-        meaning: 'Begitu dirilis, tambalan kode tersebut... (Subjek \'the patch\' cocok karena ia yang dirilis)',
+        reading: '/wʌns əˈpruːvd ðə plæn/',
+        meaning: 'Begitu disetujui, rencana tersebut... (Subjek \'the plan\' cocok karena ia yang disetujui)',
         mnemonic: 'Kata hubung waktu/syarat (\'Once / When / While / If / Unless\') + V3/V-ing sangat ampuh memadatkan prosa ilmiah.',
         speakText: 'Once approved, the plan moved forward.',
       },
@@ -1175,14 +1175,14 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/ˌnɑːnnɪˈɡoʊʃəbəl/ • /ˈdiːlˌbreɪkər/',
         meaning: 'Syarat mutlak yang jika dilanggar membatalkan seluruh kesepakatan',
         mnemonic: 'Misalnya kepatuhan privasi data atau hak kekayaan intelektual inti.',
-        speakText: 'non-negotiable / dealbreaker',
+        speakText: 'non-negotiable, dealbreaker',
       },
       {
         symbol: 'sweeten the pot / offer',
         reading: '/ˈswiːtən ðə ˈɔːfər/',
         meaning: 'Menambahkan insentif ekstra (bonus/saham/fleksibilitas) agar tawaran lebih menarik',
         mnemonic: 'Jika gaji pokok sudah mentok di batas atas pita gaji, perusahaan bisa sweeten the offer lewat sign-on bonus atau equity.',
-        speakText: 'sweeten the pot / offer',
+        speakText: 'sweeten the offer',
       },
       {
         symbol: 'meet halfway',
@@ -1222,7 +1222,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/ɪn ði ɪˈvɛnt ʌv/',
         meaning: 'Apabila terjadi (peristiwa darurat/wanprestasi) — diikuti Frasa Kata Benda',
         mnemonic: 'Berbeda dari \'if\' biasa, \'in the event of a breach\' dipakai di kontrak formal untuk skenario kontingensi.',
-        speakText: 'in the event of / in case of',
+        speakText: 'in the event of',
       },
       {
         symbol: 'unless notified in writing',
@@ -1325,7 +1325,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
   // Level B2 — UNIT 9 (GP-EN-B2-009)
   // ===========================================================================
   'en-us-b2-u9-kosakata': {
-    headline: 'Kosakata Inti Soal Inferensi & Bukti pada bacaan artikel panjang',
+    headline: 'Kosakata Inti Soal Inferensi & Bukti pada Bacaan Artikel Panjang',
     subtitle: 'Pahami perbedaan tajam antara apa yang tersirat oleh penulis (\'imply\') dan apa yang disimpulkan pembaca (\'infer\'), serta jebakan klaim ekstrem!',
     items: [
       {
@@ -1359,7 +1359,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
     ],
     grammarSummary: {
       code: 'GP-EN-B2-009',
-      title: 'Logical Inference vs. Kata Mutlak yang Menjebak in Reading Passages',
+      title: 'Inferensi Logis vs. Jebakan Kata Mutlak pada Bacaan Akademik',
       formula: 'Valid Inference: hedged logical necessity | Extreme Traps: solely / entirely / never / impossible',
       formulaReading: 'Not until 1950 did archival records appear → Records prior to 1950 were unavailable.',
       explanation: 'Pada soal membaca pemahaman tersirat (\'What can be inferred from paragraph 3?\'), jawaban benar TIDAK pernah melompat jauh dari bukti teks. Pilihan jawaban yang memakai kata mutlak seperti \'solely\', \'completely eliminated\', atau \'impossible\' hampir selalu jebakan salah!',
@@ -1379,7 +1379,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Hati-hati kata \'predate\' (/priːˈdeɪt/): artinya \'sudah ada LEBIH DULU sebelum X\' (pre + date), bukan berburu mangsa (predator)!',
   },
   'en-us-b2-u9-tata-bahasa': {
-    headline: 'Membedah Kalimat Panjang ujian bahasa Inggris: Appositives & \'whereby / in which\'',
+    headline: 'Membedah Kalimat Panjang Akademik: Appositives & \'whereby / in which\'',
     subtitle: 'Kalimat bacaan artikel panjang rata-rata sepanjang 30–45 kata! Kuasai kerangka aposisi berjeda tanda pisah dan kata sambung \'whereby\' untuk menangkap tulang punggung ide.',
     items: [
       {
@@ -1433,7 +1433,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Perhatikan ejaan dan pelafalan Amerika \'process\': /ˈprɑːsɛs/ (vokal /ɑː/ seperti \'father\', bukan /ˈproʊsɛs/ ala Kanada/Inggris).',
   },
   'en-us-b2-u9-diskusi-toefl': {
-    headline: 'Menaklukkan Soal 2 Poin Terakhir bacaan artikel panjang: Prose Summary',
+    headline: 'Menaklukkan Soal 2 Poin Terakhir Bacaan Artikel Panjang: Prose Summary',
     subtitle: 'Soal pamungkas setiap bacaan panjang bernilai 2 poin: Anda harus memilih 3 ide payung utama dan membuang 3 detail sempit atau pernyataan keliru!',
     items: [
       {
@@ -1566,7 +1566,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/ðə fækt ðæt ... səɡˈdʒɛsts/',
         meaning: 'Kenyataan bahwa [fakta audio] menunjukkan...',
         mnemonic: 'Mengubah bagian kalimat fakta eksperimen menjadi subjek kalimat utuh (\'That / The fact that X occurred demonstrates Y\').',
-        speakText: 'The fact that [S + V] suggests...',
+        speakText: 'The fact that data gaps exist suggests a deeper issue.',
       },
       {
         symbol: 'precisely the opposite',
@@ -1598,7 +1598,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
     contrastiveTip: 'Ingat: \'Contrary to\' adalah frasa kata depan sehingga diikuti Kata Benda (\'Contrary to the reading\'s view\'), BUKAN bagian kalimat S+V langsung (*\'Contrary to the author thinks\'* -> SALAH)!',
   },
   'en-us-b2-u10-diskusi-toefl': {
-    headline: 'Menyempurnakan Penyampaian Lisan & Tertulis Tugas Terpadu ujian bahasa Inggris',
+    headline: 'Menyempurnakan Penyampaian Lisan & Tertulis Tugas Terpadu Ujian Bahasa Inggris',
     subtitle: 'Gabungkan penanda urutan kohesif, atribusi sumber yang jernih, dan parafrasa padat agar respons 60 detik maupun esai 225 kata mengalir mulus.',
     items: [
       {
@@ -1606,14 +1606,14 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         reading: '/wɪð rɪˈspɛkt tuː/',
         meaning: 'Terkait dengan / berkenaan dengan aspek [Topik],',
         mnemonic: 'Pembuka paragraf transisi yang jauh lebih spesifik dan elegan daripada sekadar \'Second, about costs...\'.',
-        speakText: 'With respect to [Topic],',
+        speakText: 'With respect to financing,',
       },
       {
         symbol: 'attribute [X] to [Y]',
         reading: '/əˈtrɪbjuːt ... tuː/',
         meaning: 'Mengaitkan / menisbahkan bahwa [akibat X] disebabkan oleh [faktor Y]',
         mnemonic: 'Tekanan kata kerja di suku kata KEDUA (/əˈtrɪbjuːt/), sedangkan kata benda \'attribute\' di suku kata PERTAMA (/ˈætrɪbjuːt/)!',
-        speakText: 'attribute [X] to [Y]',
+        speakText: 'The lecturer attributes the decline to erosion.',
       },
       {
         symbol: 'unintended consequence',
