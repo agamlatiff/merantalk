@@ -16,9 +16,10 @@ func NewHelper() *Helper {
 	return &Helper{}
 }
 
-// CalculateCurriculumUnlocks computes unlock statuses, overall progression metrics, and locates current active lesson
+// CalculateCurriculumUnlocks computes unlock statuses, overall progression metrics, and locates current active lesson.
+// For authenticated learners, Lesson 1 of every curriculum unit is always unlocked so users can jump between units,
+// while Lesson 2+ within each unit unlock sequentially as prior lessons in that same unit are completed.
 func (h *Helper) CalculateCurriculumUnlocks(units []UnitNodeResponse) ([]UnitNodeResponse, int, int, int, *string) {
-	allPreviousCompleted := true
 	totalLessons := 0
 	completedLessons := 0
 	var currentLessonID *string
@@ -32,40 +33,32 @@ func (h *Helper) CalculateCurriculumUnlocks(units []UnitNodeResponse) ([]UnitNod
 			continue
 		}
 
-		units[i].IsUnlocked = allPreviousCompleted
+		units[i].IsUnlocked = true
 		unitTotal := len(units[i].Lessons)
 		unitCompleted := 0
+		unitPrevCompleted := true
 
 		for j := range units[i].Lessons {
 			totalLessons++
 			lesson := &units[i].Lessons[j]
-			lesson.IsUnlocked = allPreviousCompleted
+			isFirstInUnit := j == 0
+			lesson.IsUnlocked = isFirstInUnit || unitPrevCompleted
 
 			if lesson.IsCompleted {
 				completedLessons++
 				unitCompleted++
 			} else {
-				if allPreviousCompleted && currentLessonID == nil {
+				if lesson.IsUnlocked && currentLessonID == nil {
 					id := lesson.ID
 					currentLessonID = &id
 				}
-				allPreviousCompleted = false
+				unitPrevCompleted = false
 			}
 		}
 
 		if unitTotal > 0 {
 			units[i].TotalLessons = unitTotal
 			units[i].CompletedLessons = unitCompleted
-		}
-
-		effectiveTotal := unitTotal
-		effectiveCompleted := unitCompleted
-		if effectiveTotal == 0 {
-			effectiveTotal = units[i].TotalLessons
-			effectiveCompleted = units[i].CompletedLessons
-		}
-		if effectiveTotal > 0 && effectiveCompleted < effectiveTotal {
-			allPreviousCompleted = false
 		}
 	}
 

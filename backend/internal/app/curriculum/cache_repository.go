@@ -35,7 +35,7 @@ local ver = redis.call("GET", KEYS[1])
 if not ver then
 	ver = "0"
 end
-local dataKey = "curriculum:{" .. ARGV[1] .. "}:v" .. ver .. ":" .. ARGV[2]
+local dataKey = "curriculum:{" .. ARGV[1] .. "}:u2v" .. ver .. ":" .. ARGV[2]
 local data = redis.call("GET", dataKey)
 return {ver, data}
 `)
@@ -66,7 +66,7 @@ func curriculumActiveLangKey(userID string) string {
 }
 
 func curriculumCacheKey(userID string, version string, languageID string) string {
-	return fmt.Sprintf("curriculum:{%s}:v%s:%s", userID, version, languageID)
+	return fmt.Sprintf("curriculum:{%s}:u2v%s:%s", userID, version, languageID)
 }
 
 func jitteredCurriculumTTL(ttl time.Duration) time.Duration {

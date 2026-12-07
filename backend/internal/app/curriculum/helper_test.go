@@ -120,7 +120,7 @@ func TestHelper_CalculateCurriculumUnlocks_SequentialPrerequisiteParity(t *testi
 		}
 	})
 
-	t.Run("locks out-of-order completed lesson across units when prior unit has incomplete lesson", func(t *testing.T) {
+	t.Run("unlocks Lesson 1 of subsequent unit while keeping sequential prerequisite within each unit", func(t *testing.T) {
 		units := []curriculum.UnitNodeResponse{
 			{
 				ID:       "unit-1",
@@ -134,21 +134,24 @@ func TestHelper_CalculateCurriculumUnlocks_SequentialPrerequisiteParity(t *testi
 				ID:       "unit-2",
 				UnitType: "curriculum",
 				Lessons: []curriculum.LessonNodeResponse{
-					{ID: "l-3", IsCompleted: true},
-					{ID: "l-4", IsCompleted: false},
+					{ID: "l-3", IsCompleted: false},
+					{ID: "l-4", IsCompleted: true},
 				},
 			},
 		}
 
 		out, total, completed, progress, currentID := helper.CalculateCurriculumUnlocks(units)
-		if !out[0].Lessons[0].IsUnlocked || !out[0].Lessons[1].IsUnlocked {
-			t.Errorf("expected l-1 and l-2 to be unlocked")
+		if !out[0].IsUnlocked || !out[0].Lessons[0].IsUnlocked || !out[0].Lessons[1].IsUnlocked {
+			t.Errorf("expected unit-1, l-1, and l-2 to be unlocked")
 		}
-		if out[1].IsUnlocked {
-			t.Errorf("expected unit-2 to remain locked while unit-1 has incomplete lesson")
+		if !out[1].IsUnlocked {
+			t.Errorf("expected unit-2 to be unlocked so learners can jump units")
 		}
-		if out[1].Lessons[0].IsUnlocked || out[1].Lessons[1].IsUnlocked {
-			t.Errorf("expected unit-2 lessons (including out-of-order completed l-3) to remain locked")
+		if !out[1].Lessons[0].IsUnlocked {
+			t.Errorf("expected unit-2 first lesson l-3 to be unlocked")
+		}
+		if out[1].Lessons[1].IsUnlocked {
+			t.Errorf("expected unit-2 second lesson l-4 (completed out-of-order) to remain locked when l-3 is incomplete")
 		}
 		if total != 4 || completed != 2 || progress != 50 {
 			t.Errorf("expected totals 4/2 (50%%), got %d/%d (%d%%)", total, completed, progress)

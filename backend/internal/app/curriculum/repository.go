@@ -498,19 +498,11 @@ const curriculumUnlockPredicateSQL = `
 				AND NOT EXISTS (
 					SELECT 1
 					FROM lessons prev_l
-					JOIN units prev_u ON prev_l.unit_id = prev_u.id
 					LEFT JOIN user_lesson_progress prev_ulp
 					  ON prev_l.id = prev_ulp.lesson_id AND prev_ulp.user_id = $2::uuid
-					WHERE prev_u.level_id = tl.level_id
-					  AND prev_u.unit_type = 'curriculum'
+					WHERE prev_l.unit_id = tl.unit_id
 					  AND COALESCE(prev_ulp.is_completed, false) = false
-					  AND (
-						(prev_u.order_index, prev_u.id) < (tl.unit_order, tl.unit_id)
-						OR (
-							prev_u.id = tl.unit_id
-							AND (prev_l.order_index, prev_l.id) < (tl.lesson_order, tl.id)
-						)
-					  )
+					  AND (prev_l.order_index, prev_l.id) < (tl.lesson_order, tl.id)
 				)
 			)
 		  )

@@ -386,13 +386,10 @@ func (m *MockRepository) isLessonUnlockedLocked(userID string, lessonID string) 
 	}
 
 	for _, l := range m.Lessons {
-		u := m.Units[l.UnitID]
-		if !isCurriculumUnit(u) || u.LevelID != curUnit.LevelID {
+		if l.UnitID != curUnit.ID {
 			continue
 		}
-		isPreceding := u.OrderIndex < curUnit.OrderIndex ||
-			(u.OrderIndex == curUnit.OrderIndex && u.ID < curUnit.ID) ||
-			(u.OrderIndex == curUnit.OrderIndex && u.ID == curUnit.ID && (l.OrderIndex < curLesson.OrderIndex || (l.OrderIndex == curLesson.OrderIndex && l.ID < curLesson.ID)))
+		isPreceding := l.OrderIndex < curLesson.OrderIndex || (l.OrderIndex == curLesson.OrderIndex && l.ID < curLesson.ID)
 
 		if isPreceding {
 			pKey := fmt.Sprintf("%s:%s", userID, l.ID)

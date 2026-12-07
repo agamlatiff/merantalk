@@ -29,7 +29,11 @@ export const FlashcardFlipCard: FC<FlashcardFlipCardProps> = ({
   const [shownIpaCardId, setShownIpaCardId] = useState<string | null>(null)
   const [audioWarningByCard, setAudioWarningByCard] = useState<{ id: string; msg: string } | null>(null)
   const isCharacterCard = card.part_of_speech.toLowerCase().includes('huruf')
-  const isExplanatoryMeaning = card.back_meaning.trim().length > 32
+  const trimmedFront = card.front_text.trim()
+  const trimmedBack = card.back_meaning.trim()
+  const isExplanatoryMeaning = trimmedBack.length > 32
+  const isCompactMeaning = !isExplanatoryMeaning && trimmedBack.length > 18
+  const isLongFrontText = !isCharacterCard && trimmedFront.length > 10
   const readingIsIpa = isIpaText(card.reading)
   const isIpaVisible = shownIpaCardId === card.id
   const activeAudioWarning = audioWarningByCard?.id === card.id ? audioWarningByCard.msg : null
@@ -69,7 +73,7 @@ export const FlashcardFlipCard: FC<FlashcardFlipCardProps> = ({
         style={{ perspective: '1200px' }}
       >
         <motion.div
-          className="relative w-full min-h-[360px] sm:min-h-[390px]"
+          className="relative w-full min-h-[340px] sm:min-h-[365px]"
           initial={false}
           animate={{ rotateY: isFlipped ? 180 : 0 }}
           transition={{ type: 'spring', stiffness: 260, damping: 24, mass: 0.9 }}
@@ -78,7 +82,7 @@ export const FlashcardFlipCard: FC<FlashcardFlipCardProps> = ({
           {/* ── FRONT FACE ── */}
           <div
             aria-hidden={isFlipped}
-            className={`absolute inset-0 bg-white border-2 border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-[0_6px_0_0_#E2E8F0] flex flex-col justify-between ${
+            className={`absolute inset-0 bg-white border-2 border-slate-200/90 rounded-3xl p-5 sm:p-6 shadow-[0_6px_0_0_#E2E8F0] flex flex-col justify-between ${
               isFlipped ? 'pointer-events-none' : ''
             }`}
             style={{ backfaceVisibility: 'hidden' }}
@@ -131,17 +135,21 @@ export const FlashcardFlipCard: FC<FlashcardFlipCardProps> = ({
               </div>
             </div>
 
-            <div className="relative z-10 flex flex-col items-center justify-center text-center my-auto py-4 px-2 pointer-events-none">
+            <div className="relative z-10 flex flex-col items-center justify-center text-center my-auto py-3 px-2 pointer-events-none">
               {isCharacterCard ? (
-                <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-3xl border-2 border-dashed border-slate-200 bg-slate-50/70 flex items-center justify-center shadow-inner">
+                <div className="relative w-32 h-32 sm:w-40 sm:h-40 rounded-3xl border-2 border-dashed border-slate-200 bg-slate-50/70 flex items-center justify-center shadow-inner">
                   <div aria-hidden="true" className="absolute inset-x-4 top-1/2 border-t border-dashed border-slate-200/90" />
                   <div aria-hidden="true" className="absolute inset-y-4 left-1/2 border-l border-dashed border-slate-200/90" />
-                  <h2 className="relative z-10 text-6xl sm:text-7xl font-brand font-black text-slate-900 leading-none select-none">
+                  <h2 className="relative z-10 text-5xl sm:text-6xl font-brand font-black text-slate-900 leading-none select-none">
                     {card.front_text}
                   </h2>
                 </div>
               ) : (
-                <h2 className="text-3xl sm:text-5xl font-brand font-black text-slate-900 tracking-tight leading-snug">
+                <h2
+                  className={`font-brand font-black text-slate-900 tracking-tight leading-snug ${
+                    isLongFrontText ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl'
+                  }`}
+                >
                   {card.front_text}
                 </h2>
               )}
@@ -162,7 +170,7 @@ export const FlashcardFlipCard: FC<FlashcardFlipCardProps> = ({
           {/* ── BACK FACE ── */}
           <div
             aria-hidden={!isFlipped}
-            className={`absolute inset-0 bg-white border-2 border-blue-200 rounded-3xl p-6 sm:p-8 shadow-[0_6px_0_0_#DBEAFE] flex flex-col justify-between ${
+            className={`absolute inset-0 bg-white border-2 border-blue-200 rounded-3xl p-5 sm:p-6 shadow-[0_6px_0_0_#DBEAFE] flex flex-col justify-between ${
               isFlipped ? '' : 'pointer-events-none'
             }`}
             style={{
@@ -208,12 +216,12 @@ export const FlashcardFlipCard: FC<FlashcardFlipCardProps> = ({
               </div>
             </div>
 
-            <div className="relative z-10 flex flex-col items-center text-center space-y-2.5 my-auto py-3 pointer-events-none">
+            <div className="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-center text-center space-y-2 py-2 overflow-y-auto pointer-events-none">
               <p
                 className={
                   isCharacterCard
-                    ? 'text-3xl sm:text-4xl font-brand font-black text-slate-900 leading-none'
-                    : 'text-sm font-bold text-slate-500'
+                    ? 'text-2xl sm:text-3xl font-brand font-black text-slate-900 leading-none'
+                    : 'text-xs sm:text-sm font-bold text-slate-500'
                 }
               >
                 {card.front_text}
@@ -222,7 +230,7 @@ export const FlashcardFlipCard: FC<FlashcardFlipCardProps> = ({
                 (readingIsIpa ? (
                   <div className="flex flex-col items-center gap-1.5 pointer-events-auto">
                     {isIpaVisible && (
-                      <p className="text-sm sm:text-base font-mono font-bold text-blue-600 px-3 py-1 rounded-xl bg-blue-50/80 border border-blue-100">
+                      <p className="text-xs sm:text-sm font-mono font-bold text-blue-600 px-3 py-1 rounded-xl bg-blue-50/80 border border-blue-100">
                         {card.reading}
                       </p>
                     )}
@@ -239,18 +247,22 @@ export const FlashcardFlipCard: FC<FlashcardFlipCardProps> = ({
                     </button>
                   </div>
                 ) : (
-                  <p className="text-xs sm:text-sm font-mono font-bold text-blue-700 px-3.5 py-1.5 rounded-xl bg-blue-50/85 border border-blue-200/75 max-w-sm leading-snug">
+                  <p className="text-xs font-mono font-bold text-blue-700 px-3 py-1 rounded-xl bg-blue-50/85 border border-blue-200/75 max-w-sm leading-snug">
                     {card.reading}
                   </p>
                 ))}
               {isExplanatoryMeaning ? (
-                <div className="w-full max-w-sm rounded-2xl border border-slate-200/80 bg-slate-50/85 px-4 py-3">
-                  <p className="text-sm sm:text-[15px] font-semibold text-slate-700 leading-relaxed">
+                <div className="w-full max-w-sm max-h-32 overflow-y-auto pointer-events-auto rounded-2xl border border-slate-200/80 bg-slate-50/85 px-3.5 py-2.5">
+                  <p className="text-xs sm:text-[13px] font-semibold text-slate-700 leading-relaxed">
                     {card.back_meaning}
                   </p>
                 </div>
+              ) : isCompactMeaning ? (
+                <h3 className="text-base sm:text-lg font-brand font-extrabold text-slate-900 leading-snug max-w-sm">
+                  {card.back_meaning}
+                </h3>
               ) : (
-                <h3 className="text-2xl sm:text-3xl font-brand font-black text-slate-900 leading-snug">
+                <h3 className="text-xl sm:text-2xl font-brand font-black text-slate-900 leading-snug">
                   {card.back_meaning}
                 </h3>
               )}

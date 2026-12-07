@@ -1444,8 +1444,8 @@ func TestCalculateCurriculumUnlocks_ComputesCountsWithoutPreAggregation(t *testi
 	if out[0].TotalLessons != 2 || out[0].CompletedLessons != 1 {
 		t.Errorf("expected unit-1 counts computed dynamically as 2/1, got %d/%d", out[0].TotalLessons, out[0].CompletedLessons)
 	}
-	if out[1].IsUnlocked {
-		t.Errorf("expected unit-2 to remain locked while unit-1 has incomplete lessons even when TotalLessons started at 0")
+	if !out[1].IsUnlocked || len(out[1].Lessons) != 1 || !out[1].Lessons[0].IsUnlocked {
+		t.Errorf("expected unit-2 and its first lesson l-3 to be unlocked while unit-1 is incomplete")
 	}
 	if currentID == nil || *currentID != "l-2" {
 		t.Errorf("expected currentLessonID 'l-2', got %v", currentID)
@@ -2439,6 +2439,7 @@ func TestProUserUnitSkipPrivilege(t *testing.T) {
 	cRepo.Lessons["lesson-1"] = &curriculum.LessonNodeResponse{ID: "lesson-1", UnitID: "unit-1", Title: "Lesson 1.1", OrderIndex: 1, XPReward: 15, IsCompleted: false}
 	cRepo.Lessons["lesson-2"] = &curriculum.LessonNodeResponse{ID: "lesson-2", UnitID: "unit-2", Title: "Lesson 2.1", OrderIndex: 1, XPReward: 15, IsCompleted: false}
 	cRepo.Lessons["lesson-3"] = &curriculum.LessonNodeResponse{ID: "lesson-3", UnitID: "unit-3", Title: "Lesson 3.1", OrderIndex: 1, XPReward: 20, IsCompleted: false}
+	cRepo.Lessons["lesson-3-2"] = &curriculum.LessonNodeResponse{ID: "lesson-3-2", UnitID: "unit-3", Title: "Lesson 3.2", OrderIndex: 2, XPReward: 20, IsCompleted: false}
 
 	lRepo.Enrollments["enr-pro"] = &language.UserLanguageEnrollment{
 		ID:             "enr-pro",
@@ -2490,25 +2491,32 @@ func TestProUserUnitSkipPrivilege(t *testing.T) {
 		t.Errorf("expected CurrentLessonID to point to first uncompleted lesson-1, got %v", proCurr.CurrentLessonID)
 	}
 
-	// 2. Pro user can open Unit 3 lesson directly in GetLessonDetail
-	proDetail, err := uc.GetLessonDetail(ctx, "user-pro", "lesson-3")
+	// 2. Pro user can open any lesson directly (including Lesson 2+ of Unit 3) in GetLessonDetail
+	proDetail, err := uc.GetLessonDetail(ctx, "user-pro", "lesson-3-2")
 	if err != nil {
-		t.Fatalf("expected Pro user to open Unit 3 lesson without error, got %v", err)
+		t.Fatalf("expected Pro user to open Unit 3 Lesson 2 without error, got %v", err)
 	}
 	if proDetail == nil || !proDetail.IsUnlocked {
 		t.Fatalf("expected Pro lesson detail to be unlocked, got %+v", proDetail)
 	}
 
-	// 3. Free user still sees Unit 2 & Unit 3 locked and gets ErrLessonLocked for Unit 3 lesson
+	// 3. Free user gets Lesson 1 of every unit unlocked (can jump to Unit 3 Lesson 1),
+	//    while Lesson 2+ within a unit (lesson-3-2) remains locked until previous lessons in that unit finish.
 	freeCurr, err := uc.GetCurriculum(ctx, "user-free", &curriculum.GetCurriculumRequest{LanguageID: langID})
 	if err != nil {
 		t.Fatalf("expected Free GetCurriculum to succeed, got %v", err)
 	}
-	if !freeCurr.Units[0].IsUnlocked || freeCurr.Units[1].IsUnlocked || freeCurr.Units[2].IsUnlocked {
-		t.Errorf("expected only Unit 1 unlocked for Free user, got u1=%v u2=%v u3=%v",
+	if !freeCurr.Units[0].IsUnlocked || !freeCurr.Units[1].IsUnlocked || !freeCurr.Units[2].IsUnlocked {
+		t.Errorf("expected all units unlocked for Free user unit-jumping, got u1=%v u2=%v u3=%v",
 			freeCurr.Units[0].IsUnlocked, freeCurr.Units[1].IsUnlocked, freeCurr.Units[2].IsUnlocked)
 	}
-	if _, err := uc.GetLessonDetail(ctx, "user-free", "lesson-3"); !errors.Is(err, curriculum.ErrLessonLocked) {
-		t.Fatalf("expected ErrLessonLocked for Free user opening Unit 3 lesson, got %v", err)
+	if len(freeCurr.Units[2].Lessons) != 2 || !freeCurr.Units[2].Lessons[0].IsUnlocked || freeCurr.Units[2].Lessons[1].IsUnlocked {
+		t.Errorf("expected Unit 3 Lesson 1 unlocked and Lesson 2 locked for Free user, got %+v", freeCurr.Units[2].Lessons)
+	}
+	if unitEntryDetail, err := uc.GetLessonDetail(ctx, "user-free", "lesson-3"); err != nil || unitEntryDetail == nil || !unitEntryDetail.IsUnlocked {
+		t.Fatalf("expected Free user to open Unit 3 Lesson 1 directly, got detail=%+v err=%v", unitEntryDetail, err)
+	}
+	if _, err := uc.GetLessonDetail(ctx, "user-free", "lesson-3-2"); !errors.Is(err, curriculum.ErrLessonLocked) {
+		t.Fatalf("expected ErrLessonLocked for Free user opening Unit 3 Lesson 2 out of order, got %v", err)
 	}
 }

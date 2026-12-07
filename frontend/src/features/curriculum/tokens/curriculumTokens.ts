@@ -119,7 +119,7 @@ export const MAP_MODAL_TOKENS = {
     locked: 'Sesi Terkunci',
   },
   lockedDescription:
-    'Sesi ini masih terkunci. Selesaikan seluruh lesson sebelumnya secara berurutan atau aktifkan bahasa ini terlebih dahulu.',
+    'Sesi ini masih terkunci. Selesaikan pelajaran sebelumnya di unit ini atau aktifkan bahasa ini terlebih dahulu.',
 } as const
 
 /**
