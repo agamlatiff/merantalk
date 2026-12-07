@@ -243,7 +243,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
         symbol: 'クレジットカードが使えます',
         reading: 'kurejitto kaado ga tsukaemasu',
         meaning: 'Kartu kredit dapat digunakan',
-        mnemonic: '使います (Golongan 1) berubah vokal i menjadi e: 使えます, dengan partikel が.',
+        mnemonic: '使います (Grup 1) berubah vokal i menjadi e: 使えます, dengan partikel が.',
         speakText: 'クレジットカードが使えます',
       },
       {
@@ -287,7 +287,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
         symbol: '自転車を止められますか',
         reading: 'jitensha o tomeraremasu ka',
         meaning: 'Apakah sepeda bisa diparkir di sini?',
-        mnemonic: '止めます (Golongan 2) berubah menjadi 止められます saat menyatakan kemungkinan.',
+        mnemonic: '止めます (Grup 2) berubah menjadi 止められます saat menyatakan kemungkinan.',
         speakText: '自転車を止められますか',
       },
       {
@@ -1318,7 +1318,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
         symbol: 'この小説は世界中で読まれています',
         reading: 'kono shousetsu wa sekaijuu de yomarete imasu',
         meaning: 'Novel ini dibaca di seluruh dunia',
-        mnemonic: '読む (Golongan 1) berubah vokal u ke a + れる menjadi 読まれる.',
+        mnemonic: '読む (Grup 1) berubah vokal u ke a + れる menjadi 読まれる.',
         speakText: 'この小説は世界中で読まれています',
       },
       {
@@ -1342,7 +1342,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
   'n3-u8-praktik-terpadu': {
     headline: 'Praktik Terpadu: Pengalaman Kalimat Pasif',
     subtitle:
-      'Latih mengubah kata kerja Golongan 1, 2, dan 3 ke bentuk pasif untuk menceritakan pujian, tugas, maupun kejadian tidak nyaman.',
+      'Latih mengubah kata kerja Grup 1, 2, dan 3 ke bentuk pasif untuk menceritakan pujian, tugas, maupun kejadian tidak nyaman.',
     items: [
       {
         symbol: '上司に発表を褒められました',
@@ -1374,7 +1374,7 @@ export const LESSON_INTRO_DECKS_N4_N1_EXPANSION: Record<string, LessonIntroDeck>
       },
     ],
     contrastiveTip:
-      'Jangan bingung antara bentuk pasif dan bentuk potensial Golongan 2 yang sama-sama berakhiran ～られる; bedakan lewat konteks kalimat dan adanya pelaku berpartikel に.',
+      'Jangan bingung antara bentuk pasif dan bentuk potensial Grup 2 yang sama-sama berakhiran ～られる; bedakan lewat konteks kalimat dan adanya pelaku berpartikel に.',
   },
 
   // Unit 9: GP-JA-N3-009 (～たばかり)

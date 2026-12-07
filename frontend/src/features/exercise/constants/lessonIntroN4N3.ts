@@ -415,7 +415,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
         symbol: 'つけなければなりません',
         reading: 'tsukenakereba narimasen',
         meaning: 'Harus mengenakan (masker/sarung tangan)',
-        mnemonic: 'Kata kerja kelompok 2 (つける): cukup ganti る menjadi なければなりません.',
+        mnemonic: 'Kata kerja Grup 2 (つける): cukup ganti る menjadi なければなりません.',
         speakText: '手袋とマスクをつけなければなりません',
       },
     ],
@@ -475,14 +475,14 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
         symbol: '電源を切らなければなりません',
         reading: 'dengen o kiranakereba narimasen',
         meaning: 'Harus mematikan daya/listrik',
-        mnemonic: '切る (kiru) termasuk kelompok 1 (Godan), sehingga bentuk ない nya 切らない (kiranai).',
+        mnemonic: '切る (kiru) termasuk Grup 1 (Godan), sehingga bentuk ない nya 切らない (kiranai).',
         speakText: '帰る前に、パソコンの電源を全部切らなければなりません',
       },
       {
         symbol: '起きなければなりません',
         reading: 'okinakereba narimasen',
         meaning: 'Harus bangun (tidur)',
-        mnemonic: '起きる (okiru) termasuk kelompok 2 (Ichidan), bentuk ない nya 起きない (okinai).',
+        mnemonic: '起きる (okiru) termasuk Grup 2 (Ichidan), bentuk ない nya 起きない (okinai).',
         speakText: '明日の朝は五時に起きなければなりません',
       },
       {
@@ -494,7 +494,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       },
     ],
     contrastiveTip:
-      'Hati-hati pada 切る (kiru = memotong/mematikan daya) dan 起きる (okiru = bangun). 切る adalah kelompok 1 (切らない), sedangkan 起きる kelompok 2 (起きない).',
+      'Hati-hati pada 切る (kiru = memotong/mematikan daya) dan 起きる (okiru = bangun). 切る adalah Grup 1 (切らない), sedangkan 起きる Grup 2 (起きない).',
   },
 
   // =========================================================================
@@ -553,34 +553,34 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
   'n4-u4-pola-utama': {
     headline: 'Sebutkan Kemampuan (～られる / ～える)',
     subtitle:
-      'Pelajari cara mengubah kata kerja kelompok 1, 2, dan 3 menjadi bentuk "bisa" (potensial) untuk menyatakan kemampuan atau izin fasilitas.',
+      'Pelajari cara mengubah kata kerja Grup 1, 2, dan 3 menjadi bentuk "bisa" (potensial) untuk menyatakan kemampuan atau izin fasilitas.',
     items: [
       {
         symbol: '払えません',
         reading: 'haraemasen',
         meaning: 'Tidak bisa membayar',
-        mnemonic: 'Kelompok 1: ubah vokal i ke e (払います haraimasu -> 払えます haraemasu).',
+        mnemonic: 'Grup 1: ubah vokal i ke e (払います haraimasu -> 払えます haraemasu).',
         speakText: 'ここでは現金で払えません',
       },
       {
         symbol: '食べられます',
         reading: 'taberaremasu',
         meaning: 'Bisa makan',
-        mnemonic: 'Kelompok 2: ganti ます dengan られます (食べます -> 食べられます).',
+        mnemonic: 'Grup 2: ganti ます dengan られます (食べます -> 食べられます).',
         speakText: '食べられます',
       },
       {
         symbol: '運転できます',
         reading: 'unten dekimasu',
         meaning: 'Bisa menyetir',
-        mnemonic: 'Kelompok 3: する selalu berubah menjadi できる (運転する -> 運転できる).',
+        mnemonic: 'Grup 3: する selalu berubah menjadi できる (運転する -> 運転できる).',
         speakText: '運転できます',
       },
       {
         symbol: '入れます',
         reading: 'hairemasu',
         meaning: 'Bisa masuk',
-        mnemonic: '入る (hairu) adalah kelompok 1, sehingga bentuk potensialnya 入れる (haireru / hairemasu).',
+        mnemonic: '入る (hairu) adalah Grup 1, sehingga bentuk potensialnya 入れる (haireru / hairemasu).',
         speakText: '大浴場は夜の十一時まで入れます',
       },
     ],
@@ -895,7 +895,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
         symbol: '寝たほうがいいですよ',
         reading: 'neta hou ga ii desu yo',
         meaning: 'Sebaiknya tidur yang cukup',
-        mnemonic: '寝る (neru) adalah kelompok 2, sehingga bentuk-た nya 寝た (neta).',
+        mnemonic: '寝る (neru) adalah Grup 2, sehingga bentuk-た nya 寝た (neta).',
         speakText: 'よく寝たほうがいいですよ',
       },
       {
@@ -1291,7 +1291,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
         symbol: '帰ったら',
         reading: 'kaettara',
         meaning: 'Setelah pulang / kembali',
-        mnemonic: '帰る (kaeru) adalah kelompok 1, jadi bentuk-た nya 帰った -> 帰ったら.',
+        mnemonic: '帰る (kaeru) adalah Grup 1, jadi bentuk-た nya 帰った -> 帰ったら.',
         speakText: 'インドネシアへ帰ったら、日本料理の店を開きたいです',
       },
       {
@@ -1317,7 +1317,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       },
     ],
     contrastiveTip:
-      'Hati-hati mengubah 帰る (pulang): meskipun berakhiran る, 帰る adalah kelompok 1 (Godan), jadi bentuknya 帰ったら (BUKAN 帰たら).',
+      'Hati-hati mengubah 帰る (pulang): meskipun berakhiran る, 帰る adalah Grup 1 (Godan), jadi bentuknya 帰ったら (BUKAN 帰たら).',
   },
 
   // =========================================================================
@@ -1675,7 +1675,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       {
         symbol: '控える',
         reading: 'hikaeru',
-        meaning: 'Mengurangi / menahan diri dari (gula, kopi, dll.)',
+        meaning: 'Mengurangi / menahan diri dari (gula, kopi, dan sebagainya)',
         mnemonic: 'Contoh: 甘い飲み物を控える (mengurangi minuman manis).',
         speakText: '甘い飲み物を控えて水を多く飲みます',
       },
@@ -2969,7 +2969,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       },
     ],
     contrastiveTip:
-      'Untuk kata kerja する (kelompok 3), bentuk pasifnya selalu される (例: 発表する -> 発表される, 承認する -> 承認される).',
+      'Untuk kata kerja する (Grup 3), bentuk pasifnya selalu される (contoh: 発表する -> 発表される, 承認する -> 承認される).',
   },
   'n3-u8-pola-utama': {
     headline: 'Kuasai Pola Pasif Langsung & Pasif Penderitaan',
@@ -2980,7 +2980,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
         symbol: '盗まれてしまいました',
         reading: 'nusumarete shimaimashita',
         meaning: 'Dicuri (saya mengalami kerugian dicuri)',
-        mnemonic: 'Kelompok 1: ubah vokal u ke a + れる (盗む nusumu -> 盗まれる nusumareru).',
+        mnemonic: 'Grup 1: ubah vokal u ke a + れる (盗む nusumu -> 盗まれる nusumareru).',
         speakText: '自転車が誰かに盗まれてしまいました',
       },
       {
@@ -3006,7 +3006,7 @@ export const LESSON_INTRO_DECKS_N4_N3: Record<string, LessonIntroDeck> = {
       },
     ],
     contrastiveTip:
-      'Jangan tertukar bentuk pasif dan potensial pada kata kerja kelompok 2 (keduanya memakai ～られる)! Bedakan lewat partikel pelaku に (pasif: 先生に褒められた) vs objek が (potensial).',
+      'Jangan tertukar bentuk pasif dan potensial pada kata kerja Grup 2 (keduanya memakai ～られる)! Bedakan lewat partikel pelaku に (pasif: 先生に褒められた) vs objek が (potensial).',
   },
   'n3-u8-dengar-baca': {
     headline: 'Simak & Baca Berita & Kalimat Pasif',
