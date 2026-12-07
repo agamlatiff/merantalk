@@ -7255,7 +7255,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
     contrastiveTip: "上手 meskipun terasa seperti sifat dalam bahasa Indonesia, di bahasa Jepang berstatus Sifat-Na → harus 上手に なります (bukan 上手く).",
   },
   'n5-u25-persiapan-ujian-tahap5': {
-    headline: "Gabungkan Te, Nai & Perubahan",
+    headline: "Gabungkan Te, Nai, Wajib & Perubahan",
     subtitle: "Ulasan terpadu menyambung dua sifat berurutan, beradaptasi dengan kehidupan baru, dan target tahun depan.",
     kanaLinkScript: 'kanji',
     items: [
@@ -7355,7 +7355,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
     contrastiveTip: "Jika sudah hafal Bentuk-TE (かって, のんで, よんで), tinggal ganti て→た / で→だ untuk mendapat Bentuk-TA (かった, のんだ, よんだ)!",
   },
   'n5-cerita-kegiatan-akhir-pekan': {
-    headline: "Kegiatan Akhir Pekan (-Tari -Tari)",
+    headline: "Kegiatan Akhir Pekan & Urutan Lampau",
     subtitle: "Ceritakan beberapa aktivitas akhir pekan sebagai contoh dengan pola ～たり～たり します dan urutan waktu ～た あとで.",
     kanaLinkScript: 'kanji',
     items: [
@@ -7555,7 +7555,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
     contrastiveTip: "Jangan gunakan います pada pola pengalaman; kepemilikan pengalaman selalu memakai あります / ありません.",
   },
   'n5-unit26-praktik-4-keterampilan': {
-    headline: "Ceritakan Liburan & Pengalamanmu",
+    headline: "Ceritakan Pengalaman & Akhir Pekanmu",
     subtitle: "Gabungkan cerita akhir pekan (-たり), urutan waktu (-た あとで), serta pengalaman wisata dalam percakapan utuh.",
     kanaLinkScript: 'kanji',
     items: [
@@ -7678,14 +7678,14 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         reading: "oyogu no ga suki",
         meaning: "Suka berenang",
         mnemonic: "Bentuk Kamus + のが 好きです = menyukai kegiatan tersebut.",
-        speakText: "わたしはおおよぐのがすきです",
+        speakText: "わたしはおよぐのがすきです",
       },
       {
         symbol: "書くことが できます",
         reading: "kaku koto ga dekimasu",
         meaning: "Bisa menulis",
         mnemonic: "ひらがなと カタカナを 書くことが できます.",
-        speakText: "ひらがなをかくとこができます",
+        speakText: "ひらがなをかくことができます",
       },
       {
         symbol: "読むことが できます",
@@ -7705,7 +7705,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
     contrastiveTip: "Untuk mengubah kata kerja menjadi kata benda (\"berenang\", \"membaca\"), tempelkan こと atau の setelah Bentuk Kamus!",
   },
   'n5-u27-waktu-maeni-dan-toki': {
-    headline: "Sebelum (Mae Ni) vs Saat (Toki)",
+    headline: "Bedakan Sebelum (Mae Ni) vs Saat (Toki)",
     subtitle: "Bedakan dua penanda waktu penting: [Kamus] まえに (\"sebelum melakukan\") dan とき (\"ketika/saat kondisi terjadi\").",
     kanaLinkScript: 'hiragana',
     items: [
@@ -7835,7 +7835,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         reading: "kaeru mae ni",
         meaning: "Sebelum pulang",
         mnemonic: "うちへ 帰る まえに、電話を かけます.",
-        speakText: "うちへかえるまえにでんわします",
+        speakText: "うちへかえるまえにでんわをかけます",
       },
       {
         symbol: "行く まえに (いくまえに)",
@@ -7855,7 +7855,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
     contrastiveTip: "Perhatikan beda makna di depan とき: 日本へ 行く とき (\"saat dalam perjalanan menuju Jepang\") vs 日本へ 来た とき (\"saat sudah tiba di Jepang\").",
   },
   'n5-unit27-praktik-4-keterampilan': {
-    headline: "Ceritakan Bakat & Rutinitas Waktu",
+    headline: "Ceritakan Hobi, Bakat & Rutinitas",
     subtitle: "Kontraskan まえに vs あとで serta ceritakan pengalaman masa lalu saat anak-anak dan masa muda.",
     kanaLinkScript: 'kanji',
     items: [
@@ -8128,7 +8128,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         reading: "kinou katta hon",
         meaning: "Buku yang kubeli kemarin",
         mnemonic: "わたしが きのう 買った 本は おもしろいです.",
-        speakText: "きのうかったほんはたかかったです",
+        speakText: "きのうかったほんはおもしろいです",
       },
       {
         symbol: "来ない と 思います",
@@ -8155,7 +8155,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
     contrastiveTip: "Klausa penjelas bisa pula memakai bentuk ingin (~たい): 行きたい 所 (\"tempat yang ingin dikunjungi\"), 食べたい 物 (\"makanan yang ingin dimakan\").",
   },
   'n5-u28-persiapan-ujian-tahap6': {
-    headline: "Gabungkan Lampau, Santai & Opini",
+    headline: "Gabungkan Lampau, Hobi, Santai & Opini",
     subtitle: "Ulasan terpadu percakapan kasual akrab (うん/ううん), opini rapat, dan kalimat tempat tinggal.",
     kanaLinkScript: 'kanji',
     items: [
@@ -8248,7 +8248,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         symbol: "どこへも 行きたくない",
         reading: "doko e mo ikitakunai",
         meaning: "Tidak ingin pergi ke mana-mana",
-        mnemonic: "どこか + も dengan kata kerja negatif berarti \"ke mana pun tidak\".",
+        mnemonic: "どこ + へ + も dengan kata kerja negatif berarti \"ke mana pun tidak\".",
         speakText: "どこへもいきたくないです",
       },
     ],
@@ -8402,10 +8402,10 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         speakText: "せんせいにもらいました",
       },
     ],
-    contrastiveTip: "Pantangan bahasa Jepang: jangan pernah bilang *\"Tanaka-san ga watashi ni agemashita\"* — ketika hadiah mengarah ke dirimu, wajib memakai くれました!",
+    contrastiveTip: "Pantangan bahasa Jepang: jangan pernah bilang \"Tanaka-san ga watashi ni agemashita\" — ketika hadiah mengarah ke dirimu, wajib memakai くれました!",
   },
   'n5-memberi-dan-menerima-bantuan': {
-    headline: "Ucapan Terima Kasih & Saling Meminjam",
+    headline: "Saling Memberi, Mengajar & Meminjam",
     subtitle: "Lengkapi pasangan verba memberi-menerima aksi: meminjamkan (かす) vs meminjam (かりる), serta mengajar (おしえる) vs belajar (ならう).",
     kanaLinkScript: 'hiragana',
     items: [
@@ -8505,7 +8505,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
     contrastiveTip: "Agar terdengar rendah hati saat menawarkan bantuan kepada senior/orang baru dikenal, ubah pertanyaan menjadi \"～ましょうか\" daripada memerintah.",
   },
   'n5-unit30-review-aksara-kanji': {
-    headline: "Mantapkan Hiragana, Katakana & Kanji",
+    headline: "Mantapkan 46 Hiragana, Katakana & Kanji",
     subtitle: "Tinjau ulang 46 huruf dasar Gojuon Hiragana-Katakana serta pembacaan gabungan Kanji waktu, tempat, dan benda N5.",
     kanaLinkScript: 'kanji',
     items: [
@@ -8655,7 +8655,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
     contrastiveTip: "Aturan emas partikel N5: kata tanya subjek pakai が (だれが), kata waktu tanpa angka tidak pakai に (あした), dan keberadaan/tinggal pakai に.",
   },
   'n5-u30-dokumen-dan-pengumuman-praktis': {
-    headline: "Baca Papan Pengumuman & Tiket",
+    headline: "Baca Pengumuman, Jadwal Buka & Tiket",
     subtitle: "Latih membaca informasi praktis di fasilitas umum Jepang: hari libur toko, jam tutup museum, peron kereta, dan tanda larangan.",
     kanaLinkScript: 'kanji',
     items: [
