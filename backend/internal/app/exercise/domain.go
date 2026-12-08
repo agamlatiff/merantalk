@@ -141,8 +141,10 @@ type ReadinessExamAttempt struct {
 	IsPassed        bool                       `json:"is_passed"`
 	AssessedPillars []string                   `json:"assessed_pillars,omitempty"`
 	AnalysisReport  map[string]any             `json:"analysis_report,omitempty"`
-	AttemptedAt    time.Time                  `json:"attempted_at"`
-	Level          *language.ProficiencyLevel `json:"level,omitempty"`
+	AttemptedAt     time.Time                  `json:"attempted_at"`
+	Mode            string                     `json:"mode,omitempty"`
+	DurationSeconds int                        `json:"duration_seconds,omitempty"`
+	Level           *language.ProficiencyLevel `json:"level,omitempty"`
 }
 
 // SubmitExerciseAnswerRequest defines the payload when answering an in-lesson exercise
@@ -178,8 +180,9 @@ type SRSQueueResponse struct {
 
 // SubmitReadinessExamRequest encapsulates all answers for a full mock exam
 type SubmitReadinessExamRequest struct {
-	LevelID string                        `json:"level_id" binding:"required,uuid"`
-	Answers []SubmitExerciseAnswerRequest `json:"answers" binding:"required,min=1,max=200,dive"`
+	LevelID   string                        `json:"level_id" binding:"required,uuid"`
+	SessionID string                        `json:"session_id,omitempty" binding:"omitempty,uuid"`
+	Answers   []SubmitExerciseAnswerRequest `json:"answers" binding:"required,min=1,max=200,dive"`
 }
 
 // ExamCertificate provides official certification proof for passed readiness exams
@@ -196,9 +199,12 @@ type ExamCertificate struct {
 
 // ReadinessExamResponse returns test evaluation, certification, and unlocked badges
 type ReadinessExamResponse struct {
-	Attempt       ReadinessExamAttempt           `json:"attempt"`
-	Certificate   *ExamCertificate               `json:"certificate,omitempty"`
-	AwardedBadges []gamification.BadgeDefinition `json:"awarded_badges,omitempty"`
+	Attempt           ReadinessExamAttempt           `json:"attempt"`
+	Certificate       *ExamCertificate               `json:"certificate,omitempty"`
+	AwardedBadges     []gamification.BadgeDefinition `json:"awarded_badges,omitempty"`
+	QuestionReviews   []ExamQuestionReview           `json:"question_reviews,omitempty"`
+	ReviewLockedCount int                            `json:"review_locked_count,omitempty"`
+	IsPro             bool                           `json:"is_pro,omitempty"`
 }
 
 // VocabularyItem represents a daily contextual vocabulary/expression card derived from active curriculum exercises

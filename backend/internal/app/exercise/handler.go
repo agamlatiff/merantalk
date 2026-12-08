@@ -273,6 +273,58 @@ func (h *Handler) GetExamResult(c *gin.Context) {
 	response.Success(c, http.StatusOK, "readiness exam result retrieved successfully", result)
 }
 
+// StartTimedExam handles POST /api/v1/exams/start
+func (h *Handler) StartTimedExam(c *gin.Context) {
+	userID, ok := requireUserID(c)
+	if !ok {
+		return
+	}
+	timedUC, ok := h.examUsecase.(TimedExamUsecase)
+	if !ok || timedUC == nil {
+		response.Error(c, apperror.ErrInternal)
+		return
+	}
+
+	var req StartTimedExamRequest
+	if !response.BindJSON(c, &req) {
+		return
+	}
+
+	res, err := timedUC.StartTimedExam(c.Request.Context(), userID, &req)
+	if err != nil {
+		response.Error(c, err)
+		return
+	}
+
+	response.Success(c, http.StatusOK, "timed readiness exam session ready", res)
+}
+
+// GetExamHistory handles GET /api/v1/exams/history/:level_id
+func (h *Handler) GetExamHistory(c *gin.Context) {
+	userID, ok := requireUserID(c)
+	if !ok {
+		return
+	}
+	timedUC, ok := h.examUsecase.(TimedExamUsecase)
+	if !ok || timedUC == nil {
+		response.Error(c, apperror.ErrInternal)
+		return
+	}
+
+	levelID, ok := bindLevelIDURI(c)
+	if !ok {
+		return
+	}
+
+	res, err := timedUC.GetExamHistory(c.Request.Context(), userID, levelID)
+	if err != nil {
+		response.Error(c, err)
+		return
+	}
+
+	response.Success(c, http.StatusOK, "readiness exam history retrieved successfully", res)
+}
+
 // SubmitExam handles POST /api/v1/exams/submit
 func (h *Handler) SubmitExam(c *gin.Context) {
 	userID, ok := requireUserID(c)
@@ -437,8 +489,10 @@ func (h *Handler) RegisterRoutes(rg *gin.RouterGroup, authMiddleware gin.Handler
 	exams := rg.Group("/exams")
 	exams.Use(authMiddleware)
 	{
+		exams.POST("/start", examRateLimiter, h.StartTimedExam)
 		exams.GET("/questions/:level_id", h.GetExamQuestions)
 		exams.GET("/result/:level_id", h.GetExamResult)
+		exams.GET("/history/:level_id", h.GetExamHistory)
 		exams.POST("/submit", examRateLimiter, h.SubmitExam)
 	}
 }

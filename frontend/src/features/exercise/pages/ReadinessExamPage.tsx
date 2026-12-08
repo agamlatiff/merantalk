@@ -14,11 +14,28 @@ import {
   LANGUAGES_QUERY_KEY,
   getLanguageEnrollmentsQueryKey,
 } from '@/shared/constants/queryKeys'
-import { ArrowLeft, ArrowRight, Certificate } from '@phosphor-icons/react'
+import {
+  formatExamCountdown,
+  getExamUrgencyState,
+} from '@/features/exercise/utils/examTimerHelpers'
+import {
+  ArrowLeft,
+  ArrowRight,
+  Certificate,
+  ClockCountdown,
+  Crown,
+  Timer,
+} from '@phosphor-icons/react'
 
 const ReadinessExamContent = ({ levelId }: { levelId?: string }) => {
+  const navigate = useNavigate()
   const [isExitConfirmOpen, setIsExitConfirmOpen] = useState(false)
   const {
+    examMode,
+    remainingSeconds,
+    isTimedOutEmpty,
+    isPro,
+    examHistory,
     questions,
     answersById,
     currentIndex,
@@ -47,6 +64,7 @@ const ReadinessExamContent = ({ levelId }: { levelId?: string }) => {
     isAlreadyPassed,
     loadErrorMessage,
     isSubmitting,
+    isStartingMockRetake,
     refetchQuestions,
     handleAddToken,
     handleRemoveToken,
@@ -64,8 +82,16 @@ const ReadinessExamContent = ({ levelId }: { levelId?: string }) => {
     closeSubmitConfirm,
     handleSubmitExam,
     handleRetryExam,
+    handleStartMockRetake,
     handleBackToCurriculum,
   } = useReadinessExamPage(levelId)
+
+  const handleUpgradePro = () => {
+    navigate('/pricing')
+  }
+
+  const timerUrgency =
+    remainingSeconds !== null ? getExamUrgencyState(remainingSeconds) : 'normal'
 
   if (isLoading) {
     return (
@@ -84,9 +110,28 @@ const ReadinessExamContent = ({ levelId }: { levelId?: string }) => {
         emotion="celebrate"
         title="Ujian Kesiapan Sudah Lulus"
         message="Kamu sudah lulus ujian kesiapan untuk unit ini dan akses ke tingkat berikutnya sudah terbuka."
-        primaryLabel="Kembali ke Kurikulum"
-        primaryVariant="emerald"
-        onPrimary={handleBackToCurriculum}
+        primaryLabel={isPro ? 'Simulasi Ulang Berwaktu' : 'Kembali ke Kurikulum'}
+        primaryVariant={isPro ? 'blue' : 'emerald'}
+        onPrimary={isPro ? handleStartMockRetake : handleBackToCurriculum}
+        secondaryLabel={isPro ? 'Kembali ke Kurikulum' : 'Buka Simulasi Ulang (Pro)'}
+        isSecondaryLoading={isStartingMockRetake}
+        onSecondary={isPro ? handleBackToCurriculum : handleUpgradePro}
+      />
+    )
+  }
+
+  if (isTimedOutEmpty) {
+    return (
+      <ExerciseSessionStatusView
+        mode="status"
+        emotion="worried"
+        title="Waktu Ujian Habis"
+        message="Batas waktu ujian telah berakhir sebelum ada jawaban yang sempat tersimpan. Kamu bisa langsung memulai sesi baru sekarang."
+        primaryLabel="Mulai Sesi Baru"
+        primaryVariant="blue"
+        onPrimary={handleRetryExam}
+        secondaryLabel="Kembali ke Kurikulum"
+        onSecondary={handleBackToCurriculum}
       />
     )
   }
@@ -111,7 +156,12 @@ const ReadinessExamContent = ({ levelId }: { levelId?: string }) => {
     return (
       <ExamResultSummary
         result={examResult}
+        history={examHistory}
+        isPro={isPro}
+        isStartingMockRetake={isStartingMockRetake}
         onRetryExam={handleRetryExam}
+        onStartMockRetake={handleStartMockRetake}
+        onUpgradePro={handleUpgradePro}
         onBackToCurriculum={handleBackToCurriculum}
       />
     )
@@ -140,16 +190,50 @@ const ReadinessExamContent = ({ levelId }: { levelId?: string }) => {
         progressFillClass="bg-amber-500"
         counterLabel={`${answeredCount}/${questions.length} terjawab`}
         rightSlot={
-          <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-black text-amber-800 shrink-0">
-            <Certificate weight="fill" className="w-4 h-4 text-amber-600" />
-            Ujian Kesiapan
-          </span>
+          <div className="flex items-center gap-2 shrink-0">
+            {remainingSeconds !== null && (
+              <span
+                aria-live="polite"
+                className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border text-xs font-mono font-black shrink-0 transition-colors ${
+                  timerUrgency === 'critical' || timerUrgency === 'expired'
+                    ? 'bg-rose-50 border-rose-300 text-rose-700 animate-pulse'
+                    : timerUrgency === 'warning'
+                      ? 'bg-amber-100 border-amber-300 text-amber-900'
+                      : 'bg-white border-slate-200 text-slate-800'
+                }`}
+              >
+                <Timer weight="bold" className="w-4 h-4 shrink-0" />
+                {formatExamCountdown(remainingSeconds)}
+              </span>
+            )}
+            <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-black text-amber-800 shrink-0">
+              {examMode === 'mock_retake' ? (
+                <>
+                  <Crown weight="fill" className="w-4 h-4 text-amber-600" />
+                  Simulasi Pro
+                </>
+              ) : (
+                <>
+                  <Certificate weight="fill" className="w-4 h-4 text-amber-600" />
+                  Ujian Kesiapan
+                </>
+              )}
+            </span>
+          </div>
         }
       />
 
       {/* Main Question Stage */}
       <main className="flex-1 overflow-y-auto px-4 sm:px-6 py-6 sm:py-8">
         <div className="max-w-2xl mx-auto space-y-6">
+          {(timerUrgency === 'warning' || timerUrgency === 'critical') && (
+            <div className="px-3.5 py-2.5 rounded-2xl bg-amber-50 border border-amber-300 flex items-center gap-2.5 text-xs font-bold text-amber-900">
+              <ClockCountdown weight="fill" className="w-4 h-4 text-amber-600 shrink-0" />
+              <span>
+                Sisa waktu kurang dari 2 menit. Jawaban yang terisi akan otomatis dikirim saat waktu habis.
+              </span>
+            </div>
+          )}
           {/* Quick Question Stepper */}
           <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap sm:overflow-visible items-center gap-1.5 pb-1 sm:pb-0">
             {questions.map((q, idx) => {

@@ -11,9 +11,17 @@ import {
   exerciseService,
 } from '@/features/exercise/services/exerciseService'
 import { invalidateLearningSessionCaches } from '@/features/exercise/utils/sessionCache'
+import { getExamHistoryQueryKey } from '@/shared/constants/queryKeys'
+import { isUserPro } from '@/shared/utils/levelAccess'
+import {
+  computeRemainingExamSeconds,
+  computeServerClockOffsetMs,
+} from '@/features/exercise/utils/examTimerHelpers'
 import type {
+  ExamMode,
   ParsedExerciseContent,
   ReadinessExamResponse,
+  ReadinessExamSubmissionRequest,
 } from '@/features/exercise/types/exercise'
 import {
   computeElapsedSeconds,
@@ -32,14 +40,20 @@ const isExamAlreadyPassedError = (err: unknown): boolean =>
   isAxiosError<ApiResponse<unknown>>(err) &&
   err.response?.data?.code === 'EXAM_ALREADY_PASSED'
 
+const isExamSessionExpiredError = (err: unknown): boolean =>
+  isAxiosError<ApiResponse<unknown>>(err) &&
+  err.response?.data?.code === 'EXAM_SESSION_EXPIRED'
+
 /**
- * Headless controller hook powering the 4-pillar level Readiness Exam (/exam/:levelId).
+ * Headless controller hook powering the timed 4-pillar Readiness Exam (/exam/:langCode/:levelCode).
  */
 export const useReadinessExamPage = (levelId?: string) => {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
-  const userId = useAuthStore((state) => state.user?.id ?? 'anonymous')
+  const authUser = useAuthStore((state) => state.user)
+  const userId = authUser?.id ?? 'anonymous'
 
+  const [examMode, setExamMode] = useState<ExamMode>('certification')
   const [currentIndex, setCurrentIndex] = useState(0)
   const [tokenIndicesById, setTokenIndicesById] = useState<Record<string, number[]>>({})
   const [optionById, setOptionById] = useState<Record<string, string>>({})
@@ -48,24 +62,37 @@ export const useReadinessExamPage = (levelId?: string) => {
   const [examResult, setExamResult] = useState<ReadinessExamResponse | null>(null)
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [isAlreadyPassed, setIsAlreadyPassed] = useState(false)
+  const [isTimedOutEmpty, setIsTimedOutEmpty] = useState(false)
+  const [remainingSeconds, setRemainingSeconds] = useState<number | null>(null)
   const [isSubmitConfirmOpen, setIsSubmitConfirmOpen] = useState(false)
 
   const timeSpentByIdRef = useRef<Record<string, number>>({})
   const questionStartedAtRef = useRef<number>(0)
+  const clockOffsetRef = useRef<number>(0)
+  const autoSubmitTriggeredForSessionRef = useRef<string | null>(null)
   const submitLockRef = useRef(false)
   const sessionEpochRef = useRef(0)
 
   const questionsQuery = useQuery({
-    queryKey: [...EXAM_QUESTIONS_QUERY_KEY, userId, levelId],
-    queryFn: ({ signal }) => exerciseService.getExamQuestions(levelId!, { signal }),
-    enabled: Boolean(levelId) && examResult === null && !isAlreadyPassed,
+    queryKey: [...EXAM_QUESTIONS_QUERY_KEY, userId, levelId, examMode],
+    queryFn: ({ signal }) =>
+      exerciseService.startTimedExam({ level_id: levelId!, mode: examMode }, { signal }),
+    enabled:
+      Boolean(levelId) &&
+      examResult === null &&
+      !(examMode === 'certification' && isAlreadyPassed) &&
+      !isTimedOutEmpty,
     retry: false,
   })
 
   const isQuestionsAlreadyPassed =
-    questionsQuery.isError && isExamAlreadyPassedError(questionsQuery.error)
+    examMode === 'certification' &&
+    questionsQuery.isError &&
+    isExamAlreadyPassedError(questionsQuery.error)
   const shouldLoadPassedResult =
-    Boolean(levelId) && (isQuestionsAlreadyPassed || isAlreadyPassed)
+    examMode === 'certification' &&
+    Boolean(levelId) &&
+    (isQuestionsAlreadyPassed || isAlreadyPassed)
 
   const passedResultQuery = useQuery({
     queryKey: [...EXAM_RESULT_QUERY_KEY, userId, levelId],
@@ -74,11 +101,28 @@ export const useReadinessExamPage = (levelId?: string) => {
     retry: false,
   })
 
-  const resolvedExamResult = examResult ?? passedResultQuery.data ?? null
+  const historyQuery = useQuery({
+    queryKey: getExamHistoryQueryKey(userId, levelId),
+    queryFn: ({ signal }) => exerciseService.getExamHistory(levelId!, { signal }),
+    enabled: Boolean(levelId) && userId !== 'anonymous',
+    staleTime: 30_000,
+  })
+
+  const resolvedExamResult = examResult ?? (examMode === 'certification' ? passedResultQuery.data ?? null : null)
 
   const speechLocale = useActiveSpeechLocale()
 
-  const questions = useMemo(() => questionsQuery.data ?? [], [questionsQuery.data])
+  const examSession = questionsQuery.data?.session ?? null
+  const questions = useMemo(
+    () => questionsQuery.data?.questions ?? [],
+    [questionsQuery.data?.questions]
+  )
+  const resolvedIsPro = Boolean(
+    isUserPro(authUser) ||
+      questionsQuery.data?.is_pro ||
+      historyQuery.data?.is_pro ||
+      resolvedExamResult?.is_pro
+  )
   const currentExercise = questions[currentIndex] ?? null
 
   const parsedContentById = useMemo(() => {
@@ -181,10 +225,8 @@ export const useReadinessExamPage = (levelId?: string) => {
     mutateAsync: submitExamAsync,
     isPending: isSubmittingExam,
   } = useMutation({
-    mutationFn: (payload: {
-      level_id: string
-      answers: { exercise_id: string; user_answer: string; time_spent_seconds?: number }[]
-    }) => exerciseService.submitExam(payload),
+    mutationFn: (payload: ReadinessExamSubmissionRequest) =>
+      exerciseService.submitExam(payload),
   })
 
   const runUnlockedTap = useCallback(
@@ -347,71 +389,164 @@ export const useReadinessExamPage = (levelId?: string) => {
     setIsSubmitConfirmOpen(false)
   }, [])
 
-  const handleSubmitExam = useCallback(async () => {
-    if (!levelId || !allAnswered || isSubmittingExam || submitLockRef.current) return
+  const executeSubmitExam = useCallback(
+    async (isAutoSubmit: boolean) => {
+      if (!levelId || isSubmittingExam || submitLockRef.current) return
+      if (!isAutoSubmit && !allAnswered) return
 
-    submitLockRef.current = true
-    const epoch = sessionEpochRef.current
-    commitCurrentQuestionElapsed()
-    setSubmitError(null)
-    stopMediaSession()
-
-    try {
-      const res = await submitExamAsync({
-        level_id: levelId,
-        answers: questions.map((q) => ({
+      const filledAnswers = questions
+        .filter((q) => (answersById[q.id] ?? '').trim().length > 0)
+        .map((q) => ({
           exercise_id: q.id,
           user_answer: answersById[q.id] ?? '',
           time_spent_seconds: Math.max(1, timeSpentByIdRef.current[q.id] ?? 1),
-        })),
-      })
+        }))
 
-      if (epoch !== sessionEpochRef.current) return
-      setIsSubmitConfirmOpen(false)
-      setExamResult(res)
-      if (res.attempt.is_passed) {
-        triggerHaptic('success')
-        audioEngine.playFanfare()
-        queryClient.setQueryData([...EXAM_RESULT_QUERY_KEY, userId, levelId], res)
-      } else {
-        triggerHaptic('tap')
-        audioEngine.playPop()
-      }
-
-      await invalidateLearningSessionCaches(queryClient, {
-        includeCurriculum: true,
-        includeVocab: res.attempt.is_passed,
-        includeExamRetry: !res.attempt.is_passed,
-      })
-    } catch (err) {
-      if (epoch !== sessionEpochRef.current) return
-      if (isExamAlreadyPassedError(err)) {
-        setIsAlreadyPassed(true)
-        triggerHaptic('tap')
-        audioEngine.playPop()
+      if (filledAnswers.length === 0) {
+        if (isAutoSubmit) {
+          setIsTimedOutEmpty(true)
+          triggerHaptic('tap')
+          audioEngine.playError()
+        }
         return
       }
-      setSubmitError(
-        extractApiErrorMessage(err, 'Gagal mengumpulkan jawaban ujian kesiapan.')
-      )
-      triggerHaptic('error')
-      audioEngine.playError()
-    } finally {
-      if (epoch === sessionEpochRef.current) {
-        submitLockRef.current = false
+
+      submitLockRef.current = true
+      const epoch = sessionEpochRef.current
+      commitCurrentQuestionElapsed()
+      setSubmitError(null)
+      stopMediaSession()
+
+      try {
+        const res = await submitExamAsync({
+          level_id: levelId,
+          session_id: examSession?.id,
+          answers: filledAnswers,
+        })
+
+        if (epoch !== sessionEpochRef.current) return
+        setIsSubmitConfirmOpen(false)
+        setExamResult(res)
+        if (res.attempt.is_passed) {
+          triggerHaptic('success')
+          audioEngine.playFanfare()
+          if (examMode === 'certification') {
+            queryClient.setQueryData([...EXAM_RESULT_QUERY_KEY, userId, levelId], res)
+          }
+        } else {
+          triggerHaptic('tap')
+          audioEngine.playPop()
+        }
+
+        await invalidateLearningSessionCaches(queryClient, {
+          includeCurriculum: examMode === 'certification',
+          includeVocab: examMode === 'certification' && res.attempt.is_passed,
+          includeExamRetry: !res.attempt.is_passed,
+          includeExamHistory: true,
+        })
+      } catch (err) {
+        if (epoch !== sessionEpochRef.current) return
+        if (examMode === 'certification' && isExamAlreadyPassedError(err)) {
+          setIsAlreadyPassed(true)
+          triggerHaptic('tap')
+          audioEngine.playPop()
+          return
+        }
+        if (isExamSessionExpiredError(err)) {
+          setIsSubmitConfirmOpen(false)
+          setIsTimedOutEmpty(true)
+          queryClient.removeQueries({
+            queryKey: [...EXAM_QUESTIONS_QUERY_KEY, userId, levelId, examMode],
+          })
+          triggerHaptic('error')
+          audioEngine.playError()
+          return
+        }
+        setSubmitError(
+          extractApiErrorMessage(err, 'Gagal mengumpulkan jawaban ujian kesiapan.')
+        )
+        triggerHaptic('error')
+        audioEngine.playError()
+      } finally {
+        if (epoch === sessionEpochRef.current) {
+          submitLockRef.current = false
+        }
       }
+    },
+    [
+      allAnswered,
+      answersById,
+      commitCurrentQuestionElapsed,
+      examMode,
+      examSession,
+      isSubmittingExam,
+      levelId,
+      queryClient,
+      questions,
+      stopMediaSession,
+      submitExamAsync,
+      userId,
+    ]
+  )
+
+  const handleSubmitExam = useCallback(
+    () => executeSubmitExam(false),
+    [executeSubmitExam]
+  )
+
+  // Server-authoritative live countdown timer synced against expires_at & server_now offset
+  useEffect(() => {
+    if (!examSession || resolvedExamResult !== null || isAlreadyPassed || isTimedOutEmpty) {
+      return
+    }
+    clockOffsetRef.current = computeServerClockOffsetMs(questionsQuery.data?.server_now)
+    const expiresAt = examSession.expires_at
+
+    const updateTick = () => {
+      const remaining = computeRemainingExamSeconds(expiresAt, clockOffsetRef.current)
+      setRemainingSeconds(remaining)
+    }
+
+    const initialTimer = window.setTimeout(updateTick, 0)
+    const intervalId = window.setInterval(updateTick, 1000)
+    return () => {
+      window.clearTimeout(initialTimer)
+      window.clearInterval(intervalId)
     }
   }, [
-    allAnswered,
-    answersById,
-    commitCurrentQuestionElapsed,
-    isSubmittingExam,
-    levelId,
-    queryClient,
-    questions,
-    stopMediaSession,
-    submitExamAsync,
-    userId,
+    examSession,
+    isAlreadyPassed,
+    isTimedOutEmpty,
+    questionsQuery.data?.server_now,
+    resolvedExamResult,
+  ])
+
+  // Auto-submit answered items once server countdown reaches 00:00
+  useEffect(() => {
+    if (
+      !examSession ||
+      remainingSeconds === null ||
+      remainingSeconds > 0 ||
+      resolvedExamResult !== null ||
+      isAlreadyPassed ||
+      isTimedOutEmpty ||
+      submitLockRef.current ||
+      autoSubmitTriggeredForSessionRef.current === examSession.id
+    ) {
+      return
+    }
+    autoSubmitTriggeredForSessionRef.current = examSession.id
+    const timer = window.setTimeout(() => {
+      void executeSubmitExam(true)
+    }, 0)
+    return () => window.clearTimeout(timer)
+  }, [
+    examSession,
+    executeSubmitExam,
+    isAlreadyPassed,
+    isTimedOutEmpty,
+    remainingSeconds,
+    resolvedExamResult,
   ])
 
   const handleEnterShortcut = useCallback(() => {
@@ -437,27 +572,44 @@ export const useReadinessExamPage = (levelId?: string) => {
     isSubmittingExam,
   ])
 
+  const resetExamAttemptState = useCallback(
+    (nextMode: ExamMode) => {
+      sessionEpochRef.current += 1
+      submitLockRef.current = false
+      autoSubmitTriggeredForSessionRef.current = null
+      stopMediaSession()
+      triggerHaptic('tap')
+      audioEngine.playPop()
+      timeSpentByIdRef.current = {}
+      questionStartedAtRef.current = Date.now()
+      if (levelId) {
+        queryClient.removeQueries({
+          queryKey: [...EXAM_QUESTIONS_QUERY_KEY, userId, levelId, nextMode],
+        })
+      }
+      setExamMode(nextMode)
+      setRemainingSeconds(null)
+      setIsTimedOutEmpty(false)
+      setExamResult(null)
+      setSubmitError(null)
+      setIsAlreadyPassed(false)
+      setIsSubmitConfirmOpen(false)
+      setCurrentIndex(0)
+      setTokenIndicesById({})
+      setOptionById({})
+      setTextById({})
+      setShowHint(false)
+    },
+    [levelId, queryClient, stopMediaSession, userId]
+  )
+
   const handleRetryExam = useCallback(() => {
-    sessionEpochRef.current += 1
-    submitLockRef.current = false
-    stopMediaSession()
-    triggerHaptic('tap')
-    audioEngine.playPop()
-    timeSpentByIdRef.current = {}
-    questionStartedAtRef.current = Date.now()
-    if (levelId) {
-      queryClient.removeQueries({ queryKey: [...EXAM_QUESTIONS_QUERY_KEY, userId, levelId] })
-    }
-    setExamResult(null)
-    setSubmitError(null)
-    setIsAlreadyPassed(false)
-    setIsSubmitConfirmOpen(false)
-    setCurrentIndex(0)
-    setTokenIndicesById({})
-    setOptionById({})
-    setTextById({})
-    setShowHint(false)
-  }, [levelId, queryClient, stopMediaSession, userId])
+    resetExamAttemptState(examMode)
+  }, [examMode, resetExamAttemptState])
+
+  const handleStartMockRetake = useCallback(() => {
+    resetExamAttemptState('mock_retake')
+  }, [resetExamAttemptState])
 
   const handleBackToCurriculum = useCallback(() => {
     stopMediaSession()
@@ -479,6 +631,12 @@ export const useReadinessExamPage = (levelId?: string) => {
 
   return {
     levelId,
+    examMode,
+    examSession,
+    remainingSeconds,
+    isTimedOutEmpty,
+    isPro: resolvedIsPro,
+    examHistory: historyQuery.data ?? null,
     questions,
     answersById,
     currentIndex,
@@ -506,10 +664,11 @@ export const useReadinessExamPage = (levelId?: string) => {
     isLoading:
       questionsQuery.isLoading ||
       (shouldLoadPassedResult && passedResultQuery.isLoading),
-    isError: questionsQuery.isError && !shouldLoadPassedResult,
+    isError: questionsQuery.isError && !shouldLoadPassedResult && !isTimedOutEmpty,
     isRetryingQuestions: questionsQuery.isError && questionsQuery.isFetching,
     loadErrorMessage,
     isSubmitting: isSubmittingExam,
+    isStartingMockRetake: examMode === 'mock_retake' && questionsQuery.isFetching,
     refetchQuestions: questionsQuery.refetch,
     handleAddToken,
     handleRemoveToken,
@@ -527,6 +686,7 @@ export const useReadinessExamPage = (levelId?: string) => {
     closeSubmitConfirm,
     handleSubmitExam,
     handleRetryExam,
+    handleStartMockRetake,
     handleBackToCurriculum,
   }
 }

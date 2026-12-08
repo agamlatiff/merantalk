@@ -10,6 +10,7 @@ export const LANGUAGES_QUERY_KEY = ['languages'] as const
 export const LANGUAGE_ENROLLMENTS_QUERY_KEY = ['language-enrollments'] as const
 export const STUDY_GOAL_QUERY_KEY = ['study-goal'] as const
 export const MISTAKE_BANK_QUERY_KEY = ['mistake-bank'] as const
+export const EXAM_HISTORY_QUERY_KEY = ['exams', 'history'] as const
 export const SRS_DUE_QUERY_KEY = ['srs-due'] as const
 export const DAILY_VOCABULARIES_QUERY_KEY = ['daily-vocabularies'] as const
 export const LEADERBOARD_QUERY_KEY = ['leaderboard'] as const
@@ -50,3 +51,8 @@ export const getDailyVocabulariesQueryKey = (
   userId?: string | null,
   langKey?: string | null
 ) => [...DAILY_VOCABULARIES_QUERY_KEY, userId ?? 'anonymous', langKey ?? 'active'] as const
+
+export const getExamHistoryQueryKey = (
+  userId?: string | null,
+  levelId?: string | null
+) => [...EXAM_HISTORY_QUERY_KEY, userId ?? 'anonymous', levelId ?? 'none'] as const

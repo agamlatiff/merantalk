@@ -52,7 +52,7 @@ const PRO_BILLING_OPTIONS: ProBillingOption[] = [
     originalPrice: 'Rp 85.000',
     perMonthNote: 'per bulan',
     summary:
-      'Cocok untuk mulai fokus persiapan JLPT N2–N1 atau CEFR B2–C2 (TOEFL iBT & Goethe) dan bebas lompat unit tanpa komitmen panjang.',
+      'Cocok untuk persiapan JLPT N2–N1 atau CEFR B2–C2 (TOEFL iBT & Goethe) dengan Klinik Kesalahan tanpa batas & simulasi ujian berwaktu.',
   },
   {
     id: 'semiannual',
@@ -89,10 +89,22 @@ const COMPARISON_ROWS: Array<{
     pro: 'Semua Level: Jepang N5–N1, Inggris US & Jerman A1–C2',
   },
   {
-    feature: 'Navigasi Unit Kurikulum',
-    guest: 'Berurutan dari Unit 1',
-    free: 'Berurutan dari Unit 1',
-    pro: 'Bebas lompat ke unit mana pun tanpa harus urut',
+    feature: 'Target Belajar & Estimasi Siap',
+    guest: 'Belum tersedia',
+    free: 'Target harian & estimasi tanggal siap',
+    pro: 'Target adaptif + pelacak kecepatan mingguan',
+  },
+  {
+    feature: 'Klinik Kesalahan Kurikulum',
+    guest: 'Per sesi latihan',
+    free: 'Maks. 3 latihan ulang per hari',
+    pro: 'Latihan ulang tanpa batas + filter 4 pilar',
+  },
+  {
+    feature: 'Simulasi Ujian Berwaktu & Bahasan',
+    guest: 'Soal percobaan N5 & A1',
+    free: 'Ujian sertifikasi + 2 pratinjau bahasan',
+    pro: 'Simulasi ulang berwaktu tanpa batas + pembahasan & riwayat skor penuh',
   },
   {
     feature: 'Panduan Grammar & Latihan Kalimat',
@@ -133,7 +145,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Apa bedanya paket Bulanan, 6 Bulan, dan Tahunan?',
-    a: 'Semua periode membuka satu langganan Pro untuk seluruh jalur bahasa aktif — Jepang (N5–N1), Inggris US (A1–C2 / TOEFL iBT), sekaligus Jerman (A1–C2 / Goethe-Zertifikat) — plus bebas lompat ke unit mana pun. Bulanan Rp 49.000 (hemat 42%), 6 Bulan Rp 239.000 (~Rp 39.800/bln), dan Tahunan Rp 399.000 (~Rp 33.250/bln).',
+    a: 'Semua periode membuka satu langganan Pro untuk seluruh jalur bahasa aktif — Jepang (N5–N1), Inggris US (A1–C2 / TOEFL iBT), sekaligus Jerman (A1–C2 / Goethe-Zertifikat) — termasuk Klinik Kesalahan tanpa batas dan simulasi ujian berwaktu + pembahasan penuh. Bulanan Rp 49.000 (hemat 42%), 6 Bulan Rp 239.000 (~Rp 39.800/bln), dan Tahunan Rp 399.000 (~Rp 33.250/bln).',
   },
   {
     q: 'Metode pembayaran apa saja yang didukung?',

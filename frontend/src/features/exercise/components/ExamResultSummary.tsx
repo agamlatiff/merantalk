@@ -1,30 +1,54 @@
-import type { ReadinessExamResponse } from '@/features/exercise/types/exercise'
+import type {
+  ExamHistoryResponse,
+  ReadinessExamResponse,
+} from '@/features/exercise/types/exercise'
+import { ExamHistoryAndReviewPanel } from '@/features/exercise/components/ExamHistoryAndReviewPanel'
 import { Button3D } from '@/shared/components/ui/Button3D'
 import { KodiCharacter } from '@/shared/components/ui/KodiCharacter'
 import {
   ArrowCounterClockwise,
   Certificate,
   CheckCircle,
+  ClockCountdown,
+  Crown,
   Medal,
   XCircle,
 } from '@phosphor-icons/react'
 
 interface ExamResultSummaryProps {
   result: ReadinessExamResponse
+  history?: ExamHistoryResponse | null
+  isPro?: boolean
+  isStartingMockRetake?: boolean
   onRetryExam: () => void
+  onStartMockRetake?: () => void
+  onUpgradePro?: () => void
   onBackToCurriculum: () => void
 }
 
 /**
- * 4-pillar readiness exam result breakdown & official certificate display.
+ * 4-pillar readiness exam result breakdown, score trend history & question review display.
  */
 export const ExamResultSummary = ({
   result,
+  history,
+  isPro = false,
+  isStartingMockRetake = false,
   onRetryExam,
+  onStartMockRetake,
+  onUpgradePro,
   onBackToCurriculum,
 }: ExamResultSummaryProps) => {
-  const { attempt, certificate, awarded_badges } = result
+  const {
+    attempt,
+    certificate,
+    awarded_badges,
+    question_reviews,
+    review_locked_count = 0,
+  } = result
   const isPassed = attempt.is_passed
+  const isMockRetake = attempt.mode === 'mock_retake'
+  const effectiveIsPro = Boolean(isPro || result.is_pro || history?.is_pro)
 
   const allPillars = [
     { key: 'reading', label: 'Membaca', score: attempt.reading_score, tone: 'bg-sky-50 border-sky-200 text-sky-900' },
@@ -159,6 +183,23 @@ export const ExamResultSummary = ({
           </div>
         )}
 
+        {isMockRetake && (
+          <div className="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center gap-2.5 text-xs font-semibold text-indigo-900">
+            <ClockCountdown weight="fill" className="w-5 h-5 text-indigo-600 shrink-0" />
+            <span>
+              Mode Simulasi Ulang Berwaktu Pro — skor latihanmu dicatat pada riwayat tanpa menggandakan sertifikat atau XP.
+            </span>
+          </div>
+        )}
+
+        <ExamHistoryAndReviewPanel
+          history={history}
+          questionReviews={question_reviews}
+          reviewLockedCount={review_locked_count}
+          isPro={effectiveIsPro}
+          onUpgradePro={onUpgradePro}
+        />
+
         {/* Navigation CTAs */}
         <div className="flex flex-col sm:flex-row gap-3 pt-1">
           <Button3D
@@ -170,16 +211,42 @@ export const ExamResultSummary = ({
           >
             Kembali ke Kurikulum
           </Button3D>
-          {!isPassed && (
+          {(!isPassed || isMockRetake) && (
             <Button3D
               type="button"
               variant="white"
               size="lg"
               fullWidth
-              onClick={onRetryExam}
+              loading={isStartingMockRetake}
+              onClick={isMockRetake && onStartMockRetake ? onStartMockRetake : onRetryExam}
               icon={<ArrowCounterClockwise weight="bold" className="w-5 h-5" />}
             >
-              Ulangi Ujian
+              {isMockRetake ? 'Simulasi Ulang Lagi' : 'Ulangi Ujian'}
+            </Button3D>
+          )}
+          {isPassed && !isMockRetake && effectiveIsPro && onStartMockRetake && (
+            <Button3D
+              type="button"
+              variant="blue"
+              size="lg"
+              fullWidth
+              loading={isStartingMockRetake}
+              onClick={onStartMockRetake}
+              icon={<ClockCountdown weight="bold" className="w-5 h-5" />}
+            >
+              Simulasi Ulang Berwaktu
+            </Button3D>
+          )}
+          {isPassed && !isMockRetake && !effectiveIsPro && onUpgradePro && (
+            <Button3D
+              type="button"
+              variant="amber"
+              size="lg"
+              fullWidth
+              onClick={onUpgradePro}
+              icon={<Crown weight="fill" className="w-5 h-5" />}
+            >
+              Simulasi Ulang (Pro)
             </Button3D>
           )}
         </div>

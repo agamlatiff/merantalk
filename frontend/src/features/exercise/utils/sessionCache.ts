@@ -5,6 +5,7 @@ import {
   LESSON_DETAIL_QUERY_KEY,
 } from '@/features/curriculum/services/curriculumService'
 import {
+  EXAM_HISTORY_QUERY_KEY,
   EXAM_QUESTIONS_QUERY_KEY,
   EXAM_RESULT_QUERY_KEY,
 } from '@/features/exercise/services/exerciseService'
@@ -31,6 +32,7 @@ export interface InvalidateLearningCachesOptions {
   includeVocab?: boolean
   includeCurriculum?: boolean
   includeExamRetry?: boolean
+  includeExamHistory?: boolean
 }
 
 /**
@@ -71,8 +73,11 @@ export const invalidateLearningSessionCaches = async (
   if (options.includeExamRetry) {
     tasks.push(
       queryClient.invalidateQueries({ queryKey: EXAM_QUESTIONS_QUERY_KEY }),
-      queryClient.invalidateQueries({ queryKey: EXAM_RESULT_QUERY_KEY })
+      queryClient.invalidateQueries({ queryKey: EXAM_RESULT_QUERY_KEY }),
+      queryClient.invalidateQueries({ queryKey: EXAM_HISTORY_QUERY_KEY })
     )
+  } else if (options.includeExamHistory) {
+    tasks.push(queryClient.invalidateQueries({ queryKey: EXAM_HISTORY_QUERY_KEY }))
   }
 
   await Promise.all(tasks)

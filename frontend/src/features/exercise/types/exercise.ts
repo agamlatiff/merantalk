@@ -93,8 +93,74 @@ export interface ReadinessExamAnswerItem {
   time_spent_seconds?: number
 }
 
+export type ExamMode = 'certification' | 'mock_retake'
+
+export interface ReadinessExamSession {
+  id: string
+  user_id: string
+  level_id: string
+  mode: ExamMode
+  question_ids: string[]
+  duration_seconds: number
+  started_at: string
+  expires_at: string
+  submitted_at?: string | null
+  status: 'active' | 'submitted' | 'expired'
+}
+
+export interface StartTimedExamRequest {
+  level_id: string
+  mode?: ExamMode
+}
+
+export interface StartTimedExamResponse {
+  session: ReadinessExamSession
+  server_now: string
+  questions: CurriculumExercise[]
+  is_pro: boolean
+}
+
+export interface ExamQuestionReview {
+  exercise_id: string
+  skill_pillar: string
+  prompt: string
+  user_answer: string
+  correct_answer: string
+  is_correct: boolean
+  explanation?: string
+}
+
+export interface ExamHistoryItem {
+  id: string
+  level_id: string
+  mode: ExamMode
+  duration_seconds: number
+  reading_score: number
+  listening_score: number
+  writing_score: number
+  speaking_score: number
+  score_percent: number
+  total_score?: number
+  max_score?: number
+  is_passed: boolean
+  attempted_at: string
+}
+
+export interface ExamHistoryResponse {
+  level_id: string
+  level_code?: string
+  official_exam_name?: string
+  passing_score_percent: number
+  best_score_percent: number
+  total_attempts: number
+  is_pro: boolean
+  has_passed: boolean
+  attempts: ExamHistoryItem[]
+}
+
 export interface ReadinessExamSubmissionRequest {
   level_id: string
+  session_id?: string
   answers: ReadinessExamAnswerItem[]
 }
 
@@ -113,6 +179,8 @@ export interface ReadinessExamAttempt {
   assessed_pillars?: string[]
   analysis_report?: Record<string, unknown>
   attempted_at: string
+  mode?: ExamMode
+  duration_seconds?: number
   level?: ProficiencyLevel
 }
 
@@ -131,6 +199,9 @@ export interface ReadinessExamResponse {
   attempt: ReadinessExamAttempt
   certificate?: ExamCertificate
   awarded_badges?: CurriculumBadgeDefinition[]
+  question_reviews?: ExamQuestionReview[]
+  review_locked_count?: number
+  is_pro?: boolean
 }
 
 export interface LessonCompletionNavigationState {

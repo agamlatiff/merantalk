@@ -988,6 +988,9 @@ func (u *usecase) SubmitExam(ctx context.Context, userID string, req *SubmitRead
 	if u.exerciseRepo == nil || u.examRepo == nil || u.langRepo == nil {
 		return nil, fmt.Errorf("exam dependencies are not configured: %w", apperror.ErrInternal)
 	}
+	if strings.TrimSpace(req.SessionID) != "" {
+		return u.submitTimedExamWithSession(ctx, userID, req)
+	}
 
 	lvl, enrollment, err := u.verifyLevelExamAccess(ctx, userID, levelID)
 	if err != nil {
@@ -1077,10 +1080,18 @@ func (u *usecase) SubmitExam(ctx context.Context, userID string, req *SubmitRead
 		u.leaderboardCache.InvalidateWeeklyLeaderboard(ctx)
 	}
 
+	answersMap := extractReportAnswersMap(graded.analysisReport)
+	u.recordWrongExamAnswersSafely(ctx, userID, questions, req.Answers, answersMap)
+	isPro := u.resolveUserIsPro(ctx, userID)
+	reviews, lockedCount := buildExamQuestionReviews(questions, answersMap, isPro)
+
 	return &ReadinessExamResponse{
-		Attempt:       *attempt,
-		Certificate:   cert,
-		AwardedBadges: awardedBadges,
+		Attempt:           *attempt,
+		Certificate:       cert,
+		AwardedBadges:     awardedBadges,
+		QuestionReviews:   reviews,
+		ReviewLockedCount: lockedCount,
+		IsPro:             isPro,
 	}, nil
 }
 

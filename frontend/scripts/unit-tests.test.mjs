@@ -52,6 +52,14 @@ import {
   getGoalPurposeOptions,
 } from '../src/features/curriculum/utils/studyGoalHelpers.ts'
 
+import {
+  computeRemainingExamSeconds,
+  computeServerClockOffsetMs,
+  formatExamCountdown,
+  formatExamElapsedDuration,
+  getExamUrgencyState,
+} from '../src/features/exercise/utils/examTimerHelpers.ts'
+
 describe('authRedirect utilities (AUTH-09)', () => {
   it('allows safe same-origin relative paths', () => {
     assert.equal(resolveSafeRedirectPath('/curriculum'), '/curriculum')
@@ -548,5 +556,29 @@ describe('studyGoalHelpers localization and date math', () => {
     assert.equal(formatEstimatedDaysLabel(10), '10 hari')
     assert.equal(formatEstimatedDaysLabel(21), '~3 minggu (21 hari)')
     assert.equal(addMonthsIsoDate(3, new Date(2026, 11, 8)), '2027-03-08')
+  })
+})
+
+describe('examTimerHelpers countdown and skew compensation', () => {
+  it('compensates client clock skew against server_now and clamps remaining seconds cleanly', () => {
+    const serverNow = '2026-12-08T10:00:00Z'
+    const expiresAt = '2026-12-08T10:15:00Z'
+    const skewedClientNow = Date.parse('2026-12-08T10:05:00Z') // client clock 5 minutes fast
+
+    const offsetMs = computeServerClockOffsetMs(serverNow, skewedClientNow)
+    const remaining = computeRemainingExamSeconds(expiresAt, offsetMs, skewedClientNow)
+    assert.equal(remaining, 900)
+    assert.equal(computeRemainingExamSeconds(expiresAt, offsetMs, skewedClientNow + 950_000), 0)
+  })
+
+  it('formats MM:SS countdown, elapsed duration, and urgency thresholds accurately', () => {
+    assert.equal(formatExamCountdown(905), '15:05')
+    assert.equal(formatExamCountdown(3665), '01:01:05')
+    assert.equal(formatExamElapsedDuration(45), '45 dtk')
+    assert.equal(formatExamElapsedDuration(125), '2m 5d')
+    assert.equal(getExamUrgencyState(300), 'normal')
+    assert.equal(getExamUrgencyState(120), 'warning')
+    assert.equal(getExamUrgencyState(60), 'critical')
+    assert.equal(getExamUrgencyState(0), 'expired')
   })
 })

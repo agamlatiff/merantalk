@@ -1,13 +1,16 @@
 import { api, unwrapApiResponse } from '@/shared/services/api'
 import type { RequestOptions } from '@/shared/services/api'
-import { SRS_DUE_QUERY_KEY } from '@/shared/constants/queryKeys'
+import { EXAM_HISTORY_QUERY_KEY, SRS_DUE_QUERY_KEY } from '@/shared/constants/queryKeys'
 import type { ApiResponse } from '@/shared/types/api'
 import type { CurriculumExercise } from '@/features/curriculum/types/curriculum'
 import type {
+  ExamHistoryResponse,
   MistakeBankResponse,
   ReadinessExamResponse,
   ReadinessExamSubmissionRequest,
   SRSQueueResponse,
+  StartTimedExamRequest,
+  StartTimedExamResponse,
   SubmitExerciseAnswerRequest,
   SubmitExerciseAnswerResponse,
   SubmitMistakeDrillRequest,
@@ -16,7 +19,7 @@ import type {
   UserSRSReview,
 } from '@/features/exercise/types/exercise'
 
-export { SRS_DUE_QUERY_KEY }
+export { EXAM_HISTORY_QUERY_KEY, SRS_DUE_QUERY_KEY }
 export const EXAM_QUESTIONS_QUERY_KEY = ['exams', 'questions'] as const
 export const EXAM_RESULT_QUERY_KEY = ['exams', 'result'] as const
 
@@ -91,6 +94,36 @@ export const exerciseService = {
       { signal: options?.signal }
     )
     return unwrapApiResponse(response, 'Gagal memuat hasil ujian kesiapan.')
+  },
+
+  /**
+   * Starts or resumes a server-timed readiness exam session (certification or Pro mock retake).
+   */
+  startTimedExam: async (
+    payload: StartTimedExamRequest,
+    options?: RequestOptions
+  ): Promise<StartTimedExamResponse> => {
+    const response = await api.post<ApiResponse<StartTimedExamResponse>>(
+      '/exams/start',
+      payload,
+      { signal: options?.signal }
+    )
+    return unwrapApiResponse(response, 'Gagal memulai sesi ujian berwaktu.')
+  },
+
+  /**
+   * Retrieves chronological attempt history and retake eligibility for a proficiency level.
+   */
+  getExamHistory: async (
+    levelId: string,
+    options?: RequestOptions
+  ): Promise<ExamHistoryResponse> => {
+    const encodedId = encodeURIComponent(levelId.trim())
+    const response = await api.get<ApiResponse<ExamHistoryResponse>>(
+      `/exams/history/${encodedId}`,
+      { signal: options?.signal }
+    )
+    return unwrapApiResponse(response, 'Gagal memuat riwayat skor ujian.')
   },
 
   /**

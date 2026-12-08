@@ -552,8 +552,10 @@ func TestHTTP_Handler_NilUsecasesReturn500(t *testing.T) {
 		{http.MethodGet, "/api/v1/vocabularies/daily", ""},
 		{http.MethodGet, "/api/v1/srs/due", ""},
 		{http.MethodPost, "/api/v1/srs/review", `{"exercise_id":"44444444-4444-4444-4444-444444444444","quality":4}`},
+		{http.MethodPost, "/api/v1/exams/start", `{"level_id":"22222222-2222-2222-2222-222222222222"}`},
 		{http.MethodGet, "/api/v1/exams/questions/22222222-2222-2222-2222-222222222222", ""},
 		{http.MethodGet, "/api/v1/exams/result/22222222-2222-2222-2222-222222222222", ""},
+		{http.MethodGet, "/api/v1/exams/history/22222222-2222-2222-2222-222222222222", ""},
 		{http.MethodPost, "/api/v1/exams/submit", `{"level_id":"22222222-2222-2222-2222-222222222222","answers":[{"exercise_id":"44444444-4444-4444-4444-444444444444","user_answer":"A"}]}`},
 	}
 

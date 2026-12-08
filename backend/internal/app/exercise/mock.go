@@ -6,6 +6,8 @@ import (
 	"sort"
 	"sync"
 	"time"
+
+	"merantalk/backend/internal/shared/apperror"
 )
 
 func sortExercisesByOrder(res []Exercise) {
@@ -322,16 +324,20 @@ func (m *MockSRSRepository) CountMasteredReviews(ctx context.Context, userID str
 type MockReadinessExamRepository struct {
 	mu                        sync.RWMutex
 	Attempts                  []ReadinessExamAttempt
+	Sessions                  map[string]*ReadinessExamSession
 	CreateExamAttemptErr      error
 	GetLatestPassedAttemptErr error
 }
 
 // NewMockReadinessExamRepository creates an in-memory mock ReadinessExamRepository
 func NewMockReadinessExamRepository() *MockReadinessExamRepository {
-	return &MockReadinessExamRepository{}
+	return &MockReadinessExamRepository{
+		Sessions: make(map[string]*ReadinessExamSession),
+	}
 }
 
 var _ ReadinessExamRepository = (*MockReadinessExamRepository)(nil)
+var _ TimedExamSessionRepository = (*MockReadinessExamRepository)(nil)
 
 func (m *MockReadinessExamRepository) CreateExamAttempt(ctx context.Context, attempt *ReadinessExamAttempt) error {
 	m.mu.Lock()
@@ -363,6 +369,159 @@ func (m *MockReadinessExamRepository) GetLatestPassedAttempt(ctx context.Context
 		}
 	}
 	return nil, nil
+}
+
+func (m *MockReadinessExamRepository) CreateOrReuseExamSession(
+	ctx context.Context,
+	userID string,
+	levelID string,
+	mode string,
+	questionIDs []string,
+	durationSeconds int,
+	now time.Time,
+) (*ReadinessExamSession, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if m.Sessions == nil {
+		m.Sessions = make(map[string]*ReadinessExamSession)
+	}
+	normalizedMode := normalizeExamMode(mode)
+	for _, sess := range m.Sessions {
+		if sess.UserID == userID && sess.LevelID == levelID && sess.Mode == normalizedMode && sess.Status == ExamSessionStatusActive {
+			if !sess.ExpiresAt.After(now) {
+				sess.Status = ExamSessionStatusExpired
+				continue
+			}
+			cp := *sess
+			cp.QuestionIDs = append([]string(nil), sess.QuestionIDs...)
+			return &cp, nil
+		}
+	}
+
+	newID := fmt.Sprintf("aaaaaaaa-aaaa-aaaa-aaaa-%012d", len(m.Sessions)+1)
+	copiedIDs := append([]string(nil), questionIDs...)
+	created := &ReadinessExamSession{
+		ID:              newID,
+		UserID:          userID,
+		LevelID:         levelID,
+		Mode:            normalizedMode,
+		QuestionIDs:     copiedIDs,
+		DurationSeconds: durationSeconds,
+		StartedAt:       now,
+		ExpiresAt:       now.Add(time.Duration(durationSeconds) * time.Second),
+		Status:          ExamSessionStatusActive,
+	}
+	m.Sessions[newID] = created
+	cp := *created
+	cp.QuestionIDs = append([]string(nil), copiedIDs...)
+	return &cp, nil
+}
+
+func (m *MockReadinessExamRepository) RecordTimedExamSubmissionTx(
+	ctx context.Context,
+	sessionID string,
+	userID string,
+	levelID string,
+	gracePeriod time.Duration,
+	now time.Time,
+	attempt *ReadinessExamAttempt,
+	enrollmentID string,
+	expectedLevelID string,
+	nextLevelID string,
+) (*ReadinessExamSession, bool, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if m.Sessions == nil {
+		return nil, false, ErrExamSessionNotFound
+	}
+	sess, ok := m.Sessions[sessionID]
+	if !ok || sess == nil {
+		return nil, false, ErrExamSessionNotFound
+	}
+	if sess.UserID != userID {
+		return nil, false, apperror.ErrForbidden
+	}
+	if sess.LevelID != levelID {
+		return nil, false, apperror.ErrBadRequest
+	}
+	if sess.Status == ExamSessionStatusSubmitted {
+		return nil, false, ErrExamSessionAlreadySubmitted
+	}
+	if sess.Status == ExamSessionStatusExpired || now.After(sess.ExpiresAt.Add(gracePeriod)) {
+		sess.Status = ExamSessionStatusExpired
+		return nil, false, ErrExamSessionExpired
+	}
+	if sess.Mode == ExamModeCertification {
+		for _, prev := range m.Attempts {
+			if prev.UserID == userID && prev.LevelID == levelID && prev.IsPassed {
+				return nil, false, ErrExamAlreadyPassed
+			}
+		}
+	}
+
+	attempt.Mode = sess.Mode
+	attempt.DurationSeconds = clampSubmittedDuration(now, sess.StartedAt, sess.DurationSeconds)
+	if attempt.ID == "" {
+		attempt.ID = fmt.Sprintf("exam_%d", len(m.Attempts)+1)
+	}
+	if attempt.AttemptedAt.IsZero() {
+		attempt.AttemptedAt = now
+	}
+	m.Attempts = append(m.Attempts, *attempt)
+
+	submittedAt := now
+	sess.Status = ExamSessionStatusSubmitted
+	sess.SubmittedAt = &submittedAt
+
+	cp := *sess
+	cp.QuestionIDs = append([]string(nil), sess.QuestionIDs...)
+	return &cp, false, nil
+}
+
+func (m *MockReadinessExamRepository) GetExamAttemptHistory(
+	ctx context.Context,
+	userID string,
+	levelID string,
+	limit int,
+) ([]ExamHistoryItem, error) {
+	m.mu.RLock()
+	defer m.mu.RUnlock()
+	limit = normalizeLimit(limit, 25, 50)
+	history := make([]ExamHistoryItem, 0)
+	for i := len(m.Attempts) - 1; i >= 0; i-- {
+		a := m.Attempts[i]
+		if a.UserID != userID || a.LevelID != levelID {
+			continue
+		}
+		mode := a.Mode
+		if mode == "" {
+			mode = ExamModeCertification
+		}
+		totalScore, _ := extractReportInt(a.AnalysisReport, "total_score")
+		maxScore, _ := extractReportInt(a.AnalysisReport, "max_score")
+		if maxScore == 0 {
+			maxScore = a.MaxScore
+		}
+		history = append(history, ExamHistoryItem{
+			ID:              a.ID,
+			LevelID:         a.LevelID,
+			Mode:            mode,
+			DurationSeconds: a.DurationSeconds,
+			ReadingScore:    a.ReadingScore,
+			ListeningScore:  a.ListeningScore,
+			WritingScore:    a.WritingScore,
+			SpeakingScore:   a.SpeakingScore,
+			ScorePercent:    a.ScorePercent,
+			TotalScore:      totalScore,
+			MaxScore:        maxScore,
+			IsPassed:        a.IsPassed,
+			AttemptedAt:     a.AttemptedAt,
+		})
+		if len(history) >= limit {
+			break
+		}
+	}
+	return history, nil
 }
 
 // MockLessonAccessChecker implements LessonAccessChecker for unit and handler tests
