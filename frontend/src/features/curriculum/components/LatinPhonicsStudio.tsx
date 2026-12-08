@@ -247,7 +247,7 @@ export const LatinPhonicsStudio = ({ config }: { config: LatinPhonicsStudioConfi
               >
                 <Sparkle weight="fill" className="w-4 h-4" />
                 <span>
-                  {showQuiz ? 'Ulangi Mini-Kuis' : `Cek Telingamu (${config.quiz.length} Soal)`}
+                  {showQuiz ? 'Ulangi Kuis' : `Kuis Tebak Bunyi (${config.quiz.length} Soal)`}
                 </span>
               </Button3D>
               <Link
