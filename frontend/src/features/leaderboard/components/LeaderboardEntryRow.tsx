@@ -16,6 +16,7 @@ export const LeaderboardEntryRow = ({
   index = 0,
 }: LeaderboardEntryRowProps) => {
   const isTop3 = entry.rank >= 1 && entry.rank <= 3
+  const isTop3PrizeEligible = isTop3 && entry.weekly_xp > 0
   const isUser = entry.is_current_user
 
   const rowStyle = {
@@ -81,7 +82,7 @@ export const LeaderboardEntryRow = ({
                 KAMU
               </span>
             )}
-            {isTop3 && (
+            {isTop3PrizeEligible && (
               <span className="bg-emerald-100 text-emerald-800 text-[9px] font-brand font-bold px-2 py-0.5 rounded-md hidden sm:inline-flex items-center gap-1 shrink-0">
                 <Trophy weight="fill" className="w-3 h-3 text-emerald-600" />
                 <span>Top 3 Hadiah Gems</span>
@@ -121,7 +122,7 @@ export const LeaderboardEntryRow = ({
           </div>
           <span className="text-[10px] font-semibold text-slate-500">Minggu ini</span>
         </div>
-        {isTop3 && (
+        {isTop3PrizeEligible ? (
           <span
             className={`text-[10px] font-mono font-bold rounded-md bg-sky-50 text-sky-900 border border-sky-200 inline-flex items-center gap-1 ${
               compact ? 'px-1.5 py-0.5' : 'px-2 py-0.5'
@@ -130,7 +131,15 @@ export const LeaderboardEntryRow = ({
             <LeaderboardGemIcon className="w-3 h-3" />
             <span>+{entry.rank === 1 ? '100' : entry.rank === 2 ? '50' : '25'}{!compact ? ' Gems' : ''}</span>
           </span>
-        )}
+        ) : isTop3 ? (
+          <span
+            className={`text-[10px] font-brand font-bold rounded-md bg-slate-100 text-slate-500 border border-slate-200 inline-flex items-center ${
+              compact ? 'px-1.5 py-0.5' : 'px-2 py-0.5'
+            }`}
+          >
+            <span>Minimal 1 XP</span>
+          </span>
+        ) : null}
       </div>
     </div>
   )

@@ -86,6 +86,8 @@ export const LeaderboardPage = () => {
 
   const userActualDivision: LeagueDivision =
     leaderboard?.user_division ?? nextDivisionProgress.currentDivision.id
+  const userActualDivisionConfig =
+    LEAGUE_DIVISIONS.find((d) => d.id === userActualDivision) ?? LEAGUE_DIVISIONS[0]
 
   const gapToNextRank = useMemo(() => {
     const entries = leaderboard?.entries ?? []
@@ -360,6 +362,14 @@ export const LeaderboardPage = () => {
                 <span className="text-[11px] font-brand font-bold text-blue-700 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full self-start sm:self-auto">
                   Butuh +{gapToNextRank.xpNeeded.toLocaleString('id-ID')} XP minggu ini untuk menyalip #{gapToNextRank.targetRank}
                 </span>
+              ) : userActualDivision !== activeDivision ? (
+                <button
+                  type="button"
+                  onClick={() => handleSelectDivision(userActualDivision)}
+                  className="text-[11px] font-brand font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-1 rounded-full self-start sm:self-auto transition-colors cursor-pointer"
+                >
+                  Posisimu ada di {userActualDivisionConfig.name} →
+                </button>
               ) : (
                 <span className="text-[11px] font-medium text-slate-500">
                   Diurutkan dari perolehan XP Minggu Ini

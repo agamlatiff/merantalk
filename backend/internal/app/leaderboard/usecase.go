@@ -5,18 +5,21 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
+	"strconv"
 	"strings"
 	"time"
 
 	infraRedis "merantalk/backend/infrastructure/redis"
 	"merantalk/backend/internal/shared/apperror"
 	"merantalk/backend/internal/shared/progression"
+	"github.com/redis/go-redis/v9"
 	"golang.org/x/sync/singleflight"
 )
 
 const (
-	leaderboardCacheTTL     = 30 * time.Second
-	prevWeekRewardCacheTTL  = 5 * time.Minute
+	leaderboardCacheTTL    = 30 * time.Second
+	prevWeekRewardCacheTTL = 5 * time.Minute
+	weeklyEpochCacheTTL    = 8 * 24 * time.Hour
 )
 
 type cachedDivisionStandings struct {
@@ -24,72 +27,179 @@ type cachedDivisionStandings struct {
 	TotalCompetitors int                `json:"total_competitors"`
 }
 
+type cachedUserStanding struct {
+	Epoch   int64            `json:"epoch"`
+	Entry   LeaderboardEntry `json:"entry"`
+	TotalXP int              `json:"total_xp"`
+}
+
 type cachedPrevWeekReward struct {
 	HasReward bool                 `json:"has_reward"`
 	Reward    *PendingWeeklyReward `json:"reward,omitempty"`
 }
 
+// CacheStore abstracts low-level Redis operations so leaderboard caching and invalidation
+// can be deterministically verified in unit tests.
+type CacheStore interface {
+	GetBytes(ctx context.Context, key string) ([]byte, bool)
+	MGetBytes(ctx context.Context, keys ...string) ([][]byte, error)
+	SetBytes(ctx context.Context, key string, val []byte, ttl time.Duration) error
+	InvalidateStandings(ctx context.Context, deleteKeys []string, epochKey string, epochTTL time.Duration) error
+	DelKeys(ctx context.Context, keys ...string) error
+}
+
+type redisCacheStore struct {
+	client *redis.Client
+}
+
+func newRedisCacheStore(rdb *infraRedis.RedisClient) CacheStore {
+	if rdb == nil || rdb.Client == nil {
+		return nil
+	}
+	return &redisCacheStore{client: rdb.Client}
+}
+
+func (s *redisCacheStore) GetBytes(ctx context.Context, key string) ([]byte, bool) {
+	raw, err := s.client.Get(ctx, key).Bytes()
+	if err != nil || len(raw) == 0 {
+		return nil, false
+	}
+	return raw, true
+}
+
+func (s *redisCacheStore) MGetBytes(ctx context.Context, keys ...string) ([][]byte, error) {
+	vals, err := s.client.MGet(ctx, keys...).Result()
+	if err != nil {
+		return nil, err
+	}
+	out := make([][]byte, len(vals))
+	for i, v := range vals {
+		if v == nil {
+			continue
+		}
+		switch raw := v.(type) {
+		case string:
+			out[i] = []byte(raw)
+		case []byte:
+			out[i] = raw
+		default:
+			out[i] = []byte(fmt.Sprint(raw))
+		}
+	}
+	return out, nil
+}
+
+func (s *redisCacheStore) SetBytes(ctx context.Context, key string, val []byte, ttl time.Duration) error {
+	return s.client.Set(ctx, key, val, ttl).Err()
+}
+
+func (s *redisCacheStore) InvalidateStandings(ctx context.Context, deleteKeys []string, epochKey string, epochTTL time.Duration) error {
+	pipe := s.client.Pipeline()
+	if len(deleteKeys) > 0 {
+		pipe.Del(ctx, deleteKeys...)
+	}
+	pipe.Incr(ctx, epochKey)
+	pipe.Expire(ctx, epochKey, epochTTL)
+	_, err := pipe.Exec(ctx)
+	return err
+}
+
+func (s *redisCacheStore) DelKeys(ctx context.Context, keys ...string) error {
+	return s.client.Del(ctx, keys...).Err()
+}
+
 type usecase struct {
 	leaderboardRepo Repository
 	helper          *Helper
-	rdb             *infraRedis.RedisClient
+	cache           CacheStore
 	sfGroup         singleflight.Group
 }
 
 // NewUsecase creates a new Leaderboard Usecase instance
 func NewUsecase(leaderboardRepo Repository) Usecase {
-	return NewUsecaseWithCache(leaderboardRepo, nil)
+	return NewUsecaseWithCacheStore(leaderboardRepo, nil)
 }
 
 // NewUsecaseWithCache creates a Leaderboard Usecase with optional Redis short-TTL caching.
 func NewUsecaseWithCache(leaderboardRepo Repository, rdb *infraRedis.RedisClient) Usecase {
+	return NewUsecaseWithCacheStore(leaderboardRepo, newRedisCacheStore(rdb))
+}
+
+// NewUsecaseWithCacheStore creates a Leaderboard Usecase backed by an explicit CacheStore implementation.
+func NewUsecaseWithCacheStore(leaderboardRepo Repository, cache CacheStore) Usecase {
 	return &usecase{
 		leaderboardRepo: leaderboardRepo,
 		helper:          NewHelper(),
-		rdb:             rdb,
+		cache:           cache,
 	}
 }
 
-// CacheInvalidator deletes cached weekly leaderboard division standings from Redis.
+// CacheInvalidator deletes cached weekly leaderboard division standings and bumps the standing epoch.
 type CacheInvalidator struct {
-	rdb *infraRedis.RedisClient
+	cache CacheStore
 }
 
 // NewCacheInvalidator creates a weekly leaderboard cache invalidator backed by Redis.
 func NewCacheInvalidator(rdb *infraRedis.RedisClient) *CacheInvalidator {
-	return &CacheInvalidator{rdb: rdb}
+	return NewCacheInvalidatorWithStore(newRedisCacheStore(rdb))
 }
 
-// InvalidateWeeklyLeaderboard deletes the 4 current-week division keys in Redis.
+// NewCacheInvalidatorWithStore creates a cache invalidator backed by an explicit CacheStore.
+func NewCacheInvalidatorWithStore(cache CacheStore) *CacheInvalidator {
+	return &CacheInvalidator{cache: cache}
+}
+
+// InvalidateWeeklyLeaderboard deletes the 4 current-week division keys and bumps the standing epoch in Redis.
 func (c *CacheInvalidator) InvalidateWeeklyLeaderboard(ctx context.Context) {
-	if c == nil {
+	if c == nil || c.cache == nil {
 		return
 	}
-	InvalidateWeeklyLeaderboardCache(ctx, c.rdb)
+	invalidateWeeklyCacheWithStore(ctx, c.cache)
 }
 
-// InvalidateWeeklyLeaderboardCache deletes the 4 current-week division keys in Redis.
+// InvalidateWeeklyLeaderboardCache deletes the 4 current-week division keys and bumps the standing epoch in Redis.
 func InvalidateWeeklyLeaderboardCache(ctx context.Context, rdb *infraRedis.RedisClient) {
-	if rdb == nil || rdb.Client == nil {
+	store := newRedisCacheStore(rdb)
+	if store == nil {
 		return
 	}
+	invalidateWeeklyCacheWithStore(ctx, store)
+}
+
+func divisionStandingsCacheKey(div LeagueDivision, seasonWeek int) string {
+	return fmt.Sprintf("leaderboard:weekly:v2:%s:%d", div, seasonWeek)
+}
+
+func userStandingCacheKey(userID string, seasonWeek int) string {
+	return fmt.Sprintf("leaderboard:standing:v2:%s:%d", userID, seasonWeek)
+}
+
+func weeklyEpochCacheKey(seasonWeek int) string {
+	return fmt.Sprintf("leaderboard:epoch:v1:%d", seasonWeek)
+}
+
+func prevWeekRewardCacheKey(userID string, prevYear, prevWeek int) string {
+	return fmt.Sprintf("leaderboard:prevreward:v1:%s:%d:%d", userID, prevYear, prevWeek)
+}
+
+func invalidateWeeklyCacheWithStore(ctx context.Context, cache CacheStore) {
 	wibNow := time.Now().UTC().In(progression.WIBLocation)
 	_, seasonWeek := wibNow.ISOWeek()
 	keys := []string{
-		fmt.Sprintf("leaderboard:weekly:v1:%s:%d", DivisionBronze, seasonWeek),
-		fmt.Sprintf("leaderboard:weekly:v1:%s:%d", DivisionSilver, seasonWeek),
-		fmt.Sprintf("leaderboard:weekly:v1:%s:%d", DivisionGold, seasonWeek),
-		fmt.Sprintf("leaderboard:weekly:v1:%s:%d", DivisionDiamond, seasonWeek),
+		divisionStandingsCacheKey(DivisionBronze, seasonWeek),
+		divisionStandingsCacheKey(DivisionSilver, seasonWeek),
+		divisionStandingsCacheKey(DivisionGold, seasonWeek),
+		divisionStandingsCacheKey(DivisionDiamond, seasonWeek),
 	}
-	if err := rdb.Client.Del(ctx, keys...).Err(); err != nil {
+	if err := cache.InvalidateStandings(ctx, keys, weeklyEpochCacheKey(seasonWeek), weeklyEpochCacheTTL); err != nil {
 		log.Printf("leaderboard: failed to invalidate weekly cache keys: %v", err)
 	}
 }
 
 func (u *usecase) loadDivisionStandings(ctx context.Context, cfg DivisionConfig, seasonWeek int) ([]LeaderboardEntry, int, error) {
-	cacheKey := fmt.Sprintf("leaderboard:weekly:v1:%s:%d", cfg.Division, seasonWeek)
-	if u.rdb != nil && u.rdb.Client != nil {
-		if raw, err := u.rdb.Client.Get(ctx, cacheKey).Bytes(); err == nil && len(raw) > 0 {
+	cacheKey := divisionStandingsCacheKey(cfg.Division, seasonWeek)
+	if u.cache != nil {
+		if raw, ok := u.cache.GetBytes(ctx, cacheKey); ok {
 			var cached cachedDivisionStandings
 			if jsonErr := json.Unmarshal(raw, &cached); jsonErr == nil {
 				return cached.Entries, cached.TotalCompetitors, nil
@@ -125,9 +235,9 @@ func (u *usecase) loadDivisionStandings(ctx context.Context, cfg DivisionConfig,
 			Entries:          entries,
 			TotalCompetitors: totalCompetitors,
 		}
-		if u.rdb != nil && u.rdb.Client != nil {
+		if u.cache != nil {
 			if payload, mErr := json.Marshal(res); mErr == nil {
-				if setErr := u.rdb.Client.Set(sfCtx, cacheKey, payload, leaderboardCacheTTL).Err(); setErr != nil {
+				if setErr := u.cache.SetBytes(sfCtx, cacheKey, payload, leaderboardCacheTTL); setErr != nil {
 					log.Printf("leaderboard: failed to write cache key %s: %v", cacheKey, setErr)
 				}
 			}
@@ -144,12 +254,24 @@ func (u *usecase) loadDivisionStandings(ctx context.Context, cfg DivisionConfig,
 }
 
 func (u *usecase) loadUserStanding(ctx context.Context, userID string, seasonWeek int) (*LeaderboardEntry, error) {
-	cacheKey := fmt.Sprintf("leaderboard:standing:v1:%s:%d", userID, seasonWeek)
-	if u.rdb != nil && u.rdb.Client != nil {
-		if raw, err := u.rdb.Client.Get(ctx, cacheKey).Bytes(); err == nil && len(raw) > 0 {
-			var cached LeaderboardEntry
-			if jsonErr := json.Unmarshal(raw, &cached); jsonErr == nil {
-				return &cached, nil
+	cacheKey := userStandingCacheKey(userID, seasonWeek)
+	epochKey := weeklyEpochCacheKey(seasonWeek)
+	var currentEpoch int64
+
+	if u.cache != nil {
+		if vals, err := u.cache.MGetBytes(ctx, epochKey, cacheKey); err == nil && len(vals) == 2 {
+			if len(vals[0]) > 0 {
+				if parsed, pErr := strconv.ParseInt(string(vals[0]), 10, 64); pErr == nil {
+					currentEpoch = parsed
+				}
+			}
+			if len(vals[1]) > 0 {
+				var cached cachedUserStanding
+				if jsonErr := json.Unmarshal(vals[1], &cached); jsonErr == nil && cached.Epoch == currentEpoch {
+					entry := cached.Entry
+					entry.TotalXP = cached.TotalXP
+					return &entry, nil
+				}
 			}
 		}
 	}
@@ -158,9 +280,14 @@ func (u *usecase) loadUserStanding(ctx context.Context, userID string, seasonWee
 	if err != nil || standing == nil {
 		return standing, err
 	}
-	if u.rdb != nil && u.rdb.Client != nil {
-		if payload, mErr := json.Marshal(standing); mErr == nil {
-			if setErr := u.rdb.Client.Set(ctx, cacheKey, payload, leaderboardCacheTTL).Err(); setErr != nil {
+	if u.cache != nil {
+		wrapper := cachedUserStanding{
+			Epoch:   currentEpoch,
+			Entry:   *standing,
+			TotalXP: standing.TotalXP,
+		}
+		if payload, mErr := json.Marshal(wrapper); mErr == nil {
+			if setErr := u.cache.SetBytes(ctx, cacheKey, payload, leaderboardCacheTTL); setErr != nil {
 				log.Printf("leaderboard: failed to write standing cache %s: %v", cacheKey, setErr)
 			}
 		}
@@ -169,9 +296,9 @@ func (u *usecase) loadUserStanding(ctx context.Context, userID string, seasonWee
 }
 
 func (u *usecase) loadPreviousWeekReward(ctx context.Context, rewardReader WeeklyRewardRepository, userID string, prevYear, prevWeek int) (*PendingWeeklyReward, error) {
-	cacheKey := fmt.Sprintf("leaderboard:prevreward:v1:%s:%d:%d", userID, prevYear, prevWeek)
-	if u.rdb != nil && u.rdb.Client != nil {
-		if raw, err := u.rdb.Client.Get(ctx, cacheKey).Bytes(); err == nil && len(raw) > 0 {
+	cacheKey := prevWeekRewardCacheKey(userID, prevYear, prevWeek)
+	if u.cache != nil {
+		if raw, ok := u.cache.GetBytes(ctx, cacheKey); ok {
 			var cached cachedPrevWeekReward
 			if jsonErr := json.Unmarshal(raw, &cached); jsonErr == nil {
 				if !cached.HasReward {
@@ -186,15 +313,28 @@ func (u *usecase) loadPreviousWeekReward(ctx context.Context, rewardReader Weekl
 	if err != nil {
 		return nil, err
 	}
-	if u.rdb != nil && u.rdb.Client != nil {
+	if u.cache != nil {
 		wrapper := cachedPrevWeekReward{HasReward: status != nil, Reward: status}
 		if payload, mErr := json.Marshal(wrapper); mErr == nil {
-			if setErr := u.rdb.Client.Set(ctx, cacheKey, payload, prevWeekRewardCacheTTL).Err(); setErr != nil {
+			if setErr := u.cache.SetBytes(ctx, cacheKey, payload, prevWeekRewardCacheTTL); setErr != nil {
 				log.Printf("leaderboard: failed to write prev reward cache %s: %v", cacheKey, setErr)
 			}
 		}
 	}
 	return status, nil
+}
+
+func resolveStandingDivisionXP(standing *LeaderboardEntry) int {
+	if standing == nil {
+		return 0
+	}
+	if standing.TotalXP > 0 {
+		return standing.TotalXP
+	}
+	if standing.WeeklyXP > 0 {
+		return standing.WeeklyXP
+	}
+	return 0
 }
 
 // GetWeeklyLeaderboard orchestrates the weekly division standings and user rank
@@ -211,11 +351,7 @@ func (u *usecase) GetWeeklyLeaderboard(
 	if strings.TrimSpace(string(requestedDivision)) == "" && userID != "" {
 		if standing, err := u.loadUserStanding(ctx, userID, seasonWeek); err == nil && standing != nil {
 			preloadedStanding = standing
-			divisionXP := standing.TotalXP
-			if divisionXP == 0 && standing.WeeklyXP > 0 {
-				divisionXP = standing.WeeklyXP
-			}
-			requestedDivision = u.helper.DetermineDivision(divisionXP)
+			requestedDivision = u.helper.DetermineDivision(resolveStandingDivisionXP(standing))
 		}
 	}
 
@@ -256,11 +392,7 @@ func (u *usecase) GetWeeklyLeaderboard(
 			}
 		}
 		if standing != nil {
-			divisionXP := standing.TotalXP
-			if divisionXP == 0 && standing.WeeklyXP > 0 {
-				divisionXP = standing.WeeklyXP
-			}
-			userDiv := u.helper.DetermineDivision(divisionXP)
+			userDiv := u.helper.DetermineDivision(resolveStandingDivisionXP(standing))
 			userDivision = userDiv
 			if userDiv == resolvedDivision {
 				standingCopy := *standing
@@ -319,9 +451,9 @@ func (u *usecase) ClaimWeeklyReward(ctx context.Context, userID string) (*ClaimW
 	if err != nil {
 		return nil, err
 	}
-	if u.rdb != nil && u.rdb.Client != nil {
-		cacheKey := fmt.Sprintf("leaderboard:prevreward:v1:%s:%d:%d", userID, prevYear, prevWeek)
-		if delErr := u.rdb.Client.Del(ctx, cacheKey).Err(); delErr != nil {
+	if u.cache != nil {
+		cacheKey := prevWeekRewardCacheKey(userID, prevYear, prevWeek)
+		if delErr := u.cache.DelKeys(ctx, cacheKey); delErr != nil {
 			log.Printf("leaderboard: failed to invalidate prev reward cache %s: %v", cacheKey, delErr)
 		}
 	}

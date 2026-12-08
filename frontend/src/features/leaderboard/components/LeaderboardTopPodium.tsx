@@ -170,10 +170,16 @@ export const LeaderboardTopPodium: FC<LeaderboardTopPodiumProps> = ({ topThree }
                 </span>
                 <span className="text-[10px] font-semibold text-slate-500">Minggu ini</span>
               </div>
-              <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200">
-                <LeaderboardGemIcon className="w-3 h-3" />
-                <span>+{prize} Gems</span>
-              </span>
+              {entry.weekly_xp > 0 ? (
+                <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200">
+                  <LeaderboardGemIcon className="w-3 h-3" />
+                  <span>+{prize} Gems</span>
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1 text-[10px] font-brand font-bold px-2.5 py-0.5 rounded-full bg-slate-100/90 text-slate-500 border border-slate-200">
+                  <span>Minimal 1 XP</span>
+                </span>
+              )}
             </div>
           </div>
         )

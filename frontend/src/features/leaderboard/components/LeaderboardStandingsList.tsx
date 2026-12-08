@@ -161,14 +161,16 @@ export const LeaderboardStandingsList = ({
         />
       )}
 
-      {leaderboard.user_rank && !entries.some((e) => e.is_current_user) && (
-        <div className="pt-2 border-t border-dashed border-slate-200 space-y-1.5">
-          <span className="text-[10px] font-brand font-black uppercase tracking-wider text-slate-500 px-1">
-            Posisimu Saat Ini ({divisionConfig.name})
-          </span>
-          <LeaderboardEntryRow entry={leaderboard.user_rank} compact={compact} />
-        </div>
-      )}
+      {leaderboard.user_rank &&
+        leaderboard.user_rank.division === divisionConfig.id &&
+        !entries.some((e) => e.is_current_user) && (
+          <div className="pt-2 border-t border-dashed border-slate-200 space-y-1.5">
+            <span className="text-[10px] font-brand font-black uppercase tracking-wider text-slate-500 px-1">
+              Posisimu Saat Ini ({divisionConfig.name})
+            </span>
+            <LeaderboardEntryRow entry={leaderboard.user_rank} compact={compact} />
+          </div>
+        )}
     </div>
   )
 }

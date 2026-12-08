@@ -2,11 +2,83 @@ package leaderboard_test
 
 import (
 	"context"
+	"fmt"
+	"strconv"
+	"sync"
 	"testing"
 	"time"
 
 	"merantalk/backend/internal/app/leaderboard"
 )
+
+type inMemoryCacheStore struct {
+	mu   sync.Mutex
+	data map[string][]byte
+}
+
+func newInMemoryCacheStore() *inMemoryCacheStore {
+	return &inMemoryCacheStore{data: make(map[string][]byte)}
+}
+
+func (s *inMemoryCacheStore) GetBytes(_ context.Context, key string) ([]byte, bool) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	raw, ok := s.data[key]
+	if !ok || len(raw) == 0 {
+		return nil, false
+	}
+	cp := make([]byte, len(raw))
+	copy(cp, raw)
+	return cp, true
+}
+
+func (s *inMemoryCacheStore) MGetBytes(_ context.Context, keys ...string) ([][]byte, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	out := make([][]byte, len(keys))
+	for i, k := range keys {
+		if raw, ok := s.data[k]; ok {
+			cp := make([]byte, len(raw))
+			copy(cp, raw)
+			out[i] = cp
+		}
+	}
+	return out, nil
+}
+
+func (s *inMemoryCacheStore) SetBytes(_ context.Context, key string, val []byte, _ time.Duration) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	cp := make([]byte, len(val))
+	copy(cp, val)
+	s.data[key] = cp
+	return nil
+}
+
+func (s *inMemoryCacheStore) InvalidateStandings(_ context.Context, deleteKeys []string, epochKey string, _ time.Duration) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	for _, k := range deleteKeys {
+		delete(s.data, k)
+	}
+	var current int64
+	if raw, ok := s.data[epochKey]; ok {
+		if n, err := strconv.ParseInt(string(raw), 10, 64); err == nil {
+			current = n
+		}
+	}
+	s.data[epochKey] = []byte(fmt.Sprintf("%d", current+1))
+	return nil
+}
+
+func (s *inMemoryCacheStore) DelKeys(_ context.Context, keys ...string) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	for _, k := range keys {
+		delete(s.data, k)
+	}
+	return nil
+}
 
 func TestGetWeeklyLeaderboard_Success(t *testing.T) {
 	repo := leaderboard.NewMockRepository()
@@ -177,6 +249,72 @@ func TestClaimWeeklyReward_LifecycleAndErrors(t *testing.T) {
 	// User without Top-3 reward receives ErrNoPendingWeeklyReward
 	if _, err := uc.ClaimWeeklyReward(context.Background(), "user-no-reward"); err != leaderboard.ErrNoPendingWeeklyReward {
 		t.Fatalf("expected ErrNoPendingWeeklyReward, got %v", err)
+	}
+}
+
+func TestGetWeeklyLeaderboard_CachePreservesTotalXPAndInvalidatesViaEpoch(t *testing.T) {
+	repo := leaderboard.NewMockRepository()
+	repo.Standings = []leaderboard.LeaderboardEntry{
+		{UserID: "bronze-1", Username: "annida", Name: "Annida", TotalXP: 0, WeeklyXP: 0, CurrentLevel: 1},
+		{UserID: "bronze-2", Username: "fahri", Name: "Mohamad Fahri", TotalXP: 0, WeeklyXP: 0, CurrentLevel: 1},
+		{UserID: "bronze-3", Username: "avril", Name: "Avril Kanajo", TotalXP: 0, WeeklyXP: 0, CurrentLevel: 1},
+		{UserID: "agam", Username: "agam", Name: "Agam Latifullah", TotalXP: 450, WeeklyXP: 276, CurrentLevel: 5},
+	}
+	repo.UserStandings["agam"] = &leaderboard.LeaderboardEntry{
+		UserID:       "agam",
+		Username:     "agam",
+		Name:         "Agam Latifullah",
+		TotalXP:      450,
+		WeeklyXP:     276,
+		CurrentLevel: 5,
+		Rank:         1,
+	}
+
+	store := newInMemoryCacheStore()
+	uc := leaderboard.NewUsecaseWithCacheStore(repo, store)
+	invalidator := leaderboard.NewCacheInvalidatorWithStore(store)
+
+	// 1st call populates Redis JSON cache; 2nd call hits Redis JSON cache.
+	// Previously TotalXP (json:"-") was dropped to 0 on Redis hit, misclassifying Agam (276 weekly XP) into Bronze.
+	for attempt := 1; attempt <= 2; attempt++ {
+		res, err := uc.GetWeeklyLeaderboard(context.Background(), "agam", "")
+		if err != nil {
+			t.Fatalf("attempt %d: expected no error, got %v", attempt, err)
+		}
+		if res.Division != leaderboard.DivisionSilver || res.UserDivision != leaderboard.DivisionSilver {
+			t.Fatalf("attempt %d: expected Silver division on cache read/write, got division=%q user_division=%q", attempt, res.Division, res.UserDivision)
+		}
+		if len(res.Entries) != 1 || res.Entries[0].UserID != "agam" || !res.Entries[0].IsCurrentUser {
+			t.Fatalf("attempt %d: expected Agam in Silver standings, got %+v", attempt, res.Entries)
+		}
+	}
+
+	// Peeking at Bronze while belonging to Silver must NOT attach Silver user_rank under Bronze.
+	peekBronze, err := uc.GetWeeklyLeaderboard(context.Background(), "agam", leaderboard.DivisionBronze)
+	if err != nil {
+		t.Fatalf("expected Bronze peek to succeed, got %v", err)
+	}
+	if peekBronze.Division != leaderboard.DivisionBronze {
+		t.Fatalf("expected viewed division Bronze, got %q", peekBronze.Division)
+	}
+	if peekBronze.UserDivision != leaderboard.DivisionSilver {
+		t.Fatalf("expected user_division Silver when peeking at Bronze, got %q", peekBronze.UserDivision)
+	}
+	if peekBronze.UserRank != nil {
+		t.Fatalf("expected UserRank nil when peeking at Bronze, got %+v", peekBronze.UserRank)
+	}
+
+	// Simulate user earning XP and promoting to Gold (900 TotalXP) + cache invalidation via epoch bump.
+	repo.Standings[3].TotalXP = 900
+	repo.UserStandings["agam"].TotalXP = 900
+	invalidator.InvalidateWeeklyLeaderboard(context.Background())
+
+	promotedRes, err := uc.GetWeeklyLeaderboard(context.Background(), "agam", "")
+	if err != nil {
+		t.Fatalf("expected promoted leaderboard to succeed, got %v", err)
+	}
+	if promotedRes.Division != leaderboard.DivisionGold || promotedRes.UserDivision != leaderboard.DivisionGold {
+		t.Fatalf("expected instant promotion to Gold via epoch invalidation, got division=%q user_division=%q", promotedRes.Division, promotedRes.UserDivision)
 	}
 }
 
