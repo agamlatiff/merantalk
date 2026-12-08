@@ -323,6 +323,64 @@ func (h *Handler) GetDailyVocabularies(c *gin.Context) {
 	response.Success(c, http.StatusOK, "daily vocabularies retrieved successfully", items)
 }
 
+// GetMistakeBank handles GET /api/v1/exercises/mistakes (auth required)
+func (h *Handler) GetMistakeBank(c *gin.Context) {
+	userID, ok := requireUserID(c)
+	if !ok {
+		return
+	}
+	mistakeUC, ok := h.exerciseUsecase.(MistakeBankUsecase)
+	if !ok {
+		response.Error(c, apperror.ErrInternal)
+		return
+	}
+
+	languageID := strings.TrimSpace(c.Query("language_id"))
+	if languageID != "" {
+		if err := apperror.ValidateEntityUUID(languageID); err != nil {
+			response.Error(c, err)
+			return
+		}
+	}
+	pillar := strings.TrimSpace(c.Query("pillar"))
+	limit, ok := parseLimitQuery(c, 20)
+	if !ok {
+		return
+	}
+
+	res, err := mistakeUC.GetMistakeBank(c.Request.Context(), userID, languageID, pillar, limit)
+	if err != nil {
+		response.Error(c, err)
+		return
+	}
+	response.Success(c, http.StatusOK, "mistake bank retrieved successfully", res)
+}
+
+// SubmitMistakeDrill handles POST /api/v1/exercises/mistakes/submit (auth required)
+func (h *Handler) SubmitMistakeDrill(c *gin.Context) {
+	userID, ok := requireUserID(c)
+	if !ok {
+		return
+	}
+	mistakeUC, ok := h.exerciseUsecase.(MistakeBankUsecase)
+	if !ok {
+		response.Error(c, apperror.ErrInternal)
+		return
+	}
+
+	var req SubmitMistakeDrillRequest
+	if !response.BindJSON(c, &req) {
+		return
+	}
+
+	res, err := mistakeUC.SubmitMistakeDrill(c.Request.Context(), userID, &req)
+	if err != nil {
+		response.Error(c, err)
+		return
+	}
+	response.Success(c, http.StatusOK, "mistake drill evaluated successfully", res)
+}
+
 // RegisterRoutes registers exercise, SRS, and readiness exam endpoints
 func (h *Handler) RegisterRoutes(rg *gin.RouterGroup, authMiddleware gin.HandlerFunc, optionalAuthMiddleware ...gin.HandlerFunc) {
 	if authMiddleware == nil {
@@ -354,6 +412,13 @@ func (h *Handler) RegisterRoutes(rg *gin.RouterGroup, authMiddleware gin.Handler
 	{
 		exercises.GET("/lesson/:lesson_id", h.GetExercisesByLesson)
 		exercises.POST("/submit", submitRateLimiter, h.SubmitAnswer)
+	}
+
+	mistakes := rg.Group("/exercises/mistakes")
+	mistakes.Use(authMiddleware)
+	{
+		mistakes.GET("", h.GetMistakeBank)
+		mistakes.POST("/submit", submitRateLimiter, h.SubmitMistakeDrill)
 	}
 
 	vocabularies := rg.Group("/vocabularies")

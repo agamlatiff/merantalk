@@ -4,11 +4,14 @@ import { SRS_DUE_QUERY_KEY } from '@/shared/constants/queryKeys'
 import type { ApiResponse } from '@/shared/types/api'
 import type { CurriculumExercise } from '@/features/curriculum/types/curriculum'
 import type {
+  MistakeBankResponse,
   ReadinessExamResponse,
   ReadinessExamSubmissionRequest,
   SRSQueueResponse,
   SubmitExerciseAnswerRequest,
   SubmitExerciseAnswerResponse,
+  SubmitMistakeDrillRequest,
+  SubmitMistakeDrillResponse,
   SubmitSRSReviewRequest,
   UserSRSReview,
 } from '@/features/exercise/types/exercise'
@@ -103,5 +106,39 @@ export const exerciseService = {
       { signal: options?.signal }
     )
     return unwrapApiResponse(response, 'Gagal mengirim hasil ujian kesiapan.')
+  },
+
+  /**
+   * Retrieves active unresolved curriculum exercise mistakes scoped by language and optional skill pillar.
+   */
+  getMistakeBank: async (
+    params?: { languageId?: string; pillar?: string; limit?: number },
+    options?: RequestOptions
+  ): Promise<MistakeBankResponse> => {
+    const queryParams: Record<string, string | number> = {}
+    if (params?.languageId) queryParams.language_id = params.languageId.trim()
+    if (params?.pillar && params.pillar !== 'all') queryParams.pillar = params.pillar.trim()
+    if (params?.limit) queryParams.limit = params.limit
+
+    const response = await api.get<ApiResponse<MistakeBankResponse>>('/exercises/mistakes', {
+      params: queryParams,
+      signal: options?.signal,
+    })
+    return unwrapApiResponse(response, 'Gagal memuat Klinik Kesalahan.')
+  },
+
+  /**
+   * Evaluates a Smart Mistake Bank drill attempt under Free daily quota / Pro unlimited entitlement.
+   */
+  submitMistakeDrill: async (
+    payload: SubmitMistakeDrillRequest,
+    options?: RequestOptions
+  ): Promise<SubmitMistakeDrillResponse> => {
+    const response = await api.post<ApiResponse<SubmitMistakeDrillResponse>>(
+      '/exercises/mistakes/submit',
+      payload,
+      { signal: options?.signal }
+    )
+    return unwrapApiResponse(response, 'Gagal memeriksa jawaban latihan kesalahan.')
   },
 }

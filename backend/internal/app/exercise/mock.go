@@ -17,14 +17,18 @@ func sortExercisesByOrder(res []Exercise) {
 	})
 }
 
-// MockRepository implements Repository for unit testing
+// MockRepository implements Repository and MistakeBankRepository for unit testing
 type MockRepository struct {
 	mu                       sync.RWMutex
 	Exercises                map[string]*Exercise
+	ExerciseLangByID         map[string]string
 	PlacementExercises       map[string][]Exercise
 	ReadinessExamExercises   map[string][]Exercise
 	DailyVocabularies        []VocabularyItem
 	Attempts                 []UserExerciseAttempt
+	Mistakes                 map[string]*MockMistakeRecord // key: userID + ":" + exerciseID
+	MistakeDailyQuota        map[string]int                // key: userID + ":" + usageDate
+	DefaultLanguageID        string
 	GetExercisesByLessonErr  error
 	GetExerciseByIDErr       error
 	GetPlacementExercisesErr error
@@ -33,16 +37,32 @@ type MockRepository struct {
 	CreateAttemptErr         error
 }
 
+// MockMistakeRecord stores mock mistake tracking state for unit and HTTP tests.
+type MockMistakeRecord struct {
+	UserID             string
+	ExerciseID         string
+	MistakeCount       int
+	ConsecutiveCorrect int
+	LastWrongAnswer    string
+	LastFailedAt       time.Time
+	ResolvedAt         *time.Time
+}
+
 // NewMockRepository creates an in-memory mock exercise Repository
 func NewMockRepository() *MockRepository {
 	return &MockRepository{
 		Exercises:              make(map[string]*Exercise),
+		ExerciseLangByID:       make(map[string]string),
 		PlacementExercises:     make(map[string][]Exercise),
 		ReadinessExamExercises: make(map[string][]Exercise),
+		Mistakes:               make(map[string]*MockMistakeRecord),
+		MistakeDailyQuota:      make(map[string]int),
+		DefaultLanguageID:      "11111111-1111-1111-1111-111111111111",
 	}
 }
 
 var _ Repository = (*MockRepository)(nil)
+var _ MistakeBankRepository = (*MockRepository)(nil)
 
 func (m *MockRepository) GetExercisesByLessonID(ctx context.Context, lessonID string) ([]Exercise, error) {
 	m.mu.RLock()
@@ -373,6 +393,178 @@ func (m *MockLessonAccessChecker) IsLessonUnlocked(ctx context.Context, userID s
 		return unlocked, nil
 	}
 	return m.DefaultUnlocked, nil
+}
+
+func (m *MockRepository) RecordMistake(ctx context.Context, userID string, exerciseID string, wrongAnswer string) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	key := userID + ":" + exerciseID
+	rec, ok := m.Mistakes[key]
+	if !ok {
+		m.Mistakes[key] = &MockMistakeRecord{
+			UserID:          userID,
+			ExerciseID:      exerciseID,
+			MistakeCount:    1,
+			LastWrongAnswer: wrongAnswer,
+			LastFailedAt:    time.Now().UTC(),
+		}
+		return nil
+	}
+	rec.MistakeCount++
+	rec.ConsecutiveCorrect = 0
+	rec.LastWrongAnswer = wrongAnswer
+	rec.LastFailedAt = time.Now().UTC()
+	rec.ResolvedAt = nil
+	return nil
+}
+
+func (m *MockRepository) GetActiveMistakeBank(
+	ctx context.Context,
+	userID string,
+	languageID string,
+	pillarFilter string,
+	usageDate string,
+	limit int,
+) (*MistakeBankData, error) {
+	m.mu.RLock()
+	defer m.mu.RUnlock()
+
+	targetLang := languageID
+	if targetLang == "" {
+		targetLang = m.DefaultLanguageID
+	}
+
+	countsByPillar := make(map[string]int)
+	var items []MistakeBankItem
+	totalActive := 0
+
+	for _, rec := range m.Mistakes {
+		if rec.UserID != userID || rec.ResolvedAt != nil {
+			continue
+		}
+		ex := m.Exercises[rec.ExerciseID]
+		if ex == nil {
+			continue
+		}
+		exLang := m.ExerciseLangByID[rec.ExerciseID]
+		if exLang == "" {
+			exLang = m.DefaultLanguageID
+		}
+		if exLang != targetLang {
+			continue
+		}
+		pillar := ex.SkillPillar
+		if pillar == "" {
+			pillar = "reading"
+		}
+		countsByPillar[pillar]++
+		totalActive++
+
+		if pillarFilter == "" || pillar == pillarFilter {
+			items = append(items, MistakeBankItem{
+				Exercise:        *ex,
+				MistakeCount:    rec.MistakeCount,
+				LastWrongAnswer: rec.LastWrongAnswer,
+				LastFailedAt:    rec.LastFailedAt,
+				LessonTitle:     "Lesson 1",
+				UnitTitle:       "Unit 1",
+				LevelCode:       "N5",
+				SkillPillar:     pillar,
+			})
+		}
+	}
+
+	sort.Slice(items, func(i, j int) bool {
+		if items[i].MistakeCount != items[j].MistakeCount {
+			return items[i].MistakeCount > items[j].MistakeCount
+		}
+		return items[i].Exercise.ID < items[j].Exercise.ID
+	})
+	if limit > 0 && len(items) > limit {
+		items = items[:limit]
+	}
+
+	breakdown := make([]MistakePillarCount, 0, len(countsByPillar))
+	for p, c := range countsByPillar {
+		breakdown = append(breakdown, MistakePillarCount{Pillar: p, Count: c})
+	}
+	sort.Slice(breakdown, func(i, j int) bool {
+		if breakdown[i].Count != breakdown[j].Count {
+			return breakdown[i].Count > breakdown[j].Count
+		}
+		return breakdown[i].Pillar < breakdown[j].Pillar
+	})
+
+	usedToday := m.MistakeDailyQuota[userID+":"+usageDate]
+	return &MistakeBankData{
+		LanguageID:      targetLang,
+		TotalActive:     totalActive,
+		PillarBreakdown: breakdown,
+		UsedToday:       usedToday,
+		Items:           items,
+	}, nil
+}
+
+func (m *MockRepository) SubmitMistakeDrillTx(
+	ctx context.Context,
+	userID string,
+	exerciseID string,
+	submittedAnswer string,
+	timeSpentSeconds int,
+	isCorrect bool,
+	usageDate string,
+	dailyFreeLimit int,
+	isPro bool,
+) (int, bool, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+
+	quotaKey := userID + ":" + usageDate
+	used := m.MistakeDailyQuota[quotaKey]
+	if !isPro && used >= dailyFreeLimit {
+		return dailyFreeLimit, false, ErrMistakeDrillDailyLimitReached
+	}
+	used++
+	m.MistakeDailyQuota[quotaKey] = used
+
+	m.Attempts = append(m.Attempts, UserExerciseAttempt{
+		ID:               fmt.Sprintf("att_%d", len(m.Attempts)+1),
+		UserID:           userID,
+		ExerciseID:       exerciseID,
+		IsCorrect:        isCorrect,
+		SelectedAnswer:   map[string]any{"user_answer": submittedAnswer, "is_mistake_drill": true},
+		TimeSpentSeconds: timeSpentSeconds,
+		CreatedAt:        time.Now().UTC(),
+	})
+
+	recKey := userID + ":" + exerciseID
+	rec, ok := m.Mistakes[recKey]
+	resolved := false
+	if isCorrect {
+		if ok {
+			rec.ConsecutiveCorrect++
+			now := time.Now().UTC()
+			rec.ResolvedAt = &now
+			resolved = true
+		}
+	} else {
+		if ok {
+			rec.MistakeCount++
+			rec.ConsecutiveCorrect = 0
+			rec.LastWrongAnswer = submittedAnswer
+			rec.LastFailedAt = time.Now().UTC()
+			rec.ResolvedAt = nil
+		} else {
+			m.Mistakes[recKey] = &MockMistakeRecord{
+				UserID:          userID,
+				ExerciseID:      exerciseID,
+				MistakeCount:    1,
+				LastWrongAnswer: submittedAnswer,
+				LastFailedAt:    time.Now().UTC(),
+			}
+		}
+	}
+	return used, resolved, nil
 }
 
 

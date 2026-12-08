@@ -253,6 +253,9 @@ func (u *usecase) SubmitAnswer(ctx context.Context, userID string, req *SubmitEx
 	if err := u.exerciseRepo.CreateAttempt(ctx, attempt); err != nil {
 		return nil, fmt.Errorf("failed to record exercise attempt: %w", err)
 	}
+	if !isCorrect {
+		u.recordMistakeSafely(ctx, userID, exerciseID, req.UserAnswer)
+	}
 
 	now := time.Now().UTC()
 	var nextDue *time.Time

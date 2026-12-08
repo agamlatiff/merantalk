@@ -15,6 +15,7 @@ import {
   DAILY_VOCABULARIES_QUERY_KEY,
   LANGUAGE_ENROLLMENTS_QUERY_KEY,
   LEADERBOARD_QUERY_KEY,
+  MISTAKE_BANK_QUERY_KEY,
   PROFILE_QUERY_KEY,
   SRS_DUE_QUERY_KEY,
   STUDY_GOAL_QUERY_KEY,
@@ -47,6 +48,7 @@ export const invalidateLearningSessionCaches = async (
     queryClient.invalidateQueries({ queryKey: LEADERBOARD_QUERY_KEY }),
     queryClient.invalidateQueries({ queryKey: GAMIFICATION_STATUS_QUERY_KEY }),
     queryClient.invalidateQueries({ queryKey: GAMIFICATION_BADGES_QUERY_KEY }),
+    queryClient.invalidateQueries({ queryKey: MISTAKE_BANK_QUERY_KEY }),
   ]
 
   if (options.includeCurriculum) {

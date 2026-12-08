@@ -83,6 +83,11 @@ const KanaPage = lazy(() =>
 const SrsReviewPage = lazy(() =>
   import('@/features/exercise/pages/SrsReviewPage').then((m) => ({ default: m.SrsReviewPage }))
 )
+const MistakeClinicPage = lazy(() =>
+  import('@/features/exercise/pages/MistakeClinicPage').then((m) => ({
+    default: m.MistakeClinicPage,
+  }))
+)
 const PricingPage = lazy(() =>
   import('@/features/pricing/pages/PricingPage').then((m) => ({ default: m.PricingPage }))
 )
@@ -174,6 +179,7 @@ function App() {
             <Route element={<ProtectedRoute />}>
               <Route path="/quests" element={<QuestLogPage />} />
               <Route path="/review" element={<SrsReviewPage />} />
+              <Route path="/mistakes" element={<MistakeClinicPage />} />
               <Route path="/exam/:langCode/:levelCode" element={<ReadinessExamPage />} />
               <Route path="/exam/:levelId" element={<ReadinessExamPage />} />
             </Route>

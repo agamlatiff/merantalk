@@ -11,14 +11,19 @@ import (
 
 // Specific Exercise, SRS & Exam Domain Errors
 var (
-	ErrExerciseNotFound     = apperror.NewNotFoundError("EXERCISE_NOT_FOUND", "exercise not found")
-	ErrExerciseLessonLocked = apperror.NewForbiddenError("LESSON_LOCKED", "previous lesson nodes must be completed first", nil)
-	ErrReviewNotFound       = apperror.NewNotFoundError("SRS_REVIEW_NOT_FOUND", "srs review item not found")
-	ErrReviewNotDue         = apperror.NewConflictError("SRS_REVIEW_NOT_DUE", "srs review item is not due yet")
-	ErrExamAlreadyPassed    = apperror.NewConflictError("EXAM_ALREADY_PASSED", "readiness exam already passed for this level")
-	ErrExamResultNotFound   = apperror.NewNotFoundError("EXAM_RESULT_NOT_FOUND", "no passed readiness exam result found for this level")
-	ErrInvalidQualityRating = apperror.NewBadRequestError("INVALID_QUALITY_RATING", "quality rating must be between 0 and 5", nil)
+	ErrExerciseNotFound              = apperror.NewNotFoundError("EXERCISE_NOT_FOUND", "exercise not found")
+	ErrExerciseLessonLocked          = apperror.NewForbiddenError("LESSON_LOCKED", "previous lesson nodes must be completed first", nil)
+	ErrReviewNotFound                = apperror.NewNotFoundError("SRS_REVIEW_NOT_FOUND", "srs review item not found")
+	ErrReviewNotDue                  = apperror.NewConflictError("SRS_REVIEW_NOT_DUE", "srs review item is not due yet")
+	ErrExamAlreadyPassed             = apperror.NewConflictError("EXAM_ALREADY_PASSED", "readiness exam already passed for this level")
+	ErrExamResultNotFound            = apperror.NewNotFoundError("EXAM_RESULT_NOT_FOUND", "no passed readiness exam result found for this level")
+	ErrInvalidQualityRating          = apperror.NewBadRequestError("INVALID_QUALITY_RATING", "quality rating must be between 0 and 5", nil)
+	ErrInvalidSkillPillar            = apperror.NewBadRequestError("INVALID_SKILL_PILLAR", "filter pilar keahlian tidak valid", nil)
+	ErrMistakeDrillDailyLimitReached = apperror.NewForbiddenError("MISTAKE_DRILL_LIMIT_REACHED", "batas 3 latihan Klinik Kesalahan harian akun Gratis sudah tercapai hari ini", nil)
 )
+
+// FreeMistakeDrillDailyLimit caps daily Smart Mistake Bank drills for non-Pro learners.
+const FreeMistakeDrillDailyLimit = 3
 
 var strippedContentKeys = map[string]bool{
 	"correct_answer":      true,
@@ -306,5 +311,77 @@ type ReadinessExamUsecase interface {
 	GetExamQuestions(ctx context.Context, userID string, levelID string) ([]Exercise, error)
 	GetExamResult(ctx context.Context, userID string, levelID string) (*ReadinessExamResponse, error)
 	SubmitExam(ctx context.Context, userID string, req *SubmitReadinessExamRequest) (*ReadinessExamResponse, error)
+}
+
+// MistakePillarCount summarizes unresolved mistake counts per skill pillar.
+type MistakePillarCount struct {
+	Pillar string `json:"pillar"`
+	Count  int    `json:"count"`
+}
+
+// MistakeBankItem represents an active unresolved exercise failure in the learner's clinic queue.
+type MistakeBankItem struct {
+	Exercise        Exercise  `json:"exercise"`
+	MistakeCount    int       `json:"mistake_count"`
+	LastWrongAnswer string    `json:"last_wrong_answer,omitempty"`
+	LastFailedAt    time.Time `json:"last_failed_at"`
+	LessonTitle     string    `json:"lesson_title"`
+	UnitTitle       string    `json:"unit_title"`
+	LevelCode       string    `json:"level_code"`
+	SkillPillar     string    `json:"skill_pillar"`
+}
+
+// MistakeBankResponse encapsulates language-scoped active mistake analytics, daily Free quota, and drill queue.
+type MistakeBankResponse struct {
+	LanguageID      string               `json:"language_id"`
+	TotalActive     int                  `json:"total_active"`
+	PillarBreakdown []MistakePillarCount `json:"pillar_breakdown"`
+	IsPro           bool                 `json:"is_pro"`
+	DailyLimit      *int                 `json:"daily_limit,omitempty"`
+	UsedToday       int                  `json:"used_today"`
+	RemainingToday  *int                 `json:"remaining_today,omitempty"`
+	Items           []MistakeBankItem    `json:"items"`
+}
+
+// SubmitMistakeDrillRequest defines an exercise practice submission inside Smart Mistake Bank.
+type SubmitMistakeDrillRequest struct {
+	ExerciseID       string `json:"exercise_id" binding:"required,uuid"`
+	UserAnswer       string `json:"user_answer" binding:"required,max=2000"`
+	TimeSpentSeconds int    `json:"time_spent_seconds" binding:"min=0"`
+}
+
+// SubmitMistakeDrillResponse returns evaluation, clinic resolution status, and updated Free quota state.
+type SubmitMistakeDrillResponse struct {
+	IsCorrect          bool    `json:"is_correct"`
+	Resolved           bool    `json:"resolved"`
+	CorrectAnswer      string  `json:"correct_answer"`
+	Explanation        *string `json:"explanation,omitempty"`
+	DiagnosticFeedback *string `json:"diagnostic_feedback,omitempty"`
+	IsPro              bool    `json:"is_pro"`
+	DailyLimit         *int    `json:"daily_limit,omitempty"`
+	UsedToday          int     `json:"used_today"`
+	RemainingToday     *int    `json:"remaining_today,omitempty"`
+}
+
+// MistakeBankData holds persisted unresolved mistakes alongside pillar summary and today's quota usage.
+type MistakeBankData struct {
+	LanguageID      string
+	TotalActive     int
+	PillarBreakdown []MistakePillarCount
+	UsedToday       int
+	Items           []MistakeBankItem
+}
+
+// MistakeBankRepository persists and resolves active curriculum exercise mistakes cleanly.
+type MistakeBankRepository interface {
+	RecordMistake(ctx context.Context, userID string, exerciseID string, wrongAnswer string) error
+	GetActiveMistakeBank(ctx context.Context, userID string, languageID string, pillarFilter string, usageDate string, limit int) (*MistakeBankData, error)
+	SubmitMistakeDrillTx(ctx context.Context, userID string, exerciseID string, wrongOrSubmittedAnswer string, timeSpentSeconds int, isCorrect bool, usageDate string, dailyFreeLimit int, isPro bool) (usedToday int, resolved bool, err error)
+}
+
+// MistakeBankUsecase orchestrates the Smart Mistake Bank ("Klinik Kesalahan") workflows.
+type MistakeBankUsecase interface {
+	GetMistakeBank(ctx context.Context, userID string, languageID string, pillarFilter string, limit int) (*MistakeBankResponse, error)
+	SubmitMistakeDrill(ctx context.Context, userID string, req *SubmitMistakeDrillRequest) (*SubmitMistakeDrillResponse, error)
 }
 

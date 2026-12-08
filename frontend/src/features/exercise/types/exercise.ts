@@ -143,3 +143,48 @@ export interface LessonCompletionNavigationState {
   isGuestTrial?: boolean
 }
 
+export interface MistakePillarCount {
+  pillar: string
+  count: number
+}
+
+export interface MistakeBankItem {
+  exercise: CurriculumExercise
+  mistake_count: number
+  last_wrong_answer?: string
+  last_failed_at: string
+  lesson_title: string
+  unit_title: string
+  level_code: string
+  skill_pillar: string
+}
+
+export interface MistakeBankResponse {
+  language_id: string
+  total_active: number
+  pillar_breakdown: MistakePillarCount[]
+  is_pro: boolean
+  daily_limit?: number | null
+  used_today: number
+  remaining_today?: number | null
+  items: MistakeBankItem[]
+}
+
+export interface SubmitMistakeDrillRequest {
+  exercise_id: string
+  user_answer: string
+  time_spent_seconds: number
+}
+
+export interface SubmitMistakeDrillResponse {
+  is_correct: boolean
+  resolved: boolean
+  correct_answer: string
+  explanation?: string | null
+  diagnostic_feedback?: string | null
+  is_pro: boolean
+  daily_limit?: number | null
+  used_today: number
+  remaining_today?: number | null
+}
+

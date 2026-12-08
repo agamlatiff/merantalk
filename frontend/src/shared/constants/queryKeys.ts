@@ -9,6 +9,7 @@ export const DAILY_QUESTS_QUERY_KEY = ['daily-quests'] as const
 export const LANGUAGES_QUERY_KEY = ['languages'] as const
 export const LANGUAGE_ENROLLMENTS_QUERY_KEY = ['language-enrollments'] as const
 export const STUDY_GOAL_QUERY_KEY = ['study-goal'] as const
+export const MISTAKE_BANK_QUERY_KEY = ['mistake-bank'] as const
 export const SRS_DUE_QUERY_KEY = ['srs-due'] as const
 export const DAILY_VOCABULARIES_QUERY_KEY = ['daily-vocabularies'] as const
 export const LEADERBOARD_QUERY_KEY = ['leaderboard'] as const
@@ -33,6 +34,12 @@ export const getLanguageEnrollmentsQueryKey = (userId?: string | null) =>
 
 export const getStudyGoalQueryKey = (userId?: string | null, languageId?: string | null) =>
   [...STUDY_GOAL_QUERY_KEY, userId ?? 'anonymous', languageId ?? 'active'] as const
+
+export const getMistakeBankQueryKey = (
+  userId?: string | null,
+  languageId?: string | null,
+  pillar?: string | null
+) => [...MISTAKE_BANK_QUERY_KEY, userId ?? 'anonymous', languageId ?? 'active', pillar ?? 'all'] as const
 
 export const getSrsDueQueryKey = (userId?: string | null, limit?: number) =>
   limit === undefined

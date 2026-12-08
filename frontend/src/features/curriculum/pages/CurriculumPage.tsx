@@ -27,6 +27,7 @@ import {
   type SpotlightTourStep,
 } from "@/shared/components/ui/SpotlightTourOverlay"
 import { CurriculumMapView } from "@/features/curriculum/components/map-view/CurriculumMapView"
+import { MistakeClinicCard } from "@/features/curriculum/components/MistakeClinicCard"
 import { StudyGoalBanner } from "@/features/curriculum/components/StudyGoalBanner"
 import { useCurriculumPage } from "@/features/curriculum/hooks/useCurriculumPage"
 import {
@@ -471,16 +472,24 @@ export const CurriculumPage = () => {
             )
           })()}
 
-          {/* ── STUDY GOAL & READINESS TRACKER ── */}
+          {/* ── STUDY GOAL & MISTAKE CLINIC STRIPS ── */}
           {curriculum.currentLanguageId && activeLanguage && (
-            <StudyGoalBanner
-              languageId={curriculum.currentLanguageId}
-              languageCode={activeLanguage.code}
-              languageName={activeLanguage.name}
-              availableLevelCodes={curriculum.availableLevelCodes}
-              isGuest={status.isGuest}
-              isViewingInactiveTrack={curriculum.isViewingInactiveTrack}
-            />
+            <>
+              <StudyGoalBanner
+                languageId={curriculum.currentLanguageId}
+                languageCode={activeLanguage.code}
+                languageName={activeLanguage.name}
+                availableLevelCodes={curriculum.availableLevelCodes}
+                isGuest={status.isGuest}
+                isViewingInactiveTrack={curriculum.isViewingInactiveTrack}
+              />
+              <MistakeClinicCard
+                languageId={curriculum.currentLanguageId}
+                languageName={activeLanguage.name}
+                isGuest={status.isGuest}
+                isViewingInactiveTrack={curriculum.isViewingInactiveTrack}
+              />
+            </>
           )}
 
           {/* ── ZERO-BEGINNER WELCOME CARD ("BARU MULAI DARI 0?") ── */}

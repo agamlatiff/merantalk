@@ -94,6 +94,8 @@ export const FRIENDLY_API_ERROR_BY_CODE: Record<string, string> = {
   PAYMENT_NOT_FOUND: 'Transaksi pembayaran tidak ditemukan.',
   INVALID_PLAN_CODE: 'Paket langganan yang dipilih tidak valid.',
   TOO_MANY_PENDING_ORDERS: 'Kamu masih punya transaksi yang menunggu pembayaran. Selesaikan dulu ya.',
+  MISTAKE_DRILL_LIMIT_REACHED:
+    'Batas 3 latihan Klinik Kesalahan harian akun Gratis sudah tercapai hari ini. Upgrade ke Pro untuk latihan tanpa batas!',
   INTERNAL_ERROR: 'Ada gangguan sementara. Coba lagi sebentar ya.',
   INTERNAL_SERVER_ERROR: 'Ada gangguan sementara. Coba lagi sebentar ya.',
 }
