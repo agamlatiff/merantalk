@@ -16,6 +16,7 @@ import {
 import { AppLeftSidebar } from '@/shared/components/layout/left-sidebar/AppLeftSidebar'
 import { AppTopBar } from '@/shared/components/layout/top-bar/AppTopBar'
 import { Button3D } from '@/shared/components/ui/Button3D'
+import { BorderBeamGlow } from '@/shared/components/ui/VoiceVisualizer'
 import { useAuthStore } from '@/features/auth/store/authStore'
 import { useUser } from '@/features/user/hooks/useUser'
 import { useActiveLanguageCode } from '@/features/exercise/hooks/useActiveSpeechLocale'
@@ -525,6 +526,7 @@ export const PricingPage = () => {
 
           {/* Tier 3: Merantalk Pro */}
           <div className="min-w-0 md:col-span-2 lg:col-span-1 bg-gradient-to-br from-blue-600 via-blue-600 to-blue-700 border-2 border-blue-700 shadow-[0_6px_0_0_#1D4ED8] text-white rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-6 relative">
+            <BorderBeamGlow active={activePlan.id === 'semiannual'} tone="amber" />
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-300 text-amber-950 text-[11px] font-brand font-black uppercase tracking-wider whitespace-nowrap shrink-0">

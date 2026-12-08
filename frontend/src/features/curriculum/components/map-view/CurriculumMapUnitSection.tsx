@@ -48,34 +48,33 @@ export const CurriculumMapUnitSection: FC<CurriculumMapUnitSectionProps> = ({
     <section id={`unit-section-${unit.unitNumber}`} className="space-y-4 scroll-mt-6">
       {/* ── UNIT BANNER HEADER (Sticky per unit section on scroll) ── */}
       <div
-        className={`sticky top-3 z-20 w-full text-white rounded-2xl px-5 py-4 sm:px-6 sm:py-4.5 shadow-[0_4px_0_0_rgba(0,0,0,0.18)] overflow-hidden flex items-center justify-between gap-4 border ${unit.bannerBorder} ${unit.bannerGradient}`}
+        className={`sticky top-3 z-20 w-full text-white rounded-[24px] px-5 py-4 sm:px-6 sm:py-5 shadow-[0_6px_0_0_rgba(15,23,42,0.14)] overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border transition-transform duration-200 hover:-translate-y-0.5 ${unit.bannerBorder} ${unit.bannerGradient}`}
       >
-        <div className="space-y-1 min-w-0 relative z-10 flex-1">
-          <div className="flex items-center gap-2">
-            <span className="font-brand font-black text-xs sm:text-[13px] uppercase tracking-wider text-white/90">
-              UNIT {unit.unitNumber}
+        <div className="space-y-1.5 min-w-0 relative z-10 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 font-brand font-black text-[11px] uppercase tracking-[0.08em] text-white">
+              Unit {unit.unitNumber}
             </span>
-            <span className="text-white/40 text-xs">•</span>
-            <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-brand font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20 text-white backdrop-blur-xs">
+            <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-brand font-bold uppercase tracking-[0.06em] px-2.5 py-0.5 rounded-full bg-white/18 text-white backdrop-blur-xs">
               {isUnitCompleted ? (
                 <>
                   <Check weight="bold" className="w-3 h-3 text-emerald-200" />
-                  <span>SELESAI</span>
+                  <span>Selesai</span>
                 </>
               ) : isUnitActive ? (
                 <>
                   <Sparkle weight="fill" className="w-3 h-3 text-amber-300" />
-                  <span>AKTIF</span>
+                  <span>Aktif</span>
                 </>
               ) : (
                 <>
                   <LockSimple weight="bold" className="w-3 h-3 text-white/80" />
-                  <span>TERKUNCI</span>
+                  <span>Terkunci</span>
                 </>
               )}
             </span>
           </div>
-          <h2 className="text-sm sm:text-base md:text-lg font-brand font-black tracking-tight text-white leading-snug line-clamp-2">
+          <h2 className="text-base sm:text-lg font-brand font-black tracking-tight text-white leading-snug line-clamp-2">
             {unit.title}
           </h2>
           {unit.description && (
@@ -85,18 +84,20 @@ export const CurriculumMapUnitSection: FC<CurriculumMapUnitSectionProps> = ({
           )}
         </div>
 
-        <div className="flex items-center gap-3 shrink-0 relative z-10">
-
-          <div className="rounded-2xl bg-black/22 border border-white/25 px-3.5 py-2 backdrop-blur-xs min-w-[116px] space-y-1.5">
-            <div className="flex items-center justify-between gap-2 text-xs font-brand font-black text-white whitespace-nowrap tabular-nums">
-              <span>{completedLessonsCount}/{totalLessonsCount} Pelajaran</span>
-            </div>
-            <div className="w-full h-1.5 rounded-full bg-white/20 overflow-hidden">
-              <div
-                className="h-full rounded-full bg-amber-300 transition-all duration-300"
-                style={{ width: `${unitProgressPercent}%` }}
-              />
-            </div>
+        <div className="flex flex-wrap sm:flex-col sm:items-end items-center gap-2 shrink-0 relative z-10">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 border border-white/25 px-3 py-1 backdrop-blur-xs text-xs font-brand font-bold text-white whitespace-nowrap tabular-nums">
+            <span>
+              {completedLessonsCount}/{totalLessonsCount} pelajaran selesai
+            </span>
+          </span>
+          <div
+            aria-hidden="true"
+            className="w-24 sm:w-28 h-1.5 rounded-full bg-white/20 overflow-hidden"
+          >
+            <div
+              className="h-full rounded-full bg-amber-300 transition-all duration-300"
+              style={{ width: `${unitProgressPercent}%` }}
+            />
           </div>
         </div>
       </div>

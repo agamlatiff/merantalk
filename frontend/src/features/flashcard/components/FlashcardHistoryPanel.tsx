@@ -20,6 +20,7 @@ import {
 } from '@phosphor-icons/react'
 import { Button3D } from '@/shared/components/ui/Button3D'
 import { Skeleton } from '@/shared/components/ui/Skeleton'
+import { SlidingNumber, TransitionPanel } from '@/shared/components/ui/MotionPrimitives'
 import { audioService } from '@/shared/services/audioService'
 import { triggerHaptic } from '@/shared/utils/haptics'
 import { formatReviewIntervalDays } from '@/features/flashcard/utils/reviewScheduler'
@@ -469,6 +470,8 @@ export const FlashcardHistoryPanel = ({
   const activeSubTab: HistorySubTab =
     selectedSubTab ??
     (recent_logs.length === 0 && upcoming_cards.length > 0 ? 'schedule' : 'recent')
+  const activeSubTabIndex =
+    activeSubTab === 'recent' ? 0 : activeSubTab === 'schedule' ? 1 : 2
 
   const earliestCallout =
     forecast.maxCount === 0 && forecast.laterCount > 0 && forecast.earliestUpcomingAt
@@ -703,7 +706,7 @@ export const FlashcardHistoryPanel = ({
               </div>
               <div className="space-y-0.5">
                 <p className="font-brand font-black text-2xl sm:text-[26px] leading-none text-slate-900 tabular-nums">
-                  {summary.reviewed_today}
+                  <SlidingNumber value={summary.reviewed_today} />
                 </p>
                 <p className="text-[11px] text-slate-500 font-medium leading-snug">
                   Total {summary.total_reviews} kali diulas
@@ -728,7 +731,7 @@ export const FlashcardHistoryPanel = ({
                 </div>
                 <div className="space-y-1 w-full">
                   <p className="font-brand font-black text-2xl sm:text-[26px] leading-none text-amber-800 tabular-nums">
-                    {summary.total_due}
+                    <SlidingNumber value={summary.total_due} />
                   </p>
                   <p className="inline-flex items-center gap-1 text-[11px] font-brand font-black text-amber-700 leading-snug">
                     <span>Mulai ulas sekarang</span>
@@ -751,7 +754,7 @@ export const FlashcardHistoryPanel = ({
                 </div>
                 <div className="space-y-0.5">
                   <p className="font-brand font-black text-2xl sm:text-[26px] leading-none text-slate-900 tabular-nums">
-                    {summary.total_due}
+                    <SlidingNumber value={summary.total_due} />
                   </p>
                   <p className="text-[11px] text-slate-500 font-medium leading-snug">
                     Semua aman terkendali
@@ -770,7 +773,11 @@ export const FlashcardHistoryPanel = ({
               <div className="flex items-center justify-between gap-2">
                 <div className="space-y-0.5 min-w-0">
                   <p className="font-brand font-black text-2xl sm:text-[26px] leading-none text-slate-900 tabular-nums">
-                    {summary.total_reviews > 0 ? `${summary.accuracy_percent}%` : '—'}
+                    {summary.total_reviews > 0 ? (
+                      <SlidingNumber value={summary.accuracy_percent} suffix="%" />
+                    ) : (
+                      '—'
+                    )}
                   </p>
                   <p className="text-[11px] text-slate-500 font-medium leading-snug">
                     {summary.remembered_reviews} dari {summary.total_reviews} ingat
@@ -795,7 +802,7 @@ export const FlashcardHistoryPanel = ({
               </div>
               <div className="space-y-0.5">
                 <p className="font-brand font-black text-2xl sm:text-[26px] leading-none text-slate-900 tabular-nums">
-                  {summary.total_learned}
+                  <SlidingNumber value={summary.total_learned} />
                 </p>
                 <p className="text-[11px] text-slate-500 font-medium leading-snug">
                   Masuk jadwal pengingat
@@ -862,7 +869,8 @@ export const FlashcardHistoryPanel = ({
             )}
           </div>
 
-          <div className="p-4 sm:p-5 space-y-3.5">
+          <div className="p-4 sm:p-5">
+            <TransitionPanel activeIndex={activeSubTabIndex} className="space-y-3.5">
             {/* Tab 1: Chronological Review Logs with Quality Filters */}
             {activeSubTab === 'recent' && (
               recent_logs.length === 0 ? (
@@ -1200,6 +1208,7 @@ export const FlashcardHistoryPanel = ({
                 </div>
               )
             )}
+            </TransitionPanel>
           </div>
         </div>
       </div>

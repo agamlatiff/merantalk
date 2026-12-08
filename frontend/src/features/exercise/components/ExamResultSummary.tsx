@@ -5,6 +5,7 @@ import type {
 import { ExamHistoryAndReviewPanel } from '@/features/exercise/components/ExamHistoryAndReviewPanel'
 import { Button3D } from '@/shared/components/ui/Button3D'
 import { KodiCharacter } from '@/shared/components/ui/KodiCharacter'
+import { SlidingNumber } from '@/shared/components/ui/MotionPrimitives'
 import {
   ArrowCounterClockwise,
   Certificate,
@@ -100,7 +101,7 @@ export const ExamResultSummary = ({
             {isPassed ? 'Lulus Ujian Kesiapan!' : 'Belum Mencapai Nilai Lulus'}
           </div>
           <h1 className="text-3xl font-brand font-black text-slate-900">
-            Skor Total: {attempt.score_percent}%
+            Skor Total: <SlidingNumber value={attempt.score_percent} suffix="%" />
           </h1>
           <p className="text-sm text-slate-600">
             {isPassed
@@ -127,7 +128,9 @@ export const ExamResultSummary = ({
               <p className="text-[11px] font-extrabold uppercase tracking-wider opacity-80">
                 {pillar.label}
               </p>
-              <p className="text-xl font-brand font-black">{pillar.score}%</p>
+              <p className="text-xl font-brand font-black">
+                <SlidingNumber value={pillar.score} suffix="%" />
+              </p>
             </div>
           ))}
         </div>

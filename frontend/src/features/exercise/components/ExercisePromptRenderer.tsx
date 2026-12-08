@@ -11,6 +11,7 @@ import {
   matchesChoiceOption,
 } from '@/features/exercise/utils/exerciseHelpers'
 import { Button3D } from '@/shared/components/ui/Button3D'
+import { ThinkingOrbs, VoiceWaveform } from '@/shared/components/ui/VoiceVisualizer'
 import { supportsKanaBoard } from '@/shared/constants/languageCatalog'
 import { isIpaText } from '@/shared/utils/phonetics'
 import {
@@ -445,6 +446,12 @@ export const ExercisePromptRenderer = ({
               0.6x Pelan
             </button>
 
+            <VoiceWaveform
+              isActive={isSpeakingAudio}
+              tone={isAudioUnavailableError ? 'amber' : 'blue'}
+              compact
+            />
+
             {parsedContent.romaji && !hideAudioTranscript && !romajiIsIpa && (
               <p className="text-sm font-mono text-blue-800 bg-white/80 px-3 py-2 rounded-xl border border-blue-100">
                 {parsedContent.romaji}
@@ -465,6 +472,12 @@ export const ExercisePromptRenderer = ({
               </button>
             )}
           </div>
+
+          {isSpeakingAudio && (
+            <div role="status" aria-live="polite" className="flex items-center">
+              <ThinkingOrbs tone="blue" label="Memutar pelafalan..." />
+            </div>
+          )}
 
           {parsedContent.displayText &&
             !hideAudioTranscript &&
@@ -752,42 +765,75 @@ export const ExercisePromptRenderer = ({
               />
             </div>
           ) : (
-            <div className="space-y-1.5">
-              <span
-                id={`speaking-transcript-label-${exercise.id}`}
-                className="block text-xs font-extrabold uppercase tracking-wider text-slate-500"
-              >
-                Transkrip Pelafalanmu
-              </span>
-              <div
-                role="status"
-                aria-labelledby={`speaking-transcript-label-${exercise.id}`}
-                className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-slate-50 border-2 border-slate-200 flex items-center justify-between gap-3"
-              >
+            <div className="space-y-2.5">
+              <VoiceWaveform
+                isActive={isRecordingSpeech}
+                tone={
+                  isRecordingSpeech
+                    ? 'emerald'
+                    : audioPlaybackError && textInput.trim().length === 0
+                      ? 'amber'
+                      : textInput.trim().length > 0
+                        ? 'emerald'
+                        : 'blue'
+                }
+                label={
+                  isRecordingSpeech
+                    ? 'Mikrofon aktif — ucapkan dengan jelas'
+                    : textInput.trim().length > 0
+                      ? 'Suara berhasil ditangkap'
+                      : 'Siap mendengarkan suaramu'
+                }
+              />
+
+              <div className="space-y-1.5">
                 <span
-                  className={
-                    textInput.trim().length > 0
-                      ? 'font-bold text-slate-900'
-                      : 'text-sm font-medium text-slate-500'
-                  }
+                  id={`speaking-transcript-label-${exercise.id}`}
+                  className="block text-xs font-extrabold uppercase tracking-wider text-slate-500"
                 >
-                  {textInput.trim().length > 0
-                    ? textInput
-                    : isRecordingSpeech
-                      ? 'Mendengarkan suaramu...'
-                      : hideSpeakingCheckpointAnswers
-                        ? 'Tekan "Rekam Suara" lalu ucapkan kalimat yang kamu dengar...'
-                        : 'Tekan "Rekam Suara" lalu ucapkan kata di atas...'}
+                  Transkrip Pelafalanmu
                 </span>
-                {textInput.trim().length > 0 && !isLocked && (
-                  <button
-                    type="button"
-                    onClick={() => onSetTextInput('')}
-                    className="shrink-0 text-xs font-bold text-slate-500 hover:text-slate-700 px-2 py-1 rounded-lg hover:bg-slate-200/70 transition-colors cursor-pointer"
-                  >
-                    Ulangi Rekam
-                  </button>
-                )}
+                <div
+                  role="status"
+                  aria-labelledby={`speaking-transcript-label-${exercise.id}`}
+                  className={`w-full min-h-[48px] px-4 py-3 rounded-xl border-2 flex items-center justify-between gap-3 transition-colors ${
+                    isRecordingSpeech
+                      ? 'bg-emerald-50/60 border-emerald-300'
+                      : 'bg-slate-50 border-slate-200'
+                  }`}
+                >
+                  {isRecordingSpeech && textInput.trim().length === 0 ? (
+                    <ThinkingOrbs tone="emerald" label="Mendengarkan suaramu..." />
+                  ) : (
+                    <span
+                      className={
+                        textInput.trim().length > 0
+                          ? 'font-bold text-slate-900'
+                          : 'text-sm font-medium text-slate-500'
+                      }
+                    >
+                      {textInput.trim().length > 0
+                        ? textInput
+                        : hideSpeakingCheckpointAnswers
+                          ? 'Tekan "Rekam Suara" lalu ucapkan kalimat yang kamu dengar...'
+                          : 'Tekan "Rekam Suara" lalu ucapkan kata di atas...'}
+                    </span>
+                  )}
+                  <div className="flex items-center gap-2 shrink-0">
+                    {isRecordingSpeech && textInput.trim().length > 0 && (
+                      <ThinkingOrbs tone="emerald" label="Mendengarkan..." />
+                    )}
+                    {textInput.trim().length > 0 && !isLocked && (
+                      <button
+                        type="button"
+                        onClick={() => onSetTextInput('')}
+                        className="shrink-0 text-xs font-bold text-slate-500 hover:text-slate-700 px-2 py-1 rounded-lg hover:bg-slate-200/70 transition-colors cursor-pointer"
+                      >
+                        Ulangi Rekam
+                      </button>
+                    )}
+                  </div>
+                </div>
               </div>
             </div>
           )}

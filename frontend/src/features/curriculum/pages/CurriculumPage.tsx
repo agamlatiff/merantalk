@@ -26,6 +26,8 @@ import {
   SpotlightTourOverlay,
   type SpotlightTourStep,
 } from "@/shared/components/ui/SpotlightTourOverlay"
+import { CurriculumCommandPalette } from "@/features/curriculum/components/CurriculumCommandPalette"
+import { CurriculumEditorialHeader } from "@/features/curriculum/components/CurriculumEditorialHeader"
 import { CurriculumMapView } from "@/features/curriculum/components/map-view/CurriculumMapView"
 import { MistakeClinicCard } from "@/features/curriculum/components/MistakeClinicCard"
 import { StudyGoalBanner } from "@/features/curriculum/components/StudyGoalBanner"
@@ -171,8 +173,16 @@ export const CurriculumPage = () => {
   const [dismissedZeroBeginnerLevels, setDismissedZeroBeginnerLevels] = useState<
     Record<string, boolean>
   >(loadDismissedZeroBeginnerLevels)
+  const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false)
 
   const selectedLevelCode = curriculum.selectedLevelCode
+  const isLevelAllowed = curriculum.levelAccess.allowed
+  const accessibleCurriculumData = isLevelAllowed ? curriculum.data : null
+  const activeEnrollment =
+    curriculum.enrollments.find((e) => e.language_id === curriculum.currentLanguageId) ??
+    curriculum.enrollments.find((e) => e.is_active) ??
+    null
+  const targetLevelCode = activeEnrollment?.target_level?.code?.toUpperCase() ?? null
   const isZeroBeginnerLevel = selectedLevelCode === 'N5' || selectedLevelCode === 'A1'
   const showZeroBeginnerCard =
     !status.isLoading &&
@@ -342,6 +352,26 @@ export const CurriculumPage = () => {
               </Button3D>
             </div>
           )}
+
+          {/* ── EDITORIAL OVERVIEW HEADER, 4-STAT KPI STRIP & FEATURED FOCUS ── */}
+          <CurriculumEditorialHeader
+            curriculum={accessibleCurriculumData}
+            languageName={activeLanguage?.name ?? activeEnrollment?.language?.name}
+            languageCode={activeLangCode || (activeEnrollment?.language?.code ?? '').trim().toLowerCase()}
+            selectedLevelCode={selectedLevelCode}
+            targetLevelCode={targetLevelCode}
+            completedLessonsCount={curriculum.metrics.completedLessonsCount}
+            totalLessonsCount={curriculum.metrics.totalLessonsCount}
+            overallProgress={curriculum.metrics.overallProgress}
+            isLoading={status.isLoading}
+            isFetching={status.isFetching}
+            isGuest={status.isGuest}
+            isLevelLocked={!isLevelAllowed}
+            isViewingInactiveTrack={curriculum.isViewingInactiveTrack}
+            onStartLesson={actions.handleStartLesson}
+            onActivateTrack={actions.handleActivateCurrentTrack}
+            onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
+          />
 
           {/* ── UNIFIED LEVEL CONTROL & READINESS EXAM CARD ── */}
           {(() => {
@@ -664,6 +694,19 @@ export const CurriculumPage = () => {
           <span className="text-sm font-semibold">{status.notification}</span>
         </div>
       )}
+
+      {/* ── QUICK COMMAND PALETTE (CTRL+K / CMD+K) ── */}
+      <CurriculumCommandPalette
+        isOpen={isCommandPaletteOpen}
+        onOpenChange={setIsCommandPaletteOpen}
+        curriculum={accessibleCurriculumData}
+        activeLanguageCode={activeLangCode || (activeEnrollment?.language?.code ?? '').trim().toLowerCase()}
+        selectedLevelCode={selectedLevelCode}
+        isGuest={status.isGuest}
+        isLevelLocked={!isLevelAllowed}
+        onStartLesson={actions.handleStartLesson}
+        onOpenGuestUnlock={actions.openGuestPrompt}
+      />
 
       {/* ── SPOTLIGHT PRODUCT TOUR ── */}
       <SpotlightTourOverlay

@@ -34,6 +34,7 @@ import {
 import { AppBreadcrumb, type BreadcrumbItem } from "@/shared/components/ui/AppBreadcrumb"
 import { Skeleton } from "@/shared/components/ui/Skeleton"
 import { GemIcon } from "@/shared/components/ui/GamificationIcons"
+import { SlidingNumber } from "@/shared/components/ui/MotionPrimitives"
 import { useAppTopBar } from "@/shared/hooks/layout/top-bar/useAppTopBar"
 import { triggerHaptic } from "@/shared/utils/haptics"
 import { computeXpLevelProgress } from "@/shared/utils/progression"
@@ -213,7 +214,7 @@ export const AppTopBar = ({
                 title={`Streak Belajar: ${userStreak} Hari`}
               >
                 <Fire weight="fill" className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-orange-500 shrink-0" />
-                <span>{userStreak}</span>
+                <SlidingNumber value={userStreak} animateOnMount={false} />
                 <span className="hidden sm:inline">&nbsp;Hari</span>
               </div>
 
@@ -226,7 +227,7 @@ export const AppTopBar = ({
                 {isGemsColdLoading ? (
                   <Skeleton variant="pill" className="h-3.5 w-6 bg-cyan-200/70" />
                 ) : (
-                  <span>{resolvedUserGems}</span>
+                  <SlidingNumber value={resolvedUserGems} animateOnMount={false} />
                 )}
               </div>
 
@@ -248,7 +249,12 @@ export const AppTopBar = ({
                   title={`Total ${userXp} XP • Lv. ${userLevel} (${xpProgress.xpInLevel}/${xpProgress.xpForNextLevel} XP)`}
                 >
                   <Star weight="fill" className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-500 shrink-0" />
-                  <span>{userXp} XP</span>
+                  <SlidingNumber
+                    value={rawXp}
+                    formatLocale
+                    suffix=" XP"
+                    animateOnMount={false}
+                  />
                   <span className="hidden sm:inline text-amber-400">·</span>
                   <span className="hidden sm:inline text-blue-600">Lv. {userLevel}</span>
                 </button>
@@ -310,7 +316,7 @@ export const AppTopBar = ({
                   title="Simpan XP percobaan ke akun gratis"
                 >
                   <Lightning weight="fill" className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                  <span>+{guestXp} XP</span>
+                  <SlidingNumber value={guestXp} prefix="+" suffix=" XP" animateOnMount={false} />
                 </button>
               ) : (
                 <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-2xl bg-blue-50 border border-blue-200 text-blue-700 font-brand font-black text-[11px]">
