@@ -88,9 +88,9 @@ export const GrammarMiniQuizCard: FC<GrammarMiniQuizCardProps> = ({
   return (
     <section
       id="grammar-mini-quiz"
-      className={`rounded-3xl border-2 p-6 sm:p-8 space-y-5 shadow-[0_6px_0_0_#E2E8F0] transition-colors ${
+      className={`rounded-2xl border p-5 sm:p-6 space-y-5 shadow-2xs transition-colors ${
         (passedThisRound && !submitError) || isAlreadyUnderstood
-          ? 'bg-gradient-to-br from-emerald-50/60 via-white to-white border-emerald-200/90'
+          ? 'bg-gradient-to-br from-emerald-50/55 via-white to-white border-emerald-200/90'
           : 'bg-white border-slate-200/90'
       }`}
     >
@@ -128,7 +128,7 @@ export const GrammarMiniQuizCard: FC<GrammarMiniQuizCardProps> = ({
           return (
             <div
               key={`quiz-q-${qIdx}`}
-              className="rounded-2xl bg-slate-50/80 border-2 border-slate-200/80 p-4 sm:p-5 space-y-3"
+              className="rounded-xl bg-[#FAFAF9] border border-slate-200/80 p-4 sm:p-5 space-y-3"
             >
               <div className="flex items-start gap-2.5">
                 <span className="mt-0.5 px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-xs font-mono font-black text-slate-600 shrink-0">

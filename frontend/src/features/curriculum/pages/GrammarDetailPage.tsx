@@ -26,6 +26,7 @@ import { AppLeftSidebar } from '@/shared/components/layout/left-sidebar/AppLeftS
 import { AppTopBar } from '@/shared/components/layout/top-bar/AppTopBar'
 import { Button3D } from '@/shared/components/ui/Button3D'
 import { DidYouKnowCallout } from '@/shared/components/ui/DidYouKnowCallout'
+import { TransitionPanel } from '@/shared/components/ui/MotionPrimitives'
 import { useUser } from '@/features/user/hooks/useUser'
 import {
   curriculumService,
@@ -120,7 +121,8 @@ export const GrammarDetailPage = () => {
   const levelFrameworkLabel = isCefrGrammar ? 'CEFR' : 'JLPT'
   const readingToggleLabel = isCefrGrammar ? 'IPA' : 'Romaji'
 
-  const [showRomaji, setShowRomaji] = useState(true)
+  const [showRomaji, setShowRomaji] = useState(() => !isCefrGrammar)
+  const [prevIsCefr, setPrevIsCefr] = useState(isCefrGrammar)
   const [playingExampleKey, setPlayingExampleKey] = useState<string | null>(null)
   const [isFormulaCopied, setIsFormulaCopied] = useState(false)
   const [checkError, setCheckError] = useState<string | null>(null)
@@ -137,6 +139,11 @@ export const GrammarDetailPage = () => {
 
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const learningCardTopRef = useRef<HTMLDivElement | null>(null)
+
+  if (isCefrGrammar !== prevIsCefr) {
+    setPrevIsCefr(isCefrGrammar)
+    setShowRomaji(!isCefrGrammar)
+  }
 
   if (targetId !== prevTargetId) {
     setPrevTargetId(targetId)
@@ -361,12 +368,6 @@ export const GrammarDetailPage = () => {
       ? heroBreakdown.tokens.map((t) => t.jp).join('')
       : heroBreakdownSpaced
     : ''
-  const heroBreakdownFullReading = heroBreakdown
-    ? heroBreakdown.tokens
-        .map((t) => t.reading)
-        .filter(Boolean)
-        .join(' ')
-    : ''
   const heroFallbackExample = examples[0] ?? null
   const hasExtraGuideDetails = Boolean(
     (guide?.when_to_use && guide.when_to_use.length > 0) ||
@@ -467,7 +468,7 @@ export const GrammarDetailPage = () => {
                 setShowRomaji((prev) => !prev)
               }}
               aria-pressed={showRomaji}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-brand font-black border-2 transition-all cursor-pointer active:translate-y-0.5 shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-brand font-bold border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                 showRomaji
                   ? 'bg-blue-50 text-blue-700 border-blue-200'
                   : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
@@ -588,298 +589,299 @@ export const GrammarDetailPage = () => {
               </div>
             )}
 
-            {/* COMPACT HEADER + 3-STEP PROGRESSIVE DISCLOSURE BAR */}
-            <header className="bg-white border-2 border-slate-200/90 rounded-3xl overflow-hidden shadow-[0_6px_0_0_#E2E8F0]">
-              <div className={`h-2 w-full ${accent.topStrip}`} />
-
-              <div className="p-5 sm:p-7 space-y-5">
-                {/* Top metadata row + Outline Drawer trigger */}
-                <div className="flex flex-wrap items-center justify-between gap-2.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-brand font-black tracking-wide border ${accent.badge}`}
-                    >
-                      {levelFrameworkLabel} {levelCode}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-brand font-extrabold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200/80">
-                      {renderCategoryIcon(currentPoint.category, 'w-3.5 h-3.5 text-blue-600')}
-                      <span>{formatCategoryLabel(currentPoint.category, effectiveLanguageCode)}</span>
-                    </span>
-                    {currentPoint.is_understood && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-brand font-black bg-emerald-50 text-emerald-700 border border-emerald-200">
+            {/* FRAMELESS EDITORIAL HEADER + UNDERLINE PROGRESSIVE DISCLOSURE TABS */}
+            <header className="space-y-4 pt-1">
+              <div className="flex flex-wrap items-center justify-between gap-2.5">
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <span
+                    className={`px-2 py-0.5 rounded-md text-[11px] font-brand font-black tracking-wide border ${accent.badge}`}
+                  >
+                    {levelFrameworkLabel} {levelCode}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-brand font-bold text-slate-600">
+                    {renderCategoryIcon(currentPoint.category, 'w-3.5 h-3.5 text-blue-600')}
+                    <span>{formatCategoryLabel(currentPoint.category, effectiveLanguageCode)}</span>
+                  </span>
+                  {currentPoint.is_understood && (
+                    <>
+                      <span className="text-slate-300" aria-hidden="true">·</span>
+                      <span className="inline-flex items-center gap-1 text-[11px] font-brand font-black text-emerald-700">
                         <CheckCircle weight="fill" className="w-3.5 h-3.5" />
                         <span>Paham</span>
                       </span>
-                    )}
-                  </div>
-
-                  {siblingPoints.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        triggerHaptic('tap')
-                        setIsOutlineOpen(true)
-                      }}
-                      aria-expanded={isOutlineOpen}
-                      aria-haspopup="dialog"
-                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-blue-300 text-slate-700 hover:text-blue-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                    >
-                      <ListBullets weight="bold" className="w-4 h-4 text-blue-600 shrink-0" />
-                      <span className="text-xs font-brand font-black">
-                        Materi {siblingIndex + 1} dari {siblingPoints.length}
-                      </span>
-                      <span className="hidden sm:inline text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-md px-1.5 py-0.5">
-                        {understoodInLevel}/{siblingPoints.length} Paham
-                      </span>
-                      <CaretDown weight="bold" className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                    </button>
+                    </>
                   )}
                 </div>
 
-                {/* Title */}
-                <h1 className="font-brand font-black text-2xl sm:text-3xl text-slate-900 tracking-tight leading-tight">
-                  {currentPoint.title}
-                </h1>
+                {siblingPoints.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      triggerHaptic('tap')
+                      setIsOutlineOpen(true)
+                    }}
+                    aria-expanded={isOutlineOpen}
+                    aria-haspopup="dialog"
+                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-blue-300 text-slate-700 hover:text-blue-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                  >
+                    <ListBullets weight="bold" className="w-4 h-4 text-blue-600 shrink-0" />
+                    <span className="text-xs font-brand font-bold tabular-nums">
+                      Materi {siblingIndex + 1}/{siblingPoints.length}
+                    </span>
+                    <span className="hidden sm:inline text-[11px] font-bold text-emerald-700 tabular-nums">
+                      ({understoodInLevel} paham)
+                    </span>
+                    <CaretDown weight="bold" className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  </button>
+                )}
+              </div>
 
-                {/* 3-Step Segmented Stepper */}
-                <div
-                  role="group"
-                  aria-label="Langkah belajar grammar"
-                  className={`grid gap-2 p-1.5 rounded-2xl bg-slate-100/90 border border-slate-200/80 ${
-                    hasQuiz ? 'grid-cols-3' : 'grid-cols-2'
-                  }`}
-                >
-                  {stepItems.map((step) => {
-                    const isActive = effectiveStep === step.id
-                    const StepIcon = step.icon
-                    return (
-                      <button
-                        key={step.id}
-                        type="button"
-                        onClick={() => handleChangeStep(step.id)}
-                        aria-pressed={isActive}
-                        className={`flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-brand font-black transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+              <h1 className="font-brand font-black text-2xl sm:text-[32px] text-slate-900 tracking-tight leading-tight">
+                {currentPoint.title}
+              </h1>
+
+              {/* Clean Linear/Notion-style Underline Tabs */}
+              <div
+                role="group"
+                aria-label="Langkah belajar grammar"
+                className="flex items-center gap-1 sm:gap-2 border-b border-slate-200 overflow-x-auto"
+              >
+                {stepItems.map((step) => {
+                  const isActive = effectiveStep === step.id
+                  const StepIcon = step.icon
+                  return (
+                    <button
+                      key={step.id}
+                      type="button"
+                      onClick={() => handleChangeStep(step.id)}
+                      aria-pressed={isActive}
+                      className={`relative shrink-0 inline-flex items-center gap-2 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-brand font-bold border-b-2 -mb-px transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-t-lg ${
+                        isActive
+                          ? 'border-blue-600 text-blue-700 font-black'
+                          : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-100/60'
+                      }`}
+                    >
+                      <span
+                        className={`w-5 h-5 rounded-full text-[11px] font-mono font-black flex items-center justify-center shrink-0 ${
                           isActive
-                            ? 'bg-white text-blue-700 border-2 border-blue-200 shadow-[0_3px_0_0_#DBEAFE]'
-                            : 'text-slate-600 border-2 border-transparent hover:text-slate-900 hover:bg-white/60'
+                            ? 'bg-blue-600 text-white'
+                            : 'bg-slate-200/80 text-slate-600'
                         }`}
                       >
-                        <span
-                          className={`w-5 h-5 rounded-full text-[11px] font-mono font-black flex items-center justify-center shrink-0 ${
-                            isActive
-                              ? 'bg-blue-600 text-white'
-                              : 'bg-slate-200 text-slate-600'
-                          }`}
-                        >
-                          {step.number}
-                        </span>
-                        <StepIcon
-                          weight={isActive ? 'fill' : 'bold'}
-                          className={`w-4 h-4 hidden sm:block shrink-0 ${
-                            isActive ? 'text-blue-600' : 'text-slate-500'
-                          }`}
-                        />
-                        <span className="truncate">{step.label}</span>
-                      </button>
-                    )
-                  })}
-                </div>
+                        {step.number}
+                      </span>
+                      <StepIcon
+                        weight={isActive ? 'fill' : 'bold'}
+                        className={`w-4 h-4 hidden sm:block shrink-0 ${
+                          isActive ? 'text-blue-600' : 'text-slate-400'
+                        }`}
+                      />
+                      <span>{step.label}</span>
+                    </button>
+                  )
+                })}
               </div>
             </header>
 
+            <TransitionPanel
+              activeIndex={Math.max(
+                0,
+                stepItems.findIndex((s) => s.id === effectiveStep)
+              )}
+              className="space-y-5"
+            >
             {/* =================================================================
-                STEP 1: PAHAMI (Example-First + Friendly Indonesian Analogy)
+                STEP 1: PAHAMI (Clean Open Sentence Stage + Warm Editorial Callout)
             ================================================================= */}
             {effectiveStep === 'understand' && (
               <div className="space-y-5">
-                {/* HERO KEY EXAMPLE ("Kalimat Sakti") */}
+                {/* HERO KEY EXAMPLE — Single clean paper surface, inline underlined tokens */}
                 {(heroBreakdown || heroFallbackExample) && (
-                  <section className="bg-white border-2 border-blue-200/90 rounded-3xl p-5 sm:p-7 space-y-5 shadow-[0_6px_0_0_#DBEAFE]">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="inline-flex items-center gap-2">
-                        <span className="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-[11px] font-brand font-black uppercase tracking-wider">
+                  <section className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 space-y-5 shadow-2xs">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-[11px] font-brand font-black uppercase tracking-wider text-blue-700">
                           Contoh Kalimat Utama
                         </span>
-                        <span className="text-xs font-semibold text-slate-500">
-                          Ketuk kata untuk dengar bunyinya
-                        </span>
+                        {heroBreakdown && (
+                          <span className="text-xs font-medium text-slate-400 hidden sm:inline">
+                            · Ketuk kata untuk dengar bunyinya
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Inline Audio Controls at top-right */}
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        {heroBreakdown ? (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handlePlayExample(
+                                  `hero-full-${currentPoint.id}`,
+                                  heroBreakdownFullJp
+                                )
+                              }
+                              aria-pressed={playingExampleKey === `hero-full-${currentPoint.id}`}
+                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-brand font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                                playingExampleKey === `hero-full-${currentPoint.id}`
+                                  ? 'bg-blue-600 text-white border-blue-700'
+                                  : 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100'
+                              }`}
+                            >
+                              <SpeakerHigh weight="fill" className="w-3.5 h-3.5" />
+                              <span>
+                                {playingExampleKey === `hero-full-${currentPoint.id}`
+                                  ? 'Memutar...'
+                                  : 'Dengar'}
+                              </span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handlePlayExample(
+                                  `hero-slow-${currentPoint.id}`,
+                                  heroBreakdownFullJp,
+                                  SLOW_SPEECH_RATE
+                                )
+                              }
+                              aria-pressed={playingExampleKey === `hero-slow-${currentPoint.id}`}
+                              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border text-xs font-brand font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                                playingExampleKey === `hero-slow-${currentPoint.id}`
+                                  ? 'bg-emerald-600 text-white border-emerald-700'
+                                  : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                              }`}
+                            >
+                              <span>0.6×</span>
+                            </button>
+                          </>
+                        ) : heroFallbackExample ? (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handlePlayExample(
+                                  `hero-fallback-${currentPoint.id}`,
+                                  heroFallbackExample.jp
+                                )
+                              }
+                              aria-pressed={
+                                playingExampleKey === `hero-fallback-${currentPoint.id}`
+                              }
+                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-brand font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                                playingExampleKey === `hero-fallback-${currentPoint.id}`
+                                  ? 'bg-blue-600 text-white border-blue-700'
+                                  : 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100'
+                              }`}
+                            >
+                              <SpeakerHigh weight="fill" className="w-3.5 h-3.5" />
+                              <span>Dengar</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handlePlayExample(
+                                  `hero-fallback-slow-${currentPoint.id}`,
+                                  heroFallbackExample.jp,
+                                  SLOW_SPEECH_RATE
+                                )
+                              }
+                              aria-pressed={
+                                playingExampleKey === `hero-fallback-slow-${currentPoint.id}`
+                              }
+                              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border text-xs font-brand font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                                playingExampleKey === `hero-fallback-slow-${currentPoint.id}`
+                                  ? 'bg-emerald-600 text-white border-emerald-700'
+                                  : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                              }`}
+                            >
+                              <span>0.6×</span>
+                            </button>
+                          </>
+                        ) : null}
                       </div>
                     </div>
 
-                    {/* Interactive Tappable Word Tiles or Fallback Sentence */}
+                    {/* Clean Word Tokens — Airy & Unboxed (thin role accent line beneath each phrase) */}
                     {heroBreakdown ? (
                       <div className="space-y-4">
-                        <div className="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-4 sm:p-5 space-y-4">
-                          <div className="flex flex-wrap items-stretch gap-2 sm:gap-2.5">
-                            {heroBreakdown.tokens.map((tok, tIdx) => {
-                              const tokStyle = getGrammarRoleStyle(tok.role)
-                              const tokKey = `hero-tok-${currentPoint.id}-${tIdx}`
-                              const isTokPlaying = playingExampleKey === tokKey
-                              return (
-                                <button
-                                  key={`${tok.jp}-${tIdx}`}
-                                  type="button"
-                                  onClick={() => handlePlayExample(tokKey, tok.jp)}
-                                  aria-label={`Dengarkan kata ${tok.jp}, artinya ${tok.meaning}`}
-                                  className={`group rounded-2xl border-2 px-3.5 py-2.5 text-left transition-all cursor-pointer active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${tokStyle.block} ${
-                                    isTokPlaying
-                                      ? 'ring-2 ring-blue-500 ring-offset-1 scale-[1.02]'
-                                      : 'hover:shadow-sm'
-                                  }`}
+                        <div className="flex flex-wrap items-start gap-x-3.5 gap-y-3 pt-1">
+                          {heroBreakdown.tokens.map((tok, tIdx) => {
+                            const tokStyle = getGrammarRoleStyle(tok.role)
+                            const tokKey = `hero-tok-${currentPoint.id}-${tIdx}`
+                            const isTokPlaying = playingExampleKey === tokKey
+                            return (
+                              <button
+                                key={`${tok.jp}-${tIdx}`}
+                                type="button"
+                                onClick={() => handlePlayExample(tokKey, tok.jp)}
+                                aria-label={`Dengarkan kata ${tok.jp}, artinya ${tok.meaning}`}
+                                className={`group rounded-xl px-2.5 py-1.5 -mx-1 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                                  isTokPlaying
+                                    ? 'bg-blue-50/90 ring-1 ring-blue-300'
+                                    : 'hover:bg-slate-50'
+                                }`}
+                              >
+                                <span
+                                  lang={effectiveHtmlLang}
+                                  className="block text-xl sm:text-[26px] font-bold text-slate-900 leading-snug"
                                 >
-                                  <span
-                                    lang={effectiveHtmlLang}
-                                    className="block text-lg sm:text-2xl font-bold text-slate-900 leading-snug"
-                                  >
-                                    {tok.jp}
+                                  {tok.jp}
+                                </span>
+                                <span
+                                  aria-hidden="true"
+                                  className={`block h-[3px] w-full rounded-full mt-1 opacity-75 group-hover:opacity-100 transition-opacity ${tokStyle.dot}`}
+                                />
+                                {showRomaji && tok.reading && (
+                                  <span className="block font-mono text-[11px] font-semibold text-slate-500 mt-1">
+                                    {tok.reading}
                                   </span>
-                                  {showRomaji && tok.reading && (
-                                    <span className="block font-mono text-xs font-semibold text-slate-600 mt-0.5">
-                                      {tok.reading}
-                                    </span>
-                                  )}
-                                  <span
-                                    className={`block text-xs font-brand font-extrabold mt-1 ${tokStyle.label}`}
-                                  >
-                                    {tok.meaning}
-                                  </span>
-                                </button>
-                              )
-                            })}
-                          </div>
-
-                          {/* Indonesian Meaning */}
-                          <div className="pt-3 border-t border-slate-200/80 space-y-1">
-                            {showRomaji && heroBreakdownFullReading && (
-                              <p className="font-mono text-xs sm:text-sm font-semibold text-blue-700">
-                                {heroBreakdownFullReading}
-                              </p>
-                            )}
-                            <p className="text-base sm:text-lg font-brand font-black text-slate-900">
-                              &ldquo;{heroBreakdown.translation}&rdquo;
-                            </p>
-                          </div>
+                                )}
+                                <span
+                                  className={`block text-xs font-brand font-bold mt-1 ${tokStyle.label}`}
+                                >
+                                  {tok.meaning}
+                                </span>
+                              </button>
+                            )
+                          })}
                         </div>
 
-                        {/* Audio Controls */}
-                        <div className="flex flex-wrap items-center gap-2.5">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handlePlayExample(
-                                `hero-full-${currentPoint.id}`,
-                                heroBreakdownFullJp
-                              )
-                            }
-                            aria-pressed={playingExampleKey === `hero-full-${currentPoint.id}`}
-                            className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-brand font-black transition-all cursor-pointer active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
-                              playingExampleKey === `hero-full-${currentPoint.id}`
-                                ? 'bg-blue-600 text-white border-blue-700'
-                                : 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100'
-                            }`}
-                          >
-                            <SpeakerHigh weight="fill" className="w-4 h-4" />
-                            <span>
-                              {playingExampleKey === `hero-full-${currentPoint.id}`
-                                ? 'Memutar...'
-                                : 'Dengar Kalimat'}
-                            </span>
-                          </button>
-
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handlePlayExample(
-                                `hero-slow-${currentPoint.id}`,
-                                heroBreakdownFullJp,
-                                SLOW_SPEECH_RATE
-                              )
-                            }
-                            aria-pressed={playingExampleKey === `hero-slow-${currentPoint.id}`}
-                            className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-brand font-black transition-all cursor-pointer active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
-                              playingExampleKey === `hero-slow-${currentPoint.id}`
-                                ? 'bg-emerald-600 text-white border-emerald-700'
-                                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
-                            }`}
-                          >
-                            <SpeakerHigh weight="bold" className="w-4 h-4" />
-                            <span>0.6x Pelan</span>
-                          </button>
+                        <div className="pt-3.5 border-t border-slate-100">
+                          <p className="text-base sm:text-lg font-brand font-black text-slate-900 leading-snug">
+                            &ldquo;{heroBreakdown.translation}&rdquo;
+                          </p>
                         </div>
                       </div>
                     ) : heroFallbackExample ? (
-                      <div className="space-y-4">
-                        <div className="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-4 sm:p-5 space-y-2">
-                          <p
-                            lang="ja"
-                            className="text-xl sm:text-2xl font-bold text-slate-900 leading-relaxed"
-                          >
-                            {heroFallbackExample.jp}
+                      <div className="space-y-3 pt-1">
+                        <p
+                          lang={effectiveHtmlLang}
+                          className="text-xl sm:text-2xl font-bold text-slate-900 leading-relaxed"
+                        >
+                          {heroFallbackExample.jp}
+                        </p>
+                        {showRomaji && heroFallbackExample.reading && (
+                          <p className="font-mono text-xs sm:text-sm font-semibold text-blue-600">
+                            {heroFallbackExample.reading}
                           </p>
-                          {showRomaji && heroFallbackExample.reading && (
-                            <p className="font-mono text-xs sm:text-sm font-semibold text-blue-700">
-                              {heroFallbackExample.reading}
-                            </p>
-                          )}
-                          <p className="text-base sm:text-lg font-brand font-black text-slate-900">
-                            &ldquo;{heroFallbackExample.id}&rdquo;
-                          </p>
-                        </div>
-
-                        <div className="flex flex-wrap items-center gap-2.5">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handlePlayExample(
-                                `hero-fallback-${currentPoint.id}`,
-                                heroFallbackExample.jp
-                              )
-                            }
-                            aria-pressed={playingExampleKey === `hero-fallback-${currentPoint.id}`}
-                            className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-brand font-black transition-all cursor-pointer active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
-                              playingExampleKey === `hero-fallback-${currentPoint.id}`
-                                ? 'bg-blue-600 text-white border-blue-700'
-                                : 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100'
-                            }`}
-                          >
-                            <SpeakerHigh weight="fill" className="w-4 h-4" />
-                            <span>Dengar Kalimat</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handlePlayExample(
-                                `hero-fallback-slow-${currentPoint.id}`,
-                                heroFallbackExample.jp,
-                                SLOW_SPEECH_RATE
-                              )
-                            }
-                            aria-pressed={
-                              playingExampleKey === `hero-fallback-slow-${currentPoint.id}`
-                            }
-                            className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-brand font-black transition-all cursor-pointer active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
-                              playingExampleKey === `hero-fallback-slow-${currentPoint.id}`
-                                ? 'bg-emerald-600 text-white border-emerald-700'
-                                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
-                            }`}
-                          >
-                            <SpeakerHigh weight="bold" className="w-4 h-4" />
-                            <span>0.6x Pelan</span>
-                          </button>
-                        </div>
+                        )}
+                        <p className="pt-3 border-t border-slate-100 text-base sm:text-lg font-brand font-black text-slate-900">
+                          &ldquo;{heroFallbackExample.id}&rdquo;
+                        </p>
                       </div>
                     ) : null}
                   </section>
                 )}
 
-                {/* FRIENDLY INDONESIAN ANALOGY CARD */}
-                <section className="rounded-3xl bg-amber-50/80 border-2 border-amber-200/90 p-5 sm:p-7 space-y-4 shadow-[0_5px_0_0_#FDE68A]">
+                {/* FRIENDLY INDONESIAN ANALOGY — Warm Editorial Callout */}
+                <section className="rounded-2xl bg-amber-50/55 border border-amber-200/80 border-l-4 border-l-amber-400 p-5 sm:p-6 space-y-3.5">
                   <div className="inline-flex items-center gap-1.5 text-xs font-brand font-black uppercase tracking-wider text-amber-800">
                     <Lightbulb weight="fill" className="w-4 h-4 text-amber-600" />
                     <span>Gampangnya Seperti Ini</span>
                   </div>
 
-                  <p className="text-sm sm:text-base text-slate-800 font-semibold leading-relaxed">
+                  <p className="text-sm sm:text-base text-slate-800 font-medium leading-relaxed">
                     {guide?.analogy || currentPoint.explanation}
                   </p>
 
@@ -992,7 +994,7 @@ export const GrammarDetailPage = () => {
                 />
 
                 {/* Visual Color-Coded Formula (Beginner-Friendly Labels) */}
-                <section className="bg-white border-2 border-slate-200/90 rounded-3xl p-5 sm:p-7 shadow-[0_6px_0_0_#E2E8F0]">
+                <section className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-2xs">
                   <GrammarFormulaVisual
                     formula={currentPoint.formula}
                     formulaParts={guide?.formula_parts}
@@ -1015,7 +1017,7 @@ export const GrammarDetailPage = () => {
 
                 {/* Collapsible Accordion: Variasi Bentuk */}
                 {guide?.forms && guide.forms.length > 0 && (
-                  <section className="bg-white border-2 border-slate-200/90 rounded-3xl overflow-hidden shadow-[0_5px_0_0_#E2E8F0]">
+                  <section className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-2xs">
                     <button
                       type="button"
                       onClick={() => {
@@ -1074,7 +1076,7 @@ export const GrammarDetailPage = () => {
                                   <SpeakerHigh weight="fill" className="w-4 h-4" />
                                 </button>
                               </div>
-                              <p lang="ja" className="text-base font-bold text-slate-900">
+                              <p lang={effectiveHtmlLang} className="text-base font-bold text-slate-900">
                                 {form.jp}
                               </p>
                               {showRomaji && form.reading && (
@@ -1095,7 +1097,7 @@ export const GrammarDetailPage = () => {
 
                 {/* Collapsible Accordion: Jangan Sampai Ketuker! */}
                 {guide?.mistakes && guide.mistakes.length > 0 && (
-                  <section className="bg-white border-2 border-rose-200/80 rounded-3xl overflow-hidden shadow-[0_5px_0_0_#FECDD3]">
+                  <section className="bg-white border border-rose-200/80 rounded-2xl overflow-hidden shadow-2xs">
                     <button
                       type="button"
                       onClick={() => {
@@ -1176,7 +1178,7 @@ export const GrammarDetailPage = () => {
                   <button
                     type="button"
                     onClick={() => handleChangeStep('understand', true)}
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border-2 border-slate-200 hover:border-slate-300 text-xs sm:text-sm font-brand font-black text-slate-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-slate-300 text-xs sm:text-sm font-brand font-bold text-slate-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                   >
                     <ArrowLeft weight="bold" className="w-4 h-4" />
                     <span>Kembali: Pahami</span>
@@ -1244,7 +1246,7 @@ export const GrammarDetailPage = () => {
                   <button
                     type="button"
                     onClick={() => handleChangeStep('build', true)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border-2 border-slate-200 hover:border-slate-300 text-xs sm:text-sm font-brand font-black text-slate-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-slate-300 text-xs sm:text-sm font-brand font-bold text-slate-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                   >
                     <ArrowLeft weight="bold" className="w-4 h-4" />
                     <span>Kembali: Coba Rakit</span>
@@ -1252,6 +1254,7 @@ export const GrammarDetailPage = () => {
                 </div>
               </div>
             )}
+            </TransitionPanel>
 
             {/* BOTTOM PREV / NEXT TOPIC NAVIGATION */}
             <nav
@@ -1262,7 +1265,7 @@ export const GrammarDetailPage = () => {
                 <button
                   type="button"
                   onClick={() => handleNavigatePoint(prevPoint)}
-                  className="text-left p-4 rounded-2xl bg-white border-2 border-slate-200/90 hover:border-blue-300 hover:bg-blue-50/40 transition-all cursor-pointer shadow-[0_3px_0_0_#E2E8F0] active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                  className="text-left p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-blue-300 hover:bg-blue-50/35 transition-colors cursor-pointer shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                 >
                   <span className="inline-flex items-center gap-1 text-[11px] font-brand font-extrabold uppercase tracking-wider text-slate-500">
                     <ArrowLeft weight="bold" className="w-3.5 h-3.5" />
@@ -1280,7 +1283,7 @@ export const GrammarDetailPage = () => {
                 <button
                   type="button"
                   onClick={() => handleNavigatePoint(nextPoint)}
-                  className="text-right p-4 rounded-2xl bg-white border-2 border-slate-200/90 hover:border-blue-300 hover:bg-blue-50/40 transition-all cursor-pointer shadow-[0_3px_0_0_#E2E8F0] active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                  className="text-right p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-blue-300 hover:bg-blue-50/35 transition-colors cursor-pointer shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                 >
                   <span className="inline-flex items-center justify-end gap-1 text-[11px] font-brand font-extrabold uppercase tracking-wider text-blue-600">
                     <span>Materi Berikutnya</span>

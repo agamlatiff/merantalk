@@ -59,10 +59,10 @@ const CuratedSlotBuilder: FC<{
   const isPlayingSlow = playingExampleKey === slowKey
 
   return (
-    <section className="bg-white border-2 border-blue-200/90 rounded-3xl p-5 sm:p-7 space-y-5 shadow-[0_6px_0_0_#DBEAFE]">
+    <section className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xs">
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div className="space-y-1">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-brand font-black uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-xl">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-brand font-black uppercase tracking-wider text-blue-700">
             <MagicWand weight="fill" className="w-3.5 h-3.5" />
             <span>Coba Rakit Sendiri</span>
           </span>
@@ -71,38 +71,37 @@ const CuratedSlotBuilder: FC<{
           </p>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={() => onPlayAudio(normalKey, fullJapanese)}
             aria-label={`Dengarkan kalimat rakitan: ${fullJapanese}`}
-            className={`min-h-[40px] px-3.5 py-2 rounded-xl border-2 font-brand font-black text-xs inline-flex items-center gap-1.5 transition-all cursor-pointer active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
+            className={`min-h-[36px] px-3 py-1.5 rounded-xl border font-brand font-bold text-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
               isPlayingNormal
-                ? 'bg-blue-600 border-blue-700 text-white animate-pulse'
-                : 'bg-blue-600 hover:bg-blue-700 border-blue-700 text-white shadow-[0_3px_0_0_#1D4ED8]'
+                ? 'bg-blue-600 border-blue-700 text-white'
+                : 'bg-blue-50 hover:bg-blue-100 border-blue-200 text-blue-700'
             }`}
           >
-            <SpeakerHigh weight="fill" className="w-4 h-4" />
+            <SpeakerHigh weight="fill" className="w-3.5 h-3.5" />
             <span>Dengar Kalimatmu</span>
           </button>
           <button
             type="button"
             onClick={() => onPlayAudio(slowKey, fullJapanese, SLOW_SPEECH_RATE)}
             aria-label={`Dengarkan pelan kalimat rakitan: ${fullJapanese}`}
-            className={`min-h-[40px] px-3 py-2 rounded-xl border-2 font-brand font-black text-xs inline-flex items-center gap-1 transition-all cursor-pointer active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
+            className={`min-h-[36px] px-2.5 py-1.5 rounded-xl border font-brand font-bold text-xs inline-flex items-center gap-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
               isPlayingSlow
-                ? 'bg-blue-600 border-blue-700 text-white animate-pulse'
+                ? 'bg-blue-600 border-blue-700 text-white'
                 : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700'
             }`}
           >
-            <SpeakerHigh weight="bold" className="w-3.5 h-3.5 text-blue-600" />
-            <span>0.6x</span>
+            <span>0.6×</span>
           </button>
         </div>
       </div>
 
       {/* Live Assembled Sentence Stage */}
-      <div className="rounded-2xl bg-gradient-to-br from-blue-50/70 via-white to-slate-50 border-2 border-slate-200/90 p-4 sm:p-5 space-y-3.5">
+      <div className="rounded-xl bg-[#FAFAF9] border border-slate-200/80 p-4 space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           {tiles.map((tile, idx) => {
             const style = getGrammarRoleStyle(tile.role)
@@ -271,50 +270,49 @@ export const GrammarSlotPlayground: FC<GrammarSlotPlaygroundProps> = ({
   const isPlayingSlow = playingExampleKey === slowKey
 
   return (
-    <section className="bg-white border-2 border-blue-200/90 rounded-3xl p-5 sm:p-7 space-y-4 shadow-[0_6px_0_0_#DBEAFE]">
+    <section className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xs">
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div className="space-y-1">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-brand font-black uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-xl">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-brand font-black uppercase tracking-wider text-blue-700">
             <MagicWand weight="fill" className="w-3.5 h-3.5" />
             <span>Bedah &amp; Dengar Tiap Potongan Kata</span>
           </span>
           <p className="text-xs sm:text-sm text-slate-600 font-medium">
-            Ketuk tiap balok kata untuk mendengar bunyinya satu per satu, atau pilih variasi kalimat di bawah.
+            Ketuk kata untuk mendengar bunyinya, atau pilih variasi kalimat di bawah.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={() => onPlayAudio(normalKey, ttsText)}
             aria-label={`Putar kalimat penuh: ${ttsText}`}
-            className={`min-h-[40px] px-3.5 py-2 rounded-xl border-2 font-brand font-black text-xs inline-flex items-center gap-1.5 transition-all cursor-pointer active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
+            className={`min-h-[36px] px-3 py-1.5 rounded-xl border font-brand font-bold text-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
               isPlayingNormal
-                ? 'bg-blue-600 border-blue-700 text-white animate-pulse'
-                : 'bg-blue-600 hover:bg-blue-700 border-blue-700 text-white shadow-[0_3px_0_0_#1D4ED8]'
+                ? 'bg-blue-600 border-blue-700 text-white'
+                : 'bg-blue-50 hover:bg-blue-100 border-blue-200 text-blue-700'
             }`}
           >
-            <SpeakerHigh weight="fill" className="w-4 h-4" />
+            <SpeakerHigh weight="fill" className="w-3.5 h-3.5" />
             <span>Dengar Penuh</span>
           </button>
           <button
             type="button"
             onClick={() => onPlayAudio(slowKey, ttsText, SLOW_SPEECH_RATE)}
             aria-label={`Putar pelan kalimat: ${ttsText}`}
-            className={`min-h-[40px] px-3 py-2 rounded-xl border-2 font-brand font-black text-xs inline-flex items-center gap-1 transition-all cursor-pointer active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
+            className={`min-h-[36px] px-2.5 py-1.5 rounded-xl border font-brand font-bold text-xs inline-flex items-center gap-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
               isPlayingSlow
-                ? 'bg-blue-600 border-blue-700 text-white animate-pulse'
+                ? 'bg-blue-600 border-blue-700 text-white'
                 : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700'
             }`}
           >
-            <SpeakerHigh weight="bold" className="w-3.5 h-3.5 text-blue-600" />
-            <span>0.6x</span>
+            <span>0.6×</span>
           </button>
         </div>
       </div>
 
       {breakdowns.length > 1 && (
-        <div role="group" aria-label="Pilih contoh kalimat" className="flex flex-wrap gap-2">
+        <div role="group" aria-label="Pilih contoh kalimat" className="flex flex-wrap gap-1.5">
           {breakdowns.map((_, idx) => {
             const isSelected = activeIndex === idx
             return (
@@ -326,10 +324,10 @@ export const GrammarSlotPlayground: FC<GrammarSlotPlaygroundProps> = ({
                   triggerHaptic('tap')
                   setSelectedBreakdownIdx(idx)
                 }}
-                className={`px-3 py-1.5 rounded-xl border-2 text-xs font-brand font-black transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
+                className={`px-3 py-1 rounded-lg border text-xs font-brand font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
                   isSelected
                     ? 'bg-blue-600 border-blue-700 text-white'
-                    : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-blue-300 hover:bg-white'
+                    : 'bg-[#FAFAF9] border-slate-200 text-slate-600 hover:border-blue-300 hover:bg-white'
                 }`}
               >
                 Kalimat {idx + 1}
@@ -339,28 +337,35 @@ export const GrammarSlotPlayground: FC<GrammarSlotPlaygroundProps> = ({
         </div>
       )}
 
-      <div className="rounded-2xl bg-slate-50/80 border-2 border-slate-200/80 p-4 sm:p-5 space-y-3.5">
-        <div className="flex flex-wrap gap-2">
+      <div className="rounded-xl bg-[#FAFAF9] border border-slate-200/80 p-4 space-y-3">
+        <div className="flex flex-wrap items-start gap-x-3.5 gap-y-2.5">
           {activeBreakdown.tokens.map((tok, tIdx) => {
             const style = getGrammarRoleStyle(tok.role)
+            const tokKey = `${pointId}-exp-tok-${activeIndex}-${tIdx}`
+            const isTokPlaying = playingExampleKey === tokKey
             return (
               <button
                 key={`${tok.jp}-${tIdx}`}
                 type="button"
-                onClick={() => onPlayAudio(`${pointId}-exp-tok-${activeIndex}-${tIdx}`, tok.jp)}
+                onClick={() => onPlayAudio(tokKey, tok.jp)}
                 aria-label={`Dengar kata ${tok.jp}${tok.meaning ? `: ${tok.meaning}` : ''}`}
-                className={`rounded-2xl border-2 px-3.5 py-2 text-center shadow-2xs min-w-[64px] transition-transform active:scale-95 hover:brightness-98 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${style.block}`}
+                className={`group rounded-xl px-2.5 py-1.5 -mx-1 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
+                  isTokPlaying
+                    ? 'bg-blue-50 ring-1 ring-blue-300'
+                    : 'hover:bg-white'
+                }`}
               >
-                <div className="font-brand font-black text-base sm:text-lg leading-tight">
+                <div className="font-brand font-bold text-base sm:text-lg text-slate-900 leading-snug">
                   {tok.jp}
                 </div>
+                <div className={`h-[2.5px] w-full rounded-full mt-1 opacity-75 group-hover:opacity-100 ${style.dot}`} />
                 {showRomaji && tok.reading && (
-                  <div className={`text-[11px] font-bold leading-tight mt-0.5 ${style.label}`}>
+                  <div className="text-[11px] font-mono font-semibold text-slate-500 leading-tight mt-1">
                     {tok.reading}
                   </div>
                 )}
                 {tok.meaning && (
-                  <div className="text-[11px] font-medium text-slate-600 leading-tight mt-0.5 border-t border-black/10 pt-0.5">
+                  <div className={`text-[11px] font-brand font-bold leading-tight mt-0.5 ${style.label}`}>
                     {tok.meaning}
                   </div>
                 )}
@@ -369,8 +374,8 @@ export const GrammarSlotPlayground: FC<GrammarSlotPlaygroundProps> = ({
           })}
         </div>
 
-        <div className="pt-2 border-t border-slate-200/80">
-          <p className="text-sm sm:text-base font-brand font-black text-slate-900">
+        <div className="pt-2.5 border-t border-slate-200/70">
+          <p className="text-sm sm:text-base font-brand font-bold text-slate-900">
             &ldquo;{activeBreakdown.translation}&rdquo;
           </p>
         </div>
