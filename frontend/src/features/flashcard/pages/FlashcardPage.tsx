@@ -1387,6 +1387,7 @@ export const FlashcardPage = () => {
             key={activeLanguageCode}
             isAuthenticated={userData.isAuthenticated}
             languageName={activeLanguageMeta.shortName}
+            speechLocale={speechLocale}
             isLoading={historyLoading}
             isError={historyError}
             history={reviewHistory}

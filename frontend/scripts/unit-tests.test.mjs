@@ -39,6 +39,13 @@ import {
   previewReviewIntervals,
 } from '../src/features/flashcard/utils/reviewScheduler.ts'
 
+import {
+  buildForecastBuckets,
+  computeMasteryBreakdown,
+  filterLogsByQuality,
+  filterScheduledCardsByBucket,
+} from '../src/features/flashcard/utils/historyAnalytics.ts'
+
 describe('authRedirect utilities (AUTH-09)', () => {
   it('allows safe same-origin relative paths', () => {
     assert.equal(resolveSafeRedirectPath('/curriculum'), '/curriculum')
@@ -392,5 +399,124 @@ describe('reviewScheduler precise Indonesian interval formatting', () => {
     assert.equal(previews.good, '1 bln 20 hari')
     assert.equal(previews.easy, '2 bln 5 hari')
     assert.notEqual(previews.good, previews.easy)
+  })
+})
+
+describe('historyAnalytics mastery breakdown and forecast filters', () => {
+  it('requires both interval >= 14 days and repetitions >= 2 for Sudah Hafal', () => {
+    const cards = [
+      {
+        card_id: 'c1',
+        deck_id: 'd1',
+        deck_title: 'Hiragana 1',
+        jlpt_level: 'N5',
+        front_text: 'あ',
+        back_meaning: 'Vokal a',
+        interval_days: 24,
+        repetitions: 1,
+        ease_factor: 2.36,
+        is_due: false,
+        next_review_at: '2027-01-01T00:00:00Z',
+      },
+      {
+        card_id: 'c2',
+        deck_id: 'd1',
+        deck_title: 'Hiragana 1',
+        jlpt_level: 'N5',
+        front_text: 'い',
+        back_meaning: 'Vokal i',
+        interval_days: 21,
+        repetitions: 3,
+        ease_factor: 2.5,
+        is_due: false,
+        next_review_at: '2027-01-02T00:00:00Z',
+      },
+      {
+        card_id: 'c3',
+        deck_id: 'd1',
+        deck_title: 'Hiragana 1',
+        jlpt_level: 'N5',
+        front_text: 'う',
+        back_meaning: 'Vokal u',
+        interval_days: 1,
+        repetitions: 1,
+        ease_factor: 2.5,
+        is_due: true,
+        next_review_at: '2026-12-08T00:00:00Z',
+      },
+    ]
+
+    const result = computeMasteryBreakdown(cards)
+    assert.equal(result.baru, 1)
+    assert.equal(result.menguat, 1)
+    assert.equal(result.hafal, 1)
+    assert.equal(result.total, 3)
+  })
+
+  it('groups forecast buckets and filters scheduled cards consistently', () => {
+    const fixedNow = new Date(2026, 11, 8, 10, 0, 0)
+    const cards = [
+      {
+        card_id: 'due-now',
+        deck_id: 'd1',
+        deck_title: 'Hiragana 1',
+        jlpt_level: 'N5',
+        front_text: 'あ',
+        back_meaning: 'Vokal a',
+        interval_days: 1,
+        repetitions: 1,
+        ease_factor: 2.5,
+        is_due: true,
+        next_review_at: new Date(2026, 11, 8, 9, 0, 0).toISOString(),
+      },
+      {
+        card_id: 'tomorrow',
+        deck_id: 'd1',
+        deck_title: 'Hiragana 1',
+        jlpt_level: 'N5',
+        front_text: 'い',
+        back_meaning: 'Vokal i',
+        interval_days: 1,
+        repetitions: 1,
+        ease_factor: 2.5,
+        is_due: false,
+        next_review_at: new Date(2026, 11, 9, 12, 0, 0).toISOString(),
+      },
+      {
+        card_id: 'later-card',
+        deck_id: 'd1',
+        deck_title: 'Hiragana 1',
+        jlpt_level: 'N5',
+        front_text: 'う',
+        back_meaning: 'Vokal u',
+        interval_days: 24,
+        repetitions: 2,
+        ease_factor: 2.5,
+        is_due: false,
+        next_review_at: new Date(2027, 0, 1, 12, 0, 0).toISOString(),
+      },
+    ]
+
+    const forecast = buildForecastBuckets(cards, fixedNow)
+    assert.equal(forecast.buckets[0].count, 1)
+    assert.equal(forecast.buckets[1].count, 1)
+    assert.equal(forecast.weekCount, 2)
+    assert.equal(forecast.laterCount, 1)
+    assert.equal(filterScheduledCardsByBucket(cards, 'day-0', fixedNow).length, 1)
+    assert.equal(filterScheduledCardsByBucket(cards, 'day-1', fixedNow).length, 1)
+    assert.equal(filterScheduledCardsByBucket(cards, 'later', fixedNow)[0].card_id, 'later-card')
+  })
+
+  it('filters review logs by self-rating bucket', () => {
+    const logs = [
+      { id: '1', quality: 1 },
+      { id: '2', quality: 3 },
+      { id: '3', quality: 4 },
+      { id: '4', quality: 5 },
+    ]
+    assert.equal(filterLogsByQuality(logs, 'again').length, 1)
+    assert.equal(filterLogsByQuality(logs, 'hard').length, 1)
+    assert.equal(filterLogsByQuality(logs, 'good').length, 1)
+    assert.equal(filterLogsByQuality(logs, 'easy').length, 1)
   })
 })
