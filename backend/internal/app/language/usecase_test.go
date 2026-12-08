@@ -91,3 +91,71 @@ func TestEnrollLanguage_SuccessAndConflict(t *testing.T) {
 	}
 }
 
+func TestStudyGoal_LifecycleValidationAndEstimator(t *testing.T) {
+	repo := setupMockLanguageRepo()
+	repo.GoalLessonCounts["lang-ja"] = [3]int{30, 12, 14} // 18 remaining, 14 in 14d => pace 1/day => 18 est days
+	repo.DailyGoalMinutes = 15
+
+	uc := language.NewUsecase(repo)
+	if _, err := uc.EnrollLanguage(context.Background(), "user-1", "lang-ja"); err != nil {
+		t.Fatalf("failed to enroll user-1: %v", err)
+	}
+
+	// Unconfigured goal returns HasGoal=false without error
+	initialSummary, err := uc.GetStudyGoalSummary(context.Background(), "user-1", "lang-ja")
+	if err != nil {
+		t.Fatalf("expected unconfigured goal summary to succeed, got %v", err)
+	}
+	if initialSummary.HasGoal || initialSummary.LanguageCode != "ja" {
+		t.Fatalf("expected HasGoal=false for ja, got %+v", initialSummary)
+	}
+
+	// Reject invalid goal purpose & cross-language level mismatch & past target date
+	if _, err := uc.UpdateStudyGoal(context.Background(), "user-1", &language.UpdateStudyGoalRequest{
+		LanguageID:      "lang-ja",
+		GoalPurpose:     "hacking",
+		TargetLevelCode: "N4",
+	}); err != language.ErrInvalidGoalPurpose {
+		t.Fatalf("expected ErrInvalidGoalPurpose, got %v", err)
+	}
+
+	pastDate := "2020-01-01"
+	if _, err := uc.UpdateStudyGoal(context.Background(), "user-1", &language.UpdateStudyGoalRequest{
+		LanguageID:      "lang-ja",
+		GoalPurpose:     language.GoalPurposeCareerAbroad,
+		TargetLevelCode: "N4",
+		TargetDate:      &pastDate,
+	}); err != language.ErrInvalidTargetDate {
+		t.Fatalf("expected ErrInvalidTargetDate for past date, got %v", err)
+	}
+
+	if _, err := uc.UpdateStudyGoal(context.Background(), "user-1", &language.UpdateStudyGoalRequest{
+		LanguageID:      "lang-ja",
+		GoalPurpose:     language.GoalPurposeCareerAbroad,
+		TargetLevelCode: "B1",
+	}); err != language.ErrTargetLevelMismatch {
+		t.Fatalf("expected ErrTargetLevelMismatch for B1 on Japanese track, got %v", err)
+	}
+
+	// Valid update with deadline 30 days ahead calculates progress and ETA cleanly
+	targetDate := "2027-06-01"
+	updated, err := uc.UpdateStudyGoal(context.Background(), "user-1", &language.UpdateStudyGoalRequest{
+		LanguageID:      "lang-ja",
+		GoalPurpose:     language.GoalPurposeCareerAbroad,
+		TargetLevelCode: "n4",
+		TargetDate:      &targetDate,
+	})
+	if err != nil {
+		t.Fatalf("expected UpdateStudyGoal success, got %v", err)
+	}
+	if !updated.HasGoal || updated.TargetLevelCode != "N4" || updated.RemainingLessons != 18 || updated.ProgressPercent != 40 {
+		t.Fatalf("unexpected study goal summary: %+v", updated)
+	}
+	if updated.EstimatedDaysToReady == nil || *updated.EstimatedDaysToReady != 18 {
+		t.Fatalf("expected EstimatedDaysToReady=18 from 14/14d pace, got %v", updated.EstimatedDaysToReady)
+	}
+	if updated.OnTrack == nil || !*updated.OnTrack {
+		t.Fatalf("expected OnTrack=true when deadline is far ahead, got %v", updated.OnTrack)
+	}
+}
+

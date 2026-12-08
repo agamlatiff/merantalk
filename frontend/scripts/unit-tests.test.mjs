@@ -46,6 +46,12 @@ import {
   filterScheduledCardsByBucket,
 } from '../src/features/flashcard/utils/historyAnalytics.ts'
 
+import {
+  addMonthsIsoDate,
+  formatEstimatedDaysLabel,
+  getGoalPurposeOptions,
+} from '../src/features/curriculum/utils/studyGoalHelpers.ts'
+
 describe('authRedirect utilities (AUTH-09)', () => {
   it('allows safe same-origin relative paths', () => {
     assert.equal(resolveSafeRedirectPath('/curriculum'), '/curriculum')
@@ -518,5 +524,29 @@ describe('historyAnalytics mastery breakdown and forecast filters', () => {
     assert.equal(filterLogsByQuality(logs, 'hard').length, 1)
     assert.equal(filterLogsByQuality(logs, 'good').length, 1)
     assert.equal(filterLogsByQuality(logs, 'easy').length, 1)
+  })
+})
+
+describe('studyGoalHelpers localization and date math', () => {
+  it('renders language-specific certification descriptions without leaking TOEFL onto German', () => {
+    const deOpts = getGoalPurposeOptions('de')
+    const certDe = deOpts.find((o) => o.value === 'certification')
+    assert.ok(certDe.description.includes('Goethe'))
+    assert.ok(!certDe.description.includes('TOEFL'))
+
+    const enOpts = getGoalPurposeOptions('en-us')
+    const certEn = enOpts.find((o) => o.value === 'certification')
+    assert.ok(certEn.description.includes('TOEFL'))
+
+    const jaOpts = getGoalPurposeOptions('ja')
+    const certJa = jaOpts.find((o) => o.value === 'certification')
+    assert.ok(certJa.description.includes('JLPT'))
+  })
+
+  it('formats readiness estimates and computes month offsets cleanly', () => {
+    assert.equal(formatEstimatedDaysLabel(0), 'Siap sekarang')
+    assert.equal(formatEstimatedDaysLabel(10), '10 hari')
+    assert.equal(formatEstimatedDaysLabel(21), '~3 minggu (21 hari)')
+    assert.equal(addMonthsIsoDate(3, new Date(2026, 11, 8)), '2027-03-08')
   })
 })

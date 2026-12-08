@@ -2,6 +2,7 @@ package language
 
 import (
 	"net/http"
+	"strings"
 
 	"merantalk/backend/internal/shared/apperror"
 	"merantalk/backend/internal/shared/response"
@@ -127,6 +128,53 @@ func (h *Handler) SwitchActiveLanguage(c *gin.Context) {
 	response.Success(c, http.StatusOK, "active language switched successfully", enrollment)
 }
 
+// GetStudyGoal handles GET /api/v1/languages/goal
+func (h *Handler) GetStudyGoal(c *gin.Context) {
+	userID := c.GetString("userID")
+	if userID == "" {
+		response.Error(c, apperror.ErrUnauthorized)
+		return
+	}
+
+	languageID := strings.TrimSpace(c.Query("language_id"))
+	if languageID != "" {
+		if err := apperror.ValidateEntityUUID(languageID); err != nil {
+			response.Error(c, err)
+			return
+		}
+	}
+
+	summary, err := h.langUsecase.GetStudyGoalSummary(c.Request.Context(), userID, languageID)
+	if err != nil {
+		response.Error(c, err)
+		return
+	}
+
+	response.Success(c, http.StatusOK, "study goal retrieved successfully", summary)
+}
+
+// UpdateStudyGoal handles PATCH /api/v1/languages/enrollments/goal
+func (h *Handler) UpdateStudyGoal(c *gin.Context) {
+	userID := c.GetString("userID")
+	if userID == "" {
+		response.Error(c, apperror.ErrUnauthorized)
+		return
+	}
+
+	var req UpdateStudyGoalRequest
+	if !response.BindJSON(c, &req) {
+		return
+	}
+
+	summary, err := h.langUsecase.UpdateStudyGoal(c.Request.Context(), userID, &req)
+	if err != nil {
+		response.Error(c, err)
+		return
+	}
+
+	response.Success(c, http.StatusOK, "study goal updated successfully", summary)
+}
+
 // RegisterRoutes registers language public and protected HTTP endpoints
 func (h *Handler) RegisterRoutes(rg *gin.RouterGroup, authMiddleware gin.HandlerFunc) {
 	if authMiddleware == nil {
@@ -136,12 +184,15 @@ func (h *Handler) RegisterRoutes(rg *gin.RouterGroup, authMiddleware gin.Handler
 	langProtected.Use(authMiddleware)
 	{
 		langProtected.GET("/enrollments", h.GetUserEnrollments)
+		langProtected.GET("/goal", h.GetStudyGoal)
 		if h.mutationLimiter != nil {
 			langProtected.POST("/enroll", h.mutationLimiter, h.EnrollLanguage)
 			langProtected.POST("/switch", h.mutationLimiter, h.SwitchActiveLanguage)
+			langProtected.PATCH("/enrollments/goal", h.mutationLimiter, h.UpdateStudyGoal)
 		} else {
 			langProtected.POST("/enroll", h.EnrollLanguage)
 			langProtected.POST("/switch", h.SwitchActiveLanguage)
+			langProtected.PATCH("/enrollments/goal", h.UpdateStudyGoal)
 		}
 	}
 

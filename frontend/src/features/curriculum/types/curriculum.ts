@@ -19,6 +19,12 @@ export interface ProficiencyLevel {
   created_at: string
 }
 
+export type StudyGoalPurpose =
+  | 'career_abroad'
+  | 'certification'
+  | 'study_scholarship'
+  | 'daily_fluency'
+
 export interface UserLanguageEnrollment {
   id: string
   user_id: string
@@ -28,8 +34,42 @@ export interface UserLanguageEnrollment {
   placement_score_percent?: number | null
   is_active: boolean
   enrolled_at: string
+  goal_purpose?: StudyGoalPurpose | null
+  target_level_id?: string | null
+  target_date?: string | null
   language?: Language | null
   current_level?: ProficiencyLevel | null
+  target_level?: ProficiencyLevel | null
+}
+
+export interface UpdateStudyGoalPayload {
+  language_id: string
+  goal_purpose: StudyGoalPurpose
+  target_level_code: string
+  target_date?: string | null
+}
+
+export interface StudyGoalProgressSummary {
+  has_goal: boolean
+  language_id: string
+  language_code: string
+  language_name: string
+  goal_purpose?: StudyGoalPurpose | ''
+  current_level_code: string
+  target_level_code?: string
+  target_level_name?: string
+  target_official_exam_name?: string
+  target_date?: string | null
+  days_until_target_date?: number | null
+  daily_goal_minutes: number
+  total_lessons_to_target: number
+  completed_lessons_to_target: number
+  remaining_lessons: number
+  progress_percent: number
+  lessons_last_14_days: number
+  estimated_days_to_ready?: number | null
+  recommended_lessons_per_day: number
+  on_track?: boolean | null
 }
 
 export type GrammarPointCategory =

@@ -27,52 +27,83 @@ func scanLanguageRow(scanner interface{ Scan(dest ...any) error }) (Language, er
 	return l, err
 }
 
+type nullableLevelScan struct {
+	id, langID, code, name, tier, exam *string
+	passing, order                     *int
+	createdAt                          *time.Time
+}
+
+func (n *nullableLevelScan) dests() []any {
+	return []any{&n.id, &n.langID, &n.code, &n.name, &n.tier, &n.exam, &n.passing, &n.order, &n.createdAt}
+}
+
+func (n *nullableLevelScan) toModel() *ProficiencyLevel {
+	if n.id == nil {
+		return nil
+	}
+	pl := ProficiencyLevel{ID: *n.id}
+	if n.langID != nil {
+		pl.LanguageID = *n.langID
+	}
+	if n.code != nil {
+		pl.Code = *n.code
+	}
+	if n.name != nil {
+		pl.Name = *n.name
+	}
+	if n.tier != nil {
+		pl.Tier = *n.tier
+	}
+	if n.exam != nil {
+		pl.OfficialExamName = *n.exam
+	}
+	if n.passing != nil {
+		pl.PassingScorePercent = *n.passing
+	}
+	if n.order != nil {
+		pl.OrderIndex = *n.order
+	}
+	if n.createdAt != nil {
+		pl.CreatedAt = *n.createdAt
+	}
+	return &pl
+}
+
+const enrollmentBaseSelect = `
+	SELECT 
+		e.id, e.user_id, e.language_id, e.current_level_id, e.initial_placement_type, 
+		e.placement_score_percent, e.is_active, e.enrolled_at,
+		e.goal_purpose, e.target_level_id, to_char(e.target_date, 'YYYY-MM-DD'),
+		l.id, l.code, l.name, l.supported_scripts, l.is_active, l.created_at,
+		pl.id, pl.language_id, pl.code, pl.name, pl.tier, pl.official_exam_name, pl.passing_score_percent, pl.order_index, pl.created_at,
+		tpl.id, tpl.language_id, tpl.code, tpl.name, tpl.tier, tpl.official_exam_name, tpl.passing_score_percent, tpl.order_index, tpl.created_at
+	FROM user_language_enrollments e
+	JOIN languages l ON e.language_id = l.id
+	LEFT JOIN proficiency_levels pl ON e.current_level_id = pl.id
+	LEFT JOIN proficiency_levels tpl ON e.target_level_id = tpl.id
+`
+
 func scanEnrollmentRow(scanner interface{ Scan(dest ...any) error }) (UserLanguageEnrollment, error) {
 	var e UserLanguageEnrollment
 	var l Language
-	var plID, plLangID, plCode, plName, plTier, plExam *string
-	var plPassing, plOrder *int
-	var plCreatedAt *time.Time
+	var curLvl, tgtLvl nullableLevelScan
 
-	err := scanner.Scan(
+	dests := []any{
 		&e.ID, &e.UserID, &e.LanguageID, &e.CurrentLevelID, &e.InitialPlacementType,
 		&e.PlacementScorePercent, &e.IsActive, &e.EnrolledAt,
+		&e.GoalPurpose, &e.TargetLevelID, &e.TargetDate,
 		&l.ID, &l.Code, &l.Name, &l.SupportedScripts, &l.IsActive, &l.CreatedAt,
-		&plID, &plLangID, &plCode, &plName, &plTier, &plExam, &plPassing, &plOrder, &plCreatedAt,
-	)
-	if err != nil {
+	}
+	dests = append(dests, curLvl.dests()...)
+	dests = append(dests, tgtLvl.dests()...)
+
+	if err := scanner.Scan(dests...); err != nil {
 		return e, err
 	}
 
 	e.Language = &l
-	if plID != nil {
-		pl := ProficiencyLevel{ID: *plID}
-		if plLangID != nil {
-			pl.LanguageID = *plLangID
-		}
-		if plCode != nil {
-			pl.Code = *plCode
-		}
-		if plName != nil {
-			pl.Name = *plName
-		}
-		if plTier != nil {
-			pl.Tier = *plTier
-		}
-		if plExam != nil {
-			pl.OfficialExamName = *plExam
-		}
-		if plPassing != nil {
-			pl.PassingScorePercent = *plPassing
-		}
-		if plOrder != nil {
-			pl.OrderIndex = *plOrder
-		}
-		if plCreatedAt != nil {
-			pl.CreatedAt = *plCreatedAt
-		}
-		e.CurrentLevel = &pl
-	}
+	e.CurrentLevel = curLvl.toModel()
+	e.TargetLevel = tgtLvl.toModel()
 	return e, nil
 }
 
@@ -207,15 +238,7 @@ func (r *PostgresRepository) GetEnrollmentsByUserID(ctx context.Context, userID 
 	if err := validateUserUUID(userID); err != nil {
 		return nil, err
 	}
-	query := `
-		SELECT 
-			e.id, e.user_id, e.language_id, e.current_level_id, e.initial_placement_type, 
-			e.placement_score_percent, e.is_active, e.enrolled_at,
-			l.id, l.code, l.name, l.supported_scripts, l.is_active, l.created_at,
-			pl.id, pl.language_id, pl.code, pl.name, pl.tier, pl.official_exam_name, pl.passing_score_percent, pl.order_index, pl.created_at
-		FROM user_language_enrollments e
-		JOIN languages l ON e.language_id = l.id
-		LEFT JOIN proficiency_levels pl ON e.current_level_id = pl.id
+	query := enrollmentBaseSelect + `
 		WHERE e.user_id = $1
 		ORDER BY e.is_active DESC, e.enrolled_at DESC, e.id ASC
 	`
@@ -254,29 +277,13 @@ func (r *PostgresRepository) GetActiveEnrollment(ctx context.Context, userID str
 	var row pgx.Row
 
 	if languageID != "" {
-		query = `
-			SELECT 
-				e.id, e.user_id, e.language_id, e.current_level_id, e.initial_placement_type, 
-				e.placement_score_percent, e.is_active, e.enrolled_at,
-				l.id, l.code, l.name, l.supported_scripts, l.is_active, l.created_at,
-				pl.id, pl.language_id, pl.code, pl.name, pl.tier, pl.official_exam_name, pl.passing_score_percent, pl.order_index, pl.created_at
-			FROM user_language_enrollments e
-			JOIN languages l ON e.language_id = l.id
-			LEFT JOIN proficiency_levels pl ON e.current_level_id = pl.id
+		query = enrollmentBaseSelect + `
 			WHERE e.user_id = $1 AND e.language_id = $2::uuid AND e.is_active = true
 			LIMIT 1
 		`
 		row = r.db.Pool.QueryRow(ctx, query, userID, languageID)
 	} else {
-		query = `
-			SELECT 
-				e.id, e.user_id, e.language_id, e.current_level_id, e.initial_placement_type, 
-				e.placement_score_percent, e.is_active, e.enrolled_at,
-				l.id, l.code, l.name, l.supported_scripts, l.is_active, l.created_at,
-				pl.id, pl.language_id, pl.code, pl.name, pl.tier, pl.official_exam_name, pl.passing_score_percent, pl.order_index, pl.created_at
-			FROM user_language_enrollments e
-			JOIN languages l ON e.language_id = l.id
-			LEFT JOIN proficiency_levels pl ON e.current_level_id = pl.id
+		query = enrollmentBaseSelect + `
 			WHERE e.user_id = $1 AND e.is_active = true
 			LIMIT 1
 		`
@@ -424,5 +431,154 @@ func (r *PostgresRepository) SetActiveLanguage(ctx context.Context, userID strin
 	}
 
 	return tx.Commit(ctx)
+}
+
+// UpdateStudyGoal atomically validates target level membership and updates goal metadata on user_language_enrollments.
+func (r *PostgresRepository) UpdateStudyGoal(
+	ctx context.Context,
+	userID string,
+	languageID string,
+	goalPurpose string,
+	targetLevelCode string,
+	targetDate *time.Time,
+) error {
+	if err := validateUserUUID(userID); err != nil {
+		return err
+	}
+	if err := validateEntityUUID(languageID); err != nil {
+		return err
+	}
+
+	var targetLevelID string
+	levelQuery := `
+		SELECT id
+		FROM proficiency_levels
+		WHERE language_id = $1::uuid AND UPPER(code) = UPPER($2)
+		LIMIT 1
+	`
+	if err := r.db.Pool.QueryRow(ctx, levelQuery, languageID, targetLevelCode).Scan(&targetLevelID); err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return ErrTargetLevelMismatch
+		}
+		return fmt.Errorf("failed to resolve target proficiency level: %w", err)
+	}
+
+	var targetDateArg any = nil
+	if targetDate != nil {
+		targetDateArg = targetDate.Format("2006-01-02")
+	}
+
+	updateQuery := `
+		UPDATE user_language_enrollments
+		SET goal_purpose = $3,
+		    target_level_id = $4::uuid,
+		    target_date = $5::date
+		WHERE user_id = $1::uuid AND language_id = $2::uuid
+	`
+	tag, err := r.db.Pool.Exec(ctx, updateQuery, userID, languageID, goalPurpose, targetLevelID, targetDateArg)
+	if err != nil {
+		return fmt.Errorf("failed to update enrollment study goal: %w", err)
+	}
+	if tag.RowsAffected() == 0 {
+		return ErrEnrollmentNotFound
+	}
+	return nil
+}
+
+// GetStudyGoalStats computes target curriculum scope, completed lessons, and recent 14-day pace in one CTE query.
+func (r *PostgresRepository) GetStudyGoalStats(ctx context.Context, userID string, languageID string) (*StudyGoalStats, error) {
+	if err := validateUserUUID(userID); err != nil {
+		return nil, err
+	}
+	var langArg any = nil
+	if languageID != "" {
+		if err := validateEntityUUID(languageID); err != nil {
+			return nil, err
+		}
+		langArg = languageID
+	}
+
+	query := `
+		WITH selected_enrollment AS (
+			SELECT
+				e.language_id,
+				l.code AS language_code,
+				l.name AS language_name,
+				COALESCE(e.goal_purpose, '') AS goal_purpose,
+				to_char(e.target_date, 'YYYY-MM-DD') AS target_date,
+				COALESCE(cur_pl.code, '') AS current_level_code,
+				tgt_pl.id AS target_level_id,
+				COALESCE(tgt_pl.code, '') AS target_level_code,
+				COALESCE(tgt_pl.name, '') AS target_level_name,
+				COALESCE(tgt_pl.official_exam_name, '') AS target_official_exam_name,
+				COALESCE(tgt_pl.order_index, 0) AS target_order_index,
+				COALESCE((SELECT daily_goal_minutes FROM user_profiles WHERE user_id = $1::uuid LIMIT 1), 15) AS daily_goal_minutes
+			FROM user_language_enrollments e
+			JOIN languages l ON l.id = e.language_id
+			LEFT JOIN proficiency_levels cur_pl ON cur_pl.id = e.current_level_id
+			LEFT JOIN proficiency_levels tgt_pl ON tgt_pl.id = e.target_level_id
+			WHERE e.user_id = $1::uuid
+			  AND (
+			      ($2::uuid IS NOT NULL AND e.language_id = $2::uuid)
+			      OR ($2::uuid IS NULL AND e.is_active = true)
+			  )
+			ORDER BY e.is_active DESC, e.enrolled_at DESC
+			LIMIT 1
+		),
+		lesson_scope AS (
+			SELECT
+				l.id,
+				COALESCE(ulp.is_completed, false) AS is_completed,
+				COALESCE(ulp.is_skipped, false) AS is_skipped,
+				ulp.completed_at
+			FROM selected_enrollment se
+			JOIN proficiency_levels pl ON pl.language_id = se.language_id AND pl.order_index <= se.target_order_index
+			JOIN units u ON u.level_id = pl.id AND u.unit_type = 'curriculum'
+			JOIN lessons l ON l.unit_id = u.id
+			LEFT JOIN user_lesson_progress ulp ON ulp.lesson_id = l.id AND ulp.user_id = $1::uuid
+			WHERE se.target_level_id IS NOT NULL
+		)
+		SELECT
+			se.language_id,
+			se.language_code,
+			se.language_name,
+			se.goal_purpose,
+			se.current_level_code,
+			(se.target_level_id IS NOT NULL) AS has_goal,
+			se.target_level_code,
+			se.target_level_name,
+			se.target_official_exam_name,
+			se.target_date,
+			se.daily_goal_minutes,
+			(SELECT COUNT(*)::int FROM lesson_scope) AS total_lessons,
+			(SELECT COUNT(*)::int FROM lesson_scope WHERE is_completed = true) AS completed_lessons,
+			(SELECT COUNT(*)::int FROM lesson_scope WHERE is_completed = true AND is_skipped = false AND completed_at >= NOW() - INTERVAL '14 days') AS recent_14d
+		FROM selected_enrollment se
+	`
+
+	var stats StudyGoalStats
+	err := r.db.Pool.QueryRow(ctx, query, userID, langArg).Scan(
+		&stats.LanguageID,
+		&stats.LanguageCode,
+		&stats.LanguageName,
+		&stats.GoalPurpose,
+		&stats.CurrentLevelCode,
+		&stats.HasGoal,
+		&stats.TargetLevelCode,
+		&stats.TargetLevelName,
+		&stats.TargetOfficialExamName,
+		&stats.TargetDate,
+		&stats.DailyGoalMinutes,
+		&stats.TotalLessons,
+		&stats.CompletedLessons,
+		&stats.LessonsLast14Days,
+	)
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return nil, ErrEnrollmentNotFound
+		}
+		return nil, fmt.Errorf("failed to query study goal stats: %w", err)
+	}
+	return &stats, nil
 }
 

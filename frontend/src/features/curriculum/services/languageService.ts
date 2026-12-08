@@ -7,6 +7,8 @@ import type { ApiResponse } from "@/shared/types/api"
 import type {
   Language,
   ProficiencyLevel,
+  StudyGoalProgressSummary,
+  UpdateStudyGoalPayload,
   UserLanguageEnrollment,
 } from "@/features/curriculum/types/curriculum"
 
@@ -85,6 +87,36 @@ export const languageService = {
       { signal: options?.signal }
     )
     return unwrapApiResponse(response, 'Gagal mendaftar ke bahasa belajar baru.')
+  },
+
+  /**
+   * Fetches the authenticated user's study goal and readiness timeline for a language track.
+   */
+  async getStudyGoal(
+    languageId?: string,
+    options?: RequestOptions
+  ): Promise<StudyGoalProgressSummary> {
+    const query = languageId ? `?language_id=${encodeURIComponent(languageId.trim())}` : ''
+    const response = await api.get<ApiResponse<StudyGoalProgressSummary>>(
+      `/languages/goal${query}`,
+      { signal: options?.signal }
+    )
+    return unwrapApiResponse(response, 'Gagal memuat target belajar kamu.')
+  },
+
+  /**
+   * Updates or configures the learning goal for an enrolled language track.
+   */
+  async updateStudyGoal(
+    payload: UpdateStudyGoalPayload,
+    options?: RequestOptions
+  ): Promise<StudyGoalProgressSummary> {
+    const response = await api.patch<ApiResponse<StudyGoalProgressSummary>>(
+      '/languages/enrollments/goal',
+      payload,
+      { signal: options?.signal }
+    )
+    return unwrapApiResponse(response, 'Gagal menyimpan target belajar.')
   },
 }
 

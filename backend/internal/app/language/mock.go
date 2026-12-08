@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"sort"
+	"strings"
 	"sync"
 	"time"
 )
@@ -14,6 +15,8 @@ type MockRepository struct {
 	Languages            map[string]*Language
 	Levels               map[string]*ProficiencyLevel
 	Enrollments          map[string]*UserLanguageEnrollment
+	GoalLessonCounts     map[string][3]int // key: languageID -> [total, completed, recent14d]
+	DailyGoalMinutes     int
 	GetAllLanguagesErr   error
 	GetLanguageByIDErr   error
 	GetLevelsErr         error
@@ -23,14 +26,18 @@ type MockRepository struct {
 	CreateEnrollErr      error
 	UpdateEnrollLevelErr error
 	SetActiveLanguageErr error
+	UpdateStudyGoalErr   error
+	GetStudyGoalStatsErr error
 }
 
 // NewMockRepository creates an in-memory mock language Repository
 func NewMockRepository() *MockRepository {
 	return &MockRepository{
-		Languages:   make(map[string]*Language),
-		Levels:      make(map[string]*ProficiencyLevel),
-		Enrollments: make(map[string]*UserLanguageEnrollment),
+		Languages:        make(map[string]*Language),
+		Levels:           make(map[string]*ProficiencyLevel),
+		Enrollments:      make(map[string]*UserLanguageEnrollment),
+		GoalLessonCounts: make(map[string][3]int),
+		DailyGoalMinutes: 15,
 	}
 }
 
@@ -234,5 +241,111 @@ func (m *MockRepository) SetActiveLanguage(ctx context.Context, userID string, l
 		}
 	}
 	return nil
+}
+
+func (m *MockRepository) UpdateStudyGoal(
+	ctx context.Context,
+	userID string,
+	languageID string,
+	goalPurpose string,
+	targetLevelCode string,
+	targetDate *time.Time,
+) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if m.UpdateStudyGoalErr != nil {
+		return m.UpdateStudyGoalErr
+	}
+
+	var matchedLevel *ProficiencyLevel
+	for _, lvl := range m.Levels {
+		if lvl.LanguageID == languageID && strings.EqualFold(lvl.Code, targetLevelCode) {
+			cp := *lvl
+			matchedLevel = &cp
+			break
+		}
+	}
+	if matchedLevel == nil {
+		return ErrTargetLevelMismatch
+	}
+
+	for _, e := range m.Enrollments {
+		if e.UserID == userID && e.LanguageID == languageID {
+			p := goalPurpose
+			id := matchedLevel.ID
+			e.GoalPurpose = &p
+			e.TargetLevelID = &id
+			e.TargetLevel = matchedLevel
+			if targetDate != nil {
+				d := targetDate.Format("2006-01-02")
+				e.TargetDate = &d
+			} else {
+				e.TargetDate = nil
+			}
+			return nil
+		}
+	}
+	return ErrEnrollmentNotFound
+}
+
+func (m *MockRepository) GetStudyGoalStats(ctx context.Context, userID string, languageID string) (*StudyGoalStats, error) {
+	m.mu.RLock()
+	defer m.mu.RUnlock()
+	if m.GetStudyGoalStatsErr != nil {
+		return nil, m.GetStudyGoalStatsErr
+	}
+
+	var matched *UserLanguageEnrollment
+	for _, e := range m.Enrollments {
+		if e.UserID != userID {
+			continue
+		}
+		if languageID != "" && e.LanguageID == languageID {
+			matched = e
+			break
+		}
+		if languageID == "" && e.IsActive {
+			matched = e
+			break
+		}
+	}
+	if matched == nil {
+		return nil, ErrEnrollmentNotFound
+	}
+
+	lang := m.Languages[matched.LanguageID]
+	stats := &StudyGoalStats{
+		LanguageID:       matched.LanguageID,
+		DailyGoalMinutes: m.DailyGoalMinutes,
+		TargetDate:       matched.TargetDate,
+	}
+	if lang != nil {
+		stats.LanguageCode = lang.Code
+		stats.LanguageName = lang.Name
+	}
+	if matched.GoalPurpose != nil {
+		stats.GoalPurpose = *matched.GoalPurpose
+	}
+	if matched.CurrentLevelID != nil {
+		if cur, ok := m.Levels[*matched.CurrentLevelID]; ok {
+			stats.CurrentLevelCode = cur.Code
+		}
+	}
+	if matched.TargetLevelID != nil {
+		if tgt, ok := m.Levels[*matched.TargetLevelID]; ok {
+			stats.HasGoal = true
+			stats.TargetLevelCode = tgt.Code
+			stats.TargetLevelName = tgt.Name
+			stats.TargetOfficialExamName = tgt.OfficialExamName
+		}
+	}
+	if stats.HasGoal {
+		if counts, ok := m.GoalLessonCounts[matched.LanguageID]; ok {
+			stats.TotalLessons = counts[0]
+			stats.CompletedLessons = counts[1]
+			stats.LessonsLast14Days = counts[2]
+		}
+	}
+	return stats, nil
 }
 

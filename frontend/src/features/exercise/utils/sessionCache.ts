@@ -17,6 +17,7 @@ import {
   LEADERBOARD_QUERY_KEY,
   PROFILE_QUERY_KEY,
   SRS_DUE_QUERY_KEY,
+  STUDY_GOAL_QUERY_KEY,
 } from '@/shared/constants/queryKeys'
 import {
   GAMIFICATION_BADGES_QUERY_KEY,
@@ -52,7 +53,8 @@ export const invalidateLearningSessionCaches = async (
     tasks.push(
       queryClient.invalidateQueries({ queryKey: CURRICULUM_QUERY_KEY }),
       queryClient.invalidateQueries({ queryKey: LANGUAGE_ENROLLMENTS_QUERY_KEY }),
-      queryClient.invalidateQueries({ queryKey: GRAMMAR_POINTS_QUERY_KEY })
+      queryClient.invalidateQueries({ queryKey: GRAMMAR_POINTS_QUERY_KEY }),
+      queryClient.invalidateQueries({ queryKey: STUDY_GOAL_QUERY_KEY })
     )
   }
   if (options.includeLessonDetail) {

@@ -27,6 +27,7 @@ import {
   type SpotlightTourStep,
 } from "@/shared/components/ui/SpotlightTourOverlay"
 import { CurriculumMapView } from "@/features/curriculum/components/map-view/CurriculumMapView"
+import { StudyGoalBanner } from "@/features/curriculum/components/StudyGoalBanner"
 import { useCurriculumPage } from "@/features/curriculum/hooks/useCurriculumPage"
 import {
   formatLevelDisplayLabel,
@@ -469,6 +470,18 @@ export const CurriculumPage = () => {
               </section>
             )
           })()}
+
+          {/* ── STUDY GOAL & READINESS TRACKER ── */}
+          {curriculum.currentLanguageId && activeLanguage && (
+            <StudyGoalBanner
+              languageId={curriculum.currentLanguageId}
+              languageCode={activeLanguage.code}
+              languageName={activeLanguage.name}
+              availableLevelCodes={curriculum.availableLevelCodes}
+              isGuest={status.isGuest}
+              isViewingInactiveTrack={curriculum.isViewingInactiveTrack}
+            />
+          )}
 
           {/* ── ZERO-BEGINNER WELCOME CARD ("BARU MULAI DARI 0?") ── */}
           {showZeroBeginnerCard && (

@@ -5,7 +5,9 @@ import (
 	"fmt"
 	"log"
 	"sort"
+	"strings"
 	"sync"
+	"time"
 
 	"merantalk/backend/internal/app/gamification"
 	"merantalk/backend/internal/shared/apperror"
@@ -229,5 +231,51 @@ func (u *usecase) SwitchActiveLanguage(ctx context.Context, userID string, langu
 	}
 
 	return u.langRepo.GetActiveEnrollment(ctx, userID, languageID)
+}
+
+// UpdateStudyGoal validates target level membership, learning purpose, and optional deadline for an enrolled track.
+func (u *usecase) UpdateStudyGoal(ctx context.Context, userID string, req *UpdateStudyGoalRequest) (*StudyGoalProgressSummary, error) {
+	if userID == "" {
+		return nil, apperror.ErrUnauthorized
+	}
+	if req == nil || strings.TrimSpace(req.LanguageID) == "" || strings.TrimSpace(req.TargetLevelCode) == "" {
+		return nil, apperror.ErrBadRequest
+	}
+
+	purpose, err := u.helper.NormalizeGoalPurpose(req.GoalPurpose)
+	if err != nil {
+		return nil, err
+	}
+	targetDate, err := u.helper.ParseTargetDate(req.TargetDate, time.Now().UTC())
+	if err != nil {
+		return nil, err
+	}
+
+	langID := strings.TrimSpace(req.LanguageID)
+	lvlCode := strings.TrimSpace(req.TargetLevelCode)
+	if err := u.langRepo.UpdateStudyGoal(ctx, userID, langID, purpose, lvlCode, targetDate); err != nil {
+		return nil, err
+	}
+
+	if u.cacheInvalidator != nil {
+		if err := u.cacheInvalidator.InvalidateCurriculum(ctx, userID); err != nil {
+			log.Printf("language: failed to invalidate curriculum cache after goal update for user %s: %v", userID, err)
+		}
+	}
+
+	return u.GetStudyGoalSummary(ctx, userID, langID)
+}
+
+// GetStudyGoalSummary returns the learner's target progress and calculated readiness timeline.
+func (u *usecase) GetStudyGoalSummary(ctx context.Context, userID string, languageID string) (*StudyGoalProgressSummary, error) {
+	if userID == "" {
+		return nil, apperror.ErrUnauthorized
+	}
+
+	stats, err := u.langRepo.GetStudyGoalStats(ctx, userID, strings.TrimSpace(languageID))
+	if err != nil {
+		return nil, err
+	}
+	return u.helper.BuildStudyGoalSummary(stats, time.Now().UTC()), nil
 }
 

@@ -128,3 +128,46 @@ func TestHTTP_EnrollLanguage(t *testing.T) {
 	}
 }
 
+func TestHTTP_StudyGoalEndpoints(t *testing.T) {
+	r, langRepo := setupLanguageTestRouter()
+	langID := "11111111-1111-1111-1111-111111111111"
+	langRepo.Enrollments["enr-1"] = &language.UserLanguageEnrollment{
+		ID:         "enr-1",
+		UserID:     "usr-123",
+		LanguageID: langID,
+		IsActive:   true,
+	}
+
+	// Update goal via PATCH /api/v1/languages/enrollments/goal
+	patchBody, _ := json.Marshal(map[string]string{
+		"language_id":       langID,
+		"goal_purpose":      "certification",
+		"target_level_code": "N5",
+	})
+	patchReq, _ := http.NewRequest(http.MethodPatch, "/api/v1/languages/enrollments/goal", bytes.NewBuffer(patchBody))
+	patchReq.Header.Set("Content-Type", "application/json")
+	patchW := httptest.NewRecorder()
+	r.ServeHTTP(patchW, patchReq)
+
+	if patchW.Code != http.StatusOK {
+		t.Fatalf("expected 200 OK for PATCH goal, got: %d, body: %s", patchW.Code, patchW.Body.String())
+	}
+
+	// Query goal summary via GET /api/v1/languages/goal
+	getReq, _ := http.NewRequest(http.MethodGet, "/api/v1/languages/goal?language_id="+langID, nil)
+	getW := httptest.NewRecorder()
+	r.ServeHTTP(getW, getReq)
+
+	if getW.Code != http.StatusOK {
+		t.Fatalf("expected 200 OK for GET goal, got: %d, body: %s", getW.Code, getW.Body.String())
+	}
+
+	// Reject malformed UUID on query param
+	badReq, _ := http.NewRequest(http.MethodGet, "/api/v1/languages/goal?language_id=not-a-uuid", nil)
+	badW := httptest.NewRecorder()
+	r.ServeHTTP(badW, badReq)
+	if badW.Code != http.StatusBadRequest {
+		t.Fatalf("expected 400 Bad Request for malformed language_id, got: %d", badW.Code)
+	}
+}
+
