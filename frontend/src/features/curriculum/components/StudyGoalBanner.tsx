@@ -2,10 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   Briefcase,
-  CalendarBlank,
   Certificate,
-  CheckCircle,
-  Clock,
   Compass,
   GraduationCap,
   PencilSimple,
@@ -33,7 +30,6 @@ import {
   formatEstimatedDaysLabel,
   formatGoalTargetDateLabel,
   getGoalPurposeOptions,
-  getGoalPurposeShortLabel,
   getTodayIsoDate,
 } from '@/features/curriculum/utils/studyGoalHelpers'
 
@@ -145,126 +141,106 @@ export const StudyGoalBanner = ({
       {!goal.has_goal ? (
         <section
           aria-label="Atur target belajar"
-          className="rounded-2xl border-2 border-blue-200/85 bg-gradient-to-r from-blue-50/75 via-white to-sky-50/60 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-[0_3px_0_0_#DBEAFE]"
+          className="rounded-2xl border border-slate-200/90 bg-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5"
         >
-          <div className="flex items-start sm:items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-blue-100 border border-blue-200 text-blue-600 flex items-center justify-center shrink-0">
-              <Target weight="fill" className="w-5 h-5" />
-            </div>
-            <div className="min-w-0 space-y-0.5">
-              <p className="font-brand font-black text-xs sm:text-sm text-slate-900">
-                Pasang Target Belajar {languageName}
-              </p>
-              <p className="text-xs text-slate-600 font-medium leading-snug">
-                Tentukan level tujuan agar Merantalk menghitung sisa materi dan estimasi waktu siap ujianmu.
-              </p>
-            </div>
+          <div className="flex items-center gap-2.5 min-w-0">
+            <Target weight="duotone" className="w-4 h-4 text-blue-600 shrink-0" />
+            <p className="text-xs font-medium text-slate-600 min-w-0">
+              <strong className="font-brand font-bold text-slate-900">
+                Pasang target {languageName}
+              </strong>{' '}
+              <span className="hidden sm:inline">
+                — hitung estimasi waktu siap ujianmu.
+              </span>
+            </p>
           </div>
 
-          <Button3D
-            variant="blue"
-            size="xs"
+          <button
+            type="button"
             onClick={handleOpenModal}
-            icon={<Target weight="bold" className="w-3.5 h-3.5" />}
-            className="shrink-0 text-xs px-3.5 py-2"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-xs font-brand font-bold text-blue-700 transition-colors cursor-pointer shrink-0"
           >
-            Atur Target
-          </Button3D>
+            <Target weight="bold" className="w-3.5 h-3.5" />
+            <span>Atur Target</span>
+          </button>
         </section>
       ) : (
         <section
           aria-label={`Target belajar ${languageName}`}
-          className="rounded-2xl border-2 border-slate-200/90 bg-white p-3.5 sm:p-4 space-y-2.5 shadow-[0_3px_0_0_#E2E8F0]"
+          className="rounded-2xl border border-slate-200/90 bg-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center flex-wrap gap-2 min-w-0">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-blue-50 border border-blue-200/80 text-blue-700 text-[11px] font-brand font-black">
-                {activePurposeIcon}
-                <span>{getGoalPurposeShortLabel(goal.goal_purpose)}</span>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0 text-xs text-slate-600">
+            <span className="inline-flex items-center gap-1.5 font-brand font-bold text-slate-900 shrink-0">
+              <span className="text-blue-600">{activePurposeIcon}</span>
+              <span>
+                Target{' '}
+                {formatLevelDisplayLabel({
+                  code: goal.target_level_code,
+                  name: goal.target_level_name,
+                  official_exam_name: goal.target_official_exam_name,
+                })}
               </span>
+            </span>
 
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-100 text-slate-800 text-[11px] font-brand font-black">
-                <Target weight="bold" className="w-3.5 h-3.5 text-blue-600" />
-                <span>
-                  Target{' '}
-                  {formatLevelDisplayLabel({
-                    code: goal.target_level_code,
-                    name: goal.target_level_name,
-                    official_exam_name: goal.target_official_exam_name,
-                  })}
-                </span>
-              </span>
+            <span className="text-slate-300" aria-hidden="true">
+              ·
+            </span>
 
-              {isTargetReached ? (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-brand font-black">
-                  <CheckCircle weight="fill" className="w-3.5 h-3.5 text-emerald-500" />
-                  <span>Target Materi Tercapai</span>
-                </span>
-              ) : goal.on_track === true ? (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-brand font-bold">
-                  <CheckCircle weight="fill" className="w-3.5 h-3.5 text-emerald-500" />
-                  <span>Sesuai Jadwal</span>
-                </span>
-              ) : goal.on_track === false ? (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-brand font-bold">
-                  <Clock weight="fill" className="w-3.5 h-3.5 text-amber-600" />
-                  <span>Saran {goal.recommended_lessons_per_day} pelajaran/hari</span>
-                </span>
-              ) : null}
-            </div>
+            <span className="font-medium tabular-nums">
+              {goal.completed_lessons_to_target}/{goal.total_lessons_to_target} pelajaran (
+              {goal.progress_percent}%)
+            </span>
 
-            <button
-              type="button"
-              onClick={handleOpenModal}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-[11px] font-brand font-bold text-slate-700 transition-colors cursor-pointer shrink-0"
-            >
-              <PencilSimple weight="bold" className="w-3.5 h-3.5" />
-              <span>Ubah Target</span>
-            </button>
+            {isTargetReached ? (
+              <>
+                <span className="text-slate-300" aria-hidden="true">
+                  ·
+                </span>
+                <span className="font-brand font-bold text-emerald-700">
+                  Target tercapai
+                </span>
+              </>
+            ) : (
+              <>
+                {goal.on_track === false && goal.recommended_lessons_per_day > 0 && (
+                  <>
+                    <span className="text-slate-300" aria-hidden="true">
+                      ·
+                    </span>
+                    <span className="font-medium text-amber-700 tabular-nums">
+                      Saran {goal.recommended_lessons_per_day}/hari
+                    </span>
+                  </>
+                )}
+                <span className="text-slate-300" aria-hidden="true">
+                  ·
+                </span>
+                <span className="tabular-nums">
+                  Est. {formatEstimatedDaysLabel(goal.estimated_days_to_ready)}
+                </span>
+              </>
+            )}
+
+            {formattedTargetDate && (
+              <>
+                <span className="hidden sm:inline text-slate-300" aria-hidden="true">
+                  ·
+                </span>
+                <span className="hidden sm:inline text-slate-500 tabular-nums">
+                  {formattedTargetDate}
+                </span>
+              </>
+            )}
           </div>
 
-          {/* Progress Bar */}
-          <div className="space-y-1">
-            <div className="h-2.5 w-full rounded-full bg-slate-100 overflow-hidden">
-              <div
-                className={`h-full rounded-full transition-all duration-500 ${
-                  isTargetReached ? 'bg-emerald-500' : 'bg-blue-600'
-                }`}
-                style={{ width: `${goal.progress_percent}%` }}
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-slate-600">
-              <span className="tabular-nums">
-                <strong className="font-brand font-black text-slate-900">
-                  {goal.completed_lessons_to_target} dari {goal.total_lessons_to_target} pelajaran
-                </strong>{' '}
-                menuju {goal.target_level_code} ({goal.progress_percent}%)
-              </span>
-
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 tabular-nums">
-                {isTargetReached ? (
-                  <span className="font-brand font-bold text-emerald-700">
-                    Seluruh pelajaran target tuntas — lanjutkan ujian kesiapan!
-                  </span>
-                ) : (
-                  <span>
-                    Estimasi siap:{' '}
-                    <strong className="font-brand font-black text-slate-900">
-                      {formatEstimatedDaysLabel(goal.estimated_days_to_ready)}
-                    </strong>
-                  </span>
-                )}
-
-                {formattedTargetDate && (
-                  <span className="inline-flex items-center gap-1 text-slate-500">
-                    <CalendarBlank weight="bold" className="w-3.5 h-3.5 text-slate-400" />
-                    <span>Batas: {formattedTargetDate}</span>
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
+          <button
+            type="button"
+            onClick={handleOpenModal}
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg hover:bg-slate-100 text-xs font-brand font-bold text-slate-600 hover:text-slate-900 transition-colors cursor-pointer shrink-0"
+          >
+            <PencilSimple weight="bold" className="w-3.5 h-3.5" />
+            <span>Ubah</span>
+          </button>
         </section>
       )}
 

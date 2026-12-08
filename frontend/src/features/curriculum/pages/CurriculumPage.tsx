@@ -27,7 +27,6 @@ import {
   type SpotlightTourStep,
 } from "@/shared/components/ui/SpotlightTourOverlay"
 import { CurriculumCommandPalette } from "@/features/curriculum/components/CurriculumCommandPalette"
-import { CurriculumEditorialHeader } from "@/features/curriculum/components/CurriculumEditorialHeader"
 import { CurriculumMapView } from "@/features/curriculum/components/map-view/CurriculumMapView"
 import { MistakeClinicCard } from "@/features/curriculum/components/MistakeClinicCard"
 import { StudyGoalBanner } from "@/features/curriculum/components/StudyGoalBanner"
@@ -182,7 +181,6 @@ export const CurriculumPage = () => {
     curriculum.enrollments.find((e) => e.language_id === curriculum.currentLanguageId) ??
     curriculum.enrollments.find((e) => e.is_active) ??
     null
-  const targetLevelCode = activeEnrollment?.target_level?.code?.toUpperCase() ?? null
   const isZeroBeginnerLevel = selectedLevelCode === 'N5' || selectedLevelCode === 'A1'
   const showZeroBeginnerCard =
     !status.isLoading &&
@@ -353,26 +351,6 @@ export const CurriculumPage = () => {
             </div>
           )}
 
-          {/* ── EDITORIAL OVERVIEW HEADER, 4-STAT KPI STRIP & FEATURED FOCUS ── */}
-          <CurriculumEditorialHeader
-            curriculum={accessibleCurriculumData}
-            languageName={activeLanguage?.name ?? activeEnrollment?.language?.name}
-            languageCode={activeLangCode || (activeEnrollment?.language?.code ?? '').trim().toLowerCase()}
-            selectedLevelCode={selectedLevelCode}
-            targetLevelCode={targetLevelCode}
-            completedLessonsCount={curriculum.metrics.completedLessonsCount}
-            totalLessonsCount={curriculum.metrics.totalLessonsCount}
-            overallProgress={curriculum.metrics.overallProgress}
-            isLoading={status.isLoading}
-            isFetching={status.isFetching}
-            isGuest={status.isGuest}
-            isLevelLocked={!isLevelAllowed}
-            isViewingInactiveTrack={curriculum.isViewingInactiveTrack}
-            onStartLesson={actions.handleStartLesson}
-            onActivateTrack={actions.handleActivateCurrentTrack}
-            onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
-          />
-
           {/* ── UNIFIED LEVEL CONTROL & READINESS EXAM CARD ── */}
           {(() => {
             const hasLevelSwitcher = curriculum.availableLevelCodes.length > 1
@@ -390,113 +368,77 @@ export const CurriculumPage = () => {
             return (
               <section
                 aria-label="Pilih level kurikulum"
-                className="bg-white border-2 border-slate-200/90 rounded-2xl shadow-[0_4px_0_0_#E2E8F0] overflow-hidden"
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-white border border-slate-200/90 rounded-2xl p-2"
               >
                 {hasLevelSwitcher && (
-                  <div className="p-2">
-                    <div
-                      role="group"
-                      aria-label="Level kurikulum"
-                      className={`grid gap-1.5 sm:gap-2 ${
-                        curriculum.availableLevelCodes.length === 6
-                          ? 'grid-cols-3 sm:grid-cols-6'
-                          : 'grid-cols-5'
-                      }`}
-                    >
-                      {curriculum.availableLevelCodes.map((code) => {
-                        const isActive = curriculum.selectedLevelCode === code
-                        const access = checkLevelAccess(code, {
-                          isAuthenticated: !status.isGuest,
-                          isPro: status.isPro,
-                        })
-                        const isProTier = access.requiredTier === 'pro'
-                        const subLabel = LEVEL_TRACK_SUBLABELS[code] ?? 'Level'
+                  <div
+                    role="group"
+                    aria-label="Level kurikulum"
+                    className="flex items-center flex-wrap gap-1 bg-slate-100/85 p-1 rounded-xl flex-1 min-w-0"
+                  >
+                    {curriculum.availableLevelCodes.map((code) => {
+                      const isActive = curriculum.selectedLevelCode === code
+                      const access = checkLevelAccess(code, {
+                        isAuthenticated: !status.isGuest,
+                        isPro: status.isPro,
+                      })
+                      const isProTier = access.requiredTier === 'pro'
+                      const subLabel = LEVEL_TRACK_SUBLABELS[code] ?? 'Level'
 
-                        return (
-                          <button
-                            key={code}
-                            type="button"
-                            disabled={status.isSwitchingLanguage}
-                            aria-pressed={isActive}
-                            onClick={() => actions.handleSelectLevel(code)}
-                            className={`flex flex-col items-center sm:items-start justify-center px-1.5 py-1.5 sm:px-3 sm:py-2 rounded-xl border-2 text-center sm:text-left transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 min-w-0 ${
-                              isActive
-                                ? 'bg-blue-600 text-white border-blue-700 shadow-[0_3px_0_0_#1D4ED8]'
-                                : !access.allowed
-                                  ? 'bg-slate-50/90 text-slate-600 border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 hover:text-slate-800'
-                                  : 'bg-white text-slate-800 border-slate-200 hover:border-blue-300 hover:bg-blue-50/50'
-                            }`}
-                          >
-                            <div className="w-full flex items-center justify-center sm:justify-between gap-1">
-                              <span className="font-brand font-black text-xs sm:text-sm leading-none tracking-tight">
-                                {code}
-                              </span>
-                              {isActive && status.isFetching && !status.isLoading ? (
-                                <span
-                                  aria-hidden="true"
-                                  className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full border-2 border-blue-200 border-t-white animate-spin shrink-0"
-                                />
-                              ) : isProTier ? (
-                                <Crown
-                                  weight="fill"
-                                  className={`w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 ${
-                                    isActive
-                                      ? 'text-amber-200'
-                                      : !access.allowed
-                                        ? 'text-amber-500'
-                                        : 'text-amber-500/80'
-                                  }`}
-                                  aria-label="Khusus Pro"
-                                />
-                              ) : !access.allowed ? (
-                                <LockSimple
-                                  weight="bold"
-                                  className={`w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 ${
-                                    isActive ? 'text-blue-100' : 'text-slate-400'
-                                  }`}
-                                  aria-label="Perlu masuk"
-                                />
-                              ) : null}
-                            </div>
+                      return (
+                        <button
+                          key={code}
+                          type="button"
+                          disabled={status.isSwitchingLanguage}
+                          aria-pressed={isActive}
+                          title={`${code} · ${subLabel}`}
+                          onClick={() => actions.handleSelectLevel(code)}
+                          className={`flex-1 min-w-[54px] inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-brand font-black transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                            isActive
+                              ? 'bg-blue-600 text-white shadow-xs'
+                              : !access.allowed
+                                ? 'text-slate-500 hover:text-slate-800 hover:bg-white/70'
+                                : 'text-slate-700 hover:text-slate-900 hover:bg-white'
+                          }`}
+                        >
+                          <span className="leading-none tracking-tight">{code}</span>
+                          {isActive && status.isFetching && !status.isLoading ? (
                             <span
-                              className={`hidden sm:block mt-0.5 text-[11px] font-semibold leading-tight truncate w-full ${
-                                isActive ? 'text-blue-100' : 'text-slate-500'
+                              aria-hidden="true"
+                              className="w-3 h-3 rounded-full border-2 border-blue-200 border-t-white animate-spin shrink-0"
+                            />
+                          ) : isProTier ? (
+                            <Crown
+                              weight="fill"
+                              className={`w-3 h-3 shrink-0 ${
+                                isActive ? 'text-amber-200' : 'text-amber-500'
                               }`}
-                            >
-                              {subLabel}
-                            </span>
-                          </button>
-                        )
-                      })}
-                    </div>
+                              aria-label="Khusus Pro"
+                            />
+                          ) : !access.allowed ? (
+                            <LockSimple
+                              weight="bold"
+                              className={`w-3 h-3 shrink-0 ${
+                                isActive ? 'text-blue-100' : 'text-slate-400'
+                              }`}
+                              aria-label="Perlu masuk"
+                            />
+                          ) : null}
+                        </button>
+                      )
+                    })}
                   </div>
                 )}
 
                 {hasReadinessShortcut && activeLanguage?.code && curriculum.selectedLevelCode && (
-                  <div
-                    className={`bg-gradient-to-r from-amber-50/80 via-amber-50/35 to-white px-3 py-2 sm:px-3.5 sm:py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${
-                      hasLevelSwitcher ? 'border-t border-slate-200/80' : ''
-                    }`}
+                  <Link
+                    to={`/exam/${encodeURIComponent(activeLanguage.code.trim().toLowerCase())}/${encodeURIComponent(curriculum.selectedLevelCode.trim().toLowerCase())}`}
+                    title={`Ikuti Ujian Kesiapan ${curriculum.selectedLevelCode} untuk lompat level`}
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200/90 text-xs font-brand font-black text-amber-800 transition-colors shrink-0"
                   >
-                    <div className="flex items-center gap-2 min-w-0">
-                      <div className="w-7 h-7 rounded-lg bg-amber-100 border border-amber-300/80 text-amber-700 flex items-center justify-center shrink-0">
-                        <Certificate weight="fill" className="w-4 h-4" />
-                      </div>
-                      <p className="text-xs font-medium text-slate-600 min-w-0 leading-snug">
-                        <span className="font-brand font-black text-slate-900">
-                          Siap uji level {curriculum.selectedLevelCode}?
-                        </span>{' '}
-                        <span>Ikuti ujian kesiapan untuk langsung lompat level.</span>
-                      </p>
-                    </div>
-                    <Link
-                      to={`/exam/${encodeURIComponent(activeLanguage.code.trim().toLowerCase())}/${encodeURIComponent(curriculum.selectedLevelCode.trim().toLowerCase())}`}
-                      className={`${BUTTON_3D_TOKENS.base} ${BUTTON_3D_TOKENS.variants.amber} px-3.5 py-1.5 min-h-[34px] rounded-xl text-[11px] sm:text-xs gap-1.5 shadow-[0_3px_0_0_#B45309] hover:shadow-[0_4px_0_0_#B45309] shrink-0`}
-                    >
-                      <Certificate weight="bold" className="w-3.5 h-3.5 shrink-0" />
-                      <span>Ujian Kesiapan {curriculum.selectedLevelCode}</span>
-                    </Link>
-                  </div>
+                    <Certificate weight="bold" className="w-4 h-4 text-amber-600 shrink-0" />
+                    <span>Ujian Kesiapan {curriculum.selectedLevelCode}</span>
+                  </Link>
                 )}
               </section>
             )

@@ -4,7 +4,6 @@ import { ArrowRight, Crown, FirstAidKit } from '@phosphor-icons/react'
 import { useAuthStore } from '@/features/auth/store/authStore'
 import { exerciseService } from '@/features/exercise/services/exerciseService'
 import { getMistakeBankQueryKey } from '@/shared/constants/queryKeys'
-import { BUTTON_3D_TOKENS } from '@/shared/tokens/elevationTokens'
 
 interface MistakeClinicCardProps {
   languageId: string
@@ -47,45 +46,41 @@ export const MistakeClinicCard = ({
   return (
     <section
       aria-label={`Klinik Kesalahan ${languageName}`}
-      className="rounded-2xl border-2 border-rose-200/85 bg-gradient-to-r from-rose-50/75 via-white to-amber-50/40 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-[0_3px_0_0_#FFE4E6]"
+      className="rounded-2xl border border-rose-200/90 bg-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-3"
     >
-      <div className="flex items-start sm:items-center gap-3 min-w-0">
-        <div className="w-9 h-9 rounded-xl bg-rose-100 border border-rose-200 text-rose-600 flex items-center justify-center shrink-0">
-          <FirstAidKit weight="fill" className="w-5 h-5" />
+      <div className="flex items-center gap-3 min-w-0">
+        <div className="w-8 h-8 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center shrink-0">
+          <FirstAidKit weight="fill" className="w-4 h-4" />
         </div>
-        <div className="min-w-0 space-y-1">
-          <div className="flex items-center flex-wrap gap-2">
-            <p className="font-brand font-black text-xs sm:text-sm text-slate-900">
-              Klinik Kesalahan · {data.total_active} Soal Perlu Dilatih
-            </p>
-            {data.is_pro ? (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-brand font-black">
-                <Crown weight="fill" className="w-3 h-3" />
-                <span>Tanpa Batas</span>
-              </span>
-            ) : (
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-[10px] font-brand font-bold tabular-nums">
-                Gratis: sisa {data.remaining_today ?? 0}/{data.daily_limit ?? 3} hari ini
-              </span>
-            )}
-          </div>
-
-          <div className="flex items-center flex-wrap gap-1.5">
-            {data.pillar_breakdown.slice(0, 4).map((item) => (
-              <span
-                key={item.pillar}
-                className="text-[11px] font-semibold text-slate-600 bg-white/90 border border-slate-200/80 px-2 py-0.5 rounded-lg tabular-nums"
-              >
-                {PILLAR_LABELS_ID[item.pillar] ?? item.pillar}: {item.count}
-              </span>
-            ))}
-          </div>
+        <div className="min-w-0 flex flex-wrap items-center gap-x-2 gap-y-1">
+          <p className="font-brand font-bold text-xs sm:text-sm text-slate-900">
+            Klinik Kesalahan · {data.total_active} soal
+          </p>
+          {data.is_pro ? (
+            <span className="inline-flex items-center gap-1 text-[11px] font-brand font-bold text-amber-700">
+              <Crown weight="fill" className="w-3 h-3" />
+              <span>Tanpa Batas</span>
+            </span>
+          ) : (
+            <span className="text-[11px] font-medium text-slate-500 tabular-nums">
+              · Sisa {data.remaining_today ?? 0}/{data.daily_limit ?? 3} hari ini
+            </span>
+          )}
+          <span className="hidden md:inline text-slate-300" aria-hidden="true">
+            ·
+          </span>
+          <span className="hidden md:inline text-[11px] font-medium text-slate-500 tabular-nums">
+            {data.pillar_breakdown
+              .slice(0, 4)
+              .map((item) => `${PILLAR_LABELS_ID[item.pillar] ?? item.pillar} ${item.count}`)
+              .join(' · ')}
+          </span>
         </div>
       </div>
 
       <Link
         to="/mistakes"
-        className={`${BUTTON_3D_TOKENS.base} ${BUTTON_3D_TOKENS.variants.rose} ${BUTTON_3D_TOKENS.sizes.xs} text-xs px-3.5 py-2 shrink-0`}
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-brand font-bold text-rose-700 transition-colors shrink-0"
       >
         <span>Latih Kelemahan</span>
         <ArrowRight weight="bold" className="w-3.5 h-3.5" />

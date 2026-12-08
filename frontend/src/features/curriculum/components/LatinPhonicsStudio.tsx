@@ -205,8 +205,8 @@ export const LatinPhonicsStudio = ({ config }: { config: LatinPhonicsStudioConfi
           />
 
           {/* Hero Banner */}
-          <section className="rounded-3xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="space-y-1.5 min-w-0">
+          <section className="rounded-2xl bg-white border border-slate-200/90 px-5 py-4 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1 min-w-0">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-brand font-black text-amber-800">
                 <Translate weight="bold" className="w-3.5 h-3.5" />
                 {config.badgeText}
@@ -233,7 +233,7 @@ export const LatinPhonicsStudio = ({ config }: { config: LatinPhonicsStudioConfi
               </Button3D>
               <Link
                 to="/curriculum"
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-brand font-bold text-slate-700 transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-brand font-bold text-slate-700 transition-colors"
               >
                 <ArrowLeft weight="bold" className="w-3.5 h-3.5" />
                 Kembali ke Kurikulum
@@ -382,7 +382,7 @@ export const LatinPhonicsStudio = ({ config }: { config: LatinPhonicsStudioConfi
           )}
 
           {/* Category Tabs */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             {config.tabs.map((tab) => {
               const isActive = tab.key === activeTab
               return (
@@ -390,10 +390,10 @@ export const LatinPhonicsStudio = ({ config }: { config: LatinPhonicsStudioConfi
                   key={tab.key}
                   type="button"
                   onClick={() => handleSelectTab(tab.key)}
-                  className={`rounded-2xl border-2 p-4 text-left transition-all cursor-pointer ${
+                  className={`rounded-2xl border px-4 py-3 text-left transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-white border-blue-500 shadow-[0_4px_0_0_#3B82F6] -translate-y-0.5'
-                      : 'bg-white border-slate-200/90 hover:border-blue-300 shadow-[0_2px_0_0_#E2E8F0]'
+                      ? 'bg-white border-blue-500 ring-2 ring-blue-100 shadow-xs'
+                      : 'bg-white/90 border-slate-200/90 hover:border-blue-300 hover:bg-white'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -401,14 +401,14 @@ export const LatinPhonicsStudio = ({ config }: { config: LatinPhonicsStudioConfi
                       {tab.label}
                     </span>
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[10px] font-brand font-black ${
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-brand font-black shrink-0 ${
                         isActive ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'
                       }`}
                     >
                       {tab.countLabel}
                     </span>
                   </div>
-                  <p className="text-[11px] font-medium text-slate-500 mt-1.5 leading-snug">
+                  <p className="text-[11px] font-medium text-slate-500 mt-1 leading-snug line-clamp-2">
                     {tab.subtitle}
                   </p>
                 </button>
@@ -418,7 +418,7 @@ export const LatinPhonicsStudio = ({ config }: { config: LatinPhonicsStudioConfi
 
           {/* Interactive Board + Detail Inspector */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-            <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               {visibleItems.map((item) => {
                 const isSelected = item.id === selectedItem.id
                 const isPlaying = playingKey === `tile-${item.id}`
@@ -458,54 +458,73 @@ export const LatinPhonicsStudio = ({ config }: { config: LatinPhonicsStudioConfi
               })}
             </div>
 
-            <aside className="lg:col-span-5 rounded-3xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-sm space-y-4 lg:sticky lg:top-6">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <span className="text-[11px] font-brand font-black uppercase tracking-wider text-blue-600">
-                    {selectedItem.label}
-                  </span>
-                  <h2 className="text-3xl sm:text-4xl font-brand font-black text-slate-900 mt-0.5">
-                    {selectedItem.symbol}
-                  </h2>
-                  <p className="text-xs font-mono font-bold text-slate-500 mt-1">
-                    IPA: {selectedItem.ipa}
-                    {selectedItem.typingFallback && (
-                      <span className="ml-2 font-sans text-slate-400">
-                        • Ketik cepat:{' '}
-                        <strong className="text-slate-700">{selectedItem.typingFallback}</strong>
+            <aside className="lg:col-span-5 rounded-3xl bg-white border border-slate-200/90 p-5 shadow-sm space-y-4 lg:sticky lg:top-6">
+              {/* Header Showcase (aligned like KanaPage: symbol box + metadata row above audio controls) */}
+              <div className="space-y-3.5">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-blue-50 to-slate-50 border border-blue-200/90 flex items-center justify-center px-1.5 shrink-0">
+                    <span
+                      className={`font-brand font-black text-slate-900 leading-none text-center whitespace-nowrap ${
+                        selectedItem.symbol.length > 5
+                          ? 'text-lg sm:text-xl'
+                          : selectedItem.symbol.length > 3
+                            ? 'text-xl sm:text-2xl'
+                            : 'text-2xl sm:text-3xl'
+                      }`}
+                    >
+                      {selectedItem.symbol}
+                    </span>
+                  </div>
+
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <span className="block text-[11px] font-brand font-black uppercase tracking-wider text-blue-600">
+                      {selectedItem.label}
+                    </span>
+                    <h2 className="font-brand font-black text-lg sm:text-xl text-slate-900 leading-tight truncate">
+                      {selectedItem.letterName || selectedItem.symbol}
+                    </h2>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
+                      <span className="font-mono font-bold text-slate-600">
+                        IPA: {selectedItem.ipa}
                       </span>
-                    )}
-                  </p>
+                      {selectedItem.typingFallback && (
+                        <span className="font-sans text-slate-500">
+                          • Ketik cepat:{' '}
+                          <strong className="text-slate-800">{selectedItem.typingFallback}</strong>
+                        </span>
+                      )}
+                    </div>
+                  </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
+                <div className="flex flex-wrap items-center gap-2">
                   {selectedItem.speakLetter && (
                     <button
                       type="button"
                       onClick={() =>
                         playAudio(`letter-${selectedItem.id}`, selectedItem.speakLetter!, 0.75)
                       }
-                      className={`min-h-[38px] px-3 rounded-xl border-2 text-xs font-brand font-black inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                      className={`flex-1 min-w-[110px] min-h-[38px] px-3 rounded-xl border text-xs font-brand font-black inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
                         playingKey === `letter-${selectedItem.id}`
                           ? 'bg-emerald-600 border-emerald-700 text-white'
                           : 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100'
                       }`}
                     >
-                      <SpeakerHigh weight="fill" className="w-4 h-4" />
-                      Nama Huruf
+                      <SpeakerHigh weight="fill" className="w-4 h-4 shrink-0" />
+                      <span>Nama Huruf</span>
                     </button>
                   )}
                   <button
                     type="button"
                     onClick={() => playAudio(`detail-${selectedItem.id}`, selectedItem.speakSample)}
-                    className={`min-h-[38px] px-3 rounded-xl border-2 text-xs font-brand font-black inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                    className={`flex-1 min-w-[96px] min-h-[38px] px-3 rounded-xl border text-xs font-brand font-black inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
                       playingKey === `detail-${selectedItem.id}`
                         ? 'bg-blue-600 border-blue-700 text-white'
                         : 'bg-blue-50 border-blue-200 text-blue-700 hover:bg-blue-100'
                     }`}
                   >
-                    <SpeakerHigh weight="fill" className="w-4 h-4" />
-                    Contoh
+                    <SpeakerHigh weight="fill" className="w-4 h-4 shrink-0" />
+                    <span>Contoh</span>
                   </button>
                   <button
                     type="button"
@@ -516,7 +535,11 @@ export const LatinPhonicsStudio = ({ config }: { config: LatinPhonicsStudioConfi
                         SLOW_SPEECH_RATE
                       )
                     }
-                    className="min-h-[38px] px-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-blue-300 text-xs font-brand font-black text-slate-700 cursor-pointer transition-colors"
+                    className={`min-h-[38px] px-3 rounded-xl border text-xs font-brand font-black cursor-pointer transition-colors shrink-0 ${
+                      playingKey === `detail-slow-${selectedItem.id}`
+                        ? 'bg-blue-600 border-blue-700 text-white'
+                        : 'border-slate-200 bg-white hover:border-blue-300 text-slate-700'
+                    }`}
                   >
                     0.6×
                   </button>
