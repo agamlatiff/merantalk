@@ -136,6 +136,10 @@ export const LatinPhonicsStudio = ({ config }: { config: LatinPhonicsStudioConfi
 
   const handleSelectItem = (item: LatinPhonicsItem) => {
     setSelectedId(item.id)
+    if (item.speakLetter) {
+      playAudio(`letter-${item.id}`, item.speakLetter, 0.78)
+      return
+    }
     playAudio(`tile-${item.id}`, item.speakSample)
   }
 
@@ -421,7 +425,8 @@ export const LatinPhonicsStudio = ({ config }: { config: LatinPhonicsStudioConfi
             <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               {visibleItems.map((item) => {
                 const isSelected = item.id === selectedItem.id
-                const isPlaying = playingKey === `tile-${item.id}`
+                const isPlaying =
+                  playingKey === `tile-${item.id}` || playingKey === `letter-${item.id}`
                 return (
                   <button
                     key={item.id}
@@ -535,13 +540,14 @@ export const LatinPhonicsStudio = ({ config }: { config: LatinPhonicsStudioConfi
                         SLOW_SPEECH_RATE
                       )
                     }
+                    title="Putar contoh kata lebih lambat (0.6×)"
                     className={`min-h-[38px] px-3 rounded-xl border text-xs font-brand font-black cursor-pointer transition-colors shrink-0 ${
                       playingKey === `detail-slow-${selectedItem.id}`
                         ? 'bg-blue-600 border-blue-700 text-white'
                         : 'border-slate-200 bg-white hover:border-blue-300 text-slate-700'
                     }`}
                   >
-                    0.6×
+                    Contoh 0.6×
                   </button>
                 </div>
               </div>

@@ -77,7 +77,7 @@ export const GERMAN_LETTER_SPELLING_MAP: Record<
 > = {
   A: { name: 'a', ipa: '/aː/', speak: 'A' },
   B: { name: 'be', ipa: '/beː/', speak: 'Be' },
-  C: { name: 'tse', ipa: '/tseː/', speak: 'Ce' },
+  C: { name: 'tse', ipa: '/tseː/', speak: 'C' },
   D: { name: 'de', ipa: '/deː/', speak: 'De' },
   E: { name: 'e', ipa: '/eː/', speak: 'E' },
   F: { name: 'ef', ipa: '/ɛf/', speak: 'Ef' },
@@ -147,7 +147,7 @@ export const GERMAN_PHONICS_ITEMS: ReadonlyArray<GermanPhonicsItem> = [
     symbol: 'C c',
     label: 'Huruf C',
     letterName: 'Ce (tse)',
-    speakLetter: 'Ce',
+    speakLetter: 'C',
     ipa: '/k/ • /ts/',
     friendlySound: 'Biasanya muncul di kata serapan (Café = "k") atau gabungan ch / ck / sch',
     mouthTip: 'Jarang berdiri sendiri di kata asli Jerman; sering bergabung menjadi ch, ck, atau sch.',
