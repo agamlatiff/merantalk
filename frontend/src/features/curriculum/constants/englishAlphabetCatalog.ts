@@ -30,7 +30,7 @@ export const ENGLISH_PHONICS_TABS: ReadonlyArray<LatinPhonicsTab> = [
 export const ENGLISH_SPELLING_PRESETS: ReadonlyArray<LatinSpellingPreset> = [
   { word: 'AMERICA', hint: 'Negara Amerika Serikat' },
   { word: 'COFFEE', hint: 'Huruf ganda F & E' },
-  { word: 'NEWYORK', hint: 'Mengandung W & Y' },
+  { word: 'TEACHER', hint: 'Gabungan ea, ch, & -er' },
   { word: 'SCHOOL', hint: 'Gabungan sch dibaca /sk/' },
   { word: 'SCHEDULE', hint: 'Jadwal kuliah atau kerja' },
   { word: 'INDONESIA', hint: 'Nama negara Indonesia' },
@@ -492,7 +492,7 @@ export const ENGLISH_PHONICS_ITEMS: ReadonlyArray<LatinPhonicsItem> = [
     ipa: '/ɪ/ vs /iː/',
     friendlySound: '"ship" (pendek rileks) vs "sheep" (panjang sambil tersenyum lebar)',
     mouthTip: 'Jangan samakan "live" dan "leave" — /iː/ menahan bunyi "i" lebih lama dan bibir agak ditarik.',
-    speakSample: 'ship sheep',
+    speakSample: 'ship, sheep',
     examples: [
       { word: 'ship', ipa: '/ʃɪp/', friendlyReading: 'syip (singkat)', meaning: 'kapal laut' },
       { word: 'sheep', ipa: '/ʃiːp/', friendlyReading: 'syiip (panjang)', meaning: 'domba' },
@@ -506,7 +506,7 @@ export const ENGLISH_PHONICS_ITEMS: ReadonlyArray<LatinPhonicsItem> = [
     ipa: '/æ/ vs /ɛ/',
     friendlySound: '"bad" (mulut buka lebar) vs "bed" (biasa seperti e Indonesia)',
     mouthTip: 'Saat bilang "cat", "man", atau "bad", buka mulut vertikal lebih lebar seperti hendak bilang "a" sambil mengucap "e".',
-    speakSample: 'bad bed',
+    speakSample: 'bad, bed',
     examples: [
       { word: 'bad', ipa: '/bæd/', friendlyReading: 'baed (lebar)', meaning: 'buruk' },
       { word: 'bed', ipa: '/bɛd/', friendlyReading: 'bed (normal)', meaning: 'tempat tidur' },
@@ -520,7 +520,7 @@ export const ENGLISH_PHONICS_ITEMS: ReadonlyArray<LatinPhonicsItem> = [
     ipa: '/ʌ/ vs /ɑː/',
     friendlySound: '"cup" (/ʌ/ singkat santai) vs "hot" (/ɑː/ rahang terbuka lebar gaya AS)',
     mouthTip: 'Di aksen American, kata seperti "hot", "job", dan "stop" diucapkan terbuka ke "a/o" santai.',
-    speakSample: 'cup hot',
+    speakSample: 'cup, hot',
     examples: [
       { word: 'cup', ipa: '/kʌp/', friendlyReading: 'kap (singkat)', meaning: 'cangkir' },
       { word: 'hot', ipa: '/hɑːt/', friendlyReading: 'hat (terbuka)', meaning: 'panas' },
@@ -529,12 +529,12 @@ export const ENGLISH_PHONICS_ITEMS: ReadonlyArray<LatinPhonicsItem> = [
   {
     id: 'en-v-u-short-long',
     category: 'special',
-    symbol: 'oo pendek vs oo panjang',
+    symbol: 'oo / uː',
     label: 'Vokal u Pendek vs Panjang',
     ipa: '/ʊ/ vs /uː/',
     friendlySound: '"book/good" (pendek rileks) vs "food/moon" (panjang bibir maju)',
     mouthTip: 'Walaupun sama-sama ditulis "oo", bunyi pada "book" jauh lebih pendek daripada "food".',
-    speakSample: 'book food',
+    speakSample: 'book, food',
     examples: [
       { word: 'book', ipa: '/bʊk/', friendlyReading: 'buk (pendek)', meaning: 'buku' },
       { word: 'food', ipa: '/fuːd/', friendlyReading: 'fuud (panjang)', meaning: 'makanan' },
@@ -543,12 +543,12 @@ export const ENGLISH_PHONICS_ITEMS: ReadonlyArray<LatinPhonicsItem> = [
   {
     id: 'en-v-r-vowel',
     category: 'special',
-    symbol: 'er / ir / ur',
+    symbol: 'er/ir/ur',
     label: 'R-Vowel Khas Amerika',
     ipa: '/ɜːr/',
     friendlySound: 'Ketiganya berbunyi sama: "er" menyatu dengan lidah agak ditekuk ("work", "bird")',
     mouthTip: 'Jangan baca "work" seperti "wok"! Tekuk ujung lidah ke atas sedikit tanpa menyentuh langit-langit.',
-    speakSample: 'work bird',
+    speakSample: 'work, bird',
     examples: [
       { word: 'work', ipa: '/wɜːrk/', friendlyReading: 'werk', meaning: 'kerja' },
       { word: 'bird', ipa: '/bɜːrd/', friendlyReading: 'berd', meaning: 'burung' },
@@ -557,12 +557,12 @@ export const ENGLISH_PHONICS_ITEMS: ReadonlyArray<LatinPhonicsItem> = [
   {
     id: 'en-v-schwa',
     category: 'special',
-    symbol: 'ə (Schwa)',
-    label: 'Vokal Netral Lemah',
+    symbol: 'ə',
+    label: 'Schwa (Vokal Netral Lemah)',
     ipa: '/ə/',
     friendlySound: 'Vokal tak bertekanan paling sering muncul: dibaca "e" super ringan ("a-bout", "to-day")',
     mouthTip: 'Jangan tekan suku kata "a-" di "about" atau "-er" di "teacher" — biarkan lidah rileks total.',
-    speakSample: 'about banana',
+    speakSample: 'about, banana',
     examples: [
       { word: 'about', ipa: '/əˈbaʊt/', friendlyReading: 'e-baut', meaning: 'tentang' },
       { word: 'banana', ipa: '/bəˈnænə/', friendlyReading: 'be-nae-ne', meaning: 'pisang' },
@@ -573,12 +573,12 @@ export const ENGLISH_PHONICS_ITEMS: ReadonlyArray<LatinPhonicsItem> = [
   {
     id: 'en-c-th-voiceless',
     category: 'combinations',
-    symbol: 'th (halus)',
-    label: 'th Tanpa Getar (Voiceless)',
+    symbol: 'th /θ/',
+    label: 'th Halus (Tanpa Getar)',
     ipa: '/θ/',
     friendlySound: 'Ujung lidah sedikit di antara gigi atas-bawah lalu tiup lembut (BUKAN "t")',
     mouthTip: 'Dipakai di kata "thank", "think", "three". Jika dibaca "t" biasa, "three" terdengar seperti "tree"!',
-    speakSample: 'thank three',
+    speakSample: 'thank, three',
     examples: [
       { word: 'thank', ipa: '/θæŋk/', friendlyReading: 'th-aenk', meaning: 'berterima kasih' },
       { word: 'three', ipa: '/θriː/', friendlyReading: 'th-rii', meaning: 'tiga' },
@@ -587,12 +587,12 @@ export const ENGLISH_PHONICS_ITEMS: ReadonlyArray<LatinPhonicsItem> = [
   {
     id: 'en-c-th-voiced',
     category: 'combinations',
-    symbol: 'th (getar)',
-    label: 'th Bergetar (Voiced)',
+    symbol: 'th /ð/',
+    label: 'th Getar (Bergetar)',
     ipa: '/ð/',
     friendlySound: 'Posisi lidah sama di antara gigi, tapi pita suara bergetar (BUKAN "d")',
     mouthTip: 'Dipakai di kata super sering: "this", "that", "the", "mother", "brother".',
-    speakSample: 'this mother',
+    speakSample: 'this, mother',
     examples: [
       { word: 'this', ipa: '/ðɪs/', friendlyReading: 'dhis', meaning: 'ini' },
       { word: 'mother', ipa: '/ˈmʌðər/', friendlyReading: 'ma-dher', meaning: 'ibu' },
@@ -606,7 +606,7 @@ export const ENGLISH_PHONICS_ITEMS: ReadonlyArray<LatinPhonicsItem> = [
     ipa: '/ʃ/',
     friendlySound: 'Seperti menyuruh diam ("sy..." tebal dengan bibir sedikit maju)',
     mouthTip: 'Bedakan "she" (/ʃiː/) dari "see" (/siː/) agar tidak tertukar arti saat memperkenalkan teman.',
-    speakSample: 'she shoe',
+    speakSample: 'she, shoe',
     examples: [
       { word: 'she', ipa: '/ʃiː/', friendlyReading: 'syi', meaning: 'dia (perempuan)' },
       { word: 'shop', ipa: '/ʃɑːp/', friendlyReading: 'syap', meaning: 'toko' },
@@ -620,7 +620,7 @@ export const ENGLISH_PHONICS_ITEMS: ReadonlyArray<LatinPhonicsItem> = [
     ipa: '/tʃ/',
     friendlySound: 'Seperti huruf "c" Indonesia + sedikit desis tajam (chair, lunch)',
     mouthTip: 'Pada beberapa kata asal Yunani seperti "school" dan "schedule" (US), "ch" dibaca /k/!',
-    speakSample: 'chair lunch',
+    speakSample: 'chair, lunch',
     examples: [
       { word: 'chair', ipa: '/tʃɛr/', friendlyReading: 'cher', meaning: 'kursi' },
       { word: 'lunch', ipa: '/lʌntʃ/', friendlyReading: 'lanch', meaning: 'makan siang' },
@@ -634,7 +634,7 @@ export const ENGLISH_PHONICS_ITEMS: ReadonlyArray<LatinPhonicsItem> = [
     ipa: '/ŋ/',
     friendlySound: 'Sengau halus "ng" di belakang (tanpa letupan huruf "g" keras di akhir)',
     mouthTip: 'Pada akhiran "-ing" ("working", "sing"), tahan bunyi sengau hidung tanpa menambah "g" terpisah.',
-    speakSample: 'sing morning',
+    speakSample: 'sing, morning',
     examples: [
       { word: 'sing', ipa: '/sɪŋ/', friendlyReading: 'sing', meaning: 'bernyanyi' },
       { word: 'working', ipa: '/ˈwɜːrkɪŋ/', friendlyReading: 'wer-king', meaning: 'sedang bekerja' },
@@ -648,7 +648,7 @@ export const ENGLISH_PHONICS_ITEMS: ReadonlyArray<LatinPhonicsItem> = [
     ipa: '/f/',
     friendlySound: 'Selalu dibaca persis seperti "f" (BUKAN "p" atau "ph")',
     mouthTip: 'Setiap melihat "ph" di kata seperti "phone", "photo", atau "pharmacy", langsung baca /f/.',
-    speakSample: 'phone photo',
+    speakSample: 'phone, photo',
     examples: [
       { word: 'phone', ipa: '/foʊn/', friendlyReading: 'foun', meaning: 'telepon / ponsel' },
       { word: 'photo', ipa: '/ˈfoʊtoʊ/', friendlyReading: 'fou-tou', meaning: 'foto' },
@@ -657,12 +657,12 @@ export const ENGLISH_PHONICS_ITEMS: ReadonlyArray<LatinPhonicsItem> = [
   {
     id: 'en-c-kn',
     category: 'combinations',
-    symbol: 'kn- (K bisu)',
-    label: 'Awalan kn- (K Tidak Dibaca)',
+    symbol: 'kn-',
+    label: 'Awalan kn- (K Bisu)',
     ipa: '/n/',
     friendlySound: 'Huruf K di awal sebelum N selalu diam total → langsung baca "n"',
     mouthTip: 'Jangan pernah baca "ke-now"! "know" diucapkan persis seperti "no" (/noʊ/).',
-    speakSample: 'know knee',
+    speakSample: 'know, knee',
     examples: [
       { word: 'know', ipa: '/noʊ/', friendlyReading: 'nou', meaning: 'tahu / mengenal' },
       { word: 'knife', ipa: '/naɪf/', friendlyReading: 'naif', meaning: 'pisau' },
@@ -671,12 +671,12 @@ export const ENGLISH_PHONICS_ITEMS: ReadonlyArray<LatinPhonicsItem> = [
   {
     id: 'en-c-wr',
     category: 'combinations',
-    symbol: 'wr- (W bisu)',
-    label: 'Awalan wr- (W Tidak Dibaca)',
+    symbol: 'wr-',
+    label: 'Awalan wr- (W Bisu)',
     ipa: '/ɹ/',
     friendlySound: 'Huruf W di depan R selalu diam → langsung baca "r"',
     mouthTip: '"write" dibaca /raɪt/ (sama persis bunyinya dengan "right"!).',
-    speakSample: 'write wrong',
+    speakSample: 'write, wrong',
     examples: [
       { word: 'write', ipa: '/raɪt/', friendlyReading: 'rait', meaning: 'menulis' },
       { word: 'wrong', ipa: '/rɔːŋ/', friendlyReading: 'rong', meaning: 'salah' },
@@ -685,12 +685,12 @@ export const ENGLISH_PHONICS_ITEMS: ReadonlyArray<LatinPhonicsItem> = [
   {
     id: 'en-c-mb',
     category: 'combinations',
-    symbol: '-mb (B bisu)',
-    label: 'Akhiran -mb / -bt (B Diam)',
+    symbol: '-mb',
+    label: 'Akhiran -mb / -bt (B Bisu)',
     ipa: '/m/',
     friendlySound: 'Huruf B di ujung "-mb" tidak dibunyikan (climb → klaim)',
     mouthTip: 'Berhenti di suara hidung "m" tanpa memantulkan huruf "b" di akhir kata.',
-    speakSample: 'climb thumb',
+    speakSample: 'climb, thumb',
     examples: [
       { word: 'climb', ipa: '/klaɪm/', friendlyReading: 'klaim', meaning: 'mendaki' },
       { word: 'comb', ipa: '/koʊm/', friendlyReading: 'koum', meaning: 'sisir' },
@@ -704,7 +704,7 @@ export const ENGLISH_PHONICS_ITEMS: ReadonlyArray<LatinPhonicsItem> = [
     ipa: '/ʃən/',
     friendlySound: 'Selalu dibaca "syen" singkat (bukan "tion")',
     mouthTip: 'Tekankan suku kata TEPAT sebelum "-tion": "STA-tion", "in-for-MA-tion".',
-    speakSample: 'station information',
+    speakSample: 'station, information',
     examples: [
       { word: 'station', ipa: '/ˈsteɪʃən/', friendlyReading: 'stei-syen', meaning: 'stasiun' },
       { word: 'information', ipa: '/ˌɪnfərˈmeɪʃən/', friendlyReading: 'in-fer-mei-syen', meaning: 'informasi' },
@@ -713,12 +713,12 @@ export const ENGLISH_PHONICS_ITEMS: ReadonlyArray<LatinPhonicsItem> = [
   {
     id: 'en-c-ed',
     category: 'combinations',
-    symbol: '-ed (3 bunyi)',
-    label: 'Akhiran Lampau -ed',
+    symbol: '-ed',
+    label: 'Akhiran Lampau -ed (3 Bunyi)',
     ipa: '/t / d / ɪd/',
     friendlySound: 'worked (/t/), played (/d/), wanted (/ɪd/) — BUKAN selalu dibaca "-ed"!',
     mouthTip: 'Akhiran -ed hanya menambah satu suku kata (/ɪd/) jika kata dasarnya berakhir huruf T atau D.',
-    speakSample: 'worked played wanted',
+    speakSample: 'worked, played, wanted',
     examples: [
       { word: 'worked', ipa: '/wɜːrkt/', friendlyReading: 'werkt', meaning: 'bekerja (lampau)' },
       { word: 'wanted', ipa: '/ˈwɑːntɪd/', friendlyReading: 'wan-tid', meaning: 'ingin (lampau)' },
@@ -728,11 +728,11 @@ export const ENGLISH_PHONICS_ITEMS: ReadonlyArray<LatinPhonicsItem> = [
     id: 'en-c-igh',
     category: 'combinations',
     symbol: '-igh',
-    label: 'Pola -igh (gh diam)',
+    label: 'Pola -igh (gh Diam)',
     ipa: '/aɪ/',
     friendlySound: 'Huruf "gh" diam; seluruh pola "-igh" selalu dibaca "ai"',
     mouthTip: 'Hafalkan keluarga katanya: high, night, right, light, flight.',
-    speakSample: 'night flight',
+    speakSample: 'night, flight',
     examples: [
       { word: 'night', ipa: '/naɪt/', friendlyReading: 'nait', meaning: 'malam' },
       { word: 'flight', ipa: '/flaɪt/', friendlyReading: 'flait', meaning: 'penerbangan' },

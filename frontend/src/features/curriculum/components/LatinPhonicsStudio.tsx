@@ -93,6 +93,21 @@ export interface LatinPhonicsStudioConfig {
 
 const SLOW_SPEECH_RATE = 0.58
 
+const getTileSymbolSizeClass = (symbol: string): string => {
+  const len = symbol.trim().length
+  if (len > 10) return 'text-base sm:text-lg leading-snug'
+  if (len > 5) return 'text-lg sm:text-xl leading-tight'
+  return 'text-2xl sm:text-3xl leading-none'
+}
+
+const getShowcaseSymbolSizeClass = (symbol: string): string => {
+  const len = symbol.trim().length
+  if (len > 9) return 'text-sm sm:text-base leading-tight'
+  if (len > 6) return 'text-base sm:text-lg leading-tight'
+  if (len > 4) return 'text-xl sm:text-2xl leading-none'
+  return 'text-2xl sm:text-3xl leading-none'
+}
+
 export const LatinPhonicsStudio = ({ config }: { config: LatinPhonicsStudioConfig }) => {
   const [activeTab, setActiveTab] = useState<LatinPhonicsCategory>('alphabet_az')
   const [selectedId, setSelectedId] = useState<string>(config.items[0].id)
@@ -438,8 +453,12 @@ export const LatinPhonicsStudio = ({ config }: { config: LatinPhonicsStudioConfi
                         : 'bg-white border-slate-200/90 hover:border-blue-300 hover:bg-slate-50/60'
                     }`}
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <span className="text-2xl sm:text-3xl font-brand font-black text-slate-900 leading-none">
+                    <div className="flex items-start justify-between gap-2 min-w-0">
+                      <span
+                        className={`min-w-0 flex-1 font-brand font-black text-slate-900 break-words ${getTileSymbolSizeClass(
+                          item.symbol
+                        )}`}
+                      >
                         {item.symbol}
                       </span>
                       <span
@@ -467,15 +486,11 @@ export const LatinPhonicsStudio = ({ config }: { config: LatinPhonicsStudioConfi
               {/* Header Showcase (aligned like KanaPage: symbol box + metadata row above audio controls) */}
               <div className="space-y-3.5">
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-blue-50 to-slate-50 border border-blue-200/90 flex items-center justify-center px-1.5 shrink-0">
+                  <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-blue-50 to-slate-50 border border-blue-200/90 flex items-center justify-center px-1.5 shrink-0 overflow-hidden">
                     <span
-                      className={`font-brand font-black text-slate-900 leading-none text-center whitespace-nowrap ${
-                        selectedItem.symbol.length > 5
-                          ? 'text-lg sm:text-xl'
-                          : selectedItem.symbol.length > 3
-                            ? 'text-xl sm:text-2xl'
-                            : 'text-2xl sm:text-3xl'
-                      }`}
+                      className={`font-brand font-black text-slate-900 text-center break-words ${getShowcaseSymbolSizeClass(
+                        selectedItem.symbol
+                      )}`}
                     >
                       {selectedItem.symbol}
                     </span>
@@ -607,7 +622,7 @@ export const LatinPhonicsStudio = ({ config }: { config: LatinPhonicsStudioConfi
           {/* Interactive Spelling Studio */}
           <section
             aria-label={config.spellingAriaLabel}
-            className="rounded-3xl bg-white border-2 border-slate-200/90 p-5 sm:p-6 shadow-[0_4px_0_0_#E2E8F0] space-y-4"
+            className="rounded-2xl bg-white border border-slate-200/90 p-5 shadow-2xs space-y-4"
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
