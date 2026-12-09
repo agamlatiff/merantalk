@@ -86,6 +86,8 @@ func main() {
 	flashcardRepo := flashcard.NewRepository(pg)
 	gamificationRepo := gamification.NewRepository(pg)
 	leaderboardRepo := leaderboard.NewRepository(pg)
+	paymentRepo := payment.NewRepository(pg)
+	audioRepo := audio.NewRepository(pg, rdb)
 
 	// 5. Initialize Usecases (Business Logic Services)
 	leaderboardCacheInvalidator := leaderboard.NewCacheInvalidator(rdb)
@@ -109,170 +111,77 @@ func main() {
 	}
 	gamificationUsecase := gamification.NewUsecaseWithCaches(gamificationRepo, curriculumCache, leaderboardCacheInvalidator)
 	leaderboardUsecase := leaderboard.NewUsecaseWithCache(leaderboardRepo, rdb)
+	paymentSnapClient := payment.NewSnapClient(cfg.Midtrans.SnapBaseURL(), cfg.Midtrans.ServerKey)
+	paymentUsecase := payment.NewUsecase(paymentRepo, userRepo, paymentSnapClient, curriculumCache, cfg.Midtrans)
+	audioProvider := audio.NewTTSProvider(cfg.Audio)
+	audioStorage := audio.NewObjectStorage(cfg.Audio)
+	audioUsecase := audio.NewUsecase(audioRepo, audioProvider, audioStorage, cfg.Audio)
 
 	// 6. Initialize Handlers & Middlewares
-	healthLimiter := middleware.DistributedUserOrIPRateLimitMiddleware(
-		rdb.Client,
-		"health:check",
-		health.DefaultHealthRateLimit,
-		time.Minute,
-		health.DefaultHealthRateLimitMessage,
+	limit := func(key string, max int, msg string) gin.HandlerFunc {
+		return middleware.DistributedUserOrIPRateLimitMiddleware(rdb.Client, key, max, time.Minute, msg)
+	}
+	healthHandler := health.NewHandlerWithRateLimiter(pg, rdb,
+		limit("health:check", health.DefaultHealthRateLimit, health.DefaultHealthRateLimitMessage),
 	)
-	healthHandler := health.NewHandlerWithRateLimiter(pg, rdb, healthLimiter)
 	authMsg := "terlalu banyak percobaan autentikasi, silakan coba lagi beberapa saat"
 	authHandler := auth.NewHandlerWithRateLimiters(authUsecase, auth.AuthRateLimiters{
-		Login:     middleware.DistributedUserOrIPRateLimitMiddleware(rdb.Client, "auth:login", auth.DefaultLoginRateLimit, time.Minute, authMsg),
-		Register:  middleware.DistributedUserOrIPRateLimitMiddleware(rdb.Client, "auth:register", auth.DefaultRegisterRateLimit, time.Minute, authMsg),
-		Google:    middleware.DistributedUserOrIPRateLimitMiddleware(rdb.Client, "auth:google", auth.DefaultGoogleRateLimit, time.Minute, authMsg),
-		Refresh:   middleware.DistributedUserOrIPRateLimitMiddleware(rdb.Client, "auth:refresh", auth.DefaultRefreshRateLimit, time.Minute, authMsg),
-		Logout:    middleware.DistributedUserOrIPRateLimitMiddleware(rdb.Client, "auth:logout", auth.DefaultLogoutRateLimit, time.Minute, authMsg),
-		LogoutAll: middleware.DistributedUserOrIPRateLimitMiddleware(rdb.Client, "auth:logout_all", auth.DefaultLogoutAllRateLimit, time.Minute, authMsg),
+		Login:     limit("auth:login", auth.DefaultLoginRateLimit, authMsg),
+		Register:  limit("auth:register", auth.DefaultRegisterRateLimit, authMsg),
+		Google:    limit("auth:google", auth.DefaultGoogleRateLimit, authMsg),
+		Refresh:   limit("auth:refresh", auth.DefaultRefreshRateLimit, authMsg),
+		Logout:    limit("auth:logout", auth.DefaultLogoutRateLimit, authMsg),
+		LogoutAll: limit("auth:logout_all", auth.DefaultLogoutAllRateLimit, authMsg),
 	})
 	authHandler.SetHelper(auth.NewHelper(cfg.JWT))
-	userProfileLimiter := middleware.DistributedUserOrIPRateLimitMiddleware(
-		rdb.Client,
-		"user:profile_update",
-		user.DefaultProfileUpdateLimit,
-		time.Minute,
-		user.DefaultProfileUpdateMessage,
+	userHandler := user.NewHandlerWithRateLimiters(
+		userUsecase,
+		limit("user:profile_update", user.DefaultProfileUpdateLimit, user.DefaultProfileUpdateMessage),
+		limit("user:daily_reward_claim", user.DefaultDailyRewardClaimLimit, user.DefaultDailyRewardClaimMessage),
 	)
-	userDailyRewardLimiter := middleware.DistributedUserOrIPRateLimitMiddleware(
-		rdb.Client,
-		"user:daily_reward_claim",
-		user.DefaultDailyRewardClaimLimit,
-		time.Minute,
-		user.DefaultDailyRewardClaimMessage,
+	onboardingHandler := onboarding.NewHandlerWithRateLimiter(
+		onboardingUsecase,
+		limit("onboarding:complete", onboarding.DefaultOnboardingCompleteLimit, onboarding.DefaultOnboardingCompleteMessage),
 	)
-	userHandler := user.NewHandlerWithRateLimiters(userUsecase, userProfileLimiter, userDailyRewardLimiter)
-	onboardingLimiter := middleware.DistributedUserOrIPRateLimitMiddleware(
-		rdb.Client,
-		"onboarding:complete",
-		onboarding.DefaultOnboardingCompleteLimit,
-		time.Minute,
-		onboarding.DefaultOnboardingCompleteMessage,
+	langHandler := language.NewHandlerWithRateLimiter(
+		langUsecase,
+		limit("language:switch", language.DefaultLanguageSwitchLimit, language.DefaultLanguageSwitchMessage),
 	)
-	onboardingHandler := onboarding.NewHandlerWithRateLimiter(onboardingUsecase, onboardingLimiter)
-	langSwitchLimiter := middleware.DistributedUserOrIPRateLimitMiddleware(
-		rdb.Client,
-		"language:switch",
-		language.DefaultLanguageSwitchLimit,
-		time.Minute,
-		language.DefaultLanguageSwitchMessage,
-	)
-	langHandler := language.NewHandlerWithRateLimiter(langUsecase, langSwitchLimiter)
 	curriculumHandler := curriculum.NewHandlerWithRateLimiters(curriculumUsecase, curriculum.CurriculumRateLimiters{
-		Complete: middleware.DistributedUserOrIPRateLimitMiddleware(
-			rdb.Client,
-			"curriculum:complete",
-			curriculum.DefaultCurriculumCompleteLimit,
-			time.Minute,
-			curriculum.DefaultCurriculumCompleteMessage,
-		),
-		GrammarCheck: middleware.DistributedUserOrIPRateLimitMiddleware(
-			rdb.Client,
-			"curriculum:grammar_check",
-			curriculum.DefaultGrammarCheckLimit,
-			time.Minute,
-			curriculum.DefaultGrammarCheckMessage,
-		),
-		KanaPractice: middleware.DistributedUserOrIPRateLimitMiddleware(
-			rdb.Client,
-			"curriculum:kana_practice",
-			curriculum.DefaultKanaPracticeLimit,
-			time.Minute,
-			curriculum.DefaultKanaPracticeMessage,
-		),
+		Complete:     limit("curriculum:complete", curriculum.DefaultCurriculumCompleteLimit, curriculum.DefaultCurriculumCompleteMessage),
+		GrammarCheck: limit("curriculum:grammar_check", curriculum.DefaultGrammarCheckLimit, curriculum.DefaultGrammarCheckMessage),
+		KanaPractice: limit("curriculum:kana_practice", curriculum.DefaultKanaPracticeLimit, curriculum.DefaultKanaPracticeMessage),
 	})
-	exerciseSubmitLimiter := middleware.DistributedUserOrIPRateLimitMiddleware(
-		rdb.Client,
-		"exercise:submit",
-		exercise.DefaultExerciseSubmitLimit,
-		time.Minute,
-		exercise.DefaultExerciseSubmitMessage,
-	)
-	srsReviewLimiter := middleware.DistributedUserOrIPRateLimitMiddleware(
-		rdb.Client,
-		"srs:review",
-		exercise.DefaultSRSReviewLimit,
-		time.Minute,
-		exercise.DefaultSRSReviewMessage,
-	)
-	examSubmitLimiter := middleware.DistributedUserOrIPRateLimitMiddleware(
-		rdb.Client,
-		"exam:submit",
-		exercise.DefaultExamSubmitLimit,
-		time.Minute,
-		exercise.DefaultExamSubmitMessage,
-	)
 	exerciseHandler := exercise.NewHandlerWithRateLimiters(
 		exerciseUsecase,
 		exerciseUsecase,
 		exerciseUsecase,
-		exerciseSubmitLimiter,
-		srsReviewLimiter,
-		examSubmitLimiter,
+		limit("exercise:submit", exercise.DefaultExerciseSubmitLimit, exercise.DefaultExerciseSubmitMessage),
+		limit("srs:review", exercise.DefaultSRSReviewLimit, exercise.DefaultSRSReviewMessage),
+		limit("exam:submit", exercise.DefaultExamSubmitLimit, exercise.DefaultExamSubmitMessage),
 	)
-	flashcardReviewLimiter := middleware.DistributedUserOrIPRateLimitMiddleware(
-		rdb.Client,
-		"flashcard:review",
-		flashcard.DefaultFlashcardReviewLimit,
-		time.Minute,
-		flashcard.DefaultFlashcardReviewMessage,
+	flashcardHandler := flashcard.NewHandlerWithRateLimiter(
+		flashcardUsecase,
+		limit("flashcard:review", flashcard.DefaultFlashcardReviewLimit, flashcard.DefaultFlashcardReviewMessage),
 	)
-	flashcardHandler := flashcard.NewHandlerWithRateLimiter(flashcardUsecase, flashcardReviewLimiter)
-	gamificationMutationLimiter := middleware.DistributedUserOrIPRateLimitMiddleware(
-		rdb.Client,
-		"gamification:mutate",
-		gamification.DefaultGamificationMutationLimit,
-		time.Minute,
-		gamification.DefaultGamificationMutationMessage,
+	gamificationHandler := gamification.NewHandlerWithRateLimiters(
+		gamificationUsecase,
+		limit("gamification:mutate", gamification.DefaultGamificationMutationLimit, gamification.DefaultGamificationMutationMessage),
+		limit("gamification:shop", gamification.DefaultShopReadLimit, gamification.DefaultShopReadMessage),
 	)
-	gamificationShopLimiter := middleware.DistributedUserOrIPRateLimitMiddleware(
-		rdb.Client,
-		"gamification:shop",
-		gamification.DefaultShopReadLimit,
-		time.Minute,
-		gamification.DefaultShopReadMessage,
+	leaderboardHandler := leaderboard.NewHandlerWithRateLimiters(
+		leaderboardUsecase,
+		limit("leaderboard:weekly", leaderboard.DefaultLeaderboardLimit, leaderboard.DefaultLeaderboardMessage),
+		limit("leaderboard:claim", leaderboard.DefaultLeaderboardClaimLimit, leaderboard.DefaultLeaderboardClaimMessage),
 	)
-	gamificationHandler := gamification.NewHandlerWithRateLimiters(gamificationUsecase, gamificationMutationLimiter, gamificationShopLimiter)
-	leaderboardReadLimiter := middleware.DistributedUserOrIPRateLimitMiddleware(
-		rdb.Client,
-		"leaderboard:weekly",
-		leaderboard.DefaultLeaderboardLimit,
-		time.Minute,
-		leaderboard.DefaultLeaderboardMessage,
+	paymentHandler := payment.NewHandlerWithRateLimiter(
+		paymentUsecase,
+		limit("payment:checkout", payment.DefaultCheckoutRateLimit, payment.DefaultCheckoutRateMessage),
 	)
-	leaderboardClaimLimiter := middleware.DistributedUserOrIPRateLimitMiddleware(
-		rdb.Client,
-		"leaderboard:claim",
-		leaderboard.DefaultLeaderboardClaimLimit,
-		time.Minute,
-		leaderboard.DefaultLeaderboardClaimMessage,
+	audioHandler := audio.NewHandlerWithRateLimiter(
+		audioUsecase,
+		limit("audio:pronounce", audio.DefaultPronounceRateLimit, audio.DefaultPronounceMessage),
 	)
-	leaderboardHandler := leaderboard.NewHandlerWithRateLimiters(leaderboardUsecase, leaderboardReadLimiter, leaderboardClaimLimiter)
-	paymentRepo := payment.NewRepository(pg)
-	paymentSnapClient := payment.NewSnapClient(cfg.Midtrans.SnapBaseURL(), cfg.Midtrans.ServerKey)
-	paymentUsecase := payment.NewUsecase(paymentRepo, userRepo, paymentSnapClient, curriculumCache, cfg.Midtrans)
-	paymentCheckoutLimiter := middleware.DistributedUserOrIPRateLimitMiddleware(
-		rdb.Client,
-		"payment:checkout",
-		payment.DefaultCheckoutRateLimit,
-		time.Minute,
-		payment.DefaultCheckoutRateMessage,
-	)
-	paymentHandler := payment.NewHandlerWithRateLimiter(paymentUsecase, paymentCheckoutLimiter)
-	audioRepo := audio.NewRepository(pg, rdb)
-	audioProvider := audio.NewTTSProvider(cfg.Audio)
-	audioStorage := audio.NewObjectStorage(cfg.Audio)
-	audioUsecase := audio.NewUsecase(audioRepo, audioProvider, audioStorage, cfg.Audio)
-	audioPronounceLimiter := middleware.DistributedUserOrIPRateLimitMiddleware(
-		rdb.Client,
-		"audio:pronounce",
-		audio.DefaultPronounceRateLimit,
-		time.Minute,
-		audio.DefaultPronounceMessage,
-	)
-	audioHandler := audio.NewHandlerWithRateLimiter(audioUsecase, audioPronounceLimiter)
 	authMiddleware := middleware.AuthMiddlewareWithSessionCheck(cfg.JWT.Secret, sessionRepo)
 	optionalAuth := middleware.OptionalAuthMiddlewareWithSessionCheck(cfg.JWT.Secret, sessionRepo)
 
