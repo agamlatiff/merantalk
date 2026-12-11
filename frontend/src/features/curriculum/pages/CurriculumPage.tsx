@@ -76,7 +76,7 @@ const buildCurriculumTourSteps = (langCode: string): SpotlightTourStep[] => {
               : isEn
                 ? 'Baru mulai dari nol? Latih vokal pendek vs panjang, bunyi th/sh/ch, dan cara mengeja huruf A–Z Amerika di menu Huruf.'
                 : isZh
-                  ? 'Baru mulai dari nol? Latih 4 nada Pinyin (mā má mǎ mà), bunyi j/q/x/zh/ch/sh, dan Hanzi dasar lengkap dengan audio di menu Pinyin.'
+                  ? 'Kenali 26 huruf Pinyin (A–Z), 4 nada, dan Hanzi dasar lengkap dengan audio & latihan tulis di menu Huruf.'
                   : 'Baru mulai dari nol? Kenali huruf Hiragana, Katakana & Kanji lengkap dengan audio penutur asli dan latihan cepat di menu Aksara.',
             mascotEmotion: 'explaining' as const,
             placement: 'right' as const,
@@ -375,8 +375,19 @@ export const CurriculumPage = () => {
                 curriculum.selectedLevelCode &&
                 curriculum.levelAccess.allowed
             )
+            const studioShortcutRoute =
+              supportsKanaBoard(activeLangCode)
+                ? '/kana/hiragana'
+                : activeLangCode === 'de'
+                  ? '/alfabet/de'
+                  : supportsEnglishAlphabetStudio(activeLangCode)
+                    ? '/alfabet/en'
+                    : supportsMandarinPinyinStudio(activeLangCode)
+                      ? '/alfabet/zh'
+                      : null
+            const hasStudioShortcut = Boolean(!showZeroBeginnerCard && studioShortcutRoute)
 
-            if (!hasLevelSwitcher && !hasReadinessShortcut) {
+            if (!hasLevelSwitcher && !hasReadinessShortcut && !hasStudioShortcut) {
               return null
             }
 
@@ -443,6 +454,18 @@ export const CurriculumPage = () => {
                       )
                     })}
                   </div>
+                )}
+
+                {hasStudioShortcut && studioShortcutRoute && (
+                  <Link
+                    to={studioShortcutRoute}
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/90 text-xs font-brand font-black text-emerald-800 transition-colors shrink-0"
+                  >
+                    <Translate weight="bold" className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>
+                      {supportsKanaBoard(activeLangCode) ? 'Papan Aksara' : 'Studio Huruf'}
+                    </span>
+                  </Link>
                 )}
 
                 {hasReadinessShortcut && activeLanguage?.code && curriculum.selectedLevelCode && (

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import {
   ArrowLeft,
   ArrowRight,
+  Check,
   CheckCircle,
   Lightbulb,
   SpeakerHigh,
@@ -10,6 +11,8 @@ import {
   Translate,
   XCircle,
 } from '@phosphor-icons/react'
+import { KanaTracingPad } from '@/features/curriculum/components/kana/KanaTracingPad'
+import { hasHanziStrokeGuide } from '@/features/curriculum/constants/kanaStrokeGuides'
 import {
   MANDARIN_PINYIN_QUIZ,
   MANDARIN_STUDIO_ITEMS,
@@ -45,9 +48,10 @@ const getShowcaseSymbolSizeClass = (symbol: string): string => {
  * Interactive Mandarin Pinyin, 4 Tones + Sandhi, and Foundational Hanzi Studio (/alfabet/zh & /pinyin).
  */
 export const MandarinPinyinStudioPage = () => {
-  const [activeTab, setActiveTab] = useState<MandarinStudioTab>('tones')
+  const [activeTab, setActiveTab] = useState<MandarinStudioTab>('alphabet')
   const [selectedId, setSelectedId] = useState<string>(MANDARIN_STUDIO_ITEMS[0].id)
   const [playingKey, setPlayingKey] = useState<string | null>(null)
+  const [practicedHanziMap, setPracticedHanziMap] = useState<Record<string, boolean>>({})
   const [selectedComboBase, setSelectedComboBase] = useState<string>(MANDARIN_TONE_COMBOS[0].base)
   const [selectedToneNumber, setSelectedToneNumber] = useState<1 | 2 | 3 | 4>(1)
   const [showQuiz, setShowQuiz] = useState(false)
@@ -135,8 +139,8 @@ export const MandarinPinyinStudioPage = () => {
         <main className="flex-1 min-w-0 max-w-5xl w-full mx-auto px-4 sm:px-8 py-5 sm:py-6 space-y-6">
           <AppTopBar
             breadcrumbs={[
-              { label: 'Peta Belajar', to: '/curriculum' },
-              { label: 'Studio Pinyin & Nada Mandarin' },
+              { label: 'Peta Belajar', to: '/curriculum/zh' },
+              { label: 'Studio Huruf, Pinyin & Hanzi' },
             ]}
           />
 
@@ -148,13 +152,15 @@ export const MandarinPinyinStudioPage = () => {
                 Fondasi Pemula HSK 1 • Bahasa Mandarin Standar
               </div>
               <h1 className="text-xl sm:text-2xl font-brand font-black text-slate-900 tracking-tight">
-                Studio Pinyin, 4 Nada &amp; Hanzi Dasar
+                Studio Huruf Pinyin A–Z, 4 Nada &amp; Hanzi Dasar
               </h1>
               <p className="text-xs sm:text-sm font-medium text-slate-600 leading-relaxed max-w-2xl">
-                Pahami kontur <strong className="text-slate-900">4 nada + sandhi</strong>, beda bunyi
-                konsonan berhembus (<strong className="text-slate-900">q, x, zh, c</strong>), vokal{' '}
-                <strong className="text-slate-900">ü</strong>, hingga 20 Hanzi &amp; radikal paling
-                sering dipakai. Klik kartu mana saja untuk mendengar penutur asli Mandarin.
+                Kenali cara baca <strong className="text-slate-900">26 huruf Pinyin A–Z</strong>,
+                kontur <strong className="text-slate-900">4 nada + sandhi</strong>, konsonan khas (
+                <strong className="text-slate-900">q, x, zh, c</strong>), vokal{' '}
+                <strong className="text-slate-900">ü</strong>, hingga latihan menulis{' '}
+                <strong className="text-slate-900">41 Hanzi inti HSK 1</strong> dengan urutan goresan
+                PRC. Klik kartu mana saja untuk mendengar audio penutur asli Mandarin.
               </p>
             </div>
 
@@ -333,7 +339,7 @@ export const MandarinPinyinStudioPage = () => {
           )}
 
           {/* Category Tabs */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
             {MANDARIN_STUDIO_TABS.map((tab) => {
               const isActive = tab.key === activeTab
               return (
@@ -373,6 +379,8 @@ export const MandarinPinyinStudioPage = () => {
               {visibleItems.map((item) => {
                 const isSelected = item.id === selectedItem.id
                 const isPlaying = playingKey === `tile-${item.id}`
+                const isHanziPracticed =
+                  item.category === 'hanzi' && Boolean(practicedHanziMap[item.symbol])
                 return (
                   <button
                     key={item.id}
@@ -381,25 +389,37 @@ export const MandarinPinyinStudioPage = () => {
                     className={`rounded-2xl border-2 p-4 text-left transition-all cursor-pointer flex flex-col justify-between gap-2 min-h-[114px] ${
                       isSelected
                         ? 'bg-amber-50/70 border-amber-500 ring-2 ring-amber-100 shadow-xs'
-                        : 'bg-white border-slate-200/90 hover:border-amber-300 hover:bg-slate-50/60'
+                        : isHanziPracticed
+                          ? 'bg-emerald-50/60 border-emerald-300 hover:border-emerald-500'
+                          : 'bg-white border-slate-200/90 hover:border-amber-300 hover:bg-slate-50/60'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2 min-w-0">
                       <span
-                        lang="zh-Hans"
+                        lang={item.category === 'hanzi' ? 'zh-Hans' : undefined}
                         className={`min-w-0 flex-1 font-brand font-black text-slate-900 break-words ${getTileSymbolSizeClass(
                           item.symbol
                         )}`}
                       >
                         {item.symbol}
                       </span>
-                      <span
-                        className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-colors ${
-                          isPlaying ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-500'
-                        }`}
-                      >
-                        <SpeakerHigh weight="fill" className="w-3.5 h-3.5" />
-                      </span>
+                      <div className="flex items-center gap-1 shrink-0">
+                        {isHanziPracticed && (
+                          <span
+                            title="Sudah dilatih tulis"
+                            className="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center"
+                          >
+                            <Check weight="bold" className="w-3.5 h-3.5" />
+                          </span>
+                        )}
+                        <span
+                          className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors ${
+                            isPlaying ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-500'
+                          }`}
+                        >
+                          <SpeakerHigh weight="fill" className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
                     </div>
                     <div>
                       <p className="text-xs font-brand font-extrabold text-slate-800 line-clamp-1">
@@ -419,7 +439,7 @@ export const MandarinPinyinStudioPage = () => {
                 <div className="flex items-center gap-3.5 min-w-0">
                   <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-amber-50 to-slate-50 border border-amber-200/90 flex items-center justify-center px-1.5 shrink-0 overflow-hidden">
                     <span
-                      lang="zh-Hans"
+                      lang={selectedItem.category === 'hanzi' ? 'zh-Hans' : undefined}
                       className={`font-brand font-black text-slate-900 text-center break-words ${getShowcaseSymbolSizeClass(
                         selectedItem.symbol
                       )}`}
@@ -533,6 +553,24 @@ export const MandarinPinyinStudioPage = () => {
                   })}
                 </div>
               </div>
+
+              {(selectedItem.category === 'hanzi' || hasHanziStrokeGuide(selectedItem.symbol)) && (
+                <KanaTracingPad
+                  key={`hanzi-${selectedItem.symbol}`}
+                  character={selectedItem.symbol}
+                  script="hanzi"
+                  expectedStrokesOverride={selectedItem.strokeCount}
+                  isMastered={Boolean(practicedHanziMap[selectedItem.symbol])}
+                  actionLabel="Tandai Sudah Dilatih"
+                  requireStrokeToConfirm={true}
+                  onMarkPracticed={() =>
+                    setPracticedHanziMap((prev) => ({
+                      ...prev,
+                      [selectedItem.symbol]: true,
+                    }))
+                  }
+                />
+              )}
             </aside>
           </div>
 

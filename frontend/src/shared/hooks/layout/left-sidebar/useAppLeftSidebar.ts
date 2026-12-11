@@ -138,8 +138,8 @@ export const useAppLeftSidebar = () => {
             : supportsMandarinPinyinStudio(activeLanguageCode)
               ? [
                   {
-                    label: 'Pinyin',
-                    tooltip: 'Langkah 1 • 4 Nada Pinyin, Konsonan & Hanzi Dasar',
+                    label: 'Huruf',
+                    tooltip: 'Langkah 1 • 26 Huruf Pinyin A–Z, 4 Nada & 37 Hanzi',
                     href: '/alfabet/zh',
                     icon: Translate,
                     tourId: 'nav-kana',

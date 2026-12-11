@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { useParams } from 'react-router-dom'
+import { useLocation, useParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { useAuthStore } from '@/features/auth/store/authStore'
 import { useGuestTrialStore } from '@/features/auth/store/guestTrialStore'
@@ -9,17 +9,31 @@ import {
   getLanguageEnrollmentsQueryKey,
 } from '@/shared/constants/queryKeys'
 import { resolveSpeechLocale } from '@/features/exercise/utils/exerciseHelpers'
-import { resolveDefaultGuestLanguage } from '@/shared/constants/languageCatalog'
+import {
+  resolveDefaultGuestLanguage,
+  resolveLanguageCodeFromSlug,
+} from '@/shared/constants/languageCatalog'
+
+const resolveStudioRouteLanguageCode = (pathname: string): string | null => {
+  const path = pathname.trim().toLowerCase()
+  if (path === '/pinyin' || path === '/alfabet/zh') return 'zh'
+  if (path === '/alfabet/de') return 'de'
+  if (path === '/alfabet/en') return 'en-us'
+  if (path === '/kana' || path.startsWith('/kana/')) return 'ja'
+  return null
+}
 
 /**
  * Resolves the learner's active language ISO code dynamically for both authenticated learners
- * (from enrollments) and guests (from URL `:languageId`, persisted guest track, or active catalog).
+ * (from studio route, previewed curriculum slug, or active enrollment) and guests.
  */
 export const useActiveLanguageCode = (): string => {
   const userId = useAuthStore((state) => state.user?.id ?? 'anonymous')
   const guestPreferredLanguageId = useGuestTrialStore((state) => state.preferredLanguageId)
+  const { pathname } = useLocation()
   const { languageId: routeLanguageId } = useParams<{ languageId?: string }>()
   const isGuest = userId === 'anonymous'
+  const studioLang = resolveStudioRouteLanguageCode(pathname)
 
   const enrollmentsQuery = useQuery({
     queryKey: getLanguageEnrollmentsQueryKey(userId),
@@ -32,12 +46,16 @@ export const useActiveLanguageCode = (): string => {
   const languagesQuery = useQuery({
     queryKey: LANGUAGES_QUERY_KEY,
     queryFn: ({ signal }) => languageService.listLanguages({ signal }),
-    enabled: isGuest,
+    enabled: isGuest || Boolean(routeLanguageId),
     staleTime: 1000 * 60 * 10,
     retry: false,
   })
 
   return useMemo(() => {
+    if (studioLang) {
+      return studioLang
+    }
+
     if (!isGuest) {
       const enrollments = enrollmentsQuery.data ?? []
       if (routeLanguageId) {
@@ -50,6 +68,18 @@ export const useActiveLanguageCode = (): string => {
         if (matched?.language?.code) {
           return matched.language.code.trim().toLowerCase()
         }
+        const catalogMatched = (languagesQuery.data ?? []).find(
+          (item) =>
+            item.id?.toLowerCase() === requested ||
+            item.code?.trim().toLowerCase() === requested
+        )
+        if (catalogMatched?.code) {
+          return catalogMatched.code.trim().toLowerCase()
+        }
+        const slugResolved = resolveLanguageCodeFromSlug(requested)
+        if (slugResolved) {
+          return slugResolved
+        }
       }
       const active = enrollments.find((item) => item.is_active) ?? enrollments[0]
       return active?.language?.code?.trim().toLowerCase() || 'ja'
@@ -59,7 +89,14 @@ export const useActiveLanguageCode = (): string => {
     const requested = (routeLanguageId || guestPreferredLanguageId || '').trim().toLowerCase()
     const target = resolveDefaultGuestLanguage(languages, requested)
     return target?.code?.trim().toLowerCase() || 'ja'
-  }, [enrollmentsQuery.data, guestPreferredLanguageId, isGuest, languagesQuery.data, routeLanguageId])
+  }, [
+    enrollmentsQuery.data,
+    guestPreferredLanguageId,
+    isGuest,
+    languagesQuery.data,
+    routeLanguageId,
+    studioLang,
+  ])
 }
 
 /**

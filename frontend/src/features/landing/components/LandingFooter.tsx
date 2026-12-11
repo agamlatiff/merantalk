@@ -20,7 +20,7 @@ const FOOTER_COLUMNS: readonly FooterColumn[] = [
       { label: 'Peta Kurikulum', to: '/curriculum' },
       { label: 'Flashcard', to: '/flashcards' },
       { label: 'Panduan Grammar', to: '/grammar' },
-      { label: 'Papan Aksara', to: '/kana/hiragana' },
+      { label: 'Papan Aksara & Huruf', to: '/kana/hiragana' },
     ],
   },
   {

@@ -394,6 +394,11 @@ const HANZI_STROKE_TIPS: Record<string, string> = {
   方: 'Standar PRC: 1) Titik atas → 2) Datar → 3) Sudut lengkung berkait kanan → 4) Miring kiri paling akhir.',
 }
 
+export function hasHanziStrokeGuide(character: string): boolean {
+  const ch = character.trim()
+  return Boolean(HANZI_STROKE_COUNTS[ch] && HANZI_STROKE_POINTS[ch]?.length)
+}
+
 export function getKanaStrokeGuide(
   character: string,
   script?: KanaScriptType,
