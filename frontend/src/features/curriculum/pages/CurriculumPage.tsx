@@ -69,14 +69,14 @@ const buildCurriculumTourSteps = (langCode: string): SpotlightTourStep[] => {
               : isEn
                 ? 'Kenali Bunyi & Ejaan Inggris'
                 : isZh
-                  ? 'Kenali Pinyin & 4 Nada Mandarin'
+                  ? 'Kenali Aksara Hanzi'
                   : 'Kenali Aksara Dasar',
             description: isDe
               ? 'Baru mulai dari nol? Kenali 26 huruf A–Z, huruf khusus (Ä, Ö, Ü, ß), dan cara mengeja dengan audio penutur asli di menu Huruf.'
               : isEn
                 ? 'Baru mulai dari nol? Latih vokal pendek vs panjang, bunyi th/sh/ch, dan cara mengeja huruf A–Z Amerika di menu Huruf.'
                 : isZh
-                  ? 'Kenali 26 huruf Pinyin (A–Z), 4 nada, dan Hanzi dasar lengkap dengan audio & latihan tulis di menu Huruf.'
+                  ? 'Kenali Hanzi dasar, radikal pembentuk makna, dan 4 nada lengkap dengan audio & latihan tulis di menu Aksara.'
                   : 'Baru mulai dari nol? Kenali huruf Hiragana, Katakana & Kanji lengkap dengan audio penutur asli dan latihan cepat di menu Aksara.',
             mascotEmotion: 'explaining' as const,
             placement: 'right' as const,
@@ -463,7 +463,9 @@ export const CurriculumPage = () => {
                   >
                     <Translate weight="bold" className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>
-                      {supportsKanaBoard(activeLangCode) ? 'Papan Aksara' : 'Studio Huruf'}
+                      {supportsKanaBoard(activeLangCode) || supportsMandarinPinyinStudio(activeLangCode)
+                        ? 'Papan Aksara'
+                        : 'Studio Huruf'}
                     </span>
                   </Link>
                 )}
@@ -595,7 +597,7 @@ export const CurriculumPage = () => {
                       className={`${BUTTON_3D_TOKENS.base} ${BUTTON_3D_TOKENS.variants.emerald} ${BUTTON_3D_TOKENS.sizes.sm} text-xs`}
                     >
                       <Translate weight="bold" className="w-4 h-4 shrink-0" />
-                      <span>Buka Studio Pinyin &amp; 4 Nada</span>
+                      <span>Buka Papan Aksara Hanzi &amp; Pinyin</span>
                     </Link>
                     <Button3D
                       variant="blue"
