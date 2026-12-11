@@ -138,6 +138,8 @@ export const MandarinPinyinStudioPage = () => {
       <div className="flex-1 min-w-0 flex flex-col pb-24 md:pb-10">
         <main className="flex-1 min-w-0 max-w-5xl w-full mx-auto px-4 sm:px-8 py-5 sm:py-6 space-y-6">
           <AppTopBar
+            activeTrack="zh"
+            activeLevelCode="HSK1"
             breadcrumbs={[
               { label: 'Peta Belajar', to: '/curriculum/zh' },
               { label: 'Studio Huruf, Pinyin & Hanzi' },
