@@ -37,6 +37,14 @@ export const FlashcardFlipCard: FC<FlashcardFlipCardProps> = ({
   const readingIsIpa = isIpaText(card.reading)
   const isIpaVisible = shownIpaCardId === card.id
   const activeAudioWarning = audioWarningByCard?.id === card.id ? audioWarningByCard.msg : null
+  const normalizedLocale = speechLocale.trim().toLowerCase()
+  const cardHtmlLang = normalizedLocale.startsWith('zh')
+    ? 'zh-Hans'
+    : normalizedLocale.startsWith('ja')
+      ? 'ja'
+      : normalizedLocale.startsWith('de')
+        ? 'de'
+        : undefined
 
   const handleFlip = () => {
     if (disabled) return
@@ -140,12 +148,16 @@ export const FlashcardFlipCard: FC<FlashcardFlipCardProps> = ({
                 <div className="relative w-32 h-32 sm:w-40 sm:h-40 rounded-3xl border-2 border-dashed border-slate-200 bg-slate-50/70 flex items-center justify-center shadow-inner">
                   <div aria-hidden="true" className="absolute inset-x-4 top-1/2 border-t border-dashed border-slate-200/90" />
                   <div aria-hidden="true" className="absolute inset-y-4 left-1/2 border-l border-dashed border-slate-200/90" />
-                  <h2 className="relative z-10 text-5xl sm:text-6xl font-brand font-black text-slate-900 leading-none select-none">
+                  <h2
+                    lang={cardHtmlLang}
+                    className="relative z-10 text-5xl sm:text-6xl font-brand font-black text-slate-900 leading-none select-none"
+                  >
                     {card.front_text}
                   </h2>
                 </div>
               ) : (
                 <h2
+                  lang={cardHtmlLang}
                   className={`font-brand font-black text-slate-900 tracking-tight leading-snug ${
                     isLongFrontText ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl'
                   }`}
@@ -218,6 +230,7 @@ export const FlashcardFlipCard: FC<FlashcardFlipCardProps> = ({
 
             <div className="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-center text-center space-y-2 py-2 overflow-y-auto pointer-events-none">
               <p
+                lang={cardHtmlLang}
                 className={
                   isCharacterCard
                     ? 'text-2xl sm:text-3xl font-brand font-black text-slate-900 leading-none'

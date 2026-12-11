@@ -181,10 +181,20 @@ func (r *PostgresRepository) GetLevelsByLanguageID(ctx context.Context, language
 		return nil, err
 	}
 	query := `
-		SELECT id, language_id, code, name, tier, official_exam_name, passing_score_percent, order_index, created_at
-		FROM proficiency_levels
-		WHERE language_id = $1
-		ORDER BY order_index ASC, id ASC
+		SELECT
+			pl.id, pl.language_id, pl.code, pl.name, pl.tier, pl.official_exam_name,
+			pl.passing_score_percent, pl.order_index, pl.created_at,
+			COALESCE(lc.lesson_count, 0)::int AS lesson_count
+		FROM proficiency_levels pl
+		LEFT JOIN (
+			SELECT u.level_id, COUNT(l.id)::int AS lesson_count
+			FROM units u
+			JOIN lessons l ON l.unit_id = u.id
+			WHERE u.unit_type = 'curriculum'
+			GROUP BY u.level_id
+		) lc ON lc.level_id = pl.id
+		WHERE pl.language_id = $1
+		ORDER BY pl.order_index ASC, pl.id ASC
 	`
 	rows, err := r.db.Pool.Query(ctx, query, languageID)
 	if err != nil {
@@ -198,9 +208,11 @@ func (r *PostgresRepository) GetLevelsByLanguageID(ctx context.Context, language
 		if err := rows.Scan(
 			&pl.ID, &pl.LanguageID, &pl.Code, &pl.Name, &pl.Tier,
 			&pl.OfficialExamName, &pl.PassingScorePercent, &pl.OrderIndex, &pl.CreatedAt,
+			&pl.LessonCount,
 		); err != nil {
 			return nil, fmt.Errorf("failed to scan proficiency level: %w", err)
 		}
+		pl.HasContent = pl.LessonCount > 0
 		levels = append(levels, pl)
 	}
 	if err := rows.Err(); err != nil {
@@ -215,14 +227,23 @@ func (r *PostgresRepository) GetLevelByID(ctx context.Context, id string) (*Prof
 		return nil, err
 	}
 	query := `
-		SELECT id, language_id, code, name, tier, official_exam_name, passing_score_percent, order_index, created_at
-		FROM proficiency_levels
-		WHERE id = $1
+		SELECT
+			pl.id, pl.language_id, pl.code, pl.name, pl.tier, pl.official_exam_name,
+			pl.passing_score_percent, pl.order_index, pl.created_at,
+			COALESCE((
+				SELECT COUNT(l.id)::int
+				FROM units u
+				JOIN lessons l ON l.unit_id = u.id
+				WHERE u.level_id = pl.id AND u.unit_type = 'curriculum'
+			), 0)::int AS lesson_count
+		FROM proficiency_levels pl
+		WHERE pl.id = $1
 	`
 	var pl ProficiencyLevel
 	err := r.db.Pool.QueryRow(ctx, query, id).Scan(
 		&pl.ID, &pl.LanguageID, &pl.Code, &pl.Name, &pl.Tier,
 		&pl.OfficialExamName, &pl.PassingScorePercent, &pl.OrderIndex, &pl.CreatedAt,
+		&pl.LessonCount,
 	)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
@@ -230,6 +251,7 @@ func (r *PostgresRepository) GetLevelByID(ctx context.Context, id string) (*Prof
 		}
 		return nil, fmt.Errorf("failed to query proficiency level by id: %w", err)
 	}
+	pl.HasContent = pl.LessonCount > 0
 	return &pl, nil
 }
 

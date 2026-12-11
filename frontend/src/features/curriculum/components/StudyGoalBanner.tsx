@@ -22,6 +22,7 @@ import { triggerHaptic } from '@/shared/utils/haptics'
 import { useAuthStore } from '@/features/auth/store/authStore'
 import { languageService } from '@/features/curriculum/services/languageService'
 import type {
+  ProficiencyLevel,
   StudyGoalProgressSummary,
   StudyGoalPurpose,
 } from '@/features/curriculum/types/curriculum'
@@ -38,6 +39,7 @@ interface StudyGoalBannerProps {
   languageCode: string
   languageName: string
   availableLevelCodes: string[]
+  availableLevels?: ProficiencyLevel[]
   isGuest: boolean
   isViewingInactiveTrack: boolean
 }
@@ -58,6 +60,7 @@ export const StudyGoalBanner = ({
   languageCode,
   languageName,
   availableLevelCodes,
+  availableLevels,
   isGuest,
   isViewingInactiveTrack,
 }: StudyGoalBannerProps) => {
@@ -114,6 +117,15 @@ export const StudyGoalBanner = ({
 
   const purposeOptions = getGoalPurposeOptions(languageCode)
   const minDate = getTodayIsoDate()
+  const levelHasContentMap = new Map<string, boolean>()
+  for (const lvl of availableLevels ?? []) {
+    if (typeof lvl.has_content === 'boolean') {
+      levelHasContentMap.set(lvl.code.trim().toUpperCase(), lvl.has_content)
+    }
+  }
+  const hasContentForCode = (code: string): boolean =>
+    levelHasContentMap.get(code.trim().toUpperCase()) ?? true
+  const readyLevelCodes = availableLevelCodes.filter(hasContentForCode)
 
   const handleOpenModal = () => {
     triggerHaptic('tap')
@@ -121,9 +133,14 @@ export const StudyGoalBanner = ({
       goal.goal_purpose && goal.goal_purpose.length > 0
         ? (goal.goal_purpose as StudyGoalPurpose)
         : 'certification'
-    const fallbackLevel = availableLevelCodes[1] ?? availableLevelCodes[0] ?? 'N5'
+    const fallbackLevel =
+      readyLevelCodes[1] ?? readyLevelCodes[0] ?? availableLevelCodes[0] ?? 'N5'
     setDraftPurpose(defaultPurpose)
-    setDraftLevelCode(goal.target_level_code || fallbackLevel)
+    setDraftLevelCode(
+      goal.target_level_code && hasContentForCode(goal.target_level_code)
+        ? goal.target_level_code
+        : fallbackLevel
+    )
     setDraftTargetDate(goal.target_date ?? '')
     setFormError(null)
     setIsModalOpen(true)
@@ -314,18 +331,30 @@ export const StudyGoalBanner = ({
             <div className="flex flex-wrap gap-1.5">
               {availableLevelCodes.map((code) => {
                 const isSelected = draftLevelCode === code
+                const isReady = hasContentForCode(code)
                 return (
                   <button
                     key={code}
                     type="button"
-                    onClick={() => setDraftLevelCode(code)}
-                    className={`px-3 py-1.5 rounded-xl border-2 text-xs font-brand font-black transition-all cursor-pointer ${
-                      isSelected
-                        ? 'bg-blue-600 text-white border-blue-700 shadow-[0_2px_0_0_#1D4ED8]'
-                        : 'bg-white text-slate-700 border-slate-200 hover:border-blue-300'
+                    disabled={!isReady}
+                    title={isReady ? `Target ${code}` : `${code} segera hadir`}
+                    onClick={() => {
+                      if (isReady) setDraftLevelCode(code)
+                    }}
+                    className={`px-3 py-1.5 rounded-xl border-2 text-xs font-brand font-black transition-all ${
+                      !isReady
+                        ? 'bg-slate-50 text-slate-400 border-slate-200 cursor-not-allowed'
+                        : isSelected
+                          ? 'bg-blue-600 text-white border-blue-700 shadow-[0_2px_0_0_#1D4ED8] cursor-pointer'
+                          : 'bg-white text-slate-700 border-slate-200 hover:border-blue-300 cursor-pointer'
                     }`}
                   >
-                    {code}
+                    <span>{code}</span>
+                    {!isReady && (
+                      <span className="ml-1 text-[9px] font-bold uppercase tracking-wide text-slate-400">
+                        Segera
+                      </span>
+                    )}
                   </button>
                 )
               })}

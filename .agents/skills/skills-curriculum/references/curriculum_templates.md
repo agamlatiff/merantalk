@@ -26,6 +26,16 @@ Panduan template siap salin (*copy-paste*) untuk menyusun migrasi SQL, Flashcard
 | `C1` | `e1000001-0000-4000-8000-000000000005` | `en-c1-u<N>-<bagian>` | `academic_toefl` |
 | `C2` | `e1000001-0000-4000-8000-000000000006` | `en-c2-u<N>-<bagian>` | `academic_toefl` |
 
+### Bahasa Mandarin (`zh`, `language_id`: `02e1bdbf-300e-4e32-ad34-24d6c445e320`)
+| Level | `level_id` (`proficiency_levels.id`) | Pola `lessons.slug` | Kategori Flashcard Akademik |
+| --- | --- | --- | --- |
+| `HSK1` | `a198e0df-4b39-48dc-84e5-9a99f2fd4cb8` | `zh-hsk1-u<N>-<bagian>` | `daily`, `work_study`, `pinyin_radicals`, `academic_hsk` |
+| `HSK2` | `ba74c69f-02aa-4b97-96ba-b529d95141d5` | `zh-hsk2-u<N>-<bagian>` | `daily`, `work_study`, `pinyin_radicals`, `academic_hsk` |
+| `HSK3` | `6ab46929-480d-4d12-af4a-5dbeededcef7` | `zh-hsk3-u<N>-<bagian>` | `daily`, `work_study`, `pinyin_radicals`, `academic_hsk` |
+| `HSK4` | `519a0338-f5c6-4bab-9cb8-ad11cbd4c178` | `zh-hsk4-u<N>-<bagian>` | `daily`, `work_study`, `pinyin_radicals`, `academic_hsk` |
+| `HSK5` | `78103873-45ab-4c5e-8545-6671ca7f0a57` | `zh-hsk5-u<N>-<bagian>` | `daily`, `work_study`, `pinyin_radicals`, `academic_hsk` |
+| `HSK6` | `40017629-0c51-4d2c-991f-3e305ce13264` | `zh-hsk6-u<N>-<bagian>` | `daily`, `work_study`, `pinyin_radicals`, `academic_hsk` |
+
 ---
 
 ## 2. Template SQL `.up.sql` Siap Salin

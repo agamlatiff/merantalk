@@ -60,7 +60,7 @@ func NormalizeLocale(raw string) (string, bool) {
 		return "en-GB", true
 	case "de", "de-de":
 		return "de-DE", true
-	case "zh", "zh-cn":
+	case "zh", "zh-cn", "zh-hans", "zh-hans-cn", "cmn", "cmn-cn", "cmn-hans-cn":
 		return "zh-CN", true
 	case "fr", "fr-fr":
 		return "fr-FR", true
@@ -71,27 +71,49 @@ func NormalizeLocale(raw string) (string, bool) {
 	}
 }
 
-// ResolveVoiceID picks the configured Neural voice name for a canonical locale.
+// ResolveVoiceID picks the configured Neural/WaveNet voice name for a canonical locale,
+// choosing provider-appropriate defaults when no explicit override is configured.
 func ResolveVoiceID(locale string, cfg config.AudioConfig) string {
+	provider := strings.ToLower(strings.TrimSpace(cfg.TTSProvider))
 	switch locale {
 	case "ja-JP":
 		if strings.TrimSpace(cfg.VoiceJA) != "" {
 			return strings.TrimSpace(cfg.VoiceJA)
+		}
+		if provider == "azure" {
+			return "ja-JP-NanamiNeural"
 		}
 		return "ja-JP-Neural2-B"
 	case "en-GB":
 		if strings.TrimSpace(cfg.VoiceENGB) != "" {
 			return strings.TrimSpace(cfg.VoiceENGB)
 		}
+		if provider == "azure" {
+			return "en-GB-SoniaNeural"
+		}
 		return "en-GB-Neural2-A"
 	case "de-DE":
 		if strings.TrimSpace(cfg.VoiceDE) != "" {
 			return strings.TrimSpace(cfg.VoiceDE)
 		}
+		if provider == "azure" {
+			return "de-DE-KatjaNeural"
+		}
 		return "de-DE-Neural2-B"
+	case "zh-CN":
+		if strings.TrimSpace(cfg.VoiceZH) != "" {
+			return strings.TrimSpace(cfg.VoiceZH)
+		}
+		if provider == "azure" {
+			return "zh-CN-XiaoxiaoNeural"
+		}
+		return "cmn-CN-Wavenet-D"
 	default:
 		if strings.TrimSpace(cfg.VoiceENUS) != "" {
 			return strings.TrimSpace(cfg.VoiceENUS)
+		}
+		if provider == "azure" {
+			return "en-US-JennyNeural"
 		}
 		return "en-US-Neural2-J"
 	}

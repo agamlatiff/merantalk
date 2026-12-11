@@ -63,6 +63,26 @@ function getThematicDeckWatermark(iconName: string, jlptLevel: string, frontText
         return '語'
     }
   }
+  if (/^HSK[1-6]$/i.test(jlptLevel)) {
+    switch (iconName) {
+      case 'hand-waving':
+        return '礼'
+      case 'clock':
+        return '时'
+      case 'bowl-food':
+        return '食'
+      case 'person-simple-run':
+        return '动'
+      case 'train':
+        return '旅'
+      case 'sparkle':
+        return '彩'
+      case 'translate':
+        return '字'
+      default:
+        return '语'
+    }
+  }
   const stripped = (frontText ?? '').replace(/^(der|die|das|ein|eine|the|to|a|an)\s+/i, '').trim()
   return (stripped.charAt(0) || jlptLevel || 'A1').toUpperCase()
 }
@@ -174,6 +194,11 @@ const FannedDeckCardsPreview = ({
   const offset = FAN_ARC_TRANSFORMS.length - fanCards.length
   const defaultFrontIdx = fanCards.length - 1
 
+  const cardHtmlLang = /^HSK[1-6]$/i.test(jlptLevel)
+    ? 'zh-Hans'
+    : /^N[1-5]$/i.test(jlptLevel)
+      ? 'ja'
+      : undefined
   return (
     <div
       className="relative z-10 flex items-end justify-center h-36 pt-3 pl-6"
@@ -246,6 +271,7 @@ const FannedDeckCardsPreview = ({
                 </span>
                 <div className="absolute inset-0 flex flex-col items-center justify-center px-2 pt-4 text-center gap-0.5">
                   <span
+                    lang={cardHtmlLang}
                     className={`font-brand font-black text-slate-900 break-words max-w-full text-center ${getAdaptiveTermSizeClass(
                       card.front_text
                     )}`}

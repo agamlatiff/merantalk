@@ -72,11 +72,14 @@ import { audioService } from '@/shared/services/audioService'
 import { useAudioStore } from '@/shared/store/audioStore'
 import { TierUpgradeBanner } from '@/shared/components/ui/TierUpgradeBanner'
 import {
+  formatCompactLevelLabel,
   getDefaultBeginnerLevel,
   getLanguageCatalogMeta,
   getLanguageLevelsForFilter,
   supportsKanaBoard,
+  supportsMandarinPinyinStudio,
 } from '@/shared/constants/languageCatalog'
+import { resolveSpeechLocale } from '@/shared/utils/speechLocale'
 import { checkLevelAccess, isUserPro } from '@/shared/utils/levelAccess'
 
 type SessionMode = 'lobby' | 'session' | 'complete'
@@ -103,6 +106,14 @@ const GERMAN_DECK_CATEGORY_OPTIONS: Array<{ value: string; label: string }> = [
   { value: 'work_study', label: 'Karier & Kampus' },
   { value: 'phrasal_idioms', label: 'Verba, Idiom & Kolokasi' },
   { value: 'academic_goethe', label: 'Akademik & Goethe' },
+]
+
+const MANDARIN_DECK_CATEGORY_OPTIONS: Array<{ value: string; label: string }> = [
+  { value: 'ALL', label: 'Semua Jenis Dek' },
+  { value: 'daily', label: 'Percakapan Harian' },
+  { value: 'work_study', label: 'Karier & Kampus' },
+  { value: 'pinyin_radicals', label: 'Pinyin & Radikal Hanzi' },
+  { value: 'academic_hsk', label: 'Kosakata Resmi HSK' },
 ]
 
 interface RatingOption {
@@ -185,14 +196,17 @@ export const FlashcardPage = () => {
   )
   const validLevelSet = useMemo(() => new Set(['ALL', ...levelCodes]), [levelCodes])
   const isGermanTrack = activeLanguageCode === 'de' || activeLanguageCode.startsWith('de-')
+  const isMandarinTrack = supportsMandarinPinyinStudio(activeLanguageCode)
   const categoryOptions = useMemo(
     () =>
       isJapaneseTrack
         ? JAPANESE_DECK_CATEGORY_OPTIONS
         : isGermanTrack
           ? GERMAN_DECK_CATEGORY_OPTIONS
-          : ENGLISH_DECK_CATEGORY_OPTIONS,
-    [isGermanTrack, isJapaneseTrack]
+          : isMandarinTrack
+            ? MANDARIN_DECK_CATEGORY_OPTIONS
+            : ENGLISH_DECK_CATEGORY_OPTIONS,
+    [isGermanTrack, isJapaneseTrack, isMandarinTrack]
   )
   const validCategorySet = useMemo(
     () => new Set(categoryOptions.map((opt) => opt.value)),
@@ -259,6 +273,7 @@ export const FlashcardPage = () => {
   }, [searchQuery])
 
   const [sessionTitle, setSessionTitle] = useState('')
+  const [sessionLanguageCode, setSessionLanguageCode] = useState<string | null>(null)
   const [activeDeckId, setActiveDeckId] = useState<string | null>(null)
   const [cardMap, setCardMap] = useState<Record<string, FlashcardCard>>({})
   const [queue, setQueue] = useState<string[]>([])
@@ -447,8 +462,13 @@ export const FlashcardPage = () => {
     },
   })
 
+  const activeSessionSpeechLocale = useMemo(
+    () => resolveSpeechLocale(sessionLanguageCode || activeLanguageCode),
+    [activeLanguageCode, sessionLanguageCode]
+  )
+
   const initSessionQueue = useCallback(
-    (cards: FlashcardCard[], title: string, deckId: string | null) => {
+    (cards: FlashcardCard[], title: string, deckId: string | null, langCode?: string | null) => {
       const nextMap: Record<string, FlashcardCard> = {}
       const nextQueue: string[] = []
       for (const card of cards) {
@@ -457,6 +477,7 @@ export const FlashcardPage = () => {
       }
       setActiveDeckId(deckId)
       setSessionTitle(title)
+      setSessionLanguageCode(langCode?.trim() || null)
       setCardMap(nextMap)
       setQueue(nextQueue)
       setRequeuedIds(new Set())
@@ -509,21 +530,36 @@ export const FlashcardPage = () => {
     )
   }
 
-  // Canonicalize lobby URL so active language's default level reflects explicitly in ?level=...
+  // Canonicalize lobby URL so active language's default level & category reflect cleanly
   useEffect(() => {
     if (mode !== 'lobby') return
     if (searchParams.has('deck') || searchParams.get('mode') === 'review') return
     const currentRaw = searchParams.get('level')
     const normalized = parseLevelParam(currentRaw)
-    if (!currentRaw || currentRaw.trim().toUpperCase() !== normalized) {
+    const rawCat = searchParams.get('category')
+    const staleCat =
+      rawCat !== null && parseCategoryParam(rawCat) !== rawCat.trim().toLowerCase()
+    const missingOrBadLevel =
+      !currentRaw || currentRaw.trim().toUpperCase() !== normalized
+    if (missingOrBadLevel || staleCat || (rawCat && categoryFilter === 'ALL')) {
       const next = new URLSearchParams(searchParams)
       next.set('level', levelFilter)
       if (categoryFilter === 'ALL') {
         next.delete('category')
+      } else {
+        next.set('category', categoryFilter)
       }
       setSearchParams(next, { replace: true })
     }
-  }, [categoryFilter, levelFilter, mode, parseLevelParam, searchParams, setSearchParams])
+  }, [
+    categoryFilter,
+    levelFilter,
+    mode,
+    parseCategoryParam,
+    parseLevelParam,
+    searchParams,
+    setSearchParams,
+  ])
 
   const startDeckSession = useCallback(
     async (deck: FlashcardDeck) => {
@@ -551,7 +587,7 @@ export const FlashcardPage = () => {
           setSessionError('Dek ini belum memiliki kartu.')
           return
         }
-        initSessionQueue(detail.cards, deck.title, deck.id)
+        initSessionQueue(detail.cards, deck.title, deck.id, detail.deck.language_code || deck.language_code)
       } catch {
         handledDeckParamRef.current = null
         setSearchParams(
@@ -633,7 +669,7 @@ export const FlashcardPage = () => {
         if (requestedDeckParam !== canonicalSlug) {
           setSearchParams({ deck: canonicalSlug }, { replace: true })
         }
-        initSessionQueue(detail.cards, detail.deck.title, detail.deck.id)
+        initSessionQueue(detail.cards, detail.deck.title, detail.deck.id, detail.deck.language_code)
       })
       .catch(() => {
         if (!cancelled) {
@@ -701,14 +737,14 @@ export const FlashcardPage = () => {
       const { autoPlayVoice, audioMode } = useAudioStore.getState()
       if (!autoPlayVoice || audioMode === 'muted') return
       audioService.stopSpeech()
-      audioService.speakLanguage(speakTarget, speechLocale)
+      audioService.speakLanguage(speakTarget, activeSessionSpeechLocale)
     }, 200)
 
     return () => {
       window.clearTimeout(timer)
       audioService.stopSpeech()
     }
-  }, [currentCard?.front_text, currentCard?.id, mode, reviewedCount, speechLocale])
+  }, [activeSessionSpeechLocale, currentCard?.front_text, currentCard?.id, mode, reviewedCount])
   const upcomingCards = useMemo(
     () =>
       queue
@@ -888,7 +924,7 @@ export const FlashcardPage = () => {
           exitToLobby()
           return
         }
-        initSessionQueue(detail.cards, detail.deck.title, detail.deck.id)
+        initSessionQueue(detail.cards, detail.deck.title, detail.deck.id, detail.deck.language_code)
       })
       .catch(() => {
         if (token !== replayRequestTokenRef.current) return
@@ -1093,7 +1129,7 @@ export const FlashcardPage = () => {
                       card={currentCard}
                       isFlipped={isFlipped}
                       disabled={reviewMutation.isPending}
-                      speechLocale={speechLocale}
+                      speechLocale={activeSessionSpeechLocale}
                       onToggleFlip={() => {
                         if (!reviewMutation.isPending) {
                           setIsFlipped((prev) => !prev)
@@ -1194,7 +1230,12 @@ export const FlashcardPage = () => {
           breadcrumbs={[
             { label: 'Beranda', to: '/curriculum' },
             { label: 'Flashcards' },
-            { label: levelFilter === 'ALL' ? 'Semua Level' : `${examBadgePrefix} ${levelFilter}` },
+            {
+              label:
+                levelFilter === 'ALL'
+                  ? 'Semua Level'
+                  : formatCompactLevelLabel(examBadgePrefix, levelFilter),
+            },
           ]}
         />
 
@@ -1250,6 +1291,7 @@ export const FlashcardPage = () => {
             <FlashcardHeroIllustration
               totalDue={totalDue}
               totalLearned={totalLearned}
+              languageCode={activeLanguageCode}
               className="hidden md:flex shrink-0"
             />
           </div>

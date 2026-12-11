@@ -3,7 +3,11 @@ import { useNavigate } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { isAxiosError } from 'axios'
 import { useAuthStore } from '@/features/auth/store/authStore'
-import { useActiveSpeechLocale } from '@/features/exercise/hooks/useActiveSpeechLocale'
+import {
+  useActiveLanguageCode,
+  useActiveSpeechLocale,
+} from '@/features/exercise/hooks/useActiveSpeechLocale'
+import { resolveSpeechLocale } from '@/shared/utils/speechLocale'
 import { useExerciseMedia } from '@/features/exercise/hooks/useExerciseMedia'
 import {
   EXAM_QUESTIONS_QUERY_KEY,
@@ -47,10 +51,12 @@ const isExamSessionExpiredError = (err: unknown): boolean =>
 /**
  * Headless controller hook powering the timed 4-pillar Readiness Exam (/exam/:langCode/:levelCode).
  */
-export const useReadinessExamPage = (levelId?: string) => {
+export const useReadinessExamPage = (levelId?: string, routeLangCode?: string) => {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const authUser = useAuthStore((state) => state.user)
+  const activeLanguageCode = useActiveLanguageCode()
+  const activeSpeechLocale = useActiveSpeechLocale()
   const userId = authUser?.id ?? 'anonymous'
 
   const [examMode, setExamMode] = useState<ExamMode>('certification')
@@ -110,8 +116,6 @@ export const useReadinessExamPage = (levelId?: string) => {
 
   const resolvedExamResult = examResult ?? (examMode === 'certification' ? passedResultQuery.data ?? null : null)
 
-  const speechLocale = useActiveSpeechLocale()
-
   const examSession = questionsQuery.data?.session ?? null
   const questions = useMemo(
     () => questionsQuery.data?.questions ?? [],
@@ -124,6 +128,13 @@ export const useReadinessExamPage = (levelId?: string) => {
       resolvedExamResult?.is_pro
   )
   const currentExercise = questions[currentIndex] ?? null
+  const effectiveLanguageCode =
+    currentExercise?.language_code?.trim().toLowerCase() ||
+    routeLangCode?.trim().toLowerCase() ||
+    activeLanguageCode
+  const speechLocale = effectiveLanguageCode
+    ? resolveSpeechLocale(effectiveLanguageCode)
+    : activeSpeechLocale
 
   const parsedContentById = useMemo(() => {
     const map: Record<string, ParsedExerciseContent> = {}
@@ -643,6 +654,8 @@ export const useReadinessExamPage = (levelId?: string) => {
     answeredCount,
     progressPercent,
     currentExercise,
+    languageCode: effectiveLanguageCode,
+    speechLocale,
     parsedContent: currentParsedContent,
     selectedTokenIndices: currentSelectedTokenIndices,
     selectedTokens: currentSelectedTokens,

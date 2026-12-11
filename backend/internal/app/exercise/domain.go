@@ -51,11 +51,11 @@ func SanitizeExercises(exercises []Exercise) []Exercise {
 				}
 			}
 			if ex.ExerciseType == ExerciseTypeFillBlank {
-				if trans, ok := cloned["translation"].(string); ok && isFillBlankTranslationSpoiler(trans, rawCorrect, cloned) {
+				if trans, ok := cloned["translation"].(string); ok && isFillBlankTranslationSpoilerForLanguage(trans, rawCorrect, cloned, ex.LanguageCode) {
 					delete(cloned, "translation")
 				}
 				if tpl, ok := cloned["sentence_template"].(string); ok {
-					sanitizedTpl := sanitizeFillBlankSentenceTemplate(tpl, rawCorrect)
+					sanitizedTpl := sanitizeFillBlankSentenceTemplateForLanguage(tpl, rawCorrect, ex.LanguageCode)
 					if sanitizedTpl == "" {
 						delete(cloned, "sentence_template")
 					} else if sanitizedTpl != tpl {
@@ -86,6 +86,7 @@ type Exercise struct {
 	ID                string         `json:"id"`
 	LessonID          *string        `json:"lesson_id,omitempty"`
 	GrammarPointID    *string        `json:"grammar_point_id,omitempty"`
+	LanguageCode      string         `json:"language_code,omitempty"`
 	SkillPillar       string         `json:"skill_pillar"`
 	ExerciseType      string         `json:"exercise_type"`
 	Prompt            string         `json:"prompt"`

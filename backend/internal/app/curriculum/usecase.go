@@ -488,7 +488,17 @@ func (u *usecase) getCurriculumInternal(ctx context.Context, userID string, lang
 		unlockedUnits = []UnitNodeResponse{}
 	}
 	if isGuest {
-		currentLessonID = applyGuestCurriculumUnlocks(unlockedUnits)
+		if requiredTierForLevel(selectedLevel.Code) == "guest" {
+			currentLessonID = applyGuestCurriculumUnlocks(unlockedUnits)
+		} else {
+			for i := range unlockedUnits {
+				unlockedUnits[i].IsUnlocked = false
+				for j := range unlockedUnits[i].Lessons {
+					unlockedUnits[i].Lessons[j].IsUnlocked = false
+				}
+			}
+			currentLessonID = nil
+		}
 	} else if !enrollment.IsActive {
 		for i := range unlockedUnits {
 			unlockedUnits[i].IsUnlocked = false
@@ -614,6 +624,15 @@ func (u *usecase) GetLessonDetail(ctx context.Context, userID string, lessonID s
 			return nil, fmt.Errorf("failed to resolve lesson proficiency level: %w", lvlErr)
 		}
 		if lvl != nil {
+			if lvl.LanguageID != "" {
+				lang, langErr := u.langRepo.GetLanguageByID(ctx, lvl.LanguageID)
+				if langErr != nil && !errors.Is(langErr, language.ErrLanguageNotFound) {
+					return nil, fmt.Errorf("failed to resolve lesson language: %w", langErr)
+				}
+				if lang != nil && !lang.IsActive {
+					return nil, language.ErrLanguageNotActive
+				}
+			}
 			if accessErr := u.checkLevelAccess(ctx, userID, lvl.Code); accessErr != nil {
 				return nil, accessErr
 			}
@@ -629,7 +648,7 @@ func (u *usecase) GetLessonDetail(ctx context.Context, userID string, lessonID s
 			}
 			return nil, fmt.Errorf("failed to verify lesson unlock status: %w", err)
 		}
-		if !unlocked && !u.isUserPro(ctx, userID) {
+		if !unlocked {
 			return nil, ErrLessonLocked
 		}
 		lesson.IsUnlocked = true
@@ -1034,8 +1053,12 @@ func (u *usecase) GetGrammarPointsByLevelFilter(ctx context.Context, userID stri
 		}
 	}
 
-	if strings.TrimSpace(levelCode) != "" {
-		if accessErr := u.checkLevelAccess(ctx, userID, levelCode); accessErr != nil {
+	normalizedLevel := strings.ToUpper(strings.TrimSpace(levelCode))
+	if normalizedLevel == "ALL" || normalizedLevel == "SEMUA" {
+		normalizedLevel = ""
+	}
+	if normalizedLevel != "" {
+		if accessErr := u.checkLevelAccess(ctx, userID, normalizedLevel); accessErr != nil {
 			return nil, accessErr
 		}
 	}
@@ -1044,14 +1067,14 @@ func (u *usecase) GetGrammarPointsByLevelFilter(ctx context.Context, userID stri
 	if !ok {
 		return []GrammarPoint{}, nil
 	}
-	points, err := filterRepo.GetGrammarPointsByLanguageCode(ctx, langCode, levelCode)
+	points, err := filterRepo.GetGrammarPointsByLanguageCode(ctx, langCode, normalizedLevel)
 	if err != nil {
 		return nil, err
 	}
 	if points == nil {
 		points = []GrammarPoint{}
 	}
-	if strings.TrimSpace(levelCode) == "" && len(points) > 0 {
+	if normalizedLevel == "" && len(points) > 0 {
 		isPro := userID != "" && u.isUserPro(ctx, userID)
 		filtered := make([]GrammarPoint, 0, len(points))
 		for i := range points {

@@ -19,7 +19,7 @@ import { useGuestTrialStore } from '@/features/auth/store/guestTrialStore'
 import { useUser } from '@/features/user/hooks/useUser'
 import { userService } from '@/features/user/services/userService'
 import { languageService } from '@/features/curriculum/services/languageService'
-import { supportsKanaBoard } from '@/shared/constants/languageCatalog'
+import { getLanguageTrackConfig } from '@/shared/constants/languageCatalog'
 import {
   curriculumService,
   CURRICULUM_QUERY_KEY,
@@ -662,11 +662,15 @@ export const useQuests = () => {
           break
         }
         case 'n5_mastery':
-        case 'a1_mastery': {
-          const isKanaTrack = supportsKanaBoard(activeLangCode)
-          const beginnerLevelCode = isKanaTrack ? 'N5' : 'A1'
+        case 'a1_mastery':
+        case 'hsk1_mastery': {
+          const trackCfg = getLanguageTrackConfig(activeLangCode)
+          const beginnerLevelCode = trackCfg.beginnerLevel
           const activeLevelCode = (levelExamSummary?.levelCode ?? beginnerLevelCode).toUpperCase()
-          const isBeginnerActiveLevel = activeLevelCode === 'N5' || activeLevelCode === 'A1'
+          const isBeginnerActiveLevel =
+            activeLevelCode === 'N5' ||
+            activeLevelCode === 'A1' ||
+            activeLevelCode === 'HSK1'
           if (isEarned) {
             currentProgress = 1
             targetProgress = 1

@@ -52,13 +52,13 @@ const BILLING_OPTIONS: readonly BillingOption[] = [
 ] as const
 
 const GUEST_FEATURES = [
-  'Akses materi dasar N5 & A1 tanpa perlu akun',
+  'Akses materi dasar N5, A1 & HSK 1 tanpa perlu akun',
   'Latihan kosakata, tata bahasa & audio penutur asli',
   'Coba langsung Flashcard & kuis interaktif',
 ] as const
 
 const FREE_ACCOUNT_FEATURES = [
-  'Akses penuh kurikulum N5–N3 (Jepang) & A1–B1 (Inggris US & Jerman)',
+  'Akses penuh kurikulum N5–N3, A1–B1 & HSK 1 dalam satu akun',
   'Progres, XP & streak tersimpan lintas perangkat',
   'Kartu kosakata yang muncul lagi tepat sebelum kamu lupa',
   'Belajar bertahap mengikuti rute unit',

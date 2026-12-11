@@ -13,6 +13,7 @@ Sebelum memperluas level mana pun, petakan kosakata & tata bahasa wajib dari 5 s
 | **Jerman (`de` A1–C2)** | 1. *CEFR Companion Volume*, 2. *Goethe-Zertifikat Wortliste / Modellsätze*, 3. *Netzwerk neu (Klett)*, 4. *Menschen (Hueber)*, 5. *DW Nicos Weg & vhs-Lernportal* |
 | **Inggris (`en-us` A1–C2)** | 1. *CEFR Core (A1–C2)*, 2. *Oxford 3000 / 5000*, 3. *British Council LearnEnglish*, 4. *English File / Cambridge Empower*, 5. *ETS TOEFL iBT Academic Standards* |
 | **Jepang (`ja` N5–N1)** | 1. *JLPT Official Specification*, 2. *JF Standard for Japanese-Language Education*, 3. *Minna no Nihongo*, 4. *Genki*, 5. *Tae Kim / Bunpro Grammar Progression* |
+| **Mandarin (`zh` HSK 1–6)** | 1. *HSK 2.0 & 3.0 Official Standards (Hanban / Chinese Testing International)*, 2. *Integrated Chinese*, 3. *HSK Standard Course (Jiang Liping)*, 4. *Chinese Grammar Wiki (AllSet Learning)*, 5. *PRC National Standard Stroke Order (GB 13000.1 / 通用规范汉字表)* |
 
 ---
 
@@ -25,6 +26,7 @@ Sebelum memperluas level mana pun, petakan kosakata & tata bahasa wajib dari 5 s
 | `units.unit_type` & `title` | `curriculum`, `diagnostic_exam` (`title` ≤ 100 char; exam akhir di `order_index` tertinggi) |
 | `lessons.slug` & `title`/`short_title` | `slug` ≤ 160 char unik kebab-case (`de-a1-u17-kosakata`); **`short_title` ≤ 48 char (`VARCHAR(48)`)** dan identik dengan `title` |
 | `flashcard_decks.category` (CEFR `de`/`en`) | `daily`, `work_study`, `phrasal_idioms`, `academic_goethe` (DE) / `academic_toefl` (EN) |
+| `flashcard_decks.category` (Mandarin `zh`) | `daily`, `work_study`, `pinyin_radicals`, `academic_hsk` |
 | `flashcard_decks.category` (Jepang `ja`) | Selaraskan ke bucket filter UI (`hiragana`, `katakana`, `kanji`, `vocab`) |
 
 ---

@@ -11,6 +11,7 @@ import {
 } from '@/features/curriculum/constants/grammarStyles'
 import { KodiCharacter, type KodiEmotion } from '@/shared/components/ui/KodiCharacter'
 import { GrammarCoverDecor } from '@/features/curriculum/components/GrammarCoverDecor'
+import { getLanguageTrackConfig } from '@/shared/constants/languageCatalog'
 import { triggerHaptic } from '@/shared/utils/haptics'
 
 interface EditorialCoverTheme {
@@ -225,8 +226,11 @@ export const GrammarEditorialCard: FC<GrammarEditorialCardProps> = ({
             {point.title}
           </h2>
 
-          {/* Wide formula & Romaji strip */}
-          <div className="rounded-2xl bg-gradient-to-r from-blue-50/90 via-indigo-50/45 to-white border border-blue-200/80 border-l-4 border-l-blue-500 px-4 py-2.5 space-y-0.5">
+          {/* Wide formula & Reading strip */}
+          <div
+            lang={getLanguageTrackConfig(languageCode).htmlLang}
+            className="rounded-2xl bg-gradient-to-r from-blue-50/90 via-indigo-50/45 to-white border border-blue-200/80 border-l-4 border-l-blue-500 px-4 py-2.5 space-y-0.5"
+          >
             <code className="block font-mono text-xs sm:text-sm font-extrabold text-blue-950 break-words">
               {point.formula}
             </code>

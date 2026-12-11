@@ -31,6 +31,7 @@ import {
   supportsEnglishAlphabetStudio,
   supportsGermanAlphabetStudio,
   supportsKanaBoard,
+  supportsMandarinPinyinStudio,
 } from '@/shared/constants/languageCatalog'
 import { triggerHaptic } from '@/shared/utils/haptics'
 
@@ -134,7 +135,17 @@ export const useAppLeftSidebar = () => {
                   tourId: 'nav-kana',
                 },
               ]
-            : []),
+            : supportsMandarinPinyinStudio(activeLanguageCode)
+              ? [
+                  {
+                    label: 'Pinyin',
+                    tooltip: 'Langkah 1 • 4 Nada Pinyin, Konsonan & Hanzi Dasar',
+                    href: '/alfabet/zh',
+                    icon: Translate,
+                    tourId: 'nav-kana',
+                  },
+                ]
+              : []),
       {
         label: 'Flashcard',
         tooltip:
@@ -142,7 +153,9 @@ export const useAppLeftSidebar = () => {
             ? `Langkah 2 • Flashcard (${flashcardDueCount} kartu siap diulas)`
             : supportsKanaBoard(activeLanguageCode)
               ? 'Langkah 2 • Kartu Huruf & Kosakata'
-              : 'Langkah 2 • Kartu Kosakata & Frasa',
+              : supportsMandarinPinyinStudio(activeLanguageCode)
+                ? 'Langkah 2 • Kartu Hanzi, Pinyin & Kosakata'
+                : 'Langkah 2 • Kartu Kosakata & Frasa',
         href: '/flashcards',
         icon: Cards,
         hasBadge: flashcardDueCount > 0,
@@ -173,7 +186,9 @@ export const useAppLeftSidebar = () => {
         label: 'Pro',
         tooltip: supportsKanaBoard(activeLanguageCode)
           ? 'Merantalk Pro • Buka JLPT N2 & N1'
-          : 'Merantalk Pro • Buka CEFR B2, C1 & C2',
+          : supportsMandarinPinyinStudio(activeLanguageCode)
+            ? 'Merantalk Pro • Buka HSK 4, 5 & 6'
+            : 'Merantalk Pro • Buka CEFR B2, C1 & C2',
         href: '/pricing',
         icon: Crown,
       },
@@ -188,7 +203,7 @@ export const useAppLeftSidebar = () => {
         (item.href.startsWith('/kana') &&
           location.pathname.startsWith('/kana')) ||
         (item.href.startsWith('/alfabet') &&
-          location.pathname.startsWith('/alfabet')) ||
+          (location.pathname.startsWith('/alfabet') || location.pathname === '/pinyin')) ||
         (item.href === '/grammar' &&
           location.pathname.startsWith('/grammar')) ||
         (item.href === '/flashcards' && location.pathname === '/flashcard'),

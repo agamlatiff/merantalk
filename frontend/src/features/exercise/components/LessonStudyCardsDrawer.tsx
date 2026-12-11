@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import type { KanaScriptType } from '@/features/curriculum/types/curriculum'
 import type { LessonIntroItem } from '@/features/exercise/constants/lessonIntroUtils'
 import { useActiveSpeechLocale } from '@/features/exercise/hooks/useActiveSpeechLocale'
+import { supportsMandarinPinyinStudio } from '@/shared/constants/languageCatalog'
 import { audioService } from '@/shared/services/audioService'
 import { triggerHaptic } from '@/shared/utils/haptics'
 import { isIpaText } from '@/shared/utils/phonetics'
@@ -14,6 +15,8 @@ interface LessonStudyCardsDrawerProps {
   isOpen: boolean
   items: LessonIntroItem[]
   kanaLinkScript?: KanaScriptType
+  speechLocale?: string
+  languageCode?: string
   onClose: () => void
 }
 
@@ -25,11 +28,25 @@ export const LessonStudyCardsDrawer = ({
   isOpen,
   items,
   kanaLinkScript,
+  speechLocale: speechLocaleProp,
+  languageCode,
   onClose,
 }: LessonStudyCardsDrawerProps) => {
   const [playingKey, setPlayingKey] = useState<string | null>(null)
   const [revealedIpaKeys, setRevealedIpaKeys] = useState<Record<string, boolean>>({})
-  const speechLocale = useActiveSpeechLocale()
+  const activeSpeechLocale = useActiveSpeechLocale()
+  const speechLocale = speechLocaleProp || activeSpeechLocale
+  const htmlLang =
+    languageCode === 'zh' || speechLocale.startsWith('zh')
+      ? 'zh-Hans'
+      : languageCode === 'ja' || speechLocale.startsWith('ja')
+        ? 'ja'
+        : languageCode === 'de' || speechLocale.startsWith('de')
+          ? 'de'
+          : 'en'
+  const showMandarinStudioLink =
+    !kanaLinkScript &&
+    (supportsMandarinPinyinStudio(languageCode) || speechLocale.startsWith('zh'))
   const onCloseRef = useRef(onClose)
 
   useEffect(() => {
@@ -119,7 +136,10 @@ export const LessonStudyCardsDrawer = ({
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0 space-y-1">
-                      <span className="text-2xl font-black text-slate-900 block leading-tight break-words">
+                      <span
+                        lang={htmlLang}
+                        className="text-2xl font-black text-slate-900 block leading-tight break-words"
+                      >
                         {item.symbol}
                       </span>
                       {isIpaText(item.reading) ? (
@@ -198,7 +218,7 @@ export const LessonStudyCardsDrawer = ({
           )}
         </div>
 
-        {kanaLinkScript && (
+        {kanaLinkScript ? (
           <footer className="px-5 py-3.5 border-t-2 border-slate-100 bg-slate-50 flex items-center justify-between gap-2">
             <span className="text-[11px] font-semibold text-slate-500">
               Ingin lihat tabel lengkap?
@@ -216,6 +236,20 @@ export const LessonStudyCardsDrawer = ({
               →
             </Link>
           </footer>
+        ) : (
+          showMandarinStudioLink && (
+            <footer className="px-5 py-3.5 border-t-2 border-slate-100 bg-slate-50 flex items-center justify-between gap-2">
+              <span className="text-[11px] font-semibold text-slate-500">
+                Butuh cek 4 nada &amp; Pinyin?
+              </span>
+              <Link
+                to="/alfabet/zh"
+                className="text-xs font-brand font-black text-amber-700 hover:text-amber-800 hover:underline"
+              >
+                Buka Studio Pinyin &amp; 4 Nada →
+              </Link>
+            </footer>
+          )
         )}
       </div>
     </div>

@@ -165,3 +165,21 @@ func TestResolveVoiceID_GermanDefaultAndOverride(t *testing.T) {
 		t.Fatalf("unexpected German audio URL: %q", res.AudioURL)
 	}
 }
+
+func TestResolveVoiceID_MandarinGoogleAzureAndOverride(t *testing.T) {
+	for _, rawLocale := range []string{"zh", "zh-CN", "zh-Hans", "cmn", "cmn-CN", "cmn-Hans-CN"} {
+		norm, ok := audio.NormalizeLocale(rawLocale)
+		if !ok || norm != "zh-CN" {
+			t.Fatalf("NormalizeLocale(%q) = (%q, %v), want (\"zh-CN\", true)", rawLocale, norm, ok)
+		}
+	}
+	if got := audio.ResolveVoiceID("zh-CN", config.AudioConfig{TTSProvider: "google"}); got != "cmn-CN-Wavenet-D" {
+		t.Fatalf("expected Google Mandarin default cmn-CN-Wavenet-D, got %q", got)
+	}
+	if got := audio.ResolveVoiceID("zh-CN", config.AudioConfig{TTSProvider: "azure"}); got != "zh-CN-XiaoxiaoNeural" {
+		t.Fatalf("expected Azure Mandarin default zh-CN-XiaoxiaoNeural, got %q", got)
+	}
+	if got := audio.ResolveVoiceID("zh-CN", config.AudioConfig{TTSProvider: "google", VoiceZH: "cmn-CN-Wavenet-A"}); got != "cmn-CN-Wavenet-A" {
+		t.Fatalf("expected overridden Mandarin voice cmn-CN-Wavenet-A, got %q", got)
+	}
+}

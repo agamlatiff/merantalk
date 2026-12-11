@@ -2466,6 +2466,7 @@ func TestProUserUnitSkipPrivilege(t *testing.T) {
 	uRepo.Users["user-free"] = &user.User{
 		UserAccount: user.UserAccount{ID: "user-free", SubscriptionTier: "free"},
 	}
+	cRepo.ProUsers["user-pro"] = true
 
 	uc := curriculum.NewUsecase(cRepo, lRepo, eRepo, uRepo, nil)
 
@@ -2518,5 +2519,53 @@ func TestProUserUnitSkipPrivilege(t *testing.T) {
 	}
 	if _, err := uc.GetLessonDetail(ctx, "user-free", "lesson-3-2"); !errors.Is(err, curriculum.ErrLessonLocked) {
 		t.Fatalf("expected ErrLessonLocked for Free user opening Unit 3 Lesson 2 out of order, got %v", err)
+	}
+}
+
+func TestGetGrammarPointsByLevelFilter_AllNormalizationPreventsProLeak(t *testing.T) {
+	ctx := context.Background()
+	cRepo := curriculum.NewMockRepository()
+	lRepo := language.NewMockRepository()
+	eRepo := exercise.NewMockRepository()
+	uRepo := user.NewMockRepository()
+
+	lRepo.Languages["lang-zh"] = &language.Language{ID: "lang-zh", Code: "zh", Name: "Mandarin", IsActive: true}
+	cRepo.GrammarPoints["gp-hsk1"] = &curriculum.GrammarPoint{ID: "gp-hsk1", LevelCode: "HSK1", Code: "GP-ZH-HSK1-001", Title: "Kalimat 是"}
+	cRepo.GrammarPoints["gp-hsk2"] = &curriculum.GrammarPoint{ID: "gp-hsk2", LevelCode: "HSK2", Code: "GP-ZH-HSK2-001", Title: "Perbandingan 比"}
+	cRepo.GrammarPoints["gp-hsk4"] = &curriculum.GrammarPoint{ID: "gp-hsk4", LevelCode: "HSK4", Code: "GP-ZH-HSK4-001", Title: "Struktur Lanjutan"}
+
+	uRepo.Users["user-free"] = &user.User{
+		UserAccount: user.UserAccount{ID: "user-free", SubscriptionTier: "free"},
+	}
+
+	uc := curriculum.NewUsecase(cRepo, lRepo, eRepo, uRepo, nil)
+	filterUC, ok := uc.(interface {
+		GetGrammarPointsByLevelFilter(context.Context, string, string, string) ([]curriculum.GrammarPoint, error)
+	})
+	if !ok {
+		t.Fatal("expected usecase to implement GetGrammarPointsByLevelFilter")
+	}
+
+	for _, rawFilter := range []string{"", "ALL", "all", "SEMUA"} {
+		guestPts, err := filterUC.GetGrammarPointsByLevelFilter(ctx, "", "zh", rawFilter)
+		if err != nil {
+			t.Fatalf("guest filter %q failed: %v", rawFilter, err)
+		}
+		if len(guestPts) != 1 || guestPts[0].LevelCode != "HSK1" {
+			t.Fatalf("guest filter %q expected only HSK1, got %+v", rawFilter, guestPts)
+		}
+
+		freePts, err := filterUC.GetGrammarPointsByLevelFilter(ctx, "user-free", "zh", rawFilter)
+		if err != nil {
+			t.Fatalf("free filter %q failed: %v", rawFilter, err)
+		}
+		for _, pt := range freePts {
+			if pt.LevelCode == "HSK4" {
+				t.Fatalf("free filter %q leaked Pro grammar point %+v", rawFilter, pt)
+			}
+		}
+		if len(freePts) != 2 {
+			t.Fatalf("free filter %q expected 2 points (HSK1+HSK2), got %d", rawFilter, len(freePts))
+		}
 	}
 }

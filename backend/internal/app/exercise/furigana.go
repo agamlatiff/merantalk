@@ -409,9 +409,17 @@ func IsFillBlankTranslationSpoiler(translation string, correctAnswer string, con
 }
 
 // EnrichExerciseFurigana populates non-spoiler content["furigana"] readings for visible Kanji
-// on student-safe lesson and SRS review exercises while skipping Kanji-reading quizzes and hidden listening audio_text.
+// on student-safe Japanese lesson and SRS review exercises while skipping non-Japanese languages,
+// Kanji-reading quizzes, and hidden listening audio_text.
 func EnrichExerciseFurigana(rawEx Exercise, sanitized *Exercise) {
 	if sanitized == nil || hasFuriganaArray(sanitized.Content) {
+		return
+	}
+	langCode := strings.TrimSpace(rawEx.LanguageCode)
+	if langCode == "" {
+		langCode = strings.TrimSpace(sanitized.LanguageCode)
+	}
+	if langCode != "" && !isJapaneseLanguageCode(langCode) {
 		return
 	}
 	if isKanjiReadingQuestion(rawEx.Prompt) {
@@ -571,7 +579,9 @@ func optionsHaveParenRomaji(optionTexts []string) bool {
 	return false
 }
 
-func resolveListeningComprehensionHint(promptLower string) string {
+func resolveListeningComprehensionHint(promptLower string, langCode string) string {
+	isJA := strings.TrimSpace(langCode) == "" || isJapaneseLanguageCode(langCode)
+	isZH := isChineseLanguageCode(langCode)
 	switch {
 	case strings.Contains(promptLower, "angka berapa") || strings.Contains(promptLower, "nomor berapa"):
 		return "Fokus dengarkan penyebutan angka pada audio (gunakan 0.6x Pelan bila cepat), lalu cocokkan dengan bilangan di pilihan."
@@ -579,7 +589,13 @@ func resolveListeningComprehensionHint(promptLower string) string {
 		strings.Contains(promptLower, "siapa ") ||
 		strings.Contains(promptLower, "nama pembicara") ||
 		strings.Contains(promptLower, "nama orang"):
-		return "Fokus dengarkan nama orang atau subjek pada audio (biasanya disebut sebelum partikel は atau です)."
+		if isJA {
+			return "Fokus dengarkan nama orang atau subjek pada audio (biasanya disebut sebelum partikel は atau です)."
+		}
+		if isZH {
+			return "Fokus dengarkan nama orang atau subjek di awal kalimat audio (misalnya sebelum 叫 atau 是)."
+		}
+		return "Fokus dengarkan nama pembicara atau subjek utama pada awal kalimat audio."
 	case strings.Contains(promptLower, "di mana") ||
 		strings.Contains(promptLower, "dimana") ||
 		strings.Contains(promptLower, "letak") ||
@@ -594,18 +610,33 @@ func resolveListeningComprehensionHint(promptLower string) string {
 	case strings.Contains(promptLower, "mengapa") ||
 		strings.Contains(promptLower, "kenapa") ||
 		strings.Contains(promptLower, "alasan"):
-		return "Fokus dengarkan bagian sebab-akibat yang sering ditandai kata penghubung alasan seperti から (karena) pada audio."
+		if isJA {
+			return "Fokus dengarkan bagian sebab-akibat yang sering ditandai kata penghubung alasan seperti から (karena) pada audio."
+		}
+		if isZH {
+			return "Fokus dengarkan bagian sebab atau alasan yang disebutkan pembicara pada audio (putar 0.6x Pelan bila cepat)."
+		}
+		return "Fokus dengarkan klausa alasan atau sebab-akibat yang disebutkan pembicara pada audio."
 	case strings.Contains(promptLower, "ajakan") ||
 		strings.Contains(promptLower, "diajak") ||
 		strings.Contains(promptLower, "himbauan") ||
 		strings.Contains(promptLower, "diminta") ||
 		strings.Contains(promptLower, "permintaan"):
-		return "Fokus dengarkan kata kerja utama dan akhiran ajakan/permintaan di akhir kalimat audio (mis. ～ませんか atau ～てください)."
+		if isJA {
+			return "Fokus dengarkan kata kerja utama dan akhiran ajakan/permintaan di akhir kalimat audio (mis. ～ませんか atau ～てください)."
+		}
+		if isZH {
+			return "Fokus dengarkan kata kerja utama dan penanda sopan/ajakan pada audio (mis. 请 atau 吧)."
+		}
+		return "Fokus dengarkan kata kerja utama dan ungkapan permintaan atau ajakan pada audio."
 	case strings.Contains(promptLower, "setelah") ||
 		strings.Contains(promptLower, "urutan") ||
 		strings.Contains(promptLower, "sedang dilakukan") ||
 		strings.Contains(promptLower, "dilakukan"):
-		return "Fokus dengarkan urutan kata kerja pada audio (bentuk ～て menandai kegiatan pertama diikuti aksi berikutnya)."
+		if isJA {
+			return "Fokus dengarkan urutan kata kerja pada audio (bentuk ～て menandai kegiatan pertama diikuti aksi berikutnya)."
+		}
+		return "Fokus dengarkan urutan kata kerja dan keterangan waktu pada audio."
 	case strings.Contains(promptLower, "pendapat") ||
 		strings.Contains(promptLower, "penilaian") ||
 		strings.Contains(promptLower, "perbandingan") ||
@@ -628,18 +659,27 @@ func BuildListeningContextualHint(
 	promptLower := strings.ToLower(strings.TrimSpace(rawEx.Prompt))
 	optionTexts := extractListeningOptionTexts(rawEx)
 	audioText := contentStringFromMap(rawEx.Content, "audio_text")
+	isJA := strings.TrimSpace(rawEx.LanguageCode) == "" || isJapaneseLanguageCode(rawEx.LanguageCode)
+	isZH := isChineseLanguageCode(rawEx.LanguageCode)
 	cleanJapaneseRunes := extractJapaneseScriptRunes(audioText)
 
 	// Priority 1: Prompt-driven comprehension cues (siapa / di mana / kapan / alasan / urutan / pendapat / ajakan / angka)
-	if cue := resolveListeningComprehensionHint(promptLower); cue != "" {
+	if cue := resolveListeningComprehensionHint(promptLower, rawEx.LanguageCode); cue != "" {
 		if strings.TrimSpace(grammarFormula) != "" {
 			return fmt.Sprintf("%s Perhatikan pola: %s.", cue, strings.TrimSpace(grammarFormula))
 		}
 		return cue
 	}
 
-	// Priority 2: Script/kana choice questions (options are written in Japanese script)
-	if optionsContainJapanese(optionTexts) {
+	// Priority 2: Script/character choice questions
+	if isZH {
+		if len(cleanJapaneseRunes) >= 1 {
+			return "Dengarkan bunyi Pinyin dan kontur 4 nada pada audio (putar 0.6x Pelan bila perlu), lalu cocokkan dengan Hanzi atau arti yang tepat."
+		}
+		return "Dengarkan audio Mandarin (Normal & 0.6x Pelan) dengan teliti, perhatikan nada dan bunyi awalnya."
+	}
+
+	if isJA && optionsContainJapanese(optionTexts) {
 		if trimmedMnemonic := strings.TrimSpace(kanaMnemonic); trimmedMnemonic != "" {
 			safeMnemonic := trimmedMnemonic
 			if trimmedAudio := strings.TrimSpace(audioText); trimmedAudio != "" {
@@ -661,7 +701,7 @@ func BuildListeningContextualHint(
 		return fmt.Sprintf("Perhatikan pola %s (%s) yang terdengar pada kalimat audio, lalu cocokkan dengan artinya di pilihan.", strings.TrimSpace(grammarTitle), strings.TrimSpace(grammarFormula))
 	}
 
-	if len(cleanJapaneseRunes) >= 1 && len(cleanJapaneseRunes) <= 6 {
+	if isJA && len(cleanJapaneseRunes) >= 1 && len(cleanJapaneseRunes) <= 6 {
 		firstChar := string(cleanJapaneseRunes[0])
 		firstReading := KanaToRomaji(firstChar)
 		if !optionsContainSubstring(optionTexts, firstChar) &&
@@ -686,7 +726,7 @@ func BuildListeningContextualHint(
 		return "Kenali situasi sosial ungkapan pada audio (sapaan waktu, perkenalan, terima kasih, atau maaf), lalu pilih padanan artinya yang tepat."
 	}
 
-	return "Tangkap kata kunci utama (subjek, objek, atau kata kerja di akhir kalimat) pada audio untuk memilih makna yang paling sesuai."
+	return "Tangkap kata kunci utama pada audio (putar 0.6x Pelan bila perlu) untuk memilih makna yang paling sesuai."
 }
 
 // BuildFallbackSRSContextualHint generates a spoiler-free hint for exercises reviewed inside /review
@@ -700,10 +740,17 @@ func BuildFallbackSRSContextualHint(rawEx Exercise) string {
 		return jsonHint
 	}
 
+	isJA := strings.TrimSpace(rawEx.LanguageCode) == "" || isJapaneseLanguageCode(rawEx.LanguageCode)
+	isZH := isChineseLanguageCode(rawEx.LanguageCode)
+	readingCue := contentStringFromMap(content, "pinyin")
+	if readingCue == "" {
+		readingCue = contentStringFromMap(content, "romaji")
+	}
+
 	switch rawEx.ExerciseType {
 	case ExerciseTypeFillBlank:
 		trans := contentStringFromMap(content, "translation")
-		if trans != "" && !isFillBlankTranslationSpoiler(trans, rawEx.CorrectAnswer, content) {
+		if trans != "" && !isFillBlankTranslationSpoilerForLanguage(trans, rawEx.CorrectAnswer, content, rawEx.LanguageCode) {
 			return fmt.Sprintf("Cari huruf atau kata yang melengkapi arti: %q.", trans)
 		}
 		return "Perhatikan konteks kata sebelum dan sesudah bagian kosong."
@@ -711,26 +758,38 @@ func BuildFallbackSRSContextualHint(rawEx Exercise) string {
 	case ExerciseTypeSentenceBuilder:
 		tokens := strings.Fields(rawEx.CorrectAnswer)
 		if isSingleRuneSlice(tokens) && len(tokens) > 0 {
-			if romaji := contentStringFromMap(content, "romaji"); romaji != "" {
-				return fmt.Sprintf("Susun tepat %d huruf sesuai pelafalan %q (abaikan huruf pengecoh).", len(tokens), romaji)
+			if readingCue != "" {
+				return fmt.Sprintf("Susun tepat %d huruf sesuai pelafalan %q (abaikan huruf pengecoh).", len(tokens), readingCue)
 			}
 			return fmt.Sprintf("Susun tepat %d huruf yang membentuk kata sesuai arti soal.", len(tokens))
 		}
 		if len(tokens) > 0 {
-			return fmt.Sprintf("Susun tepat %d potongan sesuai pola kalimat Jepang (topik/subjek di depan, predikat di akhir).", len(tokens))
+			if isJA {
+				return fmt.Sprintf("Susun tepat %d potongan sesuai pola kalimat Jepang (topik/subjek di depan, predikat di akhir).", len(tokens))
+			}
+			if isZH {
+				return fmt.Sprintf("Susun tepat %d potongan sesuai urutan kalimat Mandarin (Subjek + Waktu/Tempat + Kata Kerja + Objek).", len(tokens))
+			}
+			return fmt.Sprintf("Susun tepat %d potongan kata sesuai urutan kalimat yang alami.", len(tokens))
 		}
-		return "Susun kata-kata inti sesuai urutan tata bahasa Jepang."
+		if isJA {
+			return "Susun kata-kata inti sesuai urutan tata bahasa Jepang."
+		}
+		if isZH {
+			return "Susun kata-kata inti sesuai urutan tata bahasa Mandarin (S + V + O)."
+		}
+		return "Susun kata-kata inti menjadi kalimat utuh yang tepat."
 
 	case ExerciseTypeListeningChoice:
-		return BuildListeningContextualHint(rawEx, contentStringFromMap(content, "romaji"), "", "", "")
+		return BuildListeningContextualHint(rawEx, readingCue, "", "", "")
 
 	case ExerciseTypeSpeakingRepeat:
 		breakdown := contentStringSliceFromMap(content, "phonetic_breakdown")
 		if len(breakdown) > 0 {
 			return fmt.Sprintf("Ucapkan perlahan per suku kata: %s.", strings.Join(breakdown, " · "))
 		}
-		if romaji := contentStringFromMap(content, "romaji"); romaji != "" {
-			return fmt.Sprintf("Ikuti irama pelafalan: %s.", romaji)
+		if readingCue != "" {
+			return fmt.Sprintf("Ikuti irama pelafalan: %s.", readingCue)
 		}
 		return "Putar audio Normal satu kali, lalu tirukan pelafalannya dengan suara jelas."
 
@@ -738,10 +797,23 @@ func BuildFallbackSRSContextualHint(rawEx Exercise) string {
 		return "Ikuti urutan goresan dengan rapi untuk huruf ini."
 
 	case ExerciseTypeFreeTyping:
-		if trans := contentStringFromMap(content, "target_translation"); trans != "" {
-			return fmt.Sprintf("Ketik padanan bahasa Jepang untuk %q (boleh menggunakan Kanji, Hiragana, atau Romaji).", trans)
+		trans := contentStringFromMap(content, "target_translation")
+		if isZH {
+			if trans != "" {
+				return fmt.Sprintf("Ketik padanan bahasa Mandarin untuk %q (boleh menggunakan Hanzi atau Pinyin).", trans)
+			}
+			return "Ketik jawaban dalam bahasa Mandarin (Hanzi atau Pinyin) sesuai konteks soal."
 		}
-		return "Ketik jawaban dalam bahasa Jepang (Kanji, Hiragana, atau Romaji) sesuai konteks soal."
+		if isJA {
+			if trans != "" {
+				return fmt.Sprintf("Ketik padanan bahasa Jepang untuk %q (boleh menggunakan Kanji, Hiragana, atau Romaji).", trans)
+			}
+			return "Ketik jawaban dalam bahasa Jepang (Kanji, Hiragana, atau Romaji) sesuai konteks soal."
+		}
+		if trans != "" {
+			return fmt.Sprintf("Ketik padanan kalimat untuk %q sesuai konteks soal.", trans)
+		}
+		return "Ketik jawaban yang paling tepat sesuai konteks soal."
 
 	default:
 		return "Perhatikan pola kalimat dan kosakata kunci sebelum menjawab."

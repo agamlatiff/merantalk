@@ -27,8 +27,15 @@ var comparablePunctuationReplacer = strings.NewReplacer(
 	"\u3000", " ",
 	"。", " ",
 	"、", " ",
+	"，", " ",
+	"：", " ",
+	"；", " ",
 	"？", " ",
 	"！", " ",
+	"（", " ",
+	"）", " ",
+	"《", " ",
+	"》", " ",
 	"「", " ",
 	"」", " ",
 	"・", " ",
@@ -41,10 +48,67 @@ var comparablePunctuationReplacer = strings.NewReplacer(
 	"‘", "'",
 	".", " ",
 	",", " ",
+	":", " ",
+	";", " ",
 	"?", " ",
 	"!", " ",
 	"\"", " ",
 )
+
+func isJapaneseLanguageCode(code string) bool {
+	c := strings.ToLower(strings.TrimSpace(code))
+	return c == "ja" || strings.HasPrefix(c, "ja-")
+}
+
+func isChineseLanguageCode(code string) bool {
+	c := strings.ToLower(strings.TrimSpace(code))
+	return c == "zh" || strings.HasPrefix(c, "zh-") || c == "cmn" || strings.HasPrefix(c, "cmn-")
+}
+
+var pinyinDiacriticReplacer = strings.NewReplacer(
+	"ā", "a", "á", "a", "ǎ", "a", "à", "a",
+	"ē", "e", "é", "e", "ě", "e", "è", "e",
+	"ī", "i", "í", "i", "ǐ", "i", "ì", "i",
+	"ō", "o", "ó", "o", "ǒ", "o", "ò", "o",
+	"ū", "u", "ú", "u", "ǔ", "u", "ù", "u",
+	"ǖ", "u", "ǘ", "u", "ǚ", "u", "ǜ", "u", "ü", "u",
+	"ń", "n", "ň", "n", "ǹ", "n",
+	"ḿ", "m",
+	"v", "u",
+)
+
+// foldPinyinDiacritics normalizes tone-marked or tone-numbered Pinyin (e.g. "nǐ hǎo", "ni3 hao3", "lǜ", "lv4")
+// into tone-stripped lowercase comparable strings ("ni hao", "lu") for forgiving beginner typing evaluation.
+func foldPinyinDiacritics(raw string) (withSpaces string, collapsed string) {
+	lower := strings.ToLower(strings.TrimSpace(raw))
+	if lower == "" {
+		return "", ""
+	}
+	lower = comparablePunctuationReplacer.Replace(lower)
+	lower = pinyinDiacriticReplacer.Replace(lower)
+	// Strip tone digits 1-5 immediately following ASCII letters (e.g. "ni3 hao3" -> "ni hao", "ma5" -> "ma")
+	runes := []rune(lower)
+	var b strings.Builder
+	b.Grow(len(lower))
+	for i, r := range runes {
+		if r >= '1' && r <= '5' && i > 0 && runes[i-1] >= 'a' && runes[i-1] <= 'z' {
+			b.WriteByte(' ')
+			continue
+		}
+		if r == '\'' || r == '-' {
+			b.WriteByte(' ')
+			continue
+		}
+		b.WriteRune(r)
+	}
+	fields := strings.Fields(b.String())
+	if len(fields) == 0 {
+		return "", ""
+	}
+	withSpaces = strings.Join(fields, " ")
+	collapsed = strings.Join(fields, "")
+	return withSpaces, collapsed
+}
 
 var kanjiToHiraganaSpeechReplacer = strings.NewReplacer(
 	// Preserve JLPT N5 token before single-digit Arabic replacements
@@ -748,18 +812,19 @@ func normalizeRomajiPhonetics(raw string) string {
 	return strings.Join(fields, "")
 }
 
-func normalizeSpeechCandidate(raw string) []string {
+func normalizeSpeechCandidate(raw string, allowJapaneseFolding bool) []string {
 	trimmed := strings.TrimSpace(raw)
 	if trimmed == "" {
 		return nil
 	}
-	folded := foldKatakanaAndKanjiSpeech(trimmed)
 	variants := []string{
 		trimmed,
-		folded,
 		strings.ReplaceAll(trimmed, "-", " "),
 		strings.ReplaceAll(trimmed, "-", ""),
-		strings.ReplaceAll(folded, "-", ""),
+	}
+	if allowJapaneseFolding {
+		folded := foldKatakanaAndKanjiSpeech(trimmed)
+		variants = append(variants, folded, strings.ReplaceAll(folded, "-", ""))
 	}
 	if parenIdx := strings.Index(trimmed, "("); parenIdx > 0 {
 		noParen := strings.TrimSpace(trimmed[:parenIdx])
@@ -767,13 +832,44 @@ func normalizeSpeechCandidate(raw string) []string {
 			variants = append(variants, noParen, strings.ReplaceAll(noParen, "-", ""))
 		}
 	}
+	if fullParenIdx := strings.Index(trimmed, "（"); fullParenIdx > 0 {
+		noParen := strings.TrimSpace(trimmed[:fullParenIdx])
+		if noParen != "" {
+			variants = append(variants, noParen, strings.ReplaceAll(noParen, "-", ""))
+		}
+	}
 	return variants
 }
 
+func isJapaneseExercise(ex *Exercise) bool {
+	if ex == nil {
+		return false
+	}
+	if strings.TrimSpace(ex.LanguageCode) != "" {
+		return isJapaneseLanguageCode(ex.LanguageCode)
+	}
+	if containsJapaneseScript(ex.CorrectAnswer) {
+		return true
+	}
+	for _, acc := range ex.AcceptableAnswers {
+		if containsJapaneseScript(acc) {
+			return true
+		}
+	}
+	if ex.Content != nil {
+		for _, key := range []string{"display_text", "audio_text", "phrase"} {
+			if s, ok := ex.Content[key].(string); ok && containsJapaneseScript(s) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 // EvaluateExerciseAnswer evaluates a user answer using standard grading plus:
-// - strict trimmed exact matching for writing_trace exercises, and
-// - tolerant Japanese normalization (case/punctuation/Katakana->Hiragana/Kanji speech folding + romaji phonetics)
-//   for speaking_repeat and free_typing exercises.
+// - strict trimmed exact matching for writing_trace exercises,
+// - tolerant Japanese normalization (Katakana->Hiragana/Kanji speech folding + romaji phonetics) strictly for ja, and
+// - tolerant Mandarin Pinyin normalization (tone-mark / tone-number / ü-v folding) for zh.
 func (h *Helper) EvaluateExerciseAnswer(ex *Exercise, userAnswer string) bool {
 	if ex == nil {
 		return false
@@ -801,19 +897,22 @@ func (h *Helper) EvaluateExerciseAnswer(ex *Exercise, userAnswer string) bool {
 		return false
 	}
 
+	allowJapanese := isJapaneseExercise(ex)
+	allowMandarin := isChineseLanguageCode(ex.LanguageCode)
+
 	candidates := make([]string, 0, 16)
-	candidates = append(candidates, normalizeSpeechCandidate(ex.CorrectAnswer)...)
+	candidates = append(candidates, normalizeSpeechCandidate(ex.CorrectAnswer, allowJapanese)...)
 	for _, acc := range ex.AcceptableAnswers {
-		candidates = append(candidates, normalizeSpeechCandidate(acc)...)
+		candidates = append(candidates, normalizeSpeechCandidate(acc, allowJapanese)...)
 	}
 	if ex.Content != nil {
-		contentKeys := []string{"display_text", "audio_text", "phrase", "romaji"}
+		contentKeys := []string{"display_text", "audio_text", "phrase", "romaji", "pinyin"}
 		if ex.ExerciseType == ExerciseTypeFreeTyping {
 			contentKeys = append(contentKeys, "reading")
 		}
 		for _, key := range contentKeys {
 			if s, ok := ex.Content[key].(string); ok {
-				candidates = append(candidates, normalizeSpeechCandidate(s)...)
+				candidates = append(candidates, normalizeSpeechCandidate(s, allowJapanese)...)
 			}
 		}
 		if rawBreakdown, ok := ex.Content["phonetic_breakdown"].([]any); ok {
@@ -835,9 +934,8 @@ func (h *Helper) EvaluateExerciseAnswer(ex *Exercise, userAnswer string) bool {
 		}
 	}
 
-	// Include spaced KanaToRomaji variants for free_typing candidates so Hiragana/mapped-Kanji answers
-	// match spaced romaji cleanly even when acceptable_answers omits a romaji variant.
-	if ex.ExerciseType == ExerciseTypeFreeTyping {
+	// Include spaced KanaToRomaji variants strictly for Japanese free_typing candidates.
+	if allowJapanese && ex.ExerciseType == ExerciseTypeFreeTyping {
 		baseCount := len(candidates)
 		for i := 0; i < baseCount; i++ {
 			if rom := KanaToRomaji(candidates[i]); rom != "" {
@@ -859,7 +957,7 @@ func (h *Helper) EvaluateExerciseAnswer(ex *Exercise, userAnswer string) bool {
 		}
 	}
 
-	userVariants := normalizeSpeechCandidate(userAnswer)
+	userVariants := normalizeSpeechCandidate(userAnswer, allowJapanese)
 	for _, userVariant := range userVariants {
 		uSpaces, uCollapsed := normalizeComparableAnswer(userVariant)
 		if uSpaces == "" {
@@ -875,18 +973,46 @@ func (h *Helper) EvaluateExerciseAnswer(ex *Exercise, userAnswer string) bool {
 		}
 	}
 
-	hasJapaneseCandidate := containsJapaneseScript(ex.CorrectAnswer)
-	for _, cand := range candidates {
-		if hasJapaneseCandidate {
-			break
+	// Mandarin Pinyin tone-diacritic / tone-digit forgiving match (e.g. "nǐ hǎo" <-> "ni hao" <-> "ni3 hao3").
+	if allowMandarin {
+		pinyinSpacesSet := make(map[string]struct{}, len(candidates))
+		pinyinCollapsedSet := make(map[string]struct{}, len(candidates))
+		for _, cand := range candidates {
+			if containsCJK(cand) {
+				continue
+			}
+			pSpaces, pCollapsed := foldPinyinDiacritics(cand)
+			if pSpaces == "" {
+				continue
+			}
+			pinyinSpacesSet[pSpaces] = struct{}{}
+			if pCollapsed != "" {
+				pinyinCollapsedSet[pCollapsed] = struct{}{}
+			}
 		}
-		if containsJapaneseScript(cand) {
-			hasJapaneseCandidate = true
+		if len(pinyinSpacesSet) > 0 {
+			for _, userVariant := range userVariants {
+				if containsCJK(userVariant) {
+					continue
+				}
+				uSpaces, uCollapsed := foldPinyinDiacritics(userVariant)
+				if uSpaces == "" {
+					continue
+				}
+				if _, ok := pinyinSpacesSet[uSpaces]; ok {
+					return true
+				}
+				if uCollapsed != "" {
+					if _, ok := pinyinCollapsedSet[uCollapsed]; ok {
+						return true
+					}
+				}
+			}
 		}
 	}
 
 	// Phonetic romaji fallback comparing Kana/mapped-Kanji/Romaji across variants (Japanese only)
-	if hasJapaneseCandidate {
+	if allowJapanese {
 		candPhoneticLen1 := make(map[string]struct{})
 		candPhoneticLen2Plus := make(map[string]struct{}, len(candidates))
 		candUnspacedLen6Plus := make(map[string]struct{}, len(candidates))
@@ -931,6 +1057,10 @@ func (h *Helper) EvaluateExerciseAnswer(ex *Exercise, userAnswer string) bool {
 }
 
 func isFillBlankTranslationSpoiler(translation string, correctAnswer string, content map[string]any) bool {
+	return isFillBlankTranslationSpoilerForLanguage(translation, correctAnswer, content, "")
+}
+
+func isFillBlankTranslationSpoilerForLanguage(translation string, correctAnswer string, content map[string]any, languageCode string) bool {
 	trimmedTrans := strings.TrimSpace(translation)
 	if trimmedTrans == "" {
 		return false
@@ -973,10 +1103,12 @@ func isFillBlankTranslationSpoiler(translation string, correctAnswer string, con
 			return true
 		}
 	}
-	if strings.HasPrefix(lowerTrans, "kanji ") && correctAnswer != "" && strings.Contains(trimmedTrans, strings.TrimSpace(correctAnswer)) {
+	if (strings.HasPrefix(lowerTrans, "kanji ") || strings.HasPrefix(lowerTrans, "hanzi ") || strings.HasPrefix(lowerTrans, "pinyin ")) &&
+		correctAnswer != "" && strings.Contains(trimmedTrans, strings.TrimSpace(correctAnswer)) {
 		return true
 	}
-	if !strings.Contains(trimmedTrans, " ") && correctAnswer != "" {
+	allowJapanesePhonetics := strings.TrimSpace(languageCode) == "" || isJapaneseLanguageCode(languageCode)
+	if allowJapanesePhonetics && !strings.Contains(trimmedTrans, " ") && correctAnswer != "" {
 		transPhonetic := normalizeRomajiPhonetics(trimmedTrans)
 		ansPhonetic := normalizeRomajiPhonetics(correctAnswer)
 		if transPhonetic != "" && ansPhonetic != "" {
@@ -988,7 +1120,7 @@ func isFillBlankTranslationSpoiler(translation string, correctAnswer string, con
 	return false
 }
 
-func isParentheticalEquationSpoiler(parenContent string, trimmedAns string, ansPhonetic string) bool {
+func isParentheticalEquationSpoiler(parenContent string, trimmedAns string, ansPhonetic string, allowJapanesePhonetics bool) bool {
 	if !strings.Contains(parenContent, "=") {
 		return false
 	}
@@ -1004,24 +1136,36 @@ func isParentheticalEquationSpoiler(parenContent string, trimmedAns string, ansP
 		if strings.EqualFold(side, trimmedAns) {
 			return true
 		}
-		sidePhonetic := normalizeRomajiPhonetics(side)
-		if ansPhonetic != "" && sidePhonetic != "" {
-			if sidePhonetic == ansPhonetic || strings.Contains(sidePhonetic, ansPhonetic) || (len(sidePhonetic) >= 4 && strings.Contains(ansPhonetic, sidePhonetic)) {
-				return true
+		if allowJapanesePhonetics && ansPhonetic != "" {
+			sidePhonetic := normalizeRomajiPhonetics(side)
+			if sidePhonetic != "" {
+				if sidePhonetic == ansPhonetic || strings.Contains(sidePhonetic, ansPhonetic) || (len(sidePhonetic) >= 4 && strings.Contains(ansPhonetic, sidePhonetic)) {
+					return true
+				}
 			}
 		}
 	}
 	return false
 }
 
+// IsFillBlankTranslationSpoilerForLanguage exposes language-aware fill-blank spoiler detection.
+func IsFillBlankTranslationSpoilerForLanguage(translation string, correctAnswer string, content map[string]any, languageCode string) bool {
+	return isFillBlankTranslationSpoilerForLanguage(translation, correctAnswer, content, languageCode)
+}
+
 func sanitizeFillBlankSentenceTemplate(template string, correctAnswer string) string {
+	return sanitizeFillBlankSentenceTemplateForLanguage(template, correctAnswer, "")
+}
+
+func sanitizeFillBlankSentenceTemplateForLanguage(template string, correctAnswer string, languageCode string) string {
 	trimmed := strings.TrimSpace(template)
 	if trimmed == "" {
 		return ""
 	}
 	trimmedAns := strings.TrimSpace(correctAnswer)
+	allowJapanesePhonetics := strings.TrimSpace(languageCode) == "" || isJapaneseLanguageCode(languageCode)
 	ansPhonetic := ""
-	if trimmedAns != "" {
+	if allowJapanesePhonetics && trimmedAns != "" {
 		ansPhonetic = normalizeRomajiPhonetics(trimmedAns)
 	}
 
@@ -1042,7 +1186,7 @@ func sanitizeFillBlankSentenceTemplate(template string, correctAnswer string) st
 		}
 		absClose := absOpen + 1 + closeRel
 		inner := trimmed[absOpen+1 : absClose]
-		if isParentheticalEquationSpoiler(inner, trimmedAns, ansPhonetic) {
+		if isParentheticalEquationSpoiler(inner, trimmedAns, ansPhonetic, allowJapanesePhonetics) {
 			b.WriteString(strings.TrimRight(trimmed[cursor:absOpen], " \t"))
 			cursor = absClose + 1
 			continue

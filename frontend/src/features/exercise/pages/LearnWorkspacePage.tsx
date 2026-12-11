@@ -34,16 +34,19 @@ import {
 } from '@phosphor-icons/react'
 
 const JAPANESE_CHAR_REGEX = /[\u3040-\u30ff\u4e00-\u9faf]/
+const HANZI_CHAR_REGEX = /[\u4e00-\u9fff]/
 const SPEAKABLE_TEXT_REGEX = /[\p{L}\p{N}]/u
 
 const LearnWorkspaceContent = ({ lessonId }: { lessonId?: string }) => {
   const navigate = useNavigate()
   const location = useLocation()
   const currentRedirectTarget = `${location.pathname}${location.search}`
-  const speechLocale = useActiveSpeechLocale()
+  const activeSpeechLocale = useActiveSpeechLocale()
   const [isExitConfirmOpen, setIsExitConfirmOpen] = useState(false)
   const {
     lesson,
+    languageCode,
+    speechLocale: lessonSpeechLocale,
     exercises,
     baseExercisesCount,
     currentExercise,
@@ -97,6 +100,7 @@ const LearnWorkspaceContent = ({ lessonId }: { lessonId?: string }) => {
     handleExitToCurriculum,
     handleEnterShortcut,
   } = useLearnWorkspace(lessonId)
+  const speechLocale = lessonSpeechLocale || activeSpeechLocale
 
   const introDeck = useMemo(
     () => (isCheckpoint || !lesson ? null : buildLazyDynamicLessonIntroDeck(lesson)),
@@ -185,9 +189,11 @@ const LearnWorkspaceContent = ({ lessonId }: { lessonId?: string }) => {
     if (!submittedResult || submittedResult.is_correct || isCheckpoint) return
     const canSpeakCandidate = speechLocale.startsWith('ja')
       ? JAPANESE_CHAR_REGEX.test(answerCandidateText)
-      : currentExercise?.exercise_type !== 'listening_choice' &&
-        currentExercise?.exercise_type !== 'select_meaning' &&
-        SPEAKABLE_TEXT_REGEX.test(answerCandidateText)
+      : speechLocale.startsWith('zh')
+        ? HANZI_CHAR_REGEX.test(answerCandidateText)
+        : currentExercise?.exercise_type !== 'listening_choice' &&
+          currentExercise?.exercise_type !== 'select_meaning' &&
+          SPEAKABLE_TEXT_REGEX.test(answerCandidateText)
     const speakTarget =
       answerStudyItem?.speakText || (canSpeakCandidate ? answerCandidateText : '')
     if (!speakTarget) return
@@ -407,6 +413,8 @@ const LearnWorkspaceContent = ({ lessonId }: { lessonId?: string }) => {
           progressPercent={Math.max(5, unifiedProgressPercent)}
           counterLabel={`Materi ${activeStudyBatch.batchNumber}/${activeStudyBatch.totalBatches}`}
           timelineSteps={timelineSteps}
+          speechLocale={speechLocale}
+          languageCode={languageCode}
           onExit={requestExitSession}
           onStartQuiz={() => handleDismissStudyBatch(currentIndex)}
         />
@@ -508,6 +516,7 @@ const LearnWorkspaceContent = ({ lessonId }: { lessonId?: string }) => {
                   showHint={showHint}
                   isCheckpoint={isCheckpoint}
                   fallbackHint={fallbackHint}
+                  languageCode={languageCode}
                   onOpenStudyDrawer={
                     !isCheckpoint && introDeck && introDeck.items.length > 0
                       ? () => setIsStudyDrawerOpen(true)
@@ -539,6 +548,7 @@ const LearnWorkspaceContent = ({ lessonId }: { lessonId?: string }) => {
         resolvedCorrectAnswer={resolvedCorrectAnswer}
         exerciseType={currentExercise.exercise_type}
         answerStudyItem={isCheckpoint ? null : answerStudyItem}
+        speechLocale={speechLocale}
         submitError={submitError}
         canCheckAnswer={canCheckAnswer}
         isChecking={isChecking}
@@ -555,6 +565,8 @@ const LearnWorkspaceContent = ({ lessonId }: { lessonId?: string }) => {
         isOpen={isStudyDrawerOpen}
         items={introDeck?.items ?? []}
         kanaLinkScript={introDeck?.kanaLinkScript}
+        speechLocale={speechLocale}
+        languageCode={languageCode}
         onClose={() => setIsStudyDrawerOpen(false)}
       />
 
@@ -562,6 +574,7 @@ const LearnWorkspaceContent = ({ lessonId }: { lessonId?: string }) => {
       <LessonGrammarDrawer
         isOpen={isGrammarDrawerOpen}
         grammarPoints={lesson.grammar_points}
+        languageCode={languageCode}
         onClose={() => setIsGrammarDrawerOpen(false)}
       />
 

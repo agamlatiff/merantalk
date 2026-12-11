@@ -8,12 +8,14 @@ import {
 } from '@phosphor-icons/react'
 import type { GrammarPoint } from '@/features/curriculum/types/curriculum'
 import { humanizeFormulaSlotText } from '@/features/curriculum/constants/grammarSlotPresets'
+import { formatCompactLevelLabel } from '@/shared/constants/languageCatalog'
 import { triggerHaptic } from '@/shared/utils/haptics'
 
 export interface GrammarOutlineDrawerProps {
   isOpen: boolean
   onClose: () => void
   levelCode: string
+  examFramework?: string
   siblingPoints: GrammarPoint[]
   currentPointId: string
   understoodInLevel: number
@@ -22,13 +24,14 @@ export interface GrammarOutlineDrawerProps {
 }
 
 /**
- * Accessible slide-over drawer displaying all grammar points in the active JLPT level
+ * Accessible slide-over drawer displaying all grammar points in the active proficiency level
  * along with mastery progress, replacing the cramped right-hand sidebar.
  */
 export const GrammarOutlineDrawer: FC<GrammarOutlineDrawerProps> = ({
   isOpen,
   onClose,
   levelCode,
+  examFramework = 'JLPT',
   siblingPoints,
   currentPointId,
   understoodInLevel,
@@ -83,7 +86,7 @@ export const GrammarOutlineDrawer: FC<GrammarOutlineDrawerProps> = ({
               className="inline-flex items-center gap-2 font-brand font-black text-sm text-slate-900"
             >
               <ListBullets weight="bold" className="w-4 h-4 text-blue-600" />
-              <span>Daftar Materi JLPT {levelCode}</span>
+              <span>Daftar Materi {formatCompactLevelLabel(examFramework, levelCode)}</span>
             </h2>
             <button
               type="button"

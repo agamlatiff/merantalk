@@ -59,7 +59,7 @@ func (h *Helper) GradePlacementAnswers(questions []exercise.Exercise, answers []
 			continue
 		}
 		seen[ans.ExerciseID] = true
-		if evalHelper.EvaluateAnswer(q.CorrectAnswer, q.AcceptableAnswers, ans.UserAnswer) {
+		if evalHelper.EvaluateExerciseAnswer(&q, ans.UserAnswer) {
 			correctCount++
 		}
 	}

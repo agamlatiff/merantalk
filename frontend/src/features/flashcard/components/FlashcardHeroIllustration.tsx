@@ -1,10 +1,20 @@
 import type { FC } from 'react'
 import { KodiCharacter, type KodiEmotion } from '@/shared/components/ui/KodiCharacter'
+import { normalizeTrackLanguageCode } from '@/shared/constants/languageCatalog'
 
 export interface FlashcardHeroIllustrationProps {
   totalDue: number
   totalLearned: number
+  languageCode?: string
   className?: string
+}
+
+const FLASHCARD_HERO_GLYPHS: Record<string, [string, string]> = {
+  ja: ['あ', '語'],
+  zh: ['好', '汉'],
+  de: ['Ä', 'ß'],
+  'en-us': ['Aa', 'Hi'],
+  'en-gb': ['Aa', 'Hi'],
 }
 
 /**
@@ -13,10 +23,13 @@ export interface FlashcardHeroIllustrationProps {
 export const FlashcardHeroIllustration: FC<FlashcardHeroIllustrationProps> = ({
   totalDue,
   totalLearned,
+  languageCode = 'ja',
   className = '',
 }) => {
   const kodiEmotion: KodiEmotion =
     totalDue > 0 ? 'clock' : totalLearned > 0 ? 'cheering' : 'reading'
+  const [leftGlyph, centerGlyph] =
+    FLASHCARD_HERO_GLYPHS[normalizeTrackLanguageCode(languageCode)] ?? FLASHCARD_HERO_GLYPHS.ja
 
   return (
     <div
@@ -52,16 +65,16 @@ export const FlashcardHeroIllustration: FC<FlashcardHeroIllustrationProps> = ({
             y="57"
             textAnchor="middle"
             fill="#B45309"
-            fontSize="20"
+            fontSize="19"
             fontWeight="900"
             fontFamily="system-ui, -apple-system, sans-serif"
           >
-            あ
+            {leftGlyph}
           </text>
           <rect x="25" y="65" width="24" height="3.5" rx="1.75" fill="#FDE68A" />
         </g>
 
-        {/* Center Card: 語 (Sky Blue) */}
+        {/* Center Card (Sky Blue) */}
         <g transform="rotate(-2 64 56)">
           <rect
             x="44"
@@ -79,11 +92,11 @@ export const FlashcardHeroIllustration: FC<FlashcardHeroIllustrationProps> = ({
             y="53"
             textAnchor="middle"
             fill="#0369A1"
-            fontSize="20"
+            fontSize="19"
             fontWeight="900"
             fontFamily="system-ui, -apple-system, sans-serif"
           >
-            語
+            {centerGlyph}
           </text>
           <rect x="53" y="62" width="26" height="3.5" rx="1.75" fill="#BAE6FD" />
         </g>

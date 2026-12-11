@@ -26,6 +26,8 @@ import {
 } from '@/features/exercise/hooks/useActiveSpeechLocale'
 import {
   getDefaultBeginnerLevel,
+  resolveLanguageCodeFromSlug,
+  resolveLevelFromSlug,
   supportsKanaBoard,
 } from '@/shared/constants/languageCatalog'
 
@@ -106,13 +108,15 @@ export const useLessonCompletePage = () => {
     }
   }, [lesson?.slug])
 
+  const lessonLanguageCode = useMemo(
+    () => resolveLanguageCodeFromSlug(lesson?.slug || id) ?? activeLanguageCode,
+    [activeLanguageCode, id, lesson?.slug]
+  )
+
   const speechLocale = useMemo(() => {
-    const slug = (lesson?.slug || id || '').toLowerCase()
-    if (slug.startsWith('en-') || slug.startsWith('en_')) return resolveSpeechLocale('en-us')
-    if (slug.startsWith('de-') || slug.startsWith('de_')) return resolveSpeechLocale('de')
-    if (/^n[1-5]-/.test(slug)) return resolveSpeechLocale('ja')
+    if (lessonLanguageCode) return resolveSpeechLocale(lessonLanguageCode)
     return defaultSpeechLocale
-  }, [defaultSpeechLocale, id, lesson?.slug])
+  }, [defaultSpeechLocale, lessonLanguageCode])
 
   const isGuestTrial = Boolean(state?.isGuestTrial || (isGuest && guestFallback))
   const lessonTitle = lesson?.title ?? guestFallback?.lessonTitle ?? 'Pelajaran Kurikulum'
@@ -185,25 +189,36 @@ export const useLessonCompletePage = () => {
     triggerHaptic('tap')
     audioEngine.playPop()
     const combined = `${lesson?.slug ?? ''} ${lesson?.title ?? ''}`.toLowerCase()
+    const slugLevel = resolveLevelFromSlug(lesson?.slug)
     const cefrMatch = combined.match(/\b(a1|a2|b1|b2|c1|c2)\b/i)
     const jlptMatch = combined.match(/\b(n[1-5])\b/i)
-    const isJaTrack = supportsKanaBoard(activeLanguageCode) || Boolean(jlptMatch)
-    const targetLevel = cefrMatch
-      ? cefrMatch[1].toUpperCase()
-      : jlptMatch
-        ? jlptMatch[1].toUpperCase()
-        : getDefaultBeginnerLevel(activeLanguageCode)
-    const category = !isJaTrack
-      ? 'daily'
-      : combined.includes('katakana')
-        ? 'katakana'
-        : combined.includes('kanji')
-          ? 'kanji'
-          : combined.includes('hiragana') || combined.includes('vokal')
-            ? 'hiragana'
-            : 'vocab'
+    const hskMatch = combined.match(/\b(hsk[1-6])\b/i)
+    const isJaTrack = supportsKanaBoard(lessonLanguageCode) || Boolean(jlptMatch)
+    const isZhTrack = lessonLanguageCode === 'zh' || Boolean(hskMatch)
+    const targetLevel =
+      slugLevel ??
+      (hskMatch
+        ? hskMatch[1].toUpperCase()
+        : cefrMatch
+          ? cefrMatch[1].toUpperCase()
+          : jlptMatch
+            ? jlptMatch[1].toUpperCase()
+            : getDefaultBeginnerLevel(lessonLanguageCode))
+    const category = isZhTrack
+      ? combined.includes('pinyin') || combined.includes('nada') || combined.includes('hanzi')
+        ? 'pinyin_radicals'
+        : 'daily'
+      : !isJaTrack
+        ? 'daily'
+        : combined.includes('katakana')
+          ? 'katakana'
+          : combined.includes('kanji')
+            ? 'kanji'
+            : combined.includes('hiragana') || combined.includes('vokal')
+              ? 'hiragana'
+              : 'vocab'
     navigate(`/flashcards?level=${targetLevel}&category=${category}`)
-  }, [activeLanguageCode, lesson?.slug, lesson?.title, navigate])
+  }, [lesson?.slug, lesson?.title, lessonLanguageCode, navigate])
 
   return {
     isLoading: !isConfirmedCompleted,

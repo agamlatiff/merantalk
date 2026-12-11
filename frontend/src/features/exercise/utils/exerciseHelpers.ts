@@ -19,7 +19,7 @@ const readString = (record: Record<string, unknown>, key: string): string | unde
 
 const readKanaScript = (record: Record<string, unknown>, key: string): KanaScriptType | undefined => {
   const val = readString(record, key)?.trim().toLowerCase()
-  if (val === 'hiragana' || val === 'katakana' || val === 'kanji') {
+  if (val === 'hiragana' || val === 'katakana' || val === 'kanji' || val === 'hanzi') {
     return val
   }
   return undefined
@@ -131,7 +131,8 @@ export const parseExerciseContent = (exercise: CurriculumExercise): ParsedExerci
     displayText: readString(raw, 'display_text') ?? readString(raw, 'phrase'),
     audioText: readString(raw, 'audio_text') ?? readString(raw, 'phrase'),
     audioUrl: exercise.media_url ?? readString(raw, 'audio_url') ?? readString(raw, 'media_url'),
-    romaji: readString(raw, 'romaji'),
+    romaji: readString(raw, 'pinyin') ?? readString(raw, 'romaji'),
+    pinyin: readString(raw, 'pinyin'),
     phoneticBreakdown: readStringArray(raw, 'phonetic_breakdown'),
     furigana: readFurigana(raw),
     choiceOptions: shuffleChoiceOptionsDeterministically(
@@ -141,6 +142,10 @@ export const parseExerciseContent = (exercise: CurriculumExercise): ParsedExerci
     hint: exercise.hint ?? readString(raw, 'hint'),
     targetCharacter: readString(raw, 'target_character'),
     script: readKanaScript(raw, 'script'),
+    expectedStrokes:
+      typeof raw.expected_strokes === 'number' && Number.isFinite(raw.expected_strokes)
+        ? Math.max(1, Math.round(raw.expected_strokes))
+        : undefined,
     writingMnemonic: readString(raw, 'mnemonic'),
     writingMeaning: readString(raw, 'meaning'),
   }

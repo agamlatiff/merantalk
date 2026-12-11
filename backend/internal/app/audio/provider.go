@@ -66,10 +66,14 @@ func (g *googleTTSProvider) SynthesizeMP3(ctx context.Context, text, locale, voi
 	if !g.IsConfigured() {
 		return nil, ErrAudioTTSNotConfigured
 	}
+	googleLangCode := locale
+	if locale == "zh-CN" || strings.HasPrefix(strings.ToLower(voiceID), "cmn-") {
+		googleLangCode = "cmn-CN"
+	}
 	payload := map[string]any{
 		"input": map[string]string{"text": text},
 		"voice": map[string]string{
-			"languageCode": locale,
+			"languageCode": googleLangCode,
 			"name":         voiceID,
 		},
 		"audioConfig": map[string]any{

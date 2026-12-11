@@ -48,7 +48,10 @@ export const transformCurriculumToMapUnits = (
 
   return curriculum.units.map((unit, unitIndex): CurriculumUnitData => {
     const palette = resolveMapUnitPalette(unitIndex)
-    const unitNumber = unitIndex + 1
+    const unitNumber =
+      typeof unit.order_index === 'number' && unit.order_index >= 0
+        ? unit.order_index
+        : unitIndex + 1
     const lessons = unit.lessons || []
 
     const parts: CurriculumPartNode[] = lessons.map((lesson) => {

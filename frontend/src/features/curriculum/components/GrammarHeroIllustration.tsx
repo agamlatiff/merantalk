@@ -1,20 +1,33 @@
 import type { FC } from 'react'
 import { KodiCharacter } from '@/shared/components/ui/KodiCharacter'
+import { normalizeTrackLanguageCode } from '@/shared/constants/languageCatalog'
 
 export interface GrammarHeroIllustrationProps {
   levelLabel?: string
+  languageCode?: string
   className?: string
 }
 
+const SYNTAX_BLOCKS_BY_LANG: Record<string, [string, string, string]> = {
+  ja: ['は', 'です', 'ます'],
+  zh: ['是', '吗', '的'],
+  de: ['der', 'ist', 'und'],
+  'en-us': ['am', 'the', 'do'],
+  'en-gb': ['am', 'the', 'do'],
+}
+
 /**
- * Editorial illustration showing interconnected Japanese grammar syntax blocks (は / です / ます),
+ * Editorial illustration showing interconnected grammar syntax blocks,
  * an open grammar notebook, and Kodi explaining patterns beside the blocks.
  */
 export const GrammarHeroIllustration: FC<GrammarHeroIllustrationProps> = ({
   levelLabel = 'N5',
+  languageCode = 'ja',
   className = '',
 }) => {
-  const displayLevel = (levelLabel || 'N5').slice(0, 5)
+  const displayLevel = (levelLabel || 'N5').slice(0, 6)
+  const normLang = normalizeTrackLanguageCode(languageCode)
+  const [block1, block2, block3] = SYNTAX_BLOCKS_BY_LANG[normLang] ?? SYNTAX_BLOCKS_BY_LANG.ja
 
   return (
     <div
@@ -59,15 +72,15 @@ export const GrammarHeroIllustration: FC<GrammarHeroIllustrationProps> = ({
             y="32"
             textAnchor="middle"
             fill="#92400E"
-            fontSize="12"
+            fontSize="11.5"
             fontWeight="900"
             fontFamily="system-ui, -apple-system, sans-serif"
           >
-            は
+            {block1}
           </text>
         </g>
 
-        {/* Syntax Block 2: Sentence Copula です (Blue) */}
+        {/* Syntax Block 2 (Blue) */}
         <g transform="rotate(2 68 23)">
           <rect
             x="49"
@@ -89,11 +102,11 @@ export const GrammarHeroIllustration: FC<GrammarHeroIllustrationProps> = ({
             fontWeight="900"
             fontFamily="system-ui, -apple-system, sans-serif"
           >
-            です
+            {block2}
           </text>
         </g>
 
-        {/* Syntax Block 3: Conjugation ます (Emerald) */}
+        {/* Syntax Block 3 (Emerald) */}
         <g transform="rotate(-4 108 24)">
           <rect
             x="91"
@@ -115,7 +128,7 @@ export const GrammarHeroIllustration: FC<GrammarHeroIllustrationProps> = ({
             fontWeight="900"
             fontFamily="system-ui, -apple-system, sans-serif"
           >
-            ます
+            {block3}
           </text>
         </g>
 

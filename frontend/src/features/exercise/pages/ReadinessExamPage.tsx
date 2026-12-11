@@ -27,7 +27,13 @@ import {
   Timer,
 } from '@phosphor-icons/react'
 
-const ReadinessExamContent = ({ levelId }: { levelId?: string }) => {
+const ReadinessExamContent = ({
+  levelId,
+  routeLangCode,
+}: {
+  levelId?: string
+  routeLangCode?: string
+}) => {
   const navigate = useNavigate()
   const [isExitConfirmOpen, setIsExitConfirmOpen] = useState(false)
   const {
@@ -42,6 +48,7 @@ const ReadinessExamContent = ({ levelId }: { levelId?: string }) => {
     answeredCount,
     progressPercent,
     currentExercise,
+    languageCode,
     parsedContent,
     selectedTokenIndices,
     selectedTokens,
@@ -84,7 +91,7 @@ const ReadinessExamContent = ({ levelId }: { levelId?: string }) => {
     handleRetryExam,
     handleStartMockRetake,
     handleBackToCurriculum,
-  } = useReadinessExamPage(levelId)
+  } = useReadinessExamPage(levelId, routeLangCode)
 
   const handleUpgradePro = () => {
     navigate('/pricing')
@@ -273,6 +280,7 @@ const ReadinessExamContent = ({ levelId }: { levelId?: string }) => {
               isSubmitting={isSubmitting}
               showHint={showHint}
               isCheckpoint={true}
+              languageCode={languageCode}
               isSpeakingAudio={isSpeakingAudio}
               isRecordingSpeech={isRecordingSpeech}
               speechRecognitionSupported={speechRecognitionSupported}
@@ -519,6 +527,12 @@ export const ReadinessExamPage = () => {
   }
 
   const effectiveLevelId = isSlugRoute ? resolvedSlugLevelId : routeLevelId
-  return <ReadinessExamContent key={effectiveLevelId ?? 'missing'} levelId={effectiveLevelId} />
+  return (
+    <ReadinessExamContent
+      key={effectiveLevelId ?? 'missing'}
+      levelId={effectiveLevelId}
+      routeLangCode={normalizedLangCode}
+    />
+  )
 }
 

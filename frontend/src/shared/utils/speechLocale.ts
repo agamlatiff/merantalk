@@ -19,7 +19,11 @@ export const resolveSpeechLocale = (languageCode?: string): string => {
       return 'de-DE'
     case 'zh':
     case 'zh-cn':
+    case 'zh-hans':
+    case 'zh-hans-cn':
     case 'cmn':
+    case 'cmn-cn':
+    case 'cmn-hans-cn':
       return 'zh-CN'
     case 'fr':
     case 'fr-fr':

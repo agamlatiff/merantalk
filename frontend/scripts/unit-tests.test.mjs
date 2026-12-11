@@ -24,9 +24,14 @@ import {
 } from '../src/shared/utils/speechUtils.ts'
 
 import {
+  formatCompactLevelLabel,
   getLanguageCatalogMeta,
   getLanguageLevelsForFilter,
+  getLanguageTrackConfig,
   resolveDefaultGuestLanguage,
+  resolveLanguageCodeFromSlug,
+  resolveLevelFromSlug,
+  supportsMandarinPinyinStudio,
 } from '../src/shared/constants/languageCatalog.ts'
 
 import {
@@ -208,6 +213,16 @@ describe('speechUtils Web Speech helpers (AUD-01)', () => {
     assert.equal(sanitizeTextForSpeech('い', 'ja-JP'), 'い')
     assert.equal(sanitizeTextForSpeech('Speaker: Hello there!', 'en-US'), 'Hello there!')
   })
+
+  it('selects Mandarin zh-CN/zh-Hans over Cantonese and strips parenthetical Pinyin after Hanzi', () => {
+    const zhVoices = [
+      { name: 'Cantonese HK', lang: 'zh-HK', localService: true },
+      { name: 'Mandarin Main', lang: 'zh-CN', localService: false },
+    ]
+    assert.equal(selectBestSpeechVoice(zhVoices, 'zh-CN')?.lang, 'zh-CN')
+    assert.equal(sanitizeTextForSpeech('你好 (Nǐ hǎo)', 'zh-CN'), '你好')
+    assert.equal(sanitizeTextForSpeech('请问（Qǐngwèn）', 'zh-CN'), '请问')
+  })
 })
 
 describe('resolveDefaultGuestLanguage SSOT sync', () => {
@@ -233,6 +248,24 @@ describe('resolveDefaultGuestLanguage SSOT sync', () => {
     assert.equal(meta.fallbackActive, true)
     assert.match(meta.examTag, /A1.*C2/)
     assert.deepEqual(getLanguageLevelsForFilter('de'), ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'])
+  })
+
+  it('exposes Mandarin HSK1-HSK6 SSOT helpers, slug resolvers, and compact labels', () => {
+    const meta = getLanguageCatalogMeta('zh')
+    assert.equal(meta.code, 'zh')
+    assert.equal(meta.fallbackActive, true)
+    assert.equal(meta.hasDedicatedScriptBoard, true)
+    assert.deepEqual(getLanguageLevelsForFilter('zh'), ['HSK1', 'HSK2', 'HSK3', 'HSK4', 'HSK5', 'HSK6'])
+
+    const track = getLanguageTrackConfig('zh')
+    assert.equal(track.beginnerLevel, 'HSK1')
+    assert.equal(track.scriptBoardRoute, '/alfabet/zh')
+    assert.equal(supportsMandarinPinyinStudio('zh'), true)
+    assert.equal(supportsMandarinPinyinStudio('ja'), false)
+    assert.equal(formatCompactLevelLabel('HSK', 'HSK1'), 'HSK1')
+    assert.equal(formatCompactLevelLabel('JLPT', 'N5'), 'JLPT N5')
+    assert.equal(resolveLanguageCodeFromSlug('zh-hsk1-u1-sapaan'), 'zh')
+    assert.equal(resolveLevelFromSlug('zh-hsk1-u1-sapaan'), 'HSK1')
   })
 })
 
@@ -549,6 +582,11 @@ describe('studyGoalHelpers localization and date math', () => {
     const jaOpts = getGoalPurposeOptions('ja')
     const certJa = jaOpts.find((o) => o.value === 'certification')
     assert.ok(certJa.description.includes('JLPT'))
+
+    const zhOpts = getGoalPurposeOptions('zh')
+    const certZh = zhOpts.find((o) => o.value === 'certification')
+    assert.ok(certZh.description.includes('HSK'))
+    assert.ok(!certZh.description.includes('TOEFL'))
   })
 
   it('formats readiness estimates and computes month offsets cleanly', () => {

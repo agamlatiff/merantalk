@@ -323,3 +323,15 @@ func TestDefaultDeckLevelCounts_GermanCEFRParity(t *testing.T) {
 		t.Fatalf("did not expect JLPT key N5 in German level counts: %+v", counts)
 	}
 }
+
+func TestDefaultDeckLevelCounts_MandarinHSKParity(t *testing.T) {
+	counts := defaultDeckLevelCounts("zh")
+	for _, lvl := range []string{"ALL", "HSK1", "HSK2", "HSK3", "HSK4", "HSK5", "HSK6"} {
+		if _, ok := counts[lvl]; !ok {
+			t.Fatalf("expected HSK level key %q in defaultDeckLevelCounts(\"zh\"), got %+v", lvl, counts)
+		}
+	}
+	if _, hasN5 := counts["N5"]; hasN5 {
+		t.Fatalf("did not expect JLPT key N5 in Mandarin level counts: %+v", counts)
+	}
+}

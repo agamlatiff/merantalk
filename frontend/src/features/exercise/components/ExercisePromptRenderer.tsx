@@ -12,7 +12,11 @@ import {
 } from '@/features/exercise/utils/exerciseHelpers'
 import { Button3D } from '@/shared/components/ui/Button3D'
 import { ThinkingOrbs, VoiceWaveform } from '@/shared/components/ui/VoiceVisualizer'
-import { supportsKanaBoard } from '@/shared/constants/languageCatalog'
+import {
+  getLanguageTrackConfig,
+  supportsKanaBoard,
+  supportsMandarinPinyinStudio,
+} from '@/shared/constants/languageCatalog'
 import { isIpaText } from '@/shared/utils/phonetics'
 import {
   ArrowCounterClockwise,
@@ -28,6 +32,7 @@ import {
 interface ExercisePromptRendererProps {
   exercise: CurriculumExercise
   parsedContent: ParsedExerciseContent
+  languageCode?: string
   selectedTokenIndices: number[]
   selectedTokens: string[]
   selectedOptionValue: string
@@ -115,6 +120,7 @@ const SCRIPT_BADGE_LABELS: Record<string, string> = {
   hiragana: 'Hiragana',
   katakana: 'Katakana',
   kanji: 'Kanji',
+  hanzi: 'Hanzi',
 }
 
 const getChoiceOptionClasses = (
@@ -163,6 +169,7 @@ const getChoiceOptionClasses = (
 export const ExercisePromptRenderer = ({
   exercise,
   parsedContent,
+  languageCode: languageCodeProp,
   selectedTokenIndices,
   selectedTokens,
   selectedOptionValue,
@@ -188,10 +195,15 @@ export const ExercisePromptRenderer = ({
   onEnterKey,
 }: ExercisePromptRendererProps) => {
   const activeLanguageCode = useActiveLanguageCode()
-  const isJapanese = supportsKanaBoard(activeLanguageCode)
-  const targetLanguageLabel = activeLanguageCode.startsWith('de')
-    ? 'Bahasa Jerman'
-    : 'Bahasa Inggris'
+  const resolvedLanguageCode =
+    exercise.language_code?.trim().toLowerCase() ||
+    languageCodeProp?.trim().toLowerCase() ||
+    activeLanguageCode
+  const trackConfig = getLanguageTrackConfig(resolvedLanguageCode)
+  const isJapanese = supportsKanaBoard(resolvedLanguageCode)
+  const isMandarin = supportsMandarinPinyinStudio(resolvedLanguageCode)
+  const targetLanguageLabel = trackConfig.displayName
+  const targetHtmlLang = trackConfig.htmlLang
   const [manualTypingExerciseId, setManualTypingExerciseId] = useState<string | null>(null)
   const [romajiShownExerciseId, setRomajiShownExerciseId] = useState<string | null>(null)
   const [ipaGuideExerciseId, setIpaGuideExerciseId] = useState<string | null>(null)
@@ -401,7 +413,10 @@ export const ExercisePromptRenderer = ({
       {/* Optional Sentence Template with Visual Blank */}
       {parsedContent.sentenceTemplate && (
         <div className="p-5 rounded-2xl bg-white border-2 border-slate-200 space-y-2 shadow-sm">
-          <p className="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed">
+          <p
+            lang={targetHtmlLang}
+            className="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed"
+          >
             {formatSentenceTemplateWithBlank(
               parsedContent.sentenceTemplate,
               blankPreviewValue
@@ -482,7 +497,10 @@ export const ExercisePromptRenderer = ({
           {parsedContent.displayText &&
             !hideAudioTranscript &&
             exerciseType !== 'writing_trace' && (
-              <p className="text-2xl font-extrabold text-slate-900 tracking-wide">
+              <p
+                lang={targetHtmlLang}
+                className="text-2xl font-extrabold text-slate-900 tracking-wide"
+              >
                 {parsedContent.displayText}
               </p>
             )}
@@ -490,7 +508,7 @@ export const ExercisePromptRenderer = ({
           {showSeparateAudioText &&
             !hideAudioTranscript &&
             exerciseType !== 'writing_trace' && (
-              <p className="text-base font-bold text-slate-800">
+              <p lang={targetHtmlLang} className="text-base font-bold text-slate-800">
                 {parsedContent.audioText}
               </p>
             )}
@@ -616,8 +634,8 @@ export const ExercisePromptRenderer = ({
                       ? 'Sembunyikan Panduan Baca'
                       : 'Lihat Panduan Baca'
                     : showSentenceRomaji
-                      ? 'Sembunyikan Romaji'
-                      : 'Tampilkan Bacaan (Romaji)'}
+                      ? `Sembunyikan ${trackConfig.readingToggleLabel}`
+                      : `Tampilkan Bacaan (${trackConfig.readingToggleLabel})`}
                 </button>
               )}
             </div>
@@ -640,6 +658,7 @@ export const ExercisePromptRenderer = ({
                 <button
                   key={`${token}-${posIdx}`}
                   type="button"
+                  lang={targetHtmlLang}
                   disabled={isLocked}
                   onClick={() => onRemoveToken(posIdx)}
                   className="min-h-[44px] px-4 py-2 rounded-xl bg-blue-50 border-2 border-blue-300 shadow-[0_3px_0_0_#93C5FD] text-slate-900 font-bold text-base hover:bg-blue-100 active:translate-y-0.5 active:shadow-none transition-all cursor-pointer disabled:opacity-75 disabled:cursor-default"
@@ -671,6 +690,7 @@ export const ExercisePromptRenderer = ({
                 <button
                   key={`${token}-${tokenIndex}`}
                   type="button"
+                  lang={targetHtmlLang}
                   disabled={isUsed || isLocked}
                   onClick={() => onAddToken(tokenIndex)}
                   className={`min-h-[44px] px-4 py-2 rounded-xl border-2 font-bold text-base transition-all ${
@@ -716,7 +736,9 @@ export const ExercisePromptRenderer = ({
               <div className="w-full rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs font-bold text-amber-800">
                 {isJapanese
                   ? 'Browser ini belum mendukung mikrofon otomatis — ketik bacaan atau hiragana di bawah agar tetap bisa lanjut.'
-                  : 'Browser ini belum mendukung mikrofon otomatis — ketik kalimat yang kamu dengar di bawah agar tetap bisa lanjut.'}
+                  : isMandarin
+                    ? 'Browser ini belum mendukung mikrofon otomatis — ketik Hanzi atau Pinyin di bawah agar tetap bisa lanjut.'
+                    : 'Browser ini belum mendukung mikrofon otomatis — ketik kalimat yang kamu dengar di bawah agar tetap bisa lanjut.'}
               </div>
             )}
 
@@ -732,7 +754,7 @@ export const ExercisePromptRenderer = ({
               >
                 {showManualTyping
                   ? 'Gunakan Mikrofon'
-                  : isJapanese
+                  : isJapanese || isMandarin
                     ? 'Tidak bisa bicara sekarang? Ketik bacaannya'
                     : 'Tidak bisa bicara sekarang? Ketik kalimatnya'}
               </button>
@@ -747,11 +769,14 @@ export const ExercisePromptRenderer = ({
               >
                 {isJapanese
                   ? 'Ketik Bacaan (Romaji atau Hiragana)'
-                  : `Ketik Kalimat dalam ${targetLanguageLabel}`}
+                  : isMandarin
+                    ? 'Ketik Jawaban (Hanzi atau Pinyin)'
+                    : `Ketik Kalimat dalam ${targetLanguageLabel}`}
               </label>
               <input
                 id={`speaking-manual-${exercise.id}`}
                 type="text"
+                lang={targetHtmlLang}
                 value={textInput}
                 disabled={isLocked}
                 onChange={(e) => onSetTextInput(e.target.value)}
@@ -759,7 +784,9 @@ export const ExercisePromptRenderer = ({
                 placeholder={
                   isJapanese
                     ? 'Ketik bacaan yang kamu dengar...'
-                    : 'Ketik kalimat yang kamu dengar...'
+                    : isMandarin
+                      ? 'Contoh: 你好 atau ni hao...'
+                      : 'Ketik kalimat yang kamu dengar...'
                 }
                 className="w-full px-4 py-3 rounded-xl bg-slate-50 border-2 border-slate-200 focus:border-blue-500 focus:bg-white focus:outline-none font-bold text-slate-900 placeholder:text-slate-400 transition-colors"
               />
@@ -845,7 +872,10 @@ export const ExercisePromptRenderer = ({
         <div className="p-5 rounded-2xl bg-white border-2 border-slate-200 shadow-sm space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-14 h-14 rounded-2xl bg-blue-50 border-2 border-blue-200 flex items-center justify-center text-3xl font-black text-slate-900 shrink-0">
+              <div
+                lang={parsedContent.script === 'hanzi' ? 'zh-Hans' : targetHtmlLang}
+                className="w-14 h-14 rounded-2xl bg-blue-50 border-2 border-blue-200 flex items-center justify-center text-3xl font-black text-slate-900 shrink-0"
+              >
                 {traceCharacter}
               </div>
               <div className="min-w-0 space-y-0.5">
@@ -885,7 +915,8 @@ export const ExercisePromptRenderer = ({
           <KanaTracingPad
             key={`${exercise.id}:${traceCharacter}:${traceResetNonce}`}
             character={traceCharacter}
-            script={parsedContent.script}
+            script={parsedContent.script ?? (isMandarin ? 'hanzi' : undefined)}
+            expectedStrokesOverride={parsedContent.expectedStrokes}
             disabled={isLocked}
             isMastered={textInput.trim().length > 0}
             requireStrokeToConfirm
@@ -942,21 +973,24 @@ export const ExercisePromptRenderer = ({
               <PencilSimple weight="bold" className="w-4 h-4 text-blue-600" />
               {isJapanese
                 ? 'Ketik jawaban dalam Hiragana, Kanji, atau Romaji'
-                : `Ketik jawaban dalam ${targetLanguageLabel}`}
+                : isMandarin
+                  ? 'Ketik jawaban dalam Hanzi atau Pinyin'
+                  : `Ketik jawaban dalam ${targetLanguageLabel}`}
             </label>
             <input
               id={`free-typing-${exercise.id}`}
               type="text"
+              lang={targetHtmlLang}
               disabled={isLocked}
               value={textInput}
               onChange={(e) => onSetTextInput(e.target.value)}
               onKeyDown={handleInputKeyDown}
-              placeholder="Ketik jawabanmu di sini..."
+              placeholder={trackConfig.freeTypingPlaceholder}
               className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-slate-50 border-2 border-slate-200 focus:border-blue-500 focus:bg-white focus:outline-none font-bold text-slate-900 placeholder:text-slate-400 transition-colors"
             />
-            {isJapanese && (
+            {(isJapanese || isMandarin) && (
               <p className="text-xs font-medium text-slate-500">
-                Kamu bebas memakai keyboard Hiragana/Kanji atau langsung mengetik Romaji.
+                {trackConfig.freeTypingHint}
               </p>
             )}
           </div>

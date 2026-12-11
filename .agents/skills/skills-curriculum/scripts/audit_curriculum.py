@@ -61,12 +61,26 @@ CEFR_FLASHCARD_CATEGORIES = frozenset({
     "academic_toefl",
 })
 
+HSK_FLASHCARD_CATEGORIES = frozenset({
+    "daily",
+    "work_study",
+    "pinyin_radicals",
+    "academic_hsk",
+})
+
 JA_FLASHCARD_UI_CATEGORIES = frozenset({
     "hiragana",
     "katakana",
     "kanji",
     "vocab",
 })
+
+TRADITIONAL_ONLY_HANZI_RE = re.compile(
+    r"[學習國體這裡個為發開關問語說讀寫聽見觀買賣車門東張紅藍綠書電氣愛對錯歡麼誰讓給錢點時條塊隻雙兩進還遠邊嗎請謝飛魚鳥貓歲飯館醫機號現話覺會認識]"
+)
+PINYIN_SLASH_WRAP_RE = re.compile(r"^\s*/[^/]+/\s*$")
+PINYIN_TONE_MARK_RE = re.compile(r"[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]")
+HANZI_CHAR_RE = re.compile(r"[\u4e00-\u9fff]")
 
 STIFF_TITLE_PREFIX_RE = re.compile(
     r"^(?:Kosakata|Struktur|Menyimak|Pola Kalimat|Latihan|Tes Akhir|Lesson|Unit)\b",
@@ -95,6 +109,12 @@ KNOWN_LEVEL_CODE_BY_ID: dict[str, str] = {
     "e1000001-0000-4000-8000-000000000004": "B2",
     "e1000001-0000-4000-8000-000000000005": "C1",
     "e1000001-0000-4000-8000-000000000006": "C2",
+    "a198e0df-4b39-48dc-84e5-9a99f2fd4cb8": "HSK1",
+    "ba74c69f-02aa-4b97-96ba-b529d95141d5": "HSK2",
+    "6ab46929-480d-4d12-af4a-5dbeededcef7": "HSK3",
+    "519a0338-f5c6-4bab-9cb8-ad11cbd4c178": "HSK4",
+    "78103873-45ab-4c5e-8545-6671ca7f0a57": "HSK5",
+    "40017629-0c51-4d2c-991f-3e305ce13264": "HSK6",
 }
 
 CEFR_ADVANCED_LEVELS = frozenset({"B2", "C1", "C2", "B2–C2"})
@@ -650,6 +670,32 @@ def _validate_exercise_json(
                 "line": line_no,
                 "id": ex_id,
                 "message": "speaking_repeat requires non-empty display_text and expected_transcript",
+            })
+
+    elif ex_type == "writing_trace":
+        target_char = (
+            str(content.get("hanzi", "")).strip()
+            or str(content.get("kanji", "")).strip()
+            or str(content.get("kana", "")).strip()
+            or (str(answer.get("character", "")).strip() if isinstance(answer, dict) else "")
+        )
+        expected_strokes = content.get("expected_strokes")
+        if not target_char:
+            errors.append({
+                "rule": "writing_trace_missing_character",
+                "file": file_ref,
+                "line": line_no,
+                "id": ex_id,
+                "message": "writing_trace requires hanzi/kanji/kana target character in content",
+            })
+        if expected_strokes is not None and (not isinstance(expected_strokes, int) or expected_strokes < 1):
+            errors.append({
+                "rule": "writing_trace_invalid_stroke_count",
+                "file": file_ref,
+                "line": line_no,
+                "id": ex_id,
+                "expected_strokes": expected_strokes,
+                "message": "writing_trace expected_strokes must be a positive integer",
             })
 
 
@@ -1281,6 +1327,23 @@ def audit_sql(files: list[str], lang: str, strict: bool, output: str) -> int:
                     "message": "Stale 'romaji' label ('B2–C2' on non-B2..C2 or Japanese term) in non-Japanese exercise",
                 })
 
+        if lang.lower() == "zh":
+            zh_text_blob = " ".join([
+                ex["prompt"],
+                json.dumps(content, ensure_ascii=False),
+                json.dumps(ans, ensure_ascii=False),
+            ])
+            trad_match = TRADITIONAL_ONLY_HANZI_RE.search(zh_text_blob)
+            if trad_match:
+                errors.append({
+                    "rule": "traditional_hanzi_leak",
+                    "file": ex["file"],
+                    "line": ex["line"],
+                    "id": eid,
+                    "char": trad_match.group(0),
+                    "message": f"Mandarin HSK 1 exercise must use Simplified Hanzi only (found Traditional '{trad_match.group(0)}')",
+                })
+
     # 5. Flashcard decks & cards validation
     for deck in decks_state.values():
         d_lang = deck["language_code"].lower()
@@ -1294,6 +1357,16 @@ def audit_sql(files: list[str], lang: str, strict: bool, output: str) -> int:
                     "deck_id": deck["id"],
                     "category": cat,
                     "message": f"Japanese deck category '{cat}' is not in UI filter {sorted(JA_FLASHCARD_UI_CATEGORIES)}",
+                })
+        elif d_lang == "zh":
+            if cat not in HSK_FLASHCARD_CATEGORIES:
+                errors.append({
+                    "rule": "flashcard_invalid_hsk_category",
+                    "file": deck["file"],
+                    "line": deck["line"],
+                    "deck_id": deck["id"],
+                    "category": cat,
+                    "message": f"Mandarin deck category '{cat}' not in {sorted(HSK_FLASHCARD_CATEGORIES)}",
                 })
         elif cat not in CEFR_FLASHCARD_CATEGORIES:
             errors.append({
@@ -1332,6 +1405,42 @@ def audit_sql(files: list[str], lang: str, strict: bool, output: str) -> int:
                 "card_id": card["id"],
                 "message": "Flashcard card must have non-empty front_text, reading, and back_meaning",
             })
+            continue
+        parent_deck = decks_state.get(card["deck_id"])
+        card_lang = (parent_deck["language_code"].lower() if parent_deck else lang.lower())
+        if card_lang == "zh":
+            trad_c = TRADITIONAL_ONLY_HANZI_RE.search(card["front_text"])
+            if trad_c:
+                errors.append({
+                    "rule": "traditional_hanzi_leak",
+                    "file": card["file"],
+                    "line": card["line"],
+                    "card_id": card["id"],
+                    "char": trad_c.group(0),
+                    "message": f"Mandarin flashcard front_text must use Simplified Hanzi only (found Traditional '{trad_c.group(0)}')",
+                })
+            reading_str = card["reading"].strip()
+            if PINYIN_SLASH_WRAP_RE.match(reading_str):
+                errors.append({
+                    "rule": "pinyin_wrapped_in_ipa_slashes",
+                    "file": card["file"],
+                    "line": card["line"],
+                    "card_id": card["id"],
+                    "reading": reading_str,
+                    "message": "Mandarin Pinyin reading must NOT be wrapped in /.../ IPA slashes",
+                })
+            elif re.search(r"[a-zA-Z]", reading_str) and not PINYIN_TONE_MARK_RE.search(reading_str):
+                # Exempt explicitly annotated neutral-tone particles or stroke descriptors
+                low_r = reading_str.lower()
+                if not any(tag in low_r for tag in ("netral", "nada", "radikal", "goresan")):
+                    warnings.append({
+                        "rule": "missing_pinyin_tone_marks",
+                        "file": card["file"],
+                        "line": card["line"],
+                        "card_id": card["id"],
+                        "reading": reading_str,
+                        "message": "Mandarin Pinyin reading has no tone diacritic marks",
+                    })
 
     report = {
         "command": "audit-sql",
@@ -1607,12 +1716,32 @@ def audit_intros(
             "message": "Some intro deck items lack symbol, reading, or meaning",
         })
 
-    if not has_zero_guide and ("a1" in intro_file.lower() or "n5" in intro_file.lower() or "cards" in intro_file.lower()):
+    if not has_zero_guide and ("a1" in intro_file.lower() or "n5" in intro_file.lower() or "hsk1" in intro_file.lower() or "cards" in intro_file.lower()):
         warnings.append({
             "rule": "missing_zero_beginner_guide",
             "file": intro_file,
-            "message": "Beginner A1/N5 intro deck file has no zeroBeginnerGuide entry",
+            "message": "Beginner A1/N5/HSK1 intro deck file has no zeroBeginnerGuide entry",
         })
+
+    if lang.lower() == "zh":
+        for slug, deck in decks_by_slug.items():
+            for it in deck["items"]:
+                blob = " ".join([it["symbol"], it["speakText"]])
+                trad_m = TRADITIONAL_ONLY_HANZI_RE.search(blob)
+                if trad_m:
+                    errors.append({
+                        "rule": "traditional_hanzi_leak",
+                        "slug": slug,
+                        "char": trad_m.group(0),
+                        "message": f"Mandarin intro item uses Traditional Hanzi '{trad_m.group(0)}'",
+                    })
+                if PINYIN_SLASH_WRAP_RE.match(it["reading"].strip()):
+                    errors.append({
+                        "rule": "pinyin_wrapped_in_ipa_slashes",
+                        "slug": slug,
+                        "reading": it["reading"],
+                        "message": "Mandarin intro reading must NOT be wrapped in /.../ slashes",
+                    })
 
     if first_slug:
         if first_slug not in decks_by_slug:
@@ -1688,7 +1817,12 @@ def audit_intros(
                         continue
                     checked_answers += 1
                     hit = any(
-                        tok in corpus or (len(tok) >= 5 and tok[:4] in corpus)
+                        tok in corpus
+                        or (len(tok) >= 5 and tok[:4] in corpus)
+                        or (
+                            HANZI_CHAR_RE.search(tok)
+                            and any(ch in corpus for ch in HANZI_CHAR_RE.findall(tok))
+                        )
                         for tok in toks
                     )
                     if hit:
@@ -1895,7 +2029,15 @@ def audit_ui_copy(frontend_dir: str, strict: bool, output: str) -> int:
                         "file": rel,
                         "line": idx,
                         "snippet": line.strip(),
-                        "message": "useQuests assumes non-English tracks (e.g. German) start at N5 instead of A1",
+                        "message": "useQuests assumes non-English tracks (e.g. German/Mandarin) start at N5 instead of track beginner level",
+                    })
+                if "activeLevelCode === 'N5' || activeLevelCode === 'A1'" in line and "HSK1" not in window:
+                    bucket.append({
+                        "rule": "quests_missing_hsk1_mastery",
+                        "file": rel,
+                        "line": idx,
+                        "snippet": line.strip(),
+                        "message": "useQuests milestone check omits HSK1 mastery",
                     })
 
     report = {

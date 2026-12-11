@@ -12,7 +12,8 @@ import {
   LESSON_DETAIL_QUERY_KEY,
   curriculumService,
 } from '@/features/curriculum/services/curriculumService'
-import { useActiveSpeechLocale } from '@/features/exercise/hooks/useActiveSpeechLocale'
+import { useActiveLanguageCode } from '@/features/exercise/hooks/useActiveSpeechLocale'
+import { resolveLanguageCodeFromSlug } from '@/shared/constants/languageCatalog'
 import { useExerciseMedia } from '@/features/exercise/hooks/useExerciseMedia'
 import { useExerciseQuestionInputs } from '@/features/exercise/hooks/useExerciseQuestionInputs'
 import { exerciseService } from '@/features/exercise/services/exerciseService'
@@ -155,14 +156,13 @@ export const useLearnWorkspace = (id?: string) => {
   const currentExercise = exercises[safeIndex] ?? null
   const currentExerciseType = currentExercise?.exercise_type ?? ''
 
-  const activeSpeechLocale = useActiveSpeechLocale()
-  const speechLocale = useMemo(() => {
-    const slug = (lesson?.slug || id || '').toLowerCase()
-    if (slug.startsWith('en-') || slug.startsWith('en_')) return resolveSpeechLocale('en-us')
-    if (slug.startsWith('de-') || slug.startsWith('de_')) return resolveSpeechLocale('de')
-    if (/^n[1-5]-/.test(slug)) return resolveSpeechLocale('ja')
-    return activeSpeechLocale
-  }, [activeSpeechLocale, id, lesson?.slug])
+  const activeLanguageCode = useActiveLanguageCode()
+  const slugLang = resolveLanguageCodeFromSlug(lesson?.slug || id)
+  const lessonLanguageCode =
+    slugLang ||
+    (currentExercise?.language_code ? currentExercise.language_code.trim().toLowerCase() : '') ||
+    activeLanguageCode
+  const speechLocale = resolveSpeechLocale(lessonLanguageCode)
   const [isFinishingSession, setIsFinishingSession] = useState(false)
 
   const {
@@ -210,6 +210,7 @@ export const useLearnWorkspace = (id?: string) => {
     currentExercise,
     submittedResult,
     isSubmitting: isSessionBusy,
+    speechLocale,
   })
 
   useEffect(() => {
@@ -612,6 +613,8 @@ export const useLearnWorkspace = (id?: string) => {
   return {
     lessonId: id,
     lesson,
+    languageCode: lessonLanguageCode,
+    speechLocale,
     exercises,
     baseExercisesCount: baseExercises.length,
     currentExercise,

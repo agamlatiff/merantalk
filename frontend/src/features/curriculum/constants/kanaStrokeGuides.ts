@@ -305,11 +305,114 @@ const KANJI_STROKE_TIPS: Record<string, string> = {
   学: '1–3) Tiga titik di atas → 4–5) Atap 冖 → 6–8) Tulis 子 di bawah.',
 }
 
+const HANZI_STROKE_COUNTS: Record<string, number> = {
+  // Foundational Simplified Hanzi (PRC Standard GB13000.1 / HSK 1)
+  一: 1, 二: 2, 三: 3, 四: 5, 五: 4, 六: 4, 七: 2, 八: 2, 九: 2, 十: 2,
+  人: 2, 口: 3, 日: 4, 月: 4, 水: 4, 火: 4, 木: 4, 山: 3, 土: 3, 田: 5,
+  大: 3, 小: 3, 上: 3, 下: 3, 中: 4, 女: 3, 子: 3, 好: 6, 国: 8, 天: 4,
+  手: 4, 目: 5, 心: 4, 门: 3, 马: 3, 车: 4, 书: 4, 见: 4, 贝: 4, 气: 4,
+  不: 4, 了: 2, 个: 3, 儿: 2, 几: 2, 少: 4, 多: 6, 太: 4, 东: 5, 西: 6,
+  北: 5, 南: 9, 左: 5, 右: 5, 万: 3, 方: 4, 本: 5, 来: 7, 去: 5, 回: 6,
+  开: 4, 关: 6, 出: 5, 入: 2, 立: 5, 生: 5, 学: 8, 汉: 5, 字: 6, 文: 4,
+  我: 7, 你: 7, 他: 5, 她: 6, 们: 5, 的: 8, 是: 9, 在: 6, 有: 6, 没: 7,
+  这: 7, 那: 6, 哪: 9, 谁: 10, 吗: 6, 呢: 8, 吧: 7, 很: 9, 也: 3, 都: 10,
+  和: 8, 爱: 10, 家: 10, 爸: 8, 妈: 6, 朋: 8, 友: 4, 吃: 6, 喝: 12, 买: 6,
+  钱: 10, 看: 9, 听: 7, 说: 9, 读: 10, 写: 5, 做: 11, 坐: 7, 住: 7, 叫: 5,
+  名: 6, 岁: 6, 年: 6, 今: 4, 明: 8, 时: 7, 分: 4, 点: 9, 半: 5, 号: 5,
+  星: 9, 期: 12, 雨: 8, 冷: 7, 热: 10, 茶: 9, 饭: 7, 菜: 11, 米: 6, 鱼: 8,
+}
+
+// PRC stroke-order guide points (explicitly diverging from Japanese Kanji for 田, 右, 万, 方)
+const HANZI_STROKE_POINTS: Record<string, KanaStrokePoint[]> = {
+  一: [p(20, 50, 'right')],
+  二: [p(26, 36, 'right'), p(18, 66, 'right')],
+  三: [p(24, 28, 'right'), p(28, 50, 'right'), p(18, 72, 'right')],
+  四: [p(22, 26, 'down'), p(24, 26, 'right'), p(42, 28, 'down-left'), p(58, 28, 'down'), p(24, 74, 'right')],
+  五: [p(26, 24, 'right'), p(50, 24, 'down-left'), p(28, 48, 'right'), p(18, 74, 'right')],
+  六: [p(50, 18, 'down-right'), p(20, 38, 'right'), p(38, 56, 'down-left'), p(62, 56, 'down-right')],
+  七: [p(20, 48, 'right'), p(42, 18, 'down')],
+  八: [p(38, 26, 'down-left'), p(58, 24, 'down-right')],
+  九: [p(44, 18, 'down-left'), p(22, 42, 'right')],
+  十: [p(20, 48, 'right'), p(50, 18, 'down')],
+  人: [p(52, 20, 'down-left'), p(50, 46, 'down-right')],
+  口: [p(24, 28, 'down'), p(26, 28, 'right'), p(26, 72, 'right')],
+  日: [p(28, 22, 'down'), p(30, 22, 'right'), p(30, 48, 'right'), p(30, 74, 'right')],
+  月: [p(32, 20, 'down'), p(34, 20, 'right'), p(34, 42, 'right'), p(34, 60, 'right')],
+  水: [p(50, 16, 'down'), p(22, 44, 'right'), p(76, 34, 'down-left'), p(52, 48, 'down-right')],
+  火: [p(26, 36, 'down-right'), p(76, 32, 'down-left'), p(50, 18, 'down-left'), p(50, 48, 'down-right')],
+  木: [p(20, 38, 'right'), p(50, 16, 'down'), p(48, 40, 'down-left'), p(52, 42, 'down-right')],
+  山: [p(50, 18, 'down'), p(24, 42, 'down'), p(76, 40, 'down')],
+  大: [p(20, 42, 'right'), p(50, 18, 'down-left'), p(50, 44, 'down-right')],
+  小: [p(50, 18, 'down'), p(28, 40, 'down-left'), p(72, 40, 'down-right')],
+  上: [p(50, 18, 'down'), p(52, 44, 'right'), p(18, 74, 'right')],
+  下: [p(18, 24, 'right'), p(50, 26, 'down'), p(54, 44, 'down-right')],
+  中: [p(22, 34, 'down'), p(24, 34, 'right'), p(26, 60, 'right'), p(50, 16, 'down')],
+  女: [p(46, 18, 'down-left'), p(64, 34, 'down-left'), p(18, 40, 'right')],
+  子: [p(26, 22, 'right'), p(50, 36, 'down'), p(18, 52, 'right')],
+  好: [p(32, 20, 'down-left'), p(42, 36, 'down-left'), p(16, 42, 'right'), p(54, 24, 'right'), p(68, 38, 'down'), p(50, 52, 'right')],
+  不: [p(20, 24, 'right'), p(52, 26, 'down-left'), p(50, 38, 'down'), p(56, 44, 'down-right')],
+  了: [p(26, 24, 'right'), p(50, 38, 'down')],
+  个: [p(50, 18, 'down-left'), p(52, 20, 'down-right'), p(50, 42, 'down')],
+  门: [p(28, 18, 'down-right'), p(24, 32, 'down'), p(34, 24, 'right')],
+  马: [p(28, 22, 'right'), p(26, 36, 'down'), p(18, 58, 'right')],
+  车: [p(24, 26, 'right'), p(44, 18, 'down-left'), p(18, 60, 'right'), p(50, 34, 'down')],
+  书: [p(26, 24, 'right'), p(22, 42, 'right'), p(50, 16, 'down'), p(62, 22, 'down-right')],
+  田: [p(22, 24, 'down'), p(24, 24, 'right'), p(26, 48, 'right'), p(50, 26, 'down'), p(24, 74, 'right')],
+  右: [p(20, 34, 'right'), p(48, 18, 'down-left'), p(38, 52, 'down'), p(40, 52, 'right'), p(40, 76, 'right')],
+  万: [p(18, 26, 'right'), p(48, 44, 'right'), p(46, 28, 'down-left')],
+  方: [p(50, 16, 'down-right'), p(18, 32, 'right'), p(52, 46, 'right'), p(46, 34, 'down-left')],
+}
+
+const HANZI_STROKE_TIPS: Record<string, string> = {
+  一: 'Satu garis mendatar (héng) mantap dari kiri ke kanan.',
+  二: '1) Garis datar atas pendek → 2) Garis datar bawah lebih panjang.',
+  三: '1) Datar atas sedang → 2) Datar tengah pendek → 3) Datar bawah paling panjang.',
+  人: '1) Goresan miring ke kiri bawah (piě) dulu → 2) Goresan miring ke kanan bawah (nà) menopang.',
+  口: '1) Tiang kiri → 2) Atap + tiang kanan menyambung → 3) Garis alas penutup paling akhir.',
+  日: '1) Tiang kiri → 2) Atap + tiang kanan → 3) Garis datar dalam → 4) Tutup alas paling akhir.',
+  月: '1) Tiang kiri melengkung keluar → 2) Atap + tiang kanan berkait → 3–4) Dua garis datar dalam.',
+  水: '1) Tiang tengah berkait dulu → 2) Sayap kiri → 3) Goresan miring kanan atas → 4) Kaki kanan.',
+  火: '1) Titik kiri → 2) Titik kanan miring ke dalam → 3) Miring panjang kiri → 4) Kaki kanan.',
+  木: '1) Datar atas → 2) Tiang tegak tengah → 3) Akar kiri → 4) Akar kanan.',
+  山: '1) Puncak tengah tegak dulu → 2) Sisi kiri + alas → 3) Sisi kanan penutup.',
+  大: '1) Palang datar → 2) Miring panjang ke kiri bawah → 3) Kaki kanan memanjang.',
+  小: '1) Tiang tengah berkait dulu → 2) Titik kiri → 3) Titik kanan.',
+  女: '1) Sudut miring kiri ke kanan bawah → 2) Goresan miring kanan ke kiri → 3) Palang datar lebar.',
+  子: '1) Topi datar + miring → 2) Tiang melengkung berkait → 3) Palang datar melintang.',
+  好: '1–3) Tulis radikal 女 (perempuan) di kiri dulu → 4–6) Lalu tulis 子 (anak) di kanan.',
+  中: '1–3) Buat kotak pipih 口 dulu → 4) Tiang tegak membelah tepat di tengah paling akhir.',
+  国: '1–2) Kerangka luar 囗 → 3–7) Isi 玉 di dalam → 8) Tutup garis alas paling akhir.',
+  门: '1) Titik kiri atas → 2) Tiang kiri tegak → 3) Palang kanan berbelok turun berkait.',
+  马: '1) Sudut atas kanan → 2) Lengkung tegak berkait → 3) Palang datar panjang di tengah.',
+  车: '1) Datar atas → 2) Sudut miring-datar → 3) Datar bawah → 4) Tiang tengah tegak paling akhir.',
+  书: '1) Sudut kecil atas → 2) Sudut besar berkait → 3) Tiang tegak tengah → 4) Titik kanan atas.',
+  不: '1) Datar atas → 2) Miring kiri panjang → 3) Tiang tengah tegak → 4) Titik kanan.',
+  了: '1) Datar lalu serong kiri → 2) Tiang melengkung berkait ke kiri.',
+  田: 'Standar PRC: 1–2) Kerangka luar → 3) Garis DATAR tengah dulu → 4) Garis TEGAK tengah → 5) Tutup alas.',
+  右: 'Standar PRC: 1) Garis DATAR dulu → 2) Goresan miring ke kiri → 3–5) Kotak 口 di bawah.',
+  万: 'Standar PRC: 1) Datar atas → 2) Sudut melengkung berkait di kanan → 3) Miring kiri paling akhir.',
+  方: 'Standar PRC: 1) Titik atas → 2) Datar → 3) Sudut lengkung berkait kanan → 4) Miring kiri paling akhir.',
+}
+
 export function getKanaStrokeGuide(
   character: string,
-  script?: KanaScriptType
+  script?: KanaScriptType,
+  expectedStrokesOverride?: number
 ): KanaStrokeGuide {
   const ch = character.trim()
+
+  if (script === 'hanzi') {
+    const strokes = expectedStrokesOverride ?? HANZI_STROKE_COUNTS[ch] ?? KANJI_STROKE_COUNTS[ch] ?? 4
+    return {
+      strokes,
+      tips:
+        HANZI_STROKE_TIPS[ch] ??
+        KANJI_STROKE_TIPS[ch] ??
+        'Aturan baku Hanzi: mulai dari atas ke bawah, kiri ke kanan, garis mendatar sebelum tegak, kerangka luar dulu, dan tutup kotak paling akhir.',
+      points: HANZI_STROKE_POINTS[ch] ?? KANJI_STROKE_POINTS[ch] ?? [],
+    }
+  }
+
   if (BASIC_KANA_GUIDES[ch]) {
     return BASIC_KANA_GUIDES[ch]
   }
@@ -354,7 +457,7 @@ export function getKanaStrokeGuide(
     }
   }
 
-  const kanjiStrokes = KANJI_STROKE_COUNTS[ch]
+  const kanjiStrokes = expectedStrokesOverride ?? KANJI_STROKE_COUNTS[ch]
   return {
     strokes: kanjiStrokes ?? (script === 'kanji' ? 4 : 2),
     tips:

@@ -7,6 +7,7 @@ import {
   useActiveLanguageCode,
   useActiveSpeechLocale,
 } from '@/features/exercise/hooks/useActiveSpeechLocale'
+import { resolveSpeechLocale } from '@/shared/utils/speechLocale'
 import { useExerciseMedia } from '@/features/exercise/hooks/useExerciseMedia'
 import { useExerciseQuestionInputs } from '@/features/exercise/hooks/useExerciseQuestionInputs'
 import { exerciseService } from '@/features/exercise/services/exerciseService'
@@ -41,7 +42,7 @@ export const useMistakeClinicPage = () => {
   const queryClient = useQueryClient()
   const userId = useAuthStore((s) => s.user?.id ?? 'anonymous')
   const activeLanguageCode = useActiveLanguageCode()
-  const speechLocale = useActiveSpeechLocale()
+  const activeSpeechLocale = useActiveSpeechLocale()
 
   const { data: enrollments = [] } = useQuery({
     queryKey: getLanguageEnrollmentsQueryKey(userId),
@@ -95,6 +96,11 @@ export const useMistakeClinicPage = () => {
   const safeIndex = items.length > 0 ? Math.min(currentIndex, items.length - 1) : 0
   const currentMistakeItem = items[safeIndex] ?? null
   const currentExercise = currentMistakeItem?.exercise ?? null
+  const effectiveLanguageCode =
+    currentExercise?.language_code?.trim().toLowerCase() || activeLanguageCode
+  const speechLocale = currentExercise?.language_code
+    ? resolveSpeechLocale(currentExercise.language_code)
+    : activeSpeechLocale
 
   const effectiveQuota = liveQuota ?? {
     isPro: bankQuery.data?.is_pro ?? false,
@@ -131,6 +137,7 @@ export const useMistakeClinicPage = () => {
   } = useExerciseQuestionInputs({
     currentExercise,
     submittedResult,
+    speechLocale,
   })
 
   const {
@@ -348,6 +355,8 @@ export const useMistakeClinicPage = () => {
     currentIndex: safeIndex,
     currentMistakeItem,
     currentExercise,
+    languageCode: effectiveLanguageCode,
+    speechLocale,
     parsedContent,
     progressPercent,
     resolvedCorrectAnswer,

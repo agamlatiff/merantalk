@@ -26,6 +26,14 @@ export const ENGLISH_CATEGORY_LABELS: Record<string, string> = {
   honorific: 'Sopan & Formal',
 }
 
+export const MANDARIN_CATEGORY_LABELS: Record<string, string> = {
+  sentence_pattern: 'Pola Kalimat',
+  conjugation: 'Kata Kerja & Aspek',
+  particle: 'Partikel & Kata Bantu',
+  tense: 'Waktu & Aspek',
+  honorific: 'Sapaan & Kesopanan',
+}
+
 export interface LevelAccentTheme {
   topStrip: string
   badge: string
@@ -106,6 +114,48 @@ export const LEVEL_ACCENT_STYLES: Record<string, LevelAccentTheme> = {
     bgSoft: 'bg-amber-50/40',
   },
   C2: {
+    topStrip: 'bg-gradient-to-r from-rose-400 via-pink-500 to-rose-500',
+    badge: 'bg-rose-50 text-rose-700 border-rose-200',
+    hoverBorder: 'hover:border-rose-300/90',
+    border: 'border-rose-200',
+    bgSoft: 'bg-rose-50/40',
+  },
+  HSK1: {
+    topStrip: 'bg-gradient-to-r from-emerald-400 via-teal-400 to-emerald-500',
+    badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    hoverBorder: 'hover:border-emerald-300/90',
+    border: 'border-emerald-200',
+    bgSoft: 'bg-emerald-50/40',
+  },
+  HSK2: {
+    topStrip: 'bg-gradient-to-r from-sky-400 via-blue-400 to-cyan-500',
+    badge: 'bg-sky-50 text-sky-700 border-sky-200',
+    hoverBorder: 'hover:border-sky-300/90',
+    border: 'border-sky-200',
+    bgSoft: 'bg-sky-50/40',
+  },
+  HSK3: {
+    topStrip: 'bg-gradient-to-r from-blue-500 via-indigo-500 to-blue-600',
+    badge: 'bg-blue-50 text-blue-700 border-blue-200',
+    hoverBorder: 'hover:border-blue-300/90',
+    border: 'border-blue-200',
+    bgSoft: 'bg-blue-50/40',
+  },
+  HSK4: {
+    topStrip: 'bg-gradient-to-r from-violet-400 via-purple-500 to-indigo-500',
+    badge: 'bg-violet-50 text-violet-700 border-violet-200',
+    hoverBorder: 'hover:border-violet-300/90',
+    border: 'border-violet-200',
+    bgSoft: 'bg-violet-50/40',
+  },
+  HSK5: {
+    topStrip: 'bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500',
+    badge: 'bg-amber-50 text-amber-800 border-amber-200',
+    hoverBorder: 'hover:border-amber-300/90',
+    border: 'border-amber-200',
+    bgSoft: 'bg-amber-50/40',
+  },
+  HSK6: {
     topStrip: 'bg-gradient-to-r from-rose-400 via-pink-500 to-rose-500',
     badge: 'bg-rose-50 text-rose-700 border-rose-200',
     hoverBorder: 'hover:border-rose-300/90',
@@ -206,9 +256,14 @@ export function formatCategoryLabel(category?: string, languageCode?: string): s
   const normalizedCategory = category?.trim() ?? ''
   if (!normalizedCategory) return ''
   const normalizedLang = languageCode?.trim().toLowerCase() ?? ''
+  const isMandarin = normalizedLang === 'zh' || normalizedLang.startsWith('zh-')
   const isEuropean =
     normalizedLang.startsWith('en') || normalizedLang === 'de' || normalizedLang.startsWith('de-')
-  const labels = isEuropean ? ENGLISH_CATEGORY_LABELS : CATEGORY_LABELS
+  const labels = isMandarin
+    ? MANDARIN_CATEGORY_LABELS
+    : isEuropean
+      ? ENGLISH_CATEGORY_LABELS
+      : CATEGORY_LABELS
   return labels[normalizedCategory] ?? normalizedCategory.replace(/_/g, ' ')
 }
 

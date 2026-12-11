@@ -185,7 +185,10 @@ const CurriculumCommandPaletteDialog = ({
     const lessonItems: CommandPaletteItem[] = []
 
     curriculum.units.forEach((unit, unitIndex) => {
-      const unitNumber = unitIndex + 1
+      const unitNumber =
+        typeof unit.order_index === 'number' && unit.order_index >= 0
+          ? unit.order_index
+          : unitIndex + 1
       const cleanUnitTitle = stripUnitPrefix(unit.title)
       const lessons = unit.lessons ?? []
       const completedCount = lessons.filter((l) => l.is_completed).length

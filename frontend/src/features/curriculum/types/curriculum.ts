@@ -16,6 +16,8 @@ export interface ProficiencyLevel {
   official_exam_name: string
   passing_score_percent: number
   order_index: number
+  lesson_count?: number
+  has_content?: boolean
   created_at: string
 }
 
@@ -247,6 +249,7 @@ export interface CurriculumExercise {
   id: string
   lesson_id?: string | null
   grammar_point_id?: string | null
+  language_code?: string
   skill_pillar: string
   exercise_type: string
   prompt: string
@@ -288,7 +291,7 @@ export interface LessonDetailResponse {
   created_at: string
 }
 
-export type KanaScriptType = 'hiragana' | 'katakana' | 'kanji'
+export type KanaScriptType = 'hiragana' | 'katakana' | 'kanji' | 'hanzi'
 
 export interface KanaCharacterItem {
   id: string

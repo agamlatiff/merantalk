@@ -289,13 +289,23 @@ export const isCheckpointLesson = (slug?: string | null): boolean => {
 }
 
 function detectScriptHint(lesson: LessonDetailResponse): KanaScriptType | undefined {
-  const combined = `${lesson.slug ?? ''} ${lesson.title}`.toLowerCase()
-  if (combined.startsWith('en-') || combined.startsWith('en_')) return undefined
+  const slugLower = (lesson.slug ?? '').trim().toLowerCase()
+  if (
+    slugLower.startsWith('en-') ||
+    slugLower.startsWith('en_') ||
+    slugLower.startsWith('de-') ||
+    slugLower.startsWith('zh-') ||
+    slugLower.startsWith('fr-') ||
+    slugLower.startsWith('ko-')
+  ) {
+    return undefined
+  }
+  const combined = `${slugLower} ${lesson.title}`.toLowerCase()
   if (combined.includes('katakana')) return 'katakana'
   if (combined.includes('kanji')) return 'kanji'
   if (combined.includes('hiragana')) return 'hiragana'
   const sampleText = (lesson.study_items ?? []).map((it) => it.symbol).join('')
-  if (/[\u3040-\u30ff\u4e00-\u9faf]/.test(sampleText)) return 'hiragana'
+  if (/[\u3040-\u30ff]/.test(sampleText)) return 'hiragana'
   return undefined
 }
 
@@ -306,7 +316,7 @@ function asNonEmptyString(val: unknown): string {
 const STUDY_BATCH_SIZE = 2
 
 export function normalizeStudySymbolKey(symbol: string): string {
-  return symbol.replace(/[\s。、.!?・]+/g, '').trim()
+  return symbol.replace(/[\s。、.!?・，：；（）《》“”！？]+/g, '').trim()
 }
 
 function extractTrailingParen(raw: string): string {
@@ -364,6 +374,7 @@ function buildIntroItemsFromLesson(lesson: LessonDetailResponse): LessonIntroIte
       pushItem({
         symbol: audioText,
         reading:
+          asNonEmptyString(content.pinyin) ||
           asNonEmptyString(content.romaji) ||
           asNonEmptyString(content.reading) ||
           parenReading ||
@@ -388,13 +399,14 @@ function buildIntroItemsFromLesson(lesson: LessonDetailResponse): LessonIntroIte
       pushItem({
         symbol: word,
         reading:
+          asNonEmptyString(content.pinyin) ||
           asNonEmptyString(content.reading) ||
           asNonEmptyString(content.romaji) ||
           parenReading ||
           'Kosakata kunci',
         meaning,
         mnemonic:
-          hintText || 'Perhatikan bentuk tulisan, bacaan romaji, dan artinya sebelum mulai latihan.',
+          hintText || 'Perhatikan bentuk tulisan, panduan bacaan, dan artinya sebelum mulai latihan.',
         speakText: word,
         firstExerciseIndex: i,
       })
@@ -564,8 +576,15 @@ export const buildClientFallbackHint = (
     case 'listening_choice': {
       const promptLower = exercise.prompt.toLowerCase()
       const audioSample = asNonEmptyString((exercise.content ?? {}).audio_text)
-      const isJapaneseAudio = /[\u3040-\u30ff\u4e00-\u9faf]/.test(audioSample)
+      const langCode = (exercise.language_code ?? '').trim().toLowerCase()
+      const isMandarinAudio = langCode === 'zh' || langCode.startsWith('zh-')
+      const isJapaneseAudio =
+        !isMandarinAudio &&
+        (langCode === 'ja' || langCode.startsWith('ja-') || /[\u3040-\u30ff]/.test(audioSample))
       if (promptLower.includes('siapakah') || promptLower.includes('siapa ') || promptLower.includes('nama')) {
+        if (isMandarinAudio) {
+          return 'Fokus dengarkan nama orang, panggilan, atau kata setelah 叫 (jiào) / 是 (shì) pada audio.'
+        }
         return isJapaneseAudio
           ? 'Fokus dengarkan nama orang atau subjek yang disebutkan sebelum です atau は pada audio.'
           : 'Fokus dengarkan nama pembicara, jabatan, atau subjek utama pada awal kalimat audio.'
@@ -577,9 +596,12 @@ export const buildClientFallbackHint = (
         return 'Fokus dengarkan keterangan waktu, hari, atau durasi angka pada audio (putar 0.6x Pelan bila cepat).'
       }
       if (promptLower.includes('mengapa') || promptLower.includes('kenapa') || promptLower.includes('alasan')) {
+        if (isMandarinAudio) {
+          return 'Fokus dengarkan alasan atau sebab yang disebutkan pembicara pada audio (putar 0.6x Pelan bila cepat).'
+        }
         return isJapaneseAudio
           ? 'Fokus dengarkan bagian alasan atau sebab yang biasanya ditandai kata hubung から (karena).'
-          : 'Fokus dengarkan klausa alasan (because / since / due to) yang disebutkan pembicara.'
+          : 'Fokus dengarkan klausa alasan yang disebutkan pembicara pada audio.'
       }
       if (promptLower.includes('ajakan') || promptLower.includes('diajak') || promptLower.includes('himbauan') || promptLower.includes('diminta')) {
         return 'Fokus dengarkan kata kerja utama dan ungkapan permintaan/ajakan pada audio.'
@@ -616,6 +638,7 @@ export const buildDynamicLessonIntroDeckWithLookup = (
   const lowerSlug = lesson.slug?.toLowerCase() ?? ''
   const isEnglishLesson = lowerSlug.startsWith('en-')
   const isGermanLesson = lowerSlug.startsWith('de-')
+  const isChineseLesson = lowerSlug.startsWith('zh-')
   const grammarSummary: LessonIntroGrammarSummary | undefined = primaryGrammar
     ? {
         code: primaryGrammar.code,
@@ -695,7 +718,9 @@ export const buildDynamicLessonIntroDeckWithLookup = (
           ? 'Perhatikan perubahan waktu kata kerja (tense), pasangan kata yang lazim, dan intonasi kata kunci sebelum menjawab.'
           : isGermanLesson
             ? 'Perhatikan artikel gender (der/die/das), posisi kata kerja V2, dan kasus Nominativ/Akkusativ/Dativ sebelum menjawab.'
-            : 'Perhatikan bentuk huruf kembar & fungsi partikel sebelum memilih jawaban di kuis.'),
+            : isChineseLesson
+              ? 'Perhatikan 4 nada Pinyin, susunan Subjek + Waktu + Predikat + Objek, serta kata pengukur (量词) sebelum menjawab.'
+              : 'Perhatikan bentuk huruf kembar & fungsi partikel sebelum memilih jawaban di kuis.'),
     }
   }
 
@@ -710,7 +735,9 @@ export const buildDynamicLessonIntroDeckWithLookup = (
       ? 'Pelajari kosakata kunci, pengucapan alami Amerika, rumus kalimat, dan jebakan umum sebelum masuk ke kuis interaktif.'
       : isGermanLesson
         ? 'Pelajari kosakata kunci, pelafalan standar Jerman (Hochdeutsch), rumus kalimat, dan jebakan umum sebelum masuk ke kuis interaktif.'
-        : 'Pelajari aksara, kosakata kunci, rumus pola kalimat, dan jebakan umum sebelum masuk ke sesi kuis interaktif.',
+        : isChineseLesson
+          ? 'Pelajari Hanzi, nada Pinyin, rumus kalimat Mandarin, dan jebakan umum sebelum masuk ke sesi kuis interaktif.'
+          : 'Pelajari aksara, kosakata kunci, rumus pola kalimat, dan jebakan umum sebelum masuk ke sesi kuis interaktif.',
     kanaLinkScript: detectScriptHint(lesson),
     items,
     grammarSummary,
@@ -720,6 +747,8 @@ export const buildDynamicLessonIntroDeckWithLookup = (
         ? 'Perhatikan bentuk subjek-kata kerja, penanda waktu, dan pelafalan kata kunci sebelum menjawab.'
         : isGermanLesson
           ? 'Perhatikan artikel kata benda, konjugasi subjek, dan posisi kata kerja utama sebelum menjawab.'
-          : 'Perhatikan bentuk huruf kembar, pelafalan panjang-pendek, serta posisi partikel sebelum menjawab.'),
+          : isChineseLesson
+            ? 'Perhatikan 4 nada Pinyin, urutan kata Mandarin (S + Waktu + P + O), dan kata pengukur sebelum menjawab.'
+            : 'Perhatikan bentuk huruf kembar, pelafalan panjang-pendek, serta posisi partikel sebelum menjawab.'),
   }
 }

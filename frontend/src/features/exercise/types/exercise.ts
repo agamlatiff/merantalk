@@ -38,12 +38,14 @@ export interface ParsedExerciseContent {
   audioText?: string
   audioUrl?: string
   romaji?: string
+  pinyin?: string
   phoneticBreakdown: string[]
   furigana: ExerciseFuriganaItem[]
   choiceOptions: ExerciseChoiceOption[]
   hint?: string
   targetCharacter?: string
   script?: KanaScriptType
+  expectedStrokes?: number
   writingMnemonic?: string
   writingMeaning?: string
 }

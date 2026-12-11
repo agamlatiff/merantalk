@@ -156,7 +156,7 @@ func (r *postgresRepository) ListDecks(ctx context.Context, userID string, langu
 func appendDeckCategoryAndSearchClauses(clauses []string, args []any, filter DeckListFilter) ([]string, []any) {
 	if filter.Category != "" {
 		if filter.Category == "vocab" {
-			clauses = append(clauses, "LOWER(d.category) NOT IN ('hiragana', 'katakana', 'kanji')")
+			clauses = append(clauses, "LOWER(d.category) NOT IN ('hiragana', 'katakana', 'kanji', 'pinyin')")
 		} else {
 			args = append(args, filter.Category)
 			clauses = append(clauses, fmt.Sprintf("LOWER(d.category) = $%d", len(args)))
@@ -600,6 +600,7 @@ func upsertCardProgressAndSyncKana(ctx context.Context, exec sqlExecer, progress
 		JOIN flashcard_decks fd ON fd.id = fc.deck_id
 		JOIN kana_characters kc ON kc.character = fc.front_text
 		WHERE fc.id = $2::uuid
+		  AND fd.language_code = 'ja'
 		  AND fd.category IN ('hiragana', 'katakana', 'kanji')
 		ON CONFLICT (user_id, character)
 		DO UPDATE SET

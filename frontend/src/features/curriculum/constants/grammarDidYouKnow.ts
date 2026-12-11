@@ -14,8 +14,72 @@ export interface GrammarDidYouKnowInfo {
  * Maps a grammar point (its category, title, or formula) into a beginner-friendly
  * "Tahukah Kamu?" explanation card in everyday Indonesian.
  */
-export function resolveGrammarDidYouKnow(point: GrammarPoint): GrammarDidYouKnowInfo {
+export function resolveGrammarDidYouKnow(
+  point: GrammarPoint,
+  languageCode?: string
+): GrammarDidYouKnowInfo {
   const haystack = `${point.title} ${point.formula} ${point.explanation}`.toLowerCase()
+  const codeUpper = (point.code ?? '').trim().toUpperCase()
+  const normalizedLang = (languageCode ?? '').trim().toLowerCase()
+  const isMandarin =
+    normalizedLang === 'zh' || normalizedLang.startsWith('zh-') || codeUpper.startsWith('GP-ZH-')
+  const isGerman =
+    normalizedLang === 'de' || normalizedLang.startsWith('de-') || codeUpper.startsWith('GP-DE-')
+  const isEnglish =
+    normalizedLang.startsWith('en') || codeUpper.startsWith('GP-EN-')
+
+  if (isMandarin) {
+    if (point.category === 'particle' || haystack.includes('partikel') || haystack.includes('吗') || haystack.includes('的') || haystack.includes('了')) {
+      return {
+        title: 'Cara Kerja Partikel Mandarin (吗, 的, 了, 呢)',
+        description:
+          'Partikel Mandarin adalah suku kata ringan (nada netral) yang ditempel di akhir frasa atau kalimat untuk mengubah kalimat jadi pertanyaan (吗), kepemilikan (的), atau penanda aksi selesai/perubahan keadaan (了).',
+        example: 'Contoh: 你好吗？ (Nǐ hǎo ma?) — cukup tambah 吗 di akhir untuk bertanya "apakah?".',
+        tone: 'amber',
+        emotion: 'curious',
+      }
+    }
+    if (point.category === 'tense' || point.category === 'conjugation') {
+      return {
+        title: 'Kata Kerja Mandarin Tidak Berubah Bentuk!',
+        description:
+          'Kabar baik bagi penutur bahasa Indonesia: kata kerja Mandarin tidak mengenal konjugasi subjek maupun tense rumit. Cukup tambahkan kata waktu di depan (今天, 明天, 昨天) atau partikel aspek (了, 在, 过).',
+        example: 'Contoh: 我昨天去学校 (Saya kemarin pergi ke sekolah) — 去 tetap utuh!',
+        tone: 'emerald',
+        emotion: 'idea',
+      }
+    }
+    if (point.category === 'honorific') {
+      return {
+        title: 'Kesopanan & Sapaan dalam Bahasa Mandarin',
+        description:
+          'Gunakan 您 (nín) sebagai bentuk hormat dari 你 (nǐ) saat berbicara dengan guru, orang tua, atau rekan baru, serta tambahkan 请 (qǐng = silakan/mohon) sebelum permintaan.',
+        example: 'Contoh: 您好 (Nín hǎo = Halo hormat) • 请坐 (Qǐng zuò = Silakan duduk).',
+        tone: 'violet',
+        emotion: 'polite',
+      }
+    }
+    return {
+      title: 'Urutan Kalimat Mandarin Mirip Bahasa Indonesia!',
+      description:
+        'Struktur dasar Mandarin adalah Subjek + (Waktu/Tempat) + Predikat + Objek. Letakkan keterangan waktu dan tempat sebelum kata kerjanya, lalu ucapkan dengan 4 nada Pinyin yang jelas.',
+      example: 'Rumus santai: 我 (Subjek) + 今天 (Waktu) + 在家 (Tempat) + 喝茶 (Predikat + Objek).',
+      tone: 'blue',
+      emotion: 'explaining',
+    }
+  }
+
+  if (isGerman || isEnglish) {
+    return {
+      title: isGerman ? 'Tip Pola Kalimat Bahasa Jerman' : 'Tip Pola Kalimat Bahasa Inggris',
+      description: isGerman
+        ? 'Dalam kalimat pernyataan bahasa Jerman, kata kerja terkonjugasi selalu menempati posisi ke-2 (aturan V2), sementara kata benda selalu diawali huruf kapital beserta artikel gendernya (der/die/das).'
+        : 'Perhatikan kesesuaian subjek dengan kata kerja (subject-verb agreement) dan penanda waktu kalimat sebelum memilih bentuk kata kerjanya.',
+      example: 'Putar audio Normal & 0.6x Pelan di bawah ini sambil mengikuti ritme kalimat penutur asli.',
+      tone: 'blue',
+      emotion: 'explaining',
+    }
+  }
 
   if (haystack.includes('partikel') || point.category === 'particle') {
     if (haystack.includes('objek') || haystack.includes('transitif') || haystack.includes('を')) {

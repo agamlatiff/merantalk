@@ -530,3 +530,87 @@ func TestEvaluateExerciseAnswer_EnglishSpeakingAndKanaGuard(t *testing.T) {
 		}
 	}
 }
+
+func TestEvaluateExerciseAnswer_MandarinIsolationAndPinyin(t *testing.T) {
+	h := NewHelper()
+
+	zhStudentEx := &Exercise{
+		ExerciseType:  ExerciseTypeFreeTyping,
+		LanguageCode:  "zh",
+		CorrectAnswer: "你好，我是学生。",
+		Content: map[string]any{
+			"display_text": "你好，我是学生。",
+			"audio_text":   "你好，我是学生。",
+			"pinyin":       "Nǐ hǎo, wǒ shì xuésheng.",
+		},
+	}
+
+	for _, accepted := range []string{
+		"你好，我是学生。",
+		"你好我是学生",
+		"Nǐ hǎo, wǒ shì xuésheng.",
+		"ni hao wo shi xuesheng",
+		"ni3 hao3 wo3 shi4 xue2sheng",
+	} {
+		if !h.EvaluateExerciseAnswer(zhStudentEx, accepted) {
+			t.Errorf("expected Mandarin exercise to accept %q", accepted)
+		}
+	}
+	for _, rejected := range []string{"gakusei", "がくせい", "konnichiwa watashi wa gakusei desu", ""} {
+		if h.EvaluateExerciseAnswer(zhStudentEx, rejected) {
+			t.Errorf("expected Mandarin exercise to reject Japanese/invalid answer %q", rejected)
+		}
+	}
+
+	zhWordEx := &Exercise{
+		ExerciseType:  ExerciseTypeSpeakingRepeat,
+		LanguageCode:  "zh",
+		CorrectAnswer: "学生",
+		Content: map[string]any{
+			"display_text": "学生",
+			"pinyin":       "xuésheng",
+		},
+	}
+	if h.EvaluateExerciseAnswer(zhWordEx, "gakusei") || h.EvaluateExerciseAnswer(zhWordEx, "がくせい") {
+		t.Fatalf("Mandarin 学生 must NEVER accept Japanese reading gakusei/がくせい")
+	}
+	if !h.EvaluateExerciseAnswer(zhWordEx, "xuesheng") || !h.EvaluateExerciseAnswer(zhWordEx, "学生") {
+		t.Fatalf("Mandarin 学生 must accept Hanzi and tone-stripped Pinyin")
+	}
+
+	// Verify ü / v / u Pinyin folding
+	zhGreenEx := &Exercise{
+		ExerciseType:  ExerciseTypeFreeTyping,
+		LanguageCode:  "zh",
+		CorrectAnswer: "绿色",
+		Content: map[string]any{
+			"pinyin": "lǜsè",
+		},
+	}
+	for _, accepted := range []string{"绿色", "lǜsè", "lvse", "luse", "lv4se4"} {
+		if !h.EvaluateExerciseAnswer(zhGreenEx, accepted) {
+			t.Errorf("expected Mandarin lǜsè exercise to accept %q", accepted)
+		}
+	}
+
+	// Regression: Japanese pure Kanji word still accepts Japanese reading when LanguageCode is "ja"
+	jaWordEx := &Exercise{
+		ExerciseType:  ExerciseTypeSpeakingRepeat,
+		LanguageCode:  "ja",
+		CorrectAnswer: "学生",
+		Content: map[string]any{
+			"display_text": "学生",
+			"romaji":       "gakusei",
+		},
+	}
+	if !h.EvaluateExerciseAnswer(jaWordEx, "がくせい") || !h.EvaluateExerciseAnswer(jaWordEx, "gakusei") {
+		t.Fatalf("Japanese 学生 must still accept Hiragana/Romaji reading")
+	}
+
+	// Furigana enrichment must skip Mandarin exercises
+	sanitizedZH := SanitizeExercises([]Exercise{*zhStudentEx})[0]
+	EnrichExerciseFurigana(*zhStudentEx, &sanitizedZH)
+	if _, hasFurigana := sanitizedZH.Content["furigana_tokens"]; hasFurigana {
+		t.Fatalf("expected EnrichExerciseFurigana to skip Mandarin exercise, got %+v", sanitizedZH.Content["furigana_tokens"])
+	}
+}

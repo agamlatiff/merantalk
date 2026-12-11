@@ -25,6 +25,10 @@ import {
   NODE_PREVIEWS_N2_N1,
   NODE_PREVIEWS_N4_N1_EXPANSION,
 } from '@/features/exercise/constants/nodePreviewsRegistry'
+import {
+  resolveLanguageCodeFromSlug,
+  resolveLevelFromSlug,
+} from '@/shared/constants/languageCatalog'
 import { CurriculumModalNodeIcon } from './CurriculumNodeIcon'
 
 export interface CurriculumNodeDetailModalProps {
@@ -48,6 +52,8 @@ const resolveMascotEmotion = (node: PathMapNode): KodiEmotion => {
 interface NodePreviewInfo {
   chips: string[]
   kanaScript?: 'hiragana' | 'katakana' | 'kanji'
+  studioRoute?: string
+  studioLabel?: string
   showGrammarLink?: boolean
   grammarCode?: string
 }
@@ -111,13 +117,10 @@ const KNOWN_NODE_PREVIEWS: Record<string, NodePreviewInfo> = {
 }
 
 const inferGrammarLevelFromSlug = (slug: string): string => {
+  const resolved = resolveLevelFromSlug(slug)
+  if (resolved) return resolved
   const lower = slug.toLowerCase()
-  const cefrMatch = /(?:^|-)(a1|a2|b1|b2|c1|c2)(?:-|$)/.exec(lower)
-  if (cefrMatch) return cefrMatch[1].toUpperCase()
-  if (lower.startsWith('n4-')) return 'N4'
-  if (lower.startsWith('n3-')) return 'N3'
-  if (lower.startsWith('n2-')) return 'N2'
-  if (lower.startsWith('n1-')) return 'N1'
+  if (lower.startsWith('zh-')) return 'HSK1'
   if (lower.startsWith('de-') || lower.startsWith('en-')) return 'A1'
   return 'N5'
 }
@@ -147,13 +150,24 @@ const resolveNodePreview = (node: PathMapNode): NodePreviewInfo => {
   if (matched) return matched
 
   const lower = `${routeSlug} ${node.title} ${node.subtitle}`.toLowerCase()
-  const kanaScript: NodePreviewInfo['kanaScript'] = lower.includes('katakana')
-    ? 'katakana'
-    : lower.includes('kanji')
-      ? 'kanji'
-      : lower.includes('hiragana')
-        ? 'hiragana'
-        : undefined
+  const slugLang = resolveLanguageCodeFromSlug(routeSlug)
+  const isJapanese = slugLang === null || slugLang === 'ja'
+  const isMandarin = slugLang === 'zh'
+  const kanaScript: NodePreviewInfo['kanaScript'] = !isJapanese
+    ? undefined
+    : lower.includes('katakana')
+      ? 'katakana'
+      : lower.includes('kanji')
+        ? 'kanji'
+        : lower.includes('hiragana')
+          ? 'hiragana'
+          : undefined
+
+  const studioRoute =
+    isMandarin && (lower.includes('pinyin') || lower.includes('nada') || lower.includes('hanzi') || routeSlug.includes('-u0-'))
+      ? '/alfabet/zh'
+      : undefined
+  const studioLabel = studioRoute ? 'Latih dulu di Studio Pinyin & Nada' : undefined
 
   const chips: string[] = []
   let showGrammarLink = false
@@ -185,7 +199,9 @@ const resolveNodePreview = (node: PathMapNode): NodePreviewInfo => {
   return {
     chips,
     kanaScript,
-    showGrammarLink: !kanaScript && showGrammarLink,
+    studioRoute,
+    studioLabel,
+    showGrammarLink: !kanaScript && !studioRoute && showGrammarLink,
   }
 }
 
@@ -316,7 +332,7 @@ export const CurriculumNodeDetailModal: FC<CurriculumNodeDetailModalProps> = ({
                 : node.subtitle}
         </p>
 
-        {canShowStudyPreview && (nodePreview.chips.length > 0 || nodePreview.kanaScript || nodePreview.showGrammarLink || nodePreview.grammarCode) && (
+        {canShowStudyPreview && (nodePreview.chips.length > 0 || nodePreview.kanaScript || nodePreview.studioRoute || nodePreview.showGrammarLink || nodePreview.grammarCode) && (
           <div className="rounded-2xl border border-blue-100 bg-blue-50/60 p-3 space-y-2">
             {nodePreview.chips.length > 0 && (
               <>
@@ -336,7 +352,20 @@ export const CurriculumNodeDetailModal: FC<CurriculumNodeDetailModalProps> = ({
                 </div>
               </>
             )}
-            {nodePreview.kanaScript ? (
+            {nodePreview.studioRoute ? (
+              <button
+                type="button"
+                onClick={() => {
+                  onClose()
+                  navigate(nodePreview.studioRoute!)
+                }}
+                className="text-[11px] font-brand font-black text-emerald-700 hover:text-emerald-800 hover:underline inline-flex items-center gap-1 cursor-pointer"
+              >
+                <Translate weight="bold" className="w-3.5 h-3.5" />
+                {nodePreview.studioLabel || 'Latih dulu di Studio Bunyi'}
+                <ArrowRight weight="bold" className="w-3 h-3" />
+              </button>
+            ) : nodePreview.kanaScript ? (
               <button
                 type="button"
                 onClick={() => {

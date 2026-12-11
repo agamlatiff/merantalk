@@ -281,19 +281,18 @@ func HydrateExerciseJSONFields(ex *Exercise, contentJSON, correctJSON, acceptabl
 }
 
 const (
-	exerciseSelectColumns = `
-		id, lesson_id, grammar_point_id, skill_pillar, exercise_type, prompt,
-		content, correct_answer, acceptable_answers, diagnostic_rubric, explanation, order_index, created_at
-	`
 	prefixedExerciseSelectColumns = `
-		e.id, e.lesson_id, e.grammar_point_id, e.skill_pillar, e.exercise_type, e.prompt,
+		e.id, e.lesson_id, e.grammar_point_id, COALESCE(lang.code, ''), e.skill_pillar, e.exercise_type, e.prompt,
 		e.content, e.correct_answer, e.acceptable_answers, e.diagnostic_rubric, e.explanation, e.order_index, e.created_at
 	`
-	sanitizedExerciseSelectColumns = `
-		id, lesson_id, grammar_point_id, skill_pillar, exercise_type, prompt, content, order_index, created_at
-	`
 	prefixedSanitizedExerciseSelectColumns = `
-		e.id, e.lesson_id, e.grammar_point_id, e.skill_pillar, e.exercise_type, e.prompt, e.content, e.order_index, e.created_at
+		e.id, e.lesson_id, e.grammar_point_id, COALESCE(lang.code, ''), e.skill_pillar, e.exercise_type, e.prompt, e.content, e.order_index, e.created_at
+	`
+	exerciseLanguageJoinSQL = `
+		LEFT JOIN lessons l ON l.id = e.lesson_id
+		LEFT JOIN units u ON u.id = l.unit_id
+		LEFT JOIN proficiency_levels pl ON pl.id = u.level_id
+		LEFT JOIN languages lang ON lang.id = pl.language_id
 	`
 )
 
@@ -304,7 +303,7 @@ type sanitizedExerciseScanBuf struct {
 
 func (b *sanitizedExerciseScanBuf) dests() []any {
 	return []any{
-		&b.ex.ID, &b.ex.LessonID, &b.ex.GrammarPointID, &b.ex.SkillPillar, &b.ex.ExerciseType, &b.ex.Prompt,
+		&b.ex.ID, &b.ex.LessonID, &b.ex.GrammarPointID, &b.ex.LanguageCode, &b.ex.SkillPillar, &b.ex.ExerciseType, &b.ex.Prompt,
 		&b.contentJSON, &b.ex.OrderIndex, &b.ex.CreatedAt,
 	}
 }
@@ -339,7 +338,7 @@ type exerciseScanBuf struct {
 
 func (b *exerciseScanBuf) dests() []any {
 	return []any{
-		&b.ex.ID, &b.ex.LessonID, &b.ex.GrammarPointID, &b.ex.SkillPillar, &b.ex.ExerciseType, &b.ex.Prompt,
+		&b.ex.ID, &b.ex.LessonID, &b.ex.GrammarPointID, &b.ex.LanguageCode, &b.ex.SkillPillar, &b.ex.ExerciseType, &b.ex.Prompt,
 		&b.contentJSON, &b.correctJSON, &b.acceptableJSON, &b.diagnosticJSON, &b.ex.Explanation, &b.ex.OrderIndex, &b.ex.CreatedAt,
 	}
 }
@@ -377,7 +376,7 @@ func (r *PostgresRepository) GetExercisesByLessonID(ctx context.Context, lessonI
 	if err := apperror.ValidateEntityUUID(lessonID); err != nil {
 		return nil, err
 	}
-	query := `SELECT ` + sanitizedExerciseSelectColumns + ` FROM exercises WHERE lesson_id = NULLIF($1, '')::uuid ORDER BY order_index ASC, id ASC`
+	query := `SELECT ` + prefixedSanitizedExerciseSelectColumns + ` FROM exercises e ` + exerciseLanguageJoinSQL + ` WHERE e.lesson_id = NULLIF($1, '')::uuid ORDER BY e.order_index ASC, e.id ASC`
 	rows, err := r.db.Pool.Query(ctx, query, lessonID)
 	if err != nil {
 		return nil, fmt.Errorf("failed to query exercises by lesson id: %w", err)
@@ -393,7 +392,7 @@ func (r *PostgresRepository) GetRawExercisesByLessonID(ctx context.Context, less
 	if err := apperror.ValidateEntityUUID(lessonID); err != nil {
 		return nil, err
 	}
-	query := `SELECT ` + exerciseSelectColumns + ` FROM exercises WHERE lesson_id = NULLIF($1, '')::uuid ORDER BY order_index ASC, id ASC`
+	query := `SELECT ` + prefixedExerciseSelectColumns + ` FROM exercises e ` + exerciseLanguageJoinSQL + ` WHERE e.lesson_id = NULLIF($1, '')::uuid ORDER BY e.order_index ASC, e.id ASC`
 	rows, err := r.db.Pool.Query(ctx, query, lessonID)
 	if err != nil {
 		return nil, fmt.Errorf("failed to query raw exercises by lesson id: %w", err)
@@ -408,7 +407,7 @@ func (r *PostgresRepository) GetExerciseByID(ctx context.Context, id string) (*E
 	if err := apperror.ValidateEntityUUID(id); err != nil {
 		return nil, err
 	}
-	query := `SELECT ` + exerciseSelectColumns + ` FROM exercises WHERE id = NULLIF($1, '')::uuid`
+	query := `SELECT ` + prefixedExerciseSelectColumns + ` FROM exercises e ` + exerciseLanguageJoinSQL + ` WHERE e.id = NULLIF($1, '')::uuid`
 	ex, err := scanExerciseRow(r.db.Pool.QueryRow(ctx, query, id))
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
@@ -440,6 +439,7 @@ func (r *PostgresRepository) GetPlacementExercises(ctx context.Context, language
 		JOIN lessons l ON e.lesson_id = l.id
 		JOIN units u ON l.unit_id = u.id
 		JOIN proficiency_levels pl ON u.level_id = pl.id
+		LEFT JOIN languages lang ON lang.id = pl.language_id
 		CROSS JOIN placement_unit_exists pue
 		WHERE pl.language_id = NULLIF($1, '')::uuid
 		  AND (
@@ -468,6 +468,8 @@ func (r *PostgresRepository) GetReadinessExamExercises(ctx context.Context, leve
 		FROM exercises e
 		JOIN lessons l ON e.lesson_id = l.id
 		JOIN units u ON l.unit_id = u.id
+		LEFT JOIN proficiency_levels pl ON pl.id = u.level_id
+		LEFT JOIN languages lang ON lang.id = pl.language_id
 		WHERE u.level_id = NULLIF($1, '')::uuid
 		  AND u.unit_type = 'diagnostic_exam'
 		  AND u.order_index > 0
@@ -592,7 +594,7 @@ func (r *PostgresRepository) GetDailyVocabularies(ctx context.Context, userID st
 						FROM flashcard_cards d_fc
 						INNER JOIN flashcard_decks d_fd ON d_fd.id = d_fc.deck_id
 						WHERE d_fd.language_code = fd.language_code
-						  AND LOWER(COALESCE(d_fd.category, '')) NOT IN ('hiragana', 'katakana')
+						  AND LOWER(COALESCE(d_fd.category, '')) NOT IN ('hiragana', 'katakana', 'pinyin')
 						  AND d_fc.id <> fc.id
 						  AND LOWER(TRIM(d_fc.back_meaning)) <> LOWER(TRIM(fc.back_meaning))
 					) distinct_meanings
@@ -608,7 +610,7 @@ func (r *PostgresRepository) GetDailyVocabularies(ctx context.Context, userID st
 		LEFT JOIN user_curriculum_progress ucp ON true
 		LEFT JOIN user_flashcard_progress ufp ON ufp.card_id = fc.id AND ufp.user_id = $1::uuid
 		WHERE fd.language_code = COALESCE(ae.language_code, 'ja')
-		  AND LOWER(COALESCE(fd.category, '')) NOT IN ('hiragana', 'katakana')
+		  AND LOWER(COALESCE(fd.category, '')) NOT IN ('hiragana', 'katakana', 'pinyin')
 		ORDER BY
 			CASE WHEN UPPER(fd.jlpt_level) = UPPER(COALESCE(ae.level_code, 'N5')) THEN 0 ELSE 1 END ASC,
 			CASE WHEN fd.sort_order <= GREATEST(8, COALESCE(ucp.completed_lessons, 0) + 6) THEN 0 ELSE 1 END ASC,
@@ -659,14 +661,16 @@ func (r *PostgresRepository) GetDailyVocabularies(ctx context.Context, userID st
 		item.Translation = item.Meaning
 		item.QuizChoices = buildDeterministicQuizChoices(item.ID, item.Meaning, distractors)
 
-		readingHead := kana
-		if readingHead == "" {
-			readingHead = term
-		}
-		if romaji != "" && romaji != readingHead {
-			item.Reading = fmt.Sprintf("%s • %s", readingHead, romaji)
+		if kana != "" {
+			if romaji != "" && romaji != kana {
+				item.Reading = fmt.Sprintf("%s • %s", kana, romaji)
+			} else {
+				item.Reading = kana
+			}
+		} else if romaji != "" {
+			item.Reading = romaji
 		} else {
-			item.Reading = readingHead
+			item.Reading = term
 		}
 
 		items = append(items, item)
@@ -734,6 +738,7 @@ func (r *PostgresRepository) GetDueReviewsWithTotal(ctx context.Context, userID 
 		JOIN lessons l ON e.lesson_id = l.id
 		JOIN units u ON l.unit_id = u.id
 		JOIN proficiency_levels pl ON u.level_id = pl.id
+		LEFT JOIN languages lang ON lang.id = pl.language_id
 		JOIN user_language_enrollments ule ON ule.language_id = pl.language_id
 		  AND ule.user_id = r.user_id
 		  AND ule.is_active = true

@@ -2,6 +2,7 @@ import type {
   CurriculumResponse,
   LessonNodeResponse,
 } from '@/features/curriculum/types/curriculum'
+import { getLanguageTrackConfig } from '@/shared/constants/languageCatalog'
 
 export type N5StageNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7
 
@@ -714,9 +715,9 @@ export function resolveCurriculumActiveGuidance(
     unitNumber: 1,
     lessonRoute: '/curriculum',
     lessonTitle: null,
-    flashcardRoute: defaultGuide ? `/flashcards?deck=${defaultGuide.flashcardDeckSlug}` : '/flashcards',
-    flashcardLabel: defaultGuide?.flashcardLabel ?? null,
-    kanaRoute: defaultGuide?.kanaLink ?? '/kana/hiragana',
+    flashcardRoute: '/flashcards',
+    flashcardLabel: null,
+    kanaRoute: '/kana/hiragana',
   }
 
   if (!curriculum) return fallback
@@ -724,6 +725,7 @@ export function resolveCurriculumActiveGuidance(
   const langCode = curriculum.language?.code
   const levelCode = curriculum.level?.code?.toUpperCase()
   const isJapaneseN5 = (!langCode || langCode === 'ja') && (!levelCode || levelCode === 'N5')
+  const trackConfig = getLanguageTrackConfig(langCode)
 
   const curriculumUnits = (curriculum.units ?? []).filter((u) => u.unit_type === 'curriculum')
   let activeUnitNumber = 1
@@ -731,7 +733,7 @@ export function resolveCurriculumActiveGuidance(
 
   for (let idx = 0; idx < curriculumUnits.length; idx += 1) {
     const unit = curriculumUnits[idx]
-    const unitNum = unit.order_index > 0 ? unit.order_index : idx + 1
+    const unitNum = unit.order_index >= 0 ? unit.order_index : idx + 1
     for (const lesson of unit.lessons ?? []) {
       if (curriculum.current_lesson_id && lesson.id === curriculum.current_lesson_id) {
         activeUnitNumber = unitNum
@@ -760,7 +762,7 @@ export function resolveCurriculumActiveGuidance(
       ? `/flashcards?deck=${unitGuide.flashcardDeckSlug}`
       : '/flashcards',
     flashcardLabel: unitGuide?.flashcardLabel ?? null,
-    kanaRoute: unitGuide?.kanaLink ?? '/kana/hiragana',
+    kanaRoute: unitGuide?.kanaLink ?? trackConfig.scriptBoardRoute ?? '/curriculum',
   }
 }
 

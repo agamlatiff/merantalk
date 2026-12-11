@@ -101,6 +101,15 @@ export const DailyLanguageCard: FC<DailyLanguageCardProps> = ({
   const isQuizCorrect =
     hasAnsweredQuiz &&
     selectedQuizChoice.trim().toLowerCase() === currentVocab.arti.trim().toLowerCase()
+  const activeCardLangCode = (currentVocab.languageCode || languageMeta.languageCode).toLowerCase()
+  const htmlLang =
+    activeCardLangCode === 'zh' || activeCardLangCode.startsWith('zh-')
+      ? 'zh-Hans'
+      : activeCardLangCode === 'ja' || activeCardLangCode.startsWith('ja-')
+        ? 'ja'
+        : activeCardLangCode === 'de' || activeCardLangCode.startsWith('de-')
+          ? 'de'
+          : 'en'
 
   return (
     <div id="daily-language-card" className={`space-y-2.5 select-none scroll-mt-20 ${className}`}>
@@ -228,7 +237,10 @@ export const DailyLanguageCard: FC<DailyLanguageCardProps> = ({
                 )}
               </div>
 
-              <p className="font-brand font-black text-2xl text-slate-900 tracking-wide leading-tight break-words">
+              <p
+                lang={htmlLang}
+                className="font-brand font-black text-2xl text-slate-900 tracking-wide leading-tight break-words"
+              >
                 {currentVocab.kanji}
               </p>
             </div>
@@ -392,7 +404,10 @@ export const DailyLanguageCard: FC<DailyLanguageCardProps> = ({
           {currentVocab.contoh && (
             <div className="flex items-start justify-between gap-2 p-2 bg-slate-50 border border-slate-200/60 rounded-xl">
               <div className="text-[10px] space-y-0.5 min-w-0">
-                <p className="font-brand font-bold italic text-slate-800 leading-snug">
+                <p
+                  lang={htmlLang}
+                  className="font-brand font-bold italic text-slate-800 leading-snug"
+                >
                   "{currentVocab.contoh}"
                 </p>
                 {currentVocab.terjemahan && (

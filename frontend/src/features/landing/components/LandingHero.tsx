@@ -27,10 +27,17 @@ const HERO_TRUST_ITEMS_EN = [
   'B2–C2 & bebas lompat unit di Pro',
 ] as const
 
+const HERO_TRUST_ITEMS_ZH = [
+  'Mulai HSK 1 tanpa login',
+  'Studio Pinyin & 4 nada gratis',
+  '30 Unit lengkap dengan audio Mandarin',
+] as const
+
 const FALLBACK_LANGUAGE_IDS: Partial<Record<DemoLanguageCode, string>> = {
   ja: 'a7ca68a2-0041-4e5c-a1f1-7b786f319b65',
   'en-us': 'd0e37fce-33c2-4091-afc7-131867f5d20d',
   de: 'f2b394fb-8a3a-46ea-b9a5-a4dfd548210c',
+  zh: '02e1bdbf-300e-4e32-ad34-24d6c445e320',
 }
 
 function findMatchedLanguage(
@@ -51,7 +58,7 @@ function isPackTrackActive(
 ): boolean {
   const matched = findMatchedLanguage(languages, packCode)
   if (matched) return Boolean(matched.is_active)
-  return packCode === 'ja' || packCode === 'en-us' || packCode === 'de'
+  return packCode === 'ja' || packCode === 'en-us' || packCode === 'de' || packCode === 'zh'
 }
 
 export const LandingHero = () => {
@@ -87,10 +94,17 @@ export const LandingHero = () => {
       : '/curriculum'
   const leadPhrase = selectedPack.phrases[0]
   const isCefrSelected = selectedPack.code === 'en-us' || selectedPack.code === 'de'
-  const heroSubheadlineCta = isCefrSelected
-    ? 'Mulai A1 tanpa login, gratis.'
-    : 'Mulai N5 tanpa login, gratis.'
-  const heroTrustItems = isCefrSelected ? HERO_TRUST_ITEMS_EN : HERO_TRUST_ITEMS_JA
+  const isHskSelected = selectedPack.code === 'zh'
+  const heroSubheadlineCta = isHskSelected
+    ? 'Mulai HSK 1 tanpa login, gratis.'
+    : isCefrSelected
+      ? 'Mulai A1 tanpa login, gratis.'
+      : 'Mulai N5 tanpa login, gratis.'
+  const heroTrustItems = isHskSelected
+    ? HERO_TRUST_ITEMS_ZH
+    : isCefrSelected
+      ? HERO_TRUST_ITEMS_EN
+      : HERO_TRUST_ITEMS_JA
 
   const handleSelectLanguage = (code: DemoLanguageCode) => {
     triggerHaptic('tap')
@@ -272,7 +286,7 @@ export const LandingHero = () => {
                     onClick={() => handleSelectLanguage('en-us')}
                     className="text-xs sm:text-sm font-brand font-bold text-[#2563EB] hover:text-[#1D4ED8] hover:underline cursor-pointer"
                   >
-                    Saat ini baru Bahasa Jepang, Inggris (US) &amp; Jerman yang aktif — klik untuk mulai gratis
+                    Saat ini Bahasa Jepang, Inggris (US), Jerman &amp; Mandarin yang aktif — klik untuk mulai gratis
                   </button>
                 </div>
               )}

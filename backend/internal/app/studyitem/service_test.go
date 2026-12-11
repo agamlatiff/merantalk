@@ -482,3 +482,81 @@ func TestBuildLessonStudyItemsAndHints_WritingTraceAndFreeTyping(t *testing.T) {
 		t.Errorf("expected free_typing hint to reference target_translation, got %q", ftHint)
 	}
 }
+
+func TestBuildLessonStudyItems_MandarinIsolationAndPinyin(t *testing.T) {
+	loader := &stubKanaLoader{
+		rows: []KanaInfo{
+			{Character: "一", Script: "kanji", Romaji: "ichi", Mnemonic: "Satu garis lurus (ichi)."},
+		},
+	}
+	svc := NewService(loader)
+
+	raw := []exercise.Exercise{
+		{
+			ID:            "zh-ex-1",
+			ExerciseType:  exercise.ExerciseTypeWritingTrace,
+			LanguageCode:  "zh",
+			Prompt:        "Latih menulis Hanzi 一 (yī = satu).",
+			CorrectAnswer: "一",
+			Content: map[string]any{
+				"target_character": "一",
+				"pinyin":           "yī",
+				"meaning":          "Satu",
+				"mnemonic":         "Satu goresan mendatar dari kiri ke kanan.",
+			},
+		},
+		{
+			ID:            "zh-ex-2",
+			ExerciseType:  exercise.ExerciseTypeFreeTyping,
+			LanguageCode:  "zh",
+			Prompt:        "Ketik dalam bahasa Mandarin: Saya adalah pelajar.",
+			CorrectAnswer: "我是学生。",
+			Content: map[string]any{
+				"target_translation": "Saya adalah pelajar.",
+				"pinyin":             "Wǒ shì xuésheng.",
+				"audio_text":         "我是学生。",
+			},
+		},
+		{
+			ID:            "zh-ex-3",
+			ExerciseType:  exercise.ExerciseTypeSentenceBuilder,
+			LanguageCode:  "zh",
+			Prompt:        "Susun kalimat: Saya suka minum teh.",
+			CorrectAnswer: "我 喜欢 喝 茶",
+			Content: map[string]any{
+				"target_translation": "Saya suka minum teh.",
+				"pinyin":             "Wǒ xǐhuan hē chá.",
+			},
+		},
+	}
+
+	sanitized := exercise.SanitizeExercises(raw)
+	items := svc.BuildLessonStudyItemsAndHints(context.Background(), "zh-hsk1-u1-perkenalan", raw, sanitized, nil)
+
+	if loader.calls.Load() != 0 {
+		t.Fatalf("expected 0 kana catalog loads for Mandarin lesson, got %d", loader.calls.Load())
+	}
+	if len(items) != 3 {
+		t.Fatalf("expected 3 Mandarin study items, got %d: %+v", len(items), items)
+	}
+	if items[0].Reading != "yī" || strings.Contains(items[0].Mnemonic, "ichi") {
+		t.Fatalf("expected Mandarin reading 'yī' without Japanese kana contamination, got %+v", items[0])
+	}
+	if items[2].SpeakText != "我喜欢喝茶" {
+		t.Fatalf("expected Chinese sentence_builder SpeakText joined without spaces, got %q", items[2].SpeakText)
+	}
+	for i, ex := range sanitized {
+		if ex.Hint == nil {
+			t.Fatalf("expected non-nil hint for sanitized[%d]", i)
+		}
+		lowerHint := strings.ToLower(*ex.Hint)
+		for _, forbidden := range []string{"jepang", "hiragana", "katakana", "romaji", "kanji"} {
+			if strings.Contains(lowerHint, forbidden) {
+				t.Errorf("Mandarin hint[%d] leaked Japanese term %q: %q", i, forbidden, *ex.Hint)
+			}
+		}
+		if _, hasFurigana := ex.Content["furigana_tokens"]; hasFurigana {
+			t.Errorf("Mandarin exercise[%d] must not receive Japanese furigana_tokens", i)
+		}
+	}
+}

@@ -14,12 +14,14 @@ import {
 } from '@phosphor-icons/react'
 
 const JAPANESE_CHAR_REGEX = /[\u3040-\u30ff\u4e00-\u9faf]/
+const HANZI_CHAR_REGEX = /[\u4e00-\u9fff]/
 
 interface LessonFeedbackFooterProps {
   submittedResult: SubmitExerciseAnswerResponse | null
   resolvedCorrectAnswer?: string
   exerciseType?: string
   answerStudyItem?: LessonIntroItem | null
+  speechLocale?: string
   submitError: string | null
   canCheckAnswer: boolean
   isChecking: boolean
@@ -40,6 +42,7 @@ export const LessonFeedbackFooter = ({
   resolvedCorrectAnswer,
   exerciseType,
   answerStudyItem,
+  speechLocale: speechLocaleProp,
   submitError,
   canCheckAnswer,
   isChecking,
@@ -51,16 +54,26 @@ export const LessonFeedbackFooter = ({
   onContinue,
   onRetryLesson,
 }: LessonFeedbackFooterProps) => {
-  const speechLocale = useActiveSpeechLocale()
+  const activeSpeechLocale = useActiveSpeechLocale()
+  const speechLocale = speechLocaleProp || activeSpeechLocale
   const isCorrect = submittedResult?.is_correct === true
   const isIncorrect = submittedResult?.is_correct === false
+  const htmlLang = speechLocale.startsWith('ja')
+    ? 'ja'
+    : speechLocale.startsWith('zh')
+      ? 'zh-Hans'
+      : speechLocale.startsWith('de')
+        ? 'de'
+        : 'en'
   const displayedCorrectAnswer =
     resolvedCorrectAnswer || submittedResult?.correct_answer || ''
   const isAnswerSpeakableInLocale = speechLocale.startsWith('ja')
     ? JAPANESE_CHAR_REGEX.test(displayedCorrectAnswer)
-    : exerciseType !== 'listening_choice' &&
-      exerciseType !== 'select_meaning' &&
-      /[A-Za-z]/.test(displayedCorrectAnswer)
+    : speechLocale.startsWith('zh')
+      ? HANZI_CHAR_REGEX.test(displayedCorrectAnswer)
+      : exerciseType !== 'listening_choice' &&
+        exerciseType !== 'select_meaning' &&
+        /[A-Za-z]/.test(displayedCorrectAnswer)
   const speakCandidate =
     answerStudyItem?.speakText ||
     (isAnswerSpeakableInLocale ? displayedCorrectAnswer : '')
@@ -122,7 +135,9 @@ export const LessonFeedbackFooter = ({
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-sm font-bold text-rose-800">
                       Jawaban benar:{' '}
-                      <span className="underline">{displayedCorrectAnswer}</span>
+                      <span lang={isAnswerSpeakableInLocale ? htmlLang : undefined} className="underline">
+                        {displayedCorrectAnswer}
+                      </span>
                     </p>
                     {speakCandidate && (
                       <div className="inline-flex items-center gap-1">
@@ -155,7 +170,7 @@ export const LessonFeedbackFooter = ({
                       className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5"
                     />
                     <p className="leading-relaxed font-medium">
-                      <span className="font-black text-slate-900">
+                      <span lang={htmlLang} className="font-black text-slate-900">
                         {answerStudyItem.symbol}
                       </span>{' '}
                       <span className="font-mono font-bold text-blue-700">

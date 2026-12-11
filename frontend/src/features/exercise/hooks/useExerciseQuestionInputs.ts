@@ -12,6 +12,7 @@ import { useAudioStore } from '@/shared/store/audioStore'
 import { audioEngine } from '@/shared/utils/audio'
 import { triggerHaptic } from '@/shared/utils/haptics'
 import { useActiveSpeechLocale } from '@/features/exercise/hooks/useActiveSpeechLocale'
+import { resolveSpeechLocale } from '@/shared/utils/speechLocale'
 
 const SPEAKABLE_TOKEN_REGEX = /[\p{L}\p{N}]/u
 
@@ -19,6 +20,7 @@ interface UseExerciseQuestionInputsOptions {
   currentExercise: CurriculumExercise | null
   submittedResult: SubmitExerciseAnswerResponse | null
   isSubmitting?: boolean
+  speechLocale?: string
 }
 
 /**
@@ -28,8 +30,12 @@ export const useExerciseQuestionInputs = ({
   currentExercise,
   submittedResult,
   isSubmitting = false,
+  speechLocale: speechLocaleOverride,
 }: UseExerciseQuestionInputsOptions) => {
-  const speechLocale = useActiveSpeechLocale()
+  const defaultSpeechLocale = useActiveSpeechLocale()
+  const speechLocale = currentExercise?.language_code
+    ? resolveSpeechLocale(currentExercise.language_code)
+    : speechLocaleOverride || defaultSpeechLocale
   const isLocked = submittedResult !== null || isSubmitting
   const [selectedTokenIndices, setSelectedTokenIndices] = useState<number[]>([])
   const [selectedOptionValue, setSelectedOptionValue] = useState('')

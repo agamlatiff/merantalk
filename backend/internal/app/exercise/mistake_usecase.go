@@ -116,6 +116,10 @@ func (u *usecase) GetMistakeBank(
 	}, nil
 }
 
+type mistakeDrillExerciseLoader interface {
+	GetMistakeExerciseForDrill(ctx context.Context, userID string, exerciseID string) (*Exercise, string, error)
+}
+
 // SubmitMistakeDrill enforces atomic Free daily limits, grades the exercise, and resolves or updates the mistake record.
 func (u *usecase) SubmitMistakeDrill(
 	ctx context.Context,
@@ -140,9 +144,31 @@ func (u *usecase) SubmitMistakeDrill(
 	}
 
 	exerciseID := strings.TrimSpace(req.ExerciseID)
-	ex, err := u.loadAuthorizedExercise(ctx, userID, exerciseID)
-	if err != nil {
-		return nil, err
+	isPro := u.resolveUserIsPro(ctx, userID)
+
+	var (
+		ex  *Exercise
+		err error
+	)
+	if loader, hasLoader := u.exerciseRepo.(mistakeDrillExerciseLoader); hasLoader {
+		var levelCode string
+		ex, levelCode, err = loader.GetMistakeExerciseForDrill(ctx, userID, exerciseID)
+		if err != nil {
+			return nil, err
+		}
+		if isProRequiredExamLevel(levelCode) && !isPro {
+			normalizedCode := strings.ToUpper(strings.TrimSpace(levelCode))
+			return nil, apperror.NewForbiddenError(
+				"PRO_REQUIRED_FOR_LEVEL",
+				fmt.Sprintf("Upgrade ke Merantalk Pro untuk berlatih soal kesalahan level %s.", normalizedCode),
+				map[string]any{"required_tier": "pro", "level_code": normalizedCode},
+			)
+		}
+	} else {
+		ex, err = u.loadAuthorizedExercise(ctx, userID, exerciseID)
+		if err != nil {
+			return nil, err
+		}
 	}
 
 	isCorrect := u.helper.EvaluateExerciseAnswer(ex, req.UserAnswer)
@@ -151,7 +177,6 @@ func (u *usecase) SubmitMistakeDrill(
 		diagnosticFeedback = u.helper.ExtractDiagnosticFeedback(ex.DiagnosticRubric, req.UserAnswer)
 	}
 
-	isPro := u.resolveUserIsPro(ctx, userID)
 	usageDate := progression.TodayWIBDateKey(time.Now().UTC())
 	timeSpent := clampTimeSpentSeconds(req.TimeSpentSeconds)
 

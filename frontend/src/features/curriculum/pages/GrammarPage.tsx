@@ -19,9 +19,12 @@ import {
   isGrammarPointDueForReview,
 } from '@/features/curriculum/constants/grammarStyles'
 import {
+  formatCompactLevelLabel,
   getDefaultBeginnerLevel,
   getLanguageLevelsForFilter,
+  getLanguageTrackConfig,
   supportsKanaBoard,
+  supportsMandarinPinyinStudio,
 } from '@/shared/constants/languageCatalog'
 import { GrammarEditorialCard } from '@/features/curriculum/components/GrammarEditorialCard'
 import { GrammarHeroIllustration } from '@/features/curriculum/components/GrammarHeroIllustration'
@@ -242,7 +245,9 @@ export const GrammarPage = () => {
     })
   }, [defaultLevel, grammarPoints, levelFilter, categoryFilter, reviewFilter, searchQuery, isAuthenticated, isPro])
 
-  const examBadgePrefix = isJapaneseTrack ? 'JLPT' : 'CEFR'
+  const trackConfig = getLanguageTrackConfig(activeLanguageCode)
+  const isMandarinTrack = supportsMandarinPinyinStudio(activeLanguageCode)
+  const examBadgePrefix = trackConfig.examFramework
   const allRangeLabel = isJapaneseTrack
     ? 'N5–N1'
     : `${levelCodes[0] ?? 'A1'}–${levelCodes[levelCodes.length - 1] ?? 'C2'}`
@@ -256,7 +261,12 @@ export const GrammarPage = () => {
           breadcrumbs={[
             { label: 'Beranda', to: '/curriculum' },
             { label: 'Panduan Grammar' },
-            { label: levelFilter === 'ALL' ? 'Semua Level' : `${examBadgePrefix} ${levelFilter}` },
+            {
+              label:
+                levelFilter === 'ALL'
+                  ? 'Semua Level'
+                  : formatCompactLevelLabel(examBadgePrefix, levelFilter),
+            },
           ]}
         />
 
@@ -314,6 +324,7 @@ export const GrammarPage = () => {
             {/* Right: Custom Grammar Syntax & Notebook Illustration */}
             <GrammarHeroIllustration
               levelLabel={levelFilter === 'ALL' ? allRangeLabel : levelFilter}
+              languageCode={activeLanguageCode}
               className="hidden md:flex shrink-0"
             />
           </div>
@@ -336,7 +347,9 @@ export const GrammarPage = () => {
           searchPlaceholder={
             isJapaneseTrack
               ? 'Cari pola kalimat, partikel, atau contoh...'
-              : 'Cari pola kalimat, bentuk kata kerja, atau contoh...'
+              : isMandarinTrack
+                ? 'Cari pola kalimat, partikel (吗/的/了), atau contoh Mandarin...'
+                : 'Cari pola kalimat, bentuk kata kerja, atau contoh...'
           }
         />
 

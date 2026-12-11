@@ -27,6 +27,7 @@ import { Button3D } from '@/shared/components/ui/Button3D'
 export interface KanaTracingPadProps {
   character: string
   script?: KanaScriptType
+  expectedStrokesOverride?: number
   isMastered?: boolean
   isSaving?: boolean
   disabled?: boolean
@@ -74,6 +75,7 @@ function redrawStrokesOnCanvas(canvas: HTMLCanvasElement, strokes: TraceStroke[]
 export const KanaTracingPad: FC<KanaTracingPadProps> = ({
   character,
   script,
+  expectedStrokesOverride,
   isMastered = false,
   isSaving = false,
   disabled = false,
@@ -90,7 +92,8 @@ export const KanaTracingPad: FC<KanaTracingPadProps> = ({
   const [traceError, setTraceError] = useState<string | null>(null)
   const [showGuide, setShowGuide] = useState(true)
 
-  const strokeGuide = getKanaStrokeGuide(character, script)
+  const isHanzi = script === 'hanzi'
+  const strokeGuide = getKanaStrokeGuide(character, script, expectedStrokesOverride)
   const isYoonPair = Array.from(character.trim()).length >= 2
   const hasDrawn = strokes.length > 0
   const expectedStrokes = strokeGuide.strokes
@@ -122,7 +125,9 @@ export const KanaTracingPad: FC<KanaTracingPadProps> = ({
     const computed = watermarkRef.current
       ? window.getComputedStyle(watermarkRef.current)
       : null
-    const fontFamily = computed?.fontFamily || 'sans-serif'
+    const fontFamily = isHanzi
+      ? "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+      : computed?.fontFamily || 'sans-serif'
     const fontWeight = computed?.fontWeight || '700'
     const fontSize = isYoonPair ? '88px' : '132px'
 
@@ -353,7 +358,10 @@ export const KanaTracingPad: FC<KanaTracingPadProps> = ({
         {/* Faint watermark guide character */}
         <span
           ref={watermarkRef}
-          className={`absolute inset-0 flex items-center justify-center font-sans font-bold text-slate-200/80 select-none pointer-events-none leading-none ${
+          lang={isHanzi ? 'zh-Hans' : 'ja'}
+          className={`absolute inset-0 flex items-center justify-center ${
+            isHanzi ? 'font-zh' : 'font-sans'
+          } font-bold text-slate-200/80 select-none pointer-events-none leading-none ${
             isYoonPair ? 'text-[88px] tracking-tighter' : 'text-[132px]'
           }`}
           aria-hidden="true"

@@ -196,10 +196,49 @@ func collapseSpacesBetweenJapanese(s string) string {
 	return strings.TrimSpace(b.String())
 }
 
+func detectLessonLanguageCode(slug string, rawExercises []exercise.Exercise) string {
+	for _, ex := range rawExercises {
+		if code := strings.ToLower(strings.TrimSpace(ex.LanguageCode)); code != "" {
+			return code
+		}
+	}
+	lowerSlug := strings.ToLower(strings.TrimSpace(slug))
+	switch {
+	case strings.HasPrefix(lowerSlug, "zh-"):
+		return "zh"
+	case strings.HasPrefix(lowerSlug, "de-"):
+		return "de"
+	case strings.HasPrefix(lowerSlug, "en-"):
+		return "en-us"
+	case strings.HasPrefix(lowerSlug, "ko-"):
+		return "ko"
+	case strings.HasPrefix(lowerSlug, "fr-"):
+		return "fr"
+	case strings.HasPrefix(lowerSlug, "ja-"):
+		return "ja"
+	default:
+		return "ja"
+	}
+}
+
+func isJapaneseLang(langCode string) bool {
+	code := strings.ToLower(strings.TrimSpace(langCode))
+	return code == "" || code == "ja" || strings.HasPrefix(code, "ja-")
+}
+
+func isChineseLang(langCode string) bool {
+	code := strings.ToLower(strings.TrimSpace(langCode))
+	return code == "zh" || strings.HasPrefix(code, "zh-") || strings.HasPrefix(code, "cmn")
+}
+
 func normalizeStudyKey(symbol string) string {
 	var b strings.Builder
 	for _, r := range strings.TrimSpace(symbol) {
-		if unicode.IsSpace(r) || r == '。' || r == '、' || r == '.' || r == '!' || r == '?' || r == '・' {
+		switch r {
+		case '。', '、', '.', '!', '?', '・', '，', '：', '；', '（', '）', '《', '》', '“', '”', '！', '？':
+			continue
+		}
+		if unicode.IsSpace(r) {
 			continue
 		}
 		b.WriteRune(r)
@@ -431,6 +470,7 @@ func buildContextualHint(
 	romaji string,
 	grammarPoints []GrammarContext,
 	kanaCatalog map[string]KanaInfo,
+	langCode string,
 ) string {
 	if rawEx.Hint != nil && strings.TrimSpace(*rawEx.Hint) != "" {
 		return strings.TrimSpace(*rawEx.Hint)
@@ -440,13 +480,18 @@ func buildContextualHint(
 		return jsonHint
 	}
 
+	isJapanese := isJapaneseLang(langCode)
+	isChinese := isChineseLang(langCode)
+
 	switch rawEx.ExerciseType {
 	case exercise.ExerciseTypeFillBlank:
 		selected := strings.TrimSpace(rawEx.CorrectAnswer)
-		if info, ok := kanaCatalog[selected]; ok && strings.TrimSpace(info.Mnemonic) != "" {
-			return fmt.Sprintf("Ingat bentuk hurufnya: %s", stripSpoilerFromHint(info.Mnemonic, selected, info.Romaji))
+		if isJapanese {
+			if info, ok := kanaCatalog[selected]; ok && strings.TrimSpace(info.Mnemonic) != "" {
+				return fmt.Sprintf("Ingat bentuk hurufnya: %s", stripSpoilerFromHint(info.Mnemonic, selected, info.Romaji))
+			}
 		}
-		if trans := contentString(sanitizedEx.Content, "translation"); trans != "" && !exercise.IsFillBlankTranslationSpoiler(trans, rawEx.CorrectAnswer, content) {
+		if trans := contentString(sanitizedEx.Content, "translation"); trans != "" && !exercise.IsFillBlankTranslationSpoilerForLanguage(trans, rawEx.CorrectAnswer, content, langCode) {
 			if len(grammarPoints) > 0 && strings.TrimSpace(grammarPoints[0].Formula) != "" {
 				return fmt.Sprintf("Lengkapi bagian kosong untuk arti %q dengan pola: %s.", trans, grammarPoints[0].Formula)
 			}
@@ -466,12 +511,18 @@ func buildContextualHint(
 			return fmt.Sprintf("Susun tepat %d huruf yang membentuk kata sesuai arti soal (abaikan huruf pengecoh).", len(tokens))
 		}
 		if len(tokens) > 0 {
-			if containsJapaneseRune(rawEx.CorrectAnswer) {
+			if isChinese {
+				return fmt.Sprintf("Susun tepat %d potongan sesuai pola kalimat Mandarin (Subjek + Waktu/Tempat + Predikat + Objek).", len(tokens))
+			}
+			if isJapanese && containsJapaneseRune(rawEx.CorrectAnswer) {
 				return fmt.Sprintf("Susun tepat %d potongan sesuai pola kalimat Jepang (topik/subjek di depan, predikat di akhir).", len(tokens))
 			}
 			return fmt.Sprintf("Susun tepat %d potongan kata sesuai urutan kalimat yang alami.", len(tokens))
 		}
-		if containsJapaneseRune(rawEx.CorrectAnswer) {
+		if isChinese {
+			return "Susun kata-kata inti sesuai urutan tata bahasa Mandarin (S + P + O)."
+		}
+		if isJapanese && containsJapaneseRune(rawEx.CorrectAnswer) {
 			return "Susun kata-kata inti sesuai urutan tata bahasa Jepang."
 		}
 		return "Susun kata-kata inti menjadi kalimat utuh yang tepat."
@@ -479,8 +530,10 @@ func buildContextualHint(
 	case exercise.ExerciseTypeListeningChoice:
 		audioText := contentString(content, "audio_text")
 		kanaMnemonic := ""
-		if info, ok := kanaCatalog[audioText]; ok && strings.TrimSpace(info.Mnemonic) != "" {
-			kanaMnemonic = stripSpoilerFromHint(info.Mnemonic, audioText, info.Romaji)
+		if isJapanese {
+			if info, ok := kanaCatalog[audioText]; ok && strings.TrimSpace(info.Mnemonic) != "" {
+				kanaMnemonic = stripSpoilerFromHint(info.Mnemonic, audioText, info.Romaji)
+			}
 		}
 		grammarTitle := ""
 		grammarFormula := ""
@@ -488,7 +541,11 @@ func buildContextualHint(
 			grammarTitle = strings.TrimSpace(grammarPoints[0].Title)
 			grammarFormula = strings.TrimSpace(grammarPoints[0].Formula)
 		}
-		return exercise.BuildListeningContextualHint(rawEx, romaji, kanaMnemonic, grammarTitle, grammarFormula)
+		exForHint := rawEx
+		if strings.TrimSpace(exForHint.LanguageCode) == "" {
+			exForHint.LanguageCode = langCode
+		}
+		return exercise.BuildListeningContextualHint(exForHint, romaji, kanaMnemonic, grammarTitle, grammarFormula)
 
 	case exercise.ExerciseTypeSpeakingRepeat:
 		breakdown := contentStringSlice(content, "phonetic_breakdown")
@@ -501,12 +558,39 @@ func buildContextualHint(
 		return "Putar audio Normal satu kali, lalu tirukan pelafalannya dengan suara jelas."
 
 	case exercise.ExerciseTypeWritingTrace:
+		if isChinese {
+			return "Ikuti urutan goresan baku Hanzi (dari atas ke bawah, kiri ke kanan) dengan rapi."
+		}
 		return "Ikuti urutan goresan dengan rapi untuk huruf ini."
 
 	case exercise.ExerciseTypeFreeTyping:
 		trans := contentString(content, "target_translation")
 		if trans == "" {
 			trans = contentString(content, "translation")
+		}
+		if isChinese {
+			if trans != "" {
+				if len(grammarPoints) > 0 && strings.TrimSpace(grammarPoints[0].Formula) != "" {
+					return fmt.Sprintf("Ketik padanan bahasa Mandarin untuk %q dengan pola %s (boleh menggunakan Hanzi atau Pinyin).", trans, strings.TrimSpace(grammarPoints[0].Formula))
+				}
+				return fmt.Sprintf("Ketik padanan bahasa Mandarin untuk %q (boleh menggunakan Hanzi atau Pinyin).", trans)
+			}
+			if len(grammarPoints) > 0 && strings.TrimSpace(grammarPoints[0].Formula) != "" {
+				return fmt.Sprintf("Ketik jawaban bahasa Mandarin mengikuti pola %s (Hanzi atau Pinyin).", strings.TrimSpace(grammarPoints[0].Formula))
+			}
+			return "Ketik jawaban dalam bahasa Mandarin (Hanzi atau Pinyin) sesuai konteks soal."
+		}
+		if !isJapanese {
+			if trans != "" {
+				if len(grammarPoints) > 0 && strings.TrimSpace(grammarPoints[0].Formula) != "" {
+					return fmt.Sprintf("Ketik padanan untuk %q dengan pola %s.", trans, strings.TrimSpace(grammarPoints[0].Formula))
+				}
+				return fmt.Sprintf("Ketik padanan yang tepat untuk %q sesuai konteks soal.", trans)
+			}
+			if len(grammarPoints) > 0 && strings.TrimSpace(grammarPoints[0].Formula) != "" {
+				return fmt.Sprintf("Ketik jawaban mengikuti pola %s.", strings.TrimSpace(grammarPoints[0].Formula))
+			}
+			return "Ketik jawaban yang tepat sesuai konteks soal."
 		}
 		if trans != "" {
 			if len(grammarPoints) > 0 && strings.TrimSpace(grammarPoints[0].Formula) != "" {
@@ -529,9 +613,15 @@ func extractStudyItemForExercise(
 	rawEx exercise.Exercise,
 	grammarPoints []GrammarContext,
 	kanaCatalog map[string]KanaInfo,
+	langCode string,
 ) (Item, string, bool) {
 	content := rawEx.Content
-	romaji := contentString(content, "romaji")
+	isJapanese := isJapaneseLang(langCode)
+	isChinese := isChineseLang(langCode)
+	romaji := contentString(content, "pinyin")
+	if romaji == "" {
+		romaji = contentString(content, "romaji")
+	}
 	reading := contentString(content, "reading")
 
 	switch rawEx.ExerciseType {
@@ -563,7 +653,7 @@ func extractStudyItemForExercise(
 		if resolvedReading == "" {
 			resolvedReading = parenReading
 		}
-		if resolvedReading == "" {
+		if resolvedReading == "" && isJapanese {
 			resolvedReading = exercise.KanaToRomaji(symbol)
 		}
 		if resolvedReading == "" {
@@ -613,20 +703,26 @@ func extractStudyItemForExercise(
 			resolvedReading = parenReading
 		}
 		mnemonic := ""
-		if info, isKana := kanaCatalog[audioText]; isKana {
-			if resolvedReading == "" {
-				resolvedReading = info.Romaji
+		if isJapanese {
+			if info, isKana := kanaCatalog[audioText]; isKana {
+				if resolvedReading == "" {
+					resolvedReading = info.Romaji
+				}
+				mnemonic = info.Mnemonic
 			}
-			mnemonic = info.Mnemonic
 		}
-		if resolvedReading == "" {
+		if resolvedReading == "" && isJapanese {
 			resolvedReading = exercise.KanaToRomaji(audioText)
 		}
 		if resolvedReading == "" {
 			resolvedReading = "Pelafalan audio"
 		}
 		if mnemonic == "" {
-			mnemonic = "Dengarkan audio Normal & 0.6x untuk membedakan suku kata awal dan panjang vokal."
+			if isChinese {
+				mnemonic = "Dengarkan audio Normal & 0.6x untuk membedakan nada (1–4) dan konsonan awalnya."
+			} else {
+				mnemonic = "Dengarkan audio Normal & 0.6x untuk membedakan suku kata awal dan panjang vokal."
+			}
 		}
 
 		return Item{
@@ -642,11 +738,15 @@ func extractStudyItemForExercise(
 		selected := strings.TrimSpace(rawEx.CorrectAnswer)
 		template := contentString(content, "sentence_template")
 		translation := contentString(content, "translation")
-		info, isKana := kanaCatalog[selected]
+		var info KanaInfo
+		isKana := false
+		if isJapanese {
+			info, isKana = kanaCatalog[selected]
+		}
 
 		lowerPrompt := strings.ToLower(rawEx.Prompt)
 		lowerTemplate := strings.ToLower(template)
-		isSingleKanaPrompt := isKana && (template == "" ||
+		isSingleKanaPrompt := isJapanese && isKana && (template == "" ||
 			!containsJapaneseRune(strings.ReplaceAll(template, "[blank]", "")) ||
 			strings.Contains(lowerPrompt, "huruf hiragana") ||
 			strings.Contains(lowerPrompt, "huruf katakana") ||
@@ -679,7 +779,7 @@ func extractStudyItemForExercise(
 		if strings.Contains(template, "[blank]") && selected != "" {
 			symbol = reconstructFillBlankWord(template, selected)
 		}
-		if symbol == "" || !containsJapaneseRune(symbol) {
+		if symbol == "" || ((isJapanese || isChinese) && !containsJapaneseRune(symbol)) {
 			return Item{}, romaji, false
 		}
 
@@ -695,7 +795,7 @@ func extractStudyItemForExercise(
 			_, paren := extractTrailingParen(template)
 			resolvedReading = paren
 		}
-		if resolvedReading == "" {
+		if resolvedReading == "" && isJapanese {
 			resolvedReading = exercise.KanaToRomaji(symbol)
 		}
 		if resolvedReading == "" {
@@ -710,7 +810,7 @@ func extractStudyItemForExercise(
 			meaning = strings.TrimSpace(rawEx.Prompt)
 		}
 		mnemonic := ""
-		if isKana && selected != "" {
+		if isJapanese && isKana && selected != "" {
 			mnemonic = fmt.Sprintf("Huruf pelengkap \"%s\" (%s) membentuk kata utuh ini.", selected, info.Romaji)
 		} else {
 			mnemonic = "Perhatikan bentuk tulisan utuh dan cara bacanya sebelum melengkapi bagian kosong."
@@ -755,10 +855,12 @@ func extractStudyItemForExercise(
 		if resolvedReading == "" {
 			resolvedReading = reading
 		}
-		if info, isKana := kanaCatalog[symbol]; isKana && resolvedReading == "" {
-			resolvedReading = info.Romaji
+		if isJapanese {
+			if info, isKana := kanaCatalog[symbol]; isKana && resolvedReading == "" {
+				resolvedReading = info.Romaji
+			}
 		}
-		if resolvedReading == "" {
+		if resolvedReading == "" && isJapanese {
 			resolvedReading = exercise.KanaToRomaji(symbol)
 		}
 		if resolvedReading == "" {
@@ -791,7 +893,11 @@ func extractStudyItemForExercise(
 		if symbol == "" {
 			return Item{}, romaji, false
 		}
-		info, isKana := kanaCatalog[symbol]
+		var info KanaInfo
+		isKana := false
+		if isJapanese {
+			info, isKana = kanaCatalog[symbol]
+		}
 		resolvedReading := romaji
 		if resolvedReading == "" {
 			resolvedReading = reading
@@ -799,7 +905,7 @@ func extractStudyItemForExercise(
 		if resolvedReading == "" && isKana {
 			resolvedReading = info.Romaji
 		}
-		if resolvedReading == "" {
+		if resolvedReading == "" && isJapanese {
 			resolvedReading = exercise.KanaToRomaji(symbol)
 		}
 		if resolvedReading == "" {
@@ -850,7 +956,7 @@ func extractStudyItemForExercise(
 		if resolvedReading == "" {
 			resolvedReading = reading
 		}
-		if resolvedReading == "" {
+		if resolvedReading == "" && isJapanese {
 			resolvedReading = exercise.KanaToRomaji(symbol)
 		}
 		if resolvedReading == "" {
@@ -861,9 +967,11 @@ func extractStudyItemForExercise(
 					continue
 				}
 				if containsJapaneseRune(trimmedAcc) {
-					if rom := exercise.KanaToRomaji(trimmedAcc); rom != "" {
-						resolvedReading = rom
-						break
+					if isJapanese {
+						if rom := exercise.KanaToRomaji(trimmedAcc); rom != "" {
+							resolvedReading = rom
+							break
+						}
 					}
 					if resolvedReading == "" {
 						resolvedReading = trimmedAcc
@@ -890,8 +998,12 @@ func extractStudyItemForExercise(
 		if mnemonic == "" {
 			if len(grammarPoints) > 0 && strings.TrimSpace(grammarPoints[0].Formula) != "" {
 				mnemonic = fmt.Sprintf("Ketik kalimat mengikuti pola %s.", strings.TrimSpace(grammarPoints[0].Formula))
-			} else {
+			} else if isChinese {
+				mnemonic = "Latih mengetik frasa ini menggunakan Hanzi atau Pinyin hingga lancar."
+			} else if isJapanese {
 				mnemonic = "Latih mengetik frasa ini menggunakan Kanji, Hiragana, atau Romaji hingga lancar."
+			} else {
+				mnemonic = "Latih mengetik frasa ini dengan ejaan yang tepat hingga lancar."
 			}
 		}
 		speakText := contentString(content, "audio_text")
@@ -919,7 +1031,7 @@ func extractStudyItemForExercise(
 		if resolvedReading == "" {
 			resolvedReading = romaji
 		}
-		if resolvedReading == "" {
+		if resolvedReading == "" && isJapanese {
 			resolvedReading = exercise.KanaToRomaji(word)
 		}
 		if resolvedReading == "" {
@@ -953,20 +1065,27 @@ func (s *service) BuildLessonStudyItemsAndHints(
 		return []Item{}
 	}
 
-	kanaCatalog := s.kanaCache.getCatalog(ctx)
+	langCode := detectLessonLanguageCode(slug, rawExercises)
+	isJapanese := isJapaneseLang(langCode)
+	var kanaCatalog map[string]KanaInfo
+	if isJapanese {
+		kanaCatalog = s.kanaCache.getCatalog(ctx)
+	}
 	items := make([]Item, 0, maxStudyItemsPerLesson)
 	indexByKey := make(map[string]int, maxStudyItemsPerLesson)
 
 	for i, rawEx := range rawExercises {
-		item, resolvedRomaji, ok := extractStudyItemForExercise(i, rawEx, grammarPoints, kanaCatalog)
+		item, resolvedRomaji, ok := extractStudyItemForExercise(i, rawEx, grammarPoints, kanaCatalog, langCode)
 
 		if i < len(sanitizedExercises) {
-			hint := buildContextualHint(rawEx, sanitizedExercises[i], resolvedRomaji, grammarPoints, kanaCatalog)
+			hint := buildContextualHint(rawEx, sanitizedExercises[i], resolvedRomaji, grammarPoints, kanaCatalog, langCode)
 			if hint != "" {
 				hintCopy := hint
 				sanitizedExercises[i].Hint = &hintCopy
 			}
-			exercise.EnrichExerciseFurigana(rawEx, &sanitizedExercises[i])
+			if isJapanese {
+				exercise.EnrichExerciseFurigana(rawEx, &sanitizedExercises[i])
+			}
 		}
 
 		if !ok {

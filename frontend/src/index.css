@@ -86,6 +86,14 @@ body {
   font-family: var(--font-brand);
 }
 
+/* Simplified Chinese (PRC) glyph disambiguation — ensures Noto Sans SC precedes Noto Sans JP */
+:lang(zh-Hans),
+:lang(zh-CN),
+[data-lang='zh'],
+.font-zh {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
 /* Modal & Reward Micro-animations */
 @keyframes fadeIn {
   from {

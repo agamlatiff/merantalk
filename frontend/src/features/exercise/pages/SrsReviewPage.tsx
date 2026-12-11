@@ -19,6 +19,8 @@ export const SrsReviewPage = () => {
     queueLength,
     currentIndex,
     currentExercise,
+    languageCode,
+    speechLocale,
     parsedContent,
     isRetryItem,
     progressPercent,
@@ -196,6 +198,7 @@ export const SrsReviewPage = () => {
             isSubmitting={isChecking}
             showHint={showHint}
             isCheckpoint={false}
+            languageCode={languageCode}
             isSpeakingAudio={isSpeakingAudio}
             isRecordingSpeech={isRecordingSpeech}
             speechRecognitionSupported={speechRecognitionSupported}
@@ -216,6 +219,8 @@ export const SrsReviewPage = () => {
       <LessonFeedbackFooter
         submittedResult={submittedResult}
         resolvedCorrectAnswer={resolvedCorrectAnswer}
+        exerciseType={currentExercise.exercise_type}
+        speechLocale={speechLocale}
         submitError={submitError}
         canCheckAnswer={canCheckAnswer}
         isChecking={isChecking}

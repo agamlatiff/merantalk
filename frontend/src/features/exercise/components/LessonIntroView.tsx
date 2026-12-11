@@ -70,6 +70,8 @@ export interface LessonIntroViewProps {
   progressPercent?: number
   counterLabel?: string
   timelineSteps?: TimelineStepSegment[]
+  speechLocale?: string
+  languageCode?: string
   onExit: () => void
   onStartQuiz: () => void
 }
@@ -91,6 +93,8 @@ const LessonIntroViewInner: FC<LessonIntroViewProps> = ({
   batch,
   progressPercent,
   counterLabel,
+  speechLocale: speechLocaleProp,
+  languageCode: languageCodeProp,
   onExit,
   onStartQuiz,
 }) => {
@@ -109,7 +113,16 @@ const LessonIntroViewInner: FC<LessonIntroViewProps> = ({
 
   const guideTouchStartXRef = useRef<number | null>(null)
   const manualInteractedRef = useRef(false)
-  const speechLocale = useActiveSpeechLocale()
+  const activeSpeechLocale = useActiveSpeechLocale()
+  const speechLocale = speechLocaleProp || activeSpeechLocale
+  const htmlLang =
+    languageCodeProp === 'zh' || speechLocale.startsWith('zh')
+      ? 'zh-Hans'
+      : languageCodeProp === 'ja' || speechLocale.startsWith('ja')
+        ? 'ja'
+        : languageCodeProp === 'de' || speechLocale.startsWith('de')
+          ? 'de'
+          : 'en'
 
   const batchNumber = batch?.batchNumber ?? 1
   const hasBeginnerGuide =
@@ -313,6 +326,17 @@ const LessonIntroViewInner: FC<LessonIntroViewProps> = ({
         >
           <Translate weight="bold" className="w-4 h-4" />
           Bunyi &amp; Ejaan Inggris
+        </Link>
+      )
+    }
+    if (speechLocale === 'zh-CN' || languageCodeProp === 'zh') {
+      return (
+        <Link
+          to="/alfabet/zh"
+          className="inline-flex items-center gap-1.5 text-xs font-brand font-black text-amber-700 hover:text-amber-800 px-3 py-2 rounded-xl hover:bg-amber-50 transition-colors"
+        >
+          <Translate weight="bold" className="w-4 h-4" />
+          Studio Pinyin &amp; 4 Nada
         </Link>
       )
     }
@@ -636,6 +660,7 @@ const LessonIntroViewInner: FC<LessonIntroViewProps> = ({
                                 className="w-full py-3 px-2 rounded-2xl hover:bg-blue-50/50 active:scale-[0.99] transition-all cursor-pointer group"
                               >
                                 <span
+                                  lang={htmlLang}
                                   className={`block font-brand font-black text-slate-900 break-words ${getSymbolSizeClass(
                                     activeStudyStep.item.symbol
                                   )}`}
@@ -800,7 +825,10 @@ const LessonIntroViewInner: FC<LessonIntroViewProps> = ({
                                   <p className="text-[10px] font-brand font-black uppercase tracking-wider text-emerald-600">
                                     Contoh Nyata
                                   </p>
-                                  <p className="text-sm font-black text-slate-900 break-words">
+                                  <p
+                                    lang={htmlLang}
+                                    className="text-sm font-black text-slate-900 break-words"
+                                  >
                                     {activeStudyStep.grammar.examples[0].jp}
                                   </p>
                                   <p className="text-xs text-slate-600">
@@ -1061,7 +1089,10 @@ const LessonIntroViewInner: FC<LessonIntroViewProps> = ({
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0 space-y-1">
-                            <span className="text-2xl sm:text-3xl font-black text-slate-900 block leading-tight break-words">
+                            <span
+                              lang={htmlLang}
+                              className="text-2xl sm:text-3xl font-black text-slate-900 block leading-tight break-words"
+                            >
                               {item.symbol}
                             </span>
                             {renderReadingChip(item.reading, `legacy-ipa-${idx}`)}
@@ -1196,7 +1227,7 @@ const LessonIntroViewInner: FC<LessonIntroViewProps> = ({
                               className="rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3 flex items-center justify-between gap-3"
                             >
                               <div className="space-y-0.5 min-w-0">
-                                <p className="text-sm sm:text-base font-black text-slate-900">
+                                <p lang={htmlLang} className="text-sm sm:text-base font-black text-slate-900">
                                   {ex.jp}
                                 </p>
                                 {isIpaText(ex.reading) ? (

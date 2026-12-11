@@ -128,7 +128,7 @@ func (r *PostgresRepository) GetActiveMistakeBank(
 
 	itemsQuery := `
 		SELECT
-			` + prefixedSanitizedExerciseSelectColumns + `,
+			` + prefixedExerciseSelectColumns + `,
 			m.mistake_count,
 			m.last_wrong_answer,
 			m.last_failed_at,
@@ -141,6 +141,7 @@ func (r *PostgresRepository) GetActiveMistakeBank(
 		JOIN lessons l ON l.id = e.lesson_id
 		JOIN units u ON u.id = l.unit_id
 		JOIN proficiency_levels pl ON pl.id = u.level_id
+		LEFT JOIN languages lang ON lang.id = pl.language_id
 		WHERE m.user_id = $1::uuid
 		  AND m.resolved_at IS NULL
 		  AND pl.language_id = $2::uuid
@@ -156,7 +157,7 @@ func (r *PostgresRepository) GetActiveMistakeBank(
 
 	items := make([]MistakeBankItem, 0, limit)
 	for iRows.Next() {
-		var buf sanitizedExerciseScanBuf
+		var buf exerciseScanBuf
 		var item MistakeBankItem
 		dests := append(buf.dests(),
 			&item.MistakeCount,
@@ -184,6 +185,48 @@ func (r *PostgresRepository) GetActiveMistakeBank(
 		UsedToday:       usedToday,
 		Items:           items,
 	}, nil
+}
+
+// GetMistakeExerciseForDrill loads an active unresolved mistake exercise for drill grading
+// across both curriculum and readiness-exam units for any active language the learner is enrolled in.
+func (r *PostgresRepository) GetMistakeExerciseForDrill(ctx context.Context, userID string, exerciseID string) (*Exercise, string, error) {
+	if err := apperror.ValidateUserUUID(userID); err != nil {
+		return nil, "", err
+	}
+	if err := apperror.ValidateEntityUUID(exerciseID); err != nil {
+		return nil, "", err
+	}
+	query := `
+		SELECT
+			` + prefixedExerciseSelectColumns + `,
+			pl.code AS level_code
+		FROM user_exercise_mistakes m
+		JOIN exercises e ON e.id = m.exercise_id
+		JOIN lessons l ON l.id = e.lesson_id
+		JOIN units u ON u.id = l.unit_id
+		JOIN proficiency_levels pl ON pl.id = u.level_id
+		JOIN languages lang ON lang.id = pl.language_id AND lang.is_active = true
+		WHERE m.user_id = $1::uuid
+		  AND m.exercise_id = $2::uuid
+		  AND m.resolved_at IS NULL
+		  AND EXISTS (
+			SELECT 1
+			FROM user_language_enrollments ule
+			WHERE ule.user_id = $1::uuid
+			  AND ule.language_id = pl.language_id
+		  )
+		LIMIT 1
+	`
+	var buf exerciseScanBuf
+	var levelCode string
+	dests := append(buf.dests(), &levelCode)
+	if err := r.db.Pool.QueryRow(ctx, query, userID, exerciseID).Scan(dests...); err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return nil, "", ErrExerciseNotFound
+		}
+		return nil, "", fmt.Errorf("failed to load mistake drill exercise: %w", err)
+	}
+	return buf.materialize(), levelCode, nil
 }
 
 // SubmitMistakeDrillTx atomically enforces Free daily drill quota, logs telemetry, and resolves or updates the mistake row.

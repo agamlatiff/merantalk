@@ -37,12 +37,14 @@ import {
   supportsEnglishAlphabetStudio,
   supportsGermanAlphabetStudio,
   supportsKanaBoard,
+  supportsMandarinPinyinStudio,
 } from "@/shared/constants/languageCatalog"
 
 const buildCurriculumTourSteps = (langCode: string): SpotlightTourStep[] => {
   const isJa = supportsKanaBoard(langCode)
   const isDe = supportsGermanAlphabetStudio(langCode)
   const isEn = supportsEnglishAlphabetStudio(langCode)
+  const isZh = supportsMandarinPinyinStudio(langCode)
 
   return [
     {
@@ -56,7 +58,7 @@ const buildCurriculumTourSteps = (langCode: string): SpotlightTourStep[] => {
       placement: 'bottom',
       padding: 12,
     },
-    ...(isJa || isDe || isEn
+    ...(isJa || isDe || isEn || isZh
       ? [
           {
             id: 'nav-kana',
@@ -66,12 +68,16 @@ const buildCurriculumTourSteps = (langCode: string): SpotlightTourStep[] => {
               ? 'Kenali Alfabet & Bunyi Jerman'
               : isEn
                 ? 'Kenali Bunyi & Ejaan Inggris'
-                : 'Kenali Aksara Dasar',
+                : isZh
+                  ? 'Kenali Pinyin & 4 Nada Mandarin'
+                  : 'Kenali Aksara Dasar',
             description: isDe
               ? 'Baru mulai dari nol? Kenali 26 huruf A–Z, huruf khusus (Ä, Ö, Ü, ß), dan cara mengeja dengan audio penutur asli di menu Huruf.'
               : isEn
                 ? 'Baru mulai dari nol? Latih vokal pendek vs panjang, bunyi th/sh/ch, dan cara mengeja huruf A–Z Amerika di menu Huruf.'
-                : 'Baru mulai dari nol? Kenali huruf Hiragana, Katakana & Kanji lengkap dengan audio penutur asli dan latihan cepat di menu Aksara.',
+                : isZh
+                  ? 'Baru mulai dari nol? Latih 4 nada Pinyin (mā má mǎ mà), bunyi j/q/x/zh/ch/sh, dan Hanzi dasar lengkap dengan audio di menu Pinyin.'
+                  : 'Baru mulai dari nol? Kenali huruf Hiragana, Katakana & Kanji lengkap dengan audio penutur asli dan latihan cepat di menu Aksara.',
             mascotEmotion: 'explaining' as const,
             placement: 'right' as const,
             padding: 8,
@@ -137,6 +143,12 @@ const LEVEL_TRACK_SUBLABELS: Record<string, string> = {
   B2: 'Menengah Atas · Pro',
   C1: 'Akademik · Pro',
   C2: 'Mastery · Pro',
+  HSK1: 'Pemula',
+  HSK2: 'Dasar',
+  HSK3: 'Menengah',
+  HSK4: 'Menengah Atas · Pro',
+  HSK5: 'Karier · Pro',
+  HSK6: 'Mahir · Pro',
 }
 
 const ZERO_BEGINNER_DISMISSED_STORAGE_KEY = 'merantalk_zero_beginner_card_dismissed_v1'
@@ -181,7 +193,8 @@ export const CurriculumPage = () => {
     curriculum.enrollments.find((e) => e.language_id === curriculum.currentLanguageId) ??
     curriculum.enrollments.find((e) => e.is_active) ??
     null
-  const isZeroBeginnerLevel = selectedLevelCode === 'N5' || selectedLevelCode === 'A1'
+  const isZeroBeginnerLevel =
+    selectedLevelCode === 'N5' || selectedLevelCode === 'A1' || selectedLevelCode === 'HSK1'
   const showZeroBeginnerCard =
     !status.isLoading &&
     curriculum.levelAccess.allowed &&
@@ -197,9 +210,11 @@ export const CurriculumPage = () => {
       ? '/learn/de-a1-u0-alfabet-az'
       : activeLangCode.startsWith('en')
         ? '/learn/en-a1-u0-alfabet-az'
-        : supportsKanaBoard(activeLangCode)
-          ? '/learn/n5-vokal-utama-hiragana'
-          : '/curriculum'
+        : activeLangCode === 'zh'
+          ? '/learn/zh-hsk1-u0-empat-nada'
+          : supportsKanaBoard(activeLangCode)
+            ? '/learn/n5-vokal-utama-hiragana'
+            : '/curriculum'
 
   const handleDismissZeroBeginnerCard = () => {
     setDismissedZeroBeginnerLevels((prev) => {
@@ -452,6 +467,7 @@ export const CurriculumPage = () => {
                 languageCode={activeLanguage.code}
                 languageName={activeLanguage.name}
                 availableLevelCodes={curriculum.availableLevelCodes}
+                availableLevels={curriculum.data?.available_levels}
                 isGuest={status.isGuest}
                 isViewingInactiveTrack={curriculum.isViewingInactiveTrack}
               />
@@ -486,7 +502,9 @@ export const CurriculumPage = () => {
                           ? 'Kenali dulu 4 huruf khusus Jerman (Ä, Ö, Ü, ß) dan bunyi khasnya (ei, ie, sch, z, w) sebelum mulai pelajaran pertama.'
                           : supportsEnglishAlphabetStudio(activeLangCode)
                             ? 'Kenali dulu vokal pendek vs panjang, bunyi th/sh/ch, dan ejaan huruf A–Z Amerika sebelum mulai pelajaran pertama.'
-                            : 'Mulai santai dari sapaan sehari-hari atau intip dulu panduan pola kalimat dasar biar makin percaya diri.'}
+                            : supportsMandarinPinyinStudio(activeLangCode)
+                              ? 'Kenali dulu 4 nada Pinyin (mā má mǎ mà), konsonan khas (zh/ch/sh, j/q/x), dan Hanzi dasar sebelum mulai pelajaran pertama.'
+                              : 'Mulai santai dari sapaan sehari-hari atau intip dulu panduan pola kalimat dasar biar makin percaya diri.'}
                     </p>
                   </div>
                 </div>
@@ -536,6 +554,25 @@ export const CurriculumPage = () => {
                     >
                       <Translate weight="bold" className="w-4 h-4 shrink-0" />
                       <span>Kenali Bunyi &amp; Ejaan Inggris (th, sh, A–Z)</span>
+                    </Link>
+                    <Button3D
+                      variant="blue"
+                      size="sm"
+                      onClick={() => actions.handleStartLesson(firstLessonRoute)}
+                      className="text-xs"
+                    >
+                      <Play weight="fill" className="w-4 h-4 shrink-0" />
+                      <span>Mulai Pelajaran Pertama</span>
+                    </Button3D>
+                  </>
+                ) : supportsMandarinPinyinStudio(activeLangCode) ? (
+                  <>
+                    <Link
+                      to="/alfabet/zh"
+                      className={`${BUTTON_3D_TOKENS.base} ${BUTTON_3D_TOKENS.variants.emerald} ${BUTTON_3D_TOKENS.sizes.sm} text-xs`}
+                    >
+                      <Translate weight="bold" className="w-4 h-4 shrink-0" />
+                      <span>Buka Studio Pinyin &amp; 4 Nada</span>
                     </Link>
                     <Button3D
                       variant="blue"

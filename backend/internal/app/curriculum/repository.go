@@ -474,6 +474,7 @@ const targetCurriculumLessonCTESQL = `
 		FROM lessons l
 		JOIN units u ON l.unit_id = u.id
 		JOIN proficiency_levels pl ON u.level_id = pl.id
+		JOIN languages lang ON lang.id = pl.language_id AND lang.is_active = true
 		WHERE l.id = $1::uuid AND u.unit_type = 'curriculum'
 	)
 `
@@ -1089,6 +1090,7 @@ func (r *PostgresRepository) RecordKanaPractice(ctx context.Context, userID stri
 		FROM flashcard_cards fc
 		JOIN flashcard_decks fd ON fd.id = fc.deck_id
 		WHERE fc.front_text = $2
+		  AND fd.language_code = 'ja'
 		  AND fd.category IN ('hiragana', 'katakana', 'kanji')
 		ON CONFLICT (user_id, card_id)
 		DO UPDATE SET
@@ -1241,7 +1243,7 @@ func (r *PostgresRepository) RecordGrammarCheck(
 	if apperror.ValidateEntityUUID(trimmed) == nil {
 		lookupErr = r.db.Pool.QueryRow(ctx, `SELECT id FROM grammar_points WHERE id = $1::uuid`, trimmed).Scan(&gpID)
 	} else {
-		lookupErr = r.db.Pool.QueryRow(ctx, `SELECT id FROM grammar_points WHERE UPPER(code) = UPPER($1)`, trimmed).Scan(&gpID)
+		lookupErr = r.db.Pool.QueryRow(ctx, `SELECT id FROM grammar_points WHERE UPPER(code) = UPPER($1) ORDER BY id ASC LIMIT 1`, trimmed).Scan(&gpID)
 	}
 	if lookupErr != nil {
 		if errors.Is(lookupErr, pgx.ErrNoRows) {

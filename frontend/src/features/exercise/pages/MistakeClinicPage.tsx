@@ -31,6 +31,8 @@ export const MistakeClinicPage = () => {
     currentIndex,
     currentMistakeItem,
     currentExercise,
+    languageCode,
+    speechLocale,
     parsedContent,
     progressPercent,
     resolvedCorrectAnswer,
@@ -301,6 +303,7 @@ export const MistakeClinicPage = () => {
             isSubmitting={isChecking}
             showHint={showHint}
             isCheckpoint={false}
+            languageCode={languageCode}
             isSpeakingAudio={isSpeakingAudio}
             isRecordingSpeech={isRecordingSpeech}
             speechRecognitionSupported={speechRecognitionSupported}
@@ -322,6 +325,7 @@ export const MistakeClinicPage = () => {
         submittedResult={submittedResult}
         resolvedCorrectAnswer={resolvedCorrectAnswer}
         exerciseType={currentExercise.exercise_type}
+        speechLocale={speechLocale}
         submitError={submitError}
         canCheckAnswer={canCheckAnswer}
         isChecking={isChecking}

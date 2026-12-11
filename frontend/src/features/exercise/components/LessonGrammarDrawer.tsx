@@ -2,12 +2,23 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import type { GrammarPoint } from '@/features/curriculum/types/curriculum'
 import { formatCategoryLabel } from '@/features/curriculum/constants/grammarStyles'
+import { getLanguageTrackConfig } from '@/shared/constants/languageCatalog'
 import { ArrowSquareOut, BookOpen, X } from '@phosphor-icons/react'
 
 interface LessonGrammarDrawerProps {
   isOpen: boolean
   grammarPoints: GrammarPoint[]
+  languageCode?: string
   onClose: () => void
+}
+
+function inferLanguageFromGrammarCode(code?: string): string | undefined {
+  const upper = (code ?? '').trim().toUpperCase()
+  if (upper.startsWith('GP-ZH-')) return 'zh'
+  if (upper.startsWith('GP-DE-')) return 'de'
+  if (upper.startsWith('GP-EN-')) return 'en-us'
+  if (upper.startsWith('GP-JA-')) return 'ja'
+  return undefined
 }
 
 /**
@@ -16,6 +27,7 @@ interface LessonGrammarDrawerProps {
 export const LessonGrammarDrawer = ({
   isOpen,
   grammarPoints,
+  languageCode,
   onClose,
 }: LessonGrammarDrawerProps) => {
   useEffect(() => {
@@ -85,11 +97,14 @@ export const LessonGrammarDrawer = ({
                     {gp.code}
                   </span>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                    {formatCategoryLabel(gp.category)}
+                    {formatCategoryLabel(gp.category, languageCode || inferLanguageFromGrammarCode(gp.code))}
                   </span>
                 </div>
                 <h3 className="text-sm font-extrabold text-slate-900">{gp.title}</h3>
-                <div className="p-2.5 rounded-xl bg-white border border-slate-200 text-xs font-mono font-bold text-blue-700">
+                <div
+                  lang={getLanguageTrackConfig(languageCode || inferLanguageFromGrammarCode(gp.code)).htmlLang}
+                  className="p-2.5 rounded-xl bg-white border border-slate-200 text-xs font-mono font-bold text-blue-700"
+                >
                   <p>{gp.formula}</p>
                   {gp.formula_reading?.trim() && (
                     <p className="mt-1 text-[11px] font-sans font-medium italic text-slate-500">

@@ -441,7 +441,7 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
                   Lompat ke Unit
                 </span>
                 <span className="text-[11px] font-bold text-slate-400">
-                  1–{units.length}
+                  {units[0]?.unitNumber ?? 1}–{units[units.length - 1]?.unitNumber ?? units.length}
                 </span>
               </div>
               <div className="space-y-0.5">

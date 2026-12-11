@@ -52,6 +52,8 @@ type ProficiencyLevel struct {
 	OfficialExamName    string    `json:"official_exam_name"`
 	PassingScorePercent int       `json:"passing_score_percent"`
 	OrderIndex          int       `json:"order_index"`
+	LessonCount         int       `json:"lesson_count"`
+	HasContent          bool      `json:"has_content"`
 	CreatedAt           time.Time `json:"created_at"`
 }
 

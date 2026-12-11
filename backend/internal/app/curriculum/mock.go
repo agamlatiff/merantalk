@@ -26,6 +26,7 @@ type MockRepository struct {
 	LevelLanguages       map[string]string
 	UserMaxLevelOrder    map[string]int
 	UserInactiveLevels   map[string]bool
+	ProUsers             map[string]bool
 	MissingUsers         map[string]bool
 	AttemptSummaries     map[string]*LessonAttemptSummary
 	DailyReplayXP        map[string]int
@@ -64,6 +65,7 @@ func NewMockRepository() *MockRepository {
 		LevelLanguages:      make(map[string]string),
 		UserMaxLevelOrder:   make(map[string]int),
 		UserInactiveLevels:  make(map[string]bool),
+		ProUsers:            make(map[string]bool),
 		MissingUsers:        make(map[string]bool),
 		AttemptSummaries:    make(map[string]*LessonAttemptSummary),
 		DailyReplayXP:       make(map[string]int),
@@ -383,6 +385,10 @@ func (m *MockRepository) isLessonUnlockedLocked(userID string, lessonID string) 
 			}
 		}
 		return curUnit.OrderIndex == minUnitOrder, nil
+	}
+
+	if m.ProUsers[userID] {
+		return true, nil
 	}
 
 	for _, l := range m.Lessons {

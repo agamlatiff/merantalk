@@ -40,28 +40,49 @@ export const TierUpgradeBanner: FC<TierUpgradeBannerProps> = ({
   const normalized = levelCode.trim().toUpperCase()
   const normalizedLang = (languageCode ?? '').trim().toLowerCase()
   const isCefrTrack = /^(A1|A2|B1|B2|C1|C2)$/.test(normalized)
+  const isHskTrack =
+    /^HSK[1-6]$/.test(normalized) ||
+    normalizedLang === 'zh' ||
+    normalizedLang.startsWith('zh-') ||
+    /^\/curriculum\/zh(?:\/|$)/.test(location.pathname.toLowerCase())
   const isGermanTrack =
     normalizedLang === 'de' ||
     normalizedLang.startsWith('de-') ||
     /^\/curriculum\/de(?:\/|$)/.test(location.pathname.toLowerCase())
-  const examPrefix = isCefrTrack ? 'CEFR' : 'JLPT'
-  const freeGuestLevel = isCefrTrack ? 'A1' : 'N5'
-  const freeAccountRange = isCefrTrack ? 'CEFR A2 & B1' : 'JLPT N4 & N3'
+  const examPrefix = isHskTrack ? 'HSK' : isCefrTrack ? 'CEFR' : 'JLPT'
+  const displayLevel =
+    isHskTrack && normalized.startsWith('HSK') ? normalized.replace(/^HSK/, '') : normalized
+  const freeGuestLevel = isHskTrack ? 'HSK1' : isCefrTrack ? 'A1' : 'N5'
+  const freeAccountRange = isHskTrack
+    ? 'HSK 2 & 3'
+    : isCefrTrack
+      ? 'CEFR A2 & B1'
+      : 'JLPT N4 & N3'
   const cefrProExamLabel = isGermanTrack ? 'Goethe B2–C2' : 'TOEFL iBT 72–120'
-  const proRange = isCefrTrack ? `B2, C1 & C2 (${cefrProExamLabel})` : 'N2 & N1'
+  const proRange = isHskTrack
+    ? 'HSK 4, 5 & 6'
+    : isCefrTrack
+      ? `B2, C1 & C2 (${cefrProExamLabel})`
+      : 'N2 & N1'
 
   if (reason === 'login_required') {
-    const loginPerks = isCefrTrack
+    const loginPerks = isHskTrack
       ? [
-          'Kurikulum A2 & B1 penuh (20 Unit · 640+ Soal)',
-          'Panduan Grammar & 20 Deck Flashcard A2–B1',
+          'Kurikulum HSK 2 & 3 terstruktur untuk kosakata & tata bahasa menengah',
+          'Panduan Grammar & dek Flashcard Pinyin–Hanzi tingkat menengah',
           'Progres, XP, dan Streak tersimpan otomatis',
         ]
-      : [
-          'Kurikulum N4 & N3 penuh (20 Unit · 600 Soal)',
-          'Panduan Grammar & 40 Deck Flashcard N4–N3',
-          'Progres, XP, dan Streak tersimpan otomatis',
-        ]
+      : isCefrTrack
+        ? [
+            'Kurikulum A2 & B1 penuh (20 Unit · 640+ Soal)',
+            'Panduan Grammar & 20 Deck Flashcard A2–B1',
+            'Progres, XP, dan Streak tersimpan otomatis',
+          ]
+        : [
+            'Kurikulum N4 & N3 penuh (20 Unit · 600 Soal)',
+            'Panduan Grammar & 40 Deck Flashcard N4–N3',
+            'Progres, XP, dan Streak tersimpan otomatis',
+          ]
 
     return (
       <section className="min-w-0 bg-white border-2 border-blue-200/90 rounded-3xl p-5 sm:p-8 shadow-[0_6px_0_0_#DBEAFE] space-y-5">
@@ -75,7 +96,7 @@ export const TierUpgradeBanner: FC<TierUpgradeBannerProps> = ({
               <span>Gratis untuk Akun Terdaftar</span>
             </span>
             <h2 className="font-brand font-black text-xl sm:text-2xl text-slate-900 leading-tight">
-              Daftar Gratis untuk Membuka {featureLabel} {examPrefix} {normalized}
+              Daftar Gratis untuk Membuka {featureLabel} {examPrefix} {displayLevel}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl">
               Level <strong>{freeGuestLevel}</strong> bisa langsung kamu coba tanpa akun. Untuk
@@ -134,17 +155,23 @@ export const TierUpgradeBanner: FC<TierUpgradeBannerProps> = ({
     )
   }
 
-  const proPerks = isCefrTrack
+  const proPerks = isHskTrack
     ? [
         'Bebas lompat ke unit mana pun tanpa harus berurutan',
-        `Kurikulum B2, C1 & C2 penuh (30 Unit · Fokus ${cefrProExamLabel})`,
-        '30 Panduan Grammar & 30 Deck Kartu Kosakata B2–C2 dengan pengingat otomatis',
+        'Kurikulum HSK 4, 5 & 6 untuk studi & bisnis di Tiongkok–Taiwan',
+        'Panduan Grammar lanjutan & Flashcard pengingat otomatis',
       ]
-    : [
-        'Bebas lompat ke unit mana pun (Unit 1 langsung ke Unit 3+)',
-        'Kurikulum N2 & N1 penuh (20 Unit · 600 Soal)',
-        '20 Panduan Grammar & 40 Deck Kartu Kosakata N2–N1 dengan pengingat otomatis',
-      ]
+    : isCefrTrack
+      ? [
+          'Bebas lompat ke unit mana pun tanpa harus berurutan',
+          `Kurikulum B2, C1 & C2 penuh (30 Unit · Fokus ${cefrProExamLabel})`,
+          '30 Panduan Grammar & 30 Deck Kartu Kosakata B2–C2 dengan pengingat otomatis',
+        ]
+      : [
+          'Bebas lompat ke unit mana pun (Unit 1 langsung ke Unit 3+)',
+          'Kurikulum N2 & N1 penuh (20 Unit · 600 Soal)',
+          '20 Panduan Grammar & 40 Deck Kartu Kosakata N2–N1 dengan pengingat otomatis',
+        ]
 
   return (
     <section className="min-w-0 bg-gradient-to-br from-blue-600 via-blue-600 to-blue-700 text-white border-2 border-blue-700 rounded-3xl p-5 sm:p-8 shadow-[0_6px_0_0_#1D4ED8] space-y-5">
@@ -158,7 +185,7 @@ export const TierUpgradeBanner: FC<TierUpgradeBannerProps> = ({
             <span>Merantalk Pro • Mulai Rp 33rb/bln</span>
           </span>
           <h2 className="font-brand font-black text-xl sm:text-2xl text-white leading-tight">
-            Buka {featureLabel} {examPrefix} {normalized} dengan Merantalk Pro
+            Buka {featureLabel} {examPrefix} {displayLevel} dengan Merantalk Pro
           </h2>
           <p className="text-xs sm:text-sm text-blue-100 leading-relaxed max-w-2xl">
             Level <strong>{proRange}</strong> dirancang khusus untuk target karier profesional

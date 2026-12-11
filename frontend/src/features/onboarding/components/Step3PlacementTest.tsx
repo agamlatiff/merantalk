@@ -85,6 +85,15 @@ export const Step3PlacementTest = ({
   const [selectedTokensByQuestion, setSelectedTokensByQuestion] = useState<Record<string, number[]>>({})
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const audioSessionIdRef = useRef(0)
+  const normalizedLang = (languageCode ?? '').trim().toLowerCase()
+  const htmlLang =
+    normalizedLang === 'zh' || normalizedLang.startsWith('zh-')
+      ? 'zh-Hans'
+      : normalizedLang === 'ja' || normalizedLang.startsWith('ja-')
+        ? 'ja'
+        : normalizedLang === 'de' || normalizedLang.startsWith('de-')
+          ? 'de'
+          : 'en'
 
   const stopAllAudio = useCallback(() => {
     audioSessionIdRef.current += 1
@@ -397,7 +406,10 @@ export const Step3PlacementTest = ({
           {currentQuestion.prompt}
         </h3>
         {(currentQuestion.content?.question || currentQuestion.content?.sentence) && (
-          <p className="text-sm font-semibold text-slate-700 bg-slate-50 border border-slate-200/80 rounded-2xl px-3.5 sm:px-4 py-2.5 sm:py-3 break-words">
+          <p
+            lang={htmlLang}
+            className="text-sm font-semibold text-slate-700 bg-slate-50 border border-slate-200/80 rounded-2xl px-3.5 sm:px-4 py-2.5 sm:py-3 break-words"
+          >
             {currentQuestion.content.question || currentQuestion.content.sentence}
           </p>
         )}
@@ -427,7 +439,9 @@ export const Step3PlacementTest = ({
                     : 'bg-white border-slate-200 text-slate-800 hover:border-blue-300'
                 }`}
               >
-                <span className="break-words min-w-0">{label}</span>
+                <span lang={htmlLang} className="break-words min-w-0">
+                  {label}
+                </span>
                 {isSelected && <CheckCircle weight="fill" className="w-4 h-4 text-[#2563EB] shrink-0" />}
               </button>
             )

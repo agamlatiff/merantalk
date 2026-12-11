@@ -30,6 +30,45 @@ export function selectBestSpeechVoice<T extends SpeechVoiceDescriptor>(
   if (!normalizedLocale) return null
   const langPrefix = normalizedLocale.split('-')[0]
 
+  if (langPrefix === 'zh' || langPrefix === 'cmn') {
+    const preferredMandarinMatches = voices.filter((v) => {
+      const vLang = normalizeLocaleTag(v.lang)
+      return (
+        vLang === 'zh-cn' ||
+        vLang === 'zh-hans' ||
+        vLang === 'zh-hans-cn' ||
+        vLang === 'cmn-cn' ||
+        vLang === 'cmn-hans-cn' ||
+        vLang === 'zh'
+      )
+    })
+    if (preferredMandarinMatches.length > 0) {
+      return (
+        preferredMandarinMatches.find((v) => v.localService === false) ??
+        preferredMandarinMatches.find((v) =>
+          /natural|neural|online|google|xiaoxiao|yunxi|tingting|sinji/i.test(v.name ?? '')
+        ) ??
+        preferredMandarinMatches[0]
+      )
+    }
+    const nonCantoneseZh = voices.filter((v) => {
+      const vLang = normalizeLocaleTag(v.lang)
+      return (
+        (vLang.startsWith('zh-') || vLang.startsWith('cmn')) &&
+        !vLang.includes('hk') &&
+        !vLang.includes('mo') &&
+        !vLang.includes('yue')
+      )
+    })
+    if (nonCantoneseZh.length > 0) {
+      return (
+        nonCantoneseZh.find((v) => v.localService === false) ??
+        nonCantoneseZh.find((v) => /natural|neural|online|google/i.test(v.name ?? '')) ??
+        nonCantoneseZh[0]
+      )
+    }
+  }
+
   const exactMatches = voices.filter(
     (v) => normalizeLocaleTag(v.lang) === normalizedLocale
   )
@@ -57,13 +96,25 @@ export function selectBestSpeechVoice<T extends SpeechVoiceDescriptor>(
 }
 
 /**
- * Strips parenthetical furigana readings and line-leading speaker labels (e.g. "A:", "B:")
- * from Japanese TTS strings so speech synthesizers do not read the same word twice.
+ * Strips parenthetical furigana/pinyin readings and line-leading speaker labels (e.g. "A:", "B:")
+ * from CJK TTS strings so speech synthesizers do not read the same word twice.
  */
 export function sanitizeTextForSpeech(text: string, lang = 'ja-JP'): string {
   const trimmed = text.trim()
   if (!trimmed) return ''
-  if (!lang.toLowerCase().startsWith('ja')) {
+  const normalizedLang = lang.trim().toLowerCase()
+  if (normalizedLang.startsWith('zh') || normalizedLang.startsWith('cmn')) {
+    const cleanedZh = trimmed
+      .replace(/(^|\n)\s*[A-Za-z]\s*[:：]\s*/g, '$1')
+      .replace(/([\u4E00-\u9FFF\u3000-\u303F\uFF00-\uFFEF])\s*（[^）]*）/g, '$1')
+      .replace(/([\u4E00-\u9FFF\u3000-\u303F\uFF00-\uFFEF])\s*\([^)]*\)/g, '$1')
+      .replace(/([。！？.!?])\s*\n+/g, '$1 ')
+      .replace(/\n+/g, '。 ')
+      .replace(/[ \t]{2,}/g, ' ')
+      .trim()
+    return cleanedZh || trimmed
+  }
+  if (!normalizedLang.startsWith('ja')) {
     return trimmed
       .replace(/(^|\n)\s*[A-Za-z][A-Za-z0-9 ]{0,10}\s*[:：]\s*/g, '$1')
       .replace(/[ \t]{2,}/g, ' ')

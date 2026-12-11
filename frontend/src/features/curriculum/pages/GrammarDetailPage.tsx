@@ -40,7 +40,11 @@ import {
   useActiveLanguageId,
 } from '@/features/exercise/hooks/useActiveSpeechLocale'
 import { resolveSpeechLocale } from '@/features/exercise/utils/exerciseHelpers'
-import { getDefaultBeginnerLevel } from '@/shared/constants/languageCatalog'
+import {
+  formatCompactLevelLabel,
+  getDefaultBeginnerLevel,
+  getLanguageTrackConfig,
+} from '@/shared/constants/languageCatalog'
 import { audioService } from '@/shared/services/audioService'
 import { triggerHaptic } from '@/shared/utils/haptics'
 import {
@@ -106,20 +110,16 @@ export const GrammarDetailPage = () => {
       ? 'en-us'
       : targetId.startsWith('de-') || targetId.startsWith('gp-de-')
         ? 'de'
-        : activeLanguageCode
+        : targetId.startsWith('zh-') || targetId.startsWith('gp-zh-')
+          ? 'zh'
+          : activeLanguageCode
+  const trackConfig = getLanguageTrackConfig(effectiveLanguageCode)
   const speechLocale = resolveSpeechLocale(effectiveLanguageCode)
-  const effectiveHtmlLang = effectiveLanguageCode.startsWith('ja')
-    ? 'ja'
-    : effectiveLanguageCode.startsWith('de')
-      ? 'de'
-      : 'en'
-  const isCefrGrammar =
-    effectiveLanguageCode.startsWith('en') ||
-    effectiveLanguageCode === 'de' ||
-    effectiveLanguageCode.startsWith('de-')
+  const effectiveHtmlLang = trackConfig.htmlLang
+  const isCefrGrammar = trackConfig.examFramework === 'CEFR'
   const defaultBeginnerLevel = getDefaultBeginnerLevel(effectiveLanguageCode)
-  const levelFrameworkLabel = isCefrGrammar ? 'CEFR' : 'JLPT'
-  const readingToggleLabel = isCefrGrammar ? 'IPA' : 'Romaji'
+  const levelFrameworkLabel = trackConfig.examFramework
+  const readingToggleLabel = trackConfig.readingToggleLabel
 
   const [showRomaji, setShowRomaji] = useState(() => !isCefrGrammar)
   const [prevIsCefr, setPrevIsCefr] = useState(isCefrGrammar)
@@ -455,7 +455,7 @@ export const GrammarDetailPage = () => {
             { label: 'Beranda', to: '/curriculum' },
             { label: 'Panduan Grammar', to: `/grammar?level=${encodeURIComponent(levelCode)}` },
             {
-              label: `${levelFrameworkLabel} ${levelCode}`,
+              label: formatCompactLevelLabel(levelFrameworkLabel, levelCode),
               to: `/grammar?level=${encodeURIComponent(levelCode)}`,
             },
             ...(currentPoint ? [{ label: currentPoint.title }] : []),
@@ -596,7 +596,7 @@ export const GrammarDetailPage = () => {
                   <span
                     className={`px-2 py-0.5 rounded-md text-[11px] font-brand font-black tracking-wide border ${accent.badge}`}
                   >
-                    {levelFrameworkLabel} {levelCode}
+                    {formatCompactLevelLabel(levelFrameworkLabel, levelCode)}
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-brand font-bold text-slate-600">
                     {renderCategoryIcon(currentPoint.category, 'w-3.5 h-3.5 text-blue-600')}
@@ -960,7 +960,9 @@ export const GrammarDetailPage = () => {
                 </section>
 
                 {/* Fallback cultural note only when no structured guide exists */}
-                {!guide && <DidYouKnowCallout {...resolveGrammarDidYouKnow(currentPoint)} />}
+                {!guide && (
+                  <DidYouKnowCallout {...resolveGrammarDidYouKnow(currentPoint, effectiveLanguageCode)} />
+                )}
 
                 {/* Step 1 Primary CTA */}
                 <div className="flex justify-end pt-1">
@@ -1142,7 +1144,7 @@ export const GrammarDetailPage = () => {
                                   <span>Kurang Tepat</span>
                                 </span>
                                 <p
-                                  lang="ja"
+                                  lang={effectiveHtmlLang}
                                   className="text-sm sm:text-base font-bold text-rose-950 line-through decoration-rose-400"
                                 >
                                   {mistake.wrong}
@@ -1155,7 +1157,7 @@ export const GrammarDetailPage = () => {
                                   <span>Yang Benar</span>
                                 </span>
                                 <p
-                                  lang="ja"
+                                  lang={effectiveHtmlLang}
                                   className="text-sm sm:text-base font-bold text-emerald-950"
                                 >
                                   {mistake.right}
@@ -1305,6 +1307,7 @@ export const GrammarDetailPage = () => {
           isOpen={isOutlineOpen}
           onClose={() => setIsOutlineOpen(false)}
           levelCode={levelCode}
+          examFramework={levelFrameworkLabel}
           siblingPoints={siblingPoints}
           currentPointId={currentPoint.id}
           understoodInLevel={understoodInLevel}

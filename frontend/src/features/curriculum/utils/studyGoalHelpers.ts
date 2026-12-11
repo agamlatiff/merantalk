@@ -14,6 +14,7 @@ export function getGoalPurposeOptions(languageCode?: string | null): StudyGoalPu
   const isJa = code === 'ja' || code.startsWith('ja-')
   const isDe = code === 'de' || code.startsWith('de-')
   const isEn = code.startsWith('en')
+  const isZh = code === 'zh' || code.startsWith('zh-')
 
   return [
     {
@@ -25,7 +26,9 @@ export function getGoalPurposeOptions(languageCode?: string | null): StudyGoalPu
           ? 'Persiapan Ausbildung, kerja profesional, atau relokasi ke Jerman.'
           : isEn
             ? 'Komunikasi kantor, meeting internasional, dan kerja jarak jauh.'
-            : 'Komunikasi kerja dan relokasi profesional ke negara tujuan.',
+            : isZh
+              ? 'Komunikasi kerja di ekosistem bisnis Tiongkok, Taiwan, atau perusahaan multinasional.'
+              : 'Komunikasi kerja dan relokasi profesional ke negara tujuan.',
     },
     {
       value: 'certification',
@@ -36,7 +39,9 @@ export function getGoalPurposeOptions(languageCode?: string | null): StudyGoalPu
           ? 'Target kelulusan Goethe-Zertifikat A1 hingga C2.'
           : isEn
             ? 'Target skor tinggi TOEFL iBT / IELTS dan standar CEFR.'
-            : 'Persiapan ujian sertifikasi resmi bertaraf internasional.',
+            : isZh
+              ? 'Target kelulusan ujian resmi HSK 1 hingga HSK 6 dengan progres terukur.'
+              : 'Persiapan ujian sertifikasi resmi bertaraf internasional.',
     },
     {
       value: 'study_scholarship',
@@ -47,7 +52,9 @@ export function getGoalPurposeOptions(languageCode?: string | null): StudyGoalPu
           ? 'Persiapan Studienkolleg, kuliah di Jerman, dan beasiswa DAAD.'
           : isEn
             ? 'Persiapan kuliah luar negeri, LPDP, dan komunikasi akademik.'
-            : 'Persiapan bahasa akademik untuk studi dan beasiswa luar negeri.',
+            : isZh
+              ? 'Persiapan kuliah di Tiongkok/Taiwan, beasiswa CSC, atau pertukaran pelajar.'
+              : 'Persiapan bahasa akademik untuk studi dan beasiswa luar negeri.',
     },
     {
       value: 'daily_fluency',

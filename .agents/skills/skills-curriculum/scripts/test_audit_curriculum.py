@@ -155,6 +155,31 @@ COMMIT;
         self.assertIn("lesson_title_exceeds_short_title_budget", err_rules)
         self.assertIn("exercise_type_check", err_rules)
 
+    def test_mandarin_hsk1_validators_and_writing_trace(self) -> None:
+        up_sql = """
+BEGIN;
+INSERT INTO units ("id", "level_id", "title", "description", "unit_type", "order_index", "created_at") VALUES
+  ('u-zh-0', 'a198e0df-4b39-48dc-84e5-9a99f2fd4cb8', 'Empat Nada Pinyin', 'Kenali empat nada Mandarin dari nol.', 'curriculum', 0, '2026-12-10T00:00:00+00:00');
+INSERT INTO lessons ("id", "unit_id", "title", "xp_reward", "order_index", "created_at", "slug", "icon_name", "short_title") VALUES
+  ('l-zh-0', 'u-zh-0', 'Mengenal Empat Nada Dasar', 20, 1, '2026-12-10T00:00:00+00:00', 'zh-hsk1-u0-empat-nada', 'cards', 'Mengenal Empat Nada Dasar');
+INSERT INTO exercises ("id", "lesson_id", "grammar_point_id", "skill_pillar", "exercise_type", "prompt", "content", "correct_answer", "acceptable_answers", "diagnostic_rubric", "explanation", "order_index", "created_at") VALUES
+  ('e-zh-1', 'l-zh-0', NULL, 'writing', 'writing_trace', 'Tulis Hanzi 人:', '{"hanzi":"人","pinyin":"rén","expected_strokes":2}'::jsonb, '{"character":"人"}'::jsonb, NULL, NULL, 'Ok.', 1, '2026-12-10T00:00:00+00:00'),
+  ('e-zh-bad', 'l-zh-0', NULL, 'reading', 'fill_blank', 'Arti 學習:', '{"sentence_template":"我喜欢[blank]。","options":["學習","看书"]}'::jsonb, '{"selected":"學習"}'::jsonb, NULL, NULL, 'Trad.', 2, '2026-12-10T00:00:00+00:00');
+INSERT INTO flashcard_decks ("id", "language_code", "title", "description", "category", "icon_name", "accent_color", "jlpt_level", "sort_order", "created_at", "slug") VALUES
+  ('d-zh-ok', 'zh', 'Nada & Radikal', 'Radikal dasar.', 'pinyin_radicals', 'book', 'amber', 'HSK1', 1, '2026-12-10T00:00:00+00:00', 'zh-hsk1-radicals'),
+  ('d-zh-badcat', 'zh', 'Salah Cat', 'Desc', 'academic_goethe', 'book', 'amber', 'HSK1', 2, '2026-12-10T00:00:00+00:00', 'zh-hsk1-badcat');
+INSERT INTO flashcard_cards ("id", "deck_id", "front_text", "reading", "back_meaning", "part_of_speech", "sort_order", "created_at") VALUES
+  ('c-zh-slash', 'd-zh-ok', '你好', '/nǐ hǎo/', 'Halo', 'Frasa', 1, '2026-12-10T00:00:00+00:00');
+COMMIT;
+"""
+        rc, rep = self._run_sql({"0005_zh.up.sql": up_sql, "0005_zh.down.sql": "BEGIN;\nDELETE FROM units WHERE id = 'u-zh-0';\nCOMMIT;\n"}, lang="zh", strict=True)
+        self.assertEqual(rc, 1)
+        err_rules = {e["rule"] for e in rep["errors"]}
+        self.assertIn("traditional_hanzi_leak", err_rules)
+        self.assertIn("flashcard_invalid_hsk_category", err_rules)
+        self.assertIn("pinyin_wrapped_in_ipa_slashes", err_rules)
+        self.assertNotIn("writing_trace_missing_character", err_rules)
+
 
 if __name__ == "__main__":
     unittest.main()

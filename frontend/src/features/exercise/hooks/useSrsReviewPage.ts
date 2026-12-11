@@ -2,7 +2,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useAuthStore } from '@/features/auth/store/authStore'
-import { useActiveSpeechLocale } from '@/features/exercise/hooks/useActiveSpeechLocale'
+import {
+  useActiveLanguageCode,
+  useActiveSpeechLocale,
+} from '@/features/exercise/hooks/useActiveSpeechLocale'
+import { resolveSpeechLocale } from '@/shared/utils/speechLocale'
 import { useExerciseMedia } from '@/features/exercise/hooks/useExerciseMedia'
 import { useExerciseQuestionInputs } from '@/features/exercise/hooks/useExerciseQuestionInputs'
 import {
@@ -32,7 +36,8 @@ export const useSrsReviewPage = () => {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const userId = useAuthStore((state) => state.user?.id ?? 'anonymous')
-  const speechLocale = useActiveSpeechLocale()
+  const activeLanguageCode = useActiveLanguageCode()
+  const activeSpeechLocale = useActiveSpeechLocale()
 
   const [currentIndex, setCurrentIndex] = useState(0)
   const [extraRetryQueue, setExtraRetryQueue] = useState<UserSRSReview[]>([])
@@ -69,6 +74,11 @@ export const useSrsReviewPage = () => {
   const safeIndex = queue.length > 0 ? Math.min(currentIndex, queue.length - 1) : 0
   const currentReviewItem = queue[safeIndex] ?? null
   const currentExercise = currentReviewItem?.exercise ?? null
+  const languageCode =
+    currentExercise?.language_code?.trim().toLowerCase() || activeLanguageCode
+  const speechLocale = currentExercise?.language_code
+    ? resolveSpeechLocale(currentExercise.language_code)
+    : activeSpeechLocale
   const isRetryItem = safeIndex >= initialItems.length && initialItems.length > 0
 
   const {
@@ -91,6 +101,7 @@ export const useSrsReviewPage = () => {
   } = useExerciseQuestionInputs({
     currentExercise,
     submittedResult,
+    speechLocale,
   })
 
   const {
@@ -275,6 +286,8 @@ export const useSrsReviewPage = () => {
     queueLength: queue.length,
     currentIndex: safeIndex,
     currentExercise,
+    languageCode,
+    speechLocale,
     parsedContent,
     isRetryItem,
     progressPercent,

@@ -638,7 +638,7 @@ paths:
   /languages:
     get:
       tags: [Languages]
-      summary: "List all supported languages (active tracks: Japanese ja & American English en-us, plus upcoming tracks)"
+      summary: "List all supported languages (active tracks: Japanese ja, American English en-us, German de, & Mandarin zh, plus upcoming tracks)"
       responses:
         "200":
           description: Languages retrieved
@@ -772,7 +772,7 @@ paths:
         - name: level_code
           in: query
           required: false
-          description: "Optional proficiency level code override (`N5`..`N1` for `ja`, `A1`..`C2` for `en-us`). Beginner levels (`N5`, `A1`) are open to guests; intermediate levels (`N4–N3`, `A2–B1`) require login (`401 LOGIN_REQUIRED_FOR_LEVEL`); advanced levels (`N2–N1`, `B2–C2`) require Merantalk Pro (`403 PRO_REQUIRED_FOR_LEVEL`)."
+          description: "Optional proficiency level code override (`N5`..`N1` for `ja`, `A1`..`C2` for `en-us`/`de`, `HSK1`..`HSK6` for `zh`). Beginner levels (`N5`, `A1`, `HSK1`) are open to guests; intermediate levels (`N4–N3`, `A2–B1`, `HSK2–HSK3`) require login (`401 LOGIN_REQUIRED_FOR_LEVEL`); advanced levels (`N2–N1`, `B2–C2`, `HSK4–HSK6`) require Merantalk Pro (`403 PRO_REQUIRED_FOR_LEVEL`)."
           schema:
             type: string
             maxLength: 16
@@ -786,13 +786,13 @@ paths:
         "400":
           $ref: "#/components/responses/BadRequestError"
         "401":
-          description: "Missing/invalid token or unauthenticated guest requesting a non-beginner level (`LOGIN_REQUIRED_FOR_LEVEL` on `N4–N1` / `A2–C2`)"
+          description: "Missing/invalid token or unauthenticated guest requesting a non-beginner level (`LOGIN_REQUIRED_FOR_LEVEL` on `N4–N1` / `A2–C2` / `HSK2–HSK6`)"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
         "403":
-          description: "Tier access denied — Free account requesting a Pro-tier level (`PRO_REQUIRED_FOR_LEVEL` on `N2–N1` / `B2–C2`, with `details.required_tier` and `details.level_code`)"
+          description: "Tier access denied — Free account requesting a Pro-tier level (`PRO_REQUIRED_FOR_LEVEL` on `N2–N1` / `B2–C2` / `HSK4–HSK6`, with `details.required_tier` and `details.level_code`)"
           content:
             application/json:
               schema:
