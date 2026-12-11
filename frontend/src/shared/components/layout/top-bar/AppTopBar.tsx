@@ -1,7 +1,21 @@
-import { useState, useRef, useEffect, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { buildAuthPathWithRedirect } from '@/shared/utils/authRedirect'
 import { useQuery, useQueryClient, useIsMutating } from '@tanstack/react-query'
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import { Progress } from '@/components/ui/progress'
 import {
   CaretDown,
   CircleNotch,
@@ -79,13 +93,10 @@ export const AppTopBar = ({
   } = useAppTopBar(activeTrack)
 
   const [showXpPopover, setShowXpPopover] = useState(false)
-  const [showAccountMenu, setShowAccountMenu] = useState(false)
   const [isSettingsOpen, setIsSettingsOpen] = useState(false)
   const [isGuestSaveModalOpen, setIsGuestSaveModalOpen] = useState(false)
   const guestCompletedLessons = useGuestTrialStore((s) => s.completedLessons)
   const guestXp = getGuestTotalXp(guestCompletedLessons)
-  const xpPopoverRef = useRef<HTMLDivElement>(null)
-  const accountMenuRef = useRef<HTMLDivElement>(null)
   const queryClient = useQueryClient()
   const logout = useLogout()
   const isLoggingOut = useIsMutating({ mutationKey: LOGOUT_MUTATION_KEY }) > 0
@@ -104,30 +115,6 @@ export const AppTopBar = ({
     Boolean(activeUser) &&
     gamificationStatusQuery.isLoading &&
     typeof activeUser?.gems !== 'number'
-
-  useEffect(() => {
-    if (!showXpPopover && !showAccountMenu) return
-    const handleOutside = (e: MouseEvent) => {
-      if (xpPopoverRef.current && !xpPopoverRef.current.contains(e.target as Node)) {
-        setShowXpPopover(false)
-      }
-      if (accountMenuRef.current && !accountMenuRef.current.contains(e.target as Node)) {
-        setShowAccountMenu(false)
-      }
-    }
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setShowXpPopover(false)
-        setShowAccountMenu(false)
-      }
-    }
-    document.addEventListener('mousedown', handleOutside)
-    window.addEventListener('keydown', handleKey)
-    return () => {
-      document.removeEventListener('mousedown', handleOutside)
-      window.removeEventListener('keydown', handleKey)
-    }
-  }, [showXpPopover, showAccountMenu])
 
   const normalizedLevelCode = activeLevelCode?.trim() || ''
   const displayTrackTitle = normalizedLevelCode
@@ -191,12 +178,10 @@ export const AppTopBar = ({
           {/* Track Linear Progress Bar (Inline on Desktop XL Only) */}
           {totalCount > 0 && (
             <div className="hidden xl:flex items-center gap-2 bg-white border-2 border-slate-200/80 rounded-2xl px-2.5 2xl:px-3 py-1.5 shadow-2xs shrink-0 whitespace-nowrap">
-              <div className="w-20 2xl:w-28 h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200/60 p-0.5 shrink-0">
-                <div
-                  className="h-full bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full transition-all duration-500 shadow-[0_1px_0_0_#1D4ED8]"
-                  style={{ width: `${progressPercent}%` }}
-                />
-              </div>
+              <Progress
+                value={progressPercent}
+                className="w-20 2xl:w-28 h-2 border-slate-200/60"
+              />
               <span className="text-[11px] font-mono font-bold text-slate-600 shrink-0 whitespace-nowrap">
                 {completedCount}/{totalCount} {unitLabel} ({progressPercent}%)
               </span>
@@ -231,66 +216,49 @@ export const AppTopBar = ({
                 )}
               </div>
 
-              {/* Unified XP & Level Chip + Hover/Click Progress Popover */}
-              <div
-                className="relative"
-                ref={xpPopoverRef}
-                onMouseEnter={() => setShowXpPopover(true)}
-                onMouseLeave={() => setShowXpPopover(false)}
-              >
-                <button
-                  type="button"
-                  onClick={() => {
-                    triggerHaptic('tap')
-                    setShowXpPopover((prev) => !prev)
-                  }}
-                  aria-expanded={showXpPopover}
-                  className="flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-xl bg-amber-50/90 hover:bg-amber-100/80 border border-amber-200/80 text-amber-700 font-brand font-black text-[11px] sm:text-xs shrink-0 whitespace-nowrap shadow-2xs transition-colors cursor-pointer"
-                  title={`Total ${userXp} XP • Lv. ${userLevel} (${xpProgress.xpInLevel}/${xpProgress.xpForNextLevel} XP)`}
-                >
-                  <Star weight="fill" className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-500 shrink-0" />
-                  <SlidingNumber
-                    value={rawXp}
-                    formatLocale
-                    suffix=" XP"
-                    animateOnMount={false}
-                  />
-                  <span className="hidden sm:inline text-amber-400">·</span>
-                  <span className="hidden sm:inline text-blue-600">Lv. {userLevel}</span>
-                </button>
+              {/* Unified XP & Level Chip + Click Progress Popover */}
+              <Popover open={showXpPopover} onOpenChange={setShowXpPopover}>
+                <PopoverTrigger asChild>
+                  <button
+                    type="button"
+                    onClick={() => triggerHaptic('tap')}
+                    className="flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-xl bg-amber-50/90 hover:bg-amber-100/80 border border-amber-200/80 text-amber-700 font-brand font-black text-[11px] sm:text-xs shrink-0 whitespace-nowrap shadow-2xs transition-colors cursor-pointer"
+                    title={`Total ${userXp} XP • Lv. ${userLevel} (${xpProgress.xpInLevel}/${xpProgress.xpForNextLevel} XP)`}
+                  >
+                    <Star weight="fill" className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-500 shrink-0" />
+                    <SlidingNumber
+                      value={rawXp}
+                      formatLocale
+                      suffix=" XP"
+                      animateOnMount={false}
+                    />
+                    <span className="hidden sm:inline text-amber-400">·</span>
+                    <span className="hidden sm:inline text-blue-600">Lv. {userLevel}</span>
+                  </button>
+                </PopoverTrigger>
+                <PopoverContent align="end" className="w-64 p-4 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-brand font-black text-slate-900">
+                      Level {xpProgress.level}
+                    </span>
+                    <span className="text-[11px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">
+                      {xpProgress.totalXp.toLocaleString()} Total XP
+                    </span>
+                  </div>
 
-                {showXpPopover && (
-                  <div className="absolute right-0 top-full pt-2 z-50">
-                    <div className="w-64 rounded-2xl bg-white border-2 border-slate-200/90 shadow-xl p-4 space-y-2.5">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-brand font-black text-slate-900">
-                        Level {xpProgress.level}
-                      </span>
-                      <span className="text-[11px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">
-                        {xpProgress.totalXp.toLocaleString()} Total XP
-                      </span>
-                    </div>
-
-                    <div className="space-y-1">
-                      <div className="h-2.5 w-full rounded-full bg-slate-100 border border-slate-200/70 overflow-hidden">
-                        <div
-                          className="h-full rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 transition-all duration-300"
-                          style={{ width: `${xpProgress.progressPercent}%` }}
-                        />
-                      </div>
-                      <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500">
-                        <span>{xpProgress.xpInLevel} / {xpProgress.xpForNextLevel} XP</span>
-                        <span>{xpProgress.progressPercent}%</span>
-                      </div>
-                    </div>
-
-                    <p className="text-[11px] text-slate-500 leading-snug">
-                      Butuh <span className="font-bold text-slate-700">{xpProgress.xpRemaining} XP</span> lagi untuk naik ke Lv. {xpProgress.level + 1}.
-                    </p>
+                  <div className="space-y-1">
+                    <Progress value={xpProgress.progressPercent} />
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500">
+                      <span>{xpProgress.xpInLevel} / {xpProgress.xpForNextLevel} XP</span>
+                      <span>{xpProgress.progressPercent}%</span>
                     </div>
                   </div>
-                )}
-              </div>
+
+                  <p className="text-[11px] text-slate-500 leading-snug">
+                    Butuh <span className="font-bold text-slate-700">{xpProgress.xpRemaining} XP</span> lagi untuk naik ke Lv. {xpProgress.level + 1}.
+                  </p>
+                </PopoverContent>
+              </Popover>
 
               {/* Active 2x XP Booster Live Pill */}
               {isXpBoosterActive && (
@@ -367,79 +335,70 @@ export const AppTopBar = ({
 
           {/* Mobile (< md) Account Menu Button: Settings & Logout */}
           {activeUser && (
-            <div className="relative md:hidden" ref={accountMenuRef}>
-              <button
-                type="button"
-                onClick={() => {
-                  triggerHaptic('tap')
-                  setShowAccountMenu((prev) => !prev)
-                }}
-                aria-expanded={showAccountMenu}
-                aria-label="Menu Akun & Pengaturan"
-                title="Pengaturan Akun & Keluar"
-                className="relative flex items-center justify-center p-1 rounded-2xl bg-white border-2 border-slate-200/90 hover:border-blue-400 shadow-[0_2px_0_0_#CBD5E1] active:shadow-none active:translate-y-0.5 transition-all cursor-pointer"
-              >
-                <UserAvatar
-                  user={activeUser}
-                  size="sm"
-                  className="ring-2 ring-slate-100 shrink-0"
-                />
-                <span
-                  aria-hidden="true"
-                  className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-slate-800 text-white border border-white flex items-center justify-center shadow-2xs"
-                >
-                  <GearSix weight="fill" className="w-2.5 h-2.5" />
-                </span>
-              </button>
-
-              {showAccountMenu && (
-                <div className="absolute right-0 top-full pt-2 z-50">
-                  <div className="w-52 rounded-2xl bg-white border-2 border-slate-200/90 shadow-xl p-1.5 space-y-1">
-                    <div className="px-3 py-2 border-b border-slate-100">
-                      <p className="text-xs font-brand font-black text-slate-900 truncate">
-                        {activeUser.name || activeUser.username || 'Pembelajar'}
-                      </p>
-                      {activeUser.active_title_id === 'title-polyglot' && (
-                        <span className="mt-1 inline-flex items-center px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-[10px] font-brand font-black text-indigo-700">
-                          Penjelajah Bahasa
-                        </span>
-                      )}
-                      <p className="text-[11px] text-slate-500 truncate">
-                        {activeUser.email}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        triggerHaptic('tap')
-                        setShowAccountMenu(false)
-                        setIsSettingsOpen(true)
-                      }}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-brand font-bold text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+            <div className="md:hidden">
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button
+                    type="button"
+                    onClick={() => triggerHaptic('tap')}
+                    aria-label="Menu Akun & Pengaturan"
+                    title="Pengaturan Akun & Keluar"
+                    className="relative flex items-center justify-center p-1 rounded-2xl bg-white border-2 border-slate-200/90 hover:border-blue-400 shadow-[0_2px_0_0_#CBD5E1] active:shadow-none active:translate-y-0.5 transition-all cursor-pointer"
+                  >
+                    <UserAvatar
+                      user={activeUser}
+                      size="sm"
+                      className="ring-2 ring-slate-100 shrink-0"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-slate-800 text-white border border-white flex items-center justify-center shadow-2xs"
                     >
-                      <GearSix weight="bold" className="w-4 h-4 text-slate-500 shrink-0" />
-                      <span>Pengaturan Akun</span>
-                    </button>
-                    <button
-                      type="button"
-                      disabled={isLoggingOut}
-                      onClick={() => {
-                        triggerHaptic('tap')
-                        setShowAccountMenu(false)
-                        void logout()
-                      }}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-brand font-bold text-rose-600 enabled:hover:bg-rose-50 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
-                    >
-                      {isLoggingOut ? (
-                        <CircleNotch weight="bold" className="w-4 h-4 animate-spin shrink-0" />
-                      ) : (
-                        <SignOut weight="bold" className="w-4 h-4 shrink-0" />
-                      )}
-                      <span>{isLoggingOut ? 'Sedang Keluar...' : 'Keluar Akun'}</span>
-                    </button>
-                  </div>
-                </div>
-              )}
+                      <GearSix weight="fill" className="w-2.5 h-2.5" />
+                    </span>
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-52">
+                  <DropdownMenuLabel className="px-3 py-2 font-normal">
+                    <p className="text-xs font-brand font-black text-slate-900 truncate">
+                      {activeUser.name || activeUser.username || 'Pembelajar'}
+                    </p>
+                    {activeUser.active_title_id === 'title-polyglot' && (
+                      <span className="mt-1 inline-flex items-center px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-[10px] font-brand font-black text-indigo-700">
+                        Penjelajah Bahasa
+                      </span>
+                    )}
+                    <p className="text-[11px] text-slate-500 truncate">
+                      {activeUser.email}
+                    </p>
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    onClick={() => {
+                      triggerHaptic('tap')
+                      setIsSettingsOpen(true)
+                    }}
+                  >
+                    <GearSix weight="bold" className="w-4 h-4 text-slate-500 shrink-0" />
+                    <span>Pengaturan Akun</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    variant="destructive"
+                    disabled={isLoggingOut}
+                    onClick={() => {
+                      triggerHaptic('tap')
+                      void logout()
+                    }}
+                  >
+                    {isLoggingOut ? (
+                      <CircleNotch weight="bold" className="w-4 h-4 animate-spin shrink-0" />
+                    ) : (
+                      <SignOut weight="bold" className="w-4 h-4 shrink-0" />
+                    )}
+                    <span>{isLoggingOut ? 'Sedang Keluar...' : 'Keluar Akun'}</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           )}
 
@@ -490,12 +449,10 @@ export const AppTopBar = ({
       {/* ── ROW 2: LINEAR PROGRESS SUB-BAR (MOBILE & TABLET VIEWPORTS ONLY) ── */}
       {totalCount > 0 && (
         <div className="xl:hidden flex items-center justify-between gap-3 bg-white/95 border border-slate-200/90 rounded-2xl px-3.5 py-1.5 shadow-2xs">
-          <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200/60 p-0.5">
-            <div
-              className="h-full bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full transition-all duration-500 shadow-[0_1px_0_0_#1D4ED8]"
-              style={{ width: `${progressPercent}%` }}
-            />
-          </div>
+          <Progress
+            value={progressPercent}
+            className="flex-1 h-2 border-slate-200/60"
+          />
           <span className="text-[11px] font-mono font-bold text-slate-600 shrink-0 whitespace-nowrap">
             {completedCount}/{totalCount} {unitLabel} ({progressPercent}%)
           </span>

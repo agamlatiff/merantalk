@@ -6,6 +6,7 @@ import {
   useRef,
 } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { toast } from 'sonner'
 import {
   useQuery,
   useInfiniteQuery,
@@ -230,26 +231,28 @@ export const useQuests = () => {
   const [isPurchasingItemId, setIsPurchasingItemId] = useState<string | null>(null)
   const [isEquippingItemId, setIsEquippingItemId] = useState<string | null>(null)
   const [mountNowMs] = useState<number>(() => Date.now())
-  const [toastMessage, setToastMessage] = useState<string | null>(null)
   const [floatingReward, setFloatingReward] = useState<string | null>(null)
 
-  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const floatingRewardTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
     return () => {
-      if (toastTimerRef.current) clearTimeout(toastTimerRef.current)
       if (floatingRewardTimerRef.current) clearTimeout(floatingRewardTimerRef.current)
     }
   }, [])
 
-  const showToast = useCallback((message: string) => {
-    setToastMessage(message)
-    if (toastTimerRef.current) clearTimeout(toastTimerRef.current)
-    toastTimerRef.current = setTimeout(() => {
-      setToastMessage(null)
-    }, 4000)
-  }, [])
+  const showToast = useCallback(
+    (message: string, variant: 'success' | 'error' | 'warning' = 'success') => {
+      if (variant === 'error') {
+        toast.error(message, { duration: 4000 })
+      } else if (variant === 'warning') {
+        toast.warning(message, { duration: 4000 })
+      } else {
+        toast.success(message, { duration: 4000 })
+      }
+    },
+    []
+  )
 
   const triggerFloatingReward = useCallback((text: string) => {
     setFloatingReward(text)
@@ -937,7 +940,7 @@ export const useQuests = () => {
         await invalidateGamificationCaches()
       } catch (err) {
         triggerHaptic('error')
-        showToast(extractApiErrorMessage(err, 'Gagal mengklaim hadiah misi harian.'))
+        showToast(extractApiErrorMessage(err, 'Gagal mengklaim hadiah misi harian.'), 'error')
       } finally {
         claimingQuestLockRef.current = false
         setClaimingQuestId(null)
@@ -1031,7 +1034,7 @@ export const useQuests = () => {
       } catch (err: unknown) {
         triggerHaptic('error')
         audioEngine.playError()
-        showToast(extractApiErrorMessage(err, 'Gagal mengganti bahasa aktif. Silakan coba lagi.'))
+        showToast(extractApiErrorMessage(err, 'Gagal mengganti bahasa aktif. Silakan coba lagi.'), 'error')
         return false
       }
     },
@@ -1044,7 +1047,8 @@ export const useQuests = () => {
         triggerHaptic('error')
         audioEngine.playError()
         showToast(
-          `Selesaikan ${chest.tier - dailyDoneCount} misi harian lagi untuk membuka ${chest.label}!`
+          `Selesaikan ${chest.tier - dailyDoneCount} misi harian lagi untuk membuka ${chest.label}!`,
+          'warning'
         )
         return
       }
@@ -1084,7 +1088,7 @@ export const useQuests = () => {
     } catch (err: unknown) {
       triggerHaptic('error')
       audioEngine.playError()
-      showToast(extractApiErrorMessage(err, 'Gagal membuka peti hadiah harian.'))
+      showToast(extractApiErrorMessage(err, 'Gagal membuka peti hadiah harian.'), 'error')
     } finally {
       claimingChestLockRef.current = false
     }
@@ -1103,7 +1107,7 @@ export const useQuests = () => {
       if (userGems < item.price) {
         triggerHaptic('error')
         audioEngine.playError()
-        showToast(`Saldo Gems tidak cukup! Butuh ${item.price} Gems (Saldo: ${userGems}).`)
+        showToast(`Saldo Gems tidak cukup! Butuh ${item.price} Gems (Saldo: ${userGems}).`, 'error')
         return
       }
 
@@ -1149,7 +1153,7 @@ export const useQuests = () => {
       } catch (err: unknown) {
         triggerHaptic('error')
         audioEngine.playError()
-        showToast(extractApiErrorMessage(err, `Gagal menukar ${item.title}.`))
+        showToast(extractApiErrorMessage(err, `Gagal menukar ${item.title}.`), 'error')
       } finally {
         purchasingLockRef.current = false
         setIsPurchasingItemId(null)
@@ -1184,7 +1188,7 @@ export const useQuests = () => {
       } catch (err: unknown) {
         triggerHaptic('error')
         audioEngine.playError()
-        showToast(extractApiErrorMessage(err, 'Gagal mengaktifkan item dari tas.'))
+        showToast(extractApiErrorMessage(err, 'Gagal mengaktifkan item dari tas.'), 'error')
       } finally {
         activatingLockRef.current = false
         setIsActivatingItemId(null)
@@ -1224,7 +1228,7 @@ export const useQuests = () => {
       } catch (err: unknown) {
         triggerHaptic('error')
         audioEngine.playError()
-        showToast(extractApiErrorMessage(err, 'Gagal mengubah perlengkapan kosmetik.'))
+        showToast(extractApiErrorMessage(err, 'Gagal mengubah perlengkapan kosmetik.'), 'error')
       } finally {
         equippingLockRef.current = false
         setIsEquippingItemId(null)
@@ -1261,7 +1265,7 @@ export const useQuests = () => {
     } catch (err: unknown) {
       triggerHaptic('error')
       audioEngine.playError()
-      showToast(extractApiErrorMessage(err, 'Gagal mengklaim lencana bulanan.'))
+      showToast(extractApiErrorMessage(err, 'Gagal mengklaim lencana bulanan.'), 'error')
     } finally {
       claimingBadgeLockRef.current = false
     }
@@ -1318,8 +1322,6 @@ export const useQuests = () => {
     canRepairStreak,
     isProActive,
     isLifetimePro,
-    toastMessage,
-    setToastMessage,
     floatingReward,
     userGems,
     inventory,

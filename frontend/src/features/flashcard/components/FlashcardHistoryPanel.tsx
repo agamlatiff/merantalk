@@ -21,6 +21,7 @@ import {
 import { Button3D } from '@/shared/components/ui/Button3D'
 import { Skeleton } from '@/shared/components/ui/Skeleton'
 import { SlidingNumber, TransitionPanel } from '@/shared/components/ui/MotionPrimitives'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { audioService } from '@/shared/services/audioService'
 import { triggerHaptic } from '@/shared/utils/haptics'
 import { formatReviewIntervalDays } from '@/features/flashcard/utils/reviewScheduler'
@@ -815,44 +816,48 @@ export const FlashcardHistoryPanel = ({
         {/* ── DETAIL PANEL WITH FILTERABLE SPECIMEN CARDS ── */}
         <div className="rounded-3xl border-2 border-slate-200/90 bg-white shadow-[0_4px_0_0_#E2E8F0] overflow-hidden">
           <div className="px-4 sm:px-5 pt-2 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div role="tablist" aria-label="Detail riwayat kartu" className="flex items-center gap-5 overflow-x-auto">
-              {[
-                { id: 'recent' as const, label: 'Riwayat Ulasan', count: recent_logs.length, tone: 'blue' },
-                { id: 'schedule' as const, label: 'Jadwal Berikutnya', count: upcoming_cards.length, tone: 'blue' },
-                { id: 'trouble' as const, label: 'Sering Lupa', count: trouble_cards.length, tone: 'rose' },
-              ].map((tab) => {
-                const isActive = activeSubTab === tab.id
-                const activeText =
-                  tab.tone === 'rose' ? 'border-rose-600 text-rose-700' : 'border-blue-600 text-blue-700'
-                const badgeClass = isActive
-                  ? tab.tone === 'rose'
-                    ? 'bg-rose-100 text-rose-700'
-                    : 'bg-blue-100 text-blue-700'
-                  : 'bg-slate-100 text-slate-500'
+            <Tabs
+              value={activeSubTab}
+              onValueChange={(value) => setSelectedSubTab(value as 'recent' | 'schedule' | 'trouble')}
+              className="gap-0"
+            >
+              <TabsList
+                aria-label="Detail riwayat kartu"
+                className="flex h-auto items-center gap-5 overflow-x-auto bg-transparent p-0 border-0 rounded-none"
+              >
+                {[
+                  { id: 'recent' as const, label: 'Riwayat Ulasan', count: recent_logs.length, tone: 'blue' },
+                  { id: 'schedule' as const, label: 'Jadwal Berikutnya', count: upcoming_cards.length, tone: 'blue' },
+                  { id: 'trouble' as const, label: 'Sering Lupa', count: trouble_cards.length, tone: 'rose' },
+                ].map((tab) => {
+                  const isActive = activeSubTab === tab.id
+                  const activeBorderAndText =
+                    tab.tone === 'rose'
+                      ? 'data-[state=active]:border-rose-600 data-[state=active]:text-rose-700'
+                      : 'data-[state=active]:border-blue-600 data-[state=active]:text-blue-700'
+                  const badgeClass = isActive
+                    ? tab.tone === 'rose'
+                      ? 'bg-rose-100 text-rose-700'
+                      : 'bg-blue-100 text-blue-700'
+                    : 'bg-slate-100 text-slate-500'
 
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setSelectedSubTab(tab.id)}
-                    className={`inline-flex items-center gap-1.5 py-3 border-b-2 text-xs sm:text-[13px] font-brand font-black whitespace-nowrap transition-colors cursor-pointer ${
-                      isActive
-                        ? activeText
-                        : 'border-transparent text-slate-500 hover:text-slate-800'
-                    }`}
-                  >
-                    <span>{tab.label}</span>
-                    <span
-                      className={`px-1.5 py-0.5 rounded-full text-[10px] font-black tabular-nums ${badgeClass}`}
+                  return (
+                    <TabsTrigger
+                      key={tab.id}
+                      value={tab.id}
+                      className={`inline-flex items-center gap-1.5 px-0 py-3 rounded-none border-b-2 border-transparent text-xs sm:text-[13px] font-brand font-black whitespace-nowrap transition-colors text-slate-500 hover:text-slate-800 data-[state=active]:bg-transparent data-[state=active]:shadow-none ${activeBorderAndText}`}
                     >
-                      {tab.count}
-                    </span>
-                  </button>
-                )
-              })}
-            </div>
+                      <span>{tab.label}</span>
+                      <span
+                        className={`px-1.5 py-0.5 rounded-full text-[10px] font-black tabular-nums ${badgeClass}`}
+                      >
+                        {tab.count}
+                      </span>
+                    </TabsTrigger>
+                  )
+                })}
+              </TabsList>
+            </Tabs>
 
             {summary.total_due > 0 && onStartDueReview && (
               <div className="pb-2 sm:pb-0 shrink-0">

@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react'
-import { createPortal } from 'react-dom'
 import type { ReactNode } from 'react'
+import * as DialogPrimitive from '@radix-ui/react-dialog'
+import { Dialog, DialogOverlay, DialogPortal, DialogTitle } from '@/components/ui/dialog'
+import { cn } from '@/lib/utils'
 
 export interface AccessibleModalProps {
   isOpen: boolean
@@ -11,18 +12,9 @@ export interface AccessibleModalProps {
   disableClose?: boolean
 }
 
-const FOCUSABLE_SELECTOR = [
-  'a[href]',
-  'button:not([disabled])',
-  'textarea:not([disabled])',
-  'input:not([disabled])',
-  'select:not([disabled])',
-  '[tabindex]:not([tabindex="-1"])',
-].join(', ')
-
 /**
- * Shared accessible modal portal with ARIA semantics, focus management/trap,
- * Escape-to-close, backdrop dismiss, and document scroll lock.
+ * Shared accessible modal portal backed by Radix Dialog (`shadcn/ui`) for focus trapping,
+ * focus restoration, Escape-to-close, backdrop dismiss, and document scroll lock.
  */
 export const AccessibleModal = ({
   isOpen,
@@ -32,90 +24,37 @@ export const AccessibleModal = ({
   backdropClassName = 'bg-slate-900/40 backdrop-blur-xs',
   disableClose = false,
 }: AccessibleModalProps) => {
-  const dialogRef = useRef<HTMLDivElement | null>(null)
-
-  useEffect(() => {
-    if (!isOpen) return
-
-    const previousFocused =
-      typeof document !== 'undefined' ? (document.activeElement as HTMLElement | null) : null
-
-    const focusTimer = window.requestAnimationFrame(() => {
-      const container = dialogRef.current
-      if (!container) return
-      if (!container.contains(document.activeElement)) {
-        const firstFocusable = container.querySelector<HTMLElement>(FOCUSABLE_SELECTOR)
-        if (firstFocusable) {
-          firstFocusable.focus()
-        } else {
-          container.focus()
+  return (
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open && !disableClose) {
+          onClose()
         }
-      }
-    })
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !disableClose) {
-        onClose()
-        return
-      }
-      if (e.key === 'Tab') {
-        const container = dialogRef.current
-        if (!container) return
-        const focusables = Array.from(
-          container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
-        ).filter((el) => el.offsetParent !== null || el === document.activeElement)
-        if (focusables.length === 0) {
-          e.preventDefault()
-          container.focus()
-          return
-        }
-        const first = focusables[0]
-        const last = focusables[focusables.length - 1]
-        if (e.shiftKey) {
-          if (!container.contains(document.activeElement) || document.activeElement === first) {
-            e.preventDefault()
-            last.focus()
-          }
-        } else if (!container.contains(document.activeElement) || document.activeElement === last) {
-          e.preventDefault()
-          first.focus()
-        }
-      }
-    }
-
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    window.addEventListener('keydown', handleKeyDown)
-
-    return () => {
-      window.cancelAnimationFrame(focusTimer)
-      document.body.style.overflow = previousOverflow
-      window.removeEventListener('keydown', handleKeyDown)
-      previousFocused?.focus?.()
-    }
-  }, [isOpen, onClose, disableClose])
-
-  if (!isOpen || typeof document === 'undefined') return null
-
-  return createPortal(
-    <div
-      ref={dialogRef}
-      tabIndex={-1}
-      role="dialog"
-      aria-modal="true"
-      aria-label={ariaLabel}
-      className={`fixed inset-0 z-50 w-screen h-screen flex items-center justify-center p-3 sm:p-4 animate-fadeIn focus:outline-none ${backdropClassName}`}
+      }}
     >
-      <div
-        className="absolute inset-0"
-        onClick={() => {
-          if (!disableClose) onClose()
-        }}
-      />
-      <div className="relative z-10 w-full flex justify-center pointer-events-none">
-        <div className="pointer-events-auto w-full flex justify-center">{children}</div>
-      </div>
-    </div>,
-    document.body
+      <DialogPortal>
+        <DialogOverlay className={backdropClassName} />
+        <DialogPrimitive.Content
+          aria-label={ariaLabel}
+          aria-describedby={undefined}
+          onEscapeKeyDown={(e) => {
+            if (disableClose) e.preventDefault()
+          }}
+          onPointerDownOutside={(e) => {
+            if (disableClose) e.preventDefault()
+          }}
+          onInteractOutside={(e) => {
+            if (disableClose) e.preventDefault()
+          }}
+          className={cn(
+            'fixed left-1/2 top-1/2 z-50 w-[calc(100%-1.5rem)] max-w-4xl -translate-x-1/2 -translate-y-1/2 flex justify-center pointer-events-none focus:outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95'
+          )}
+        >
+          <DialogTitle className="sr-only">{ariaLabel}</DialogTitle>
+          <div className="pointer-events-auto w-full flex justify-center">{children}</div>
+        </DialogPrimitive.Content>
+      </DialogPortal>
+    </Dialog>
   )
 }

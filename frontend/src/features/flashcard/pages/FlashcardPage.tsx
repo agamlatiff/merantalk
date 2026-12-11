@@ -28,6 +28,7 @@ import { FilterToolbar } from '@/shared/components/ui/FilterToolbar'
 import { Button3D } from '@/shared/components/ui/Button3D'
 import { Skeleton } from '@/shared/components/ui/Skeleton'
 import { KodiCharacter } from '@/shared/components/ui/KodiCharacter'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { FlashcardHeroIllustration } from '@/features/flashcard/components/FlashcardHeroIllustration'
 import { FlashcardDeckCard } from '@/features/flashcard/components/FlashcardDeckCard'
 import { FlashcardHistoryPanel } from '@/features/flashcard/components/FlashcardHistoryPanel'
@@ -1368,51 +1369,42 @@ export const FlashcardPage = () => {
 
         {/* Unified Lobby View Switcher + Compact Safe Status Chip */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <div
-            role="tablist"
-            aria-label="Tampilan Flashcard"
-            className="inline-flex items-center gap-1 p-1 rounded-2xl bg-slate-100/90 border border-slate-200/80 shadow-inner w-fit"
+          <Tabs
+            value={lobbyTab}
+            onValueChange={(value) => setLobbyTab(value as 'decks' | 'history')}
+            className="gap-0 w-fit"
           >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={lobbyTab === 'decks'}
-              onClick={() => setLobbyTab('decks')}
-              className={`inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-brand font-black transition-all cursor-pointer ${
-                lobbyTab === 'decks'
-                  ? 'bg-[#2563EB] text-white shadow-[0_2px_0_0_#1D4ED8]'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'
-              }`}
+            <TabsList
+              aria-label="Tampilan Flashcard"
+              className="inline-flex h-auto items-center gap-1 p-1 rounded-2xl bg-slate-100/90 border border-slate-200/80 shadow-inner w-fit"
             >
-              <Cards weight="fill" className="w-4 h-4 shrink-0" />
-              <span>Dek &amp; Ulasan</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={lobbyTab === 'history'}
-              onClick={() => setLobbyTab('history')}
-              className={`inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-brand font-black transition-all cursor-pointer ${
-                lobbyTab === 'history'
-                  ? 'bg-[#2563EB] text-white shadow-[0_2px_0_0_#1D4ED8]'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'
-              }`}
-            >
-              <ClockClockwise weight="fill" className="w-4 h-4 shrink-0" />
-              <span>Riwayat &amp; Jadwal</span>
-              {totalDue > 0 && (
-                <span
-                  className={`px-1.5 py-0.5 rounded-full text-[10px] font-black leading-none ${
-                    lobbyTab === 'history'
-                      ? 'bg-white/20 text-white'
-                      : 'bg-amber-100 text-amber-800 border border-amber-200'
-                  }`}
-                >
-                  {totalDue}
-                </span>
-              )}
-            </button>
-          </div>
+              <TabsTrigger
+                value="decks"
+                className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-brand font-black text-slate-600 hover:text-slate-900 hover:bg-white/70 data-[state=active]:bg-[#2563EB] data-[state=active]:text-white data-[state=active]:shadow-[0_2px_0_0_#1D4ED8] data-[state=active]:hover:bg-[#2563EB] data-[state=active]:hover:text-white"
+              >
+                <Cards weight="fill" className="w-4 h-4 shrink-0" />
+                <span>Dek &amp; Ulasan</span>
+              </TabsTrigger>
+              <TabsTrigger
+                value="history"
+                className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-brand font-black text-slate-600 hover:text-slate-900 hover:bg-white/70 data-[state=active]:bg-[#2563EB] data-[state=active]:text-white data-[state=active]:shadow-[0_2px_0_0_#1D4ED8] data-[state=active]:hover:bg-[#2563EB] data-[state=active]:hover:text-white"
+              >
+                <ClockClockwise weight="fill" className="w-4 h-4 shrink-0" />
+                <span>Riwayat &amp; Jadwal</span>
+                {totalDue > 0 && (
+                  <span
+                    className={`px-1.5 py-0.5 rounded-full text-[10px] font-black leading-none ${
+                      lobbyTab === 'history'
+                        ? 'bg-white/20 text-white'
+                        : 'bg-amber-100 text-amber-800 border border-amber-200'
+                    }`}
+                  >
+                    {totalDue}
+                  </span>
+                )}
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
 
           {userData.isAuthenticated && !dueLoading && totalDue === 0 && totalLearned > 0 && (
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-200/90 bg-emerald-50/75 text-xs font-semibold text-emerald-800 w-fit">

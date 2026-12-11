@@ -1,6 +1,13 @@
 import type { FC } from 'react'
-import { CaretDown, Funnel, MagnifyingGlass, X } from '@phosphor-icons/react'
+import { Funnel, MagnifyingGlass, X } from '@phosphor-icons/react'
 import { triggerHaptic } from '@/shared/utils/haptics'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 
 export interface FilterLevelOption {
   value: string
@@ -88,31 +95,32 @@ export const FilterToolbar: FC<FilterToolbarProps> = ({
 
         {/* Optional Compact Category Dropdown */}
         {categoryOptions && categoryOptions.length > 0 && onSelectCategory && (
-          <div className="relative inline-flex items-center">
-            <Funnel
-              weight="bold"
-              className="w-3.5 h-3.5 text-slate-500 absolute left-3 pointer-events-none"
-            />
-            <select
+          <Select
+            value={selectedCategory}
+            onValueChange={(value) => {
+              triggerHaptic('tap')
+              onSelectCategory(value)
+            }}
+          >
+            <SelectTrigger
               aria-label="Filter kategori"
-              value={selectedCategory}
-              onChange={(e) => {
-                triggerHaptic('tap')
-                onSelectCategory(e.target.value)
-              }}
-              className="appearance-none pl-8 pr-8 py-2 rounded-2xl bg-white border-2 border-slate-200/90 hover:border-slate-300 focus:border-[#2563EB] outline-none text-xs font-brand font-black text-slate-700 cursor-pointer transition-colors shadow-[0_2px_0_0_#E2E8F0]"
+              className="h-auto min-w-[160px] pl-3 pr-3 py-2 rounded-2xl bg-white border-2 border-slate-200/90 hover:border-slate-300 text-xs font-brand font-black text-slate-700 shadow-[0_2px_0_0_#E2E8F0]"
             >
-              {categoryOptions.map((cat) => (
-                <option key={cat.value} value={cat.value}>
-                  {cat.label}
-                </option>
-              ))}
-            </select>
-            <CaretDown
-              weight="bold"
-              className="w-3.5 h-3.5 text-slate-500 absolute right-3 pointer-events-none"
-            />
-          </div>
+              <span className="inline-flex items-center gap-2 min-w-0 truncate">
+                <Funnel weight="bold" className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                <SelectValue placeholder="Pilih kategori" />
+              </span>
+            </SelectTrigger>
+            <SelectContent align="start">
+              {categoryOptions
+                .filter((cat) => cat.value !== '')
+                .map((cat) => (
+                  <SelectItem key={cat.value} value={cat.value}>
+                    {cat.label}
+                  </SelectItem>
+                ))}
+            </SelectContent>
+          </Select>
         )}
       </div>
 

@@ -12,6 +12,8 @@ import { GlobalTopProgressBar } from '@/shared/components/ui/GlobalTopProgressBa
 import { GlobalActionBlocker } from '@/shared/components/ui/GlobalActionBlocker'
 import { Skeleton } from '@/shared/components/ui/Skeleton'
 import { ScrollToTop } from '@/shared/components/routing/ScrollToTop'
+import { TooltipProvider } from '@/components/ui/tooltip'
+import { Toaster } from '@/components/ui/sonner'
 
 const LandingPage = lazy(() =>
   import('@/features/landing/pages/LandingPage').then((m) => ({ default: m.LandingPage }))
@@ -135,11 +137,13 @@ const RouteLoadingFallback = () => (
 function App() {
   return (
     <ErrorBoundary>
-      <BrowserRouter>
-        <ScrollToTop />
-        <GlobalTopProgressBar />
-        <GlobalActionBlocker />
-        <Suspense fallback={<RouteLoadingFallback />}>
+      <TooltipProvider delayDuration={120}>
+        <BrowserRouter>
+          <ScrollToTop />
+          <GlobalTopProgressBar />
+          <GlobalActionBlocker />
+          <Toaster />
+          <Suspense fallback={<RouteLoadingFallback />}>
           <Routes>
             {/* Guest Routes (Only accessible when NOT logged in) */}
             <Route element={<GuestRoute />}>
@@ -194,8 +198,9 @@ function App() {
             {/* Default Fallback */}
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
-        </Suspense>
-      </BrowserRouter>
+          </Suspense>
+        </BrowserRouter>
+      </TooltipProvider>
     </ErrorBoundary>
   )
 }

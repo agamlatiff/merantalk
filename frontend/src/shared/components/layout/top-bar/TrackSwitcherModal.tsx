@@ -1,9 +1,17 @@
-import { useState, useEffect, useRef } from 'react'
-import { createPortal } from 'react-dom'
+import { useState, useRef } from 'react'
 import { useIsMutating } from '@tanstack/react-query'
 import { Check, X, RocketLaunch, Translate, LockSimple } from '@phosphor-icons/react'
+import * as DialogPrimitive from '@radix-ui/react-dialog'
+import {
+  Dialog,
+  DialogDescription,
+  DialogOverlay,
+  DialogPortal,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import { Button3D } from '@/shared/components/ui/Button3D'
 import { Skeleton } from '@/shared/components/ui/Skeleton'
+import { Progress } from '@/components/ui/progress'
 import { SWITCH_LANGUAGE_MUTATION_KEY } from '@/shared/constants/queryKeys'
 import { triggerHaptic } from '@/shared/utils/haptics'
 import type { CareerTrackOption } from '@/features/curriculum/types/curriculum'
@@ -36,21 +44,6 @@ const TrackSwitcherDialog = ({
   const submittingRef = useRef(false)
   const isMutatingLanguage = useIsMutating({ mutationKey: SWITCH_LANGUAGE_MUTATION_KEY }) > 0
   const isBusy = isSubmitting || isMutatingLanguage
-
-  useEffect(() => {
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !isBusy) {
-        onClose()
-      }
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => {
-      document.body.style.overflow = previousOverflow
-      window.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [isBusy, onClose])
 
   const handleConfirm = async () => {
     if (isBusy || submittingRef.current) return
@@ -136,14 +129,11 @@ const TrackSwitcherDialog = ({
 
         {total > 0 && (
           <div className="w-full space-y-1.5 pt-1">
-            <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200/60">
-              <div
-                className={`h-full rounded-full transition-all ${
-                  isSelected ? 'bg-[#2563EB]' : 'bg-slate-300'
-                }`}
-                style={{ width: `${percent}%` }}
-              />
-            </div>
+            <Progress
+              value={percent}
+              className="h-2 w-full border border-slate-200/60 bg-slate-100"
+              indicatorClassName={isSelected ? 'bg-[#2563EB] from-[#2563EB] to-[#2563EB]' : 'bg-slate-300 from-slate-300 to-slate-300'}
+            />
             <div className="text-[11px] font-semibold text-slate-500">
               {completed}/{total} Lesson ({percent}%)
             </div>
@@ -153,101 +143,108 @@ const TrackSwitcherDialog = ({
     )
   }
 
-  return createPortal(
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Ganti Bahasa"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-900/60 backdrop-blur-xs animate-fadeIn select-none"
+  return (
+    <Dialog
+      open={true}
+      onOpenChange={(open) => {
+        if (!open && !isBusy) onClose()
+      }}
     >
-      <div
-        className="absolute inset-0"
-        onClick={() => {
-          if (!isBusy) onClose()
-        }}
-      />
-
-      <div className="relative z-10 w-full max-w-2xl bg-white rounded-3xl border-2 border-slate-200/90 shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col animate-pop">
-        {/* Header */}
-        <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/70 shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600">
-              <Translate weight="bold" className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="font-brand font-black text-lg text-slate-900">
-                Ganti Bahasa
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-500 font-medium">
-                Progres tiap bahasa tersimpan terpisah.
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            disabled={isBusy}
-            onClick={onClose}
-            className="min-w-[44px] min-h-[44px] rounded-full bg-slate-100 enabled:hover:bg-slate-200 enabled:active:scale-95 text-slate-500 enabled:hover:text-slate-800 flex items-center justify-center transition-all cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
-            aria-label="Tutup popup ganti bahasa"
-          >
-            <X weight="bold" className="w-4 h-4" />
-          </button>
-        </div>
-
-        {/* Body */}
-        <div className="p-6 space-y-5 flex-1 overflow-y-auto custom-scrollbar">
-          {isLoading && enrolledLanguages.length === 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <Skeleton className="h-28 w-full rounded-2xl" />
-              <Skeleton className="h-28 w-full rounded-2xl" />
-            </div>
-          ) : enrolledLanguages.length === 0 ? (
-            <p className="text-sm text-slate-500 text-center py-6">
-              Belum ada bahasa terdaftar yang ditemukan.
-            </p>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {enrolledLanguages.map(renderTrackCard)}
-            </div>
-          )}
-
-          {catalogLanguages.length > 0 && (
-            <div className="space-y-3 pt-3 border-t border-slate-100">
-              <span className="text-[11px] font-brand font-black uppercase tracking-wider text-slate-500 block">
-                Bahasa Lainnya
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {catalogLanguages.map(renderTrackCard)}
+      <DialogPortal>
+        <DialogOverlay className="bg-slate-900/60 backdrop-blur-xs" />
+        <DialogPrimitive.Content
+          aria-describedby={undefined}
+          onEscapeKeyDown={(e) => {
+            if (isBusy) e.preventDefault()
+          }}
+          onPointerDownOutside={(e) => {
+            if (isBusy) e.preventDefault()
+          }}
+          onInteractOutside={(e) => {
+            if (isBusy) e.preventDefault()
+          }}
+          className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 bg-white rounded-3xl border-2 border-slate-200/90 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col select-none focus:outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95"
+        >
+          {/* Header */}
+          <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/70 shrink-0">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600">
+                <Translate weight="bold" className="w-5 h-5" />
+              </div>
+              <div>
+                <DialogTitle className="font-brand font-black text-lg text-slate-900">
+                  Ganti Bahasa
+                </DialogTitle>
+                <DialogDescription className="text-xs sm:text-sm text-slate-500 font-medium">
+                  Progres tiap bahasa tersimpan terpisah.
+                </DialogDescription>
               </div>
             </div>
-          )}
 
-          {!isLoading && catalogLanguages.length === 0 && enrolledLanguages.length <= 1 && (
-            <p className="text-xs text-slate-500 text-center pt-2 border-t border-slate-100">
-              Bahasa destinasi tambahan sedang disiapkan dan akan segera hadir.
-            </p>
-          )}
-        </div>
+            <button
+              type="button"
+              disabled={isBusy}
+              onClick={onClose}
+              className="min-w-[44px] min-h-[44px] rounded-full bg-slate-100 enabled:hover:bg-slate-200 enabled:active:scale-95 text-slate-500 enabled:hover:text-slate-800 flex items-center justify-center transition-all cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+              aria-label="Tutup popup ganti bahasa"
+            >
+              <X weight="bold" className="w-4 h-4" />
+            </button>
+          </div>
 
-        {/* Footer */}
-        <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-end shrink-0">
-          <Button3D
-            variant="blue"
-            size="md"
-            loading={isBusy}
-            loadingText="Mengganti Bahasa..."
-            disabled={isBusy || (isLoading && enrolledLanguages.length === 0)}
-            icon={<RocketLaunch weight="bold" className="w-4 h-4" />}
-            onClick={() => void handleConfirm()}
-            className="w-full sm:w-auto text-sm px-6 py-2.5 font-brand font-black"
-          >
-            Mulai Belajar
-          </Button3D>
-        </div>
-      </div>
-    </div>,
-    document.body
+          {/* Body */}
+          <div className="p-6 space-y-5 flex-1 overflow-y-auto custom-scrollbar">
+            {isLoading && enrolledLanguages.length === 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <Skeleton className="h-28 w-full rounded-2xl" />
+                <Skeleton className="h-28 w-full rounded-2xl" />
+              </div>
+            ) : enrolledLanguages.length === 0 ? (
+              <p className="text-sm text-slate-500 text-center py-6">
+                Belum ada bahasa terdaftar yang ditemukan.
+              </p>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {enrolledLanguages.map(renderTrackCard)}
+              </div>
+            )}
+
+            {catalogLanguages.length > 0 && (
+              <div className="space-y-3 pt-3 border-t border-slate-100">
+                <span className="text-[11px] font-brand font-black uppercase tracking-wider text-slate-500 block">
+                  Bahasa Lainnya
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  {catalogLanguages.map(renderTrackCard)}
+                </div>
+              </div>
+            )}
+
+            {!isLoading && catalogLanguages.length === 0 && enrolledLanguages.length <= 1 && (
+              <p className="text-xs text-slate-500 text-center pt-2 border-t border-slate-100">
+                Bahasa destinasi tambahan sedang disiapkan dan akan segera hadir.
+              </p>
+            )}
+          </div>
+
+          {/* Footer */}
+          <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-end shrink-0">
+            <Button3D
+              variant="blue"
+              size="md"
+              loading={isBusy}
+              loadingText="Mengganti Bahasa..."
+              disabled={isBusy || (isLoading && enrolledLanguages.length === 0)}
+              icon={<RocketLaunch weight="bold" className="w-4 h-4" />}
+              onClick={() => void handleConfirm()}
+              className="w-full sm:w-auto text-sm px-6 py-2.5 font-brand font-black"
+            >
+              Mulai Belajar
+            </Button3D>
+          </div>
+        </DialogPrimitive.Content>
+      </DialogPortal>
+    </Dialog>
   )
 }
 
@@ -265,7 +262,7 @@ export const TrackSwitcherModal = ({
     onClose,
   })
 
-  if (!isOpen || typeof document === 'undefined') {
+  if (!isOpen) {
     return null
   }
 

@@ -1,4 +1,4 @@
-import { useEffect, type FC } from 'react'
+import type { FC } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -10,6 +10,13 @@ import type { GrammarPoint } from '@/features/curriculum/types/curriculum'
 import { humanizeFormulaSlotText } from '@/features/curriculum/constants/grammarSlotPresets'
 import { formatCompactLevelLabel } from '@/shared/constants/languageCatalog'
 import { triggerHaptic } from '@/shared/utils/haptics'
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from '@/components/ui/sheet'
+import { Progress } from '@/components/ui/progress'
 
 export interface GrammarOutlineDrawerProps {
   isOpen: boolean
@@ -38,56 +45,24 @@ export const GrammarOutlineDrawer: FC<GrammarOutlineDrawerProps> = ({
   levelProgressPct,
   onSelectPoint,
 }) => {
-  useEffect(() => {
-    if (!isOpen) return
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose()
-      }
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => {
-      document.body.style.overflow = previousOverflow
-      window.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [isOpen, onClose])
-
-  if (!isOpen) return null
-
   return (
-    <div
-      className="fixed inset-0 z-50 flex justify-end"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="grammar-outline-drawer-title"
-    >
-      {/* Backdrop */}
-      <button
-        type="button"
-        tabIndex={-1}
-        aria-label="Tutup daftar materi"
-        onClick={() => {
+    <Sheet
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
           triggerHaptic('tap')
           onClose()
-        }}
-        className="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] transition-opacity cursor-pointer"
-      />
-
-      {/* Slide-over panel */}
-      <div className="relative z-10 w-full max-w-sm bg-white h-full border-l-2 border-slate-200 shadow-2xl flex flex-col">
+        }
+      }}
+    >
+      <SheetContent side="right" aria-describedby={undefined} className="w-full max-w-sm p-0">
         {/* Drawer header */}
-        <div className="px-5 py-4 border-b border-slate-100 bg-slate-50/70 space-y-3 shrink-0">
+        <SheetHeader className="px-5 py-4 border-b border-slate-100 bg-slate-50/70 space-y-3 shrink-0">
           <div className="flex items-center justify-between gap-2">
-            <h2
-              id="grammar-outline-drawer-title"
-              className="inline-flex items-center gap-2 font-brand font-black text-sm text-slate-900"
-            >
+            <SheetTitle className="inline-flex items-center gap-2 font-brand font-black text-sm text-slate-900">
               <ListBullets weight="bold" className="w-4 h-4 text-blue-600" />
               <span>Daftar Materi {formatCompactLevelLabel(examFramework, levelCode)}</span>
-            </h2>
+            </SheetTitle>
             <button
               type="button"
               onClick={() => {
@@ -108,14 +83,13 @@ export const GrammarOutlineDrawer: FC<GrammarOutlineDrawerProps> = ({
                 {understoodInLevel}/{siblingPoints.length} Paham
               </span>
             </div>
-            <div className="h-2 w-full rounded-full bg-slate-200 overflow-hidden">
-              <div
-                className="h-full rounded-full bg-emerald-500 transition-all duration-300"
-                style={{ width: `${levelProgressPct}%` }}
-              />
-            </div>
+            <Progress
+              value={levelProgressPct}
+              className="h-2 w-full border-0 bg-slate-200"
+              indicatorClassName="bg-emerald-500 from-emerald-500 to-emerald-500"
+            />
           </div>
-        </div>
+        </SheetHeader>
 
         {/* Scrollable topic list */}
         <div className="flex-1 overflow-y-auto divide-y divide-slate-100">
@@ -188,7 +162,7 @@ export const GrammarOutlineDrawer: FC<GrammarOutlineDrawerProps> = ({
             <ArrowRight weight="bold" className="w-3.5 h-3.5" />
           </Link>
         </div>
-      </div>
-    </div>
+      </SheetContent>
+    </Sheet>
   )
 }

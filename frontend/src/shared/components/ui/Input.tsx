@@ -2,6 +2,7 @@ import { useId, useState } from 'react'
 import type { InputHTMLAttributes, ReactNode } from 'react'
 import { Eye, EyeSlash, WarningCircle } from '@phosphor-icons/react'
 import { FORM_TOKENS, resolveFormInputClassName } from "@/shared/tokens/layoutTokens"
+import { cn } from '@/lib/utils'
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string
@@ -48,12 +49,14 @@ export const Input = ({
           type={inputType}
           aria-invalid={Boolean(error)}
           aria-describedby={errorId}
-          className={resolveFormInputClassName({
-            hasIcon: Boolean(icon),
-            isPassword,
-            hasError: Boolean(error),
-            className,
-          })}
+          className={cn(
+            resolveFormInputClassName({
+              hasIcon: Boolean(icon),
+              isPassword,
+              hasError: Boolean(error),
+            }),
+            className
+          )}
           {...props}
         />
 

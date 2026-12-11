@@ -1,8 +1,15 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import type { GrammarPoint } from '@/features/curriculum/types/curriculum'
 import { formatCategoryLabel } from '@/features/curriculum/constants/grammarStyles'
 import { getLanguageTrackConfig } from '@/shared/constants/languageCatalog'
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from '@/components/ui/sheet'
 import { ArrowSquareOut, BookOpen, X } from '@phosphor-icons/react'
 
 interface LessonGrammarDrawerProps {
@@ -22,7 +29,7 @@ function inferLanguageFromGrammarCode(code?: string): string | undefined {
 }
 
 /**
- * Quick grammar reference drawer displaying formulas tied to the active lesson.
+ * Quick grammar reference drawer backed by shadcn Sheet showing formulas tied to the active lesson.
  */
 export const LessonGrammarDrawer = ({
   isOpen,
@@ -30,56 +37,39 @@ export const LessonGrammarDrawer = ({
   languageCode,
   onClose,
 }: LessonGrammarDrawerProps) => {
-  useEffect(() => {
-    if (!isOpen) return
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose()
-      }
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isOpen, onClose])
-
-  if (!isOpen) return null
-
   return (
-    <div
-      onClick={(event) => {
-        if (event.target === event.currentTarget) {
-          onClose()
-        }
+    <Sheet
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) onClose()
       }}
-      className="fixed inset-0 z-50 flex justify-end bg-slate-900/45 backdrop-blur-xs"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Referensi Tata Bahasa Pelajaran"
     >
-      <div className="w-full max-w-md bg-white h-full shadow-2xl border-l-2 border-slate-200 flex flex-col">
-        <header className="px-5 py-4 border-b-2 border-slate-100 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <span className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600">
+      <SheetContent side="right" aria-describedby={undefined} className="w-full max-w-md p-0">
+        <SheetHeader className="px-5 py-4 border-b-2 border-slate-100 flex-row items-center justify-between gap-3 space-y-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 shrink-0">
               <BookOpen weight="bold" className="w-5 h-5" />
             </span>
-            <div>
-              <h2 className="text-base font-brand font-extrabold text-slate-900">
+            <div className="min-w-0">
+              <SheetTitle className="text-base font-brand font-extrabold text-slate-900 truncate">
                 Catatan Tata Bahasa
-              </h2>
-              <p className="text-xs text-slate-500 font-medium">
-                Pola kalimat & partikel untuk pelajaran ini
-              </p>
+              </SheetTitle>
+              <SheetDescription className="text-xs text-slate-500 font-medium truncate">
+                Pola kalimat &amp; partikel untuk pelajaran ini
+              </SheetDescription>
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Tutup catatan tata bahasa"
-            className="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
-          >
-            <X weight="bold" className="w-5 h-5" />
-          </button>
-        </header>
+          <SheetClose asChild>
+            <button
+              type="button"
+              aria-label="Tutup catatan tata bahasa"
+              className="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer shrink-0"
+            >
+              <X weight="bold" className="w-5 h-5" />
+            </button>
+          </SheetClose>
+        </SheetHeader>
 
         <div className="flex-1 overflow-y-auto p-5 space-y-4">
           {grammarPoints.length === 0 ? (
@@ -130,8 +120,7 @@ export const LessonGrammarDrawer = ({
             ))
           )}
         </div>
-      </div>
-    </div>
+      </SheetContent>
+    </Sheet>
   )
 }
-

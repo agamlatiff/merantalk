@@ -1,8 +1,6 @@
-import { useEffect, type FC } from 'react'
-import { createPortal } from 'react-dom'
+import type { FC } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
-  X,
   Translate,
   Lightning,
   Diamond,
@@ -12,6 +10,7 @@ import {
   UserPlus,
   ArrowRight,
 } from '@phosphor-icons/react'
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import type { GuestLoginPromptReason } from '@/features/auth/components/GuestLoginPromptModal'
 import { Button3D } from "@/shared/components/ui/Button3D"
 import { KodiCharacter, type KodiEmotion } from "@/shared/components/ui/KodiCharacter"
@@ -217,23 +216,7 @@ export const CurriculumNodeDetailModal: FC<CurriculumNodeDetailModalProps> = ({
 }) => {
   const navigate = useNavigate()
 
-  useEffect(() => {
-    if (!node) return
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose()
-      }
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => {
-      document.body.style.overflow = previousOverflow
-      window.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [node, onClose])
-
-  if (!node || typeof document === 'undefined') {
+  if (!node) {
     return null
   }
 
@@ -269,24 +252,20 @@ export const CurriculumNodeDetailModal: FC<CurriculumNodeDetailModalProps> = ({
     onActivateTrack?.()
   }
 
-  return createPortal(
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={node.title}
-      className="fixed inset-0 z-50 w-screen h-screen flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs animate-fadeIn"
+  return (
+    <Dialog
+      open={Boolean(node)}
+      onOpenChange={(open) => {
+        if (!open) onClose()
+      }}
     >
-      <div className="absolute inset-0" onClick={onClose} />
-
-      <div className="relative z-10 bg-white border-2 border-slate-200 rounded-3xl p-6 max-w-sm w-full max-h-[90vh] overflow-y-auto space-y-4 shadow-xl animate-pop">
-        <button
-          type="button"
-          onClick={onClose}
-          className="absolute top-3.5 right-3.5 min-w-[44px] min-h-[44px] rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-bold cursor-pointer transition-colors"
-          aria-label="Tutup detail lesson"
-        >
-          <X weight="bold" className="w-4 h-4" />
-        </button>
+      <DialogContent
+        aria-describedby={undefined}
+        closeAriaLabel="Tutup detail lesson"
+        closeButtonClassName="top-3.5 right-3.5 min-w-[44px] min-h-[44px] rounded-full border-0 bg-slate-100 hover:bg-slate-200 text-slate-500"
+        className="max-w-sm w-full space-y-4 sm:p-6 shadow-xl"
+      >
+        <DialogTitle className="sr-only">{node.title}</DialogTitle>
 
         {/* Living Mascot Character Expression */}
         <div className="flex items-center justify-center py-0.5">
@@ -506,8 +485,7 @@ export const CurriculumNodeDetailModal: FC<CurriculumNodeDetailModalProps> = ({
                 : `MULAI BELAJAR (+${node.xpReward} XP)`}
           </Button3D>
         )}
-      </div>
-    </div>,
-    document.body
+      </DialogContent>
+    </Dialog>
   )
 }

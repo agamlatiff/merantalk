@@ -689,16 +689,6 @@ export const CurriculumPage = () => {
         />
       )}
 
-      {/* ── TOAST NOTIFICATION ── */}
-      {status.notification && (
-        <div role="status" className="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 text-white px-5 py-3 rounded-2xl shadow-2xl border border-slate-700/80 backdrop-blur-md flex items-center gap-3 animate-fadeIn w-[calc(100vw-2rem)] max-w-md">
-          <div className="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
-            <LockSimple weight="bold" className="w-4 h-4" />
-          </div>
-          <span className="text-sm font-semibold">{status.notification}</span>
-        </div>
-      )}
-
       {/* ── QUICK COMMAND PALETTE (CTRL+K / CMD+K) ── */}
       <CurriculumCommandPalette
         isOpen={isCommandPaletteOpen}

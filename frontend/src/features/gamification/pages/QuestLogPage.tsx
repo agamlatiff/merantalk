@@ -23,7 +23,6 @@ import { triggerHaptic } from "@/shared/utils/haptics"
 import {
   Sparkle,
   Clock,
-  X,
   Medal,
   CheckCircle,
   ArrowRight,
@@ -74,8 +73,6 @@ export const QuestLogPage = () => {
     canRepairStreak,
     isProActive,
     isLifetimePro,
-    toastMessage,
-    setToastMessage,
     floatingReward,
     userGems,
     inventory,
@@ -161,21 +158,6 @@ export const QuestLogPage = () => {
               { label: QUEST_TAB_LABELS[activeTab] },
             ]}
           />
-
-          {/* Toast Notification Banner */}
-          {toastMessage && (
-            <div role="status" className="p-3.5 bg-slate-900 text-white rounded-2xl text-xs font-bold flex items-center justify-between shadow-lg animate-fadeIn">
-              <span>{toastMessage}</span>
-              <button
-                type="button"
-                onClick={() => setToastMessage(null)}
-                aria-label="Tutup notifikasi"
-                className="text-slate-400 hover:text-white px-2 py-0.5 rounded cursor-pointer"
-              >
-                <X weight="bold" className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          )}
 
           {/* Floating Reward Particle Toast */}
           {floatingReward && (

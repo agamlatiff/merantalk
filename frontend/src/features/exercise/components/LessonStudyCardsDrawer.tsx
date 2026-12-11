@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { KanaScriptType } from '@/features/curriculum/types/curriculum'
 import type { LessonIntroItem } from '@/features/exercise/constants/lessonIntroUtils'
@@ -7,6 +7,14 @@ import { supportsMandarinPinyinStudio } from '@/shared/constants/languageCatalog
 import { audioService } from '@/shared/services/audioService'
 import { triggerHaptic } from '@/shared/utils/haptics'
 import { isIpaText } from '@/shared/utils/phonetics'
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from '@/components/ui/sheet'
 import { Lightbulb, SpeakerHigh, Translate, X } from '@phosphor-icons/react'
 
 const SLOW_SPEECH_RATE = 0.58
@@ -47,28 +55,11 @@ export const LessonStudyCardsDrawer = ({
   const showMandarinStudioLink =
     !kanaLinkScript &&
     (supportsMandarinPinyinStudio(languageCode) || speechLocale.startsWith('zh'))
-  const onCloseRef = useRef(onClose)
 
-  useEffect(() => {
-    onCloseRef.current = onClose
-  }, [onClose])
-
-  useEffect(() => {
-    if (!isOpen) return
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        audioService.stopSpeech()
-        onCloseRef.current()
-      }
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown)
-      audioService.stopSpeech()
-    }
-  }, [isOpen])
-
-  if (!isOpen) return null
+  const handleClose = () => {
+    audioService.stopSpeech()
+    onClose()
+  }
 
   const handlePlay = (key: string, text: string, rate?: number) => {
     triggerHaptic('tap')
@@ -79,46 +70,39 @@ export const LessonStudyCardsDrawer = ({
   }
 
   return (
-    <div
-      onClick={(event) => {
-        if (event.target === event.currentTarget) {
-          audioService.stopSpeech()
-          onClose()
-        }
+    <Sheet
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) handleClose()
       }}
-      className="fixed inset-0 z-50 flex justify-end bg-slate-900/45 backdrop-blur-xs"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Kartu Materi Pelajaran"
     >
-      <div className="w-full max-w-md bg-white h-full shadow-2xl border-l-2 border-slate-200 flex flex-col">
-        <header className="px-5 py-4 border-b-2 border-slate-100 flex items-center justify-between gap-3">
+      <SheetContent side="right" aria-describedby={undefined} className="w-full max-w-md p-0">
+        <SheetHeader className="px-5 py-4 border-b-2 border-slate-100 flex-row items-center justify-between gap-3 space-y-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0">
               <Translate weight="bold" className="w-5 h-5" />
             </span>
             <div className="min-w-0">
-              <h2 className="text-base font-brand font-extrabold text-slate-900 truncate">
+              <SheetTitle className="text-base font-brand font-extrabold text-slate-900 truncate">
                 Intip Kartu Materi
-              </h2>
-              <p className="text-xs text-slate-500 font-medium truncate">
+              </SheetTitle>
+              <SheetDescription className="text-xs text-slate-500 font-medium truncate">
                 Dengarkan ulang &amp; lihat jembatan keledai
-              </p>
+              </SheetDescription>
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              audioService.stopSpeech()
-              onClose()
-            }}
-            aria-label="Tutup kartu materi"
-            className="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer shrink-0"
-          >
-            <X weight="bold" className="w-5 h-5" />
-          </button>
-        </header>
+          <SheetClose asChild>
+            <button
+              type="button"
+              onClick={handleClose}
+              aria-label="Tutup kartu materi"
+              className="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer shrink-0"
+            >
+              <X weight="bold" className="w-5 h-5" />
+            </button>
+          </SheetClose>
+        </SheetHeader>
 
         <div className="flex-1 overflow-y-auto p-5 space-y-3.5">
           {items.length === 0 ? (
@@ -246,12 +230,12 @@ export const LessonStudyCardsDrawer = ({
                 to="/alfabet/zh"
                 className="text-xs font-brand font-black text-amber-700 hover:text-amber-800 hover:underline"
               >
-                Buka Studio Pinyin &amp; 4 Nada →
+                Buka Papan Aksara Hanzi &amp; Pinyin →
               </Link>
             </footer>
           )
         )}
-      </div>
-    </div>
+      </SheetContent>
+    </Sheet>
   )
 }

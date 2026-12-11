@@ -1,5 +1,14 @@
-import { useEffect, useMemo, useRef, useState, type FC } from 'react'
+import { useEffect, useMemo, useState, type FC } from 'react'
 import { ArrowUp, CaretDown, Crosshair, ListNumbers } from '@phosphor-icons/react'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { Progress } from '@/components/ui/progress'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import type { CurriculumResponse } from "@/features/curriculum/types/curriculum"
 import { useCurriculumMapView } from "@/features/curriculum/hooks/useCurriculumMapView"
 import { MAP_STAGE_TOKENS } from "@/features/curriculum/tokens/curriculumTokens"
@@ -152,7 +161,6 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
 
   const [showFloatingNav, setShowFloatingNav] = useState(false)
   const [isQuickJumpOpen, setIsQuickJumpOpen] = useState(false)
-  const quickNavRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     if (typeof window === 'undefined') return
@@ -166,26 +174,6 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
-
-  useEffect(() => {
-    if (!isQuickJumpOpen) return
-    const handlePointerDown = (event: MouseEvent) => {
-      if (quickNavRef.current && !quickNavRef.current.contains(event.target as Node)) {
-        setIsQuickJumpOpen(false)
-      }
-    }
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setIsQuickJumpOpen(false)
-      }
-    }
-    document.addEventListener('mousedown', handlePointerDown)
-    document.addEventListener('keydown', handleKeyDown)
-    return () => {
-      document.removeEventListener('mousedown', handlePointerDown)
-      document.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [isQuickJumpOpen])
 
   const scrollToUnit = (unitNumber: number) => {
     if (typeof document === 'undefined') return
@@ -326,35 +314,35 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
                 {units.length > 1 && (
                   <div className="flex items-center gap-2 w-full sm:w-auto">
                     <div className="flex-1 sm:flex-initial min-w-0 sm:w-52">
-                      <label htmlFor="map-unit-jump-select" className="sr-only">
-                        Pilih Unit Kurikulum
-                      </label>
-                      <select
-                        id="map-unit-jump-select"
-                        aria-label="Pilih Unit Kurikulum"
+                      <Select
                         value=""
-                        onChange={(e) => {
-                          const unitNo = Number.parseInt(e.target.value, 10)
+                        onValueChange={(val) => {
+                          const unitNo = Number.parseInt(val, 10)
                           if (Number.isFinite(unitNo)) {
                             scrollToUnit(unitNo)
                           }
                         }}
-                        className="w-full truncate rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100/70 px-3 py-2 sm:py-1.5 text-xs font-brand font-bold text-slate-700 focus:outline-none focus:border-blue-500 cursor-pointer transition-colors"
                       >
-                        <option value="" disabled>
-                          Lompat ke Unit...
-                        </option>
-                        {units.map((u) => {
-                          const summary = unitSummaryById.get(u.id)
-                          const doneCount = summary?.doneCount ?? 0
-                          const totalCount = summary?.totalCount ?? u.parts.length
-                          return (
-                            <option key={u.id} value={u.unitNumber}>
-                              Unit {u.unitNumber}: {u.title} ({doneCount}/{totalCount})
-                            </option>
-                          )
-                        })}
-                      </select>
+                        <SelectTrigger
+                          id="map-unit-jump-select"
+                          aria-label="Pilih Unit Kurikulum"
+                          className="w-full bg-slate-50 hover:bg-slate-100/70"
+                        >
+                          <SelectValue placeholder="Lompat ke Unit..." />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {units.map((u) => {
+                            const summary = unitSummaryById.get(u.id)
+                            const doneCount = summary?.doneCount ?? 0
+                            const totalCount = summary?.totalCount ?? u.parts.length
+                            return (
+                              <SelectItem key={u.id} value={String(u.unitNumber)}>
+                                Unit {u.unitNumber}: {u.title} ({doneCount}/{totalCount})
+                              </SelectItem>
+                            )
+                          })}
+                        </SelectContent>
+                      </Select>
                     </div>
 
                     {activeUnit && (
@@ -389,12 +377,11 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
                       <p className="font-brand font-black text-sm text-slate-800">
                         Menampilkan {effectiveVisibleCount} dari {units.length} unit
                       </p>
-                      <div className="w-full sm:w-56 h-2 rounded-full bg-slate-100 overflow-hidden border border-slate-200/80">
-                        <div
-                          className="h-full bg-blue-600 rounded-full transition-all duration-300"
-                          style={{ width: `${batchProgressPercent}%` }}
-                        />
-                      </div>
+                      <Progress
+                        value={batchProgressPercent}
+                        className="w-full sm:w-56 h-2 border-slate-200/80"
+                        indicatorClassName="bg-blue-600 from-blue-600 to-blue-600"
+                      />
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -426,91 +413,88 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
 
       {/* ── FLOATING QUICK-NAV BAR (Sticky Centered in Curriculum Column) ── */}
       {showFloatingNav && units.length > 1 && !hasError && (
-        <div
-          ref={quickNavRef}
-          className="sticky bottom-20 md:bottom-5 z-30 flex flex-col items-center pointer-events-none pt-2"
-        >
-          {isQuickJumpOpen && (
-            <div
-              role="dialog"
-              aria-label="Daftar lompat unit"
-              className="pointer-events-auto mb-2.5 w-72 sm:w-80 max-h-72 overflow-y-auto bg-white border-2 border-blue-200 rounded-2xl shadow-[0_6px_0_0_#DBEAFE,0_16px_32px_-8px_rgba(15,23,42,0.18)] p-2 space-y-1"
-            >
-              <div className="flex items-center justify-between px-2.5 py-1.5 border-b border-slate-100">
-                <span className="font-brand font-black text-xs text-slate-800">
-                  Lompat ke Unit
-                </span>
-                <span className="text-[11px] font-bold text-slate-400">
-                  {units[0]?.unitNumber ?? 1}–{units[units.length - 1]?.unitNumber ?? units.length}
-                </span>
-              </div>
-              <div className="space-y-0.5">
-                {units.map((u) => {
-                  const summary = unitSummaryById.get(u.id)
-                  const doneCount = summary?.doneCount ?? 0
-                  const totalCount = summary?.totalCount ?? u.parts.length
-                  const isAllCompleted = summary?.isAllCompleted ?? false
-                  const hasActivePart = summary?.hasActivePart ?? false
-                  const isUnlocked = summary?.isUnlocked ?? false
-
-                  const statusDotClass = isAllCompleted
-                    ? 'bg-emerald-500'
-                    : hasActivePart
-                      ? 'bg-blue-600'
-                      : isUnlocked
-                        ? 'bg-amber-400'
-                        : 'bg-slate-300'
-
-                  return (
-                    <button
-                      key={u.id}
-                      type="button"
-                      onClick={() => {
-                        scrollToUnit(u.unitNumber)
-                        setIsQuickJumpOpen(false)
-                      }}
-                      className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-left transition-colors cursor-pointer ${
-                        hasActivePart
-                          ? 'bg-blue-50/80 hover:bg-blue-100/80 text-blue-900'
-                          : 'hover:bg-slate-50 text-slate-700'
-                      }`}
-                    >
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span
-                          className={`w-2 h-2 rounded-full shrink-0 ${statusDotClass}`}
-                          aria-hidden="true"
-                        />
-                        <span className="text-xs font-brand font-black shrink-0">
-                          Unit {u.unitNumber}
-                        </span>
-                        <span className="text-xs font-medium text-slate-500 truncate">
-                          {u.title}
-                        </span>
-                      </div>
-                      <span className="text-[11px] font-bold text-slate-400 shrink-0 tabular-nums">
-                        {doneCount}/{totalCount}
-                      </span>
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-          )}
-
+        <div className="sticky bottom-20 md:bottom-5 z-30 flex flex-col items-center pointer-events-none pt-2">
           <div className="pointer-events-auto bg-white/95 backdrop-blur-md border-2 border-blue-200 rounded-2xl p-1.5 shadow-[0_4px_0_0_#DBEAFE,0_12px_24px_-6px_rgba(37,99,235,0.18)] flex items-center gap-1">
-            <button
-              type="button"
-              aria-expanded={isQuickJumpOpen}
-              onClick={() => setIsQuickJumpOpen((prev) => !prev)}
-              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-brand font-black transition-all active:translate-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
-                isQuickJumpOpen
-                  ? 'bg-blue-700 text-white shadow-[0_2px_0_0_#1E40AF]'
-                  : 'bg-blue-600 hover:bg-blue-700 text-white shadow-[0_2px_0_0_#1D4ED8]'
-              }`}
-            >
-              <ListNumbers weight="bold" className="w-4 h-4 shrink-0" />
-              <span>Lompat Unit</span>
-            </button>
+            <Popover open={isQuickJumpOpen} onOpenChange={setIsQuickJumpOpen}>
+              <PopoverTrigger asChild>
+                <button
+                  type="button"
+                  className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-brand font-black transition-all active:translate-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                    isQuickJumpOpen
+                      ? 'bg-blue-700 text-white shadow-[0_2px_0_0_#1E40AF]'
+                      : 'bg-blue-600 hover:bg-blue-700 text-white shadow-[0_2px_0_0_#1D4ED8]'
+                  }`}
+                >
+                  <ListNumbers weight="bold" className="w-4 h-4 shrink-0" />
+                  <span>Lompat Unit</span>
+                </button>
+              </PopoverTrigger>
+              <PopoverContent
+                side="top"
+                align="center"
+                sideOffset={12}
+                className="w-72 sm:w-80 max-h-72 overflow-y-auto border-2 border-blue-200 rounded-2xl shadow-[0_6px_0_0_#DBEAFE,0_16px_32px_-8px_rgba(15,23,42,0.18)] p-2 space-y-1"
+              >
+                <div className="flex items-center justify-between px-2.5 py-1.5 border-b border-slate-100">
+                  <span className="font-brand font-black text-xs text-slate-800">
+                    Lompat ke Unit
+                  </span>
+                  <span className="text-[11px] font-bold text-slate-400">
+                    {units[0]?.unitNumber ?? 1}–{units[units.length - 1]?.unitNumber ?? units.length}
+                  </span>
+                </div>
+                <div className="space-y-0.5">
+                  {units.map((u) => {
+                    const summary = unitSummaryById.get(u.id)
+                    const doneCount = summary?.doneCount ?? 0
+                    const totalCount = summary?.totalCount ?? u.parts.length
+                    const isAllCompleted = summary?.isAllCompleted ?? false
+                    const hasActivePart = summary?.hasActivePart ?? false
+                    const isUnlocked = summary?.isUnlocked ?? false
+
+                    const statusDotClass = isAllCompleted
+                      ? 'bg-emerald-500'
+                      : hasActivePart
+                        ? 'bg-blue-600'
+                        : isUnlocked
+                          ? 'bg-amber-400'
+                          : 'bg-slate-300'
+
+                    return (
+                      <button
+                        key={u.id}
+                        type="button"
+                        onClick={() => {
+                          scrollToUnit(u.unitNumber)
+                          setIsQuickJumpOpen(false)
+                        }}
+                        className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-left transition-colors cursor-pointer ${
+                          hasActivePart
+                            ? 'bg-blue-50/80 hover:bg-blue-100/80 text-blue-900'
+                            : 'hover:bg-slate-50 text-slate-700'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span
+                            className={`w-2 h-2 rounded-full shrink-0 ${statusDotClass}`}
+                            aria-hidden="true"
+                          />
+                          <span className="text-xs font-brand font-black shrink-0">
+                            Unit {u.unitNumber}
+                          </span>
+                          <span className="text-xs font-medium text-slate-500 truncate">
+                            {u.title}
+                          </span>
+                        </div>
+                        <span className="text-[11px] font-bold text-slate-400 shrink-0 tabular-nums">
+                          {doneCount}/{totalCount}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
+              </PopoverContent>
+            </Popover>
 
             <button
               type="button"

@@ -27,6 +27,7 @@ import { AppTopBar } from '@/shared/components/layout/top-bar/AppTopBar'
 import { Button3D } from '@/shared/components/ui/Button3D'
 import { DidYouKnowCallout } from '@/shared/components/ui/DidYouKnowCallout'
 import { TransitionPanel } from '@/shared/components/ui/MotionPrimitives'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { useUser } from '@/features/user/hooks/useUser'
 import {
   curriculumService,
@@ -886,76 +887,78 @@ export const GrammarDetailPage = () => {
                   </p>
 
                   {hasExtraGuideDetails && (
-                    <div className="pt-2 border-t border-amber-200/80">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          triggerHaptic('tap')
-                          setIsGuideDetailsOpen((prev) => !prev)
-                        }}
-                        aria-expanded={isGuideDetailsOpen}
-                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-brand font-black text-amber-900 hover:text-amber-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 rounded-lg py-1"
-                      >
-                        <span>
-                          {isGuideDetailsOpen
-                            ? 'Sembunyikan kapan dipakai & langkah praktis'
-                            : 'Lihat kapan dipakai & langkah praktis'}
-                        </span>
-                        <CaretDown
-                          weight="bold"
-                          className={`w-4 h-4 transition-transform ${
-                            isGuideDetailsOpen ? 'rotate-180' : ''
-                          }`}
-                        />
-                      </button>
+                    <Collapsible
+                      open={isGuideDetailsOpen}
+                      onOpenChange={(open) => {
+                        triggerHaptic('tap')
+                        setIsGuideDetailsOpen(open)
+                      }}
+                      className="pt-2 border-t border-amber-200/80"
+                    >
+                      <CollapsibleTrigger asChild>
+                        <button
+                          type="button"
+                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-brand font-black text-amber-900 hover:text-amber-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 rounded-lg py-1"
+                        >
+                          <span>
+                            {isGuideDetailsOpen
+                              ? 'Sembunyikan kapan dipakai & langkah praktis'
+                              : 'Lihat kapan dipakai & langkah praktis'}
+                          </span>
+                          <CaretDown
+                            weight="bold"
+                            className={`w-4 h-4 transition-transform ${
+                              isGuideDetailsOpen ? 'rotate-180' : ''
+                            }`}
+                          />
+                        </button>
+                      </CollapsibleTrigger>
 
-                      {isGuideDetailsOpen && (
-                        <div className="mt-4 space-y-4">
-                          {guide?.when_to_use && guide.when_to_use.length > 0 && (
-                            <div className="space-y-2">
-                              <p className="text-[11px] font-brand font-black uppercase tracking-wider text-amber-800">
-                                Kapan Dipakai?
-                              </p>
-                              <ul className="space-y-1.5">
-                                {guide.when_to_use.map((item, idx) => (
-                                  <li
-                                    key={idx}
-                                    className="flex items-start gap-2 text-xs sm:text-sm text-slate-700 font-medium leading-relaxed"
-                                  >
-                                    <Check
-                                      weight="bold"
-                                      className="w-4 h-4 text-amber-700 shrink-0 mt-0.5"
-                                    />
-                                    <span>{item}</span>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          )}
+                      <CollapsibleContent className="mt-4 space-y-4">
+                        {guide?.when_to_use && guide.when_to_use.length > 0 && (
+                          <div className="space-y-2">
+                            <p className="text-[11px] font-brand font-black uppercase tracking-wider text-amber-800">
+                              Kapan Dipakai?
+                            </p>
+                            <ul className="space-y-1.5">
+                              {guide.when_to_use.map((item, idx) => (
+                                <li
+                                  key={idx}
+                                  className="flex items-start gap-2 text-xs sm:text-sm text-slate-700 font-medium leading-relaxed"
+                                >
+                                  <Check
+                                    weight="bold"
+                                    className="w-4 h-4 text-amber-700 shrink-0 mt-0.5"
+                                  />
+                                  <span>{item}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
 
-                          {guide?.steps && guide.steps.length > 0 && (
-                            <div className="space-y-2">
-                              <p className="text-[11px] font-brand font-black uppercase tracking-wider text-amber-800">
-                                Langkah Membuat Kalimat
-                              </p>
-                              <ol className="space-y-2">
-                                {guide.steps.map((step, idx) => (
-                                  <li
-                                    key={idx}
-                                    className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-800 leading-relaxed"
-                                  >
-                                    <span className="w-5 h-5 rounded-full bg-amber-600 text-white text-[11px] font-brand font-black flex items-center justify-center shrink-0 mt-0.5">
-                                      {idx + 1}
-                                    </span>
-                                    <span className="font-medium">{step}</span>
-                                  </li>
-                                ))}
-                              </ol>
-                            </div>
-                          )}
-                        </div>
-                      )}
-                    </div>
+                        {guide?.steps && guide.steps.length > 0 && (
+                          <div className="space-y-2">
+                            <p className="text-[11px] font-brand font-black uppercase tracking-wider text-amber-800">
+                              Langkah Membuat Kalimat
+                            </p>
+                            <ol className="space-y-2">
+                              {guide.steps.map((step, idx) => (
+                                <li
+                                  key={idx}
+                                  className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-800 leading-relaxed"
+                                >
+                                  <span className="w-5 h-5 rounded-full bg-amber-600 text-white text-[11px] font-brand font-black flex items-center justify-center shrink-0 mt-0.5">
+                                    {idx + 1}
+                                  </span>
+                                  <span className="font-medium">{step}</span>
+                                </li>
+                              ))}
+                            </ol>
+                          </div>
+                        )}
+                      </CollapsibleContent>
+                    </Collapsible>
                   )}
                 </section>
 
@@ -1019,39 +1022,43 @@ export const GrammarDetailPage = () => {
 
                 {/* Collapsible Accordion: Variasi Bentuk */}
                 {guide?.forms && guide.forms.length > 0 && (
-                  <section className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-2xs">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        triggerHaptic('tap')
-                        setIsFormsOpen((prev) => !prev)
-                      }}
-                      aria-expanded={isFormsOpen}
-                      className="w-full px-5 sm:px-7 py-4 sm:py-5 flex items-center justify-between gap-3 text-left hover:bg-slate-50/80 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
-                    >
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center shrink-0">
-                          <ArrowsClockwise weight="bold" className="w-4 h-4" />
-                        </span>
-                        <div className="min-w-0">
-                          <h2 className="font-brand font-black text-sm sm:text-base text-slate-900">
-                            Variasi Bentuk
-                          </h2>
-                          <p className="text-xs text-slate-500">
-                            Positif, negatif, lampau, dan tanya ({guide.forms.length} bentuk)
-                          </p>
-                        </div>
-                      </div>
-                      <CaretDown
-                        weight="bold"
-                        className={`w-5 h-5 text-slate-500 shrink-0 transition-transform ${
-                          isFormsOpen ? 'rotate-180' : ''
-                        }`}
-                      />
-                    </button>
+                  <Collapsible
+                    open={isFormsOpen}
+                    onOpenChange={(open) => {
+                      triggerHaptic('tap')
+                      setIsFormsOpen(open)
+                    }}
+                    asChild
+                  >
+                    <section className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-2xs">
+                      <CollapsibleTrigger asChild>
+                        <button
+                          type="button"
+                          className="w-full px-5 sm:px-7 py-4 sm:py-5 flex items-center justify-between gap-3 text-left hover:bg-slate-50/80 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <span className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center shrink-0">
+                              <ArrowsClockwise weight="bold" className="w-4 h-4" />
+                            </span>
+                            <div className="min-w-0">
+                              <h2 className="font-brand font-black text-sm sm:text-base text-slate-900">
+                                Variasi Bentuk
+                              </h2>
+                              <p className="text-xs text-slate-500">
+                                Positif, negatif, lampau, dan tanya ({guide.forms.length} bentuk)
+                              </p>
+                            </div>
+                          </div>
+                          <CaretDown
+                            weight="bold"
+                            className={`w-5 h-5 text-slate-500 shrink-0 transition-transform ${
+                              isFormsOpen ? 'rotate-180' : ''
+                            }`}
+                          />
+                        </button>
+                      </CollapsibleTrigger>
 
-                    {isFormsOpen && (
-                      <div className="px-5 sm:px-7 pb-6 pt-2 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <CollapsibleContent className="px-5 sm:px-7 pb-6 pt-2 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {guide.forms.map((form, idx) => {
                           const audioKey = `form-${currentPoint.id}-${idx}`
                           const isPlaying = playingExampleKey === audioKey
@@ -1092,46 +1099,50 @@ export const GrammarDetailPage = () => {
                             </div>
                           )
                         })}
-                      </div>
-                    )}
-                  </section>
+                      </CollapsibleContent>
+                    </section>
+                  </Collapsible>
                 )}
 
                 {/* Collapsible Accordion: Jangan Sampai Ketuker! */}
                 {guide?.mistakes && guide.mistakes.length > 0 && (
-                  <section className="bg-white border border-rose-200/80 rounded-2xl overflow-hidden shadow-2xs">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        triggerHaptic('tap')
-                        setIsMistakesOpen((prev) => !prev)
-                      }}
-                      aria-expanded={isMistakesOpen}
-                      className="w-full px-5 sm:px-7 py-4 sm:py-5 flex items-center justify-between gap-3 text-left hover:bg-rose-50/40 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-rose-500"
-                    >
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="w-9 h-9 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center shrink-0">
-                          <WarningCircle weight="fill" className="w-4 h-4" />
-                        </span>
-                        <div className="min-w-0">
-                          <h2 className="font-brand font-black text-sm sm:text-base text-slate-900">
-                            Jangan Sampai Ketuker!
-                          </h2>
-                          <p className="text-xs text-slate-500">
-                            Kesalahan yang sering terjadi pada pemula ({guide.mistakes.length} catatan)
-                          </p>
-                        </div>
-                      </div>
-                      <CaretDown
-                        weight="bold"
-                        className={`w-5 h-5 text-slate-500 shrink-0 transition-transform ${
-                          isMistakesOpen ? 'rotate-180' : ''
-                        }`}
-                      />
-                    </button>
+                  <Collapsible
+                    open={isMistakesOpen}
+                    onOpenChange={(open) => {
+                      triggerHaptic('tap')
+                      setIsMistakesOpen(open)
+                    }}
+                    asChild
+                  >
+                    <section className="bg-white border border-rose-200/80 rounded-2xl overflow-hidden shadow-2xs">
+                      <CollapsibleTrigger asChild>
+                        <button
+                          type="button"
+                          className="w-full px-5 sm:px-7 py-4 sm:py-5 flex items-center justify-between gap-3 text-left hover:bg-rose-50/40 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-rose-500"
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <span className="w-9 h-9 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center shrink-0">
+                              <WarningCircle weight="fill" className="w-4 h-4" />
+                            </span>
+                            <div className="min-w-0">
+                              <h2 className="font-brand font-black text-sm sm:text-base text-slate-900">
+                                Jangan Sampai Ketuker!
+                              </h2>
+                              <p className="text-xs text-slate-500">
+                                Kesalahan yang sering terjadi pada pemula ({guide.mistakes.length} catatan)
+                              </p>
+                            </div>
+                          </div>
+                          <CaretDown
+                            weight="bold"
+                            className={`w-5 h-5 text-slate-500 shrink-0 transition-transform ${
+                              isMistakesOpen ? 'rotate-180' : ''
+                            }`}
+                          />
+                        </button>
+                      </CollapsibleTrigger>
 
-                    {isMistakesOpen && (
-                      <div className="px-5 sm:px-7 pb-6 pt-3 border-t border-rose-100 space-y-3">
+                      <CollapsibleContent className="px-5 sm:px-7 pb-6 pt-3 border-t border-rose-100 space-y-3">
                         {guide.mistakes.map((mistake, idx) => (
                           <div
                             key={idx}
@@ -1170,9 +1181,9 @@ export const GrammarDetailPage = () => {
                             </p>
                           </div>
                         ))}
-                      </div>
-                    )}
-                  </section>
+                      </CollapsibleContent>
+                    </section>
+                  </Collapsible>
                 )}
 
                 {/* Step 2 Footer Controls */}

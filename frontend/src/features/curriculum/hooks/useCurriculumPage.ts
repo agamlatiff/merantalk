@@ -2,6 +2,7 @@ import { useState, useCallback, useRef, useEffect, useMemo } from 'react'
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom'
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { isAxiosError } from 'axios'
+import { toast } from 'sonner'
 import { extractApiErrorMessage } from "@/shared/services/api"
 import {
   getProfileQueryKey,
@@ -45,8 +46,6 @@ import {
   getLanguageLevelsForFilter,
 } from "@/shared/constants/languageCatalog"
 import { checkLevelAccess, isUserPro } from "@/shared/utils/levelAccess"
-
-const TOAST_DURATION_MS = 3200
 
 /**
  * 1:1 Headless controller hook for CurriculumPage.
@@ -340,30 +339,14 @@ export const useCurriculumPage = (explicitLanguageId?: string) => {
   const [guestPromptReason, setGuestPromptReason] = useState<GuestLoginPromptReason | null>(null)
   const [isGuestBannerDismissed, setIsGuestBannerDismissed] = useState(false)
   const [isSwitchingLanguage, setIsSwitchingLanguage] = useState(false)
-  const [notification, setNotification] = useState<string | null>(null)
-
-  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-
-  useEffect(() => {
-    return () => {
-      if (toastTimerRef.current) {
-        clearTimeout(toastTimerRef.current)
-      }
-    }
-  }, [])
 
   const showNotification = useCallback((message: string, isError = false) => {
     triggerHaptic(isError ? 'error' : 'tap')
-    setNotification(message)
-
-    if (toastTimerRef.current) {
-      clearTimeout(toastTimerRef.current)
+    if (isError) {
+      toast.error(message, { duration: 3200 })
+    } else {
+      toast.success(message, { duration: 3200 })
     }
-
-    toastTimerRef.current = setTimeout(() => {
-      setNotification(null)
-      toastTimerRef.current = null
-    }, TOAST_DURATION_MS)
   }, [])
 
   // ── 4a. DATABASE-BACKED FIRST-TIME SPOTLIGHT TOUR & REPLAY ──
@@ -603,7 +586,6 @@ export const useCurriculumPage = (explicitLanguageId?: string) => {
       isFetching,
       isSwitchingLanguage,
       error,
-      notification,
     },
     modals: {
       isSwitcherOpen,

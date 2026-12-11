@@ -27,6 +27,7 @@ import {
 } from '@/features/exercise/components/ExerciseSessionHeader'
 import { useActiveSpeechLocale } from '@/features/exercise/hooks/useActiveSpeechLocale'
 import { Button3D } from '@/shared/components/ui/Button3D'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { KodiCharacter } from '@/shared/components/ui/KodiCharacter'
 import { audioService } from '@/shared/services/audioService'
 import { useAudioStore } from '@/shared/store/audioStore'
@@ -479,33 +480,35 @@ const LessonIntroViewInner: FC<LessonIntroViewProps> = ({
                 </div>
 
                 <div className="px-6 py-3.5 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between gap-3">
-                  <div
-                    className="flex items-center gap-2"
-                    role="tablist"
-                    aria-label="Langkah panduan pemula"
+                  <Tabs
+                    value={String(safeGuideStep)}
+                    onValueChange={(v) => goToGuideStep(Number(v))}
+                    className="gap-0"
                   >
-                    {guide.cards.map((card, idx) => {
-                      const isActive = idx === safeGuideStep
-                      const isCompleted = idx < safeGuideStep
-                      return (
-                        <button
-                          key={`guide-dot-${card.badge}-${idx}`}
-                          type="button"
-                          role="tab"
-                          aria-selected={isActive}
-                          aria-label={`Langkah ${idx + 1}: ${card.heading}`}
-                          onClick={() => goToGuideStep(idx)}
-                          className={`h-2 rounded-full transition-all cursor-pointer ${
-                            isActive
-                              ? 'w-8 bg-blue-600'
-                              : isCompleted
-                                ? 'w-3 bg-blue-300 hover:bg-blue-400'
-                                : 'w-3 bg-slate-200 hover:bg-slate-300'
-                          }`}
-                        />
-                      )
-                    })}
-                  </div>
+                    <TabsList
+                      aria-label="Langkah panduan pemula"
+                      className="h-auto bg-transparent border-0 p-0 gap-2"
+                    >
+                      {guide.cards.map((card, idx) => {
+                        const isActive = idx === safeGuideStep
+                        const isCompleted = idx < safeGuideStep
+                        return (
+                          <TabsTrigger
+                            key={`guide-dot-${card.badge}-${idx}`}
+                            value={String(idx)}
+                            aria-label={`Langkah ${idx + 1}: ${card.heading}`}
+                            className={`p-0 h-2 rounded-full transition-all cursor-pointer shadow-none data-[state=active]:shadow-none ${
+                              isActive
+                                ? 'w-8 bg-blue-600 data-[state=active]:bg-blue-600'
+                                : isCompleted
+                                  ? 'w-3 bg-blue-300 hover:bg-blue-400'
+                                  : 'w-3 bg-slate-200 hover:bg-slate-300'
+                            }`}
+                          />
+                        )
+                      })}
+                    </TabsList>
+                  </Tabs>
                   <span className="text-[11px] font-bold text-slate-400">
                     Geser atau pakai panah ← →
                   </span>
@@ -554,49 +557,51 @@ const LessonIntroViewInner: FC<LessonIntroViewProps> = ({
 
                 {/* Compact pill switcher for cards in this batch */}
                 {studySteps.length > 1 && (
-                  <div
-                    role="tablist"
-                    aria-label="Pilih kartu materi"
-                    className="flex flex-wrap items-center gap-2"
+                  <Tabs
+                    value={String(safeStudyIdx)}
+                    onValueChange={(v) => goToStudyStep(Number(v))}
+                    className="gap-0"
                   >
-                    {studySteps.map((step, idx) => {
-                      const isActive = idx === safeStudyIdx
-                      const isVisited = visitedStepIndices.includes(idx)
-                      return (
-                        <button
-                          key={step.key}
-                          type="button"
-                          role="tab"
-                          aria-selected={isActive}
-                          onClick={() => goToStudyStep(idx)}
-                          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-brand font-black border transition-all cursor-pointer ${
-                            isActive
-                              ? 'bg-blue-600 border-blue-600 text-white shadow-sm'
-                              : isVisited
-                                ? 'bg-white border-emerald-200 text-slate-700 hover:border-blue-300'
-                                : 'bg-white border-slate-200 text-slate-500 hover:border-slate-300 hover:text-slate-800'
-                          }`}
-                        >
-                          <span
-                            className={`w-4 h-4 rounded-full text-[10px] flex items-center justify-center shrink-0 ${
+                    <TabsList
+                      aria-label="Pilih kartu materi"
+                      className="h-auto bg-transparent border-0 p-0 flex-wrap justify-start gap-2"
+                    >
+                      {studySteps.map((step, idx) => {
+                        const isActive = idx === safeStudyIdx
+                        const isVisited = visitedStepIndices.includes(idx)
+                        return (
+                          <TabsTrigger
+                            key={step.key}
+                            value={String(idx)}
+                            className={`px-3.5 py-2 rounded-2xl text-xs font-brand font-black border transition-all cursor-pointer data-[state=active]:bg-blue-600 data-[state=active]:border-blue-600 data-[state=active]:text-white data-[state=active]:shadow-sm ${
                               isActive
-                                ? 'bg-white/20 text-white'
+                                ? ''
                                 : isVisited
-                                  ? 'bg-emerald-100 text-emerald-700'
-                                  : 'bg-slate-100 text-slate-500'
+                                  ? 'bg-white border-emerald-200 text-slate-700 hover:border-blue-300'
+                                  : 'bg-white border-slate-200 text-slate-500 hover:border-slate-300 hover:text-slate-800'
                             }`}
                           >
-                            {!isActive && isVisited ? (
-                              <Check weight="bold" className="w-2.5 h-2.5" />
-                            ) : (
-                              idx + 1
-                            )}
-                          </span>
-                          <span>{step.label}</span>
-                        </button>
-                      )
-                    })}
-                  </div>
+                            <span
+                              className={`w-4 h-4 rounded-full text-[10px] flex items-center justify-center shrink-0 ${
+                                isActive
+                                  ? 'bg-white/20 text-white'
+                                  : isVisited
+                                    ? 'bg-emerald-100 text-emerald-700'
+                                    : 'bg-slate-100 text-slate-500'
+                              }`}
+                            >
+                              {!isActive && isVisited ? (
+                                <Check weight="bold" className="w-2.5 h-2.5" />
+                              ) : (
+                                idx + 1
+                              )}
+                            </span>
+                            <span>{step.label}</span>
+                          </TabsTrigger>
+                        )
+                      })}
+                    </TabsList>
+                  </Tabs>
                 )}
 
                 {/* Focused Hero Card */}

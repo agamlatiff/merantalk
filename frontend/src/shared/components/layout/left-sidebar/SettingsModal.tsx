@@ -18,6 +18,8 @@ import {
   CaretDown,
 } from '@phosphor-icons/react'
 import { Button3D } from "@/shared/components/ui/Button3D"
+import { Switch } from '@/components/ui/switch'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { UserAvatar } from './UserAvatar'
 import { triggerHaptic } from "@/shared/utils/haptics"
 import { useAudioStore } from "@/shared/store/audioStore"
@@ -426,28 +428,14 @@ export const SettingsModal: FC<SettingsModalProps> = (props) => {
                     : 'Langsung bacakan pelafalan bahasa target saat kartu materi, flashcard, atau soal terbuka.'}
                 </p>
               </div>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={autoPlayVoice}
+              <Switch
+                checked={autoPlayVoice}
                 aria-label="Putar Suara Otomatis"
-                onClick={() => {
+                onCheckedChange={() => {
                   triggerHaptic('tap')
                   toggleAutoPlayVoice()
                 }}
-                className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border-2 transition-colors cursor-pointer ${
-                  autoPlayVoice
-                    ? 'bg-emerald-500 border-emerald-600'
-                    : 'bg-slate-200 border-slate-300'
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className={`inline-block h-5 w-5 rounded-full bg-white shadow-xs transition-transform ${
-                    autoPlayVoice ? 'translate-x-5' : 'translate-x-0.5'
-                  }`}
-                />
-              </button>
+              />
             </div>
           </div>
 
@@ -519,31 +507,35 @@ export const SettingsModal: FC<SettingsModalProps> = (props) => {
         </form>
 
         {/* ── 4. KEAMANAN AKUN: GANTI KATA SANDI (COLLAPSIBLE) ── */}
-        <div className="pt-3 border-t border-slate-200/80 space-y-3">
-          <button
-            type="button"
-            aria-expanded={isPasswordOpen}
-            onClick={() => {
-              triggerHaptic('tap')
-              setIsPasswordOpen((prev) => !prev)
-              setPasswordError(null)
-              setPasswordSuccess(false)
-            }}
-            className="w-full flex items-center justify-between gap-2 text-left py-1.5 px-2 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer"
-          >
-            <span className="flex items-center gap-2 text-xs font-brand font-black uppercase text-slate-700 tracking-wider">
-              <LockKey weight="bold" className="w-4 h-4 text-slate-500" />
-              <span>Keamanan &amp; Ganti Kata Sandi</span>
-            </span>
-            <CaretDown
-              weight="bold"
-              className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${
-                isPasswordOpen ? 'rotate-180' : ''
-              }`}
-            />
-          </button>
+        <Collapsible
+          open={isPasswordOpen}
+          onOpenChange={(open) => {
+            triggerHaptic('tap')
+            setIsPasswordOpen(open)
+            setPasswordError(null)
+            setPasswordSuccess(false)
+          }}
+          className="pt-3 border-t border-slate-200/80 space-y-3"
+        >
+          <CollapsibleTrigger asChild>
+            <button
+              type="button"
+              className="w-full flex items-center justify-between gap-2 text-left py-1.5 px-2 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer"
+            >
+              <span className="flex items-center gap-2 text-xs font-brand font-black uppercase text-slate-700 tracking-wider">
+                <LockKey weight="bold" className="w-4 h-4 text-slate-500" />
+                <span>Keamanan &amp; Ganti Kata Sandi</span>
+              </span>
+              <CaretDown
+                weight="bold"
+                className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${
+                  isPasswordOpen ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+          </CollapsibleTrigger>
 
-          {isPasswordOpen && (
+          <CollapsibleContent>
             <form onSubmit={handlePasswordSubmit} className="space-y-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
               {passwordError && (
                 <div className="p-2.5 bg-rose-50 border border-rose-200 rounded-xl text-rose-700 text-xs font-bold">
@@ -626,8 +618,8 @@ export const SettingsModal: FC<SettingsModalProps> = (props) => {
                 </Button3D>
               </div>
             </form>
-          )}
-        </div>
+          </CollapsibleContent>
+        </Collapsible>
       </div>
     </AccessibleModal>
   )

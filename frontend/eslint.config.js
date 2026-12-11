@@ -29,6 +29,7 @@ export default defineConfig([
       'src/shared/types/**/*.{ts,tsx}',
       'src/shared/pages/**/*.{ts,tsx}',
       'src/shared/components/ui/**/*.{ts,tsx}',
+      'src/components/**/*.{ts,tsx}',
     ],
     rules: {
       'no-restricted-imports': [

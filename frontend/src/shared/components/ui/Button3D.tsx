@@ -2,6 +2,7 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { CircleNotch } from '@phosphor-icons/react'
 import { audioEngine } from "@/shared/utils/audio"
 import { BUTTON_3D_TOKENS } from "@/shared/tokens/elevationTokens"
+import { cn } from '@/lib/utils'
 
 export interface Button3DProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: keyof typeof BUTTON_3D_TOKENS.variants
@@ -48,7 +49,13 @@ export const Button3D = ({
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      className={`${BUTTON_3D_TOKENS.base} ${BUTTON_3D_TOKENS.variants[variant]} ${BUTTON_3D_TOKENS.sizes[size]} ${widthStyle} ${className}`.trim()}
+      className={cn(
+        BUTTON_3D_TOKENS.base,
+        BUTTON_3D_TOKENS.variants[variant],
+        BUTTON_3D_TOKENS.sizes[size],
+        widthStyle,
+        className
+      )}
       onClick={handleClick}
       {...props}
     >
