@@ -10,22 +10,31 @@ import {
 export const EnglishAlphabetPage = () => (
   <LatinPhonicsStudio
     config={{
+      languageCode: 'en-us',
       locale: 'en-US',
-      breadcrumbLabel: 'Bunyi & Ejaan Inggris AS',
+      curriculumRoute: '/curriculum/en-us',
+      unitLinkLabel: 'Mulai Unit 0 Inggris',
+      breadcrumbLabel: 'Studio Bunyi & Ejaan Inggris US',
       badgeText: 'Fondasi Pemula A1 • American English',
       heroTitle: 'Studio Pelafalan & Ejaan Inggris Amerika',
       heroDescription: (
         <>
-          Kuasai perbedaan vokal pendek vs panjang (<strong className="text-slate-900">ship vs sheep</strong>),
-          bunyi khas (<strong className="text-slate-900">th, sh, ch</strong>), serta huruf bisu (
-          <strong className="text-slate-900">know, write</strong>) dengan audio penutur asli AS.
+          Kuasai kontras vokal (<strong className="text-slate-900">ship vs sheep</strong>), digraf
+          khas (<strong className="text-slate-900">th, sh, ch</strong>), huruf bisu (
+          <strong className="text-slate-900">know, write</strong>), serta latihan mengeja gaya
+          American English.
         </>
       ),
+      modeWatermarks: {
+        alphabet_az: 'A',
+        special: 'ə',
+        combinations: 'th',
+      },
       quizAriaLabel: 'Mini-Kuis Tebak Bunyi Inggris',
       quizPassMessage:
         'Mantap! Telingamu sudah peka dengan bunyi khas Inggris Amerika. Siap lanjut ke pelajaran pertama!',
       quizRetryMessage:
-        'Bagus! Coba klik-klik lagi papan bunyi di bawah lalu ulangi kuisnya biar makin lancar.',
+        'Bagus! Coba klik-klik lagi papan bunyi bertanda merah lalu ulangi kuisnya biar makin lancar.',
       firstLessonRoute: '/learn/en-a1-u0-alfabet-az',
       firstLessonLabel: 'Mulai Pelajaran Bunyi',
       tabs: ENGLISH_PHONICS_TABS,
@@ -35,7 +44,7 @@ export const EnglishAlphabetPage = () => (
       spellingBadge: 'Latihan Mengeja • Spell Your Name in English',
       spellingTitle: 'Eja Nama & Kata Huruf per Huruf (A–Z)',
       spellingDescription:
-        'Ketik namamu sendiri atau pilih kata di samping untuk mendengar ejaan huruf gaya American English (Z = "zi").',
+        'Ketik namamu sendiri atau pilih kata di bawah untuk mendengar ejaan huruf gaya American English (Z = "zi").',
       spellingDefaultWord: 'AMERICA',
       spellingPlaceholder: 'Ketik namamu atau kata Inggris (mis. SCHOOL)...',
       spellingPresets: ENGLISH_SPELLING_PRESETS,

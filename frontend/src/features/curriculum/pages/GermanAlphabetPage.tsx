@@ -10,22 +10,30 @@ import {
 export const GermanAlphabetPage = () => (
   <LatinPhonicsStudio
     config={{
+      languageCode: 'de',
       locale: 'de-DE',
-      breadcrumbLabel: 'Huruf & Bunyi Jerman',
-      badgeText: 'Fondasi Pemula A1 • Bahasa Jerman Standar',
-      heroTitle: 'Studio Huruf & Bunyi Khas Jerman',
+      curriculumRoute: '/curriculum/de',
+      unitLinkLabel: 'Mulai Unit 0 Jerman',
+      breadcrumbLabel: 'Studio Huruf & Bunyi Jerman',
+      badgeText: 'Fondasi Pemula A1 • Jerman Standar Goethe',
+      heroTitle: 'Studio Huruf, Umlaut & Bunyi Khas Jerman',
       heroDescription: (
         <>
-          Kenali 4 huruf khusus (<strong className="text-slate-900">Ä, Ö, Ü, ß</strong>), huruf
-          A–Z yang bunyinya unik, dan gabungan bunyi wajib sebelum masuk ke percakapan. Klik kartu
-          mana saja untuk mendengar audio penutur asli.
+          Kuasai 4 huruf khusus (<strong className="text-slate-900">Ä, Ö, Ü, ß</strong>), bunyi
+          unik abjad A–Z, serta 14 gabungan wajib (<strong>ei, ie, sch, ch</strong>) lengkap
+          dengan latihan <em>Buchstabieren</em>.
         </>
       ),
+      modeWatermarks: {
+        alphabet_az: 'A',
+        special: 'Ü',
+        combinations: 'sch',
+      },
       quizAriaLabel: 'Mini-Kuis Tebak Bunyi Jerman',
       quizPassMessage:
         'Mantap! Telingamu sudah peka dengan bunyi khas Jerman. Siap lanjut ke pelajaran pertama!',
       quizRetryMessage:
-        'Bagus! Coba klik-klik lagi papan huruf di bawah lalu ulangi kuisnya biar makin lancar.',
+        'Bagus! Coba klik-klik lagi papan huruf bertanda merah lalu ulangi kuisnya biar makin lancar.',
       firstLessonRoute: '/learn/de-a1-u0-huruf-bunyi',
       firstLessonLabel: 'Mulai Pelajaran Huruf',
       tabs: GERMAN_PHONICS_TABS,

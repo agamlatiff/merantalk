@@ -76,6 +76,16 @@ import {
 
 import { MANDARIN_STUDIO_ITEMS } from '../src/features/curriculum/constants/mandarinPinyinCatalog.ts'
 
+import {
+  classifyLatinPhoneticBadge,
+  filterLatinPhonicsItems,
+  groupLatinPhonicsItems,
+  normalizeLatinSearch,
+} from '../src/features/curriculum/utils/latinStudioHelpers.ts'
+
+import { GERMAN_PHONICS_ITEMS } from '../src/features/curriculum/constants/germanAlphabetCatalog.ts'
+import { ENGLISH_PHONICS_ITEMS } from '../src/features/curriculum/constants/englishAlphabetCatalog.ts'
+
 describe('authRedirect utilities (AUTH-09)', () => {
   it('allows safe same-origin relative paths', () => {
     assert.equal(resolveSafeRedirectPath('/curriculum'), '/curriculum')
@@ -673,5 +683,50 @@ describe('mandarinStudioHelpers tone parsing, search, grouping & tracing eligibi
     assert.equal(isItemStrokeTraceable(basicRen), true)
     assert.equal(isItemStrokeTraceable(radicalWater), false)
     assert.equal(isItemStrokeTraceable(sandhi33), false)
+  })
+})
+
+describe('latinStudioHelpers umlaut search, badges & DE/EN grouping', () => {
+  it('normalizes German umlauts/Eszett and English accents cleanly for search', () => {
+    assert.equal(normalizeLatinSearch('München'), 'munchen')
+    assert.equal(normalizeLatinSearch('Straße'), 'strasse')
+    assert.equal(normalizeLatinSearch('Schön'), 'schon')
+    assert.equal(normalizeLatinSearch('Café'), 'cafe')
+  })
+
+  it('groups all 44 German and 44 English phonics items without loss and filters accurately', () => {
+    for (const tab of ['alphabet_az', 'special', 'combinations']) {
+      const deSub = GERMAN_PHONICS_ITEMS.filter((i) => i.category === tab)
+      const deGroups = groupLatinPhonicsItems(deSub, tab, 'de')
+      assert.equal(
+        deGroups.reduce((sum, g) => sum + g.items.length, 0),
+        deSub.length,
+        `expected full DE coverage for ${tab}`
+      )
+
+      const enSub = ENGLISH_PHONICS_ITEMS.filter((i) => i.category === tab)
+      const enGroups = groupLatinPhonicsItems(enSub, tab, 'en-us')
+      assert.equal(
+        enGroups.reduce((sum, g) => sum + g.items.length, 0),
+        enSub.length,
+        `expected full EN coverage for ${tab}`
+      )
+    }
+
+    const progressMap = new Map([
+      ['Ü ü', { language_code: 'de', symbol: 'Ü ü', practice_count: 1, correct_count: 1, mastery_score: 70, is_mastered: true }],
+    ])
+    const matchedKuche = filterLatinPhonicsItems(GERMAN_PHONICS_ITEMS, 'kuche', 'mastered', progressMap)
+    assert.equal(matchedKuche.length, 1)
+    assert.equal(matchedKuche[0].symbol, 'Ü ü')
+
+    const matchedUeFallback = filterLatinPhonicsItems(GERMAN_PHONICS_ITEMS, 'ue', 'all', progressMap)
+    assert.ok(matchedUeFallback.some((i) => i.symbol === 'Ü ü'))
+
+    const silentKn = ENGLISH_PHONICS_ITEMS.find((i) => i.id === 'en-c-kn')
+    assert.equal(classifyLatinPhoneticBadge(silentKn, 'en-us').label, 'Huruf Bisu')
+
+    const germanUmlaut = GERMAN_PHONICS_ITEMS.find((i) => i.id === 'ue')
+    assert.equal(classifyLatinPhoneticBadge(germanUmlaut, 'de').label, 'Huruf Khusus')
   })
 })

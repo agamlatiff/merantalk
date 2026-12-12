@@ -1,12 +1,19 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
+  ArrowRight,
+  BookOpen,
   Check,
   CheckCircle,
+  CloudCheck,
+  Compass,
   Lightbulb,
+  MagnifyingGlass,
+  PencilLine,
   Play,
   SpeakerHigh,
+  X,
 } from '@phosphor-icons/react'
 import { AppLeftSidebar } from '@/shared/components/layout/left-sidebar/AppLeftSidebar'
 import { AppTopBar } from '@/shared/components/layout/top-bar/AppTopBar'
@@ -310,6 +317,9 @@ export const KanaPage = () => {
 
   const [playingSpeed, setPlayingSpeed] = useState<'normal' | 'slow' | 'word' | null>(null)
   const [practiceError, setPracticeError] = useState<string | null>(null)
+  const [inspectorTab, setInspectorTab] = useState<'info' | 'trace'>('info')
+  const [searchQuery, setSearchQuery] = useState('')
+  const [statusFilter, setStatusFilter] = useState<'all' | 'unmastered' | 'mastered'>('all')
 
   const kanaQuery = useQuery({
     queryKey: [...KANA_QUERY_KEY, userIdKey, activeScript],
@@ -430,9 +440,28 @@ export const KanaPage = () => {
   }, [activeDrillRow, activeScript, selectedChar])
 
   const visibleRows = useMemo(() => {
-    if (activeScript === 'kanji') return groupedRows
-    return groupedRows.filter((row) => row.subTab === activeSubTab)
-  }, [activeScript, activeSubTab, groupedRows])
+    const baseRows =
+      activeScript === 'kanji' ? groupedRows : groupedRows.filter((row) => row.subTab === activeSubTab)
+    const normalizedQuery = searchQuery.trim().toLowerCase()
+    if (!normalizedQuery && statusFilter === 'all') return baseRows
+
+    return baseRows.filter((row) =>
+      row.items.some((item) => {
+        const matchesStatus =
+          statusFilter === 'all' ||
+          (statusFilter === 'mastered' ? item.is_mastered : !item.is_mastered)
+        if (!matchesStatus) return false
+        if (!normalizedQuery) return true
+        return (
+          item.character.toLowerCase().includes(normalizedQuery) ||
+          item.romaji.toLowerCase().includes(normalizedQuery) ||
+          (item.example_word ?? '').toLowerCase().includes(normalizedQuery) ||
+          (item.example_meaning ?? '').toLowerCase().includes(normalizedQuery) ||
+          row.label.toLowerCase().includes(normalizedQuery)
+        )
+      })
+    )
+  }, [activeScript, activeSubTab, groupedRows, searchQuery, statusFilter])
 
   const handleSelectSubTab = (tab: KanaSubTab) => {
     if (activeScript === 'kanji') return
@@ -475,6 +504,8 @@ export const KanaPage = () => {
     if (nextScript === activeScript) return
     triggerHaptic('tap')
     setPracticeError(null)
+    setSearchQuery('')
+    setStatusFilter('all')
     audioService.stopSpeech()
     setPlayingSpeed(null)
     const defaultChar = getDefaultCharParam(nextScript)
@@ -543,6 +574,10 @@ export const KanaPage = () => {
         ? 'Katakana'
         : 'Kanji'
 
+  const kanaTotal = kanaQuery.data?.total ?? characters.length
+  const kanaMastered = kanaQuery.data?.mastered_count ?? 0
+  const kanaMasteredPercent = kanaTotal > 0 ? Math.round((kanaMastered / kanaTotal) * 100) : 0
+
   return (
     <div className="min-h-screen bg-[#FAFAF9] text-slate-900 font-sans flex selection:bg-emerald-600/20">
       <AppLeftSidebar />
@@ -550,38 +585,71 @@ export const KanaPage = () => {
       <main className="flex-1 min-w-0 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 pb-24 md:pb-12 space-y-5">
         <AppTopBar
           breadcrumbs={[
-            { label: 'Beranda', to: '/curriculum' },
-            { label: 'Aksara Jepang' },
+            { label: 'Peta Belajar', to: '/curriculum/ja' },
+            { label: 'Studio Aksara Jepang' },
             { label: activeBreadcrumbLabel },
           ]}
         />
 
-        {/* Tactile Learning Studio Editorial Header */}
-        <section className="rounded-3xl border-2 border-slate-200 bg-white px-5 py-4 sm:px-6 sm:py-5 shadow-[0_4px_0_0_#E2E8F0]">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5 min-w-0 flex-1">
-              <div
-                className={`w-11 h-11 rounded-2xl bg-gradient-to-b ${activeScriptMeta.heroTileClass} text-white flex items-center justify-center shrink-0 transition-all`}
-              >
-                <span className="font-brand font-black text-xl leading-none">
-                  {activeScriptMeta.glyph}
+        {/* Tactile Learning Studio Editorial Header + Mastery HUD */}
+        <section className="rounded-3xl border-2 border-slate-200/90 bg-white px-5 py-4 sm:px-6 sm:py-5 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
+            <div
+              className={`w-12 h-12 rounded-2xl bg-gradient-to-b ${activeScriptMeta.heroTileClass} text-white flex items-center justify-center shrink-0 transition-all`}
+            >
+              <span className="font-brand font-black text-xl leading-none">
+                {activeScriptMeta.glyph}
+              </span>
+            </div>
+
+            <div className="space-y-1 min-w-0 flex-1">
+              <h1 className="text-lg sm:text-xl font-brand font-black text-slate-900 tracking-tight leading-snug">
+                Studio Hiragana, Katakana &amp; Kanji Dasar
+              </h1>
+              <p className="text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed font-medium">
+                Kenali bunyi, arti karakter, trik ingat visual, latihan goresan menulis, dan kuis cepat per baris.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+            <div className="rounded-2xl bg-slate-50 border-2 border-slate-200/90 px-4 py-2.5 min-w-[220px] space-y-1.5">
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-[11px] font-brand font-black text-slate-600">
+                  Penguasaan {activeScriptMeta.title}
+                </span>
+                <span className="text-xs font-brand font-black text-emerald-700 tabular-nums">
+                  {kanaMastered}/{kanaTotal} ({kanaMasteredPercent}%)
                 </span>
               </div>
-
-              <div className="space-y-1 min-w-0 flex-1">
-                <h1 className="text-lg sm:text-xl font-brand font-black text-slate-900 tracking-tight leading-snug">
-                  Belajar Huruf Hiragana, Katakana &amp; Kanji
-                </h1>
-
-                <p className="text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed font-medium">
-                  Kenali bunyi, arti karakter, trik ingat visual, latihan coretan menulis, dan kuis cepat per baris sebelum lanjut ke pelajaran kalimat.
-                </p>
+              <div className="h-2 w-full rounded-full bg-slate-200 overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-300"
+                  style={{ width: `${Math.max(kanaMastered > 0 ? 4 : 0, kanaMasteredPercent)}%` }}
+                />
+              </div>
+              <div className="flex items-center gap-1 text-[10px] font-bold text-slate-500">
+                {isAuthenticated ? (
+                  <>
+                    <CloudCheck weight="fill" className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>Tersinkron otomatis ke akun</span>
+                  </>
+                ) : (
+                  <>
+                    <Compass weight="bold" className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                    <span>Mode Coba • Login agar tersimpan</span>
+                  </>
+                )}
               </div>
             </div>
 
-            <span className="self-start sm:self-center inline-flex items-center px-3 py-1 rounded-xl bg-slate-50 border border-slate-200 text-xs font-brand font-black text-slate-700 shrink-0">
-              {activeScriptMeta.title} • {activeScriptMeta.countLabel}
-            </span>
+            <Link
+              to="/curriculum/ja"
+              className="inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-xl border border-blue-200 bg-blue-50/70 hover:bg-blue-100/70 text-[11px] font-brand font-black text-blue-700 transition-colors shrink-0"
+            >
+              Mulai Unit 0 Jepang
+              <ArrowRight weight="bold" className="w-3 h-3" />
+            </Link>
           </div>
         </section>
 
@@ -620,17 +688,19 @@ export const KanaPage = () => {
                         {item.title}
                       </span>
                       <span
-                        className={`inline-flex items-center gap-1 text-[10px] font-brand font-black px-2 py-0.5 rounded-full whitespace-nowrap ${
+                        className={`inline-flex items-center gap-1 text-[10px] font-brand font-black px-2 py-0.5 rounded-full whitespace-nowrap tabular-nums ${
                           isActive ? item.badgeActiveClass : item.badgeInactiveClass
                         }`}
                       >
                         {isActive && kanaQuery.isFetching && (
                           <span className="w-2.5 h-2.5 rounded-full border-2 border-current border-t-transparent animate-spin" />
                         )}
-                        {item.countLabel}
+                        {isActive && kanaMastered > 0
+                          ? `${kanaMastered}/${kanaTotal} Selesai`
+                          : item.countLabel}
                       </span>
                     </div>
-                    <p className="text-[11px] font-medium text-slate-500 leading-snug truncate">
+                    <p className="text-[11px] font-medium text-slate-500 leading-snug line-clamp-2">
                       {item.subtitle}
                     </p>
                   </div>
@@ -638,11 +708,6 @@ export const KanaPage = () => {
               )
             })}
           </div>
-
-          <p className="text-xs font-medium text-slate-500">
-            Klik karakter apa saja untuk mendengar pelafalannya, atau tekan{' '}
-            <span className="font-bold text-slate-700">Latih</span> untuk kuis mini per baris.
-          </p>
         </section>
 
         {/* 2-Column Workspace: Left Matrix + Right Study / Tracing / Drill */}
@@ -747,7 +812,59 @@ export const KanaPage = () => {
         ) : (
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
             {/* LEFT: Interactive 5-Column / 3-Column Matrix */}
-            <div className="xl:col-span-7 bg-white rounded-3xl border-2 border-slate-200/90 shadow-sm p-4 sm:p-5 space-y-3">
+            <div className="xl:col-span-7 bg-white rounded-3xl border-2 border-slate-200/90 shadow-sm p-4 sm:p-5 space-y-3.5">
+              {/* Search + Status Filter Toolbar */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 pb-2.5 border-b border-slate-100">
+                <div className="relative flex-1 min-w-0">
+                  <MagnifyingGlass
+                    weight="bold"
+                    className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                  />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Cari huruf, romaji (misal: ka), atau arti..."
+                    aria-label="Cari huruf atau romaji Jepang"
+                    className="w-full h-9 pl-9 pr-8 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-blue-400 focus:bg-white transition-colors"
+                  />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery('')}
+                      aria-label="Bersihkan pencarian"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                    >
+                      <X weight="bold" className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  {(
+                    [
+                      { id: 'all', label: 'Semua' },
+                      { id: 'unmastered', label: 'Belum' },
+                      { id: 'mastered', label: 'Dikuasai' },
+                    ] as const
+                  ).map((pill) => (
+                    <button
+                      key={pill.id}
+                      type="button"
+                      onClick={() => setStatusFilter(pill.id)}
+                      aria-pressed={statusFilter === pill.id}
+                      className={`px-2.5 py-1.5 rounded-xl border text-[11px] font-brand font-black transition-all cursor-pointer ${
+                        statusFilter === pill.id
+                          ? 'bg-slate-900 border-slate-900 text-white'
+                          : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300'
+                      }`}
+                    >
+                      {pill.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               {activeScript !== 'kanji' && groupedRows.some((r) => r.rowOrder >= 12) && (
                 <div className="flex flex-wrap items-center gap-2 pb-2 border-b border-slate-100">
                   {KANA_SUB_TAB_META.map((tab) => {
@@ -796,7 +913,27 @@ export const KanaPage = () => {
               </div>
 
               <div className="space-y-3">
-                {visibleRows.map((row) => {
+                {visibleRows.length === 0 ? (
+                  <div className="rounded-2xl bg-slate-50 border border-dashed border-slate-300 p-6 text-center space-y-2.5">
+                    <p className="text-sm font-brand font-black text-slate-700">
+                      Tidak ada baris aksara yang cocok
+                    </p>
+                    <p className="text-xs font-medium text-slate-500">
+                      Coba hapus kata kunci atau pilih filter &ldquo;Semua&rdquo;.
+                    </p>
+                    <Button3D
+                      variant="white"
+                      size="sm"
+                      onClick={() => {
+                        setSearchQuery('')
+                        setStatusFilter('all')
+                      }}
+                    >
+                      Reset Filter
+                    </Button3D>
+                  </div>
+                ) : (
+                  visibleRows.map((row) => {
                   const rowSlots = isYoonTab ? row.yoonSlots : row.slots
                   return (
                   <div key={row.rowOrder} className="space-y-1.5">
@@ -878,7 +1015,8 @@ export const KanaPage = () => {
                     </div>
                   </div>
                   )
-                })}
+                })
+                )}
               </div>
             </div>
 
@@ -975,50 +1113,41 @@ export const KanaPage = () => {
                     </button>
                   </div>
 
-                  {/* Mnemonic Visual Tip */}
-                  <div className="rounded-2xl bg-amber-50/80 border border-amber-200/90 p-3.5 flex items-start gap-2.5">
-                    <Lightbulb weight="fill" className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                    <div className="space-y-0.5">
-                      <span className="text-[10px] font-brand font-black uppercase tracking-wider text-amber-800 block">
-                        Cara Cepat Mengingat
-                      </span>
-                      <p className="text-xs font-medium text-amber-950 leading-relaxed">
-                        {selectedChar.mnemonic}
-                      </p>
-                    </div>
+                  {/* 2-Segment Mode Switcher */}
+                  <div
+                    role="tablist"
+                    aria-label="Mode panel detail aksara"
+                    className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-100 border border-slate-200/80"
+                  >
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={inspectorTab === 'info'}
+                      onClick={() => setInspectorTab('info')}
+                      className={`min-h-[38px] rounded-xl px-3 py-1.5 text-xs font-brand font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                        inspectorTab === 'info'
+                          ? 'bg-white text-slate-900 shadow-xs'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      <BookOpen weight="bold" className="w-3.5 h-3.5" />
+                      Makna & Contoh
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={inspectorTab === 'trace'}
+                      onClick={() => setInspectorTab('trace')}
+                      className={`min-h-[38px] rounded-xl px-3 py-1.5 text-xs font-brand font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                        inspectorTab === 'trace'
+                          ? 'bg-white text-slate-900 shadow-xs'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      <PencilLine weight="bold" className="w-3.5 h-3.5" />
+                      Latih Goresan
+                    </button>
                   </div>
-
-                  {/* Example Word */}
-                  {selectedChar.example_word && (
-                    <div className="rounded-2xl bg-slate-50 border border-slate-200/90 p-3.5 flex items-center justify-between gap-3">
-                      <div className="min-w-0">
-                        <span className="text-[10px] font-brand font-black uppercase tracking-wider text-slate-500 block">
-                          Contoh Kata
-                        </span>
-                        <p className="text-base font-black text-slate-900">
-                          {selectedChar.example_word}{' '}
-                          <span className="text-xs font-bold text-blue-600">
-                            ({selectedChar.example_reading})
-                          </span>
-                        </p>
-                        <p className="text-xs font-medium text-slate-600">
-                          Artinya: {selectedChar.example_meaning}
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => handleSpeakText(selectedChar.example_word, 'word')}
-                        aria-label="Putar contoh kata"
-                        className={`w-10 h-10 rounded-xl border-2 flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
-                          playingSpeed === 'word'
-                            ? 'bg-blue-600 border-blue-700 text-white'
-                            : 'bg-white border-slate-200 text-blue-600 hover:bg-blue-50'
-                        }`}
-                      >
-                        <SpeakerHigh weight="fill" className="w-4 h-4" />
-                      </button>
-                    </div>
-                  )}
 
                   {practiceError && (
                     <div
@@ -1029,18 +1158,76 @@ export const KanaPage = () => {
                     </div>
                   )}
 
-                  {/* Interactive Tracing Canvas (keyed cleanly per character) */}
-                  <KanaTracingPad
-                    key={`${selectedChar.script}-${selectedChar.character}`}
-                    character={selectedChar.character}
-                    script={activeScript}
-                    isMastered={selectedChar.is_mastered}
-                    isSaving={
-                      practiceMutation.isPending &&
-                      practiceMutation.variables?.some((v) => v.character === selectedChar.character) === true
-                    }
-                    onMarkPracticed={handleMarkSelectedPracticed}
-                  />
+                  {inspectorTab === 'trace' ? (
+                    <KanaTracingPad
+                      key={`${selectedChar.script}-${selectedChar.character}`}
+                      character={selectedChar.character}
+                      script={activeScript}
+                      isMastered={selectedChar.is_mastered}
+                      isSaving={
+                        practiceMutation.isPending &&
+                        practiceMutation.variables?.some((v) => v.character === selectedChar.character) === true
+                      }
+                      onMarkPracticed={handleMarkSelectedPracticed}
+                    />
+                  ) : (
+                    <div className="space-y-3">
+                      {/* Mnemonic Visual Tip */}
+                      <div className="rounded-2xl bg-amber-50/80 border border-amber-200/90 p-3.5 flex items-start gap-2.5">
+                        <Lightbulb weight="fill" className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                        <div className="space-y-0.5">
+                          <span className="text-[10px] font-brand font-black uppercase tracking-wider text-amber-800 block">
+                            Cara Cepat Mengingat
+                          </span>
+                          <p className="text-xs font-medium text-amber-950 leading-relaxed">
+                            {selectedChar.mnemonic}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Example Word */}
+                      {selectedChar.example_word && (
+                        <div className="rounded-2xl bg-slate-50 border border-slate-200/90 p-3.5 flex items-center justify-between gap-3">
+                          <div className="min-w-0">
+                            <span className="text-[10px] font-brand font-black uppercase tracking-wider text-slate-500 block">
+                              Contoh Kata
+                            </span>
+                            <p className="text-base font-black text-slate-900">
+                              {selectedChar.example_word}{' '}
+                              <span className="text-xs font-bold text-blue-600">
+                                ({selectedChar.example_reading})
+                              </span>
+                            </p>
+                            <p className="text-xs font-medium text-slate-600">
+                              Artinya: {selectedChar.example_meaning}
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => handleSpeakText(selectedChar.example_word, 'word')}
+                            aria-label="Putar contoh kata"
+                            className={`w-10 h-10 rounded-xl border-2 flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
+                              playingSpeed === 'word'
+                                ? 'bg-blue-600 border-blue-700 text-white'
+                                : 'bg-white border-slate-200 text-blue-600 hover:bg-blue-50'
+                            }`}
+                          >
+                            <SpeakerHigh weight="fill" className="w-4 h-4" />
+                          </button>
+                        </div>
+                      )}
+
+                      <Button3D
+                        variant="emerald"
+                        size="sm"
+                        fullWidth
+                        onClick={() => setInspectorTab('trace')}
+                        icon={<PencilLine weight="bold" className="w-4 h-4" />}
+                      >
+                        Latih Goresan &ldquo;{selectedChar.character}&rdquo;
+                      </Button3D>
+                    </div>
+                  )}
                 </div>
               ) : null}
             </div>

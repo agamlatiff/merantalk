@@ -100,13 +100,29 @@ func TestSubmitScriptPractice_ValidationsAndScoring(t *testing.T) {
 			t.Fatalf("expected mastered=true score=70 practice=2 correct=1, got %+v", res2)
 		}
 
-		// Ensure separate languages never collide on shared symbols like "人".
+		// Ensure separate languages never collide on shared symbols or across DE/EN studios.
 		jaRes, err := scriptUC.GetScriptProgress(ctx, "usr-1", "ja")
 		if err != nil {
 			t.Fatalf("unexpected error getting ja progress: %v", err)
 		}
 		if jaRes.TotalMastered != 0 || len(jaRes.Items) != 0 {
 			t.Fatalf("expected zero ja items for zh-practiced symbol 人, got %+v", jaRes)
+		}
+
+		deRes, err := scriptUC.SubmitScriptPractice(ctx, "usr-1", &curriculum.ScriptPracticeRequest{
+			LanguageCode: "de",
+			Results:      []curriculum.ScriptPracticeResultItem{{Symbol: "Ü ü", Category: "special", IsCorrect: true}},
+		})
+		if err != nil || deRes.MasteredCount != 1 {
+			t.Fatalf("expected de studio save to succeed with mastered=1, got %+v err=%v", deRes, err)
+		}
+
+		enRes, err := scriptUC.SubmitScriptPractice(ctx, "usr-1", &curriculum.ScriptPracticeRequest{
+			LanguageCode: "en-us",
+			Results:      []curriculum.ScriptPracticeResultItem{{Symbol: "th /θ/", Category: "combinations", IsCorrect: true}},
+		})
+		if err != nil || enRes.MasteredCount != 1 {
+			t.Fatalf("expected en-us studio save to succeed with mastered=1, got %+v err=%v", enRes, err)
 		}
 	})
 }
