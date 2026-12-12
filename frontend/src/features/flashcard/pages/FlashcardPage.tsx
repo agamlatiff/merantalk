@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo, useRef, useId } from 'react'
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import {
   useQuery,
@@ -29,7 +29,6 @@ import { Button3D } from '@/shared/components/ui/Button3D'
 import { Skeleton } from '@/shared/components/ui/Skeleton'
 import { KodiCharacter } from '@/shared/components/ui/KodiCharacter'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { FlashcardHeroIllustration } from '@/features/flashcard/components/FlashcardHeroIllustration'
 import { FlashcardDeckCard } from '@/features/flashcard/components/FlashcardDeckCard'
 import { FlashcardHistoryPanel } from '@/features/flashcard/components/FlashcardHistoryPanel'
 import { useUser } from '@/features/user/hooks/useUser'
@@ -261,7 +260,6 @@ export const FlashcardPage = () => {
     [validCategorySet]
   )
   const speechLocale = useActiveSpeechLocale()
-  const heroPatternId = `flashcards-hero-seigaiha-${useId().replace(/:/g, '')}`
 
   const [mode, setMode] = useState<SessionMode>('lobby')
   const [lobbyLevelMemory, setLobbyLevelMemory] = useState<string>(() =>
@@ -1241,24 +1239,18 @@ export const FlashcardPage = () => {
   // ── HYBRID FLASHCARD LOBBY ──
   const totalDue = dueQueue?.total_due ?? 0
   const totalLearned = dueQueue?.total_learned ?? 0
+  const dueSessionCount = Math.min(totalDue, dueQueue?.cards.length ?? totalDue)
   const examBadgePrefix = isJapaneseTrack
     ? 'JLPT'
     : activeLanguageCode.startsWith('zh')
       ? 'HSK'
       : 'CEFR'
-  const heroRangeText = isJapaneseTrack
-    ? 'JLPT N5 hingga N1'
-    : isGermanTrack
-      ? `CEFR ${levelCodes[0] ?? 'A1'} hingga ${levelCodes[levelCodes.length - 1] ?? 'C2'} (Goethe-Zertifikat)`
-      : activeLanguageCode.startsWith('zh')
-        ? `${levelCodes[0] ?? 'HSK1'} hingga ${levelCodes[levelCodes.length - 1] ?? 'HSK6'}`
-        : `CEFR ${levelCodes[0] ?? 'A1'} hingga ${levelCodes[levelCodes.length - 1] ?? 'C2'} (${activeLanguageMeta.examShort})`
 
   return (
     <div className="min-h-screen bg-[#FAFAF9] text-slate-900 font-sans flex selection:bg-blue-600/20">
       <AppLeftSidebar />
 
-      <main className="flex-1 min-w-0 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 pb-24 md:pb-12 space-y-5">
+      <main className="flex-1 min-w-0 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 pb-24 md:pb-12 space-y-4">
         <AppTopBar
           breadcrumbs={[
             { label: 'Beranda', to: '/curriculum' },
@@ -1272,143 +1264,75 @@ export const FlashcardPage = () => {
           ]}
         />
 
-        {/* Custom Editorial Flashcard Hero Banner with Kodi & Fanned Vector Cards */}
-        <section className="relative rounded-3xl border-2 border-slate-200/90 bg-gradient-to-br from-sky-50/75 via-white to-blue-50/45 shadow-[0_4px_0_0_#E2E8F0] overflow-hidden">
-          <div className="h-1.5 w-full bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-500" />
-
-          {/* Conditional Hero Background Motif: Seigaiha waves for Japanese, clean geometric grid for Latin tracks */}
-          {isJapaneseTrack ? (
-            <svg
-              className="absolute inset-0 w-full h-full text-sky-700 opacity-[0.055] pointer-events-none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <defs>
-                <pattern id={heroPatternId} width="48" height="24" patternUnits="userSpaceOnUse">
-                  <path
-                    d="M0 24A12 12 0 0 1 24 24M24 24A12 12 0 0 1 48 24M12 12A12 12 0 0 1 36 12"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.2"
-                  />
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" fill={`url(#${heroPatternId})`} />
-            </svg>
-          ) : (
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 opacity-45 pointer-events-none bg-[radial-gradient(#BAE6FD_1.2px,transparent_1.2px)] [background-size:20px_20px]"
-            />
-          )}
-
-          <div className="relative z-10 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
-            {/* Left Info */}
-            <div className="flex items-center gap-3.5 min-w-0 flex-1">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-b from-sky-400 to-blue-600 shadow-[0_3px_0_0_#1D4ED8] text-white flex items-center justify-center shrink-0">
-                <Cards weight="fill" className="w-6 h-6" />
-              </div>
-
-              <div className="space-y-1 min-w-0 flex-1">
-                <h1 className="text-lg sm:text-xl font-brand font-black text-slate-900 tracking-tight leading-snug">
-                  Belajar &amp; Ulas Flashcard
-                </h1>
-
-                <p className="text-xs sm:text-sm text-slate-600 max-w-lg leading-relaxed font-medium">
-                  Hafalkan kosakata lewat kartu flip kapan saja lintas tingkat {heroRangeText}.
-                </p>
-              </div>
+        {/* Compact Single Action Header (replaces stacked hero + separate amber banner) */}
+        <section className="rounded-2xl border border-slate-200/90 bg-white px-5 py-4 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="w-11 h-11 rounded-2xl bg-gradient-to-b from-sky-400 to-blue-600 shadow-[0_3px_0_0_#1D4ED8] text-white flex items-center justify-center shrink-0">
+              <Cards weight="fill" className="w-5 h-5" />
             </div>
+            <div className="min-w-0 space-y-0.5">
+              <h1 className="text-lg sm:text-xl font-brand font-black text-slate-900 tracking-tight leading-snug">
+                Belajar &amp; Ulas Flashcard
+              </h1>
+              <p className="text-xs sm:text-sm text-slate-500 font-medium truncate sm:whitespace-normal">
+                Hafalkan kosakata lintas tingkat dengan kartu flip &amp; jadwal ulang otomatis.
+              </p>
+            </div>
+          </div>
 
-            {/* Right: Custom Floating Card Mascot Illustration */}
-            <FlashcardHeroIllustration
-              totalDue={totalDue}
-              totalLearned={totalLearned}
-              languageCode={activeLanguageCode}
-              className="hidden md:flex shrink-0"
-            />
+          <div className="shrink-0">
+            {!userData.isAuthenticated ? (
+              <div className="flex items-center justify-between sm:justify-end gap-3 rounded-2xl border border-blue-200/80 bg-blue-50/70 px-3.5 py-2">
+                <div className="flex items-center gap-2 text-xs font-semibold text-blue-900">
+                  <Sparkle weight="fill" className="w-4 h-4 text-blue-600 shrink-0" />
+                  <span>Mode Coba • Aktifkan jadwal otomatis</span>
+                </div>
+                <Button3D
+                  variant="blue"
+                  size="sm"
+                  onClick={() => navigate('/register?from=guest')}
+                  icon={<UserPlus weight="bold" className="w-3.5 h-3.5" />}
+                  className="text-xs shrink-0"
+                >
+                  Daftar
+                </Button3D>
+              </div>
+            ) : dueLoading ? (
+              <Skeleton tone="amber" className="h-11 w-full sm:w-64 rounded-2xl" />
+            ) : totalDue > 0 && (dueQueue?.cards.length ?? 0) > 0 ? (
+              <div
+                aria-label="Daftar Ulasan Terjadwal"
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 rounded-2xl border border-amber-200 bg-amber-50/85 p-2 pl-3.5"
+              >
+                <div className="flex items-center gap-2 text-xs font-bold text-amber-950">
+                  <ClockCountdown weight="fill" className="w-4 h-4 text-amber-600 shrink-0" />
+                  <span>
+                    <strong>{totalDue} kartu</strong> jatuh tempo hari ini
+                  </span>
+                </div>
+                <Button3D
+                  variant="amber"
+                  size="sm"
+                  loading={loadingSession && !loadingDeckId}
+                  loadingText="Membuka..."
+                  disabled={loadingSession}
+                  onClick={startDueReviewSession}
+                  icon={<ArrowRight weight="bold" className="w-3.5 h-3.5" />}
+                  className="text-xs shrink-0 w-full sm:w-auto"
+                >
+                  Mulai Ulasan ({dueSessionCount})
+                </Button3D>
+              </div>
+            ) : totalLearned > 0 ? (
+              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl border border-emerald-200/90 bg-emerald-50/75 text-xs font-semibold text-emerald-800">
+                <CheckCircle weight="fill" className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>
+                  Semua <strong>{totalLearned}</strong> kartu aman hari ini
+                </span>
+              </div>
+            ) : null}
           </div>
         </section>
-
-        {/* Scheduled Smart Review Banner (Auth) OR Guest Trial Banner */}
-        {!userData.isAuthenticated ? (
-          <div className="rounded-2xl border-2 border-blue-200 bg-blue-50/75 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-start sm:items-center gap-2.5 text-xs text-slate-700 font-medium">
-              <Sparkle weight="fill" className="w-4 h-4 text-blue-600 shrink-0 mt-0.5 sm:mt-0" />
-              <span>
-                <strong>Mode Coba Flashcard:</strong> Seluruh dek level awal bisa dibalik &amp; didengarkan gratis. Masuk untuk mengaktifkan jadwal ulang otomatis!
-              </span>
-            </div>
-            <Button3D
-              variant="blue"
-              size="sm"
-              onClick={() => navigate('/register?from=guest')}
-              icon={<UserPlus weight="bold" className="w-3.5 h-3.5" />}
-              className="text-xs shrink-0"
-            >
-              Daftar Gratis
-            </Button3D>
-          </div>
-        ) : dueLoading ? (
-          <section
-            role="status"
-            aria-label="Memuat ringkasan ulasan terjadwal"
-            className="rounded-3xl border-2 border-amber-200/80 bg-gradient-to-r from-amber-50/75 via-orange-50/40 to-yellow-50/50 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-          >
-            <div className="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
-              <Skeleton tone="amber" className="w-11 h-11 rounded-2xl shrink-0" />
-              <div className="space-y-2 flex-1 min-w-0">
-                <div className="flex items-center gap-2">
-                  <Skeleton tone="amber" className="h-4 w-32 rounded-md" />
-                  <Skeleton tone="amber" className="h-3.5 w-24 rounded-md" />
-                </div>
-                <Skeleton className="h-4 w-56 rounded-md" />
-                <Skeleton tone="soft" className="h-3 w-full max-w-md rounded-md" />
-              </div>
-            </div>
-            <Skeleton tone="amber" className="h-11 w-full sm:w-44 rounded-2xl shrink-0" />
-          </section>
-        ) : totalDue > 0 && (dueQueue?.cards.length ?? 0) > 0 ? (
-          <section
-            aria-label="Daftar Ulasan Terjadwal"
-            className="rounded-3xl border-2 border-amber-300/90 border-b-[4px] border-b-amber-400 bg-gradient-to-r from-amber-50 via-orange-50/70 to-yellow-50 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs"
-          >
-            <div className="flex items-start sm:items-center gap-3.5 min-w-0">
-              <div className="w-11 h-11 rounded-2xl bg-gradient-to-b from-amber-400 to-orange-500 shadow-[0_3px_0_0_#B45309] text-white flex items-center justify-center shrink-0">
-                <ClockCountdown weight="fill" className="w-6 h-6" />
-              </div>
-              <div className="space-y-0.5 min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-[10px] font-brand font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-200/80 text-amber-950">
-                    Waktunya Diulas Hari Ini
-                  </span>
-                  <span className="text-xs font-mono font-black text-amber-800">
-                    {totalDue} kartu siap diulas
-                  </span>
-                </div>
-                <h2 className="font-brand font-black text-sm sm:text-base text-slate-900">
-                  Ulasan Terjadwal Menunggu!
-                </h2>
-                <p className="text-xs text-slate-600 font-medium leading-relaxed">
-                  Segarkan kembali {totalDue} kartu yang dijadwalkan agar daya ingat jangka panjang tetap terjaga.
-                </p>
-              </div>
-            </div>
-
-            <Button3D
-              variant="amber"
-              size="md"
-              loading={loadingSession && !loadingDeckId}
-              loadingText="MEMBUKA ULASAN..."
-              disabled={loadingSession}
-              onClick={startDueReviewSession}
-              icon={<ArrowRight weight="bold" className="w-4 h-4" />}
-              className="shrink-0 w-full sm:w-auto text-xs px-5"
-            >
-              MULAI ULASAN ({Math.min(totalDue, dueQueue?.cards.length ?? totalDue)} KARTU)
-            </Button3D>
-          </section>
-        ) : null}
 
         {sessionError && (
           <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">
@@ -1416,51 +1340,46 @@ export const FlashcardPage = () => {
           </div>
         )}
 
-        {/* Unified Lobby View Switcher + Compact Safe Status Chip */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        {/* Quiet Underline Primary Switcher + Subtle Deck Count */}
+        <div className="flex items-center justify-between gap-4 border-b border-slate-200">
           <Tabs
             value={lobbyTab}
             onValueChange={(value) => setLobbyTab(value as 'decks' | 'history')}
-            className="gap-0 w-fit"
+            className="gap-0"
           >
             <TabsList
               aria-label="Tampilan Flashcard"
-              className="inline-flex h-auto items-center gap-1 p-1 rounded-2xl bg-slate-100/90 border border-slate-200/80 shadow-inner w-fit"
+              className="inline-flex h-auto items-center gap-5 bg-transparent border-0 p-0 rounded-none"
             >
               <TabsTrigger
                 value="decks"
-                className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-brand font-black text-slate-600 hover:text-slate-900 hover:bg-white/70 data-[state=active]:bg-[#2563EB] data-[state=active]:text-white data-[state=active]:shadow-[0_2px_0_0_#1D4ED8] data-[state=active]:hover:bg-[#2563EB] data-[state=active]:hover:text-white"
+                className="rounded-none border-b-2 border-transparent px-1 py-2.5 text-xs sm:text-sm font-brand font-black text-slate-500 hover:text-slate-900 data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-[#2563EB] data-[state=active]:text-[#2563EB]"
               >
                 <Cards weight="fill" className="w-4 h-4 shrink-0" />
                 <span>Dek &amp; Ulasan</span>
               </TabsTrigger>
               <TabsTrigger
                 value="history"
-                className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-brand font-black text-slate-600 hover:text-slate-900 hover:bg-white/70 data-[state=active]:bg-[#2563EB] data-[state=active]:text-white data-[state=active]:shadow-[0_2px_0_0_#1D4ED8] data-[state=active]:hover:bg-[#2563EB] data-[state=active]:hover:text-white"
+                className="rounded-none border-b-2 border-transparent px-1 py-2.5 text-xs sm:text-sm font-brand font-black text-slate-500 hover:text-slate-900 data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-[#2563EB] data-[state=active]:text-[#2563EB]"
               >
                 <ClockClockwise weight="fill" className="w-4 h-4 shrink-0" />
                 <span>Riwayat &amp; Jadwal</span>
                 {totalDue > 0 && (
                   <span
-                    className={`px-1.5 py-0.5 rounded-full text-[10px] font-black leading-none ${
-                      lobbyTab === 'history'
-                        ? 'bg-white/20 text-white'
-                        : 'bg-amber-100 text-amber-800 border border-amber-200'
-                    }`}
-                  >
-                    {totalDue}
-                  </span>
+                    className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"
+                    aria-label={`${totalDue} kartu jatuh tempo`}
+                  />
                 )}
               </TabsTrigger>
             </TabsList>
           </Tabs>
 
-          {userData.isAuthenticated && !dueLoading && totalDue === 0 && totalLearned > 0 && (
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-200/90 bg-emerald-50/75 text-xs font-semibold text-emerald-800 w-fit">
-              <CheckCircle weight="fill" className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>
-                Semua <strong>{totalLearned}</strong> kartu aman
-              </span>
+          {lobbyTab === 'decks' && (
+            <div className="flex items-center gap-2 pb-2 text-xs font-semibold text-slate-500 shrink-0">
+              {decksFetching && !decksLoading && !isFetchingNextPage && (
+                <CircleNotch weight="bold" className="w-3.5 h-3.5 text-[#2563EB] animate-spin" />
+              )}
+              <span className="tabular-nums">{totalFilteredCount} dek</span>
             </div>
           )}
         </div>
@@ -1512,29 +1431,8 @@ export const FlashcardPage = () => {
           searchPlaceholder="Cari judul, kata kunci, atau topik dek..."
         />
 
-        {/* Permanent Fanned Collectible Decks Grid */}
-        <section className="space-y-3">
-          <div className="flex items-center justify-between gap-3 flex-wrap">
-            <div className="flex items-center gap-2.5 flex-wrap">
-              <h2 className="text-sm font-brand font-black uppercase tracking-wider text-slate-700">
-                Dek Topik Siap Pakai ({totalFilteredCount})
-              </h2>
-              {totalFilteredCount > 0 && (
-                <span className="text-[11px] font-brand font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
-                  Menampilkan {loadedDecks.length} dari {totalFilteredCount} dek
-                </span>
-              )}
-              {decksFetching && !decksLoading && !isFetchingNextPage && (
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-brand font-bold px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[#2563EB]">
-                  <CircleNotch weight="bold" className="w-3 h-3 animate-spin" />
-                  <span>Memperbarui...</span>
-                </span>
-              )}
-            </div>
-            <span className="text-xs font-semibold text-slate-500">
-              Arahkan kursor ke kartu untuk mengintip kata, klik dek untuk mulai
-            </span>
-          </div>
+        {/* Collectible Decks Grid */}
+        <section className="space-y-4">
 
           {!levelAccess.allowed && levelAccess.reason !== 'ok' ? (
             <TierUpgradeBanner
