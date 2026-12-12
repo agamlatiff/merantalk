@@ -63,6 +63,9 @@ const isImeComposing = (event: { isComposing?: boolean; keyCode?: number }) =>
 
 const BLANK_TOKEN_REGEX = /\[blank\]|_{3,}|(?<!\S)_{2,}(?!\S)/g
 
+const containsBlankToken = (text: string): boolean =>
+  /\[blank\]|_{3,}|(?<!\S)_{2,}(?!\S)/.test(text)
+
 const normalizePromptComparison = (text: string): string =>
   text
     .replace(BLANK_TOKEN_REGEX, '[blank]')
@@ -206,6 +209,7 @@ export const ExercisePromptRenderer = ({
   const targetHtmlLang = trackConfig.htmlLang
   const [manualTypingExerciseId, setManualTypingExerciseId] = useState<string | null>(null)
   const [romajiShownExerciseId, setRomajiShownExerciseId] = useState<string | null>(null)
+  const [hiddenSentenceRomajiExerciseId, setHiddenSentenceRomajiExerciseId] = useState<string | null>(null)
   const [ipaGuideExerciseId, setIpaGuideExerciseId] = useState<string | null>(null)
   const [hiddenFuriganaExerciseId, setHiddenFuriganaExerciseId] = useState<string | null>(null)
   const [traceResetNonce, setTraceResetNonce] = useState(0)
@@ -222,7 +226,9 @@ export const ExercisePromptRenderer = ({
   const isLocked = submittedResult !== null || isSubmitting
   const showManualTyping =
     !speechRecognitionSupported || manualTypingExerciseId === exercise.id
-  const showSentenceRomaji = romajiShownExerciseId === exercise.id
+  const showSentenceRomaji = isMandarin
+    ? hiddenSentenceRomajiExerciseId !== exercise.id
+    : romajiShownExerciseId === exercise.id
   const showIpaGuide = ipaGuideExerciseId === exercise.id
   const showFurigana = hiddenFuriganaExerciseId !== exercise.id
   const effectiveHint = isCheckpoint ? undefined : parsedContent.hint || fallbackHint
@@ -270,6 +276,15 @@ export const ExercisePromptRenderer = ({
   )?.text
   const blankPreviewValue =
     selectedChoiceLabel ?? (selectedOptionValue || textInput.trim())
+  const rawFillBlankReading =
+    parsedContent.pinyin?.trim() || parsedContent.romaji?.trim() || ''
+  const fillBlankReadingTemplate =
+    !isCheckpoint &&
+    exerciseType === 'fill_blank' &&
+    rawFillBlankReading.length > 0 &&
+    containsBlankToken(rawFillBlankReading)
+      ? rawFillBlankReading
+      : undefined
 
   const handleInputKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (isImeComposing(event.nativeEvent)) return
@@ -422,6 +437,12 @@ export const ExercisePromptRenderer = ({
               blankPreviewValue
             )}
           </p>
+          {fillBlankReadingTemplate && (
+            <p className="inline-block text-xs sm:text-sm font-mono font-bold text-blue-700 bg-blue-50/80 border border-blue-200/80 px-3 py-1.5 rounded-xl">
+              {trackConfig.readingLabel}:{' '}
+              {formatSentenceTemplateWithBlank(fillBlankReadingTemplate, '')}
+            </p>
+          )}
           {parsedContent.translation && (
             <p className="text-sm text-slate-500 font-medium">
               Artinya: “{parsedContent.translation}”
@@ -622,11 +643,17 @@ export const ExercisePromptRenderer = ({
               {!isCheckpoint && parsedContent.romaji && (
                 <button
                   type="button"
-                  onClick={() =>
+                  onClick={() => {
+                    if (isMandarin) {
+                      setHiddenSentenceRomajiExerciseId((prev) =>
+                        prev === exercise.id ? null : exercise.id
+                      )
+                      return
+                    }
                     setRomajiShownExerciseId((prev) =>
                       prev === exercise.id ? null : exercise.id
                     )
-                  }
+                  }}
                   className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl border border-blue-200 bg-blue-50/70 hover:bg-blue-100 text-[11px] font-brand font-extrabold text-blue-700 transition-colors cursor-pointer"
                 >
                   {romajiIsIpa

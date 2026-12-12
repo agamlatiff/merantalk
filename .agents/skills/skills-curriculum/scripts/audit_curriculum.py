@@ -1341,7 +1341,97 @@ def audit_sql(files: list[str], lang: str, strict: bool, output: str) -> int:
                     "line": ex["line"],
                     "id": eid,
                     "char": trad_match.group(0),
-                    "message": f"Mandarin HSK 1 exercise must use Simplified Hanzi only (found Traditional '{trad_match.group(0)}')",
+                    "message": f"Mandarin exercise must use Simplified Hanzi only (found Traditional '{trad_match.group(0)}')",
+                })
+            ex_pinyin = str(content.get("pinyin") or content.get("romaji") or "").strip()
+            if ex_pinyin and PINYIN_SLASH_WRAP_RE.match(ex_pinyin):
+                errors.append({
+                    "rule": "pinyin_wrapped_in_ipa_slashes",
+                    "file": ex["file"],
+                    "line": ex["line"],
+                    "id": eid,
+                    "pinyin": ex_pinyin,
+                    "message": "Mandarin exercise Pinyin must use tone diacritics without IPA /.../ slashes",
+                })
+            if ex["ex_type"] == "writing_trace":
+                exp_strokes = content.get("expected_strokes")
+                if not ex_pinyin or not isinstance(exp_strokes, int) or exp_strokes < 1:
+                    errors.append({
+                        "rule": "zh_writing_trace_missing_pinyin_or_strokes",
+                        "file": ex["file"],
+                        "line": ex["line"],
+                        "id": eid,
+                        "message": "Mandarin writing_trace requires non-empty Pinyin and positive integer expected_strokes",
+                    })
+
+    if lang.lower() == "zh":
+        zh_u0_unit_ids = {
+            uid for uid, u in units_state.items()
+            if u.get("order_index") == 0 and u.get("unit_type") == "curriculum"
+        }
+        zh_u0_lessons = {
+            lid: l for lid, l in lessons_state.items()
+            if l.get("unit_id") in zh_u0_unit_ids
+        }
+        if len(zh_u0_lessons) >= 4:
+            u0_exercises = [
+                (eid, ex) for eid, ex in exercises_state.items()
+                if ex.get("lesson_id") in zh_u0_lessons
+            ]
+            u0_wt_count = sum(1 for _, ex in u0_exercises if ex["ex_type"] == "writing_trace")
+            if u0_wt_count < 6:
+                first_l = next(iter(zh_u0_lessons.values()))
+                errors.append({
+                    "rule": "zh_unit0_insufficient_writing_trace",
+                    "file": first_l["file"],
+                    "line": first_l["line"],
+                    "writing_trace_count": u0_wt_count,
+                    "message": f"Mandarin Unit 0 must teach foundational PRC Hanzi strokes first (>= 6 writing_trace exercises, found {u0_wt_count})",
+                })
+            u0_phonetic_hits = 0
+            for eid, ex in u0_exercises:
+                try:
+                    content = json.loads(ex["content_raw"])
+                except (KeyError, TypeError, json.JSONDecodeError):
+                    content = {}
+                if not isinstance(content, dict):
+                    content = {}
+                u0_ex_type = ex["ex_type"]
+                u0_blob = " ".join([
+                    ex["prompt"],
+                    json.dumps(content, ensure_ascii=False),
+                ])
+                if PINYIN_TONE_MARK_RE.search(u0_blob):
+                    u0_phonetic_hits += 1
+                u0_pinyin = str(content.get("pinyin") or content.get("romaji") or "").strip()
+                if u0_ex_type == "fill_blank":
+                    tmpl = str(content.get("sentence_template") or "")
+                    if HANZI_CHAR_RE.search(tmpl) and "[blank]" not in u0_pinyin and "___" not in u0_pinyin:
+                        errors.append({
+                            "rule": "zh_unit0_fill_blank_missing_pinyin_guide",
+                            "file": ex["file"],
+                            "line": ex["line"],
+                            "id": eid,
+                            "message": "Mandarin Unit 0 fill_blank with Hanzi sentence_template must provide content.pinyin with [blank] guide",
+                        })
+                elif u0_ex_type == "sentence_builder":
+                    tokens = content.get("tokens") or []
+                    if any(HANZI_CHAR_RE.search(str(tok)) for tok in tokens) and not u0_pinyin:
+                        errors.append({
+                            "rule": "zh_unit0_sentence_builder_missing_pinyin",
+                            "file": ex["file"],
+                            "line": ex["line"],
+                            "id": eid,
+                            "message": "Mandarin Unit 0 sentence_builder with Hanzi tokens must provide content.pinyin guide",
+                        })
+            if u0_phonetic_hits < 6:
+                first_l = next(iter(zh_u0_lessons.values()))
+                errors.append({
+                    "rule": "zh_unit0_missing_pinyin_phonetics",
+                    "file": first_l["file"],
+                    "line": first_l["line"],
+                    "phonetic_hits": u0_phonetic_hits,
+                    "message": "Mandarin Unit 0 must drill Pinyin tones & consonant/vowel sounds before full sentences",
                 })
 
     # 5. Flashcard decks & cards validation

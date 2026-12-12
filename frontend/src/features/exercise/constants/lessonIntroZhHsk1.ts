@@ -7,312 +7,312 @@ import type { LessonIntroDeck } from './lessonIntroUtils'
 export const LESSON_INTRO_DECKS_ZH_HSK1: Record<string, LessonIntroDeck> = {
   "zh-hsk1-u0-empat-nada": {
     "headline": "Mengenal Empat Nada Dasar Mandarin",
-    "subtitle": "Pahami nada, bunyi Pinyin, dan aksara inti sebelum latihan (mengenal empat nada dasar mandarin).",
+    "subtitle": "Pahami kontur 4+1 nada Pinyin, vokal a, dan 2 goresan Hanzi pertama sebelum berlatih.",
     "items": [
       {
         "symbol": "妈",
-        "reading": "mā",
+        "reading": "mā (ā • 55)",
         "meaning": "ibu (Nada 1 datar tinggi)",
-        "mnemonic": "Nada 1 tinggi stabil seperti menahan suara 'aaa—'.",
+        "mnemonic": "Tahan tinggi rata seperti menahan suara 'aaa—'.",
         "speakText": "妈"
       },
       {
         "symbol": "茶",
-        "reading": "chá",
+        "reading": "chá (á • 35)",
         "meaning": "teh (Nada 2 naik tajam)",
-        "mnemonic": "Nada 2 naik dari tengah ke atas seperti bertanya 'ha?!'.",
+        "mnemonic": "Suara naik menanjak seperti bertanya 'ha?!'.",
         "speakText": "茶"
       },
       {
         "symbol": "马",
-        "reading": "mǎ",
+        "reading": "mǎ (ǎ • 214)",
         "meaning": "kuda (Nada 3 turun-naik)",
-        "mnemonic": "Nada 3 turun rendah di tenggorokan lalu naik sedikit.",
+        "mnemonic": "Turun rendah ke tenggorokan lalu memantul naik.",
         "speakText": "马"
       },
       {
         "symbol": "骂",
-        "reading": "mà",
+        "reading": "mà (à • 51)",
         "meaning": "memarahi (Nada 4 jatuh tegas)",
-        "mnemonic": "Nada 4 jatuh tajam dan pendek seperti perintah tegas 'Stop!'.",
+        "mnemonic": "Sentakkan cepat ke bawah seperti perintah tegas 'Stop!'.",
         "speakText": "骂"
       },
       {
         "symbol": "吗",
         "reading": "ma (nada netral)",
-        "meaning": "apakah (Nada Netral)",
-        "mnemonic": "Diucapkan sangat singkat dan ringan tanpa tekanan nada.",
+        "meaning": "partikel tanya (Nada Netral polos)",
+        "mnemonic": "Tanpa tanda nada di atas vokal: singkat dan ringan (māma).",
         "speakText": "吗"
       },
       {
-        "symbol": "八",
-        "reading": "bā",
-        "meaning": "delapan (Nada 1)",
-        "mnemonic": "Dua sayap berpisah melambangkan angka 8 (keberuntungan).",
-        "speakText": "八"
+        "symbol": "一 / 二",
+        "reading": "yī • èr",
+        "meaning": "satu (1 goresan) & dua (2 goresan)",
+        "mnemonic": "Goresan mendatar (héng) selalu ditarik rapi dari kiri ke kanan, atas ke bawah.",
+        "speakText": "一"
       }
     ],
     "zeroBeginnerGuide": {
-      "title": "Baru Belajar Mandarin dari Nol? Pahami 3 Prinsip Kilat Ini Dulu",
+      "title": "Baru Belajar Mandarin dari Nol? Pahami 3 Prinsip Pinyin & Goresan Ini",
       "cards": [
         {
-          "badge": "1 • Nada Mengubah Arti",
-          "heading": "Mandarin Punya 4 Nada Utama",
-          "description": "Suku kata sama seperti 'ma' berubah total artinya menurut naik-turun suara: mā (ibu), má (rami), mǎ (kuda), mà (memarahi).",
-          "example": "妈 mā · 麻 má · 马 mǎ · 骂 mà"
+          "badge": "1 • 4+1 Nada Mengubah Arti",
+          "heading": "Sama Ejaan, Beda Nada = Beda Arti Total",
+          "description": "Huruf Latin 'ma' punya 4 nada utama (ā datar, á naik, ǎ turun-naik, à jatuh) plus Nada Netral polos tanpa tanda nada.",
+          "example": "mā (ibu) · má (rami) · mǎ (kuda) · mà (memarahi)"
         },
         {
-          "badge": "2 • Pinyin Bukan Bahasa Inggris",
-          "heading": "Bantu Baca Pakai Ejaan Latin Pinyin",
-          "description": "Semua kata Hanzi selalu disertai panduan Pinyin (mīngtiān, xièxie) agar pemula langsung bisa membaca sebelum hafal aksara.",
-          "example": "你好 nǐ hǎo · 谢谢 xièxie"
+          "badge": "2 • Huruf Pinyin Bukan Inggris",
+          "heading": "Kuasai Bunyi Pinyin A–Z Sebelum Kalimat",
+          "description": "Unit 0 melatihmu membedakan konsonan berhembus (p/t/k/q/c/ch), lidah gulung (zh/ch/sh/r), dan vokal bulat ü terlebih dahulu.",
+          "example": "b vs p · j/q/x · zh/ch/sh vs z/c/s"
         },
         {
-          "badge": "3 • Aksara Sederhana Resmi",
-          "heading": "Setiap Hanzi Punya Makna Gambar & Urutan",
-          "description": "Di HSK 1 kita menggunakan Hanzi Sederhana standar Tiongkok (PRC) dengan aturan menulis konsisten kiri-ke-kanan, atas-ke-bawah.",
-          "example": "人 (orang) · 日 (hari) · 好 (baik)"
+          "badge": "3 • 14 Goresan Hanzi Pertama",
+          "heading": "Tulis Aksara Sederhana (PRC) dengan Urutan Baku",
+          "description": "Di tiap pelajaran Unit 0 kamu langsung berlatih menulis 14 Hanzi paling dasar (一, 二, 三, 人, 十, 大, 口, 日, 山, 水, 女, 月, 火, 好).",
+          "example": "Kiri → Kanan · Atas → Bawah · Tutup kotak terakhir"
         }
       ]
     }
   },
   "zh-hsk1-u0-sandhi-nada": {
     "headline": "Membedakan Perubahan Nada saat Berbicara",
-    "subtitle": "Pahami nada, bunyi Pinyin, dan aksara inti sebelum latihan (membedakan perubahan nada saat berbicara).",
+    "subtitle": "Kuasai aturan sandhi 3+3, perubahan 不 (bù) & 一 (yī), serta goresan 三 dan 人.",
     "items": [
       {
         "symbol": "你好",
         "reading": "nǐ hǎo (dibaca ní hǎo)",
         "meaning": "halo (sandhi 3+3 → 2+3)",
-        "mnemonic": "Dua Nada 3 bertemu membuat yang pertama naik ke Nada 2!",
+        "mnemonic": "Dua Nada 3 bertemu memicu suku kata pertama naik menjadi Nada 2.",
         "speakText": "你好"
       },
       {
-        "symbol": "可以",
-        "reading": "kěyǐ (dibaca kéyǐ)",
-        "meaning": "boleh / bisa",
-        "mnemonic": "Juga berubah menjadi kéyǐ saat diucapkan berurutan.",
-        "speakText": "可以"
+        "symbol": "很好",
+        "reading": "hěn hǎo (dibaca hén hǎo)",
+        "meaning": "sangat baik (sandhi 3+3 → 2+3)",
+        "mnemonic": "Pinyin tetap tertulis 3+3, tapi lidah membacanya hén hǎo.",
+        "speakText": "很好"
       },
       {
         "symbol": "不是",
         "reading": "bú shì",
-        "meaning": "bukan / tidak benar (bù → bú)",
-        "mnemonic": "不 sebelum Nada 4 selalu naik tajam menjadi bú!",
+        "meaning": "bukan (bù → bú sebelum Nada 4)",
+        "mnemonic": "不 selalu naik menjadi Nada 2 setiap kali bertemu Nada 4.",
         "speakText": "不是"
       },
       {
         "symbol": "不客气",
         "reading": "bú kèqi",
         "meaning": "sama-sama (bù → bú)",
-        "mnemonic": "Bentuk balasan sopan ketika seseorang berterima kasih.",
+        "mnemonic": "Balasan sopan dengan pola sandhi bú di depan kè (Nada 4).",
         "speakText": "不客气"
       },
       {
-        "symbol": "一个",
-        "reading": "yí ge",
-        "meaning": "satu buah / seorang (yī → yí)",
-        "mnemonic": "一 sebelum Nada 4 dibaca naik menjadi yí ge.",
+        "symbol": "一个 / 一天",
+        "reading": "yí ge • yì tiān",
+        "meaning": "yī → yí (depan N4) / yì (depan N1-3)",
+        "mnemonic": "Angka satu yī naik ke yí sebelum Nada 4, turun ke yì sebelum Nada 1–3.",
         "speakText": "一个"
       },
       {
-        "symbol": "很好",
-        "reading": "hěn hǎo (dibaca hén hǎo)",
-        "meaning": "sangat baik / baik",
-        "mnemonic": "Dua Nada 3 bertemu membuat 很 diucapkan naik.",
-        "speakText": "很好"
+        "symbol": "三 / 人",
+        "reading": "sān • rén",
+        "meaning": "tiga (3 goresan) & orang (2 goresan)",
+        "mnemonic": "Panjangkan garis ketiga pada 三, dan tarik kaki kiri 人 lebih dulu.",
+        "speakText": "三"
       }
     ]
   },
   "zh-hsk1-u0-konsonan-bpmf": {
     "headline": "Melafalkan Konsonan Bibir & Lidah Depan",
-    "subtitle": "Pahami nada, bunyi Pinyin, dan aksara inti sebelum latihan (melafalkan konsonan bibir & lidah depan).",
+    "subtitle": "Bedakan pasangan tanpa angin vs berhembus kuat (b/p, d/t), n vs l, vokal e, serta 十 dan 大.",
     "items": [
       {
         "symbol": "爸爸",
         "reading": "bàba",
-        "meaning": "ayah (b tanpa hembusan angin)",
-        "mnemonic": "Konsonan 'b' berbunyi seperti 'p' lembut tanpa letupan napas.",
+        "meaning": "ayah (b lembut tanpa angin)",
+        "mnemonic": "Mirip 'p' ringan pada 'apa' tanpa meniupkan tisu.",
         "speakText": "爸爸"
       },
       {
         "symbol": "朋友",
         "reading": "péngyou",
         "meaning": "teman (p berhembus angin kuat)",
-        "mnemonic": "Berbeda dengan b, huruf 'p' meniupkan angin kuat keluar mulut.",
+        "mnemonic": "Hembuskan napas kuat keluar mulut saat menyebut 'p'.",
         "speakText": "朋友"
-      },
-      {
-        "symbol": "米饭",
-        "reading": "mǐfàn",
-        "meaning": "nasi (bunyi m & f)",
-        "mnemonic": "Huruf m dan f diucapkan jelas seperti di bahasa Indonesia.",
-        "speakText": "米饭"
       },
       {
         "symbol": "大",
         "reading": "dà",
-        "meaning": "besar (d tanpa hembusan)",
-        "mnemonic": "Huruf d mirip t lembut tanpa meniupkan tisu.",
+        "meaning": "besar (d tanpa angin · 3 goresan)",
+        "mnemonic": "Lidah menyentuh gusi atas tanpa letupan udara keras.",
         "speakText": "大"
       },
       {
         "symbol": "他",
         "reading": "tā",
-        "meaning": "dia laki-laki (t berhembus)",
-        "mnemonic": "Huruf t mengeluarkan letupan angin kuat.",
+        "meaning": "dia laki-laki (t berhembus kuat)",
+        "mnemonic": "Pasangan berangin dari huruf d (dà vs tā).",
         "speakText": "他"
       },
       {
         "symbol": "牛奶",
         "reading": "niúnǎi",
-        "meaning": "susu sapi (n vs l)",
-        "mnemonic": "Bedakan aliran sengau hidung pada n vs l yang terbuka.",
+        "meaning": "susu sapi (n sengau hidung vs l)",
+        "mnemonic": "Alirkan udara lewat hidung untuk n, buka samping lidah untuk l.",
         "speakText": "牛奶"
+      },
+      {
+        "symbol": "喝 / 十",
+        "reading": "hē • shí",
+        "meaning": "minum (vokal -e dalam) & sepuluh (2 goresan)",
+        "mnemonic": "Vokal tunggal 'e' berbunyi 'eu' tenggorokan; huruf 十 mendatar dulu.",
+        "speakText": "喝"
       }
     ]
   },
   "zh-hsk1-u0-konsonan-jqx": {
     "headline": "Konsonan Datar j/q/x & g/k/h",
-    "subtitle": "Pahami nada, bunyi Pinyin, dan aksara inti sebelum latihan (konsonan datar j/q/x & g/k/h).",
+    "subtitle": "Latih bunyi bibir datar j/q/x, letupan tenggorokan g/k, serta urutan kotak 口 dan 日.",
     "items": [
       {
         "symbol": "请问",
         "reading": "qǐngwèn",
-        "meaning": "permisi tanya (q berhembus datar)",
-        "mnemonic": "Konsonan 'q' bukan dibaca 'k', melainkan 'ch' lembut sambil tersenyum!",
+        "meaning": "permisi tanya (q = ch tipis berangin)",
+        "mnemonic": "Bibir melebar tersenyum + angin ringan (bukan bunyi 'k'!).",
         "speakText": "请问"
       },
       {
         "symbol": "谢谢",
         "reading": "xièxie",
-        "meaning": "terima kasih (x desis datar)",
-        "mnemonic": "Tarik sudut bibir tersenyum lalu desiskan 'sy' lembut.",
+        "meaning": "terima kasih (x = sy tipis datar)",
+        "mnemonic": "Desis lembut dengan permukaan lidah rata.",
         "speakText": "谢谢"
       },
       {
         "symbol": "叫",
         "reading": "jiào",
-        "meaning": "bernama / dipanggil (j datar)",
-        "mnemonic": "Bunyi mirip 'c/j' ringan sambil bibir datar.",
+        "meaning": "bernama (j = c tipis tanpa angin)",
+        "mnemonic": "Posisi lidah sama dengan q/x namun tanpa tiupan angin.",
         "speakText": "叫"
       },
       {
         "symbol": "高兴",
         "reading": "gāoxìng",
-        "meaning": "senang / gembira (g tanpa angin)",
-        "mnemonic": "Konsonan g lembut tanpa dorongan angin dari tenggorokan.",
+        "meaning": "senang (g pangkal lidah tanpa angin)",
+        "mnemonic": "G lembut tanpa hentakan, disusul desis x bernada 4.",
         "speakText": "高兴"
       },
       {
         "symbol": "看",
         "reading": "kàn",
-        "meaning": "melihat / membaca (k berhembus)",
-        "mnemonic": "Hembuskan napas kuat untuk k agar beda dari g.",
+        "meaning": "melihat / membaca (k berhembus kuat)",
+        "mnemonic": "Pasangan berangin dari konsonan g.",
         "speakText": "看"
       },
       {
-        "symbol": "喝",
-        "reading": "hē",
-        "meaning": "minum (h tenggorokan lembut)",
-        "mnemonic": "Vokal 'e' setelah h dibaca 'eu' dalam.",
-        "speakText": "喝"
+        "symbol": "口 / 日",
+        "reading": "kǒu • rì",
+        "meaning": "mulut (3 goresan) & hari (4 goresan)",
+        "mnemonic": "Pintu bawah kotak selalu ditutup paling akhir!",
+        "speakText": "口"
       }
     ]
   },
   "zh-hsk1-u0-lidah-gulung": {
     "headline": "Lidah Gulung zh/ch/sh/r & Datar z/c/s",
-    "subtitle": "Pahami nada, bunyi Pinyin, dan aksara inti sebelum latihan (lidah gulung zh/ch/sh/r & datar z/c/s).",
+    "subtitle": "Bedakan bunyi lidah melengkung vs datar, vokal dengung -i, serta simetri aksara 山 dan 水.",
     "items": [
       {
         "symbol": "中国",
         "reading": "Zhōngguó",
-        "meaning": "Tiongkok (zh lidah melengkung)",
-        "mnemonic": "Gulung ujung lidah menyentuh langit-langit atas.",
+        "meaning": "Tiongkok (zh lidah menggulung ke atas)",
+        "mnemonic": "Tekuk ujung lidah menyentuh langit-langit atas.",
         "speakText": "中国"
       },
       {
         "symbol": "吃",
         "reading": "chī",
-        "meaning": "makan (ch lidah gulung + angin)",
-        "mnemonic": "Vokal i setelah zh/ch/sh/r tidak dibaca 'i', melainkan dengung netral.",
+        "meaning": "makan (ch gulung + vokal -i dengung)",
+        "mnemonic": "Jangan baca 'chi' terbuka! Pertahankan lidah tergulung.",
         "speakText": "吃"
       },
       {
         "symbol": "老师",
         "reading": "lǎoshī",
-        "meaning": "guru (sh lidah gulung)",
-        "mnemonic": "Bunyikan 'sy' tebal dengan lidah tergulung ke atas.",
+        "meaning": "guru (sh gulung + -i dengung)",
+        "mnemonic": "Bunyi 'sy' tebal dengan lidah tergulung ke belakang.",
         "speakText": "老师"
       },
       {
         "symbol": "热",
         "reading": "rè",
-        "meaning": "panas (r tidak bergetar)",
-        "mnemonic": "Jangan getarkan lidah seperti 'r' Indonesia!",
+        "meaning": "panas (r tanpa getaran!)",
+        "mnemonic": "Berbeda total dari 'r' Indonesia — tidak boleh bergetar.",
         "speakText": "热"
       },
       {
         "symbol": "再见",
         "reading": "zàijiàn",
-        "meaning": "sampai jumpa (z lidah datar)",
-        "mnemonic": "Lidah datar di belakang gigi atas untuk z/c/s.",
+        "meaning": "sampai jumpa (z lidah datar di gigi)",
+        "mnemonic": "Ujung lidah rata di belakang gigi atas untuk z/c/s.",
         "speakText": "再见"
       },
       {
-        "symbol": "菜",
-        "reading": "cài",
-        "meaning": "masakan / sayur (c = ts berhembus!)",
-        "mnemonic": "Ingat: 'c' Mandarin selalu berbunyi 'ts!' dengan hembusan angin.",
+        "symbol": "菜 / 山 / 水",
+        "reading": "cài • shān • shuǐ",
+        "meaning": "c = ts berangin • gunung & air",
+        "mnemonic": "c dibaca 'ts' bertiup; pada 山 dan 水 gambar garis tengah lebih dulu.",
         "speakText": "菜"
       }
     ]
   },
   "zh-hsk1-u0-vokal-yu": {
     "headline": "Vokal Khusus ü & Ejaan ju/qu/xu",
-    "subtitle": "Pahami nada, bunyi Pinyin, dan aksara inti sebelum latihan (vokal khusus ü & ejaan ju/qu/xu).",
+    "subtitle": "Pahami bibir bulat ü, penghapusan titik setelah j/q/x/y, akhiran -n/-ng, serta 女 dan 月.",
     "items": [
       {
         "symbol": "女",
         "reading": "nǚ",
-        "meaning": "perempuan (vokal ü bertitik)",
-        "mnemonic": "Lidah di posisi 'i', bibir membulat monyong seperti 'u'.",
+        "meaning": "perempuan (vokal ü bertitik · 3 goresan)",
+        "mnemonic": "Lidah mengucap 'i', bibir membulat monyong seperti 'u'.",
         "speakText": "女"
       },
       {
         "symbol": "绿茶",
         "reading": "lǜchá",
-        "meaning": "teh hijau (nǚ & lǜ tetap tulis ü)",
-        "mnemonic": "Di atas n dan l, titik dua ü tetap ditulis agar beda dari lu.",
+        "meaning": "teh hijau (n & l tetap menulis titik ü)",
+        "mnemonic": "Titik dua dipertahankan agar lǜ (hijau) beda dari lù (jalan).",
         "speakText": "绿茶"
       },
       {
         "symbol": "去",
         "reading": "qù",
-        "meaning": "pergi (ditulis qu, dibaca qǜ)",
-        "mnemonic": "Sesudah j, q, x, y — dua titik di atas ü dihapus secara resmi!",
+        "meaning": "pergi (ditulis qu, tetap dibaca qǜ)",
+        "mnemonic": "Sesudah j, q, x, y — dua titik ü dihapus penulisannya.",
         "speakText": "去"
       },
       {
         "symbol": "学习",
         "reading": "xuéxí",
-        "meaning": "belajar (x + üe ditulis xue)",
-        "mnemonic": "Pelafalan xué tetap memakai mulut bulat ü meluncur ke é.",
+        "meaning": "belajar (x + üe ditulis xué)",
+        "mnemonic": "Tetap awali mulut bulat ü lalu luncurkan ke é.",
         "speakText": "学习"
       },
       {
-        "symbol": "月",
-        "reading": "yuè",
-        "meaning": "bulan kalender (y + üe ditulis yue)",
-        "mnemonic": "Dipakai untuk menyebut 12 nama bulan di kalender.",
+        "symbol": "月 / 二",
+        "reading": "yuè • èr",
+        "meaning": "bulan (4 goresan) & dua (akhir -er)",
+        "mnemonic": "y + üe menjadi yue; vokal èr mengangkat ujung lidah.",
         "speakText": "月"
       },
       {
-        "symbol": "二",
-        "reading": "èr",
-        "meaning": "dua (vokal retrofleks -er)",
-        "mnemonic": "Angkat ujung lidah ke atas saat mengucap -er.",
-        "speakText": "二"
+        "symbol": "朋友",
+        "reading": "péngyou",
+        "meaning": "teman (akhiran sengau belakang -ng)",
+        "mnemonic": "Bedakan sengau pangkal -ng vs sengau depan -n (hěn).",
+        "speakText": "朋友"
       }
     ]
   },

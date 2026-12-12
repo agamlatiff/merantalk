@@ -180,6 +180,35 @@ COMMIT;
         self.assertIn("pinyin_wrapped_in_ipa_slashes", err_rules)
         self.assertNotIn("writing_trace_missing_character", err_rules)
 
+    def test_mandarin_unit0_phonetics_first_gate(self) -> None:
+        up_lines = [
+            "BEGIN;",
+            "INSERT INTO units (\"id\", \"level_id\", \"title\", \"description\", \"unit_type\", \"order_index\", \"created_at\") VALUES ('u-zh-u0', 'a198e0df-4b39-48dc-84e5-9a99f2fd4cb8', 'Fondasi Nada Pinyin', 'Kenali empat nada dan konsonan Pinyin dasar.', 'curriculum', 0, '2026-12-10T00:00:00+00:00');",
+        ]
+        for idx in range(1, 5):
+            up_lines.append(
+                f"INSERT INTO lessons (\"id\", \"unit_id\", \"title\", \"xp_reward\", \"order_index\", \"created_at\", \"slug\", \"icon_name\", \"short_title\") VALUES ('l-zh-u0-{idx}', 'u-zh-u0', 'Latih Nada Dasar {idx}', 20, {idx}, '2026-12-10T00:00:00+00:00', 'zh-hsk1-u0-l{idx}', 'cards', 'Latih Nada Dasar {idx}');"
+            )
+        # Only 1 writing_trace (< 6) + fill_blank with Hanzi missing [blank] pinyin
+        up_lines.append(
+            "INSERT INTO exercises (\"id\", \"lesson_id\", \"grammar_point_id\", \"skill_pillar\", \"exercise_type\", \"prompt\", \"content\", \"correct_answer\", \"acceptable_answers\", \"diagnostic_rubric\", \"explanation\", \"order_index\", \"created_at\") VALUES "
+            "('e-u0-wt1', 'l-zh-u0-1', NULL, 'writing', 'writing_trace', 'Tulis goresan 人:', '{\"hanzi\":\"人\",\"pinyin\":\"rén\",\"expected_strokes\":2}'::jsonb, '{\"character\":\"人\"}'::jsonb, NULL, NULL, 'Ok.', 1, '2026-12-10T00:00:00+00:00'),"
+            "('e-u0-fb-no-pinyin', 'l-zh-u0-1', NULL, 'reading', 'fill_blank', 'Lengkapi:', '{\"sentence_template\":\"我爱[blank]。\",\"options\":[\"妈妈\",\"爸爸\"]}'::jsonb, '{\"selected\":\"妈妈\"}'::jsonb, NULL, NULL, 'Ok.', 2, '2026-12-10T00:00:00+00:00');"
+        )
+        up_lines.append("COMMIT;")
+        rc, rep = self._run_sql(
+            {
+                "0006_u0.up.sql": "\n".join(up_lines) + "\n",
+                "0006_u0.down.sql": "BEGIN;\nDELETE FROM units WHERE id = 'u-zh-u0';\nCOMMIT;\n",
+            },
+            lang="zh",
+            strict=True,
+        )
+        self.assertEqual(rc, 1)
+        err_rules = {e["rule"] for e in rep["errors"]}
+        self.assertIn("zh_unit0_insufficient_writing_trace", err_rules)
+        self.assertIn("zh_unit0_fill_blank_missing_pinyin_guide", err_rules)
+
 
 if __name__ == "__main__":
     unittest.main()
