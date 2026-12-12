@@ -27,6 +27,7 @@ import {
   supportsKanaBoard,
   supportsMandarinPinyinStudio,
 } from '@/shared/constants/languageCatalog'
+import { useInfiniteSlice } from '@/shared/hooks/useInfiniteSlice'
 import { GrammarEditorialCard } from '@/features/curriculum/components/GrammarEditorialCard'
 import { GrammarHeroIllustration } from '@/features/curriculum/components/GrammarHeroIllustration'
 import { TierUpgradeBanner } from '@/shared/components/ui/TierUpgradeBanner'
@@ -249,6 +250,17 @@ export const GrammarPage = () => {
   const trackConfig = getLanguageTrackConfig(activeLanguageCode)
   const isMandarinTrack = supportsMandarinPinyinStudio(activeLanguageCode)
   const examBadgePrefix = trackConfig.examFramework
+  const {
+    visibleCount: grammarVisibleCount,
+    hasMore: hasMoreGrammar,
+    attachSentinel: attachGrammarSentinel,
+  } = useInfiniteSlice(
+    filteredPoints.length,
+    8,
+    8,
+    `${activeLanguageCode}:${levelFilter}:${categoryFilter}:${reviewFilter}:${searchQuery}:${filteredPoints.length}`
+  )
+  const visibleGrammarPoints = filteredPoints.slice(0, grammarVisibleCount)
   const allRangeLabel = isJapaneseTrack
     ? 'N5–N1'
     : `${levelCodes[0] ?? 'A1'}–${levelCodes[levelCodes.length - 1] ?? 'C2'}`
@@ -499,7 +511,7 @@ export const GrammarPage = () => {
           </div>
         ) : (
           <div className="space-y-4">
-            {filteredPoints.map((point, pointIdx) => (
+            {visibleGrammarPoints.map((point, pointIdx) => (
               <GrammarEditorialCard
                 key={point.id}
                 point={point}
@@ -507,6 +519,14 @@ export const GrammarPage = () => {
                 languageCode={activeLanguageCode}
               />
             ))}
+            {hasMoreGrammar && (
+              <div
+                ref={attachGrammarSentinel}
+                className="py-3 text-center text-xs font-semibold text-slate-400"
+              >
+                Memuat materi grammar berikutnya ({visibleGrammarPoints.length}/{filteredPoints.length})...
+              </div>
+            )}
           </div>
         )}
       </main>

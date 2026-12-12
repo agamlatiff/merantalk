@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState, type FC } from 'react'
-import { ArrowUp, CaretDown, Crosshair, ListNumbers, MagnifyingGlass } from '@phosphor-icons/react'
+import { ArrowUp, Crosshair, ListNumbers, MagnifyingGlass } from '@phosphor-icons/react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { Progress } from '@/components/ui/progress'
 import {
   Select,
   SelectContent,
@@ -11,6 +10,7 @@ import {
 } from '@/components/ui/select'
 import type { CurriculumResponse } from "@/features/curriculum/types/curriculum"
 import { useCurriculumMapView } from "@/features/curriculum/hooks/useCurriculumMapView"
+import { useInfiniteSlice } from '@/shared/hooks/useInfiniteSlice'
 import { MAP_STAGE_TOKENS } from "@/features/curriculum/tokens/curriculumTokens"
 import type { GuestLoginPromptReason } from '@/features/auth/components/GuestLoginPromptModal'
 import { Skeleton } from '@/shared/components/ui/Skeleton'
@@ -145,19 +145,16 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
     }
   }, [units])
 
-  // Render-time reset whenever curriculum language/level/unit count changes (React 19 safe, no setState in useEffect)
+  // Infinite-scroll batching whenever curriculum language/level/unit count changes
   const batchResetKey = `${curriculum?.language?.code ?? ''}:${curriculum?.level?.code ?? ''}:${units.length}`
-  const [prevBatchKey, setPrevBatchKey] = useState(batchResetKey)
-  const [visibleCount, setVisibleCount] = useState(() =>
-    computeInitialVisibleCount(units.length, activeUnitIndex)
-  )
+  const initialBatch = computeInitialVisibleCount(units.length, activeUnitIndex)
+  const {
+    visibleCount: effectiveVisibleCount,
+    hasMore: hasMoreUnits,
+    attachSentinel: attachUnitsSentinel,
+    ensureVisibleIndex,
+  } = useInfiniteSlice(units.length, initialBatch, 5, batchResetKey)
 
-  if (prevBatchKey !== batchResetKey) {
-    setPrevBatchKey(batchResetKey)
-    setVisibleCount(computeInitialVisibleCount(units.length, activeUnitIndex))
-  }
-
-  const effectiveVisibleCount = Math.min(visibleCount, units.length)
   const visibleUnits = useMemo(
     () => units.slice(0, effectiveVisibleCount),
     [units, effectiveVisibleCount]
@@ -183,7 +180,7 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
     if (typeof document === 'undefined') return
     const targetIndex = unitIndexByNumber.get(unitNumber) ?? -1
     if (targetIndex >= effectiveVisibleCount) {
-      setVisibleCount(targetIndex + 1)
+      ensureVisibleIndex(targetIndex)
       window.requestAnimationFrame(() => {
         window.setTimeout(() => {
           const target = document.getElementById(`unit-section-${unitNumber}`)
@@ -308,10 +305,6 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
       </div>
     )
   }
-
-  const remainingUnitsCount = Math.max(0, units.length - effectiveVisibleCount)
-  const batchProgressPercent =
-    units.length > 0 ? Math.round((effectiveVisibleCount / units.length) * 100) : 0
 
   return (
     <div className={`space-y-4 select-none ${className}`}>
@@ -454,39 +447,13 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
                   />
                 ))}
 
-                {/* ── PROGRESSIVE UNIT BATCHING FOOTER ── */}
-                {effectiveVisibleCount < units.length && (
-                  <div className="bg-white border-2 border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-[0_4px_0_0_#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div className="space-y-2 min-w-0">
-                      <p className="font-brand font-black text-sm text-slate-800">
-                        Menampilkan {effectiveVisibleCount} dari {units.length} unit
-                      </p>
-                      <Progress
-                        value={batchProgressPercent}
-                        className="w-full sm:w-56 h-2 border-slate-200/80"
-                        indicatorClassName="bg-blue-600 from-blue-600 to-blue-600"
-                      />
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setVisibleCount((c) => Math.min(units.length, c + 5))
-                        }
-                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white border-2 border-blue-700 shadow-[0_3px_0_0_#1D4ED8] text-xs font-brand font-black transition-all active:translate-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                      >
-                        <CaretDown weight="bold" className="w-3.5 h-3.5 shrink-0" />
-                        <span>Tampilkan 5 Unit Berikutnya</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setVisibleCount(units.length)}
-                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 border-2 border-slate-200 shadow-[0_3px_0_0_#E2E8F0] text-xs font-brand font-black transition-all active:translate-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                      >
-                        <span>Tampilkan Semua ({remainingUnitsCount} lagi)</span>
-                      </button>
-                    </div>
+                {/* ── INFINITE SCROLL SENTINEL ── */}
+                {hasMoreUnits && (
+                  <div
+                    ref={attachUnitsSentinel}
+                    className="py-4 text-center text-xs font-semibold text-slate-400"
+                  >
+                    Memuat unit berikutnya ({effectiveVisibleCount}/{units.length})...
                   </div>
                 )}
               </div>

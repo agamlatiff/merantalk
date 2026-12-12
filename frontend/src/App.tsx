@@ -10,6 +10,7 @@ import {
 import { ErrorBoundary } from '@/shared/components/ui/ErrorBoundary'
 import { GlobalTopProgressBar } from '@/shared/components/ui/GlobalTopProgressBar'
 import { GlobalActionBlocker } from '@/shared/components/ui/GlobalActionBlocker'
+import { PersistentAppShell } from '@/shared/components/layout/PersistentAppShell'
 import { RouteLoadingFallback } from '@/shared/components/routing/RouteLoadingFallback'
 import { ScrollToTop } from '@/shared/components/routing/ScrollToTop'
 import { TooltipProvider } from '@/components/ui/tooltip'
@@ -132,31 +133,35 @@ function App() {
 
             {/* Previewable App Routes (Accessible to Guests in Trial Mode & Onboarded Users) */}
             <Route element={<PreviewableRoute />}>
-              <Route path="/curriculum" element={<CurriculumPage />} />
-              <Route path="/curriculum/:languageId" element={<CurriculumPage />} />
-              <Route path="/grammar" element={<GrammarPage />} />
-              <Route path="/grammar/:id" element={<GrammarDetailPage />} />
-              <Route path="/kana" element={<KanaPage />} />
-              <Route path="/kana/:script" element={<KanaPage />} />
-              <Route path="/alfabet/de" element={<GermanAlphabetPage />} />
-              <Route path="/alfabet/en" element={<EnglishAlphabetPage />} />
-              <Route path="/alfabet/zh" element={<MandarinPinyinStudioPage />} />
-              <Route path="/pinyin" element={<MandarinPinyinStudioPage />} />
-              <Route path="/pricing" element={<PricingPage />} />
+              <Route element={<PersistentAppShell />}>
+                <Route path="/curriculum" element={<CurriculumPage />} />
+                <Route path="/curriculum/:languageId" element={<CurriculumPage />} />
+                <Route path="/grammar" element={<GrammarPage />} />
+                <Route path="/grammar/:id" element={<GrammarDetailPage />} />
+                <Route path="/kana" element={<KanaPage />} />
+                <Route path="/kana/:script" element={<KanaPage />} />
+                <Route path="/alfabet/de" element={<GermanAlphabetPage />} />
+                <Route path="/alfabet/en" element={<EnglishAlphabetPage />} />
+                <Route path="/alfabet/zh" element={<MandarinPinyinStudioPage />} />
+                <Route path="/pinyin" element={<MandarinPinyinStudioPage />} />
+                <Route path="/pricing" element={<PricingPage />} />
+                <Route path="/leaderboard" element={<LeaderboardPage />} />
+                <Route path="/flashcards" element={<FlashcardPage />} />
+              </Route>
               <Route path="/roadmap" element={<Navigate to="/curriculum" replace />} />
               <Route path="/roadmap/:track" element={<Navigate to="/curriculum" replace />} />
               <Route path="/courses" element={<Navigate to="/curriculum" replace />} />
-              <Route path="/leaderboard" element={<LeaderboardPage />} />
-              <Route path="/learn/:id" element={<LearnWorkspacePage />} />
-              <Route path="/learn/:id/complete" element={<QuestCompletePage />} />
-              <Route path="/flashcards" element={<FlashcardPage />} />
               <Route path="/flashcard" element={<Navigate to="/flashcards" replace />} />
               <Route path="/career" element={<Navigate to="/curriculum" replace />} />
+              <Route path="/learn/:id" element={<LearnWorkspacePage />} />
+              <Route path="/learn/:id/complete" element={<QuestCompletePage />} />
             </Route>
 
             {/* Account-Only Protected Routes (Requires Auth + Onboarding) */}
             <Route element={<ProtectedRoute />}>
-              <Route path="/quests" element={<QuestLogPage />} />
+              <Route element={<PersistentAppShell />}>
+                <Route path="/quests" element={<QuestLogPage />} />
+              </Route>
               <Route path="/review" element={<SrsReviewPage />} />
               <Route path="/mistakes" element={<MistakeClinicPage />} />
               <Route path="/exam/:langCode/:levelCode" element={<ReadinessExamPage />} />

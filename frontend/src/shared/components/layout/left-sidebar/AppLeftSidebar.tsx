@@ -12,7 +12,9 @@ import {
 } from '@phosphor-icons/react'
 import { LOGOUT_MUTATION_KEY } from '@/shared/constants/queryKeys'
 import { triggerHaptic } from "@/shared/utils/haptics"
+import { prefetchRouteChunk } from '@/shared/utils/routePrefetch'
 import { useAppLeftSidebar } from "@/shared/hooks/layout/left-sidebar/useAppLeftSidebar"
+import { useIsInsideAppShell } from '@/shared/components/layout/AppShellContext'
 import { GuestLoginPromptModal } from '@/features/auth/components/GuestLoginPromptModal'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { SettingsModal } from './SettingsModal'
@@ -23,6 +25,14 @@ import { SettingsModal } from './SettingsModal'
  * Powered 1:1 by useAppLeftSidebar.
  */
 export const AppLeftSidebar = () => {
+  const isInsideShell = useIsInsideAppShell()
+  if (isInsideShell) {
+    return null
+  }
+  return <AppLeftSidebarContent />
+}
+
+const AppLeftSidebarContent = () => {
   const location = useLocation()
   const currentRedirectTarget = `${location.pathname}${location.search}`
   const {
@@ -88,6 +98,8 @@ export const AppLeftSidebar = () => {
                       to={item.href}
                       data-tour={item.tourId}
                       aria-label={item.label}
+                      onMouseEnter={() => prefetchRouteChunk(item.href)}
+                      onFocus={() => prefetchRouteChunk(item.href)}
                       onClick={(e) => handleNavClick(e, item.requiresAuth)}
                       className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-colors cursor-pointer relative group ${
                         item.isActive
@@ -207,6 +219,7 @@ export const AppLeftSidebar = () => {
               to={item.href}
               data-tour={item.tourId}
               aria-label={item.label}
+              onTouchStart={() => prefetchRouteChunk(item.href)}
               onClick={(e) => handleNavClick(e, item.requiresAuth)}
               className={`flex flex-col items-center gap-0.5 p-1.5 min-w-[48px] shrink-0 rounded-xl transition-all relative ${
                 item.isActive ? 'text-blue-600 font-bold' : 'text-slate-500'
