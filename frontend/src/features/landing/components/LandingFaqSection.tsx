@@ -100,7 +100,7 @@ export const LandingFaqSection = () => {
             to="/pricing"
             className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-brand font-black text-[#2563EB] hover:text-[#1D4ED8] transition-colors"
           >
-            <span>Lihat tabel perbandingan lengkap di halaman Paket &amp; Harga</span>
+            <span>Pilih paket langganan di halaman Paket &amp; Harga</span>
             <ArrowRight weight="bold" className="w-4 h-4 shrink-0" aria-hidden="true" />
           </Link>
         </div>

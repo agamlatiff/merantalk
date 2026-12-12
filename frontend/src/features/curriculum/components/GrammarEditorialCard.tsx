@@ -143,11 +143,15 @@ export const GrammarEditorialCard: FC<GrammarEditorialCardProps> = ({
       {/* ── LEFT GRAPHIC EDITORIAL COVER PANEL ── */}
       <div
         className={`relative md:w-[316px] lg:w-[356px] shrink-0 p-5 sm:p-6 ${cover.backdrop} border-b md:border-b-0 md:border-r border-slate-200/70 flex items-center justify-between gap-3 overflow-hidden`}
-        style={{
-          backgroundImage: `radial-gradient(${cover.dotHex} 1px, transparent 1px)`,
-          backgroundSize: '12px 12px',
-        }}
       >
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage: `radial-gradient(${cover.dotHex} 1px, transparent 1px)`,
+            backgroundSize: '12px 12px',
+          }}
+        />
         <GrammarCoverDecor category={point.category} />
 
         {/* Soft background motif */}

@@ -36,7 +36,7 @@ export const LandingPricingSection = () => {
         <div className="text-center max-w-2xl mx-auto">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-100/90 border border-amber-300 px-3.5 py-1 text-xs font-brand font-black text-amber-950">
             <Sparkle weight="fill" className="w-3.5 h-3.5 text-amber-600 shrink-0" aria-hidden="true" />
-            <span>Merantalk Pro · Mulai Rp 33rb/bln · Tanpa Biaya Tersembunyi</span>
+            <span>Transparan · Mulai Rp 33rb/bln</span>
           </div>
 
           <h2
@@ -46,11 +46,9 @@ export const LandingPricingSection = () => {
             Mulai gratis, naik kelas saat siap merantau.
           </h2>
 
-          <p className="mt-3 sm:mt-4 text-sm sm:text-base font-medium text-[#475569] leading-relaxed">
-            Satu akun untuk jalur <strong>Jepang (N5–N1)</strong>,{' '}
-            <strong>Inggris US (A1–C2)</strong>, <strong>Jerman (A1–C2)</strong> &amp;{' '}
-            <strong>Mandarin (HSK 1–6)</strong>. Coba N5 / A1 / HSK 1 tanpa login, lanjutkan
-            N4–N3, A2–B1 &amp; HSK 2–3 gratis dengan akun, atau buka seluruh level di Pro.
+          <p className="mt-3 text-sm sm:text-base font-medium text-[#475569] leading-relaxed">
+            Satu akun untuk Jepang, Inggris US, Jerman, dan Mandarin. Belajar dasar gratis
+            selamanya, atau buka seluruh level ujian di Pro.
           </p>
         </div>
 
@@ -123,7 +121,7 @@ export const LandingPricingSection = () => {
                 <span className="text-sm font-semibold text-[#64748B]">/ selamanya</span>
               </div>
               <p className="mt-2 text-xs sm:text-sm font-medium text-[#64748B]">
-                Langsung rasakan metode Merantalk dari nol di jalur Jepang, Inggris US, Jerman, atau Mandarin tanpa daftar.
+                Coba materi pemula langsung tanpa perlu mendaftar.
               </p>
             </div>
 
@@ -178,7 +176,7 @@ export const LandingPricingSection = () => {
                 <span className="text-sm font-semibold text-[#64748B]">/ gratis selamanya</span>
               </div>
               <p className="mt-2 text-xs sm:text-sm font-medium text-[#64748B]">
-                Satu akun gratis untuk membangun fondasi kerja, studi &amp; percakapan menengah di semua bahasa.
+                Bangun fondasi hingga tingkat menengah di semua jalur bahasa.
               </p>
             </div>
 

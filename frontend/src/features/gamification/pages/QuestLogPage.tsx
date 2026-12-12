@@ -309,14 +309,16 @@ export const QuestLogPage = () => {
             {/* RIGHT STICKY COLUMN (Monthly Badge Collectible Card + Kodi + Quick Inventory) */}
             <aside className="lg:col-span-4 lg:sticky lg:top-6 space-y-4">
               {/* ── 1. COLLECTIBLE MONTHLY BADGE + COMPACT MERA COMPANION CARD ── */}
-              <section
-                className="relative rounded-2xl border border-amber-200/90 bg-gradient-to-br from-amber-50/85 via-white to-orange-50/45 shadow-2xs overflow-hidden"
-                style={{
-                  backgroundImage:
-                    'radial-gradient(rgba(217, 119, 6, 0.12) 1px, transparent 1px)',
-                  backgroundSize: '14px 14px',
-                }}
-              >
+              <section className="relative rounded-2xl border border-amber-200/90 bg-gradient-to-br from-amber-50/85 via-white to-orange-50/45 shadow-2xs overflow-hidden">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 pointer-events-none"
+                  style={{
+                    backgroundImage:
+                      'radial-gradient(rgba(217, 119, 6, 0.12) 1px, transparent 1px)',
+                    backgroundSize: '14px 14px',
+                  }}
+                />
                 <div className="h-1.5 w-full bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500" />
 
                 <div className="relative z-10 p-4 sm:p-5 space-y-3.5">

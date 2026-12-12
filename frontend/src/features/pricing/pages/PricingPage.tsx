@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { buildAuthPathWithRedirect } from '@/shared/utils/authRedirect'
 import {
   ArrowRight,
-  CaretDown,
   Check,
   CheckCircle,
   CircleNotch,
@@ -38,8 +37,6 @@ import { triggerHaptic } from '@/shared/utils/haptics'
 import {
   FREE_TIER_FEATURES,
   GUEST_TIER_FEATURES,
-  LANDING_FAQ_ITEMS,
-  PRICING_COMPARISON_ROWS,
   PRO_BILLING_OPTIONS,
   PRO_TIER_FEATURES,
   TIER_LEVEL_BADGES,
@@ -85,7 +82,6 @@ export const PricingPage = () => {
       : 'semiannual'
 
   const [selectedCycle, setSelectedCycle] = useState<BillingCycle>(initialCycle)
-  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0)
   const [isCheckingOut, setIsCheckingOut] = useState(false)
   const [paymentBanner, setPaymentBanner] = useState<{
     tone: 'info' | 'success' | 'error'
@@ -235,10 +231,10 @@ export const PricingPage = () => {
         />
 
         {/* Hero Positioning Header */}
-        <header className="text-center max-w-2xl mx-auto space-y-3.5 pt-2">
+        <header className="text-center max-w-2xl mx-auto space-y-3 pt-2">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100/90 border border-amber-300 text-amber-950 text-xs font-brand font-black">
             <Sparkle weight="fill" className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-            <span>Merantalk Pro · Mulai Rp 33rb/bln · Tanpa Biaya Tersembunyi</span>
+            <span>Transparan · Mulai Rp 33rb/bln</span>
           </div>
 
           <h1 className="font-brand font-black text-3xl sm:text-4xl text-slate-900 tracking-tight leading-tight">
@@ -246,11 +242,8 @@ export const PricingPage = () => {
           </h1>
 
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Satu akun untuk jalur <strong>Jepang (N5–N1)</strong>,{' '}
-            <strong>Inggris US (A1–C2 / TOEFL iBT)</strong>,{' '}
-            <strong>Jerman (A1–C2 / Goethe)</strong> &amp; <strong>Mandarin (HSK 1–6)</strong>. Coba{' '}
-            <strong>N5 / A1 / HSK 1 tanpa login</strong>, lanjutkan <strong>N4–N3, A2–B1 &amp; HSK 2–3 gratis</strong>{' '}
-            dengan akun, atau buka <strong>seluruh level &amp; bebas lompat unit</strong> di Pro.
+            Satu akun untuk Jepang, Inggris US, Jerman, dan Mandarin. Belajar dasar gratis
+            selamanya, atau buka seluruh level ujian di Pro.
           </p>
         </header>
 
@@ -329,7 +322,7 @@ export const PricingPage = () => {
                   <span className="text-sm font-semibold text-slate-500">/ selamanya</span>
                 </div>
                 <p className="text-xs sm:text-sm font-medium text-slate-500 mt-2">
-                  Langsung rasakan metode Merantalk dari nol di jalur Jepang, Inggris US, Jerman, atau Mandarin tanpa perlu daftar.
+                  Coba materi pemula langsung tanpa perlu mendaftar.
                 </p>
               </div>
 
@@ -390,7 +383,7 @@ export const PricingPage = () => {
                   <span className="text-sm font-semibold text-slate-500">/ gratis selamanya</span>
                 </div>
                 <p className="text-xs sm:text-sm font-medium text-slate-500 mt-2">
-                  Satu akun gratis untuk membangun fondasi kerja, studi &amp; percakapan menengah di semua bahasa.
+                  Bangun fondasi hingga tingkat menengah di semua jalur bahasa.
                 </p>
               </div>
 
@@ -590,84 +583,16 @@ export const PricingPage = () => {
           </div>
         </section>
 
-        {/* Feature Comparison Matrix */}
-        <section className="min-w-0 bg-white border-2 border-slate-200/90 rounded-3xl overflow-hidden shadow-[0_4px_0_0_#E2E8F0]">
-          <div className="px-5 sm:px-6 py-4 border-b border-slate-100 bg-slate-50/70">
-            <h2 className="font-brand font-black text-base sm:text-lg text-slate-900">
-              Perbandingan Akses Lengkap
-            </h2>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse min-w-[560px]">
-              <thead>
-                <tr className="border-b border-slate-200 text-xs font-brand font-black uppercase tracking-wider text-slate-500">
-                  <th className="py-3.5 px-5 sm:px-6">Fitur</th>
-                  <th className="py-3.5 px-4">Tamu</th>
-                  <th className="py-3.5 px-4 text-blue-700">Paket Gratis</th>
-                  <th className="py-3.5 px-4 text-blue-700 bg-blue-50/60">Merantalk Pro</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 text-xs sm:text-sm">
-                {PRICING_COMPARISON_ROWS.map((row) => (
-                  <tr key={row.feature} className="hover:bg-slate-50/60">
-                    <td className="py-3.5 px-5 sm:px-6 font-bold text-slate-800">{row.feature}</td>
-                    <td className="py-3.5 px-4 text-slate-600">{row.guest}</td>
-                    <td className="py-3.5 px-4 font-semibold text-slate-700">{row.free}</td>
-                    <td className="py-3.5 px-4 font-black text-blue-700 bg-blue-50/40">
-                      {row.pro}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
+        <div className="text-center">
+          <Link
+            to="/#faq"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-brand font-bold text-slate-500 hover:text-blue-600 transition-colors"
+          >
+            <span>Ada pertanyaan soal level atau pembayaran Midtrans? Lihat FAQ</span>
+            <ArrowRight weight="bold" className="w-3.5 h-3.5 shrink-0" />
+          </Link>
+        </div>
 
-        {/* FAQ (Synced Accordion with Landing Page) */}
-        <section className="space-y-3">
-          <h2 className="font-brand font-black text-lg sm:text-xl text-slate-900">
-            Pertanyaan yang Sering Diajukan
-          </h2>
-          <div className="space-y-2.5">
-            {LANDING_FAQ_ITEMS.map((faq, idx) => {
-              const isOpen = openFaqIdx === idx
-              return (
-                <div
-                  key={faq.q}
-                  className={`min-w-0 rounded-2xl border-2 transition-colors overflow-hidden ${
-                    isOpen
-                      ? 'bg-[#F8FAFF] border-blue-300 shadow-[0_3px_0_0_#DBEAFE]'
-                      : 'bg-white border-slate-200/90 hover:border-slate-300 shadow-2xs'
-                  }`}
-                >
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenFaqIdx((prev) => (prev === idx ? null : idx))}
-                    className="w-full px-5 py-3.5 flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
-                  >
-                    <h3 className="font-brand font-black text-xs sm:text-sm text-slate-900 leading-snug">
-                      {faq.q}
-                    </h3>
-                    <CaretDown
-                      weight="bold"
-                      className={`w-4 h-4 text-slate-500 shrink-0 transition-transform ${
-                        isOpen ? 'rotate-180 text-blue-600' : ''
-                      }`}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="px-5 pb-4 pt-0.5 border-t border-blue-100/80">
-                      <p className="pt-2.5 text-xs sm:text-[13px] text-slate-600 leading-relaxed font-medium">
-                        {faq.a}
-                      </p>
-                    </div>
-                  )}
-                </div>
-              )
-            })}
-          </div>
-        </section>
         {/* Transaction History & Active Pro Card */}
         {isAuthenticated && (isPro || transactionsLoading || transactions.length > 0) && (
           <section className="min-w-0 bg-white border-2 border-slate-200/90 rounded-3xl overflow-hidden shadow-[0_4px_0_0_#E2E8F0]">

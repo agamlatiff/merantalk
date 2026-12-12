@@ -142,14 +142,15 @@ export const AkihabaraShopSection = ({
   return (
     <div className="space-y-4">
       {/* Toko Hadiah Banner */}
-      <div
-        className="relative bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 text-white rounded-2xl shadow-sm border border-blue-800/40 overflow-hidden"
-        style={{
-          backgroundImage:
-            'radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px)',
-          backgroundSize: '16px 16px',
-        }}
-      >
+      <div className="relative bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 text-white rounded-2xl shadow-sm border border-blue-800/40 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px)',
+            backgroundSize: '16px 16px',
+          }}
+        />
         <div className="h-1.5 w-full bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-400" />
 
         <div className="relative z-10 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

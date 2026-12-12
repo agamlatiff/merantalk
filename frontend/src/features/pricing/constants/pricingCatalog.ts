@@ -26,8 +26,7 @@ export const PRO_BILLING_OPTIONS: readonly ProBillingOption[] = [
     perMonthNote: 'Rp 49.000 / bulan • akses 30 hari',
     shortPeriodLabel: '/ bln',
     durationDays: 30,
-    summary:
-      'Fleksibel untuk mengebut level N2–N1, B2–C2 (TOEFL iBT & Goethe), atau HSK 4–6 dengan Klinik Kesalahan & simulasi ujian tanpa batas.',
+    summary: 'Akses penuh seluruh level & fitur Pro selama 30 hari.',
   },
   {
     id: 'semiannual',
@@ -38,8 +37,7 @@ export const PRO_BILLING_OPTIONS: readonly ProBillingOption[] = [
     perMonthNote: '~Rp 39.800 / bln • akses 180 hari',
     shortPeriodLabel: '/ 6 bln',
     durationDays: 180,
-    summary:
-      'Ideal untuk 1 siklus penuh persiapan ujian JLPT, TOEFL iBT, Goethe, atau HSK dari awal hingga siap tes sertifikasi.',
+    summary: 'Ideal untuk satu siklus penuh persiapan ujian sertifikasi.',
   },
   {
     id: 'annual',
@@ -50,8 +48,7 @@ export const PRO_BILLING_OPTIONS: readonly ProBillingOption[] = [
     perMonthNote: '~Rp 33.250 / bln • akses 365 hari',
     shortPeriodLabel: '/ thn',
     durationDays: 365,
-    summary:
-      'Pilihan paling hemat untuk menuntaskan lintas jalur Jepang, Inggris US, Jerman & Mandarin sekaligus persiapan kerja atau beasiswa.',
+    summary: 'Paling hemat untuk menguasai lintas bahasa setahun penuh.',
   },
 ] as const
 
@@ -62,24 +59,21 @@ export const TIER_LEVEL_BADGES = {
 } as const
 
 export const GUEST_TIER_FEATURES = [
-  'Kurikulum pemula lengkap: Jepang N5, Inggris US & Jerman A1, Mandarin HSK 1',
-  'Panduan Grammar dasar N5, A1 & HSK 1 + latihan menyusun kalimat',
-  'Deck Flashcard pemula N5, A1 & HSK 1 lengkap dengan audio penutur asli',
-  'Studio Papan Aksara Jepang, Phonik Jerman/Inggris & Pinyin 4 Nada Mandarin',
+  'Kurikulum pemula: Jepang N5, A1 & HSK 1',
+  'Panduan Grammar & audio penutur asli',
+  'Studio Aksara, Phonik & Pinyin dasar',
 ] as const
 
 export const FREE_TIER_FEATURES = [
-  'Semua fitur Tamu + buka penuh level N4–N3, A2–B1 & HSK 2–3 dalam satu akun',
-  'Progres, XP, Streak & Misi Harian tersimpan rapi lintas perangkat',
-  'Flashcard cerdas dengan jadwal ulasan adaptif tepat sebelum lupa',
-  'Panduan Grammar menengah + kuis 3 soal per pola kalimat',
+  'Buka level N5–N3, A1–B1 & HSK 1–3 dalam satu akun',
+  'Simpan progres, XP & streak lintas perangkat',
+  'Flashcard cerdas & kuis Grammar interaktif',
 ] as const
 
 export const PRO_TIER_FEATURES = [
-  'Semua akses Paket Gratis untuk seluruh bahasa (Jepang, Inggris US, Jerman & Mandarin)',
-  'Buka penuh level lanjutan: N2–N1, B2–C2 (TOEFL iBT & Goethe) & HSK 4–6',
-  'Bebas lompat ke unit atau materi mana pun tanpa harus urut',
-  'Klinik Kesalahan 4 pilar tanpa batas + simulasi ujian berwaktu & pembahasan penuh',
+  'Semua level terbuka (N5–N1, A1–C2 & HSK 1–6)',
+  'Bebas lompat ke unit atau materi mana pun',
+  'Klinik Kesalahan & simulasi ujian tanpa batas',
 ] as const
 
 export const PRICING_COMPARISON_ROWS: ReadonlyArray<{

@@ -125,11 +125,15 @@ export const LeaderboardPage = () => {
           {/* ── DYNAMIC DIVISION ARENA HERO + PRIZE SHOWCASE & XP PROGRESS ── */}
           <section
             className={`relative rounded-3xl border-2 ${currentDivisionConfig.heroBorder} ${currentDivisionConfig.heroGradient} shadow-[0_4px_0_0_#E2E8F0] overflow-hidden`}
-            style={{
-              backgroundImage: 'radial-gradient(rgba(79, 70, 229, 0.08) 1px, transparent 1px)',
-              backgroundSize: '16px 16px',
-            }}
           >
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 pointer-events-none z-0"
+              style={{
+                backgroundImage: 'radial-gradient(rgba(79, 70, 229, 0.08) 1px, transparent 1px)',
+                backgroundSize: '16px 16px',
+              }}
+            />
             <div className={`h-1.5 w-full ${currentDivisionConfig.topStrip}`} />
 
             {/* Soft Radial Spotlight & Subtle Skyline Accent */}
