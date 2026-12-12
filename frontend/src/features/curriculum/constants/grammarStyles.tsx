@@ -26,6 +26,14 @@ export const ENGLISH_CATEGORY_LABELS: Record<string, string> = {
   honorific: 'Sopan & Formal',
 }
 
+export const GERMAN_CATEGORY_LABELS: Record<string, string> = {
+  sentence_pattern: 'Struktur Kalimat',
+  conjugation: 'Konjugasi & Kata Kerja',
+  particle: 'Artikel, Kasus & Preposisi',
+  tense: 'Kala Waktu (Tempus)',
+  honorific: 'Sapaan (Sie) & Gaya Resmi',
+}
+
 export const MANDARIN_CATEGORY_LABELS: Record<string, string> = {
   sentence_pattern: 'Pola Kalimat',
   conjugation: 'Kata Kerja & Aspek',
@@ -257,13 +265,15 @@ export function formatCategoryLabel(category?: string, languageCode?: string): s
   if (!normalizedCategory) return ''
   const normalizedLang = languageCode?.trim().toLowerCase() ?? ''
   const isMandarin = normalizedLang === 'zh' || normalizedLang.startsWith('zh-')
-  const isEuropean =
-    normalizedLang.startsWith('en') || normalizedLang === 'de' || normalizedLang.startsWith('de-')
+  const isGerman = normalizedLang === 'de' || normalizedLang.startsWith('de-')
+  const isEnglish = normalizedLang.startsWith('en')
   const labels = isMandarin
     ? MANDARIN_CATEGORY_LABELS
-    : isEuropean
-      ? ENGLISH_CATEGORY_LABELS
-      : CATEGORY_LABELS
+    : isGerman
+      ? GERMAN_CATEGORY_LABELS
+      : isEnglish
+        ? ENGLISH_CATEGORY_LABELS
+        : CATEGORY_LABELS
   return labels[normalizedCategory] ?? normalizedCategory.replace(/_/g, ' ')
 }
 

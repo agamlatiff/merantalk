@@ -8,6 +8,8 @@ import {
   ArrowsClockwise,
   BookOpen,
   CaretDown,
+  CaretLeft,
+  CaretRight,
   Check,
   CheckCircle,
   Eye,
@@ -15,20 +17,16 @@ import {
   Lightbulb,
   ListBullets,
   LockSimple,
-  Sparkle,
   SpeakerHigh,
   Target,
   WarningCircle,
-  Wrench,
   XCircle,
 } from '@phosphor-icons/react'
 import { AppLeftSidebar } from '@/shared/components/layout/left-sidebar/AppLeftSidebar'
 import { AppTopBar } from '@/shared/components/layout/top-bar/AppTopBar'
 import { Button3D } from '@/shared/components/ui/Button3D'
 import { DidYouKnowCallout } from '@/shared/components/ui/DidYouKnowCallout'
-import { TransitionPanel } from '@/shared/components/ui/MotionPrimitives'
 import { Skeleton } from '@/shared/components/ui/Skeleton'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { useUser } from '@/features/user/hooks/useUser'
 import {
   curriculumService,
@@ -53,11 +51,11 @@ import {
   LEVEL_ACCENT_STYLES,
   DEFAULT_LEVEL_ACCENT,
   formatCategoryLabel,
-  getGrammarRoleStyle,
   isGrammarPointDueForReview,
   renderCategoryIcon,
 } from '@/features/curriculum/constants/grammarStyles'
 import { resolveGrammarDidYouKnow } from '@/features/curriculum/constants/grammarDidYouKnow'
+import { GRAMMAR_SLOT_PRESETS } from '@/features/curriculum/constants/grammarSlotPresets'
 import { GrammarFormulaVisual } from '@/features/curriculum/components/GrammarFormulaVisual'
 import { GrammarWordBreakdownSection } from '@/features/curriculum/components/GrammarWordBreakdownSection'
 import { GrammarMiniQuizCard } from '@/features/curriculum/components/GrammarMiniQuizCard'
@@ -67,9 +65,7 @@ import { GuestLoginPromptModal } from '@/features/auth/components/GuestLoginProm
 import { TierUpgradeBanner } from '@/shared/components/ui/TierUpgradeBanner'
 import { checkLevelAccess, isUserPro } from '@/shared/utils/levelAccess'
 
-type GrammarLearningStep = 'understand' | 'build' | 'quiz'
-
-const SLOW_SPEECH_RATE = 0.58
+type MobileWorkbenchTab = 'learn' | 'practice'
 
 function resolveLinkedPracticeTarget(
   point: GrammarPoint | null,
@@ -129,13 +125,10 @@ export const GrammarDetailPage = () => {
   const [isFormulaCopied, setIsFormulaCopied] = useState(false)
   const [checkError, setCheckError] = useState<string | null>(null)
   const [isGuestGrammarModalOpen, setIsGuestGrammarModalOpen] = useState(false)
-  const [activeStep, setActiveStep] = useState<GrammarLearningStep>(() =>
-    location.hash === '#grammar-mini-quiz' ? 'quiz' : 'understand'
+  const [mobileTab, setMobileTab] = useState<MobileWorkbenchTab>(() =>
+    location.hash === '#grammar-mini-quiz' ? 'practice' : 'learn'
   )
   const [isOutlineOpen, setIsOutlineOpen] = useState(false)
-  const [isGuideDetailsOpen, setIsGuideDetailsOpen] = useState(false)
-  const [isFormsOpen, setIsFormsOpen] = useState(false)
-  const [isMistakesOpen, setIsMistakesOpen] = useState(false)
   const [prevTargetId, setPrevTargetId] = useState(targetId)
   const [prevHash, setPrevHash] = useState(location.hash)
 
@@ -153,15 +146,12 @@ export const GrammarDetailPage = () => {
     setPlayingExampleKey(null)
     setIsFormulaCopied(false)
     setCheckError(null)
-    setActiveStep(location.hash === '#grammar-mini-quiz' ? 'quiz' : 'understand')
+    setMobileTab(location.hash === '#grammar-mini-quiz' ? 'practice' : 'learn')
     setIsOutlineOpen(false)
-    setIsGuideDetailsOpen(false)
-    setIsFormsOpen(false)
-    setIsMistakesOpen(false)
   } else if (location.hash !== prevHash) {
     setPrevHash(location.hash)
     if (location.hash === '#grammar-mini-quiz') {
-      setActiveStep('quiz')
+      setMobileTab('practice')
     }
   }
 
@@ -340,11 +330,11 @@ export const GrammarDetailPage = () => {
     [navigate]
   )
 
-  const handleChangeStep = useCallback((nextStep: GrammarLearningStep, shouldScroll = false) => {
+  const handleChangeMobileTab = useCallback((nextTab: MobileWorkbenchTab, shouldScroll = false) => {
     triggerHaptic('tap')
     audioService.stopSpeech()
     setPlayingExampleKey(null)
-    setActiveStep(nextStep)
+    setMobileTab(nextTab)
     if (shouldScroll && learningCardTopRef.current) {
       learningCardTopRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
@@ -358,53 +348,36 @@ export const GrammarDetailPage = () => {
   const examples = currentPoint?.examples ?? []
   const isDueForReview = Boolean(currentPoint && isGrammarPointDueForReview(currentPoint))
   const hasQuiz = Boolean(guide?.quiz && guide.quiz.length > 0)
-  const effectiveStep: GrammarLearningStep =
-    activeStep === 'quiz' && !hasQuiz ? 'understand' : activeStep
+  const hasPlayground = Boolean(
+    currentPoint?.code && GRAMMAR_SLOT_PRESETS[currentPoint.code.toUpperCase()]
+  )
+  const hasInteractivePracticeRail = hasPlayground || hasQuiz
+  const effectiveMobileTab: MobileWorkbenchTab =
+    mobileTab === 'practice' && !hasInteractivePracticeRail ? 'learn' : mobileTab
 
-  const heroBreakdown = guide?.breakdowns?.[0] ?? null
-  const heroBreakdownSpaced = heroBreakdown
-    ? heroBreakdown.tokens.map((t) => t.jp).join(' ')
-    : ''
-  const heroBreakdownFullJp = heroBreakdown
-    ? /[\u3040-\u30ff\u4e00-\u9faf]/.test(heroBreakdownSpaced)
-      ? heroBreakdown.tokens.map((t) => t.jp).join('')
-      : heroBreakdownSpaced
-    : ''
-  const heroFallbackExample = examples[0] ?? null
   const hasExtraGuideDetails = Boolean(
     (guide?.when_to_use && guide.when_to_use.length > 0) ||
       (guide?.steps && guide.steps.length > 0)
   )
 
   useEffect(() => {
-    if (!isLoading && currentPoint && location.hash === '#grammar-mini-quiz' && effectiveStep === 'quiz') {
+    if (!isLoading && currentPoint && location.hash === '#grammar-mini-quiz') {
       const target = document.getElementById('grammar-mini-quiz')
       if (target) {
         target.scrollIntoView({ behavior: 'smooth', block: 'start' })
       }
     }
-  }, [currentPoint, isLoading, location.hash, effectiveStep])
-
-  const stepItems: Array<{
-    id: GrammarLearningStep
-    number: string
-    label: string
-    icon: typeof Sparkle
-  }> = [
-    { id: 'understand', number: '1', label: 'Pahami', icon: Sparkle },
-    { id: 'build', number: '2', label: 'Coba Rakit', icon: Wrench },
-    ...(hasQuiz ? [{ id: 'quiz' as const, number: '3', label: 'Tes Cepat', icon: Target }] : []),
-  ]
+  }, [currentPoint, isLoading, location.hash, effectiveMobileTab])
 
   const renderPracticeCtaCard = () => (
-    <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_6px_0_0_#1E40AF]">
+    <div className="p-4 sm:p-5 rounded-2xl border border-blue-200/80 bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex flex-col gap-3.5 shadow-2xs">
       <div className="space-y-1 min-w-0">
-        <h3 className="font-brand font-black text-base sm:text-lg">
+        <h3 className="font-brand font-black text-sm sm:text-base">
           {linkedPracticeTarget?.isUnlocked
             ? 'Siap Latihan di Kurikulum!'
             : 'Terapkan di Kurikulum'}
         </h3>
-        <p className="text-xs sm:text-sm text-blue-100 leading-relaxed">
+        <p className="text-xs text-blue-100 leading-relaxed">
           {linkedPracticeTarget
             ? `${
                 linkedPracticeTarget.unitOrder > 0
@@ -414,7 +387,7 @@ export const GrammarDetailPage = () => {
             : 'Terapkan pola ini langsung di sesi latihan menulis, mendengar, dan bicara.'}
         </p>
       </div>
-      <div className="shrink-0">
+      <div>
         <Button3D
           variant="white"
           size="sm"
@@ -435,7 +408,7 @@ export const GrammarDetailPage = () => {
               navigate('/curriculum')
             }
           }}
-          className="text-blue-700 font-brand font-black w-full sm:w-auto"
+          className="text-blue-700 font-brand font-black w-full"
         >
           {linkedPracticeTarget?.isUnlocked
             ? 'Mulai Latihan'
@@ -451,7 +424,7 @@ export const GrammarDetailPage = () => {
     <div className="min-h-screen bg-[#FAFAF9] text-slate-900 font-sans flex selection:bg-blue-600/20">
       <AppLeftSidebar />
 
-      <main className="flex-1 min-w-0 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-5 pb-24 md:pb-12 space-y-5">
+      <main className="flex-1 min-w-0 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 pb-24 md:pb-12 space-y-5">
         <AppTopBar
           breadcrumbs={[
             { label: 'Beranda', to: '/curriculum' },
@@ -486,71 +459,65 @@ export const GrammarDetailPage = () => {
           }
         />
 
-        {/* Loading state skeleton (1-column) */}
+        {/* Loading state skeleton (2-column workbench) */}
         {isLoading && (
           <div
             role="status"
             aria-label="Memuat detail materi grammar"
             className="space-y-5"
           >
-            <header className="space-y-4 pt-1">
+            <header className="space-y-2.5 pt-1">
               <div className="flex flex-wrap items-center justify-between gap-2.5">
                 <div className="flex items-center gap-2">
-                  <Skeleton tone="blue" className="h-6 w-16 rounded-md" />
+                  <Skeleton tone="blue" className="h-5 w-16 rounded-md" />
                   <Skeleton tone="soft" className="h-4 w-28 rounded-md" />
                   <Skeleton tone="emerald" className="h-4 w-16 rounded-md" />
                 </div>
-                <Skeleton className="h-8 w-36 rounded-xl border border-slate-200/80" />
+                <Skeleton className="h-8 w-44 rounded-xl border border-slate-200/80" />
               </div>
-              <Skeleton className="h-9 w-2/3 sm:w-1/2 rounded-xl" />
-              <div className="flex items-center gap-2 border-b border-slate-200 pb-2.5">
-                <Skeleton tone="blue" className="h-7 w-28 rounded-lg" />
-                <Skeleton tone="soft" className="h-7 w-28 rounded-lg" />
-                <Skeleton tone="soft" className="h-7 w-28 rounded-lg" />
-              </div>
+              <Skeleton className="h-8 w-2/3 sm:w-1/2 rounded-xl" />
+              <Skeleton tone="soft" className="h-4 w-4/5 max-w-2xl rounded-md" />
             </header>
 
-            <section className="rounded-3xl bg-white border-2 border-slate-200/90 p-5 sm:p-6 space-y-5 shadow-[0_4px_0_0_#E2E8F0]">
-              <div className="flex items-center justify-between gap-3">
-                <Skeleton tone="blue" className="h-3.5 w-40 rounded-md" />
-                <div className="flex items-center gap-2">
-                  <Skeleton tone="blue" className="h-8 w-24 rounded-xl" />
-                  <Skeleton tone="soft" className="h-8 w-12 rounded-xl" />
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div className="lg:col-span-7 space-y-4">
+                <div className="rounded-2xl bg-white border border-slate-200/90 p-4 sm:p-5 space-y-3 shadow-2xs">
+                  <Skeleton tone="blue" className="h-3.5 w-32 rounded-md" />
+                  <div className="flex flex-wrap gap-2">
+                    <Skeleton tone="blue" className="h-12 w-24 rounded-xl" />
+                    <Skeleton tone="emerald" className="h-12 w-28 rounded-xl" />
+                    <Skeleton tone="amber" className="h-12 w-24 rounded-xl" />
+                  </div>
+                </div>
+
+                <div className="rounded-2xl bg-white border border-slate-200/90 p-4 sm:p-5 space-y-3 shadow-2xs">
+                  <Skeleton className="h-4.5 w-48 rounded-md" />
+                  <Skeleton tone="soft" className="h-28 w-full rounded-xl" />
+                  <Skeleton tone="soft" className="h-24 w-full rounded-xl" />
+                </div>
+
+                <div className="rounded-2xl bg-white border border-slate-200/90 p-4 sm:p-5 space-y-3 shadow-2xs">
+                  <Skeleton className="h-4.5 w-40 rounded-md" />
+                  <Skeleton tone="soft" className="h-20 w-full rounded-xl" />
                 </div>
               </div>
-              <div className="flex flex-wrap gap-3 pt-1">
-                <Skeleton tone="blue" className="h-14 w-20 rounded-xl" />
-                <Skeleton tone="emerald" className="h-14 w-28 rounded-xl" />
-                <Skeleton tone="amber" className="h-14 w-18 rounded-xl" />
-                <Skeleton tone="soft" className="h-14 w-24 rounded-xl" />
-              </div>
-              <div className="pt-3 border-t border-slate-100 space-y-2">
-                <Skeleton className="h-5 w-4/5 rounded-lg" />
-                <Skeleton tone="soft" className="h-3.5 w-1/2 rounded-md" />
-              </div>
-            </section>
 
-            <section className="rounded-3xl bg-white border-2 border-slate-200/90 p-5 space-y-3 shadow-[0_3px_0_0_#E2E8F0]">
-              <div className="flex items-center gap-2.5">
-                <Skeleton tone="amber" className="w-8 h-8 rounded-xl" />
-                <Skeleton className="h-5 w-48 rounded-lg" />
-              </div>
-              <Skeleton tone="blue" className="h-12 w-full rounded-2xl" />
-              <Skeleton tone="soft" className="h-4 w-5/6 rounded-md" />
-            </section>
-
-            {[0, 1].map((idx) => (
-              <div
-                key={idx}
-                className="h-14 rounded-2xl bg-white border-2 border-slate-200/80 px-5 flex items-center justify-between"
-              >
-                <div className="flex items-center gap-3">
-                  <Skeleton tone="soft" className="w-7 h-7 rounded-lg" />
-                  <Skeleton className="h-4 w-48 rounded-md" />
+              <div className="lg:col-span-5 space-y-4">
+                <div className="rounded-2xl bg-white border border-slate-200/90 p-4 sm:p-5 space-y-3 shadow-2xs">
+                  <Skeleton tone="blue" className="h-4 w-36 rounded-md" />
+                  <Skeleton tone="soft" className="h-20 w-full rounded-xl" />
+                  <div className="flex flex-wrap gap-1.5">
+                    <Skeleton tone="blue" className="h-9 w-24 rounded-xl" />
+                    <Skeleton tone="soft" className="h-9 w-24 rounded-xl" />
+                  </div>
                 </div>
-                <Skeleton tone="soft" variant="circle" className="w-5 h-5" />
+
+                <div className="rounded-2xl bg-white border border-slate-200/90 p-4 sm:p-5 space-y-3 shadow-2xs">
+                  <Skeleton tone="soft" className="h-4 w-36 rounded-md" />
+                  <Skeleton tone="soft" className="h-40 w-full rounded-xl" />
+                </div>
               </div>
-            ))}
+            </div>
           </div>
         )}
 
@@ -611,14 +578,14 @@ export const GrammarDetailPage = () => {
           />
         )}
 
-        {/* Main 1-Column Focused Learning Flow */}
+        {/* Main Split 2-Column Grammar Workbench */}
         {!isLoading && currentPoint && detailAccess.allowed && (
-          <article ref={learningCardTopRef} className="space-y-5 scroll-mt-4">
+          <article ref={learningCardTopRef} className="space-y-4 scroll-mt-4">
             {/* Scheduled Smart Review Banner */}
             {isDueForReview && (
-              <div className="rounded-2xl border-2 border-amber-300 bg-gradient-to-r from-amber-50 via-yellow-50/70 to-orange-50/50 px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-[0_3px_0_0_#FDE68A]">
+              <div className="rounded-2xl border border-amber-300 bg-amber-50/75 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="w-9 h-9 rounded-xl bg-amber-100 border border-amber-300 text-amber-700 flex items-center justify-center shrink-0">
+                  <span className="w-8 h-8 rounded-xl bg-amber-100 border border-amber-300 text-amber-700 flex items-center justify-center shrink-0">
                     <ArrowsClockwise weight="bold" className="w-4 h-4" />
                   </span>
                   <div className="min-w-0">
@@ -626,7 +593,7 @@ export const GrammarDetailPage = () => {
                       Waktunya Ulas Kembali Materi Ini!
                     </p>
                     <p className="text-[11px] font-medium text-amber-900/80">
-                      Selesaikan ulang kuis 3 soal untuk memperbarui jadwal ulasan berikutnya.
+                      Selesaikan ulang kuis {guide?.quiz?.length ?? 3} soal untuk memperbarui jadwal ulasan berikutnya.
                     </p>
                   </div>
                 </div>
@@ -634,14 +601,14 @@ export const GrammarDetailPage = () => {
                   <button
                     type="button"
                     onClick={() => {
-                      handleChangeStep('quiz')
+                      handleChangeMobileTab('practice')
                       setTimeout(() => {
                         document
                           .getElementById('grammar-mini-quiz')
                           ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                       }, 60)
                     }}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-brand font-black transition-colors shrink-0 self-start sm:self-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 focus-visible:ring-offset-2"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-brand font-black transition-colors shrink-0 self-start sm:self-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 focus-visible:ring-offset-2"
                   >
                     <span>Lompat ke Tes Cepat</span>
                     <ArrowDown weight="bold" className="w-3.5 h-3.5" />
@@ -650,8 +617,8 @@ export const GrammarDetailPage = () => {
               </div>
             )}
 
-            {/* FRAMELESS EDITORIAL HEADER + UNDERLINE PROGRESSIVE DISCLOSURE TABS */}
-            <header className="space-y-4 pt-1">
+            {/* COMPACT WORKBENCH HEADER + UNIFIED STEPPER */}
+            <header className="space-y-2.5 pt-1">
               <div className="flex flex-wrap items-center justify-between gap-2.5">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <span
@@ -675,350 +642,189 @@ export const GrammarDetailPage = () => {
                 </div>
 
                 {siblingPoints.length > 0 && (
+                  <div className="inline-flex items-center rounded-xl bg-white border border-slate-200 shadow-2xs overflow-hidden">
+                    <button
+                      type="button"
+                      disabled={!prevPoint}
+                      onClick={() => prevPoint && handleNavigatePoint(prevPoint)}
+                      aria-label={prevPoint ? `Materi sebelumnya: ${prevPoint.title}` : 'Materi pertama'}
+                      className="h-8 px-2 text-slate-600 hover:bg-slate-50 hover:text-blue-700 disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer border-r border-slate-200"
+                    >
+                      <CaretLeft weight="bold" className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        triggerHaptic('tap')
+                        setIsOutlineOpen(true)
+                      }}
+                      aria-expanded={isOutlineOpen}
+                      aria-haspopup="dialog"
+                      className="h-8 inline-flex items-center gap-1.5 px-3 hover:bg-slate-50 text-slate-700 hover:text-blue-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
+                    >
+                      <ListBullets weight="bold" className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                      <span className="text-xs font-brand font-bold tabular-nums">
+                        {siblingIndex + 1}/{siblingPoints.length}
+                      </span>
+                      <span className="hidden sm:inline text-[11px] font-semibold text-emerald-700 tabular-nums">
+                        ({understoodInLevel} paham)
+                      </span>
+                      <CaretDown weight="bold" className="w-3 h-3 text-slate-400 shrink-0" />
+                    </button>
+                    <button
+                      type="button"
+                      disabled={!nextPoint}
+                      onClick={() => nextPoint && handleNavigatePoint(nextPoint)}
+                      aria-label={nextPoint ? `Materi berikutnya: ${nextPoint.title}` : 'Materi terakhir'}
+                      className="h-8 px-2 text-slate-600 hover:bg-slate-50 hover:text-blue-700 disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer border-l border-slate-200"
+                    >
+                      <CaretRight weight="bold" className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <div className="space-y-1">
+                <h1 className="font-brand font-black text-xl sm:text-2xl lg:text-[28px] text-slate-900 tracking-tight leading-snug">
+                  {currentPoint.title}
+                </h1>
+                {currentPoint.explanation && (
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl font-medium">
+                    {currentPoint.explanation}
+                  </p>
+                )}
+              </div>
+
+              {/* Compact Mobile/Tablet Tab Bar (hidden on lg+ desktop where both rails sit side-by-side) */}
+              {hasInteractivePracticeRail && (
+                <div
+                  role="tablist"
+                  aria-label="Bagian materi tata bahasa"
+                  className="lg:hidden grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 border border-slate-200/80"
+                >
                   <button
                     type="button"
-                    onClick={() => {
-                      triggerHaptic('tap')
-                      setIsOutlineOpen(true)
-                    }}
-                    aria-expanded={isOutlineOpen}
-                    aria-haspopup="dialog"
-                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-blue-300 text-slate-700 hover:text-blue-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                    role="tab"
+                    aria-selected={effectiveMobileTab === 'learn'}
+                    onClick={() => handleChangeMobileTab('learn')}
+                    className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-brand font-black inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                      effectiveMobileTab === 'learn'
+                        ? 'bg-white text-blue-700 shadow-2xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
                   >
-                    <ListBullets weight="bold" className="w-4 h-4 text-blue-600 shrink-0" />
-                    <span className="text-xs font-brand font-bold tabular-nums">
-                      Materi {siblingIndex + 1}/{siblingPoints.length}
-                    </span>
-                    <span className="hidden sm:inline text-[11px] font-bold text-emerald-700 tabular-nums">
-                      ({understoodInLevel} paham)
-                    </span>
-                    <CaretDown weight="bold" className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                    <BookOpen weight={effectiveMobileTab === 'learn' ? 'fill' : 'bold'} className="w-3.5 h-3.5" />
+                    <span>Materi &amp; Contoh</span>
                   </button>
-                )}
-              </div>
-
-              <h1 className="font-brand font-black text-2xl sm:text-[32px] text-slate-900 tracking-tight leading-tight">
-                {currentPoint.title}
-              </h1>
-
-              {/* Clean Linear/Notion-style Underline Tabs */}
-              <div
-                role="group"
-                aria-label="Langkah belajar grammar"
-                className="flex items-center gap-1 sm:gap-2 border-b border-slate-200 overflow-x-auto"
-              >
-                {stepItems.map((step) => {
-                  const isActive = effectiveStep === step.id
-                  const StepIcon = step.icon
-                  return (
-                    <button
-                      key={step.id}
-                      type="button"
-                      onClick={() => handleChangeStep(step.id)}
-                      aria-pressed={isActive}
-                      className={`relative shrink-0 inline-flex items-center gap-2 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-brand font-bold border-b-2 -mb-px transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-t-lg ${
-                        isActive
-                          ? 'border-blue-600 text-blue-700 font-black'
-                          : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-100/60'
-                      }`}
-                    >
-                      <span
-                        className={`w-5 h-5 rounded-full text-[11px] font-mono font-black flex items-center justify-center shrink-0 ${
-                          isActive
-                            ? 'bg-blue-600 text-white'
-                            : 'bg-slate-200/80 text-slate-600'
-                        }`}
-                      >
-                        {step.number}
-                      </span>
-                      <StepIcon
-                        weight={isActive ? 'fill' : 'bold'}
-                        className={`w-4 h-4 hidden sm:block shrink-0 ${
-                          isActive ? 'text-blue-600' : 'text-slate-400'
-                        }`}
-                      />
-                      <span>{step.label}</span>
-                    </button>
-                  )
-                })}
-              </div>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={effectiveMobileTab === 'practice'}
+                    onClick={() => handleChangeMobileTab('practice')}
+                    className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-brand font-black inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                      effectiveMobileTab === 'practice'
+                        ? 'bg-white text-blue-700 shadow-2xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    <Target weight={effectiveMobileTab === 'practice' ? 'fill' : 'bold'} className="w-3.5 h-3.5" />
+                    <span>
+                      {hasPlayground ? 'Rakit & Kuis' : `Cek Pemahaman (${guide?.quiz?.length ?? 3})`}
+                    </span>
+                  </button>
+                </div>
+              )}
             </header>
 
-            <TransitionPanel
-              activeIndex={Math.max(
-                0,
-                stepItems.findIndex((s) => s.id === effectiveStep)
-              )}
-              className="space-y-5"
-            >
-            {/* =================================================================
-                STEP 1: PAHAMI (Clean Open Sentence Stage + Warm Editorial Callout)
-            ================================================================= */}
-            {effectiveStep === 'understand' && (
-              <div className="space-y-5">
-                {/* HERO KEY EXAMPLE — Single clean paper surface, inline underlined tokens */}
-                {(heroBreakdown || heroFallbackExample) && (
-                  <section className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 space-y-5 shadow-2xs">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-[11px] font-brand font-black uppercase tracking-wider text-blue-700">
-                          Contoh Kalimat Utama
-                        </span>
-                        {heroBreakdown && (
-                          <span className="text-xs font-medium text-slate-400 hidden sm:inline">
-                            · Ketuk kata untuk dengar bunyinya
-                          </span>
-                        )}
-                      </div>
+            {/* SPLIT 2-COLUMN WORKBENCH */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              {/* LEFT RAIL: Pattern + Breakdowns + Analogy & Usage + Forms + Mistakes */}
+              <div
+                className={`lg:col-span-7 space-y-4 ${
+                  effectiveMobileTab === 'learn' ? 'block' : 'hidden lg:block'
+                }`}
+              >
+                {/* 1. Primary Formula Visual directly at top */}
+                <GrammarFormulaVisual
+                  formula={currentPoint.formula}
+                  formulaParts={guide?.formula_parts}
+                  formulaReading={currentPoint.formula_reading}
+                  showRomaji={showRomaji}
+                  isCopied={isFormulaCopied}
+                  onCopy={() => void handleCopyFormula(currentPoint.formula)}
+                  languageHtmlLang={effectiveHtmlLang}
+                />
 
-                      {/* Inline Audio Controls at top-right */}
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        {heroBreakdown ? (
-                          <>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                handlePlayExample(
-                                  `hero-full-${currentPoint.id}`,
-                                  heroBreakdownFullJp
-                                )
-                              }
-                              aria-pressed={playingExampleKey === `hero-full-${currentPoint.id}`}
-                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-brand font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
-                                playingExampleKey === `hero-full-${currentPoint.id}`
-                                  ? 'bg-blue-600 text-white border-blue-700'
-                                  : 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100'
-                              }`}
-                            >
-                              <SpeakerHigh weight="fill" className="w-3.5 h-3.5" />
-                              <span>
-                                {playingExampleKey === `hero-full-${currentPoint.id}`
-                                  ? 'Memutar...'
-                                  : 'Dengar'}
-                              </span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                handlePlayExample(
-                                  `hero-slow-${currentPoint.id}`,
-                                  heroBreakdownFullJp,
-                                  SLOW_SPEECH_RATE
-                                )
-                              }
-                              aria-pressed={playingExampleKey === `hero-slow-${currentPoint.id}`}
-                              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border text-xs font-brand font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
-                                playingExampleKey === `hero-slow-${currentPoint.id}`
-                                  ? 'bg-emerald-600 text-white border-emerald-700'
-                                  : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
-                              }`}
-                            >
-                              <span>0.6×</span>
-                            </button>
-                          </>
-                        ) : heroFallbackExample ? (
-                          <>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                handlePlayExample(
-                                  `hero-fallback-${currentPoint.id}`,
-                                  heroFallbackExample.jp
-                                )
-                              }
-                              aria-pressed={
-                                playingExampleKey === `hero-fallback-${currentPoint.id}`
-                              }
-                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-brand font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
-                                playingExampleKey === `hero-fallback-${currentPoint.id}`
-                                  ? 'bg-blue-600 text-white border-blue-700'
-                                  : 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100'
-                              }`}
-                            >
-                              <SpeakerHigh weight="fill" className="w-3.5 h-3.5" />
-                              <span>Dengar</span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                handlePlayExample(
-                                  `hero-fallback-slow-${currentPoint.id}`,
-                                  heroFallbackExample.jp,
-                                  SLOW_SPEECH_RATE
-                                )
-                              }
-                              aria-pressed={
-                                playingExampleKey === `hero-fallback-slow-${currentPoint.id}`
-                              }
-                              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border text-xs font-brand font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
-                                playingExampleKey === `hero-fallback-slow-${currentPoint.id}`
-                                  ? 'bg-emerald-600 text-white border-emerald-700'
-                                  : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
-                              }`}
-                            >
-                              <span>0.6×</span>
-                            </button>
-                          </>
-                        ) : null}
-                      </div>
+                {/* 2. Unified Word-by-Word Breakdowns & Clickable Word Audio */}
+                <GrammarWordBreakdownSection
+                  pointId={currentPoint.id}
+                  breakdowns={guide?.breakdowns}
+                  fallbackExamples={examples}
+                  showRomaji={showRomaji}
+                  playingExampleKey={playingExampleKey}
+                  onPlayAudio={handlePlayExample}
+                  languageHtmlLang={effectiveHtmlLang}
+                />
+
+                {/* 3. Calm Concept, Analogy & Practical Usage Rules (Open & Scannable) */}
+                <section className="rounded-2xl bg-white border border-slate-200/90 p-4 sm:p-5 space-y-4 shadow-2xs">
+                  <div className="space-y-2">
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-brand font-black uppercase tracking-wider text-blue-700">
+                      <span className="w-5 h-5 rounded-md bg-amber-50 border border-amber-200 flex items-center justify-center">
+                        <Lightbulb weight="fill" className="w-3.5 h-3.5 text-amber-500" />
+                      </span>
+                      <span>Gampangnya Seperti Ini</span>
                     </div>
-
-                    {/* Clean Word Tokens — Airy & Unboxed (thin role accent line beneath each phrase) */}
-                    {heroBreakdown ? (
-                      <div className="space-y-4">
-                        <div className="flex flex-wrap items-start gap-x-3.5 gap-y-3 pt-1">
-                          {heroBreakdown.tokens.map((tok, tIdx) => {
-                            const tokStyle = getGrammarRoleStyle(tok.role)
-                            const tokKey = `hero-tok-${currentPoint.id}-${tIdx}`
-                            const isTokPlaying = playingExampleKey === tokKey
-                            return (
-                              <button
-                                key={`${tok.jp}-${tIdx}`}
-                                type="button"
-                                onClick={() => handlePlayExample(tokKey, tok.jp)}
-                                aria-label={`Dengarkan kata ${tok.jp}, artinya ${tok.meaning}`}
-                                className={`group rounded-xl px-2.5 py-1.5 -mx-1 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
-                                  isTokPlaying
-                                    ? 'bg-blue-50/90 ring-1 ring-blue-300'
-                                    : 'hover:bg-slate-50'
-                                }`}
-                              >
-                                <span
-                                  lang={effectiveHtmlLang}
-                                  className="block text-xl sm:text-[26px] font-bold text-slate-900 leading-snug"
-                                >
-                                  {tok.jp}
-                                </span>
-                                <span
-                                  aria-hidden="true"
-                                  className={`block h-[3px] w-full rounded-full mt-1 opacity-75 group-hover:opacity-100 transition-opacity ${tokStyle.dot}`}
-                                />
-                                {showRomaji && tok.reading && (
-                                  <span className="block font-mono text-[11px] font-semibold text-slate-500 mt-1">
-                                    {tok.reading}
-                                  </span>
-                                )}
-                                <span
-                                  className={`block text-xs font-brand font-bold mt-1 ${tokStyle.label}`}
-                                >
-                                  {tok.meaning}
-                                </span>
-                              </button>
-                            )
-                          })}
-                        </div>
-
-                        <div className="pt-3.5 border-t border-slate-100">
-                          <p className="text-base sm:text-lg font-brand font-black text-slate-900 leading-snug">
-                            &ldquo;{heroBreakdown.translation}&rdquo;
-                          </p>
-                        </div>
-                      </div>
-                    ) : heroFallbackExample ? (
-                      <div className="space-y-3 pt-1">
-                        <p
-                          lang={effectiveHtmlLang}
-                          className="text-xl sm:text-2xl font-bold text-slate-900 leading-relaxed"
-                        >
-                          {heroFallbackExample.jp}
-                        </p>
-                        {showRomaji && heroFallbackExample.reading && (
-                          <p className="font-mono text-xs sm:text-sm font-semibold text-blue-600">
-                            {heroFallbackExample.reading}
-                          </p>
-                        )}
-                        <p className="pt-3 border-t border-slate-100 text-base sm:text-lg font-brand font-black text-slate-900">
-                          &ldquo;{heroFallbackExample.id}&rdquo;
-                        </p>
-                      </div>
-                    ) : null}
-                  </section>
-                )}
-
-                {/* FRIENDLY INDONESIAN ANALOGY — Warm Editorial Callout */}
-                <section className="rounded-2xl bg-amber-50/55 border border-amber-200/80 border-l-4 border-l-amber-400 p-5 sm:p-6 space-y-3.5">
-                  <div className="inline-flex items-center gap-1.5 text-xs font-brand font-black uppercase tracking-wider text-amber-800">
-                    <Lightbulb weight="fill" className="w-4 h-4 text-amber-600" />
-                    <span>Gampangnya Seperti Ini</span>
+                    <p className="text-sm text-slate-700 font-medium leading-relaxed">
+                      {guide?.analogy || currentPoint.explanation}
+                    </p>
                   </div>
 
-                  <p className="text-sm sm:text-base text-slate-800 font-medium leading-relaxed">
-                    {guide?.analogy || currentPoint.explanation}
-                  </p>
-
                   {hasExtraGuideDetails && (
-                    <Collapsible
-                      open={isGuideDetailsOpen}
-                      onOpenChange={(open) => {
-                        triggerHaptic('tap')
-                        setIsGuideDetailsOpen(open)
-                      }}
-                      className="pt-2 border-t border-amber-200/80"
-                    >
-                      <CollapsibleTrigger asChild>
-                        <button
-                          type="button"
-                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-brand font-black text-amber-900 hover:text-amber-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 rounded-lg py-1"
-                        >
-                          <span>
-                            {isGuideDetailsOpen
-                              ? 'Sembunyikan kapan dipakai & langkah praktis'
-                              : 'Lihat kapan dipakai & langkah praktis'}
-                          </span>
-                          <CaretDown
-                            weight="bold"
-                            className={`w-4 h-4 transition-transform ${
-                              isGuideDetailsOpen ? 'rotate-180' : ''
-                            }`}
-                          />
-                        </button>
-                      </CollapsibleTrigger>
+                    <div className="pt-3.5 border-t border-slate-100 grid grid-cols-1 gap-4">
+                      {guide?.when_to_use && guide.when_to_use.length > 0 && (
+                        <div className="space-y-2">
+                          <p className="text-[11px] font-brand font-black uppercase tracking-wider text-slate-500">
+                            Kapan Dipakai?
+                          </p>
+                          <ul className="space-y-1.5">
+                            {guide.when_to_use.map((item, idx) => (
+                              <li
+                                key={idx}
+                                className="flex items-start gap-2 text-xs sm:text-[13px] text-slate-700 font-medium leading-relaxed"
+                              >
+                                <Check
+                                  weight="bold"
+                                  className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-1"
+                                />
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
 
-                      <CollapsibleContent className="mt-4 space-y-4">
-                        {guide?.when_to_use && guide.when_to_use.length > 0 && (
-                          <div className="space-y-2">
-                            <p className="text-[11px] font-brand font-black uppercase tracking-wider text-amber-800">
-                              Kapan Dipakai?
-                            </p>
-                            <ul className="space-y-1.5">
-                              {guide.when_to_use.map((item, idx) => (
-                                <li
-                                  key={idx}
-                                  className="flex items-start gap-2 text-xs sm:text-sm text-slate-700 font-medium leading-relaxed"
-                                >
-                                  <Check
-                                    weight="bold"
-                                    className="w-4 h-4 text-amber-700 shrink-0 mt-0.5"
-                                  />
-                                  <span>{item}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-
-                        {guide?.steps && guide.steps.length > 0 && (
-                          <div className="space-y-2">
-                            <p className="text-[11px] font-brand font-black uppercase tracking-wider text-amber-800">
-                              Langkah Membuat Kalimat
-                            </p>
-                            <ol className="space-y-2">
-                              {guide.steps.map((step, idx) => (
-                                <li
-                                  key={idx}
-                                  className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-800 leading-relaxed"
-                                >
-                                  <span className="w-5 h-5 rounded-full bg-amber-600 text-white text-[11px] font-brand font-black flex items-center justify-center shrink-0 mt-0.5">
-                                    {idx + 1}
-                                  </span>
-                                  <span className="font-medium">{step}</span>
-                                </li>
-                              ))}
-                            </ol>
-                          </div>
-                        )}
-                      </CollapsibleContent>
-                    </Collapsible>
+                      {guide?.steps && guide.steps.length > 0 && (
+                        <div className="rounded-xl bg-[#FAFAF9] border border-slate-200/80 p-3.5 space-y-2">
+                          <p className="text-[11px] font-brand font-black uppercase tracking-wider text-slate-500">
+                            Langkah Praktis
+                          </p>
+                          <ol className="space-y-1.5">
+                            {guide.steps.map((step, idx) => (
+                              <li
+                                key={idx}
+                                className="flex items-start gap-2 text-xs sm:text-[13px] text-slate-700 leading-relaxed"
+                              >
+                                <span className="w-4 h-4 rounded-full bg-blue-600 text-white text-[10px] font-brand font-black flex items-center justify-center shrink-0 mt-0.5">
+                                  {idx + 1}
+                                </span>
+                                <span className="font-medium">{step}</span>
+                              </li>
+                            ))}
+                          </ol>
+                        </div>
+                      )}
+                    </div>
                   )}
                 </section>
 
@@ -1027,307 +833,201 @@ export const GrammarDetailPage = () => {
                   <DidYouKnowCallout {...resolveGrammarDidYouKnow(currentPoint, effectiveLanguageCode)} />
                 )}
 
-                {/* Step 1 Primary CTA */}
-                <div className="flex justify-end pt-1">
-                  <Button3D
-                    variant="blue"
-                    size="md"
-                    icon={<ArrowRight weight="bold" className="w-4 h-4" />}
-                    onClick={() => handleChangeStep('build', true)}
-                    className="w-full sm:w-auto"
-                  >
-                    Lanjut: Coba Rakit Kalimat
-                  </Button3D>
-                </div>
-              </div>
-            )}
-
-            {/* =================================================================
-                STEP 2: COBA RAKIT (Slot Builder + Formula + Breakdowns + Accordions)
-            ================================================================= */}
-            {effectiveStep === 'build' && (
-              <div className="space-y-5">
-                {/* Interactive Mix-and-Match Slot Playground / Tap-to-Hear Explorer */}
-                <GrammarSlotPlayground
-                  key={currentPoint.id}
-                  pointId={currentPoint.id}
-                  pointCode={currentPoint.code}
-                  breakdowns={guide?.breakdowns}
-                  showRomaji={showRomaji}
-                  playingExampleKey={playingExampleKey}
-                  onPlayAudio={handlePlayExample}
-                />
-
-                {/* Visual Color-Coded Formula (Beginner-Friendly Labels) */}
-                <section className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-2xs">
-                  <GrammarFormulaVisual
-                    formula={currentPoint.formula}
-                    formulaParts={guide?.formula_parts}
-                    formulaReading={currentPoint.formula_reading}
-                    showRomaji={showRomaji}
-                    isCopied={isFormulaCopied}
-                    onCopy={() => void handleCopyFormula(currentPoint.formula)}
-                  />
-                </section>
-
-                {/* Progressive Word-by-Word Examples */}
-                <GrammarWordBreakdownSection
-                  pointId={currentPoint.id}
-                  breakdowns={guide?.breakdowns}
-                  fallbackExamples={examples}
-                  showRomaji={showRomaji}
-                  playingExampleKey={playingExampleKey}
-                  onPlayAudio={handlePlayExample}
-                />
-
-                {/* Collapsible Accordion: Variasi Bentuk */}
+                {/* 4. Variasi Bentuk (Open Grid with clean TTS buttons) */}
                 {guide?.forms && guide.forms.length > 0 && (
-                  <Collapsible
-                    open={isFormsOpen}
-                    onOpenChange={(open) => {
-                      triggerHaptic('tap')
-                      setIsFormsOpen(open)
-                    }}
-                    asChild
-                  >
-                    <section className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-2xs">
-                      <CollapsibleTrigger asChild>
-                        <button
-                          type="button"
-                          className="w-full px-5 sm:px-7 py-4 sm:py-5 flex items-center justify-between gap-3 text-left hover:bg-slate-50/80 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
-                        >
-                          <div className="flex items-center gap-2.5 min-w-0">
-                            <span className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center shrink-0">
-                              <ArrowsClockwise weight="bold" className="w-4 h-4" />
-                            </span>
-                            <div className="min-w-0">
-                              <h2 className="font-brand font-black text-sm sm:text-base text-slate-900">
-                                Variasi Bentuk
-                              </h2>
-                              <p className="text-xs text-slate-500">
-                                Positif, negatif, lampau, dan tanya ({guide.forms.length} bentuk)
-                              </p>
-                            </div>
-                          </div>
-                          <CaretDown
-                            weight="bold"
-                            className={`w-5 h-5 text-slate-500 shrink-0 transition-transform ${
-                              isFormsOpen ? 'rotate-180' : ''
-                            }`}
-                          />
-                        </button>
-                      </CollapsibleTrigger>
+                  <section className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 space-y-3 shadow-2xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <h2 className="inline-flex items-center gap-2 font-brand font-black text-sm sm:text-base text-slate-900">
+                        <ArrowsClockwise weight="bold" className="w-4 h-4 text-blue-600" />
+                        <span>Variasi Bentuk ({guide.forms.length})</span>
+                      </h2>
+                    </div>
 
-                      <CollapsibleContent className="px-5 sm:px-7 pb-6 pt-2 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        {guide.forms.map((form, idx) => {
-                          const audioKey = `form-${currentPoint.id}-${idx}`
-                          const isPlaying = playingExampleKey === audioKey
-                          return (
-                            <div
-                              key={`${form.label}-${idx}`}
-                              className="rounded-2xl border-2 border-slate-200/80 bg-slate-50/70 p-4 space-y-2"
-                            >
-                              <div className="flex items-center justify-between gap-2">
-                                <span className="text-xs font-brand font-black text-blue-700">
-                                  {form.label}
-                                </span>
-                                <button
-                                  type="button"
-                                  onClick={() => handlePlayExample(audioKey, form.jp)}
-                                  aria-label={`Dengarkan contoh ${form.label}`}
-                                  aria-pressed={isPlaying}
-                                  className={`w-8 h-8 rounded-lg border flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
-                                    isPlaying
-                                      ? 'bg-blue-600 text-white border-blue-700'
-                                      : 'bg-white text-slate-600 border-slate-200 hover:bg-blue-50 hover:text-blue-600'
-                                  }`}
-                                >
-                                  <SpeakerHigh weight="fill" className="w-4 h-4" />
-                                </button>
-                              </div>
-                              <p lang={effectiveHtmlLang} className="text-base font-bold text-slate-900">
-                                {form.jp}
-                              </p>
-                              {showRomaji && form.reading && (
-                                <p className="font-mono text-xs font-semibold text-blue-700">
-                                  {form.reading}
-                                </p>
-                              )}
-                              <p className="text-xs font-medium text-slate-600">
-                                {form.id}
-                              </p>
-                            </div>
-                          )
-                        })}
-                      </CollapsibleContent>
-                    </section>
-                  </Collapsible>
-                )}
-
-                {/* Collapsible Accordion: Jangan Sampai Ketuker! */}
-                {guide?.mistakes && guide.mistakes.length > 0 && (
-                  <Collapsible
-                    open={isMistakesOpen}
-                    onOpenChange={(open) => {
-                      triggerHaptic('tap')
-                      setIsMistakesOpen(open)
-                    }}
-                    asChild
-                  >
-                    <section className="bg-white border border-rose-200/80 rounded-2xl overflow-hidden shadow-2xs">
-                      <CollapsibleTrigger asChild>
-                        <button
-                          type="button"
-                          className="w-full px-5 sm:px-7 py-4 sm:py-5 flex items-center justify-between gap-3 text-left hover:bg-rose-50/40 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-rose-500"
-                        >
-                          <div className="flex items-center gap-2.5 min-w-0">
-                            <span className="w-9 h-9 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center shrink-0">
-                              <WarningCircle weight="fill" className="w-4 h-4" />
-                            </span>
-                            <div className="min-w-0">
-                              <h2 className="font-brand font-black text-sm sm:text-base text-slate-900">
-                                Jangan Sampai Ketuker!
-                              </h2>
-                              <p className="text-xs text-slate-500">
-                                Kesalahan yang sering terjadi pada pemula ({guide.mistakes.length} catatan)
-                              </p>
-                            </div>
-                          </div>
-                          <CaretDown
-                            weight="bold"
-                            className={`w-5 h-5 text-slate-500 shrink-0 transition-transform ${
-                              isMistakesOpen ? 'rotate-180' : ''
-                            }`}
-                          />
-                        </button>
-                      </CollapsibleTrigger>
-
-                      <CollapsibleContent className="px-5 sm:px-7 pb-6 pt-3 border-t border-rose-100 space-y-3">
-                        {guide.mistakes.map((mistake, idx) => (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {guide.forms.map((form, idx) => {
+                        const audioKey = `form-${currentPoint.id}-${idx}`
+                        const isPlaying = playingExampleKey === audioKey
+                        return (
                           <div
-                            key={idx}
-                            className="rounded-2xl border border-slate-200/80 bg-slate-50/60 p-4 space-y-2.5"
+                            key={`${form.label}-${idx}`}
+                            className="rounded-xl border border-slate-200/80 bg-[#FAFAF9] p-3.5 space-y-1.5"
                           >
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                              <div className="rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 space-y-1">
-                                <span className="inline-flex items-center gap-1 text-[11px] font-brand font-black text-rose-700">
-                                  <XCircle weight="fill" className="w-3.5 h-3.5" />
-                                  <span>Kurang Tepat</span>
-                                </span>
-                                <p
-                                  lang={effectiveHtmlLang}
-                                  className="text-sm sm:text-base font-bold text-rose-950 line-through decoration-rose-400"
-                                >
-                                  {mistake.wrong}
-                                </p>
-                              </div>
-
-                              <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 space-y-1">
-                                <span className="inline-flex items-center gap-1 text-[11px] font-brand font-black text-emerald-700">
-                                  <CheckCircle weight="fill" className="w-3.5 h-3.5" />
-                                  <span>Yang Benar</span>
-                                </span>
-                                <p
-                                  lang={effectiveHtmlLang}
-                                  className="text-sm sm:text-base font-bold text-emerald-950"
-                                >
-                                  {mistake.right}
-                                </p>
-                              </div>
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-[11px] font-brand font-black text-blue-700">
+                                {form.label}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => handlePlayExample(audioKey, form.jp)}
+                                aria-label={`Dengarkan contoh ${form.label}`}
+                                aria-pressed={isPlaying}
+                                className={`w-7 h-7 rounded-lg border flex items-center justify-center transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                                  isPlaying
+                                    ? 'bg-blue-600 text-white border-blue-700'
+                                    : 'bg-white text-slate-600 border-slate-200 hover:bg-blue-50 hover:text-blue-600'
+                                }`}
+                              >
+                                <SpeakerHigh weight="fill" className="w-3.5 h-3.5" />
+                              </button>
                             </div>
-
-                            <p className="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">
-                              {mistake.why}
+                            <p lang={effectiveHtmlLang} className="text-sm sm:text-[15px] font-bold text-slate-900 leading-snug">
+                              {form.jp}
+                            </p>
+                            {showRomaji && form.reading && (
+                              <p className="font-mono text-[11px] font-semibold text-blue-700 break-words">
+                                {form.reading}
+                              </p>
+                            )}
+                            <p className="text-xs font-medium text-slate-600 leading-snug">
+                              {form.id}
                             </p>
                           </div>
-                        ))}
-                      </CollapsibleContent>
-                    </section>
-                  </Collapsible>
+                        )
+                      })}
+                    </div>
+                  </section>
                 )}
 
-                {/* Step 2 Footer Controls */}
-                <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => handleChangeStep('understand', true)}
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-slate-300 text-xs sm:text-sm font-brand font-bold text-slate-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                  >
-                    <ArrowLeft weight="bold" className="w-4 h-4" />
-                    <span>Kembali: Pahami</span>
-                  </button>
+                {/* 5. Jangan Sampai Ketuker! (Side-by-side comparison) */}
+                {guide?.mistakes && guide.mistakes.length > 0 && (
+                  <section className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 space-y-3 shadow-2xs">
+                    <h2 className="inline-flex items-center gap-2 font-brand font-black text-sm sm:text-base text-slate-900">
+                      <WarningCircle weight="fill" className="w-4 h-4 text-rose-500" />
+                      <span>Jangan Sampai Ketuker! ({guide.mistakes.length})</span>
+                    </h2>
 
-                  {hasQuiz ? (
+                    <div className="space-y-2.5">
+                      {guide.mistakes.map((mistake, idx) => (
+                        <div
+                          key={idx}
+                          className="rounded-xl border border-slate-200/80 bg-[#FAFAF9] p-3.5 space-y-2"
+                        >
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <div className="rounded-lg bg-rose-50/90 border border-rose-200 px-3 py-2 space-y-0.5">
+                              <span className="inline-flex items-center gap-1 text-[10px] font-brand font-black uppercase tracking-wider text-rose-700">
+                                <XCircle weight="fill" className="w-3 h-3" />
+                                <span>Kurang Tepat</span>
+                              </span>
+                              <p
+                                lang={effectiveHtmlLang}
+                                className="text-xs sm:text-sm font-bold text-rose-950 line-through decoration-rose-400"
+                              >
+                                {mistake.wrong}
+                              </p>
+                            </div>
+
+                            <div className="rounded-lg bg-emerald-50/90 border border-emerald-200 px-3 py-2 space-y-0.5">
+                              <span className="inline-flex items-center gap-1 text-[10px] font-brand font-black uppercase tracking-wider text-emerald-700">
+                                <CheckCircle weight="fill" className="w-3 h-3" />
+                                <span>Yang Benar</span>
+                              </span>
+                              <p
+                                lang={effectiveHtmlLang}
+                                className="text-xs sm:text-sm font-bold text-emerald-950"
+                              >
+                                {mistake.right}
+                              </p>
+                            </div>
+                          </div>
+
+                          <p className="text-xs text-slate-700 font-medium leading-relaxed">
+                            {mistake.why}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                )}
+
+                {/* Mobile-only jump button to practice tab */}
+                {hasInteractivePracticeRail && (
+                  <div className="lg:hidden pt-1">
                     <Button3D
                       variant="blue"
                       size="md"
                       icon={<ArrowRight weight="bold" className="w-4 h-4" />}
-                      onClick={() => handleChangeStep('quiz', true)}
-                      className="w-full sm:w-auto"
+                      onClick={() => handleChangeMobileTab('practice', true)}
+                      className="w-full"
                     >
-                      Lanjut: Tes Cepat ({guide?.quiz?.length ?? 3} Soal)
+                      {hasPlayground
+                        ? 'Lanjut: Rakit Kalimat & Kuis'
+                        : `Lanjut: Cek Pemahaman (${guide?.quiz?.length ?? 3} Soal)`}
                     </Button3D>
-                  ) : null}
-                </div>
+                  </div>
+                )}
 
-                {/* When there is no quiz on this point, place curriculum practice CTA at end of Step 2 */}
-                {!hasQuiz && renderPracticeCtaCard()}
+                {/* When no interactive right rail exists, render curriculum CTA cleanly */}
+                {!hasInteractivePracticeRail && renderPracticeCtaCard()}
               </div>
-            )}
 
-            {/* =================================================================
-                STEP 3: TES CEPAT (Focused Mini Quiz + Curriculum Practice CTA)
-            ================================================================= */}
-            {effectiveStep === 'quiz' && hasQuiz && guide?.quiz && (
-              <div className="space-y-5">
-                <div id="grammar-mini-quiz" className="scroll-mt-6">
-                  <GrammarMiniQuizCard
-                    key={currentPoint.id}
-                    questions={guide.quiz}
-                    isAlreadyUnderstood={Boolean(currentPoint.is_understood)}
-                    nextReviewAt={currentPoint.next_review_at}
-                    isSubmitting={checkMutation.isPending}
-                    submitError={checkError}
-                    onSubmitResult={(correctCount, totalQuestions) => {
-                      if (!isAuthenticated) {
-                        setIsGuestGrammarModalOpen(true)
-                        return
-                      }
-                      checkMutation.mutate({
-                        pointKey: currentPoint.code || currentPoint.id,
-                        correctCount,
-                        totalQuestions,
-                      })
-                    }}
-                    onRetrySubmit={(correctCount, totalQuestions) => {
-                      if (!isAuthenticated) {
-                        setIsGuestGrammarModalOpen(true)
-                        return
-                      }
-                      checkMutation.mutate({
-                        pointKey: currentPoint.code || currentPoint.id,
-                        correctCount,
-                        totalQuestions,
-                      })
-                    }}
+              {/* RIGHT STICKY WORKBENCH RAIL: Interactive Builder + 3-Question Check + Curriculum CTA */}
+              {hasInteractivePracticeRail && (
+                <aside
+                  className={`lg:col-span-5 space-y-4 lg:sticky lg:top-5 ${
+                    effectiveMobileTab === 'practice' ? 'block' : 'hidden lg:block'
+                  }`}
+                >
+                  <GrammarSlotPlayground
+                    key={`builder-${currentPoint.id}`}
+                    pointId={currentPoint.id}
+                    pointCode={currentPoint.code}
+                    breakdowns={guide?.breakdowns}
+                    showRomaji={showRomaji}
+                    playingExampleKey={playingExampleKey}
+                    onPlayAudio={handlePlayExample}
+                    languageHtmlLang={effectiveHtmlLang}
                   />
-                </div>
 
-                {renderPracticeCtaCard()}
+                  {hasQuiz && guide?.quiz && (
+                    <div id="grammar-mini-quiz" className="scroll-mt-6">
+                      <GrammarMiniQuizCard
+                        key={`quiz-${currentPoint.id}`}
+                        questions={guide.quiz}
+                        isAlreadyUnderstood={Boolean(currentPoint.is_understood)}
+                        nextReviewAt={currentPoint.next_review_at}
+                        isSubmitting={checkMutation.isPending}
+                        submitError={checkError}
+                        onSubmitResult={(correctCount, totalQuestions) => {
+                          if (!isAuthenticated) {
+                            setIsGuestGrammarModalOpen(true)
+                            return
+                          }
+                          checkMutation.mutate({
+                            pointKey: currentPoint.code || currentPoint.id,
+                            correctCount,
+                            totalQuestions,
+                          })
+                        }}
+                        onRetrySubmit={(correctCount, totalQuestions) => {
+                          if (!isAuthenticated) {
+                            setIsGuestGrammarModalOpen(true)
+                            return
+                          }
+                          checkMutation.mutate({
+                            pointKey: currentPoint.code || currentPoint.id,
+                            correctCount,
+                            totalQuestions,
+                          })
+                        }}
+                      />
+                    </div>
+                  )}
 
-                <div className="flex justify-start">
-                  <button
-                    type="button"
-                    onClick={() => handleChangeStep('build', true)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-slate-300 text-xs sm:text-sm font-brand font-bold text-slate-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                  >
-                    <ArrowLeft weight="bold" className="w-4 h-4" />
-                    <span>Kembali: Coba Rakit</span>
-                  </button>
-                </div>
-              </div>
-            )}
-            </TransitionPanel>
+                  {renderPracticeCtaCard()}
+
+                  <div className="lg:hidden">
+                    <button
+                      type="button"
+                      onClick={() => handleChangeMobileTab('learn', true)}
+                      className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-slate-300 text-xs font-brand font-bold text-slate-700 transition-colors cursor-pointer"
+                    >
+                      <ArrowLeft weight="bold" className="w-4 h-4" />
+                      <span>Kembali: Materi &amp; Contoh</span>
+                    </button>
+                  </div>
+                </aside>
+              )}
+            </div>
 
             {/* BOTTOM PREV / NEXT TOPIC NAVIGATION */}
             <nav

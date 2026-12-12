@@ -244,37 +244,40 @@ const FlashcardsRouteSkeletonFallback = () => (
 
 const GrammarRouteSkeletonFallback = () => (
   <AppPageFrameSkeleton label="Memuat panduan grammar">
-    <div className="rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-6 flex items-center justify-between gap-4">
+    <div className="rounded-2xl border border-slate-200/90 bg-white px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
       <div className="flex items-center gap-3.5 flex-1">
-        <Skeleton tone="blue" className="w-12 h-12 rounded-2xl shrink-0" />
-        <div className="space-y-2 flex-1">
-          <Skeleton className="h-6 w-52 rounded-lg" />
-          <Skeleton tone="soft" className="h-4 w-96 max-w-full rounded-md" />
+        <Skeleton tone="blue" className="w-10 h-10 rounded-xl shrink-0" />
+        <div className="space-y-1.5 flex-1">
+          <Skeleton className="h-5 w-44 rounded-lg" />
+          <Skeleton tone="soft" className="h-3.5 w-80 max-w-full rounded-md" />
         </div>
       </div>
-      <Skeleton tone="blue" className="hidden md:block w-36 h-20 rounded-2xl shrink-0" />
+      <Skeleton tone="emerald" className="h-8 w-36 rounded-xl shrink-0" />
     </div>
 
     <FilterToolbarSkeleton optionCount={6} />
 
-    <div className="space-y-4">
-      {[0, 1, 2].map((idx) => (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+      {[0, 1, 2, 3].map((idx) => (
         <div
           key={idx}
-          className="rounded-3xl border border-slate-200/90 bg-white overflow-hidden flex flex-col md:flex-row"
+          className="rounded-2xl border border-slate-200/90 bg-white overflow-hidden flex"
         >
-          <div className="md:w-[320px] p-5 bg-slate-50/70 border-b md:border-b-0 md:border-r border-slate-200/70 flex items-center justify-between gap-3">
-            <div className="space-y-2 flex-1">
-              <Skeleton variant="pill" className="h-4 w-24" />
-              <Skeleton className="h-6 w-36 rounded-lg" />
-              <Skeleton tone="soft" className="h-3.5 w-28 rounded-md" />
+          <Skeleton tone="blue" className="w-1.5 shrink-0 rounded-none" />
+          <div className="flex-1 p-4 sm:p-5 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5">
+                <Skeleton className="h-4.5 w-10 rounded-md" />
+                <Skeleton tone="soft" className="h-4.5 w-28 rounded-md" />
+              </div>
+              <Skeleton className="h-3.5 w-7 rounded-md" />
             </div>
-            <Skeleton variant="circle" tone="soft" className="w-16 h-16 shrink-0" />
-          </div>
-          <div className="flex-1 p-5 space-y-3">
-            <Skeleton className="h-5 w-2/3 rounded-lg" />
-            <Skeleton tone="blue" className="h-12 w-full rounded-2xl" />
-            <Skeleton tone="soft" className="h-4 w-4/5 rounded-md" />
+            <Skeleton className="h-5 w-3/4 rounded-md" />
+            <div className="rounded-xl bg-[#FAFAF9] border border-slate-200/80 px-3 py-2 space-y-1.5">
+              <Skeleton className="h-3.5 w-5/6 rounded-md" />
+              <Skeleton tone="blue" className="h-3 w-1/2 rounded-md" />
+            </div>
+            <Skeleton tone="soft" className="h-3.5 w-full rounded-md" />
           </div>
         </div>
       ))}
@@ -284,18 +287,49 @@ const GrammarRouteSkeletonFallback = () => (
 
 const GrammarDetailRouteSkeletonFallback = () => (
   <AppPageFrameSkeleton label="Memuat detail tata bahasa">
-    <div className="rounded-3xl border border-slate-200/90 bg-white p-6 space-y-4">
-      <div className="flex items-center gap-2">
-        <Skeleton tone="blue" variant="pill" className="h-5 w-16" />
-        <Skeleton tone="soft" variant="pill" className="h-5 w-24" />
+    <header className="space-y-2.5 pt-1">
+      <div className="flex items-center justify-between gap-2.5">
+        <div className="flex items-center gap-2">
+          <Skeleton tone="blue" className="h-5 w-16 rounded-md" />
+          <Skeleton tone="soft" className="h-4 w-28 rounded-md" />
+        </div>
+        <Skeleton className="h-8 w-44 rounded-xl border border-slate-200/80" />
       </div>
       <Skeleton className="h-8 w-80 max-w-full rounded-xl" />
-      <Skeleton tone="blue" className="h-16 w-full rounded-2xl" />
-      <Skeleton tone="soft" className="h-20 w-full rounded-2xl" />
-    </div>
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <Skeleton tone="soft" className="h-48 rounded-3xl border border-slate-200/80" />
-      <Skeleton tone="soft" className="h-48 rounded-3xl border border-slate-200/80" />
+      <Skeleton tone="soft" className="h-4 w-2/3 rounded-md" />
+    </header>
+
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <div className="lg:col-span-7 space-y-4">
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 space-y-3">
+          <Skeleton tone="blue" className="h-3.5 w-32 rounded-md" />
+          <div className="flex flex-wrap gap-2">
+            <Skeleton tone="blue" className="h-12 w-24 rounded-xl" />
+            <Skeleton tone="emerald" className="h-12 w-28 rounded-xl" />
+            <Skeleton tone="amber" className="h-12 w-24 rounded-xl" />
+          </div>
+        </div>
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 space-y-3">
+          <Skeleton className="h-4.5 w-44 rounded-md" />
+          <Skeleton tone="soft" className="h-28 w-full rounded-xl" />
+          <Skeleton tone="soft" className="h-24 w-full rounded-xl" />
+        </div>
+      </div>
+
+      <div className="lg:col-span-5 space-y-4">
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 space-y-3">
+          <Skeleton tone="blue" className="h-4 w-36 rounded-md" />
+          <Skeleton tone="soft" className="h-20 w-full rounded-xl" />
+          <div className="flex flex-wrap gap-1.5">
+            <Skeleton tone="blue" className="h-9 w-24 rounded-xl" />
+            <Skeleton tone="soft" className="h-9 w-24 rounded-xl" />
+          </div>
+        </div>
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 space-y-3">
+          <Skeleton tone="soft" className="h-4 w-32 rounded-md" />
+          <Skeleton tone="soft" className="h-36 w-full rounded-xl" />
+        </div>
+      </div>
     </div>
   </AppPageFrameSkeleton>
 )

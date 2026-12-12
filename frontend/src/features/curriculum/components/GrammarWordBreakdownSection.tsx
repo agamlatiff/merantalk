@@ -14,14 +14,15 @@ export interface GrammarWordBreakdownSectionProps {
   fallbackExamples?: GrammarExample[]
   showRomaji: boolean
   playingExampleKey: string | null
-  onPlayAudio: (key: string, japaneseText: string, rate?: number) => void
+  onPlayAudio: (key: string, targetText: string, rate?: number) => void
+  languageHtmlLang?: string
 }
 
 const SLOW_SPEECH_RATE = 0.58
 
 /**
- * Displays 3 progressive Japanese sentences broken down into word-by-word color tiles
- * matching the formula colors, with Hepburn reading, Indonesian word meaning, and 2-speed audio.
+ * Displays progressive target-language sentences broken into interactive clickable word segments
+ * matching formula roles, with phonetic reading, word meaning, and 2-speed audio.
  */
 export const GrammarWordBreakdownSection: FC<GrammarWordBreakdownSectionProps> = ({
   pointId,
@@ -30,6 +31,7 @@ export const GrammarWordBreakdownSection: FC<GrammarWordBreakdownSectionProps> =
   showRomaji,
   playingExampleKey,
   onPlayAudio,
+  languageHtmlLang,
 }) => {
   const hasBreakdowns = Array.isArray(breakdowns) && breakdowns.length > 0
 
@@ -38,29 +40,29 @@ export const GrammarWordBreakdownSection: FC<GrammarWordBreakdownSectionProps> =
   }
 
   return (
-    <section className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xs">
+    <section className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-2xs">
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="space-y-0.5">
           <h2 className="inline-flex items-center gap-2 text-sm sm:text-base font-brand font-black text-slate-900">
             <Quotes weight="fill" className="w-4 h-4 text-blue-600" />
             <span>
               {hasBreakdowns
-                ? `Contoh Dipecah Per Kata (${breakdowns.length})`
+                ? `Bedah Kalimat & Audio (${breakdowns.length})`
                 : `Contoh Kalimat Nyata (${fallbackExamples.length})`}
             </span>
           </h2>
           {hasBreakdowns && (
             <p className="text-xs text-slate-500 font-medium">
-              Garis warna tiap kata mengikuti peran pada pola kalimat.
+              Ketuk kata mana saja untuk dengar pelafalan · garis warna mengikuti peran pada pola.
             </p>
           )}
         </div>
-        <span className="text-xs text-slate-500 font-medium hidden sm:inline">
-          Normal atau 0.6×
+        <span className="text-[11px] text-slate-500 font-semibold hidden sm:inline">
+          Normal atau 0.6× pelan
         </span>
       </div>
 
-      <div className="space-y-3.5">
+      <div className="space-y-3">
         {hasBreakdowns
           ? breakdowns.map((bd, idx) => {
               const fullJp = bd.tokens.map((t) => t.jp).join(' ')
@@ -72,19 +74,30 @@ export const GrammarWordBreakdownSection: FC<GrammarWordBreakdownSectionProps> =
               const isPlayingNormal = playingExampleKey === normalKey
               const isPlayingSlow = playingExampleKey === slowKey
               const tierLabel = LEVEL_TAGS[idx] ?? `Contoh ${idx + 1}`
+              const isPrimary = idx === 0
 
               return (
                 <div
                   key={`${pointId}-bd-${idx}`}
-                  className="rounded-xl bg-[#FAFAF9] border border-slate-200/80 p-4 space-y-3"
+                  className={`rounded-xl border p-3.5 sm:p-4 space-y-3 transition-colors ${
+                    isPrimary
+                      ? 'bg-[#F8FAFF] border-blue-200/80'
+                      : 'bg-[#FAFAF9] border-slate-200/80'
+                  }`}
                 >
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-mono font-bold text-slate-400">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
-                      <span className="text-[11px] font-brand font-bold px-2 py-0.5 rounded-md bg-white text-blue-700 border border-blue-200/80">
-                        {tierLabel}
+                      <span
+                        className={`text-[11px] font-brand font-bold px-2 py-0.5 rounded-md border ${
+                          isPrimary
+                            ? 'bg-blue-50 text-blue-700 border-blue-200'
+                            : 'bg-white text-slate-600 border-slate-200/90'
+                        }`}
+                      >
+                        {isPrimary ? `Utama · ${tierLabel}` : tierLabel}
                       </span>
                     </div>
 
@@ -96,7 +109,7 @@ export const GrammarWordBreakdownSection: FC<GrammarWordBreakdownSectionProps> =
                         className={`h-8 px-2.5 rounded-lg border font-brand font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer ${
                           isPlayingNormal
                             ? 'bg-blue-600 border-blue-700 text-white'
-                            : 'bg-blue-50 hover:bg-blue-100 border-blue-200 text-blue-700'
+                            : 'bg-white hover:bg-blue-50 border-slate-200 text-blue-700'
                         }`}
                       >
                         <SpeakerHigh weight="fill" className="w-3.5 h-3.5" />
@@ -112,25 +125,39 @@ export const GrammarWordBreakdownSection: FC<GrammarWordBreakdownSectionProps> =
                             : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700'
                         }`}
                       >
-                        <SpeakerHigh weight="bold" className="w-3.5 h-3.5 text-blue-600" />
                         <span>0.6×</span>
                       </button>
                     </div>
                   </div>
 
-                  {/* Clean underlined word segments (no heavy inner boxes) */}
-                  <div className="flex flex-wrap items-start gap-x-3.5 gap-y-2.5">
+                  {/* Clickable underlined word tokens */}
+                  <div className="flex flex-wrap items-start gap-x-2.5 gap-y-2" lang={languageHtmlLang}>
                     {bd.tokens.map((tok, tIdx) => {
                       const style = getGrammarRoleStyle(tok.role)
+                      const tokKey = `${pointId}-bd-${idx}-tok-${tIdx}`
+                      const isTokPlaying = playingExampleKey === tokKey
                       return (
-                        <div
+                        <button
                           key={`${tok.jp}-${tIdx}`}
-                          className="min-w-[44px]"
+                          type="button"
+                          onClick={() => onPlayAudio(tokKey, tok.jp)}
+                          aria-label={`Dengar kata ${tok.jp}${tok.meaning ? `: ${tok.meaning}` : ''}`}
+                          className={`group min-w-[44px] rounded-xl px-2 py-1 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
+                            isTokPlaying
+                              ? 'bg-blue-100/80 ring-1 ring-blue-300'
+                              : 'hover:bg-white/90'
+                          }`}
                         >
-                          <div className="font-brand font-bold text-base sm:text-lg text-slate-900 leading-snug">
+                          <div
+                            className={`font-brand font-bold text-slate-900 leading-snug ${
+                              isPrimary ? 'text-base sm:text-lg' : 'text-[15px] sm:text-base'
+                            }`}
+                          >
                             {tok.jp}
                           </div>
-                          <div className={`h-[2.5px] w-full rounded-full mt-1 opacity-75 ${style.dot}`} />
+                          <div
+                            className={`h-[2.5px] w-full rounded-full mt-1 opacity-75 group-hover:opacity-100 transition-opacity ${style.dot}`}
+                          />
                           {showRomaji && tok.reading && (
                             <div className="text-[11px] font-mono font-semibold text-slate-500 leading-tight mt-1">
                               {tok.reading}
@@ -141,7 +168,7 @@ export const GrammarWordBreakdownSection: FC<GrammarWordBreakdownSectionProps> =
                               {tok.meaning}
                             </div>
                           )}
-                        </div>
+                        </button>
                       )
                     })}
                   </div>
@@ -164,18 +191,18 @@ export const GrammarWordBreakdownSection: FC<GrammarWordBreakdownSectionProps> =
               return (
                 <div
                   key={`${pointId}-${idx}`}
-                  className="rounded-2xl bg-slate-50/90 hover:bg-slate-50 border-2 border-slate-200/80 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors"
+                  className="rounded-xl bg-[#FAFAF9] hover:bg-slate-50 border border-slate-200/80 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors"
                 >
-                  <div className="flex items-start gap-3.5 min-w-0 flex-1">
-                    <span className="mt-0.5 px-2 py-1 rounded-lg bg-white border border-slate-200 text-xs font-mono font-black text-slate-500 shrink-0 shadow-2xs">
+                  <div className="flex items-start gap-3 min-w-0 flex-1">
+                    <span className="mt-0.5 px-2 py-0.5 rounded-md bg-white border border-slate-200 text-xs font-mono font-bold text-slate-500 shrink-0">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
-                    <div className="min-w-0 space-y-1 flex-1">
-                      <p className="font-brand font-black text-base sm:text-lg text-slate-900 break-words leading-snug">
+                    <div className="min-w-0 space-y-1 flex-1" lang={languageHtmlLang}>
+                      <p className="font-brand font-bold text-base text-slate-900 break-words leading-snug">
                         {ex.jp}
                       </p>
                       {showRomaji && ex.reading && (
-                        <p className="text-xs sm:text-sm font-bold text-blue-600 break-words">
+                        <p className="text-xs font-mono font-semibold text-blue-700 break-words">
                           {ex.reading}
                         </p>
                       )}
@@ -185,32 +212,31 @@ export const GrammarWordBreakdownSection: FC<GrammarWordBreakdownSectionProps> =
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                  <div className="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
                     <button
                       type="button"
                       onClick={() => onPlayAudio(normalKey, ex.jp)}
                       aria-label={`Putar audio kecepatan normal: ${ex.jp}`}
-                      className={`h-10 px-3.5 rounded-xl border-2 font-brand font-black text-xs flex items-center gap-1.5 transition-all cursor-pointer active:translate-y-0.5 shadow-2xs ${
+                      className={`h-8 px-2.5 rounded-lg border font-brand font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer ${
                         isPlayingNormal
-                          ? 'bg-blue-600 border-blue-700 text-white animate-pulse'
-                          : 'bg-blue-50 hover:bg-blue-100 border-blue-200 text-blue-700'
+                          ? 'bg-blue-600 border-blue-700 text-white'
+                          : 'bg-white hover:bg-blue-50 border-slate-200 text-blue-700'
                       }`}
                     >
-                      <SpeakerHigh weight="fill" className="w-4 h-4" />
+                      <SpeakerHigh weight="fill" className="w-3.5 h-3.5" />
                       <span>Normal</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => onPlayAudio(slowKey, ex.jp, SLOW_SPEECH_RATE)}
                       aria-label={`Putar audio kecepatan pelan: ${ex.jp}`}
-                      className={`h-10 px-3 rounded-xl border-2 font-brand font-black text-xs flex items-center gap-1 transition-all cursor-pointer active:translate-y-0.5 shadow-2xs ${
+                      className={`h-8 px-2.5 rounded-lg border font-brand font-bold text-xs flex items-center gap-1 transition-colors cursor-pointer ${
                         isPlayingSlow
-                          ? 'bg-blue-600 border-blue-700 text-white animate-pulse'
+                          ? 'bg-blue-600 border-blue-700 text-white'
                           : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700'
                       }`}
                     >
-                      <SpeakerHigh weight="bold" className="w-3.5 h-3.5 text-blue-600" />
-                      <span>0.6x</span>
+                      <span>0.6×</span>
                     </button>
                   </div>
                 </div>

@@ -88,7 +88,7 @@ export const GrammarMiniQuizCard: FC<GrammarMiniQuizCardProps> = ({
   return (
     <section
       id="grammar-mini-quiz"
-      className={`rounded-2xl border p-5 sm:p-6 space-y-5 shadow-2xs transition-colors ${
+      className={`rounded-2xl border p-4 sm:p-5 space-y-4 shadow-2xs transition-colors ${
         (passedThisRound && !submitError) || isAlreadyUnderstood
           ? 'bg-gradient-to-br from-emerald-50/55 via-white to-white border-emerald-200/90'
           : 'bg-white border-slate-200/90'
@@ -98,28 +98,28 @@ export const GrammarMiniQuizCard: FC<GrammarMiniQuizCardProps> = ({
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div className="space-y-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-brand font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-brand font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
               <Target weight="fill" className="w-3.5 h-3.5" />
               Cek Pemahaman ({answeredCount}/{total})
             </span>
             {isAlreadyUnderstood && (
-              <span className="inline-flex items-center gap-1 text-[11px] font-brand font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+              <span className="inline-flex items-center gap-1 text-[11px] font-brand font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
                 <CheckCircle weight="fill" className="w-3.5 h-3.5 text-emerald-600" />
                 Paham{reviewLabel ? ` • Review ${reviewLabel}` : ''}
               </span>
             )}
           </div>
-          <h2 className="text-base sm:text-lg font-brand font-black text-slate-900">
+          <h2 className="text-sm sm:text-base font-brand font-black text-slate-900">
             Pastikan Kamu Benar-Benar Paham
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 font-medium">
-            Jawab 3 pertanyaan singkat ini. Benar semua untuk menandai materi ini selesai & masuk jadwal review!
+          <p className="text-xs text-slate-500 font-medium leading-relaxed">
+            Jawab {total} pertanyaan singkat ini. Benar semua untuk menandai materi selesai & masuk jadwal review!
           </p>
         </div>
       </div>
 
       {/* Question list */}
-      <div className="space-y-4">
+      <div className="space-y-3">
         {questions.map((q, qIdx) => {
           const picked = selectedAnswers[qIdx]
           const isAnswered = typeof picked === 'number'
@@ -128,18 +128,18 @@ export const GrammarMiniQuizCard: FC<GrammarMiniQuizCardProps> = ({
           return (
             <div
               key={`quiz-q-${qIdx}`}
-              className="rounded-xl bg-[#FAFAF9] border border-slate-200/80 p-4 sm:p-5 space-y-3"
+              className="rounded-xl bg-[#FAFAF9] border border-slate-200/80 p-3.5 space-y-2.5"
             >
-              <div className="flex items-start gap-2.5">
-                <span className="mt-0.5 px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-xs font-mono font-black text-slate-600 shrink-0">
+              <div className="flex items-start gap-2">
+                <span className="mt-0.5 px-1.5 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-mono font-black text-slate-600 shrink-0">
                   Q{qIdx + 1}
                 </span>
-                <p className="text-sm sm:text-base font-brand font-bold text-slate-900 leading-snug">
+                <p className="text-xs sm:text-sm font-brand font-bold text-slate-900 leading-snug">
                   {q.question}
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
                 {q.options.map((opt, optIdx) => {
                   const isSelected = picked === optIdx
                   const isActualAnswer = q.answer === optIdx
@@ -163,7 +163,7 @@ export const GrammarMiniQuizCard: FC<GrammarMiniQuizCardProps> = ({
                       type="button"
                       disabled={isAnswered}
                       onClick={() => handleSelectOption(qIdx, optIdx)}
-                      className={`text-left px-3.5 py-2.5 rounded-xl border-2 font-brand font-bold text-xs sm:text-sm transition-all flex items-center justify-between gap-2 ${
+                      className={`text-left px-3 py-2 rounded-xl border font-brand font-bold text-xs sm:text-[13px] transition-all flex items-center justify-between gap-2 ${
                         isAnswered ? 'cursor-default' : 'cursor-pointer active:translate-y-0.5'
                       } ${btnClass}`}
                     >
@@ -181,13 +181,13 @@ export const GrammarMiniQuizCard: FC<GrammarMiniQuizCardProps> = ({
 
               {isAnswered && (
                 <div
-                  className={`rounded-xl px-3.5 py-2.5 text-xs sm:text-[13px] font-medium leading-relaxed border ${
+                  className={`rounded-xl px-3 py-2 text-xs font-medium leading-relaxed border ${
                     isCorrect
                       ? 'bg-emerald-50/90 border-emerald-200 text-emerald-900'
                       : 'bg-amber-50/90 border-amber-200 text-amber-950'
                   }`}
                 >
-                  <span className="font-brand font-black mr-1.5">
+                  <span className="font-brand font-black mr-1">
                     {isCorrect ? 'Benar!' : 'Kurang tepat:'}
                   </span>
                   {q.why}
@@ -198,10 +198,10 @@ export const GrammarMiniQuizCard: FC<GrammarMiniQuizCardProps> = ({
         })}
       </div>
 
-      {/* Summary Banner after finishing all 3 questions */}
+      {/* Summary Banner after finishing all questions */}
       {allAnswered && (
         <div
-          className={`rounded-2xl border-2 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+          className={`rounded-2xl border p-4 flex flex-col sm:flex-row lg:flex-col sm:items-center lg:items-stretch justify-between gap-3 ${
             submitError
               ? 'bg-rose-50/90 border-rose-300'
               : passedThisRound
@@ -209,15 +209,15 @@ export const GrammarMiniQuizCard: FC<GrammarMiniQuizCardProps> = ({
                 : 'bg-amber-50/90 border-amber-200'
           }`}
         >
-          <div className="flex items-center gap-3.5 min-w-0">
+          <div className="flex items-center gap-3 min-w-0">
             <KodiCharacter
               emotion={submitError ? 'worried' : passedThisRound ? 'cheering' : 'curious'}
-              size={60}
+              size={48}
               interactive={false}
               className="shrink-0"
             />
             <div className="space-y-0.5 min-w-0">
-              <div className="flex items-center gap-1.5 font-brand font-black text-sm sm:text-base text-slate-900">
+              <div className="flex items-center gap-1.5 font-brand font-black text-xs sm:text-sm text-slate-900">
                 {submitError ? (
                   <span className="text-rose-800">
                     Hasil kuis belum tersimpan ({correctCount}/{total})
@@ -233,7 +233,7 @@ export const GrammarMiniQuizCard: FC<GrammarMiniQuizCardProps> = ({
                   </>
                 ) : (
                   <span>
-                    Skor kamu {correctCount}/{total} — baca lagi contohnya & coba ulangi!
+                    Skor {correctCount}/{total} — cek contoh &amp; coba ulangi!
                   </span>
                 )}
               </div>
@@ -244,7 +244,7 @@ export const GrammarMiniQuizCard: FC<GrammarMiniQuizCardProps> = ({
                     ? 'Menyimpan progres...'
                     : passedThisRound
                       ? 'Mantap! Pola ini sudah ditandai selesai di daftar materi.'
-                      : 'Jawab benar 3/3 untuk menandai materi ini sebagai Paham.'}
+                      : `Jawab benar ${total}/${total} untuk menandai materi ini sebagai Paham.`}
               </p>
             </div>
           </div>

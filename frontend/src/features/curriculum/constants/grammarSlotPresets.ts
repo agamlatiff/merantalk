@@ -8,6 +8,7 @@ export interface SlotChipOption {
 
 export interface GrammarSlotPreset {
   promptHint: string
+  joinWithSpace?: boolean
   slot1Label: string
   slot1Role: GrammarRole
   slot1Options: SlotChipOption[]
@@ -187,5 +188,138 @@ export const GRAMMAR_SLOT_PRESETS: Record<string, GrammarSlotPreset> = {
       { jp: 'やすみます', reading: 'yasumimasu', meaning: 'Beristirahat' },
     ],
     buildTranslation: (o1, o2) => `${o2.meaning} di ${o1.meaning}.`,
+  },
+  'GP-DE-A1-001': {
+    promptHint: 'Gabungkan subjek + konjugasi sein dengan pelengkap Jerman:',
+    joinWithSpace: true,
+    slot1Label: '1. Pilih Subjek + Konjugasi sein',
+    slot1Role: 'subject',
+    slot1Options: [
+      { jp: 'Ich bin', reading: '/ɪç bɪn/', meaning: 'Saya adalah' },
+      { jp: 'Du bist', reading: '/duː bɪst/', meaning: 'Kamu adalah' },
+      { jp: 'Er ist', reading: '/eːɐ̯ ɪst/', meaning: 'Dia adalah' },
+      { jp: 'Wir sind', reading: '/viːɐ̯ zɪnt/', meaning: 'Kami adalah' },
+    ],
+    slot2Label: '2. Pilih Identitas / Lokasi / Kondisi',
+    slot2Role: 'predicate',
+    slot2Options: [
+      { jp: 'Student.', reading: '/ʃtuˈdɛnt/', meaning: 'seorang mahasiswa.' },
+      { jp: 'aus Berlin.', reading: '/aʊ̯s bɛʁˈliːn/', meaning: 'berasal dari Berlin.' },
+      { jp: 'sehr müde.', reading: '/zeːɐ̯ ˈmyːdə/', meaning: 'sangat lelah.' },
+      { jp: 'pünktlich.', reading: '/ˈpʏŋktlɪç/', meaning: 'tepat waktu.' },
+    ],
+    buildTranslation: (o1, o2) => `${o1.meaning} ${o2.meaning}`,
+  },
+  'GP-DE-A1-002': {
+    promptHint: 'Geser keterangan waktu ke Posisi 1 dan lihat kata kerja tetap di Posisi 2:',
+    joinWithSpace: true,
+    slot1Label: '1. Pilih Waktu (Posisi 1 / Vorfeld)',
+    slot1Role: 'time',
+    slot1Options: [
+      { jp: 'Heute', reading: '/ˈhɔɪ̯tə/', meaning: 'Hari ini' },
+      { jp: 'Morgen', reading: '/ˈmɔʁɡn̩/', meaning: 'Besok' },
+      { jp: 'Am Montag', reading: '/am ˈmoːntaːk/', meaning: 'Pada hari Senin' },
+      { jp: 'Jeden Tag', reading: '/ˈjeːdn̩ taːk/', meaning: 'Setiap hari' },
+    ],
+    middleFixed: {
+      jp: 'lerne ich',
+      reading: '/ˈlɛʁnə ɪç/',
+      label: 'Kata kerja (Posisi 2) + Subjek (Posisi 3)',
+      role: 'verb',
+    },
+    slot2Label: '2. Pilih Topik Belajar',
+    slot2Role: 'object',
+    slot2Options: [
+      { jp: 'Deutsch.', reading: '/dɔɪ̯tʃ/', meaning: 'belajar bahasa Jerman.' },
+      { jp: 'neue Wörter.', reading: '/ˈnɔɪ̯ə ˈvœʁtɐ/', meaning: 'belajar kosakata baru.' },
+      { jp: 'Grammatik.', reading: '/ɡʁaˈmatɪk/', meaning: 'belajar tata bahasa.' },
+      { jp: 'im Café.', reading: '/ɪm kaˈfeː/', meaning: 'belajar di kafe.' },
+    ],
+    buildTranslation: (o1, o2) => `${o1.meaning} saya ${o2.meaning}`,
+  },
+  'GP-EN-A1-001': {
+    promptHint: 'Pilih pasangan Subject + Be Verb lalu lengkapi dengan keterangan:',
+    joinWithSpace: true,
+    slot1Label: '1. Pilih Subject + am / is / are',
+    slot1Role: 'subject',
+    slot1Options: [
+      { jp: "I'm", reading: '/aɪm/', meaning: 'Saya' },
+      { jp: "You're", reading: '/jʊr/', meaning: 'Kamu' },
+      { jp: "She's", reading: '/ʃiːz/', meaning: 'Dia (pr)' },
+      { jp: "We're", reading: '/wɪr/', meaning: 'Kami' },
+    ],
+    slot2Label: '2. Pilih Sifat / Lokasi',
+    slot2Role: 'predicate',
+    slot2Options: [
+      { jp: 'ready.', reading: '/ˈrɛdi/', meaning: 'sudah siap.' },
+      { jp: 'from Jakarta.', reading: '/frʌm dʒəˈkɑːrtə/', meaning: 'berasal dari Jakarta.' },
+      { jp: 'at the office.', reading: '/æt ði ˈɔːfɪs/', meaning: 'sedang di kantor.' },
+      { jp: 'very busy.', reading: '/ˈvɛri ˈbɪzi/', meaning: 'sangat sibuk.' },
+    ],
+    buildTranslation: (o1, o2) => `${o1.meaning} ${o2.meaning}`,
+  },
+  'GP-ZH-HSK1-001': {
+    promptHint: 'Rakit kalimat perkenalan nama memakai kata kerja 叫 (jiào):',
+    slot1Label: '1. Pilih Subjek',
+    slot1Role: 'subject',
+    slot1Options: [
+      { jp: '我', reading: 'Wǒ', meaning: 'Saya' },
+      { jp: '他', reading: 'Tā', meaning: 'Dia (lk)' },
+      { jp: '她', reading: 'Tā', meaning: 'Dia (pr)' },
+      { jp: '我妹妹', reading: 'Wǒ mèimei', meaning: 'Adik perempuan saya' },
+    ],
+    middleFixed: {
+      jp: '叫',
+      reading: 'jiào',
+      label: 'dipanggil / bernama',
+      role: 'verb',
+    },
+    slot2Label: '2. Pilih Nama',
+    slot2Role: 'noun',
+    slot2Options: [
+      { jp: '林明', reading: 'Lín Míng', meaning: 'Lin Ming' },
+      { jp: '安娜', reading: 'Ānnà', meaning: 'Anna' },
+      { jp: '大卫', reading: 'Dàwèi', meaning: 'David' },
+      { jp: '小美', reading: 'Xiǎoměi', meaning: 'Xiaomei' },
+    ],
+    endingFixed: {
+      jp: '。',
+      reading: '',
+      label: 'akhir kalimat',
+      role: 'connector',
+    },
+    buildTranslation: (o1, o2) => `Nama ${o1.meaning.toLowerCase()} adalah ${o2.meaning}.`,
+  },
+  'GP-ZH-HSK1-002': {
+    promptHint: 'Hubungkan subjek dan identitas memakai 是 (shì):',
+    slot1Label: '1. Pilih Subjek',
+    slot1Role: 'subject',
+    slot1Options: [
+      { jp: '我', reading: 'Wǒ', meaning: 'Saya' },
+      { jp: '他', reading: 'Tā', meaning: 'Dia (lk)' },
+      { jp: '她', reading: 'Tā', meaning: 'Dia (pr)' },
+      { jp: '我爸爸', reading: 'Wǒ bàba', meaning: 'Ayah saya' },
+    ],
+    middleFixed: {
+      jp: '是',
+      reading: 'shì',
+      label: 'adalah (kata kerja identitas)',
+      role: 'verb',
+    },
+    slot2Label: '2. Pilih Profesi / Identitas',
+    slot2Role: 'noun',
+    slot2Options: [
+      { jp: '学生', reading: 'xuésheng', meaning: 'pelajar' },
+      { jp: '老师', reading: 'lǎoshī', meaning: 'guru' },
+      { jp: '医生', reading: 'yīshēng', meaning: 'dokter' },
+      { jp: '印度尼西亚人', reading: 'Yìndùníxīyà rén', meaning: 'orang Indonesia' },
+    ],
+    endingFixed: {
+      jp: '。',
+      reading: '',
+      label: 'akhir kalimat',
+      role: 'connector',
+    },
+    buildTranslation: (o1, o2) => `${o1.meaning} adalah ${o2.meaning}.`,
   },
 }
