@@ -12,6 +12,7 @@ import {
 import { AccessibleModal } from '@/shared/components/ui/AccessibleModal'
 import { Button3D } from '@/shared/components/ui/Button3D'
 import { Skeleton } from '@/shared/components/ui/Skeleton'
+import { StickerIcon, type StickerArtKind } from '@/shared/components/ui/StickerArt'
 import {
   getLanguageEnrollmentsQueryKey,
   getStudyGoalQueryKey,
@@ -42,6 +43,7 @@ interface StudyGoalBannerProps {
   availableLevels?: ProficiencyLevel[]
   isGuest: boolean
   isViewingInactiveTrack: boolean
+  variant?: 'banner' | 'compact'
 }
 
 const PURPOSE_ICON_MAP: Record<StudyGoalPurpose, ReactNode> = {
@@ -49,6 +51,13 @@ const PURPOSE_ICON_MAP: Record<StudyGoalPurpose, ReactNode> = {
   certification: <Certificate weight="fill" className="w-4 h-4 shrink-0" />,
   study_scholarship: <GraduationCap weight="fill" className="w-4 h-4 shrink-0" />,
   daily_fluency: <Compass weight="fill" className="w-4 h-4 shrink-0" />,
+}
+
+const PURPOSE_STICKER_MAP: Record<StudyGoalPurpose, StickerArtKind> = {
+  career_abroad: 'briefcase',
+  certification: 'certificate',
+  study_scholarship: 'campus-cap',
+  daily_fluency: 'speech',
 }
 
 /**
@@ -63,6 +72,7 @@ export const StudyGoalBanner = ({
   availableLevels,
   isGuest,
   isViewingInactiveTrack,
+  variant = 'banner',
 }: StudyGoalBannerProps) => {
   const queryClient = useQueryClient()
   const userId = useAuthStore((s) => s.user?.id ?? 'anonymous')
@@ -108,6 +118,9 @@ export const StudyGoalBanner = ({
   }
 
   if (isLoading && !goal) {
+    if (variant === 'compact') {
+      return <Skeleton tone="blue" className="h-9 w-36 rounded-xl shrink-0" />
+    }
     return (
       <div
         role="status"
@@ -162,16 +175,79 @@ export const StudyGoalBanner = ({
     setIsModalOpen(true)
   }
 
+  const activePurposeKey = (goal.goal_purpose as StudyGoalPurpose) || 'certification'
   const activePurposeIcon =
-    PURPOSE_ICON_MAP[(goal.goal_purpose as StudyGoalPurpose) || 'certification'] ??
-    PURPOSE_ICON_MAP.certification
+    PURPOSE_ICON_MAP[activePurposeKey] ?? PURPOSE_ICON_MAP.certification
+  const activePurposeSticker =
+    PURPOSE_STICKER_MAP[activePurposeKey] ?? 'star-target'
 
   const isTargetReached = goal.has_goal && goal.remaining_lessons === 0
   const formattedTargetDate = formatGoalTargetDateLabel(goal.target_date)
+  const targetShortLabel = goal.target_level_code
+    ? `Target ${goal.target_level_code}`
+    : formatLevelDisplayLabel({
+        code: goal.target_level_code,
+        name: goal.target_level_name,
+        official_exam_name: goal.target_official_exam_name,
+      })
 
   return (
     <>
-      {!goal.has_goal ? (
+      {variant === 'compact' ? (
+        !goal.has_goal ? (
+          <button
+            type="button"
+            onClick={handleOpenModal}
+            aria-label={`Pasang target belajar ${languageName}`}
+            title="Pasang target belajar & cek estimasi tanggal siap ujianmu"
+            className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-gradient-to-b from-sky-50 to-blue-50/90 hover:from-blue-50 hover:to-blue-100/80 border-2 border-blue-200/90 border-b-[3px] border-b-blue-300 active:translate-y-0.5 active:border-b-2 text-xs font-brand font-black text-blue-900 transition-all cursor-pointer shrink-0"
+          >
+            <StickerIcon
+              kind="star-target"
+              size={22}
+              shadow={false}
+              className="group-hover:scale-110 transition-transform"
+            />
+            <span>Pasang Target</span>
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={handleOpenModal}
+            aria-label={`Ubah target ${targetShortLabel} ${languageName}`}
+            title={`${targetShortLabel} • ${goal.completed_lessons_to_target}/${goal.total_lessons_to_target} pelajaran (${goal.progress_percent}%)${formattedTargetDate ? ` • ${formattedTargetDate}` : ''}`}
+            className={`group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border-2 border-b-[3px] active:translate-y-0.5 active:border-b-2 text-xs font-brand font-black transition-all cursor-pointer shrink-0 ${
+              isTargetReached
+                ? 'bg-gradient-to-b from-emerald-50 to-teal-50/80 hover:from-emerald-100/80 border-emerald-200/90 border-b-emerald-300 text-emerald-950'
+                : 'bg-gradient-to-b from-sky-50 to-blue-50/85 hover:from-blue-50 hover:to-blue-100/80 border-blue-200/90 border-b-blue-300 text-blue-950'
+            }`}
+          >
+            <StickerIcon
+              kind={activePurposeSticker}
+              size={22}
+              shadow={false}
+              className="group-hover:scale-110 transition-transform"
+            />
+            <span className="whitespace-nowrap">{targetShortLabel}</span>
+            <span
+              className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono font-black tabular-nums ${
+                isTargetReached
+                  ? 'bg-emerald-200/70 text-emerald-900'
+                  : 'bg-white/90 text-blue-700 border border-blue-200/80'
+              }`}
+            >
+              {isTargetReached
+                ? 'Tercapai'
+                : `${goal.progress_percent}% · ${formatEstimatedDaysLabel(goal.estimated_days_to_ready)}`}
+            </span>
+            <PencilSimple
+              weight="bold"
+              className="w-3 h-3 opacity-60 group-hover:opacity-100 shrink-0"
+              aria-hidden="true"
+            />
+          </button>
+        )
+      ) : !goal.has_goal ? (
         <section
           aria-label="Atur target belajar"
           className="rounded-2xl border border-slate-200/90 bg-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5"

@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   BookOpen,
-  Certificate,
   CheckCircle,
   Crown,
   LockSimple,
@@ -13,6 +12,7 @@ import {
   WarningCircle,
   X,
 } from '@phosphor-icons/react'
+import { StickerIcon } from '@/shared/components/ui/StickerArt'
 import { AppLeftSidebar } from "@/shared/components/layout/left-sidebar/AppLeftSidebar"
 import { AppTopBar } from "@/shared/components/layout/top-bar/AppTopBar"
 import { AppRightSidebar } from "@/shared/components/layout/right-sidebar/AppRightSidebar"
@@ -367,32 +367,27 @@ export const CurriculumPage = () => {
             </div>
           )}
 
-          {/* ── INITIAL LOADING SKELETON FOR LEVEL & GOAL STRIPS ── */}
+          {/* ── INITIAL LOADING SKELETON FOR COMPACT COMMAND BAR ── */}
           {status.isLoading && !curriculum.data && (
-            <div className="space-y-3">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-white border border-slate-200/90 rounded-2xl p-2">
-                <div className="flex items-center gap-1.5 bg-slate-100/85 p-1 rounded-xl flex-1">
-                  {[0, 1, 2, 3, 4].map((idx) => (
-                    <Skeleton
-                      key={idx}
-                      tone={idx === 0 ? 'blue' : 'soft'}
-                      className="flex-1 h-8 rounded-lg"
-                    />
-                  ))}
-                </div>
-                <Skeleton tone="emerald" className="h-8 w-32 rounded-xl shrink-0" />
+            <div className="bg-white border-2 border-slate-200/90 border-b-[4px] border-b-slate-300 rounded-2xl p-2 sm:p-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+              <div className="flex items-center gap-1 bg-slate-100/85 p-1 rounded-xl w-full lg:w-fit">
+                {[0, 1, 2, 3, 4].map((idx) => (
+                  <Skeleton
+                    key={idx}
+                    tone={idx === 0 ? 'blue' : 'soft'}
+                    className="flex-1 lg:w-12 h-8 rounded-lg"
+                  />
+                ))}
               </div>
-              <div className="rounded-2xl border border-slate-200/90 bg-white px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <Skeleton tone="blue" className="w-5 h-5 rounded-md" />
-                  <Skeleton className="h-4 w-48 sm:w-64 rounded-md" />
-                </div>
-                <Skeleton tone="blue" className="h-7 w-24 rounded-xl" />
+              <div className="flex flex-wrap items-center gap-2">
+                <Skeleton tone="emerald" className="h-9 w-32 rounded-xl" />
+                <Skeleton tone="amber" className="h-9 w-28 rounded-xl" />
+                <Skeleton tone="blue" className="h-9 w-34 rounded-xl" />
               </div>
             </div>
           )}
 
-          {/* ── UNIFIED LEVEL CONTROL & READINESS EXAM CARD ── */}
+          {/* ── UNIFIED STICKER COMMAND BAR (LEVELS + STUDIO + EXAM + GOAL) ── */}
           {(() => {
             const hasLevelSwitcher = curriculum.availableLevelCodes.length > 1
             const hasReadinessShortcut = Boolean(
@@ -412,21 +407,35 @@ export const CurriculumPage = () => {
                       ? '/alfabet/zh'
                       : null
             const hasStudioShortcut = Boolean(!showZeroBeginnerCard && studioShortcutRoute)
+            const hasGoalControl = Boolean(
+              curriculum.currentLanguageId &&
+                activeLanguage &&
+                !status.isGuest &&
+                !curriculum.isViewingInactiveTrack
+            )
+            const usesScriptBrushSticker =
+              supportsKanaBoard(activeLangCode) || supportsMandarinPinyinStudio(activeLangCode)
 
-            if (!hasLevelSwitcher && !hasReadinessShortcut && !hasStudioShortcut) {
+            if (!hasLevelSwitcher && !hasReadinessShortcut && !hasStudioShortcut && !hasGoalControl) {
               return null
             }
 
+            const hasRightActions = Boolean(
+              hasStudioShortcut || hasReadinessShortcut || hasGoalControl
+            )
+
             return (
               <section
-                aria-label="Pilih level kurikulum"
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-white border border-slate-200/90 rounded-2xl p-2"
+                aria-label="Kontrol level dan target kurikulum"
+                className={`bg-white border-2 border-slate-200/90 border-b-[4px] border-b-slate-300 rounded-2xl p-2 sm:p-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 shadow-2xs ${
+                  hasRightActions ? 'w-full' : 'w-full lg:w-fit'
+                }`}
               >
                 {hasLevelSwitcher && (
                   <div
                     role="group"
                     aria-label="Level kurikulum"
-                    className="flex items-center flex-wrap gap-1 bg-slate-100/85 p-1 rounded-xl flex-1 min-w-0"
+                    className="w-full lg:w-fit flex items-center flex-wrap sm:flex-nowrap gap-1 bg-slate-100/85 p-1 rounded-xl border border-slate-200/60"
                   >
                     {curriculum.availableLevelCodes.map((code) => {
                       const isActive = curriculum.selectedLevelCode === code
@@ -445,9 +454,9 @@ export const CurriculumPage = () => {
                           aria-pressed={isActive}
                           title={`${code} · ${subLabel}`}
                           onClick={() => actions.handleSelectLevel(code)}
-                          className={`flex-1 min-w-[54px] inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-brand font-black transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                          className={`flex-1 lg:flex-initial min-w-[46px] inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-brand font-black transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                             isActive
-                              ? 'bg-blue-600 text-white shadow-xs'
+                              ? 'bg-[#2563EB] text-white shadow-[0_2px_0_0_#1D4ED8]'
                               : !access.allowed
                                 ? 'text-slate-500 hover:text-slate-800 hover:bg-white/70'
                                 : 'text-slate-700 hover:text-slate-900 hover:bg-white'
@@ -482,53 +491,67 @@ export const CurriculumPage = () => {
                   </div>
                 )}
 
-                {hasStudioShortcut && studioShortcutRoute && (
-                  <Link
-                    to={studioShortcutRoute}
-                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/90 text-xs font-brand font-black text-emerald-800 transition-colors shrink-0"
-                  >
-                    <Translate weight="bold" className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>
-                      {supportsKanaBoard(activeLangCode) || supportsMandarinPinyinStudio(activeLangCode)
-                        ? 'Papan Aksara'
-                        : 'Studio Huruf'}
-                    </span>
-                  </Link>
-                )}
+                {(hasStudioShortcut || hasReadinessShortcut || hasGoalControl) && (
+                  <div className="flex flex-wrap items-center gap-2 lg:justify-end">
+                    {hasStudioShortcut && studioShortcutRoute && (
+                      <Link
+                        to={studioShortcutRoute}
+                        className="group inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded-xl bg-gradient-to-b from-emerald-50 to-teal-50/80 hover:from-emerald-100/80 hover:to-teal-50 border-2 border-emerald-200/90 border-b-[3px] border-b-emerald-300 active:translate-y-0.5 active:border-b-2 text-xs font-brand font-black text-emerald-950 transition-all shrink-0"
+                      >
+                        <StickerIcon
+                          kind={usesScriptBrushSticker ? 'brush' : 'headphones'}
+                          size={22}
+                          shadow={false}
+                          className="group-hover:scale-110 transition-transform"
+                        />
+                        <span>
+                          {usesScriptBrushSticker ? 'Papan Aksara' : 'Studio Huruf'}
+                        </span>
+                      </Link>
+                    )}
 
-                {hasReadinessShortcut && activeLanguage?.code && curriculum.selectedLevelCode && (
-                  <Link
-                    to={`/exam/${encodeURIComponent(activeLanguage.code.trim().toLowerCase())}/${encodeURIComponent(curriculum.selectedLevelCode.trim().toLowerCase())}`}
-                    title={`Ikuti Ujian Kesiapan ${curriculum.selectedLevelCode} untuk lompat level`}
-                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200/90 text-xs font-brand font-black text-amber-800 transition-colors shrink-0"
-                  >
-                    <Certificate weight="bold" className="w-4 h-4 text-amber-600 shrink-0" />
-                    <span>Ujian Kesiapan {curriculum.selectedLevelCode}</span>
-                  </Link>
+                    {hasReadinessShortcut && activeLanguage?.code && curriculum.selectedLevelCode && (
+                      <Link
+                        to={`/exam/${encodeURIComponent(activeLanguage.code.trim().toLowerCase())}/${encodeURIComponent(curriculum.selectedLevelCode.trim().toLowerCase())}`}
+                        title={`Ikuti Ujian Kesiapan ${curriculum.selectedLevelCode} untuk lompat level`}
+                        className="group inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded-xl bg-gradient-to-b from-amber-50 to-yellow-50/80 hover:from-amber-100/80 hover:to-yellow-50 border-2 border-amber-200/90 border-b-[3px] border-b-amber-300 active:translate-y-0.5 active:border-b-2 text-xs font-brand font-black text-amber-950 transition-all shrink-0"
+                      >
+                        <StickerIcon
+                          kind="certificate"
+                          size={22}
+                          shadow={false}
+                          className="group-hover:scale-110 transition-transform"
+                        />
+                        <span>Ujian {curriculum.selectedLevelCode}</span>
+                      </Link>
+                    )}
+
+                    {hasGoalControl && curriculum.currentLanguageId && activeLanguage && (
+                      <StudyGoalBanner
+                        languageId={curriculum.currentLanguageId}
+                        languageCode={activeLanguage.code}
+                        languageName={activeLanguage.name}
+                        availableLevelCodes={curriculum.availableLevelCodes}
+                        availableLevels={curriculum.data?.available_levels}
+                        isGuest={status.isGuest}
+                        isViewingInactiveTrack={curriculum.isViewingInactiveTrack}
+                        variant="compact"
+                      />
+                    )}
+                  </div>
                 )}
               </section>
             )
           })()}
 
-          {/* ── STUDY GOAL & MISTAKE CLINIC STRIPS ── */}
+          {/* ── MISTAKE CLINIC RIBBON (WHEN ACTIVE) ── */}
           {curriculum.currentLanguageId && activeLanguage && (
-            <>
-              <StudyGoalBanner
-                languageId={curriculum.currentLanguageId}
-                languageCode={activeLanguage.code}
-                languageName={activeLanguage.name}
-                availableLevelCodes={curriculum.availableLevelCodes}
-                availableLevels={curriculum.data?.available_levels}
-                isGuest={status.isGuest}
-                isViewingInactiveTrack={curriculum.isViewingInactiveTrack}
-              />
-              <MistakeClinicCard
-                languageId={curriculum.currentLanguageId}
-                languageName={activeLanguage.name}
-                isGuest={status.isGuest}
-                isViewingInactiveTrack={curriculum.isViewingInactiveTrack}
-              />
-            </>
+            <MistakeClinicCard
+              languageId={curriculum.currentLanguageId}
+              languageName={activeLanguage.name}
+              isGuest={status.isGuest}
+              isViewingInactiveTrack={curriculum.isViewingInactiveTrack}
+            />
           )}
 
           {/* ── ZERO-BEGINNER WELCOME CARD ("BARU MULAI DARI 0?") ── */}
@@ -684,6 +707,7 @@ export const CurriculumPage = () => {
               onActivateTrack={actions.handleActivateCurrentTrack}
               onStartLesson={actions.handleStartLesson}
               onOpenGuestUnlock={actions.openGuestPrompt}
+              onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
             />
           )}
         </main>

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FC } from 'react'
-import { ArrowUp, CaretDown, Crosshair, ListNumbers } from '@phosphor-icons/react'
+import { ArrowUp, CaretDown, Crosshair, ListNumbers, MagnifyingGlass } from '@phosphor-icons/react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Progress } from '@/components/ui/progress'
 import {
@@ -14,6 +14,7 @@ import { useCurriculumMapView } from "@/features/curriculum/hooks/useCurriculumM
 import { MAP_STAGE_TOKENS } from "@/features/curriculum/tokens/curriculumTokens"
 import type { GuestLoginPromptReason } from '@/features/auth/components/GuestLoginPromptModal'
 import { Skeleton } from '@/shared/components/ui/Skeleton'
+import { StickerIcon } from '@/shared/components/ui/StickerArt'
 import { CurriculumNodeDetailModal } from './CurriculumNodeDetailModal'
 import { CurriculumMapUnitSection } from './CurriculumMapUnitSection'
 
@@ -29,6 +30,7 @@ export interface CurriculumMapViewProps {
   onActivateTrack?: () => void
   onStartLesson?: (route: string) => void
   onOpenGuestUnlock?: (reason: GuestLoginPromptReason) => void
+  onOpenCommandPalette?: () => void
 }
 
 interface UnitSummary {
@@ -58,6 +60,7 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
   onActivateTrack,
   onStartLesson,
   onOpenGuestUnlock,
+  onOpenCommandPalette,
 }) => {
   const {
     units,
@@ -219,17 +222,18 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
         className="space-y-4"
       >
         <div className={MAP_STAGE_TOKENS.canvasContainer}>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200/80">
-            <div className="flex items-center gap-2.5">
-              <Skeleton tone="blue" className="w-8 h-8 rounded-xl shrink-0" />
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3">
+            <div className="flex items-center gap-3">
+              <Skeleton tone="blue" className="w-9 h-9 rounded-xl shrink-0" />
               <div className="space-y-1.5">
-                <Skeleton className="h-3.5 w-24 rounded-md" />
-                <Skeleton tone="soft" className="h-2.5 w-32 rounded-md" />
+                <Skeleton className="h-4 w-28 rounded-md" />
+                <Skeleton tone="soft" className="h-3 w-36 rounded-md" />
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <Skeleton tone="soft" className="h-9 w-48 rounded-xl border border-slate-200/80" />
+              <Skeleton tone="soft" className="h-9 w-44 rounded-xl border border-slate-200/80" />
               <Skeleton tone="blue" className="h-9 w-28 rounded-xl" />
+              <Skeleton tone="soft" className="h-9 w-16 rounded-xl hidden sm:block" />
             </div>
           </div>
 
@@ -332,64 +336,88 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
           ) : (
             <>
               {/* ── INTEGRATED MAP CANVAS HEADER & QUICK NAVIGATION ── */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200/80">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-8 h-8 rounded-xl bg-blue-50 border border-blue-200/80 text-blue-600 flex items-center justify-center shrink-0">
-                    <ListNumbers weight="bold" className="w-4 h-4" />
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="shrink-0 flex items-center justify-center">
+                    <StickerIcon kind="book" size={32} shadow={false} />
                   </div>
                   <div className="min-w-0">
-                    <p className="font-brand font-black text-xs sm:text-sm text-slate-900 leading-tight">
-                      Peta Belajar
-                    </p>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <p className="font-brand font-black text-sm sm:text-base text-slate-900 leading-tight">
+                        Peta Belajar
+                      </p>
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-blue-50 border border-blue-200/80 text-[10px] font-brand font-black text-blue-700 tabular-nums">
+                        {units.length} Unit
+                      </span>
+                    </div>
                     <p className="text-[11px] font-semibold text-slate-500 tabular-nums">
-                      {units.length} Unit · {totalCompletedParts}/{totalAllParts} Selesai
+                      {totalCompletedParts > 0
+                        ? `${totalCompletedParts}/${totalAllParts} pelajaran selesai`
+                        : `${totalAllParts} pelajaran terstruktur`}
                     </p>
                   </div>
                 </div>
 
-                {units.length > 1 && (
-                  <div className="flex items-center gap-2 w-full sm:w-auto">
-                    <div className="flex-1 sm:flex-initial min-w-0 sm:w-52">
-                      <Select
-                        value=""
-                        onValueChange={(val) => {
-                          const unitNo = Number.parseInt(val, 10)
-                          if (Number.isFinite(unitNo)) {
-                            scrollToUnit(unitNo)
-                          }
-                        }}
-                      >
-                        <SelectTrigger
-                          id="map-unit-jump-select"
-                          aria-label="Pilih Unit Kurikulum"
-                          className="w-full bg-slate-50 hover:bg-slate-100/70"
+                {(units.length > 1 || onOpenCommandPalette) && (
+                  <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                    {units.length > 1 && (
+                      <div className="flex-1 sm:flex-initial min-w-[160px] sm:w-48">
+                        <Select
+                          value=""
+                          onValueChange={(val) => {
+                            const unitNo = Number.parseInt(val, 10)
+                            if (Number.isFinite(unitNo)) {
+                              scrollToUnit(unitNo)
+                            }
+                          }}
                         >
-                          <SelectValue placeholder="Lompat ke Unit..." />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {units.map((u) => {
-                            const summary = unitSummaryById.get(u.id)
-                            const doneCount = summary?.doneCount ?? 0
-                            const totalCount = summary?.totalCount ?? u.parts.length
-                            return (
-                              <SelectItem key={u.id} value={String(u.unitNumber)}>
-                                Unit {u.unitNumber}: {u.title} ({doneCount}/{totalCount})
-                              </SelectItem>
-                            )
-                          })}
-                        </SelectContent>
-                      </Select>
-                    </div>
+                          <SelectTrigger
+                            id="map-unit-jump-select"
+                            aria-label="Pilih Unit Kurikulum"
+                            className="w-full bg-white hover:bg-slate-50 border-2 border-slate-200/90 shadow-2xs"
+                          >
+                            <SelectValue placeholder="Lompat ke Unit..." />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {units.map((u) => {
+                              const summary = unitSummaryById.get(u.id)
+                              const doneCount = summary?.doneCount ?? 0
+                              const totalCount = summary?.totalCount ?? u.parts.length
+                              return (
+                                <SelectItem key={u.id} value={String(u.unitNumber)}>
+                                  Unit {u.unitNumber}: {u.title} ({doneCount}/{totalCount})
+                                </SelectItem>
+                              )
+                            })}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    )}
 
                     {activeUnit && (
                       <button
                         type="button"
                         onClick={scrollToActiveLesson}
                         aria-label={`Lompat ke pelajaran aktif di Unit ${activeUnit.unitNumber}`}
-                        className="inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-xs font-brand font-black text-blue-700 transition-colors cursor-pointer shrink-0 active:translate-y-0.5"
+                        className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-b from-blue-50 to-sky-50 hover:from-blue-100/80 border-2 border-blue-200/90 border-b-[3px] border-b-blue-300 text-xs font-brand font-black text-blue-800 transition-all cursor-pointer shrink-0 active:translate-y-0.5 active:border-b-2"
                       >
-                        <Crosshair weight="bold" className="w-3.5 h-3.5 shrink-0" />
+                        <StickerIcon kind="star-target" size={18} shadow={false} />
                         <span>Aktif · Unit {activeUnit.unitNumber}</span>
+                      </button>
+                    )}
+
+                    {onOpenCommandPalette && (
+                      <button
+                        type="button"
+                        onClick={onOpenCommandPalette}
+                        aria-label="Cari materi atau unit (Ctrl+K)"
+                        title="Cari pelajaran atau unit (Ctrl+K)"
+                        className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 border-2 border-slate-200/90 border-b-[3px] border-b-slate-300 text-xs font-brand font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer shrink-0 active:translate-y-0.5 active:border-b-2"
+                      >
+                        <MagnifyingGlass weight="bold" className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                        <kbd className="hidden sm:inline font-mono text-[10px] font-black text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200/80">
+                          ⌘K
+                        </kbd>
                       </button>
                     )}
                   </div>
