@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from 'react'
+import { useEffect, useState, useMemo, useId } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { ArrowRight, ArrowsClockwise, BookOpen, CheckCircle } from '@phosphor-icons/react'
@@ -29,6 +29,7 @@ import {
 } from '@/shared/constants/languageCatalog'
 import { useInfiniteSlice } from '@/shared/hooks/useInfiniteSlice'
 import { GrammarEditorialCard } from '@/features/curriculum/components/GrammarEditorialCard'
+import { GrammarHeroIllustration } from '@/features/curriculum/components/GrammarHeroIllustration'
 import { TierUpgradeBanner } from '@/shared/components/ui/TierUpgradeBanner'
 import { checkLevelAccess, isUserPro } from '@/shared/utils/levelAccess'
 
@@ -60,6 +61,7 @@ export const GrammarPage = () => {
     [levelCodes]
   )
   const validLevelSet = useMemo(() => new Set(['ALL', ...levelCodes]), [levelCodes])
+  const heroPatternId = `grammar-hero-seigaiha-${useId().replace(/:/g, '')}`
   const [searchParams, setSearchParams] = useSearchParams()
 
   const rawLevelParam = searchParams.get('level')
@@ -259,6 +261,9 @@ export const GrammarPage = () => {
     `${activeLanguageCode}:${levelFilter}:${categoryFilter}:${reviewFilter}:${searchQuery}:${filteredPoints.length}`
   )
   const visibleGrammarPoints = filteredPoints.slice(0, grammarVisibleCount)
+  const allRangeLabel = isJapaneseTrack
+    ? 'N5–N1'
+    : `${levelCodes[0] ?? 'A1'}–${levelCodes[levelCodes.length - 1] ?? 'C2'}`
 
   return (
     <div className="min-h-screen bg-[#FAFAF9] text-slate-900 font-sans flex selection:bg-blue-600/20">
@@ -278,30 +283,76 @@ export const GrammarPage = () => {
           ]}
         />
 
-        {/* Compact Action Header matching Flashcards Studio */}
-        <section className="rounded-2xl border border-slate-200/90 bg-white px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 shadow-2xs">
-          <div className="flex items-center gap-3.5 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-b from-blue-500 to-indigo-600 shadow-2xs text-white flex items-center justify-center shrink-0">
-              <BookOpen weight="fill" className="w-5 h-5" />
-            </div>
-            <div className="min-w-0">
-              <h1 className="text-base sm:text-lg font-brand font-black text-slate-900 tracking-tight leading-tight">
-                Panduan Grammar
-              </h1>
-              <p className="text-xs sm:text-[13px] text-slate-600 font-medium leading-snug mt-0.5">
-                Pola kalimat terstruktur, bedah per kata dengan audio, serta cek pemahaman singkat.
-              </p>
-            </div>
-          </div>
+        {/* Custom Editorial Grammar Hero Banner with Kodi & Syntax Blocks Illustration */}
+        <section className="relative rounded-3xl border-2 border-slate-200/90 bg-gradient-to-br from-blue-50/75 via-white to-indigo-50/45 shadow-[0_4px_0_0_#E2E8F0] overflow-hidden">
+          <div className="h-1.5 w-full bg-gradient-to-r from-blue-500 via-indigo-500 to-sky-500" />
 
-          {levelMasteryStats.totalInLevel > 0 && (
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-brand font-black bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0 self-start sm:self-center">
-              <CheckCircle weight="fill" className="w-4 h-4 text-emerald-600" />
-              <span>
-                {levelMasteryStats.understoodCount}/{levelMasteryStats.totalInLevel} Materi Paham
-              </span>
-            </div>
+          {/* Seigaiha pattern strictly on Japanese track; universal radial dot grid elsewhere */}
+          {isJapaneseTrack ? (
+            <svg
+              className="absolute inset-0 w-full h-full text-blue-700 opacity-[0.05] pointer-events-none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <defs>
+                <pattern id={heroPatternId} width="48" height="24" patternUnits="userSpaceOnUse">
+                  <path
+                    d="M0 24A12 12 0 0 1 24 24M24 24A12 12 0 0 1 48 24M12 12A12 12 0 0 1 36 12"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.2"
+                  />
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill={`url(#${heroPatternId})`} />
+            </svg>
+          ) : (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                backgroundImage:
+                  'radial-gradient(rgba(37, 99, 235, 0.08) 1px, transparent 1px)',
+                backgroundSize: '14px 14px',
+              }}
+            />
           )}
+
+          <div className="relative z-10 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
+            {/* Left Info */}
+            <div className="flex items-center gap-3.5 min-w-0 flex-1">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-b from-blue-500 to-indigo-600 shadow-[0_3px_0_0_#1E3A8A] text-white flex items-center justify-center shrink-0">
+                <BookOpen weight="fill" className="w-6 h-6" />
+              </div>
+
+              <div className="space-y-1.5 min-w-0 flex-1">
+                <div className="flex items-center flex-wrap gap-2">
+                  <h1 className="text-lg sm:text-xl font-brand font-black text-slate-900 tracking-tight leading-snug">
+                    Panduan Grammar
+                  </h1>
+                  {levelMasteryStats.totalInLevel > 0 && (
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-brand font-black bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-2xs">
+                      <CheckCircle weight="fill" className="w-3.5 h-3.5 text-emerald-600" />
+                      <span>
+                        {levelMasteryStats.understoodCount}/{levelMasteryStats.totalInLevel} Materi Paham
+                      </span>
+                    </span>
+                  )}
+                </div>
+
+                <p className="text-xs sm:text-sm text-slate-600 max-w-lg leading-relaxed font-medium">
+                  Analogi bahasa Indonesia, rumus berwarna, contoh dipecah per kata, dan cek pemahaman 3 soal agar langsung paham.
+                </p>
+              </div>
+            </div>
+
+            {/* Right: Custom Grammar Syntax & Notebook Illustration */}
+            <GrammarHeroIllustration
+              levelLabel={levelFilter === 'ALL' ? allRangeLabel : levelFilter}
+              languageCode={activeLanguageCode}
+              className="hidden md:flex shrink-0"
+            />
+          </div>
         </section>
 
         {/* Compact 1-Row Segmented + Category + Search Toolbar */}
@@ -331,10 +382,10 @@ export const GrammarPage = () => {
         {!isLoading && duePointsInScope.length > 0 && (
           <section
             aria-label="Jadwal Ulasan Tata Bahasa"
-            className="rounded-2xl border border-amber-300/90 bg-amber-50/75 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs"
+            className="rounded-2xl border-2 border-amber-300/90 bg-gradient-to-r from-amber-50 via-yellow-50/70 to-orange-50/60 px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-[0_3px_0_0_#FDE68A]"
           >
             <div className="flex items-center gap-3 min-w-0">
-              <span className="w-8 h-8 rounded-xl bg-amber-100 border border-amber-300 text-amber-700 flex items-center justify-center shrink-0">
+              <span className="w-9 h-9 rounded-xl bg-amber-100 border border-amber-300 text-amber-700 flex items-center justify-center shrink-0">
                 <ArrowsClockwise weight="bold" className="w-4 h-4" />
               </span>
               <div className="min-w-0 space-y-0.5">
@@ -351,7 +402,7 @@ export const GrammarPage = () => {
               <button
                 type="button"
                 onClick={() => handleSetReviewFilter(reviewFilter === 'due' ? 'all' : 'due')}
-                className={`px-3 py-1.5 rounded-xl border text-xs font-brand font-bold transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 rounded-xl border-2 text-xs font-brand font-black transition-all cursor-pointer ${
                   reviewFilter === 'due'
                     ? 'bg-amber-600 border-amber-700 text-white'
                     : 'bg-white border-amber-300 text-amber-900 hover:bg-amber-100/70'
@@ -363,16 +414,16 @@ export const GrammarPage = () => {
               </button>
               <Link
                 to={`/grammar/${encodeURIComponent(duePointsInScope[0].code || duePointsInScope[0].id)}#grammar-mini-quiz`}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-brand font-black transition-colors shadow-2xs"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-brand font-black transition-colors shadow-2xs"
               >
-                <span>Mulai Ulas</span>
+                <span>Mulai Ulas Sekarang</span>
                 <ArrowRight weight="bold" className="w-3.5 h-3.5" />
               </Link>
             </div>
           </section>
         )}
 
-        {/* Tier Gate or 2-Column Scannable Grammar Catalog */}
+        {/* Tier Gate or Horizontal Editorial Grammar Cards */}
         {!levelAccess.allowed && levelAccess.reason !== 'ok' ? (
           <TierUpgradeBanner
             levelCode={levelFilter}
@@ -385,43 +436,53 @@ export const GrammarPage = () => {
           <div
             role="status"
             aria-label="Memuat daftar materi grammar"
-            className="grid grid-cols-1 md:grid-cols-2 gap-3.5"
+            className="space-y-4"
           >
-            {Array.from({ length: 6 }).map((_, idx) => (
+            {Array.from({ length: 4 }).map((_, idx) => (
               <div
                 key={idx}
-                className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-2xs flex"
+                className="bg-white border-2 border-slate-200/90 rounded-3xl overflow-hidden shadow-[0_4px_0_0_#E2E8F0] flex flex-col md:flex-row"
               >
-                <Skeleton tone="blue" className="w-1.5 shrink-0 rounded-none" />
-                <div className="flex-1 min-w-0 p-4 sm:p-5 flex flex-col justify-between gap-3">
-                  <div className="space-y-2.5">
+                <Skeleton tone="blue" className="h-1.5 w-full md:h-auto md:w-2 rounded-none shrink-0" />
+                <div className="md:w-[316px] lg:w-[356px] shrink-0 p-5 sm:p-6 bg-slate-50/75 border-b md:border-b-0 md:border-r border-slate-200/70 flex items-center justify-between gap-3">
+                  <div className="space-y-2.5 flex-1 min-w-0">
+                    <Skeleton variant="pill" className="h-4.5 w-28" />
+                    <Skeleton className="h-6 w-40 rounded-lg" />
+                    <Skeleton className="h-3.5 w-28 rounded-md" />
+                    <Skeleton className="h-3 w-24 rounded-md" />
+                  </div>
+                  <Skeleton variant="circle" tone="soft" className="w-20 h-20 border border-slate-200/80 shrink-0" />
+                </div>
+                <div className="flex-1 min-w-0 p-5 sm:p-6 flex flex-col justify-between gap-3.5 bg-white">
+                  <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5">
-                        <Skeleton className="h-4.5 w-10 rounded-md" />
-                        <Skeleton tone="soft" className="h-4.5 w-28 rounded-md" />
+                        <Skeleton className="h-5 w-11 rounded-lg" />
+                        <Skeleton tone="soft" className="h-5 w-24 rounded-lg" />
+                        <Skeleton tone="emerald" className="h-5 w-16 rounded-lg" />
                       </div>
-                      <Skeleton className="h-3.5 w-7 rounded-md" />
+                      <Skeleton className="h-4 w-8 rounded-md" />
                     </div>
-                    <Skeleton className="h-5 w-4/5 rounded-md" />
-                    <div className="rounded-xl bg-[#FAFAF9] border border-slate-200/80 px-3 py-2 space-y-1.5">
-                      <Skeleton className="h-3.5 w-5/6 rounded-md" />
+                    <Skeleton className="h-6 w-3/4 rounded-lg" />
+                    <div className="rounded-2xl bg-blue-50/55 border border-blue-100 border-l-4 border-l-blue-300 px-4 py-2.5 space-y-1.5">
+                      <Skeleton tone="blue" className="h-4 w-5/6 rounded-md" />
                       <Skeleton tone="blue" className="h-3 w-1/2 rounded-md" />
                     </div>
                     <div className="space-y-1.5">
-                      <Skeleton tone="soft" className="h-3 w-full rounded-md" />
-                      <Skeleton tone="soft" className="h-3 w-3/4 rounded-md" />
+                      <Skeleton tone="soft" className="h-3.5 w-full rounded-md" />
+                      <Skeleton tone="soft" className="h-3.5 w-4/5 rounded-md" />
                     </div>
                   </div>
                   <div className="pt-2.5 flex items-center justify-between gap-2 border-t border-slate-100">
-                    <Skeleton tone="soft" className="h-3 w-28 rounded-md" />
-                    <Skeleton tone="blue" className="h-3.5 w-16 rounded-md" />
+                    <Skeleton tone="soft" className="h-3.5 w-48 rounded-md" />
+                    <Skeleton tone="blue" className="h-4 w-28 rounded-md" />
                   </div>
                 </div>
               </div>
             ))}
           </div>
         ) : isError ? (
-          <div className="bg-rose-50/70 border border-rose-200 rounded-2xl p-8 text-center space-y-4">
+          <div className="bg-rose-50/70 border-2 border-rose-200 rounded-3xl p-8 text-center space-y-4">
             <p className="font-brand font-black text-sm sm:text-base text-rose-800">
               Gagal memuat daftar materi grammar. Periksa koneksi internet kamu lalu coba lagi.
             </p>
@@ -437,7 +498,7 @@ export const GrammarPage = () => {
             </Button3D>
           </div>
         ) : filteredPoints.length === 0 ? (
-          <div className="bg-white border border-slate-200/90 rounded-2xl p-8 text-center space-y-3 shadow-2xs">
+          <div className="bg-white border-2 border-slate-200/90 rounded-3xl p-8 text-center space-y-3 shadow-[0_4px_0_0_#E2E8F0]">
             <div className="flex justify-center">
               <KodiCharacter emotion="curious" size={88} interactive />
             </div>
@@ -461,7 +522,7 @@ export const GrammarPage = () => {
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div className="space-y-4">
             {visibleGrammarPoints.map((point, pointIdx) => (
               <GrammarEditorialCard
                 key={point.id}
@@ -473,7 +534,7 @@ export const GrammarPage = () => {
             {hasMoreGrammar && (
               <div
                 ref={attachGrammarSentinel}
-                className="col-span-full py-3 text-center text-xs font-semibold text-slate-400"
+                className="py-3 text-center text-xs font-semibold text-slate-400"
               >
                 Memuat materi grammar berikutnya ({visibleGrammarPoints.length}/{filteredPoints.length})...
               </div>
