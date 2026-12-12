@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   CheckCircle,
   Lightning,
@@ -104,7 +104,6 @@ export const AkihabaraShopSection = ({
   onEquipCosmetic,
   onPurchaseItem,
 }: AkihabaraShopSectionProps) => {
-  const patternId = `guild-shop-seigaiha-${useId().replace(/:/g, '')}`
   const [nowMs, setNowMs] = useState<number>(() => Date.now())
   const loadMoreSentinelRef = useRef<HTMLDivElement | null>(null)
 
@@ -142,29 +141,16 @@ export const AkihabaraShopSection = ({
     : 0
   return (
     <div className="space-y-4">
-      {/* Japanese Guild Stall Top Banner */}
-      <div className="relative bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 text-white rounded-3xl shadow-md border-b-[5px] border-b-blue-900 overflow-hidden">
-        {/* Golden Guild Awning Accent Strip */}
+      {/* Toko Hadiah Banner */}
+      <div
+        className="relative bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 text-white rounded-2xl shadow-sm border border-blue-800/40 overflow-hidden"
+        style={{
+          backgroundImage:
+            'radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px)',
+          backgroundSize: '16px 16px',
+        }}
+      >
         <div className="h-1.5 w-full bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-400" />
-
-        {/* Subtle Seigaiha Wave Texture */}
-        <svg
-          className="absolute inset-0 w-full h-full opacity-[0.09] pointer-events-none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          <defs>
-            <pattern id={patternId} width="48" height="24" patternUnits="userSpaceOnUse">
-              <path
-                d="M0 24A12 12 0 0 1 24 24M24 24A12 12 0 0 1 48 24M12 12A12 12 0 0 1 36 12"
-                fill="none"
-                stroke="#FFFFFF"
-                strokeWidth="1.5"
-              />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill={`url(#${patternId})`} />
-        </svg>
 
         <div className="relative z-10 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">

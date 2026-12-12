@@ -2,80 +2,28 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
+  Check,
   CheckCircle,
   Compass,
   Crown,
   Sparkle,
   UserCircle,
 } from '@phosphor-icons/react'
-
-type BillingCycle = 'monthly' | 'semiannual' | 'annual'
-
-interface BillingOption {
-  id: BillingCycle
-  label: string
-  badge: string
-  originalPrice: string
-  finalPrice: string
-  periodLabel: string
-  equivalentLabel: string
-}
-
-const BILLING_OPTIONS: readonly BillingOption[] = [
-  {
-    id: 'monthly',
-    label: 'Bulanan',
-    badge: 'Hemat 42%',
-    originalPrice: 'Rp 85.000',
-    finalPrice: 'Rp 49.000',
-    periodLabel: '/ bln',
-    equivalentLabel: 'Fleksibel, batal kapan saja',
-  },
-  {
-    id: 'semiannual',
-    label: '6 Bulan',
-    badge: 'Paling Populer',
-    originalPrice: 'Rp 510.000',
-    finalPrice: 'Rp 239.000',
-    periodLabel: '/ 6 bln',
-    equivalentLabel: '~Rp 39.800/bln',
-  },
-  {
-    id: 'annual',
-    label: 'Tahunan',
-    badge: 'Terhemat',
-    originalPrice: 'Rp 1.020.000',
-    finalPrice: 'Rp 399.000',
-    periodLabel: '/ thn',
-    equivalentLabel: '~Rp 33.250/bln',
-  },
-] as const
-
-const GUEST_FEATURES = [
-  'Akses materi dasar N5, A1 & HSK 1 tanpa perlu akun',
-  'Latihan kosakata, tata bahasa & audio penutur asli',
-  'Coba langsung Flashcard & kuis interaktif',
-] as const
-
-const FREE_ACCOUNT_FEATURES = [
-  'Akses penuh kurikulum N5–N3, A1–B1 & HSK 1–3 dalam satu akun',
-  'Progres, XP & streak tersimpan lintas perangkat',
-  'Kartu kosakata yang muncul lagi tepat sebelum kamu lupa',
-  'Belajar bertahap mengikuti rute unit',
-] as const
-
-const PRO_FEATURES = [
-  'Akses penuh seluruh level N5–N1, A1–C2 & HSK 1–6 (TOEFL iBT & Goethe)',
-  'Bebas lompat ke unit atau materi mana saja',
-  'Jalur khusus karier, wawancara & beasiswa',
-  'Latihan ulang tanpa batas sampai benar-benar hafal',
-] as const
+import { BorderBeamGlow } from '@/shared/components/ui/VoiceVisualizer'
+import {
+  FREE_TIER_FEATURES,
+  GUEST_TIER_FEATURES,
+  PRO_BILLING_OPTIONS,
+  PRO_TIER_FEATURES,
+  TIER_LEVEL_BADGES,
+  type BillingCycle,
+} from '@/features/pricing/constants/pricingCatalog'
 
 export const LandingPricingSection = () => {
   const [selectedCycle, setSelectedCycle] = useState<BillingCycle>('semiannual')
 
   const activePlan =
-    BILLING_OPTIONS.find((option) => option.id === selectedCycle) ?? BILLING_OPTIONS[1]
+    PRO_BILLING_OPTIONS.find((option) => option.id === selectedCycle) ?? PRO_BILLING_OPTIONS[1]
 
   return (
     <section
@@ -86,9 +34,9 @@ export const LandingPricingSection = () => {
       <div className="max-w-[1140px] mx-auto">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-300/80 px-3.5 py-1 text-xs font-brand font-bold text-amber-900">
-            <Sparkle weight="fill" className="w-3.5 h-3.5 text-amber-500 shrink-0" aria-hidden="true" />
-            <span>Transparan &amp; Tanpa Biaya Tersembunyi</span>
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-100/90 border border-amber-300 px-3.5 py-1 text-xs font-brand font-black text-amber-950">
+            <Sparkle weight="fill" className="w-3.5 h-3.5 text-amber-600 shrink-0" aria-hidden="true" />
+            <span>Merantalk Pro · Mulai Rp 33rb/bln · Tanpa Biaya Tersembunyi</span>
           </div>
 
           <h2
@@ -98,9 +46,11 @@ export const LandingPricingSection = () => {
             Mulai gratis, naik kelas saat siap merantau.
           </h2>
 
-          <p className="mt-3 sm:mt-4 text-sm sm:text-lg font-medium text-[#475569] leading-relaxed">
-            Coba N5 atau A1 tanpa login, lanjut N4–N3 &amp; A2–B1 gratis dengan akun, atau buka
-            N2–N1 &amp; B2–C2 di Pro.
+          <p className="mt-3 sm:mt-4 text-sm sm:text-base font-medium text-[#475569] leading-relaxed">
+            Satu akun untuk jalur <strong>Jepang (N5–N1)</strong>,{' '}
+            <strong>Inggris US (A1–C2)</strong>, <strong>Jerman (A1–C2)</strong> &amp;{' '}
+            <strong>Mandarin (HSK 1–6)</strong>. Coba N5 / A1 / HSK 1 tanpa login, lanjutkan
+            N4–N3, A2–B1 &amp; HSK 2–3 gratis dengan akun, atau buka seluruh level di Pro.
           </p>
         </div>
 
@@ -111,7 +61,7 @@ export const LandingPricingSection = () => {
             aria-label="Pilih siklus langganan Merantalk Pro"
             className="inline-flex flex-wrap sm:flex-nowrap items-center justify-center gap-1.5 rounded-2xl bg-white border-2 border-slate-200/90 p-1.5 shadow-[0_4px_0_0_#E2E8F0] max-w-full"
           >
-            {BILLING_OPTIONS.map((option) => {
+            {PRO_BILLING_OPTIONS.map((option) => {
               const isActive = option.id === selectedCycle
 
               return (
@@ -142,28 +92,30 @@ export const LandingPricingSection = () => {
           </div>
         </div>
 
-        {/* 3 Pricing Cards */}
+        {/* 3 Consistent Tier Cards */}
         <div className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
           {/* Card 1: Tamu */}
-          <div className="flex flex-col rounded-[24px] bg-white border-2 border-slate-200/90 shadow-[0_4px_0_0_#E2E8F0] p-6 sm:p-7">
-            <div className="flex items-center justify-between gap-2">
-              <div className="inline-flex items-center gap-2 min-w-0">
+          <div className="min-w-0 flex flex-col rounded-3xl bg-white border-2 border-slate-200/90 shadow-[0_4px_0_0_#E2E8F0] p-6 sm:p-7">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="inline-flex items-center gap-2.5 min-w-0">
                 <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100 text-[#475569] shrink-0">
                   <Compass weight="duotone" className="w-5 h-5" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <h3 className="font-brand font-black text-lg text-[#1E293B] leading-tight">
-                    Tamu
+                  <span className="inline-block px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-brand font-black uppercase tracking-wider">
+                    Tanpa Login
+                  </span>
+                  <h3 className="font-brand font-black text-lg text-[#1E293B] leading-tight mt-0.5">
+                    Tamu (Coba Dulu)
                   </h3>
-                  <p className="text-xs font-semibold text-[#64748B]">Level N5 &amp; A1 · Tanpa Login</p>
                 </div>
               </div>
-              <span className="rounded-full bg-slate-100 border border-slate-200 px-2.5 py-1 text-[11px] font-bold text-[#475569] whitespace-nowrap shrink-0">
-                N5 · A1
+              <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[11px] font-brand font-bold text-emerald-700 whitespace-nowrap shrink-0">
+                {TIER_LEVEL_BADGES.guest}
               </span>
             </div>
 
-            <div className="mt-6 pb-6 border-b border-slate-100">
+            <div className="mt-5 pb-5 border-b border-slate-100">
               <div className="flex items-baseline gap-1.5">
                 <span className="font-brand font-black text-3xl sm:text-4xl text-[#1E293B] tracking-tight">
                   Rp 0
@@ -171,16 +123,16 @@ export const LandingPricingSection = () => {
                 <span className="text-sm font-semibold text-[#64748B]">/ selamanya</span>
               </div>
               <p className="mt-2 text-xs sm:text-sm font-medium text-[#64748B]">
-                Langsung coba belajar N5 atau A1 tanpa daftar dan tanpa kartu kredit.
+                Langsung rasakan metode Merantalk dari nol di jalur Jepang, Inggris US, Jerman, atau Mandarin tanpa daftar.
               </p>
             </div>
 
-            <ul className="mt-6 space-y-3 flex-1">
-              {GUEST_FEATURES.map((feature) => (
+            <ul className="mt-5 space-y-2.5 flex-1">
+              {GUEST_TIER_FEATURES.map((feature) => (
                 <li key={feature} className="flex items-start gap-2.5 text-sm font-medium text-[#334155]">
-                  <CheckCircle
-                    weight="fill"
-                    className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"
+                  <Check
+                    weight="bold"
+                    className="w-4 h-4 text-emerald-600 shrink-0 mt-1"
                     aria-hidden="true"
                   />
                   <span>{feature}</span>
@@ -192,48 +144,50 @@ export const LandingPricingSection = () => {
               to="/curriculum"
               className="mt-7 w-full inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-slate-200/90 bg-white hover:bg-slate-50 hover:border-slate-300 text-[#1E293B] px-5 py-3 text-sm font-brand font-bold shadow-[0_4px_0_0_#E2E8F0] active:translate-y-0.5 active:shadow-none transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/20"
             >
-              <span>Coba N5 / A1 Gratis</span>
+              <span>Coba Gratis Tanpa Login</span>
               <ArrowRight weight="bold" className="w-4 h-4 shrink-0" aria-hidden="true" />
             </Link>
           </div>
 
-          {/* Card 2: Akun Gratis */}
-          <div className="flex flex-col rounded-[24px] bg-white border-2 border-slate-200/90 shadow-[0_4px_0_0_#E2E8F0] p-6 sm:p-7">
-            <div className="flex items-center justify-between gap-2">
-              <div className="inline-flex items-center gap-2 min-w-0">
+          {/* Card 2: Paket Gratis */}
+          <div className="min-w-0 flex flex-col rounded-3xl bg-white border-2 border-blue-200/90 shadow-[0_4px_0_0_#DBEAFE] p-6 sm:p-7">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="inline-flex items-center gap-2.5 min-w-0">
                 <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-blue-50 text-[#2563EB] shrink-0">
                   <UserCircle weight="duotone" className="w-5 h-5" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <h3 className="font-brand font-black text-lg text-[#1E293B] leading-tight">
+                  <span className="inline-block px-2 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-blue-700 text-[10px] font-brand font-black uppercase tracking-wider">
                     Akun Gratis
+                  </span>
+                  <h3 className="font-brand font-black text-lg text-[#1E293B] leading-tight mt-0.5">
+                    Paket Gratis
                   </h3>
-                  <p className="text-xs font-semibold text-[#64748B]">Level N5–N3 &amp; A1–B1</p>
                 </div>
               </div>
-              <span className="rounded-full bg-blue-50 border border-blue-200/80 px-2.5 py-1 text-[11px] font-bold text-[#2563EB] whitespace-nowrap shrink-0">
-                Gratis
+              <span className="rounded-full bg-blue-50 border border-blue-200/80 px-2.5 py-1 text-[11px] font-brand font-bold text-blue-700 whitespace-nowrap shrink-0">
+                {TIER_LEVEL_BADGES.free}
               </span>
             </div>
 
-            <div className="mt-6 pb-6 border-b border-slate-100">
+            <div className="mt-5 pb-5 border-b border-slate-100">
               <div className="flex items-baseline gap-1.5">
                 <span className="font-brand font-black text-3xl sm:text-4xl text-[#1E293B] tracking-tight">
                   Rp 0
                 </span>
-                <span className="text-sm font-semibold text-[#64748B]">/ dengan akun</span>
+                <span className="text-sm font-semibold text-[#64748B]">/ gratis selamanya</span>
               </div>
               <p className="mt-2 text-xs sm:text-sm font-medium text-[#64748B]">
-                Fondasi kuat untuk persiapan kerja, kuliah &amp; ujian JLPT N3 atau CEFR B1.
+                Satu akun gratis untuk membangun fondasi kerja, studi &amp; percakapan menengah di semua bahasa.
               </p>
             </div>
 
-            <ul className="mt-6 space-y-3 flex-1">
-              {FREE_ACCOUNT_FEATURES.map((feature) => (
+            <ul className="mt-5 space-y-2.5 flex-1">
+              {FREE_TIER_FEATURES.map((feature) => (
                 <li key={feature} className="flex items-start gap-2.5 text-sm font-medium text-[#334155]">
-                  <CheckCircle
-                    weight="fill"
-                    className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"
+                  <Check
+                    weight="bold"
+                    className="w-4 h-4 text-blue-600 shrink-0 mt-1"
                     aria-hidden="true"
                   />
                   <span>{feature}</span>
@@ -243,7 +197,7 @@ export const LandingPricingSection = () => {
 
             <Link
               to="/register"
-              className="mt-7 w-full inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-[#93C5FD] bg-blue-50/70 hover:bg-blue-50 text-[#1D4ED8] px-5 py-3 text-sm font-brand font-bold shadow-[0_4px_0_0_#BFDBFE] active:translate-y-0.5 active:shadow-none transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/20"
+              className="mt-7 w-full inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-[#93C5FD] bg-blue-50/75 hover:bg-blue-100/70 text-[#1D4ED8] px-5 py-3 text-sm font-brand font-bold shadow-[0_4px_0_0_#BFDBFE] active:translate-y-0.5 active:shadow-none transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/20"
             >
               <span>Daftar Akun Gratis</span>
               <ArrowRight weight="bold" className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -251,52 +205,56 @@ export const LandingPricingSection = () => {
           </div>
 
           {/* Card 3: Merantalk Pro */}
-          <div className="relative flex flex-col rounded-[24px] bg-white border-2 border-[#2563EB] shadow-[0_6px_0_0_#1D4ED8] p-6 sm:p-7">
-            <div className="flex items-center justify-between gap-2">
-              <div className="inline-flex items-center gap-2 min-w-0">
-                <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#2563EB] text-white shrink-0">
-                  <Crown weight="fill" className="w-5 h-5" aria-hidden="true" />
-                </span>
-                <div className="min-w-0">
-                  <h3 className="font-brand font-black text-lg text-[#1E293B] leading-tight">
-                    Merantalk Pro
-                  </h3>
-                  <p className="text-xs font-semibold text-[#2563EB]">Semua Level (N5–N1 &amp; A1–C2)</p>
-                </div>
-              </div>
-              <span className="rounded-full bg-amber-100 border border-amber-300 px-2.5 py-1 text-[11px] font-brand font-bold text-amber-900 whitespace-nowrap shrink-0">
-                {activePlan.badge}
+          <div className="min-w-0 relative overflow-hidden flex flex-col rounded-3xl bg-gradient-to-br from-blue-600 via-blue-600 to-indigo-700 border-2 border-blue-700 shadow-[0_6px_0_0_#1D4ED8] text-white p-6 sm:p-7">
+            <BorderBeamGlow active={activePlan.id === 'semiannual'} tone="amber" />
+
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-300 text-amber-950 text-[11px] font-brand font-black uppercase tracking-wider whitespace-nowrap shrink-0">
+                <Crown weight="fill" className="w-3.5 h-3.5 text-amber-900 shrink-0" aria-hidden="true" />
+                <span>{activePlan.badge}</span>
+              </span>
+              <span className="rounded-full bg-white/15 border border-white/25 px-2.5 py-0.5 text-[11px] font-brand font-bold text-amber-100 whitespace-nowrap">
+                {TIER_LEVEL_BADGES.pro}
               </span>
             </div>
 
-            <div className="mt-6 pb-6 border-b border-blue-100/90">
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-semibold text-[#94A3B8] line-through">
-                  {activePlan.originalPrice}
-                </span>
-                <span className="text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200/80 rounded-md px-1.5 py-0.5 whitespace-nowrap">
-                  Harga Promo
-                </span>
-              </div>
-              <div className="mt-1 flex items-baseline gap-1.5">
-                <span className="font-brand font-black text-3xl sm:text-4xl text-[#1E293B] tracking-tight">
-                  {activePlan.finalPrice}
-                </span>
-                <span className="text-sm font-semibold text-[#64748B]">
-                  {activePlan.periodLabel}
-                </span>
-              </div>
-              <p className="mt-1.5 text-xs sm:text-sm font-semibold text-[#2563EB]">
-                {activePlan.equivalentLabel}
+            <div className="relative z-10 mt-4">
+              <h3 className="font-brand font-black text-xl text-white leading-tight">
+                Merantalk Pro
+              </h3>
+              <p className="mt-1 text-xs sm:text-[13px] text-blue-100 leading-relaxed">
+                {activePlan.summary}
               </p>
             </div>
 
-            <ul className="mt-6 space-y-3 flex-1">
-              {PRO_FEATURES.map((feature) => (
-                <li key={feature} className="flex items-start gap-2.5 text-sm font-semibold text-[#1E293B]">
+            <div className="relative z-10 mt-5 pb-5 border-b border-white/20">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-sm font-bold text-blue-200/85 line-through">
+                  {activePlan.originalPrice}
+                </span>
+                <span className="text-[11px] font-brand font-black text-amber-950 bg-amber-300 rounded-md px-1.5 py-0.5 whitespace-nowrap">
+                  Harga Promo
+                </span>
+              </div>
+              <div className="mt-1 flex items-baseline gap-1.5 flex-wrap">
+                <span className="font-brand font-black text-3xl sm:text-4xl text-white tracking-tight">
+                  {activePlan.priceDisplay}
+                </span>
+                <span className="text-sm font-semibold text-blue-100">
+                  {activePlan.shortPeriodLabel}
+                </span>
+              </div>
+              <p className="mt-1.5 text-xs font-bold text-amber-200">
+                {activePlan.perMonthNote}
+              </p>
+            </div>
+
+            <ul className="relative z-10 mt-5 space-y-2.5 flex-1">
+              {PRO_TIER_FEATURES.map((feature) => (
+                <li key={feature} className="flex items-start gap-2.5 text-sm font-medium text-white/95">
                   <CheckCircle
                     weight="fill"
-                    className="w-5 h-5 text-[#2563EB] shrink-0 mt-0.5"
+                    className="w-4 h-4 text-amber-300 shrink-0 mt-1"
                     aria-hidden="true"
                   />
                   <span>{feature}</span>
@@ -306,7 +264,7 @@ export const LandingPricingSection = () => {
 
             <Link
               to={`/pricing?cycle=${selectedCycle}`}
-              className="mt-7 w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-5 py-3.5 text-sm font-brand font-black shadow-[0_4px_0_0_#1D4ED8] active:translate-y-0.5 active:shadow-none transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/30"
+              className="relative z-10 mt-7 w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-white hover:bg-blue-50 text-blue-700 px-5 py-3.5 text-sm font-brand font-black shadow-[0_4px_0_0_#1E40AF] active:translate-y-0.5 active:shadow-none transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
             >
               <span>Mulai Merantalk Pro</span>
               <ArrowRight weight="bold" className="w-4 h-4 shrink-0" aria-hidden="true" />

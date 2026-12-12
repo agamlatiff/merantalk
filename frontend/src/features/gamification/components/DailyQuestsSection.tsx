@@ -90,12 +90,12 @@ export const DailyQuestsSection = ({
   }
 
   return (
-    <div className="bg-white border-2 border-slate-200/90 rounded-3xl p-5 sm:p-6 space-y-5 shadow-2xs">
-      {/* Header with Unified 3D Icon & Countdown */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div className="space-y-4">
+      {/* 1. Compact Header Card */}
+      <section className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
         <div className="flex items-center gap-3.5 min-w-0 flex-1">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-b from-amber-400 to-orange-500 shadow-[0_3px_0_0_#B45309] text-white flex items-center justify-center shrink-0">
-            <Lightning weight="fill" className="w-6 h-6" />
+          <div className="w-11 h-11 rounded-2xl bg-gradient-to-b from-amber-400 to-orange-500 shadow-[0_3px_0_0_#B45309] text-white flex items-center justify-center shrink-0">
+            <Lightning weight="fill" className="w-5 h-5" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
@@ -113,14 +113,14 @@ export const DailyQuestsSection = ({
         </div>
 
         <CountdownBadge />
-      </div>
+      </section>
 
-      {/* Connected 3-Tier Progress Milestone Track */}
+      {/* 2. Connected 3-Tier Reward Chest Milestone Track */}
       {isLoading && quests.length === 0 ? (
         <div
           role="status"
           aria-label="Memuat progres peti hadiah harian"
-          className="bg-gradient-to-br from-amber-50/65 via-amber-50/35 to-orange-50/35 border-2 border-amber-200/80 rounded-2xl p-4 space-y-3"
+          className="bg-gradient-to-br from-amber-50/75 via-white to-orange-50/40 border border-amber-200/90 rounded-2xl p-4 space-y-3 shadow-2xs"
         >
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <Skeleton tone="amber" className="h-4 w-48 rounded-md" />
@@ -131,130 +131,126 @@ export const DailyQuestsSection = ({
             {[0, 1, 2].map((idx) => (
               <div
                 key={idx}
-                className="p-3 rounded-2xl border-2 border-slate-200/80 bg-white flex items-center gap-3"
+                className="p-3 rounded-2xl border border-slate-200/80 bg-white flex items-center gap-3"
               >
                 <Skeleton tone="amber" className="w-11 h-11 rounded-xl shrink-0" />
                 <div className="min-w-0 flex-1 space-y-1.5">
-                  <div className="flex items-center justify-between gap-1">
-                    <Skeleton className="h-3.5 w-20 rounded-md" />
-                    <Skeleton tone="soft" className="h-3.5 w-10 rounded" />
-                  </div>
-                  <Skeleton tone="blue" className="h-3.5 w-24 rounded-md" />
+                  <Skeleton className="h-3.5 w-24 rounded-md" />
+                  <Skeleton tone="blue" className="h-3.5 w-20 rounded-md" />
                 </div>
               </div>
             ))}
           </div>
         </div>
       ) : (
-      <div className="bg-gradient-to-br from-amber-50/75 via-amber-50/40 to-orange-50/40 border-2 border-amber-200/90 rounded-2xl p-4 space-y-3">
-        <div className="flex items-center justify-between gap-2 text-xs font-brand font-black flex-wrap">
-          <span className="text-amber-950 flex items-center gap-1.5">
-            <Sparkle weight="fill" className="w-4 h-4 text-amber-500" />
-            <span>
-              Peti Hadiah Harian: {dailyDoneCount} dari {chestTargetDenominator} Misi
+        <section className="bg-gradient-to-br from-amber-50/85 via-white to-orange-50/45 border border-amber-200/90 rounded-2xl p-4 space-y-3 shadow-2xs">
+          <div className="flex items-center justify-between gap-2 text-xs font-brand font-black flex-wrap">
+            <span className="text-amber-950 flex items-center gap-1.5">
+              <Sparkle weight="fill" className="w-4 h-4 text-amber-500" />
+              <span>
+                Peti Hadiah Harian: {dailyDoneCount} dari {chestTargetDenominator} Misi
+              </span>
             </span>
-          </span>
-          <span className="text-amber-700 font-bold">
-            {nextLockedChest
-              ? `${nextLockedChest.tier - dailyDoneCount} misi lagi → ${nextLockedChest.label}`
-              : 'Semua Peti Terbuka!'}
-          </span>
-        </div>
+            <span className="text-amber-700 font-bold">
+              {nextLockedChest
+                ? `${nextLockedChest.tier - dailyDoneCount} misi lagi → ${nextLockedChest.label}`
+                : 'Semua Peti Terbuka!'}
+            </span>
+          </div>
 
-        {/* Continuous Progress Rail Across 3 Chest Tiers */}
-        <div className="space-y-1.5">
-          <div className="h-2.5 w-full rounded-full bg-white/95 border border-amber-200 p-0.5 shadow-inner overflow-hidden">
+          {/* Continuous Progress Rail */}
+          <div className="h-2.5 w-full rounded-full bg-amber-100/70 border border-amber-200 p-0.5 overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 transition-all duration-500 shadow-[0_1px_0_0_#D97706]"
+              className="h-full rounded-full bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 transition-all duration-500"
               style={{ width: `${milestoneTrackPercent}%` }}
             />
           </div>
-        </div>
 
-        {/* Progressive 3-Chest Custom SVG Milestone Tiles */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          {dailyChests.map((chest) => {
-            const isClaimed = !!claimedDailyChests[chest.tier]
-            const chestState: 'locked' | 'ready' | 'claimed' = isClaimed
-              ? 'claimed'
-              : chest.unlocked
-                ? 'ready'
-                : 'locked'
+          {/* 3-Chest Tiles without label truncation */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            {dailyChests.map((chest) => {
+              const isClaimed = !!claimedDailyChests[chest.tier]
+              const chestState: 'locked' | 'ready' | 'claimed' = isClaimed
+                ? 'claimed'
+                : chest.unlocked
+                  ? 'ready'
+                  : 'locked'
 
-            return (
-              <button
-                key={chest.tier}
-                type="button"
-                onClick={() => onOpenChest(chest)}
-                className={`p-3 rounded-2xl border-2 flex items-center gap-3 text-left transition-all cursor-pointer group ${
-                  isClaimed
-                    ? 'bg-emerald-50/90 border-emerald-300 text-emerald-950 border-b-[3px] border-b-emerald-400'
-                    : chest.unlocked
-                      ? 'bg-gradient-to-br from-amber-100/90 to-yellow-50 border-amber-400 text-amber-950 border-b-[4px] border-b-amber-500 ring-2 ring-amber-300/70 shadow-xs hover:-translate-y-0.5'
-                      : 'bg-white border-slate-200/90 text-slate-600 hover:border-amber-300/80 active:translate-y-0.5'
-                }`}
-              >
-                <div className="shrink-0 group-hover:scale-105 transition-transform">
-                  <QuestChestIllustration tier={chest.tier} state={chestState} size={46} />
-                </div>
-
-                <div className="min-w-0 flex-1 space-y-1">
-                  <div className="flex items-center justify-between gap-1">
-                    <span className="text-[11px] font-black uppercase tracking-wide truncate">
-                      {chest.label}
-                    </span>
-                    <span
-                      className={`text-[9px] font-mono font-black px-1.5 py-0.5 rounded shrink-0 ${
-                        isClaimed
-                          ? 'bg-emerald-200/70 text-emerald-900'
-                          : chest.unlocked
-                            ? 'bg-amber-300/70 text-amber-950'
-                            : 'bg-slate-100 text-slate-500'
-                      }`}
-                    >
-                      {chest.tier} Misi
-                    </span>
+              return (
+                <button
+                  key={chest.tier}
+                  type="button"
+                  onClick={() => onOpenChest(chest)}
+                  className={`p-3 rounded-2xl border-2 flex items-center gap-2.5 text-left transition-all cursor-pointer group ${
+                    isClaimed
+                      ? 'bg-emerald-50/90 border-emerald-300 text-emerald-950 shadow-[0_2px_0_0_#A7F3D0]'
+                      : chest.unlocked
+                        ? 'bg-gradient-to-br from-amber-100/95 to-yellow-50 border-amber-400 text-amber-950 shadow-[0_3px_0_0_#F59E0B] ring-2 ring-amber-300/60 hover:-translate-y-0.5'
+                        : 'bg-white border-slate-200/90 text-slate-700 hover:border-amber-300/90 shadow-2xs active:translate-y-0.5'
+                  }`}
+                >
+                  <div className="shrink-0 group-hover:scale-105 transition-transform">
+                    <QuestChestIllustration tier={chest.tier} state={chestState} size={42} />
                   </div>
 
-                  {isClaimed ? (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-black text-emerald-700">
-                      <Check weight="bold" className="w-3 h-3" />
-                      <span>DIKLAIM</span>
-                    </span>
-                  ) : chest.unlocked ? (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-black text-amber-800">
-                      <Sparkle weight="fill" className="w-3 h-3 text-amber-600" />
-                      <span>SIAP KLAIM</span>
-                    </span>
-                  ) : (
-                    <div className="flex items-center gap-2 text-[11px] font-brand font-black text-slate-600">
-                      <span className="inline-flex items-center gap-0.5 text-sky-700">
-                        <GemIcon className="w-3.5 h-3.5 shrink-0" />
-                        <span>+{chest.gemReward}</span>
-                      </span>
-                      <span className="inline-flex items-center gap-0.5 text-amber-700">
-                        <XpBoltIcon className="w-3.5 h-3.5 shrink-0" />
-                        <span>+{chest.xpReward} XP</span>
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex items-center justify-between gap-1.5">
+                      <span
+                        className={`text-[10px] font-mono font-black px-1.5 py-0.5 rounded shrink-0 ${
+                          isClaimed
+                            ? 'bg-emerald-200/75 text-emerald-900'
+                            : chest.unlocked
+                              ? 'bg-amber-300/80 text-amber-950'
+                              : 'bg-slate-100 text-slate-500'
+                        }`}
+                      >
+                        {chest.tier} Misi
                       </span>
                     </div>
-                  )}
-                </div>
-              </button>
-            )
-          })}
-        </div>
-      </div>
+
+                    <div className="font-brand font-black text-xs sm:text-[13px] leading-tight text-slate-900">
+                      {chest.label}
+                    </div>
+
+                    {isClaimed ? (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-brand font-black text-emerald-700">
+                        <Check weight="bold" className="w-3 h-3" />
+                        <span>DIKLAIM</span>
+                      </span>
+                    ) : chest.unlocked ? (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-brand font-black text-amber-800">
+                        <Sparkle weight="fill" className="w-3 h-3 text-amber-600" />
+                        <span>SIAP KLAIM</span>
+                      </span>
+                    ) : (
+                      <div className="flex items-center gap-2 text-[11px] font-brand font-black text-slate-600">
+                        <span className="inline-flex items-center gap-0.5 text-sky-700">
+                          <GemIcon className="w-3.5 h-3.5 shrink-0" />
+                          <span>+{chest.gemReward}</span>
+                        </span>
+                        <span className="inline-flex items-center gap-0.5 text-amber-700">
+                          <XpBoltIcon className="w-3.5 h-3.5 shrink-0" />
+                          <span>+{chest.xpReward} XP</span>
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                </button>
+              )
+            })}
+          </div>
+        </section>
       )}
 
-      {/* 3 Daily Quests Chunky Cards Feed */}
-      <div className="space-y-3.5 pt-0.5">
+      {/* 3. Scannable Quest Cards Feed (no double container nesting) */}
+      <div className="space-y-3">
         {isLoading && quests.length === 0
           ? [0, 1, 2].map((i) => (
               <div
                 key={`quest-skeleton-${i}`}
                 role="status"
                 aria-label="Memuat misi harian"
-                className="border-2 rounded-2xl border-slate-200/90 border-b-[4px] border-b-slate-300 bg-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                className="border border-slate-200/90 rounded-2xl bg-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs"
               >
                 <div className="flex items-center gap-4 min-w-0 flex-1">
                   <Skeleton tone={i === 0 ? 'blue' : 'amber'} className="w-12 h-12 rounded-2xl shrink-0" />
@@ -282,12 +278,12 @@ export const DailyQuestsSection = ({
           return (
             <div
               key={questItem.id}
-              className={`group border-2 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all duration-200 shadow-2xs ${
+              className={`group border-2 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all duration-200 ${
                 isDone
-                  ? 'bg-emerald-50/40 border-emerald-200/90 border-b-[3px] border-b-emerald-300'
+                  ? 'bg-emerald-50/45 border-emerald-200/90 shadow-[0_3px_0_0_#A7F3D0]'
                   : isInProgress
-                    ? 'bg-blue-50/20 border-blue-200/90 border-b-[4px] border-b-blue-300 hover:border-b-[5px] hover:-translate-y-0.5'
-                    : 'bg-white border-slate-200/90 border-b-[4px] border-b-slate-300 hover:border-b-[5px] hover:-translate-y-0.5'
+                    ? 'bg-white border-blue-300 shadow-[0_3px_0_0_#BFDBFE] hover:-translate-y-0.5'
+                    : 'bg-white border-slate-200/90 shadow-[0_3px_0_0_#E2E8F0] hover:border-blue-300 hover:-translate-y-0.5'
               }`}
             >
               {/* Left: Unified 3D Icon & Info */}
@@ -324,7 +320,7 @@ export const DailyQuestsSection = ({
                     )}
                   </div>
 
-                  <h3 className="font-black text-sm sm:text-base text-[#0F172A] truncate">
+                  <h3 className="font-brand font-black text-sm sm:text-base text-[#0F172A] leading-snug">
                     {questItem.title}
                   </h3>
 

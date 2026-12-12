@@ -1,4 +1,3 @@
-import { useId } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AppLeftSidebar } from "@/shared/components/layout/left-sidebar/AppLeftSidebar"
 import { AppTopBar } from "@/shared/components/layout/top-bar/AppTopBar"
@@ -45,7 +44,6 @@ const QUEST_TAB_LABELS: Record<QuestPageTab, string> = {
 
 export const QuestLogPage = () => {
   const navigate = useNavigate()
-  const patternId = `monthly-card-seigaiha-${useId().replace(/:/g, '')}`
   const {
     activeTab,
     setActiveTab,
@@ -310,31 +308,18 @@ export const QuestLogPage = () => {
 
             {/* RIGHT STICKY COLUMN (Monthly Badge Collectible Card + Kodi + Quick Inventory) */}
             <aside className="lg:col-span-4 lg:sticky lg:top-6 space-y-4">
-              {/* ── 1. COLLECTIBLE MONTHLY BADGE + KODI COMPANION CARD ── */}
-              <section className="relative rounded-3xl border-2 border-amber-200/90 bg-gradient-to-br from-amber-50/85 via-white to-orange-50/45 shadow-[0_4px_0_0_#E2E8F0] overflow-hidden">
-                {/* Golden Top Accent Strip */}
+              {/* ── 1. COLLECTIBLE MONTHLY BADGE + COMPACT MERA COMPANION CARD ── */}
+              <section
+                className="relative rounded-2xl border border-amber-200/90 bg-gradient-to-br from-amber-50/85 via-white to-orange-50/45 shadow-2xs overflow-hidden"
+                style={{
+                  backgroundImage:
+                    'radial-gradient(rgba(217, 119, 6, 0.12) 1px, transparent 1px)',
+                  backgroundSize: '14px 14px',
+                }}
+              >
                 <div className="h-1.5 w-full bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500" />
 
-                {/* Subtle Japanese Seigaiha / Dot-Grid Pattern */}
-                <svg
-                  className="absolute inset-0 w-full h-full text-amber-800 opacity-[0.06] pointer-events-none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
-                >
-                  <defs>
-                    <pattern id={patternId} width="44" height="22" patternUnits="userSpaceOnUse">
-                      <path
-                        d="M0 22A11 11 0 0 1 22 22M22 22A11 11 0 0 1 44 22M11 11A11 11 0 0 1 33 11"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.2"
-                      />
-                    </pattern>
-                  </defs>
-                  <rect width="100%" height="100%" fill={`url(#${patternId})`} />
-                </svg>
-
-                <div className="relative z-10 p-5 space-y-4">
+                <div className="relative z-10 p-4 sm:p-5 space-y-3.5">
                   {/* Centerpiece Monthly Medallion & Info */}
                   <div className="flex items-center gap-3.5">
                     <div className="shrink-0 drop-shadow-xs">
@@ -342,7 +327,7 @@ export const QuestLogPage = () => {
                         monthShort={currentMonthShort}
                         progressPercent={monthlyProgressPercent}
                         isUnlocked={isMonthlyUnlocked}
-                        size={82}
+                        size={74}
                       />
                     </div>
                     <div className="min-w-0 flex-1 space-y-1">
@@ -350,7 +335,7 @@ export const QuestLogPage = () => {
                         <span className="text-[10px] font-black uppercase tracking-wider text-amber-700">
                           Lencana Bulanan
                         </span>
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100/80 border border-amber-200/90 text-[10px] font-brand font-black text-amber-800 whitespace-nowrap">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100/90 border border-amber-200/90 text-[10px] font-brand font-black text-amber-800 whitespace-nowrap">
                           <Clock weight="bold" className="w-3 h-3 text-amber-600" />
                           <span>Sisa {daysLeftInMonth} Hari</span>
                         </span>
@@ -365,7 +350,7 @@ export const QuestLogPage = () => {
                   </div>
 
                   {/* Monthly Progress Bar & Detail Button */}
-                  <div className="space-y-2.5 bg-white/80 border border-amber-200/80 rounded-2xl p-3.5">
+                  <div className="space-y-2.5 bg-white/90 border border-amber-200/80 rounded-2xl p-3.5">
                     {isLoading && monthlyCompletedCount === 0 ? (
                       <div
                         role="status"
@@ -381,89 +366,84 @@ export const QuestLogPage = () => {
                       </div>
                     ) : (
                       <>
-                    <div className="flex items-center justify-between text-xs font-brand font-black">
-                      <span className="text-slate-700 inline-flex items-center gap-1.5">
-                        <Medal weight="fill" className="w-4 h-4 text-amber-500" />
-                        <span>
-                          {monthlyCompletedCount} / {monthlyTargetCount} Misi
-                        </span>
-                      </span>
-                      <span className="text-amber-700 font-bold">
-                        {monthlyCompletedCount >= monthlyTargetCount
-                          ? 'Terbuka!'
-                          : `${monthlyTargetCount - monthlyCompletedCount} lagi`}
-                      </span>
-                    </div>
+                        <div className="flex items-center justify-between text-xs font-brand font-black">
+                          <span className="text-slate-700 inline-flex items-center gap-1.5">
+                            <Medal weight="fill" className="w-4 h-4 text-amber-500" />
+                            <span>
+                              {monthlyCompletedCount} / {monthlyTargetCount} Misi
+                            </span>
+                          </span>
+                          <span className="text-amber-700 font-bold">
+                            {monthlyCompletedCount >= monthlyTargetCount
+                              ? 'Terbuka!'
+                              : `${monthlyTargetCount - monthlyCompletedCount} lagi`}
+                          </span>
+                        </div>
 
-                    <div className="h-2.5 bg-amber-100/70 rounded-full border border-amber-200 p-0.5 overflow-hidden">
-                      <div
-                        className="h-full bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 rounded-full transition-all duration-500"
-                        style={{ width: `${monthlyProgressPercent}%` }}
-                      />
-                    </div>
+                        <div className="h-2.5 bg-amber-100/70 rounded-full border border-amber-200 p-0.5 overflow-hidden">
+                          <div
+                            className="h-full bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 rounded-full transition-all duration-500"
+                            style={{ width: `${monthlyProgressPercent}%` }}
+                          />
+                        </div>
 
-                    <Button3D
-                      variant={isMonthlyUnlocked ? 'amber' : 'white'}
-                      size="sm"
-                      fullWidth
-                      onClick={() => {
-                        triggerHaptic('tap')
-                        setIsMonthlyBadgeModalOpen(true)
-                      }}
-                      className={`text-xs py-2 ${
-                        isMonthlyBadgeClaimed
-                          ? 'bg-emerald-50 text-emerald-800 border-2 border-emerald-300'
-                          : 'text-slate-700'
-                      }`}
-                    >
-                      {isMonthlyBadgeClaimed ? (
-                        <span className="inline-flex items-center gap-1.5">
-                          <CheckCircle weight="fill" className="w-4 h-4 text-emerald-600" />
-                          <span>LENCANA AKTIF DI PROFIL</span>
-                        </span>
-                      ) : isMonthlyUnlocked ? (
-                        <span className="inline-flex items-center gap-1.5">
-                          <Sparkle weight="fill" className="w-4 h-4 text-amber-800" />
-                          <span>KLAIM LENCANA (+150 XP)</span>
-                          <ArrowRight weight="bold" className="w-3.5 h-3.5" />
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1.5">
-                          <Medal weight="bold" className="w-4 h-4 text-amber-600" />
-                          <span>LIHAT DETAIL LENCANA</span>
-                          <ArrowRight weight="bold" className="w-3.5 h-3.5" />
-                        </span>
-                      )}
-                    </Button3D>
+                        <Button3D
+                          variant={isMonthlyUnlocked ? 'amber' : 'white'}
+                          size="sm"
+                          fullWidth
+                          onClick={() => {
+                            triggerHaptic('tap')
+                            setIsMonthlyBadgeModalOpen(true)
+                          }}
+                          className={`text-xs py-2 ${
+                            isMonthlyBadgeClaimed
+                              ? 'bg-emerald-50 text-emerald-800 border-2 border-emerald-300'
+                              : 'text-slate-700'
+                          }`}
+                        >
+                          {isMonthlyBadgeClaimed ? (
+                            <span className="inline-flex items-center gap-1.5">
+                              <CheckCircle weight="fill" className="w-4 h-4 text-emerald-600" />
+                              <span>LENCANA AKTIF DI PROFIL</span>
+                            </span>
+                          ) : isMonthlyUnlocked ? (
+                            <span className="inline-flex items-center gap-1.5">
+                              <Sparkle weight="fill" className="w-4 h-4 text-amber-800" />
+                              <span>KLAIM LENCANA (+150 XP)</span>
+                              <ArrowRight weight="bold" className="w-3.5 h-3.5" />
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1.5">
+                              <Medal weight="bold" className="w-4 h-4 text-amber-600" />
+                              <span>LIHAT DETAIL LENCANA</span>
+                              <ArrowRight weight="bold" className="w-3.5 h-3.5" />
+                            </span>
+                          )}
+                        </Button3D>
                       </>
                     )}
                   </div>
 
-                  {/* Interactive Kodi Companion Block */}
-                  <div className="pt-3 border-t border-amber-200/70 flex flex-col items-center space-y-2.5">
-                    <div className="relative w-full bg-white border-2 border-amber-200/90 rounded-2xl px-3.5 py-2.5 text-xs font-brand font-bold text-slate-700 leading-snug text-center shadow-2xs">
-                      <span>{displayedKodiSpeech}</span>
-                      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-b-2 border-r-2 border-amber-200/90 transform rotate-45" />
+                  {/* Compact Horizontal Mera Companion Strip (keeps Tas Perlengkapan above fold) */}
+                  <button
+                    type="button"
+                    onClick={handleCycleKodiTip}
+                    aria-label="Klik Mera untuk tips belajar"
+                    title="Klik Mera untuk tips belajar"
+                    className="group w-full flex items-center gap-3 rounded-2xl bg-white/90 hover:bg-white border border-amber-200/80 px-3 py-2.5 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+                  >
+                    <div className="shrink-0 group-hover:scale-105 active:scale-95 transition-transform">
+                      <KodiCharacter emotion={displayedKodiEmotion} size={52} interactive={false} />
                     </div>
-
-                    <button
-                      type="button"
-                      onClick={handleCycleKodiTip}
-                      aria-label="Klik Mera untuk tips belajar"
-                      title="Klik Mera untuk tips belajar"
-                      className="group flex flex-col items-center gap-1 cursor-pointer rounded-2xl p-1 outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
-                    >
-                      <div className="relative flex items-center justify-center">
-                        <div className="absolute inset-0 bg-amber-300/25 rounded-full blur-xl group-hover:scale-110 transition-transform" />
-                        <div className="relative z-10 drop-shadow-sm transform group-hover:scale-105 active:scale-95 transition-transform">
-                          <KodiCharacter emotion={displayedKodiEmotion} size={86} interactive={false} />
-                        </div>
-                      </div>
-                      <span className="text-[10px] font-bold text-amber-800/90 group-hover:text-amber-950 transition-colors">
-                        Klik Mera untuk tips belajar
+                    <div className="min-w-0 flex-1 space-y-0.5">
+                      <p className="text-xs font-brand font-bold text-slate-700 leading-snug">
+                        {displayedKodiSpeech}
+                      </p>
+                      <span className="block text-[10px] font-bold text-amber-700/90 group-hover:text-amber-900">
+                        Ketuk Mera untuk tips berikutnya →
                       </span>
-                    </button>
-                  </div>
+                    </div>
+                  </button>
                 </div>
               </section>
 

@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { href: '#rute-belajar', label: 'Rute Belajar' },
   { href: '#metode', label: 'Metode' },
   { href: '#pricing', label: 'Harga' },
+  { href: '#faq', label: 'FAQ' },
 ] as const
 
 export const LandingNavbar = () => {

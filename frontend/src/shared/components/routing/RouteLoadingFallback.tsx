@@ -336,20 +336,24 @@ const GrammarDetailRouteSkeletonFallback = () => (
 
 const LeaderboardRouteSkeletonFallback = () => (
   <AppPageFrameSkeleton label="Memuat papan peringkat">
-    <div className="rounded-3xl border border-slate-200/90 bg-white p-5 flex items-center justify-between gap-4">
-      <div className="space-y-2">
-        <Skeleton tone="amber" variant="pill" className="h-5 w-36" />
-        <Skeleton className="h-7 w-60 rounded-lg" />
+    <div className="rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-6 space-y-4">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="space-y-2.5 flex-1">
+          <Skeleton tone="amber" variant="pill" className="h-5 w-44" />
+          <Skeleton className="h-7 w-52 rounded-lg" />
+          <Skeleton tone="soft" className="h-4 w-80 max-w-full rounded-md" />
+        </div>
+        <Skeleton tone="blue" className="h-16 w-48 rounded-2xl shrink-0" />
       </div>
-      <Skeleton tone="amber" className="h-12 w-32 rounded-2xl shrink-0" />
+      <Skeleton tone="soft" className="h-12 w-full rounded-2xl" />
     </div>
-    <div className="grid grid-cols-3 gap-3 items-end pt-2">
-      <Skeleton tone="soft" className="h-32 rounded-2xl" />
-      <Skeleton tone="amber" className="h-40 rounded-2xl" />
-      <Skeleton tone="soft" className="h-28 rounded-2xl" />
+    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      {[0, 1, 2, 3].map((idx) => (
+        <Skeleton key={idx} tone={idx === 1 ? 'blue' : 'soft'} className="h-24 rounded-2xl border border-slate-200/80" />
+      ))}
     </div>
     <div className="rounded-3xl border border-slate-200/90 bg-white p-4 space-y-2.5">
-      {Array.from({ length: 5 }).map((_, idx) => (
+      {Array.from({ length: 4 }).map((_, idx) => (
         <Skeleton key={idx} tone="soft" className="h-14 w-full rounded-2xl" />
       ))}
     </div>
@@ -358,43 +362,51 @@ const LeaderboardRouteSkeletonFallback = () => (
 
 const QuestsRouteSkeletonFallback = () => (
   <AppPageFrameSkeleton label="Memuat misi dan lencana">
-    <div className="rounded-3xl border border-amber-200/80 bg-white p-5 sm:p-6 flex items-center justify-between gap-4">
-      <div className="space-y-2 flex-1">
-        <Skeleton tone="amber" variant="pill" className="h-5 w-36" />
-        <Skeleton className="h-7 w-64 max-w-full rounded-lg" />
-        <Skeleton tone="soft" className="h-4 w-80 max-w-full rounded-md" />
-      </div>
-      <Skeleton tone="amber" className="w-20 h-20 rounded-2xl shrink-0" />
-    </div>
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-      {[0, 1, 2].map((idx) => (
-        <Skeleton key={idx} tone="soft" className="h-36 rounded-2xl border border-slate-200/80" />
-      ))}
-    </div>
-    <div className="rounded-3xl border border-slate-200/90 bg-white p-5 space-y-3">
-      <Skeleton className="h-5 w-44 rounded-md" />
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        {Array.from({ length: 4 }).map((_, idx) => (
-          <Skeleton key={idx} tone="soft" className="h-28 rounded-2xl" />
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <div className="lg:col-span-8 space-y-4">
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 flex-1">
+            <Skeleton tone="amber" className="w-11 h-11 rounded-2xl shrink-0" />
+            <div className="space-y-1.5 flex-1">
+              <Skeleton className="h-5 w-48 rounded-lg" />
+              <Skeleton tone="soft" className="h-3.5 w-72 max-w-full rounded-md" />
+            </div>
+          </div>
+          <Skeleton tone="amber" className="h-8 w-32 rounded-xl shrink-0" />
+        </div>
+        <div className="rounded-2xl border border-amber-200/80 bg-white p-4 space-y-3">
+          <Skeleton tone="amber" variant="pill" className="h-2.5 w-full" />
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            {[0, 1, 2].map((idx) => (
+              <Skeleton key={idx} tone="soft" className="h-20 rounded-2xl" />
+            ))}
+          </div>
+        </div>
+        {[0, 1].map((idx) => (
+          <Skeleton key={idx} tone="soft" className="h-24 rounded-2xl border border-slate-200/80" />
         ))}
+      </div>
+      <div className="lg:col-span-4 space-y-4">
+        <Skeleton tone="amber" className="h-64 rounded-2xl border border-amber-200/80" />
+        <Skeleton tone="soft" className="h-36 rounded-2xl border border-slate-200/80" />
       </div>
     </div>
   </AppPageFrameSkeleton>
 )
 
 const PricingRouteSkeletonFallback = () => (
-  <AppPageFrameSkeleton label="Memuat paket langganan" maxWidthClass="max-w-5xl">
+  <AppPageFrameSkeleton label="Memuat paket langganan" maxWidthClass="max-w-6xl">
     <div className="text-center space-y-3 py-2 flex flex-col items-center">
-      <Skeleton tone="amber" variant="pill" className="h-6 w-40" />
+      <Skeleton tone="amber" variant="pill" className="h-6 w-52" />
       <Skeleton className="h-9 w-80 max-w-full rounded-xl" />
       <Skeleton tone="soft" className="h-4 w-96 max-w-full rounded-md" />
     </div>
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {[0, 1, 2].map((idx) => (
         <Skeleton
           key={idx}
-          tone={idx === 1 ? 'blue' : 'soft'}
-          className="h-80 rounded-3xl border border-slate-200/80"
+          tone={idx === 2 ? 'blue' : 'soft'}
+          className="h-96 rounded-3xl border border-slate-200/80"
         />
       ))}
     </div>

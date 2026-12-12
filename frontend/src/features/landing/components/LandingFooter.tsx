@@ -30,6 +30,7 @@ const FOOTER_COLUMNS: readonly FooterColumn[] = [
       { label: 'Fitur Utama', to: '#fitur', isHash: true },
       { label: 'Rute Belajar', to: '#rute-belajar', isHash: true },
       { label: 'Metode Belajar', to: '#metode', isHash: true },
+      { label: 'Pertanyaan Umum (FAQ)', to: '#faq', isHash: true },
     ],
   },
   {

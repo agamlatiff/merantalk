@@ -122,24 +122,32 @@ export const LeaderboardPage = () => {
             ]}
           />
 
-          {/* ── DYNAMIC DIVISION HERO HEADER + INTEGRATED PRIZE STRIP & XP PROGRESS ── */}
+          {/* ── DYNAMIC DIVISION ARENA HERO + PRIZE SHOWCASE & XP PROGRESS ── */}
           <section
             className={`relative rounded-3xl border-2 ${currentDivisionConfig.heroBorder} ${currentDivisionConfig.heroGradient} shadow-[0_4px_0_0_#E2E8F0] overflow-hidden`}
+            style={{
+              backgroundImage: 'radial-gradient(rgba(79, 70, 229, 0.08) 1px, transparent 1px)',
+              backgroundSize: '16px 16px',
+            }}
           >
             <div className={`h-1.5 w-full ${currentDivisionConfig.topStrip}`} />
 
-            {/* Borderless Ambient Scenery Illustration */}
+            {/* Soft Radial Spotlight & Subtle Skyline Accent */}
             <div
               aria-hidden="true"
-              className="absolute right-0 bottom-0 w-64 sm:w-80 h-36 opacity-55 pointer-events-none z-0"
+              className={`absolute -right-10 -top-10 w-56 h-56 rounded-full blur-3xl ${currentDivisionConfig.heroGlowClass} pointer-events-none z-0`}
+            />
+            <div
+              aria-hidden="true"
+              className="absolute right-0 bottom-0 w-64 sm:w-80 h-36 opacity-35 pointer-events-none z-0"
             >
               <LeaderboardHeroScenery division={activeDivision} />
             </div>
 
-            <div className="relative z-10 p-4 sm:p-5 space-y-4">
+            <div className="relative z-10 p-5 sm:p-6 space-y-4">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                {/* Left: Badges + Title + Option A Rule + Compact Prize Strip */}
-                <div className="space-y-2 min-w-0 flex-1">
+                {/* Left: Badges + Title + Option A Rule + Elevated Prize Showcase */}
+                <div className="space-y-2.5 min-w-0 flex-1">
                   <div className="flex items-center flex-wrap gap-2">
                     {isLoading && !leaderboard ? (
                       <>
@@ -149,12 +157,12 @@ export const LeaderboardPage = () => {
                     ) : (
                       <>
                         <span
-                          className={`border text-[10px] font-brand font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider inline-flex items-center gap-1 ${currentDivisionConfig.accentBadgeClass}`}
+                          className={`border text-[10px] font-brand font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider inline-flex items-center gap-1 shadow-2xs ${currentDivisionConfig.accentBadgeClass}`}
                         >
                           <Trophy weight="fill" className="w-3.5 h-3.5" />
-                          <span>Liga Global Mingguan • Musim #{leaderboard?.season_week ?? 1}</span>
+                          <span>Liga Global Mingguan · Musim #{leaderboard?.season_week ?? 1}</span>
                         </span>
-                        <span className="bg-white/90 text-slate-700 border border-slate-200 text-[10px] font-brand font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
+                        <span className="bg-white/95 text-slate-700 border border-slate-200/90 text-[10px] font-brand font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 shadow-2xs">
                           <Clock weight="bold" className="w-3 h-3 text-blue-600" />
                           <span>{daysLabel}</span>
                         </span>
@@ -163,47 +171,49 @@ export const LeaderboardPage = () => {
                   </div>
 
                   <div>
-                    <h1 className="text-lg sm:text-xl font-brand font-black text-slate-900 tracking-tight leading-snug">
+                    <h1 className="text-xl sm:text-2xl font-brand font-black text-slate-900 tracking-tight leading-snug">
                       {currentDivisionConfig.name}
                     </h1>
                     <p className="text-xs sm:text-sm text-slate-600 max-w-xl leading-relaxed font-medium mt-0.5">
-                      Naik divisi dari Total XP belajar, lalu kejar <strong className="text-slate-800">Top 3 mingguan</strong> di divisimu untuk memenangkan hadiah Gems!
+                      Naik divisi dari Total XP belajar, lalu kejar <strong className="text-slate-900">Top 3 mingguan</strong> di divisimu untuk memenangkan hadiah Gems!
                     </p>
                   </div>
 
-                  {/* Compact Integrated Prize Strip (Zero Unicode Emojis) */}
+                  {/* Elevated Prize Showcase Pills */}
                   <div className="flex items-center flex-wrap gap-2 pt-0.5">
                     <span className="text-[10px] font-brand font-black uppercase tracking-wider text-slate-500">
                       Hadiah Top 3:
                     </span>
                     {[
-                      { rank: 1 as const, gems: 100 },
-                      { rank: 2 as const, gems: 50 },
-                      { rank: 3 as const, gems: 25 },
-                    ].map(({ rank, gems }) => (
+                      { rank: 1 as const, gems: 100, chipClass: 'border-amber-300 bg-amber-50/90 text-amber-950' },
+                      { rank: 2 as const, gems: 50, chipClass: 'border-slate-300 bg-white/95 text-slate-800' },
+                      { rank: 3 as const, gems: 25, chipClass: 'border-orange-200 bg-orange-50/80 text-orange-950' },
+                    ].map(({ rank, gems, chipClass }) => (
                       <span
                         key={rank}
-                        className="inline-flex items-center gap-1 bg-white/95 border border-slate-200/90 text-slate-800 text-[11px] font-mono font-bold px-2.5 py-1 rounded-xl shadow-2xs"
+                        className={`inline-flex items-center gap-1.5 border text-[11px] font-mono font-bold px-2.5 py-1 rounded-xl shadow-2xs ${chipClass}`}
                       >
                         <LeaderboardRankMedalIcon rank={rank} className="w-3.5 h-3.5" />
                         <LeaderboardGemIcon className="w-3.5 h-3.5" />
-                        <span>+{gems}</span>
+                        <span>+{gems} Gems</span>
                       </span>
                     ))}
                   </div>
                 </div>
 
-                {/* Right: Division Shield Crest + Localized Tier Label */}
-                <div className="flex items-center gap-3 shrink-0 bg-white/90 backdrop-blur-xs border-2 border-white rounded-2xl px-3.5 py-2.5 shadow-xs self-start lg:self-center">
+                {/* Right: Featured Championship Shield Badge */}
+                <div className="flex items-center gap-3.5 shrink-0 bg-white/95 backdrop-blur-xs border-2 border-white/90 rounded-2xl px-4 py-3 shadow-sm ring-1 ring-slate-200/80 self-start lg:self-center">
                   <LeaderboardDivisionEmblem division={activeDivision} size="lg" shimmer />
                   <div className="space-y-0.5">
                     <span className="text-[10px] font-brand font-black uppercase tracking-wider text-slate-500 block">
                       {currentDivisionConfig.levelLabel}
                     </span>
-                    <span className="text-xs sm:text-sm font-brand font-black text-slate-900 block">
+                    <span className="text-sm font-brand font-black text-slate-900 block leading-tight">
                       {currentDivisionConfig.name}
                     </span>
-                    <span className="text-[11px] font-mono font-bold text-slate-600 block">
+                    <span
+                      className={`inline-block mt-0.5 text-[11px] font-mono font-bold px-2 py-0.5 rounded-md ${currentDivisionConfig.xpBadgeActiveClass}`}
+                    >
                       {currentDivisionConfig.xpRange}
                     </span>
                   </div>
@@ -211,8 +221,8 @@ export const LeaderboardPage = () => {
               </div>
 
               {/* Next Division Progress Strip */}
-              <div className="bg-white/85 backdrop-blur-xs border border-slate-200/80 rounded-2xl px-3.5 py-2.5 space-y-1.5">
-                <div className="flex items-center justify-between gap-2 text-[11px] font-brand font-bold">
+              <div className="bg-white/90 backdrop-blur-xs border border-slate-200/80 rounded-2xl px-4 py-3 space-y-2 shadow-2xs">
+                <div className="flex items-center justify-between gap-2 text-xs font-brand font-bold flex-wrap">
                   <span className="text-slate-700 inline-flex items-center gap-1.5">
                     <ArrowUpRight weight="bold" className="w-3.5 h-3.5 text-blue-600" />
                     <span>
@@ -221,13 +231,13 @@ export const LeaderboardPage = () => {
                         : `Progres Total XP menuju ${nextDivisionProgress.nextDivisionName}`}
                     </span>
                   </span>
-                  <span className="font-mono font-bold text-slate-800 tabular-nums shrink-0">
+                  <span className="font-mono font-bold text-slate-800 tabular-nums shrink-0 text-[11px] sm:text-xs">
                     {nextDivisionProgress.targetXP !== null
-                      ? `${nextDivisionProgress.currentXP.toLocaleString('id-ID')} / ${nextDivisionProgress.targetXP.toLocaleString('id-ID')} XP • Butuh +${nextDivisionProgress.remainingXP.toLocaleString('id-ID')} XP lagi`
-                      : `${nextDivisionProgress.currentXP.toLocaleString('id-ID')} XP • Master`}
+                      ? `${nextDivisionProgress.currentXP.toLocaleString('id-ID')} / ${nextDivisionProgress.targetXP.toLocaleString('id-ID')} XP · Butuh +${nextDivisionProgress.remainingXP.toLocaleString('id-ID')} XP`
+                      : `${nextDivisionProgress.currentXP.toLocaleString('id-ID')} XP · Master`}
                   </span>
                 </div>
-                <div className="h-2 w-full rounded-full bg-slate-200/80 overflow-hidden">
+                <div className="h-2.5 w-full rounded-full bg-slate-100 border border-slate-200/70 p-0.5 overflow-hidden">
                   <div
                     className={`h-full rounded-full lb-bar-grow ${nextDivisionProgress.currentDivision.progressFillClass}`}
                     style={{ width: `${nextDivisionProgress.progressPercent}%` }}
@@ -334,7 +344,7 @@ export const LeaderboardPage = () => {
                     <span
                       className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-md inline-block ${
                         isSelected
-                          ? 'bg-slate-900 text-white'
+                          ? div.xpBadgeActiveClass
                           : 'bg-slate-100 text-slate-700'
                       }`}
                     >

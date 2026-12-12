@@ -17,52 +17,54 @@ export const LeaderboardHeroScenery: FC<{ division: LeagueDivision }> = ({ divis
       preserveAspectRatio="xMaxYMax slice"
     >
       {division === 'bronze' && (
-        <g opacity="0.62">
-          <path d="M120 150C170 112 225 112 275 150H120Z" fill="#FDE68A" />
-          <path d="M220 150C265 104 318 104 360 150H220Z" fill="#FDBA74" />
-          {/* Warm Torii */}
-          <rect x="262" y="72" width="8" height="78" rx="3" fill="#B45309" />
-          <rect x="308" y="72" width="8" height="78" rx="3" fill="#B45309" />
-          <path d="M244 68C272 60 306 60 334 68L330 76H248L244 68Z" fill="#92400E" />
-          <rect x="252" y="84" width="74" height="7" rx="2" fill="#D97706" />
-          {/* Lanterns */}
-          <ellipse cx="222" cy="86" rx="10" ry="13" fill="#FB923C" />
-          <circle cx="222" cy="86" r="5" fill="#FEF3C7" />
+        <g opacity="0.52">
+          {/* Universal rising championship podium bars + stars */}
+          <rect x="210" y="96" width="32" height="54" rx="8" fill="#FDE68A" />
+          <rect x="250" y="72" width="36" height="78" rx="8" fill="#FDBA74" />
+          <rect x="294" y="106" width="32" height="44" rx="8" fill="#FED7AA" />
+          <path d="M160 150C215 112 285 112 340 150H160Z" fill="#FEF3C7" opacity="0.65" />
+          <circle cx="268" cy="48" r="14" fill="#F59E0B" opacity="0.32" />
+          <path
+            d="M268 38L271 45L278 48L271 51L268 58L265 51L258 48L265 45L268 38Z"
+            fill="#D97706"
+          />
         </g>
       )}
 
       {division === 'silver' && (
-        <g opacity="0.58">
-          {/* Seigaiha subtle waves */}
-          <circle cx="305" cy="145" r="55" stroke="#CBD5E1" strokeWidth="3" />
-          <circle cx="305" cy="145" r="38" stroke="#A5B4FC" strokeWidth="3" />
-          {/* City silhouettes */}
-          <rect x="198" y="84" width="26" height="66" rx="4" fill="#CBD5E1" />
-          <rect x="230" y="66" width="32" height="84" rx="4" fill="#94A3B8" />
-          <rect x="270" y="54" width="24" height="96" rx="4" fill="#A5B4FC" />
-          <path d="M312 150L322 44L332 150H312Z" fill="#818CF8" />
-          <circle cx="322" cy="40" r="4" fill="#6366F1" />
+        <g opacity="0.5">
+          {/* Dynamic orbital rings + geometric league pillars */}
+          <circle cx="290" cy="140" r="64" stroke="#C7D2FE" strokeWidth="3" />
+          <circle cx="290" cy="140" r="44" stroke="#93C5FD" strokeWidth="3" strokeDasharray="6 6" />
+          <rect x="210" y="94" width="28" height="56" rx="8" fill="#E0E7FF" />
+          <rect x="246" y="74" width="32" height="76" rx="8" fill="#C7D2FE" />
+          <rect x="286" y="54" width="34" height="96" rx="8" fill="#A5B4FC" />
+          <path
+            d="M225 46L227 52L233 54L227 56L225 62L223 56L217 54L223 52L225 46Z"
+            fill="#6366F1"
+          />
         </g>
       )}
 
       {division === 'gold' && (
-        <g opacity="0.65">
-          {/* Golden Pagoda */}
-          <rect x="268" y="72" width="44" height="78" rx="4" fill="#FDE047" />
-          <path d="M248 76L290 58L332 76H248Z" fill="#D97706" />
-          <path d="M256 54L290 38L324 54H256Z" fill="#F59E0B" />
-          <path d="M266 35L290 22L314 35H266Z" fill="#B45309" />
-          <rect x="288" y="12" width="4" height="12" rx="2" fill="#92400E" />
-          {/* Floating blossoms */}
-          <circle cx="215" cy="48" r="6" fill="#FBBF24" />
-          <circle cx="235" cy="82" r="4" fill="#F59E0B" />
-          <circle cx="338" cy="96" r="5" fill="#FDE047" />
+        <g opacity="0.56">
+          {/* Sunburst crown arcs + rising victory columns */}
+          <circle cx="290" cy="60" r="34" fill="#FDE047" opacity="0.4" />
+          <circle cx="290" cy="60" r="20" fill="#FACC15" opacity="0.45" />
+          <rect x="214" y="92" width="32" height="58" rx="8" fill="#FEF08A" />
+          <rect x="254" y="64" width="36" height="86" rx="8" fill="#FDE047" />
+          <rect x="298" y="82" width="32" height="68" rx="8" fill="#FBBF24" opacity="0.7" />
+          <path
+            d="M272 44L275 50L281 53L275 56L272 62L269 56L263 53L269 50L272 44Z"
+            fill="#D97706"
+          />
+          <circle cx="228" cy="52" r="5" fill="#F59E0B" opacity="0.55" />
         </g>
       )}
 
       {division === 'diamond' && (
-        <g opacity="0.68">
-          {/* Aurora glow */}
+        <g opacity="0.62">
+          {/* Aurora ribbons + crystalline peaks */}
           <path
             d="M140 60C200 22 280 86 355 34"
             stroke="#A5F3FC"
@@ -77,11 +79,9 @@ export const LeaderboardHeroScenery: FC<{ division: LeagueDivision }> = ({ divis
             strokeLinecap="round"
             opacity="0.6"
           />
-          {/* Crystalline Mt. Fuji */}
-          <path d="M185 150L265 56L345 150H185Z" fill="#67E8F9" />
-          <path d="M240 85L265 56L290 85L278 92L265 84L252 92L240 85Z" fill="#FFFFFF" />
+          <path d="M195 150L265 62L335 150H195Z" fill="#67E8F9" />
+          <path d="M242 89L265 62L288 89L276 96L265 88L254 96L242 89Z" fill="#FFFFFF" />
           <path d="M286 150L326 94L360 150H286Z" fill="#A5B4FC" />
-          {/* Sparkles */}
           <path
             d="M214 34L217 41L224 44L217 47L214 54L211 47L204 44L211 41L214 34Z"
             fill="#FDE047"

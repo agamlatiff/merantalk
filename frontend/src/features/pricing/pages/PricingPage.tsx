@@ -4,14 +4,17 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { buildAuthPathWithRedirect } from '@/shared/utils/authRedirect'
 import {
   ArrowRight,
+  CaretDown,
   Check,
   CheckCircle,
   CircleNotch,
+  Compass,
   Crown,
   LockOpen,
   Receipt,
   ShieldCheck,
   Sparkle,
+  UserCircle,
 } from '@phosphor-icons/react'
 import { AppLeftSidebar } from '@/shared/components/layout/left-sidebar/AppLeftSidebar'
 import { AppTopBar } from '@/shared/components/layout/top-bar/AppTopBar'
@@ -32,128 +35,16 @@ import { getProfileQueryKey } from '@/shared/constants/queryKeys'
 import { extractApiErrorMessage } from '@/shared/services/api'
 import { isUserPro } from '@/shared/utils/levelAccess'
 import { triggerHaptic } from '@/shared/utils/haptics'
-
-type BillingCycle = 'monthly' | 'semiannual' | 'annual'
-
-interface ProBillingOption {
-  id: BillingCycle
-  label: string
-  badge: string
-  priceDisplay: string
-  originalPrice: string
-  perMonthNote: string
-  summary: string
-}
-
-const PRO_BILLING_OPTIONS: ProBillingOption[] = [
-  {
-    id: 'monthly',
-    label: 'Bulanan',
-    badge: 'Hemat 42%',
-    priceDisplay: 'Rp 49.000',
-    originalPrice: 'Rp 85.000',
-    perMonthNote: 'per bulan',
-    summary:
-      'Cocok untuk persiapan JLPT N2–N1 atau CEFR B2–C2 (TOEFL iBT & Goethe) dengan Klinik Kesalahan tanpa batas & simulasi ujian berwaktu.',
-  },
-  {
-    id: 'semiannual',
-    label: '6 Bulan',
-    badge: 'Paling Populer',
-    priceDisplay: 'Rp 239.000',
-    originalPrice: 'Rp 510.000',
-    perMonthNote: '~Rp 39.800 / bulan',
-    summary:
-      'Ideal untuk 1 siklus persiapan ujian JLPT, TOEFL iBT, atau Goethe dari awal sampai siap tes.',
-  },
-  {
-    id: 'annual',
-    label: 'Tahunan',
-    badge: 'Terhemat',
-    priceDisplay: 'Rp 399.000',
-    originalPrice: 'Rp 1.020.000',
-    perMonthNote: '~Rp 33.250/bln',
-    summary:
-      'Pilihan terbaik untuk menuntaskan Jepang N2–N1, Inggris US & Jerman B2–C2 sekaligus persiapan kerja atau beasiswa.',
-  },
-]
-
-const COMPARISON_ROWS: Array<{
-  feature: string
-  guest: string
-  free: string
-  pro: string
-}> = [
-  {
-    feature: 'Kurikulum Interaktif (4 Pilar)',
-    guest: 'Jepang N5, Inggris US & Jerman A1, Mandarin HSK 1',
-    free: 'Jepang N5–N3, Inggris US & Jerman A1–B1, Mandarin HSK 1–3',
-    pro: 'Semua Level Aktif: N5–N1, A1–C2 & Mandarin HSK 1–6 (bebas lompat unit)',
-  },
-  {
-    feature: 'Target Belajar & Estimasi Siap',
-    guest: 'Belum tersedia',
-    free: 'Target harian & estimasi tanggal siap',
-    pro: 'Target adaptif + pelacak kecepatan mingguan',
-  },
-  {
-    feature: 'Klinik Kesalahan Kurikulum',
-    guest: 'Per sesi latihan',
-    free: 'Maks. 3 latihan ulang per hari',
-    pro: 'Latihan ulang tanpa batas + filter 4 pilar',
-  },
-  {
-    feature: 'Simulasi Ujian Berwaktu & Bahasan',
-    guest: 'Soal percobaan N5 & A1',
-    free: 'Ujian sertifikasi + 2 pratinjau bahasan',
-    pro: 'Simulasi ulang berwaktu tanpa batas + pembahasan & riwayat skor penuh',
-  },
-  {
-    feature: 'Panduan Grammar & Latihan Kalimat',
-    guest: 'Level N5, A1 & HSK 1',
-    free: 'Level N5–N3, A1–B1 & HSK 1–3',
-    pro: 'Semua Level N5–N1, A1–C2 & HSK 1–6',
-  },
-  {
-    feature: 'Kartu Kosakata & Pengingat Ulang',
-    guest: 'Deck dasar N5, A1 & HSK 1',
-    free: 'Deck N5–N3, A1–B1 & HSK 1–3',
-    pro: 'Semua Deck N5–N1, A1–C2 & HSK 1–6',
-  },
-  {
-    feature: 'Aksara Jepang & Pengucapan Audio',
-    guest: 'Penuh',
-    free: 'Penuh',
-    pro: 'Penuh',
-  },
-  {
-    feature: 'Simpan Progres, Streak & Misi Harian',
-    guest: 'Lokal di perangkat',
-    free: 'Progres tersimpan di semua perangkat',
-    pro: 'Progres tersimpan di semua perangkat',
-  },
-  {
-    feature: 'Materi Bisnis, Akademik & Ujian Lanjutan',
-    guest: 'Terkunci',
-    free: 'Terkunci',
-    pro: 'Terbuka penuh (N2–N1, B2–C2 & HSK 4–6)',
-  },
-]
-
-const FAQ_ITEMS = [
-  {
-    q: 'Apakah saya harus bayar untuk belajar dari nol?',
-    a: 'Tidak. Level pemula — N5 (Jepang), A1 (Inggris US & Jerman), dan HSK 1 (Mandarin) — bisa langsung dicoba tanpa login. Begitu kamu daftar satu akun gratis, level N4–N3, A2–B1, dan HSK 2–3 langsung terbuka penuh di Kurikulum, Grammar, dan Kartu Kosakata.',
-  },
-  {
-    q: 'Apa bedanya paket Bulanan, 6 Bulan, dan Tahunan?',
-    a: 'Semua periode membuka satu langganan Pro untuk seluruh jalur bahasa aktif — Jepang (N5–N1), Inggris US (A1–C2 / TOEFL iBT), Jerman (A1–C2 / Goethe-Zertifikat), dan Mandarin (HSK 1–6) — termasuk Klinik Kesalahan tanpa batas dan simulasi ujian berwaktu + pembahasan penuh. Bulanan Rp 49.000 (hemat 42%), 6 Bulan Rp 239.000 (~Rp 39.800/bln), dan Tahunan Rp 399.000 (~Rp 33.250/bln).',
-  },
-  {
-    q: 'Metode pembayaran apa saja yang didukung?',
-    a: 'Pembayaran otomatis sudah aktif melalui Midtrans — kamu bisa membayar menggunakan QRIS, Virtual Account (BCA, Mandiri, BRI, BNI), serta e-wallet lokal (GoPay, OVO, DANA, ShopeePay).',
-  },
-]
+import {
+  FREE_TIER_FEATURES,
+  GUEST_TIER_FEATURES,
+  LANDING_FAQ_ITEMS,
+  PRICING_COMPARISON_ROWS,
+  PRO_BILLING_OPTIONS,
+  PRO_TIER_FEATURES,
+  TIER_LEVEL_BADGES,
+  type BillingCycle,
+} from '@/features/pricing/constants/pricingCatalog'
 
 const STATUS_BADGE_MAP: Record<string, { label: string; className: string }> = {
   paid: { label: 'Berhasil', className: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
@@ -194,6 +85,7 @@ export const PricingPage = () => {
       : 'semiannual'
 
   const [selectedCycle, setSelectedCycle] = useState<BillingCycle>(initialCycle)
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0)
   const [isCheckingOut, setIsCheckingOut] = useState(false)
   const [paymentBanner, setPaymentBanner] = useState<{
     tone: 'info' | 'success' | 'error'
@@ -334,7 +226,7 @@ export const PricingPage = () => {
     <div className="min-h-screen w-full overflow-x-clip bg-[#FAFAF9] text-slate-900 font-sans flex selection:bg-blue-600/20">
       <AppLeftSidebar />
 
-      <main className="flex-1 min-w-0 w-full max-w-5xl mx-auto px-4 sm:px-6 py-5 pb-24 md:pb-14 space-y-8">
+      <main className="flex-1 min-w-0 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 pb-24 md:pb-14 space-y-8">
         <AppTopBar
           breadcrumbs={[
             { label: 'Beranda', to: '/curriculum' },
@@ -343,31 +235,31 @@ export const PricingPage = () => {
         />
 
         {/* Hero Positioning Header */}
-        <header className="text-center max-w-3xl mx-auto space-y-3.5 pt-2">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 border-2 border-amber-300 text-amber-950 text-xs font-brand font-black">
+        <header className="text-center max-w-2xl mx-auto space-y-3.5 pt-2">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100/90 border border-amber-300 text-amber-950 text-xs font-brand font-black">
             <Sparkle weight="fill" className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-            <span className="whitespace-nowrap">Merantalk Pro • Mulai Rp 33rb/bln</span>
+            <span>Merantalk Pro · Mulai Rp 33rb/bln · Tanpa Biaya Tersembunyi</span>
           </div>
 
           <h1 className="font-brand font-black text-3xl sm:text-4xl text-slate-900 tracking-tight leading-tight">
-            Belajar Bahasa Asing Sampai Siap Kerja, Beasiswa, dan Merantau
+            Mulai gratis, naik kelas saat siap merantau.
           </h1>
 
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
             Satu akun untuk jalur <strong>Jepang (N5–N1)</strong>,{' '}
             <strong>Inggris US (A1–C2 / TOEFL iBT)</strong>,{' '}
-            <strong>Jerman (A1–C2 / Goethe)</strong> &amp; <strong>Mandarin (HSK 1–6)</strong>. Mulai dari{' '}
+            <strong>Jerman (A1–C2 / Goethe)</strong> &amp; <strong>Mandarin (HSK 1–6)</strong>. Coba{' '}
             <strong>N5 / A1 / HSK 1 tanpa login</strong>, lanjutkan <strong>N4–N3, A2–B1 &amp; HSK 2–3 gratis</strong>{' '}
-            dengan akun, atau buka <strong>N2–N1, B2–C2, HSK 4–6 &amp; bebas lompat unit</strong> di Pro.
+            dengan akun, atau buka <strong>seluruh level &amp; bebas lompat unit</strong> di Pro.
           </p>
         </header>
 
-        {/* Billing Cycle Selector for Pro */}
+        {/* Billing Cycle Selector for Pro (Synced with Landing Pricing) */}
         <div className="flex justify-center">
           <div
             role="group"
-            aria-label="Pilih periode langganan Pro"
-            className="inline-grid grid-cols-3 gap-1.5 p-1.5 max-w-full rounded-2xl bg-white border-2 border-slate-200/90 shadow-[0_3px_0_0_#E2E8F0]"
+            aria-label="Pilih siklus langganan Merantalk Pro"
+            className="inline-flex flex-wrap sm:flex-nowrap items-center justify-center gap-1.5 rounded-2xl bg-white border-2 border-slate-200/90 p-1.5 shadow-[0_4px_0_0_#E2E8F0] max-w-full"
           >
             {PRO_BILLING_OPTIONS.map((option) => {
               const isSelected = selectedCycle === option.id
@@ -380,59 +272,71 @@ export const PricingPage = () => {
                     triggerHaptic('tap')
                     setSelectedCycle(option.id)
                   }}
-                  className={`px-3 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-brand font-black whitespace-nowrap transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                  className={`inline-flex items-center justify-center gap-2 rounded-xl px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-brand font-bold transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/40 ${
                     isSelected
-                      ? 'bg-blue-600 text-white shadow-[0_3px_0_0_#1D4ED8]'
+                      ? 'bg-[#2563EB] text-white shadow-[0_3px_0_0_#1D4ED8]'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                   }`}
                 >
-                  {option.label}
+                  <span>{option.label}</span>
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[10px] sm:text-[11px] font-bold whitespace-nowrap leading-none ${
+                      isSelected
+                        ? 'bg-amber-300 text-amber-950'
+                        : 'bg-amber-50 text-amber-800 border border-amber-200/90'
+                    }`}
+                  >
+                    {option.badge}
+                  </span>
                 </button>
               )
             })}
           </div>
         </div>
 
-        {/* 3-Tier Cards */}
+        {/* 3 Consistent Tier Cards */}
         <section
           aria-label="Pilihan paket Merantalk"
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"
         >
           {/* Tier 1: Guest */}
-          <div className="min-w-0 bg-white border-2 border-slate-200/90 rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-6 shadow-[0_4px_0_0_#E2E8F0]">
+          <div className="min-w-0 bg-white border-2 border-slate-200/90 rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-[0_4px_0_0_#E2E8F0]">
             <div className="space-y-4">
-              <div className="flex items-center justify-between gap-2">
-                <span className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-brand font-black uppercase tracking-wider whitespace-nowrap shrink-0">
-                  Tanpa Login
-                </span>
-                <span className="text-xs font-brand font-bold text-emerald-700 whitespace-nowrap shrink-0">
-                  N5 &amp; A1
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="inline-flex items-center gap-2.5 min-w-0">
+                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100 text-slate-600 shrink-0">
+                    <Compass weight="duotone" className="w-5 h-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <span className="inline-block px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-brand font-black uppercase tracking-wider">
+                      Tanpa Login
+                    </span>
+                    <h2 className="font-brand font-black text-lg text-slate-900 leading-tight mt-0.5">
+                      Tamu (Coba Dulu)
+                    </h2>
+                  </div>
+                </div>
+                <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[11px] font-brand font-bold text-emerald-700 whitespace-nowrap shrink-0">
+                  {TIER_LEVEL_BADGES.guest}
                 </span>
               </div>
 
-              <div>
-                <h2 className="font-brand font-black text-xl text-slate-900">Tamu (Coba Dulu)</h2>
-                <p className="text-xs text-slate-500 mt-1">
+              <div className="pb-5 border-b border-slate-100">
+                <div className="flex items-baseline gap-1.5">
+                  <p className="font-brand font-black text-3xl sm:text-4xl text-slate-900 tracking-tight">
+                    Rp 0
+                  </p>
+                  <span className="text-sm font-semibold text-slate-500">/ selamanya</span>
+                </div>
+                <p className="text-xs sm:text-sm font-medium text-slate-500 mt-2">
                   Langsung rasakan metode Merantalk dari nol di jalur Jepang, Inggris US, Jerman, atau Mandarin tanpa perlu daftar.
                 </p>
               </div>
 
-              <div className="pt-1">
-                <p className="font-brand font-black text-3xl text-slate-900">Rp 0</p>
-                <p className="text-xs font-medium text-slate-500 mt-0.5">
-                  Akses langsung tanpa akun
-                </p>
-              </div>
-
-              <ul className="space-y-2.5 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-700 font-medium">
-                {[
-                  'Kurikulum pemula lengkap: Jepang N5, Inggris US & Jerman A1, Mandarin HSK 1',
-                  'Panduan Grammar dasar N5, A1 & HSK 1 + latihan kalimat',
-                  'Deck kartu kosakata dasar N5, A1 & HSK 1 dengan audio',
-                  'Papan Aksara Jepang & Studio Pinyin Mandarin (4 nada)',
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <Check weight="bold" className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+              <ul className="space-y-2.5 text-sm text-slate-700 font-medium">
+                {GUEST_TIER_FEATURES.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <Check weight="bold" className="w-4 h-4 text-emerald-600 shrink-0 mt-1" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -457,41 +361,43 @@ export const PricingPage = () => {
           </div>
 
           {/* Tier 2: Free Account */}
-          <div className="min-w-0 bg-white border-2 border-blue-200/90 rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-6 shadow-[0_4px_0_0_#DBEAFE]">
+          <div className="min-w-0 bg-white border-2 border-blue-200/90 rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-[0_4px_0_0_#DBEAFE]">
             <div className="space-y-4">
-              <div className="flex items-center justify-between gap-2">
-                <span className="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-brand font-black uppercase tracking-wider whitespace-nowrap shrink-0">
-                  Akun Gratis
-                </span>
-                <span className="text-xs font-brand font-bold text-blue-700 whitespace-nowrap shrink-0">
-                  N5–N3, A1–B1 &amp; HSK 1–3
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="inline-flex items-center gap-2.5 min-w-0">
+                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-blue-50 text-blue-600 shrink-0">
+                    <UserCircle weight="duotone" className="w-5 h-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <span className="inline-block px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-brand font-black uppercase tracking-wider">
+                      Akun Gratis
+                    </span>
+                    <h2 className="font-brand font-black text-lg text-slate-900 leading-tight mt-0.5">
+                      Paket Gratis
+                    </h2>
+                  </div>
+                </div>
+                <span className="rounded-full bg-blue-50 border border-blue-200/80 px-2.5 py-1 text-[11px] font-brand font-bold text-blue-700 whitespace-nowrap shrink-0">
+                  {TIER_LEVEL_BADGES.free}
                 </span>
               </div>
 
-              <div>
-                <h2 className="font-brand font-black text-xl text-slate-900">Paket Gratis</h2>
-                <p className="text-xs text-slate-500 mt-1">
+              <div className="pb-5 border-b border-slate-100">
+                <div className="flex items-baseline gap-1.5">
+                  <p className="font-brand font-black text-3xl sm:text-4xl text-slate-900 tracking-tight">
+                    Rp 0
+                  </p>
+                  <span className="text-sm font-semibold text-slate-500">/ gratis selamanya</span>
+                </div>
+                <p className="text-xs sm:text-sm font-medium text-slate-500 mt-2">
                   Satu akun gratis untuk membangun fondasi kerja, studi &amp; percakapan menengah di semua bahasa.
                 </p>
               </div>
 
-              <div className="pt-1">
-                <p className="font-brand font-black text-3xl text-slate-900">Rp 0</p>
-                <p className="text-xs font-medium text-slate-500 mt-0.5">
-                  Gratis selamanya setelah daftar
-                </p>
-              </div>
-
-              <ul className="space-y-2.5 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-700 font-medium">
-                {[
-                  'Semua materi pemula Jepang N5, Inggris US & Jerman A1, Mandarin HSK 1',
-                  'Buka penuh Kurikulum N4–N3, A2–B1 & HSK 2–3 dalam satu akun',
-                  'Panduan Grammar menengah N4–N3, A2–B1 & HSK 2–3 + kuis',
-                  'Deck kartu kosakata N4–N3, A2–B1 & HSK 2–3 dengan pengingat ulang',
-                  'Progres, XP, Streak & Misi Harian tersimpan di semua perangkat',
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <Check weight="bold" className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+              <ul className="space-y-2.5 text-sm text-slate-700 font-medium">
+                {FREE_TIER_FEATURES.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <Check weight="bold" className="w-4 h-4 text-blue-600 shrink-0 mt-1" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -533,50 +439,56 @@ export const PricingPage = () => {
           </div>
 
           {/* Tier 3: Merantalk Pro */}
-          <div className="min-w-0 md:col-span-2 lg:col-span-1 bg-gradient-to-br from-blue-600 via-blue-600 to-blue-700 border-2 border-blue-700 shadow-[0_6px_0_0_#1D4ED8] text-white rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-6 relative">
+          <div className="min-w-0 md:col-span-2 lg:col-span-1 relative overflow-hidden bg-gradient-to-br from-blue-600 via-blue-600 to-indigo-700 border-2 border-blue-700 shadow-[0_6px_0_0_#1D4ED8] text-white rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6">
             <BorderBeamGlow active={activePlan.id === 'semiannual'} tone="amber" />
-            <div className="space-y-4">
-              <div className="flex items-center justify-between gap-2">
+            <div className="relative z-10 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-300 text-amber-950 text-[11px] font-brand font-black uppercase tracking-wider whitespace-nowrap shrink-0">
                   <Crown weight="fill" className="w-3.5 h-3.5 text-amber-900 shrink-0" />
                   <span>{activePlan.badge}</span>
                 </span>
-                <span className="text-xs font-brand font-black text-amber-200 whitespace-nowrap shrink-0">
-                  N5–N1, A1–C2 &amp; HSK 1–6
+                <span className="rounded-full bg-white/15 border border-white/25 px-2.5 py-0.5 text-[11px] font-brand font-bold text-amber-100 whitespace-nowrap">
+                  {TIER_LEVEL_BADGES.pro}
                 </span>
               </div>
 
               <div>
-                <h2 className="font-brand font-black text-xl text-white">Merantalk Pro</h2>
-                <p className="text-xs text-blue-100 mt-1">{activePlan.summary}</p>
+                <h2 className="font-brand font-black text-xl text-white leading-tight">
+                  Merantalk Pro
+                </h2>
+                <p className="text-xs sm:text-[13px] text-blue-100 mt-1 leading-relaxed">
+                  {activePlan.summary}
+                </p>
               </div>
 
-              <div className="pt-1">
-                <div className="flex items-baseline gap-2.5 flex-wrap">
-                  <p className="font-brand font-black text-3xl text-white">
-                    {activePlan.priceDisplay}
-                  </p>
-                  <span className="text-sm font-bold text-blue-200/80 line-through">
+              <div className="pb-5 border-b border-white/20">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="text-sm font-bold text-blue-200/85 line-through">
                     {activePlan.originalPrice}
                   </span>
+                  <span className="text-[11px] font-brand font-black text-amber-950 bg-amber-300 rounded-md px-1.5 py-0.5 whitespace-nowrap">
+                    Harga Promo
+                  </span>
                 </div>
-                <p className="text-xs font-bold text-amber-200 mt-1">
+                <div className="mt-1 flex items-baseline gap-1.5 flex-wrap">
+                  <p className="font-brand font-black text-3xl sm:text-4xl text-white tracking-tight">
+                    {activePlan.priceDisplay}
+                  </p>
+                  <span className="text-sm font-semibold text-blue-100">
+                    {activePlan.shortPeriodLabel}
+                  </span>
+                </div>
+                <p className="text-xs font-bold text-amber-200 mt-1.5">
                   {activePlan.perMonthNote}
                 </p>
               </div>
 
-              <ul className="space-y-2.5 pt-2 border-t border-white/20 text-xs sm:text-sm text-white/95 font-medium">
-                {[
-                  '1 langganan Pro untuk semua jalur aktif (Jepang, Inggris US, Jerman & Mandarin)',
-                  'Semua fitur Paket Gratis (N5–N3, A1–B1 & HSK 1–3)',
-                  'Bebas lompat ke unit mana pun tanpa harus urut',
-                  'Buka penuh Kurikulum N2–N1, B2–C2 (TOEFL/Goethe) & HSK 4–6',
-                  'Panduan Grammar & kartu kosakata bisnis, akademik & ujian lanjutan',
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2">
+              <ul className="space-y-2.5 text-sm text-white/95 font-medium">
+                {PRO_TIER_FEATURES.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
                     <CheckCircle
                       weight="fill"
-                      className="w-4 h-4 text-amber-300 shrink-0 mt-0.5"
+                      className="w-4 h-4 text-amber-300 shrink-0 mt-1"
                     />
                     <span>{item}</span>
                   </li>
@@ -696,7 +608,7 @@ export const PricingPage = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-xs sm:text-sm">
-                {COMPARISON_ROWS.map((row) => (
+                {PRICING_COMPARISON_ROWS.map((row) => (
                   <tr key={row.feature} className="hover:bg-slate-50/60">
                     <td className="py-3.5 px-5 sm:px-6 font-bold text-slate-800">{row.feature}</td>
                     <td className="py-3.5 px-4 text-slate-600">{row.guest}</td>
@@ -711,23 +623,49 @@ export const PricingPage = () => {
           </div>
         </section>
 
-        {/* FAQ */}
+        {/* FAQ (Synced Accordion with Landing Page) */}
         <section className="space-y-3">
           <h2 className="font-brand font-black text-lg sm:text-xl text-slate-900">
             Pertanyaan yang Sering Diajukan
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {FAQ_ITEMS.map((faq) => (
-              <div
-                key={faq.q}
-                className="min-w-0 bg-white border-2 border-slate-200/90 rounded-2xl p-5 space-y-2 shadow-[0_4px_0_0_#E2E8F0]"
-              >
-                <h3 className="font-brand font-black text-sm text-slate-900 leading-snug">
-                  {faq.q}
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">{faq.a}</p>
-              </div>
-            ))}
+          <div className="space-y-2.5">
+            {LANDING_FAQ_ITEMS.map((faq, idx) => {
+              const isOpen = openFaqIdx === idx
+              return (
+                <div
+                  key={faq.q}
+                  className={`min-w-0 rounded-2xl border-2 transition-colors overflow-hidden ${
+                    isOpen
+                      ? 'bg-[#F8FAFF] border-blue-300 shadow-[0_3px_0_0_#DBEAFE]'
+                      : 'bg-white border-slate-200/90 hover:border-slate-300 shadow-2xs'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaqIdx((prev) => (prev === idx ? null : idx))}
+                    className="w-full px-5 py-3.5 flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
+                  >
+                    <h3 className="font-brand font-black text-xs sm:text-sm text-slate-900 leading-snug">
+                      {faq.q}
+                    </h3>
+                    <CaretDown
+                      weight="bold"
+                      className={`w-4 h-4 text-slate-500 shrink-0 transition-transform ${
+                        isOpen ? 'rotate-180 text-blue-600' : ''
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-4 pt-0.5 border-t border-blue-100/80">
+                      <p className="pt-2.5 text-xs sm:text-[13px] text-slate-600 leading-relaxed font-medium">
+                        {faq.a}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )
+            })}
           </div>
         </section>
         {/* Transaction History & Active Pro Card */}

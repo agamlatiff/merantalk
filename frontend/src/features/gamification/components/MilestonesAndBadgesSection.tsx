@@ -1,4 +1,3 @@
-import { useId } from 'react'
 import {
   ArrowRight,
   BookOpen,
@@ -56,8 +55,6 @@ export const MilestonesAndBadgesSection = ({
   onSwitchToDaily,
   onOpenTrackSwitcher,
 }: MilestonesAndBadgesSectionProps) => {
-  const examPatternId = `exam-card-seigaiha-${useId().replace(/:/g, '')}`
-
   const handleBadgeAction = (badge: AchievementBadgeViewItem) => {
     triggerHaptic('tap')
     if (badge.actionType === 'switch_tab_daily') {
@@ -128,24 +125,15 @@ export const MilestonesAndBadgesSection = ({
             }`}
           />
 
-          {/* Subtle Seigaiha Background Watermark */}
-          <svg
-            className="absolute inset-0 w-full h-full text-indigo-900 opacity-[0.035] pointer-events-none"
-            xmlns="http://www.w3.org/2000/svg"
+          {/* Subtle Universal Dot-Grid Watermark */}
+          <div
             aria-hidden="true"
-          >
-            <defs>
-              <pattern id={examPatternId} width="48" height="24" patternUnits="userSpaceOnUse">
-                <path
-                  d="M0 24A12 12 0 0 1 24 24M24 24A12 12 0 0 1 48 24M12 12A12 12 0 0 1 36 12"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.2"
-                />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill={`url(#${examPatternId})`} />
-          </svg>
+            className="absolute inset-0 pointer-events-none opacity-60"
+            style={{
+              backgroundImage: 'radial-gradient(rgba(79, 70, 229, 0.08) 1px, transparent 1px)',
+              backgroundSize: '16px 16px',
+            }}
+          />
 
           <div className="relative z-10 p-5 sm:p-6 space-y-4">
             {/* Top Meta & Status Badges */}

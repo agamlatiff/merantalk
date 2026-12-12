@@ -8,6 +8,7 @@ import { LandingGoalRoadmapSection } from '@/features/landing/components/Landing
 import { LandingPhraseShowcaseBand } from '@/features/landing/components/LandingPhraseShowcaseBand'
 import { LandingMethodTrustSection } from '@/features/landing/components/LandingMethodTrustSection'
 import { LandingPricingSection } from '@/features/landing/components/LandingPricingSection'
+import { LandingFaqSection } from '@/features/landing/components/LandingFaqSection'
 import { LandingBottomCta } from '@/features/landing/components/LandingBottomCta'
 import { LandingFooter } from '@/features/landing/components/LandingFooter'
 import { LandingFloatingCta } from '@/features/landing/components/LandingFloatingCta'
@@ -26,6 +27,7 @@ export const LandingPage = () => {
           <LandingPhraseShowcaseBand />
           <LandingMethodTrustSection />
           <LandingPricingSection />
+          <LandingFaqSection />
           <LandingBottomCta />
         </main>
         <LandingFooter />
