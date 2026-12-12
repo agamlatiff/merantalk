@@ -139,6 +139,7 @@ export const transformCurriculumToMapUnits = (
       description: unit.description || '',
       bannerGradient: palette.gradient,
       bannerBorder: palette.border,
+      bannerShadow: palette.shadow,
       parts,
       bossQuest,
     }

@@ -240,19 +240,39 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
           <div className={MAP_STAGE_TOKENS.unitsStack}>
             {[1, 2].map((skeletonIdx) => (
               <div key={skeletonIdx} className="space-y-6 py-2">
-                {/* Unit Banner Header Skeleton mirroring CurriculumMapUnitSection */}
-                <div className="rounded-[24px] bg-blue-50/85 border-2 border-blue-200/70 px-5 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
-                  <div className="space-y-2 flex-1 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <Skeleton tone="blue" variant="pill" className="h-5 w-16" />
-                      <Skeleton tone={skeletonIdx === 1 ? 'amber' : 'soft'} variant="pill" className="h-5 w-18" />
+                {/* Unit Banner Header Skeleton mirroring Game-Chapter Archway Card */}
+                <div
+                  className={`rounded-[24px] border-2 px-4 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4 ${
+                    skeletonIdx === 1
+                      ? 'bg-blue-50/85 border-blue-200/75 shadow-[0_6px_0_0_rgba(147,197,253,0.45)]'
+                      : 'bg-slate-100/85 border-slate-200/80 shadow-[0_6px_0_0_rgba(203,213,225,0.55)]'
+                  }`}
+                >
+                  <div className="flex items-start gap-3.5 sm:gap-4 flex-1 min-w-0">
+                    <Skeleton
+                      tone={skeletonIdx === 1 ? 'blue' : 'soft'}
+                      className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl shrink-0"
+                    />
+                    <div className="space-y-2 flex-1 min-w-0">
+                      <div className="flex items-center gap-2">
+                        <Skeleton tone={skeletonIdx === 1 ? 'blue' : 'soft'} variant="pill" className="h-5 w-16" />
+                        <Skeleton tone={skeletonIdx === 1 ? 'amber' : 'soft'} variant="pill" className="h-5 w-18" />
+                      </div>
+                      <Skeleton tone={skeletonIdx === 1 ? 'blue' : 'soft'} className="h-5 w-3/4 sm:w-1/2 rounded-lg" />
+                      <Skeleton tone="soft" className="h-3.5 w-11/12 sm:w-2/3 rounded-md" />
                     </div>
-                    <Skeleton tone="blue" className="h-5 w-2/3 sm:w-1/2 rounded-lg" />
-                    <Skeleton tone="soft" className="h-3.5 w-4/5 sm:w-2/3 rounded-md" />
                   </div>
-                  <div className="flex sm:flex-col sm:items-end items-center gap-2 shrink-0">
-                    <Skeleton tone="blue" variant="pill" className="h-6 w-36" />
-                    <Skeleton tone="blue" variant="pill" className="h-1.5 w-28" />
+                  <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 pt-2.5 sm:pt-0 border-t border-slate-200/60 sm:border-t-0">
+                    <div className="flex items-center gap-2.5">
+                      <Skeleton tone={skeletonIdx === 1 ? 'amber' : 'soft'} className="w-11 h-11 rounded-full shrink-0" />
+                      <div className="space-y-1.5">
+                        <Skeleton tone={skeletonIdx === 1 ? 'blue' : 'soft'} className="h-3.5 w-10 rounded-md" />
+                        <Skeleton tone="soft" className="h-2.5 w-14 rounded-md" />
+                      </div>
+                    </div>
+                    {skeletonIdx === 1 && (
+                      <Skeleton tone="blue" className="h-9 w-22 rounded-xl shrink-0" />
+                    )}
                   </div>
                 </div>
 

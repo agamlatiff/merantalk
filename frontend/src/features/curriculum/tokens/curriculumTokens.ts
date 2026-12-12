@@ -13,28 +13,39 @@ import type {
 export interface MapUnitPalette {
   gradient: string
   border: string
+  shadow: string
   glow: string
 }
+
+export const LOCKED_UNIT_BANNER_CLASSES = {
+  gradient: 'bg-gradient-to-r from-slate-600 via-slate-700 to-slate-800',
+  border: 'border-slate-500/45',
+  shadow: 'shadow-[0_6px_0_0_#334155]',
+} as const
 
 export const MAP_UNIT_PALETTES: MapUnitPalette[] = [
   {
     gradient: 'bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700',
     border: 'border-emerald-500/40',
+    shadow: 'shadow-[0_6px_0_0_#0F766E]',
     glow: 'bg-emerald-400',
   },
   {
     gradient: 'bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700',
     border: 'border-blue-500/40',
+    shadow: 'shadow-[0_6px_0_0_#1E40AF]',
     glow: 'bg-blue-400',
   },
   {
     gradient: 'bg-gradient-to-r from-indigo-700 via-purple-700 to-violet-800',
     border: 'border-purple-500/40',
+    shadow: 'shadow-[0_6px_0_0_#5B21B6]',
     glow: 'bg-indigo-400',
   },
   {
     gradient: 'bg-gradient-to-r from-slate-700 via-slate-800 to-indigo-900',
     border: 'border-slate-500/40',
+    shadow: 'shadow-[0_6px_0_0_#334155]',
     glow: 'bg-slate-400',
   },
 ]

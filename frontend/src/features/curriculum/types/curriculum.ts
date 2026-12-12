@@ -423,6 +423,7 @@ export interface CurriculumUnitData {
   description: string
   bannerGradient: string
   bannerBorder: string
+  bannerShadow?: string
   parts: CurriculumPartNode[]
   bossQuest?: CurriculumPartNode
 }
