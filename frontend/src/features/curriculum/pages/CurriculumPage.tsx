@@ -10,6 +10,11 @@ import {
   X,
 } from '@phosphor-icons/react'
 import { StickerIcon } from '@/shared/components/ui/StickerArt'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/components/ui/tooltip'
 import { AppLeftSidebar } from "@/shared/components/layout/left-sidebar/AppLeftSidebar"
 import { AppTopBar } from "@/shared/components/layout/top-bar/AppTopBar"
 import { AppRightSidebar } from "@/shared/components/layout/right-sidebar/AppRightSidebar"
@@ -149,6 +154,54 @@ const LEVEL_TRACK_SUBLABELS: Record<string, string> = {
   HSK6: 'Mahir · Pro',
 }
 
+interface StudioShortcutMeta {
+  route: string
+  usesBrushSticker: boolean
+  title: string
+  description: string
+  mobileLabel: string
+}
+
+function resolveStudioShortcutMeta(langCode: string): StudioShortcutMeta | null {
+  if (supportsKanaBoard(langCode)) {
+    return {
+      route: '/kana/hiragana',
+      usesBrushSticker: true,
+      title: 'Papan Aksara Kana',
+      description: 'Latih hiragana, katakana & aturan bunyi Jepang',
+      mobileLabel: 'Aksara',
+    }
+  }
+  if (supportsMandarinPinyinStudio(langCode)) {
+    return {
+      route: '/alfabet/zh',
+      usesBrushSticker: true,
+      title: 'Papan Aksara Hanzi & Pinyin',
+      description: 'Latih 4 nada, konsonan awal & goresan dasar',
+      mobileLabel: 'Aksara',
+    }
+  }
+  if (supportsGermanAlphabetStudio(langCode)) {
+    return {
+      route: '/alfabet/de',
+      usesBrushSticker: false,
+      title: 'Studio Huruf & Bunyi Jerman',
+      description: 'Kenali abjad A–Z, Umlaut (Ä Ö Ü ß) & gabungan bunyi',
+      mobileLabel: 'Huruf',
+    }
+  }
+  if (supportsEnglishAlphabetStudio(langCode)) {
+    return {
+      route: '/alfabet/en',
+      usesBrushSticker: false,
+      title: 'Studio Huruf & Ejaan Inggris AS',
+      description: 'Latih abjad A–Z, bunyi vokal kontras & pola fonik',
+      mobileLabel: 'Huruf',
+    }
+  }
+  return null
+}
+
 /**
  * CurriculumPage (SSOT Master Language Learning Screen)
  * Declarative learning hub hosting the Interactive Peta Belajar Map View,
@@ -167,6 +220,199 @@ export const CurriculumPage = () => {
     null
 
   const activeLangCode = (activeLanguage?.code ?? '').trim().toLowerCase()
+  const studioMeta = resolveStudioShortcutMeta(activeLangCode)
+  const hasLevelSwitcher = curriculum.availableLevelCodes.length > 1
+  const hasReadinessShortcut = Boolean(
+    !status.isGuest &&
+      activeLanguage?.code &&
+      curriculum.selectedLevelCode &&
+      curriculum.levelAccess.allowed
+  )
+  const hasGoalControl = Boolean(
+    curriculum.currentLanguageId &&
+      activeLanguage &&
+      !status.isGuest &&
+      !curriculum.isViewingInactiveTrack
+  )
+  const hasRightActionIcons = Boolean(studioMeta || hasReadinessShortcut || hasGoalControl)
+
+  const breadcrumbControls =
+    status.isLoading && !curriculum.data ? (
+      <div className="flex items-center flex-wrap gap-1.5">
+        <div className="flex items-center gap-0.5 bg-white/95 p-0.5 rounded-xl border border-slate-200/80">
+          {[0, 1, 2, 3].map((idx) => (
+            <Skeleton
+              key={idx}
+              tone={idx === 0 ? 'blue' : 'soft'}
+              className="w-9 h-7 rounded-lg"
+            />
+          ))}
+        </div>
+        <Skeleton tone="emerald" className="h-8 w-8 rounded-xl" />
+      </div>
+    ) : hasLevelSwitcher || hasRightActionIcons ? (
+      <div
+        role="region"
+        aria-label="Kontrol level dan target kurikulum"
+        className="flex items-center flex-wrap gap-1.5 sm:gap-2"
+      >
+        {hasLevelSwitcher && (
+          <div
+            role="group"
+            aria-label="Level kurikulum"
+            className="inline-flex items-center flex-wrap sm:flex-nowrap gap-0.5 bg-white/95 p-0.5 rounded-xl border border-slate-200/90 shadow-2xs"
+          >
+            {curriculum.availableLevelCodes.map((code) => {
+              const isActive = curriculum.selectedLevelCode === code
+              const access = checkLevelAccess(code, {
+                isAuthenticated: !status.isGuest,
+                isPro: status.isPro,
+              })
+              const isProTier = access.requiredTier === 'pro'
+              const subLabel = LEVEL_TRACK_SUBLABELS[code] ?? 'Level'
+
+              return (
+                <Tooltip key={code}>
+                  <TooltipTrigger asChild>
+                    <button
+                      type="button"
+                      disabled={status.isSwitchingLanguage}
+                      aria-pressed={isActive}
+                      onClick={() => actions.handleSelectLevel(code)}
+                      className={`inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 h-7 rounded-lg text-[11px] font-brand font-black transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                        isActive
+                          ? 'bg-[#2563EB] text-white shadow-[0_2px_0_0_#1D4ED8]'
+                          : !access.allowed
+                            ? 'text-slate-500 hover:text-slate-800 hover:bg-slate-100/80'
+                            : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100/80'
+                      }`}
+                    >
+                      <span className="leading-none tracking-tight">{code}</span>
+                      {isActive && status.isFetching && !status.isLoading ? (
+                        <span
+                          aria-hidden="true"
+                          className="w-2.5 h-2.5 rounded-full border-2 border-blue-200 border-t-white animate-spin shrink-0"
+                        />
+                      ) : isProTier ? (
+                        <Crown
+                          weight="fill"
+                          className={`w-2.5 h-2.5 shrink-0 ${
+                            isActive ? 'text-amber-200' : 'text-amber-500'
+                          }`}
+                          aria-label="Khusus Pro"
+                        />
+                      ) : !access.allowed ? (
+                        <LockSimple
+                          weight="bold"
+                          className={`w-2.5 h-2.5 shrink-0 ${
+                            isActive ? 'text-blue-100' : 'text-slate-400'
+                          }`}
+                          aria-label="Perlu masuk"
+                        />
+                      ) : null}
+                    </button>
+                  </TooltipTrigger>
+                  <TooltipContent side="bottom">
+                    <span>
+                      {code} · {subLabel}
+                      {!access.allowed && status.isGuest ? ' (Masuk untuk buka)' : ''}
+                    </span>
+                  </TooltipContent>
+                </Tooltip>
+              )
+            })}
+          </div>
+        )}
+
+        {hasLevelSwitcher && hasRightActionIcons && (
+          <span
+            aria-hidden="true"
+            className="hidden sm:inline-block w-px h-5 bg-slate-200/90"
+          />
+        )}
+
+        {hasRightActionIcons && (
+          <div className="flex items-center flex-wrap gap-1.5">
+            {studioMeta && (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Link
+                    to={studioMeta.route}
+                    aria-label={studioMeta.title}
+                    className="group inline-flex items-center justify-center gap-1.5 h-8 px-2 sm:px-0 sm:w-8 rounded-xl bg-gradient-to-b from-emerald-50 to-teal-50/90 hover:from-emerald-100/80 hover:to-teal-50 border border-emerald-200/90 border-b-[2px] border-b-emerald-300 active:translate-y-0.5 active:border-b text-emerald-950 transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                  >
+                    <StickerIcon
+                      kind={studioMeta.usesBrushSticker ? 'brush' : 'headphones'}
+                      size={20}
+                      shadow={false}
+                      className="group-hover:scale-110 transition-transform"
+                    />
+                    <span className="sm:hidden text-[11px] font-brand font-black whitespace-nowrap">
+                      {studioMeta.mobileLabel}
+                    </span>
+                  </Link>
+                </TooltipTrigger>
+                <TooltipContent side="bottom">
+                  <div className="space-y-0.5 text-left">
+                    <p className="font-brand font-black text-[11px] text-white">
+                      {studioMeta.title}
+                    </p>
+                    <p className="text-[10px] font-medium text-slate-300">
+                      {studioMeta.description}
+                    </p>
+                  </div>
+                </TooltipContent>
+              </Tooltip>
+            )}
+
+            {hasReadinessShortcut && activeLanguage?.code && curriculum.selectedLevelCode && (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Link
+                    to={`/exam/${encodeURIComponent(activeLanguage.code.trim().toLowerCase())}/${encodeURIComponent(curriculum.selectedLevelCode.trim().toLowerCase())}`}
+                    aria-label={`Ujian Kesiapan ${curriculum.selectedLevelCode}`}
+                    className="group inline-flex items-center justify-center gap-1.5 h-8 px-2 sm:px-0 sm:w-8 rounded-xl bg-gradient-to-b from-amber-50 to-yellow-50/90 hover:from-amber-100/80 hover:to-yellow-50 border border-amber-200/90 border-b-[2px] border-b-amber-300 active:translate-y-0.5 active:border-b text-amber-950 transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                  >
+                    <StickerIcon
+                      kind="certificate"
+                      size={20}
+                      shadow={false}
+                      className="group-hover:scale-110 transition-transform"
+                    />
+                    <span className="sm:hidden text-[11px] font-brand font-black whitespace-nowrap">
+                      Ujian {curriculum.selectedLevelCode}
+                    </span>
+                  </Link>
+                </TooltipTrigger>
+                <TooltipContent side="bottom">
+                  <div className="space-y-0.5 text-left">
+                    <p className="font-brand font-black text-[11px] text-white">
+                      Ujian Kesiapan {curriculum.selectedLevelCode}
+                    </p>
+                    <p className="text-[10px] font-medium text-slate-300">
+                      Tes kelulusan resmi untuk lompat level
+                    </p>
+                  </div>
+                </TooltipContent>
+              </Tooltip>
+            )}
+
+            {hasGoalControl && curriculum.currentLanguageId && activeLanguage && (
+              <StudyGoalBanner
+                languageId={curriculum.currentLanguageId}
+                languageCode={activeLanguage.code}
+                languageName={activeLanguage.name}
+                availableLevelCodes={curriculum.availableLevelCodes}
+                availableLevels={curriculum.data?.available_levels}
+                isGuest={status.isGuest}
+                isViewingInactiveTrack={curriculum.isViewingInactiveTrack}
+                variant="icon"
+              />
+            )}
+          </div>
+        )}
+      </div>
+    ) : undefined
 
   return (
     <div className="min-h-screen w-full overflow-x-clip bg-[#FAFAF9] text-slate-900 font-sans flex selection:bg-blue-600/20">
@@ -190,10 +436,11 @@ export const CurriculumPage = () => {
             breadcrumbs={[
               { label: 'Beranda', to: '/curriculum' },
               { label: 'Kurikulum' },
-              ...(curriculum.data?.level?.code
+              ...(!hasLevelSwitcher && curriculum.data?.level?.code
                 ? [{ label: formatLevelDisplayLabel(curriculum.data.level) }]
                 : []),
             ]}
+            breadcrumbRightSlot={breadcrumbControls}
           />
 
           {/* ── CELEBRATORY TRIAL SYNC BANNER (AFTER LOGIN/REGISTER) ── */}
@@ -305,183 +552,6 @@ export const CurriculumPage = () => {
               </Button3D>
             </div>
           )}
-
-          {/* ── INITIAL LOADING SKELETON FOR COMPACT COMMAND BAR ── */}
-          {status.isLoading && !curriculum.data && (
-            <div className="bg-white border-2 border-slate-200/90 border-b-[4px] border-b-slate-300 rounded-2xl p-2 sm:p-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
-              <div className="flex items-center gap-1 bg-slate-100/85 p-1 rounded-xl w-full lg:w-fit">
-                {[0, 1, 2, 3, 4].map((idx) => (
-                  <Skeleton
-                    key={idx}
-                    tone={idx === 0 ? 'blue' : 'soft'}
-                    className="flex-1 lg:w-12 h-8 rounded-lg"
-                  />
-                ))}
-              </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <Skeleton tone="emerald" className="h-9 w-32 rounded-xl" />
-                <Skeleton tone="amber" className="h-9 w-28 rounded-xl" />
-                <Skeleton tone="blue" className="h-9 w-34 rounded-xl" />
-              </div>
-            </div>
-          )}
-
-          {/* ── UNIFIED STICKER COMMAND BAR (LEVELS + STUDIO + EXAM + GOAL) ── */}
-          {(() => {
-            const hasLevelSwitcher = curriculum.availableLevelCodes.length > 1
-            const hasReadinessShortcut = Boolean(
-              !status.isGuest &&
-                activeLanguage?.code &&
-                curriculum.selectedLevelCode &&
-                curriculum.levelAccess.allowed
-            )
-            const studioShortcutRoute =
-              supportsKanaBoard(activeLangCode)
-                ? '/kana/hiragana'
-                : activeLangCode === 'de'
-                  ? '/alfabet/de'
-                  : supportsEnglishAlphabetStudio(activeLangCode)
-                    ? '/alfabet/en'
-                    : supportsMandarinPinyinStudio(activeLangCode)
-                      ? '/alfabet/zh'
-                      : null
-            const hasStudioShortcut = Boolean(studioShortcutRoute)
-            const hasGoalControl = Boolean(
-              curriculum.currentLanguageId &&
-                activeLanguage &&
-                !status.isGuest &&
-                !curriculum.isViewingInactiveTrack
-            )
-            const usesScriptBrushSticker =
-              supportsKanaBoard(activeLangCode) || supportsMandarinPinyinStudio(activeLangCode)
-
-            if (!hasLevelSwitcher && !hasReadinessShortcut && !hasStudioShortcut && !hasGoalControl) {
-              return null
-            }
-
-            const hasRightActions = Boolean(
-              hasStudioShortcut || hasReadinessShortcut || hasGoalControl
-            )
-
-            return (
-              <section
-                aria-label="Kontrol level dan target kurikulum"
-                className={`bg-white border-2 border-slate-200/90 border-b-[4px] border-b-slate-300 rounded-2xl p-2 sm:p-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 shadow-2xs ${
-                  hasRightActions ? 'w-full' : 'w-full lg:w-fit'
-                }`}
-              >
-                {hasLevelSwitcher && (
-                  <div
-                    role="group"
-                    aria-label="Level kurikulum"
-                    className="w-full lg:w-fit flex items-center flex-wrap sm:flex-nowrap gap-1 bg-slate-100/85 p-1 rounded-xl border border-slate-200/60"
-                  >
-                    {curriculum.availableLevelCodes.map((code) => {
-                      const isActive = curriculum.selectedLevelCode === code
-                      const access = checkLevelAccess(code, {
-                        isAuthenticated: !status.isGuest,
-                        isPro: status.isPro,
-                      })
-                      const isProTier = access.requiredTier === 'pro'
-                      const subLabel = LEVEL_TRACK_SUBLABELS[code] ?? 'Level'
-
-                      return (
-                        <button
-                          key={code}
-                          type="button"
-                          disabled={status.isSwitchingLanguage}
-                          aria-pressed={isActive}
-                          title={`${code} · ${subLabel}`}
-                          onClick={() => actions.handleSelectLevel(code)}
-                          className={`flex-1 lg:flex-initial min-w-[46px] inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-brand font-black transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
-                            isActive
-                              ? 'bg-[#2563EB] text-white shadow-[0_2px_0_0_#1D4ED8]'
-                              : !access.allowed
-                                ? 'text-slate-500 hover:text-slate-800 hover:bg-white/70'
-                                : 'text-slate-700 hover:text-slate-900 hover:bg-white'
-                          }`}
-                        >
-                          <span className="leading-none tracking-tight">{code}</span>
-                          {isActive && status.isFetching && !status.isLoading ? (
-                            <span
-                              aria-hidden="true"
-                              className="w-3 h-3 rounded-full border-2 border-blue-200 border-t-white animate-spin shrink-0"
-                            />
-                          ) : isProTier ? (
-                            <Crown
-                              weight="fill"
-                              className={`w-3 h-3 shrink-0 ${
-                                isActive ? 'text-amber-200' : 'text-amber-500'
-                              }`}
-                              aria-label="Khusus Pro"
-                            />
-                          ) : !access.allowed ? (
-                            <LockSimple
-                              weight="bold"
-                              className={`w-3 h-3 shrink-0 ${
-                                isActive ? 'text-blue-100' : 'text-slate-400'
-                              }`}
-                              aria-label="Perlu masuk"
-                            />
-                          ) : null}
-                        </button>
-                      )
-                    })}
-                  </div>
-                )}
-
-                {(hasStudioShortcut || hasReadinessShortcut || hasGoalControl) && (
-                  <div className="flex flex-wrap items-center gap-2 lg:justify-end">
-                    {hasStudioShortcut && studioShortcutRoute && (
-                      <Link
-                        to={studioShortcutRoute}
-                        className="group inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded-xl bg-gradient-to-b from-emerald-50 to-teal-50/80 hover:from-emerald-100/80 hover:to-teal-50 border-2 border-emerald-200/90 border-b-[3px] border-b-emerald-300 active:translate-y-0.5 active:border-b-2 text-xs font-brand font-black text-emerald-950 transition-all shrink-0"
-                      >
-                        <StickerIcon
-                          kind={usesScriptBrushSticker ? 'brush' : 'headphones'}
-                          size={22}
-                          shadow={false}
-                          className="group-hover:scale-110 transition-transform"
-                        />
-                        <span>
-                          {usesScriptBrushSticker ? 'Papan Aksara' : 'Studio Huruf'}
-                        </span>
-                      </Link>
-                    )}
-
-                    {hasReadinessShortcut && activeLanguage?.code && curriculum.selectedLevelCode && (
-                      <Link
-                        to={`/exam/${encodeURIComponent(activeLanguage.code.trim().toLowerCase())}/${encodeURIComponent(curriculum.selectedLevelCode.trim().toLowerCase())}`}
-                        title={`Ikuti Ujian Kesiapan ${curriculum.selectedLevelCode} untuk lompat level`}
-                        className="group inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded-xl bg-gradient-to-b from-amber-50 to-yellow-50/80 hover:from-amber-100/80 hover:to-yellow-50 border-2 border-amber-200/90 border-b-[3px] border-b-amber-300 active:translate-y-0.5 active:border-b-2 text-xs font-brand font-black text-amber-950 transition-all shrink-0"
-                      >
-                        <StickerIcon
-                          kind="certificate"
-                          size={22}
-                          shadow={false}
-                          className="group-hover:scale-110 transition-transform"
-                        />
-                        <span>Ujian {curriculum.selectedLevelCode}</span>
-                      </Link>
-                    )}
-
-                    {hasGoalControl && curriculum.currentLanguageId && activeLanguage && (
-                      <StudyGoalBanner
-                        languageId={curriculum.currentLanguageId}
-                        languageCode={activeLanguage.code}
-                        languageName={activeLanguage.name}
-                        availableLevelCodes={curriculum.availableLevelCodes}
-                        availableLevels={curriculum.data?.available_levels}
-                        isGuest={status.isGuest}
-                        isViewingInactiveTrack={curriculum.isViewingInactiveTrack}
-                        variant="compact"
-                      />
-                    )}
-                  </div>
-                )}
-              </section>
-            )
-          })()}
 
           {/* ── MISTAKE CLINIC RIBBON (WHEN ACTIVE) ── */}
           {curriculum.currentLanguageId && activeLanguage && (

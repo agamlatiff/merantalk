@@ -25,7 +25,7 @@ export const AppBreadcrumb: FC<AppBreadcrumbProps> = ({
   if (items.length === 0 && !rightSlot) return null
 
   return (
-    <div className={`flex items-center justify-between gap-3 flex-wrap min-w-0 ${className}`}>
+    <div className={`flex items-center justify-between gap-2.5 sm:gap-3 flex-wrap min-w-0 ${className}`}>
       <nav aria-label="Breadcrumb" className="min-w-0">
         <ol className="flex items-center flex-wrap gap-1.5 text-xs font-brand font-bold text-slate-500">
           {items.map((item, idx) => {
@@ -64,7 +64,7 @@ export const AppBreadcrumb: FC<AppBreadcrumbProps> = ({
         </ol>
       </nav>
 
-      {rightSlot && <div className="shrink-0">{rightSlot}</div>}
+      {rightSlot && <div className="min-w-0 max-w-full sm:shrink-0">{rightSlot}</div>}
     </div>
   )
 }

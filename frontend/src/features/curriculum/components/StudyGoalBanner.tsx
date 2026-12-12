@@ -14,6 +14,11 @@ import { Button3D } from '@/shared/components/ui/Button3D'
 import { Skeleton } from '@/shared/components/ui/Skeleton'
 import { StickerIcon, type StickerArtKind } from '@/shared/components/ui/StickerArt'
 import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/components/ui/tooltip'
+import {
   getLanguageEnrollmentsQueryKey,
   getStudyGoalQueryKey,
 } from '@/shared/constants/queryKeys'
@@ -43,7 +48,7 @@ interface StudyGoalBannerProps {
   availableLevels?: ProficiencyLevel[]
   isGuest: boolean
   isViewingInactiveTrack: boolean
-  variant?: 'banner' | 'compact'
+  variant?: 'banner' | 'compact' | 'icon'
 }
 
 const PURPOSE_ICON_MAP: Record<StudyGoalPurpose, ReactNode> = {
@@ -118,6 +123,9 @@ export const StudyGoalBanner = ({
   }
 
   if (isLoading && !goal) {
+    if (variant === 'icon') {
+      return <Skeleton tone="blue" className="h-8 w-8 rounded-xl shrink-0" />
+    }
     if (variant === 'compact') {
       return <Skeleton tone="blue" className="h-9 w-36 rounded-xl shrink-0" />
     }
@@ -193,7 +201,69 @@ export const StudyGoalBanner = ({
 
   return (
     <>
-      {variant === 'compact' ? (
+      {variant === 'icon' ? (
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <button
+              type="button"
+              onClick={handleOpenModal}
+              aria-label={
+                !goal.has_goal
+                  ? `Pasang target belajar ${languageName}`
+                  : `Ubah target ${targetShortLabel} ${languageName}`
+              }
+              className={`group relative inline-flex items-center justify-center gap-1.5 h-8 px-2 sm:px-0 sm:w-8 rounded-xl border border-b-[2px] active:translate-y-0.5 active:border-b text-xs font-brand font-black transition-all cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                !goal.has_goal
+                  ? 'bg-gradient-to-b from-sky-50 to-blue-50/90 hover:from-blue-50 hover:to-blue-100/80 border-blue-200/90 border-b-blue-300 text-blue-900'
+                  : isTargetReached
+                    ? 'bg-gradient-to-b from-emerald-50 to-teal-50/85 hover:from-emerald-100/80 border-emerald-200/90 border-b-emerald-300 text-emerald-950'
+                    : 'bg-gradient-to-b from-sky-50 to-blue-50/90 hover:from-blue-50 hover:to-blue-100/80 border-blue-200/90 border-b-blue-300 text-blue-950'
+              }`}
+            >
+              <StickerIcon
+                kind={goal.has_goal ? activePurposeSticker : 'star-target'}
+                size={20}
+                shadow={false}
+                className="group-hover:scale-110 transition-transform"
+              />
+              <span className="sm:hidden text-[11px] font-brand font-black whitespace-nowrap">
+                {goal.has_goal ? targetShortLabel : 'Target'}
+              </span>
+              {goal.has_goal && (
+                <span
+                  aria-hidden="true"
+                  className={`hidden sm:block absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full border-2 border-white ${
+                    isTargetReached ? 'bg-emerald-500' : 'bg-blue-500'
+                  }`}
+                />
+              )}
+            </button>
+          </TooltipTrigger>
+          <TooltipContent side="bottom">
+            {!goal.has_goal ? (
+              <div className="space-y-0.5 text-left">
+                <p className="font-brand font-black text-[11px] text-white">Pasang Target Belajar</p>
+                <p className="text-[10px] font-medium text-slate-300">
+                  Cek estimasi kesiapan ujian {languageName}
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-0.5 text-left">
+                <p className="font-brand font-black text-[11px] text-white">
+                  {targetShortLabel} • {isTargetReached ? 'Tercapai' : `${goal.progress_percent}%`}
+                </p>
+                <p className="text-[10px] font-medium text-slate-300">
+                  {goal.completed_lessons_to_target}/{goal.total_lessons_to_target} pelajaran
+                  {!isTargetReached
+                    ? ` • ${formatEstimatedDaysLabel(goal.estimated_days_to_ready)}`
+                    : ''}
+                  {formattedTargetDate ? ` • ${formattedTargetDate}` : ''}
+                </p>
+              </div>
+            )}
+          </TooltipContent>
+        </Tooltip>
+      ) : variant === 'compact' ? (
         !goal.has_goal ? (
           <button
             type="button"
