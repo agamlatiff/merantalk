@@ -442,12 +442,116 @@ export const FlashcardHistoryPanel = ({
 
   if (isLoading) {
     return (
-      <div className="space-y-4">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-          <Skeleton className="lg:col-span-7 h-60 rounded-3xl border border-slate-200/70" />
-          <Skeleton className="lg:col-span-5 h-60 rounded-3xl border border-slate-200/70" />
+      <div
+        role="status"
+        aria-label="Memuat riwayat dan jadwal ulasan flashcard"
+        className="space-y-4"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          {/* Left Bento: 7-Day Chart + Mastery Spread Bar */}
+          <div className="lg:col-span-7 rounded-3xl border-2 border-slate-200/90 bg-white p-4 sm:p-5 flex flex-col justify-between gap-4 shadow-[0_3px_0_0_#E2E8F0]">
+            <div className="flex items-start justify-between gap-3">
+              <div className="space-y-1.5">
+                <Skeleton className="h-4 w-40 rounded-md" />
+                <Skeleton tone="soft" className="h-3 w-56 rounded-md" />
+              </div>
+              <Skeleton tone="soft" variant="pill" className="h-6 w-20" />
+            </div>
+
+            <div className="grid grid-cols-7 gap-1.5 sm:gap-2 pt-1">
+              {[42, 68, 28, 86, 54, 34, 60].map((pct, i) => (
+                <div key={i} className="flex flex-col items-center gap-1.5 py-1.5 px-1">
+                  <Skeleton tone={i === 0 ? 'amber' : 'blue'} className="h-4 w-6 rounded-md" />
+                  <div className="w-full max-w-[34px] h-16 border-b border-dashed border-slate-200/90 flex items-end justify-center pb-0.5">
+                    <Skeleton
+                      tone={i === 0 ? 'amber' : 'blue'}
+                      className="w-full rounded-t-lg rounded-b-sm"
+                      style={{ height: `${pct}%` }}
+                    />
+                  </div>
+                  <Skeleton tone="soft" className="h-3 w-8 rounded-md" />
+                </div>
+              ))}
+            </div>
+
+            <div className="border-t border-slate-100 pt-3.5 space-y-2">
+              <div className="flex items-center justify-between">
+                <Skeleton className="h-3.5 w-28 rounded-md" />
+                <Skeleton tone="soft" className="h-3 w-24 rounded-md" />
+              </div>
+              <Skeleton tone="blue" variant="pill" className="h-2.5 w-full" />
+              <div className="flex flex-wrap gap-4">
+                <Skeleton tone="soft" className="h-3 w-20 rounded-md" />
+                <Skeleton tone="soft" className="h-3 w-24 rounded-md" />
+                <Skeleton tone="soft" className="h-3 w-28 rounded-md" />
+              </div>
+            </div>
+          </div>
+
+          {/* Right Bento: 2x2 Tactile KPI Cards */}
+          <div className="lg:col-span-5 grid grid-cols-2 gap-3">
+            {[
+              { tone: 'amber' as const, border: 'border-orange-200/80' },
+              { tone: 'emerald' as const, border: 'border-emerald-200/80' },
+              { tone: 'soft' as const, border: 'border-slate-200/90' },
+              { tone: 'blue' as const, border: 'border-blue-200/80' },
+            ].map((kpi, idx) => (
+              <div
+                key={idx}
+                className={`rounded-3xl border-2 ${kpi.border} bg-white p-4 flex flex-col justify-between gap-3 shadow-[0_3px_0_0_#E2E8F0]`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <Skeleton tone="soft" className="h-3.5 w-20 rounded-md" />
+                  <Skeleton tone={kpi.tone} className="w-7 h-7 rounded-xl shrink-0" />
+                </div>
+                <div className="space-y-1.5">
+                  <Skeleton className="h-7 w-14 rounded-lg" />
+                  <Skeleton tone="soft" className="h-3 w-24 rounded-md" />
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-        <Skeleton className="h-60 rounded-3xl border border-slate-200/70" />
+
+        {/* Bottom Tabbed Specimen Card List */}
+        <div className="rounded-3xl border-2 border-slate-200/90 bg-white shadow-[0_4px_0_0_#E2E8F0] overflow-hidden">
+          <div className="px-4 sm:px-5 py-3 border-b border-slate-200/80 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-5">
+              <Skeleton tone="blue" className="h-4 w-28 rounded-md" />
+              <Skeleton tone="soft" className="h-4 w-32 rounded-md" />
+              <Skeleton tone="rose" className="h-4 w-24 rounded-md" />
+            </div>
+            <Skeleton tone="amber" className="h-7 w-28 rounded-xl hidden sm:block" />
+          </div>
+          <div className="p-4 sm:p-5 space-y-3">
+            <div className="flex flex-wrap gap-2">
+              {[0, 1, 2, 3].map((p) => (
+                <Skeleton key={p} tone={p === 0 ? 'blue' : 'soft'} className="h-7 w-20 rounded-xl" />
+              ))}
+            </div>
+            {[0, 1, 2].map((rowIdx) => (
+              <div
+                key={rowIdx}
+                className="rounded-2xl border border-slate-200/80 p-3.5 flex items-center justify-between gap-3"
+              >
+                <div className="flex items-center gap-3 min-w-0 flex-1">
+                  <Skeleton tone={rowIdx === 0 ? 'emerald' : 'blue'} className="w-1 h-10 rounded-full shrink-0" />
+                  <div className="space-y-1.5 flex-1">
+                    <div className="flex items-center gap-2">
+                      <Skeleton className="h-4 w-20 rounded-md" />
+                      <Skeleton tone="soft" className="h-3.5 w-24 rounded-md" />
+                    </div>
+                    <Skeleton tone="soft" className="h-3 w-48 max-w-full rounded-md" />
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <Skeleton tone="emerald" className="h-5 w-16 rounded-md" />
+                  <Skeleton tone="soft" className="h-3 w-16 rounded-md hidden sm:block" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     )
   }

@@ -16,6 +16,7 @@ import {
 import { AppLeftSidebar } from '@/shared/components/layout/left-sidebar/AppLeftSidebar'
 import { AppTopBar } from '@/shared/components/layout/top-bar/AppTopBar'
 import { Button3D } from '@/shared/components/ui/Button3D'
+import { Skeleton } from '@/shared/components/ui/Skeleton'
 import { BorderBeamGlow } from '@/shared/components/ui/VoiceVisualizer'
 import { useAuthStore } from '@/features/auth/store/authStore'
 import { useUser } from '@/features/user/hooks/useUser'
@@ -207,7 +208,7 @@ export const PricingPage = () => {
     }
   }, [])
 
-  const { data: transactions = [] } = useQuery({
+  const { data: transactions = [], isLoading: transactionsLoading } = useQuery({
     queryKey: [...PAYMENT_TRANSACTIONS_QUERY_KEY, userData.user?.id ?? 'guest'],
     queryFn: () => paymentService.listTransactions(),
     enabled: isAuthenticated,
@@ -730,7 +731,7 @@ export const PricingPage = () => {
           </div>
         </section>
         {/* Transaction History & Active Pro Card */}
-        {isAuthenticated && (isPro || transactions.length > 0) && (
+        {isAuthenticated && (isPro || transactionsLoading || transactions.length > 0) && (
           <section className="min-w-0 bg-white border-2 border-slate-200/90 rounded-3xl overflow-hidden shadow-[0_4px_0_0_#E2E8F0]">
             <div className="px-5 sm:px-6 py-4 border-b border-slate-100 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -752,7 +753,29 @@ export const PricingPage = () => {
                 </span>
               )}
             </div>
-            {transactions.length > 0 ? (
+            {transactionsLoading && transactions.length === 0 ? (
+              <div
+                role="status"
+                aria-label="Memuat riwayat transaksi"
+                className="divide-y divide-slate-100"
+              >
+                {[0, 1, 2].map((idx) => (
+                  <div
+                    key={idx}
+                    className="px-5 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3"
+                  >
+                    <div className="space-y-1.5 min-w-0 flex-1">
+                      <Skeleton className="h-4 w-56 max-w-full rounded-md" />
+                      <Skeleton tone="soft" className="h-3 w-44 rounded-md" />
+                    </div>
+                    <div className="flex items-center gap-3 shrink-0">
+                      <Skeleton className="h-4 w-20 rounded-md" />
+                      <Skeleton tone="emerald" variant="pill" className="h-5 w-16" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : transactions.length > 0 ? (
               <div className="divide-y divide-slate-100">
                 {transactions.slice(0, 10).map((tx) => {
                   const badge = STATUS_BADGE_MAP[tx.status] ?? {

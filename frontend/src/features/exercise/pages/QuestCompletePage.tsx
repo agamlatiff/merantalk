@@ -17,6 +17,7 @@ import {
 } from '@phosphor-icons/react'
 import { Button3D } from '@/shared/components/ui/Button3D'
 import { KodiCharacter } from '@/shared/components/ui/KodiCharacter'
+import { Skeleton } from '@/shared/components/ui/Skeleton'
 import { AchievementBadgeEmblem } from '@/features/gamification/components/AchievementBadgeEmblem'
 import { useLessonCompletePage } from '@/features/exercise/hooks/useLessonCompletePage'
 import { audioService } from '@/shared/services/audioService'
@@ -208,33 +209,71 @@ export const QuestCompletePage = () => {
         className="min-h-screen min-h-dvh bg-[#FAFAF9] flex items-center justify-center p-4 sm:p-6"
       >
         <div className="w-full max-w-[1040px] rounded-[28px] sm:rounded-[34px] bg-white border-2 border-slate-200/90 shadow-[0_10px_0_0_rgba(37,99,235,0.07)] grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
-          <div className="lg:col-span-5 bg-gradient-to-b from-[#EFF6FF] via-[#F8FAFF] to-[#FFFBEB]/70 p-6 sm:p-8 flex flex-col items-center justify-center gap-4">
-            <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3.5 py-1 text-xs font-brand font-extrabold text-[#2563EB]">
-              <span className="w-3.5 h-3.5 rounded-full border-2 border-blue-300 border-t-[#2563EB] animate-spin" />
-              Menyiapkan Ringkasan Hasil...
-            </span>
-            <div className="w-28 h-28 rounded-full bg-blue-100/80 animate-pulse" />
-            <div className="h-6 w-48 rounded-xl bg-blue-100/80 animate-pulse" />
-            <div className="grid grid-cols-3 gap-2.5 w-full pt-2">
-              {[0, 1, 2].map((i) => (
+          <div className="lg:col-span-5 bg-gradient-to-b from-[#EFF6FF] via-[#F8FAFF] to-[#FFFBEB]/70 p-6 sm:p-8 flex flex-col items-center justify-between gap-5">
+            <div className="flex flex-col items-center gap-3 w-full">
+              <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3.5 py-1 text-xs font-brand font-extrabold text-[#2563EB]">
+                <span className="w-3.5 h-3.5 rounded-full border-2 border-blue-300 border-t-[#2563EB] animate-spin" />
+                Menyiapkan Ringkasan Hasil...
+              </span>
+              <div className="flex items-center gap-2">
+                <Skeleton tone="emerald" variant="pill" className="h-6 w-28" />
+                <Skeleton tone="blue" variant="pill" className="h-6 w-28" />
+              </div>
+              <Skeleton tone="blue" variant="circle" className="w-28 h-28 border-4 border-white shadow-xs mt-1" />
+              <Skeleton tone="blue" className="h-7 w-44 rounded-xl" />
+              <Skeleton tone="soft" className="h-4 w-56 rounded-md" />
+            </div>
+            <div className="grid grid-cols-3 gap-2.5 w-full">
+              {(['amber', 'emerald', 'blue'] as const).map((tone, i) => (
                 <div
                   key={i}
-                  className="h-20 rounded-2xl border-2 border-blue-100 bg-white/85 animate-pulse"
-                />
+                  className="rounded-2xl border-2 border-blue-100/90 bg-white/90 px-2.5 py-3 flex flex-col items-center gap-1.5"
+                >
+                  <Skeleton tone={tone} variant="circle" className="w-7 h-7" />
+                  <Skeleton className="h-4 w-14 rounded-md" />
+                  <Skeleton tone="soft" className="h-3 w-12 rounded-md" />
+                </div>
               ))}
             </div>
           </div>
-          <div className="lg:col-span-7 p-6 sm:p-8 space-y-5">
-            <div className="h-24 rounded-2xl bg-slate-100/90 border-2 border-slate-200/80 animate-pulse" />
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {[0, 1, 2, 3, 4, 5].map((i) => (
-                <div
-                  key={i}
-                  className="h-20 rounded-2xl bg-slate-50 border-2 border-slate-200/80 animate-pulse"
-                />
-              ))}
+
+          <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-5">
+            <div className="space-y-5">
+              <div className="rounded-2xl bg-[#F8FAFC] border-2 border-slate-200/90 p-4 space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <Skeleton tone="blue" className="h-4 w-20 rounded-md" />
+                  <Skeleton tone="soft" className="h-3.5 w-36 rounded-md" />
+                </div>
+                <Skeleton tone="blue" variant="pill" className="h-3.5 w-full" />
+                <div className="flex items-center justify-between">
+                  <Skeleton tone="soft" className="h-3 w-28 rounded-md" />
+                  <Skeleton tone="soft" className="h-3 w-24 rounded-md" />
+                </div>
+              </div>
+
+              <div className="space-y-2.5">
+                <Skeleton className="h-4 w-44 rounded-md" />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {[0, 1, 2, 3].map((i) => (
+                    <div
+                      key={i}
+                      className="rounded-2xl bg-slate-50 border-2 border-slate-200/80 p-3 flex items-center justify-between gap-2"
+                    >
+                      <div className="space-y-1.5 flex-1">
+                        <Skeleton className="h-4 w-24 rounded-md" />
+                        <Skeleton tone="soft" className="h-3 w-32 rounded-md" />
+                      </div>
+                      <Skeleton tone="blue" className="w-8 h-8 rounded-xl shrink-0" />
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
-            <div className="h-13 w-full rounded-2xl bg-emerald-100/70 animate-pulse" />
+
+            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+              <Skeleton tone="emerald" className="h-12 flex-1 rounded-2xl" />
+              <Skeleton tone="soft" className="h-12 w-full sm:w-44 rounded-2xl" />
+            </div>
           </div>
         </div>
       </div>

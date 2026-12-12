@@ -8,6 +8,7 @@ import {
 } from '@phosphor-icons/react'
 import { Button3D } from "@/shared/components/ui/Button3D"
 import { GemIcon } from "@/shared/components/ui/GamificationIcons"
+import { Skeleton } from "@/shared/components/ui/Skeleton"
 import { triggerHaptic } from "@/shared/utils/haptics"
 import {
   getBoosterDurationMinutes,
@@ -56,18 +57,23 @@ const ShopSkeletonRows = ({ count = 2 }: { count?: number }) => (
     {Array.from({ length: count }).map((_, idx) => (
       <div
         key={`shop-skeleton-${idx}`}
-        className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-pulse"
+        role="status"
+        aria-label="Memuat item toko"
+        className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
       >
         <div className="flex items-center gap-3.5 min-w-0 flex-1">
-          <div className="w-13 h-13 rounded-2xl bg-slate-200 shrink-0" />
+          <Skeleton tone={idx === 0 ? 'amber' : 'blue'} className="w-13 h-13 rounded-2xl shrink-0" />
           <div className="space-y-2 min-w-0 flex-1">
-            <div className="h-4 w-44 rounded-lg bg-slate-200" />
-            <div className="h-3 w-64 max-w-full rounded-lg bg-slate-100" />
+            <div className="flex items-center gap-2">
+              <Skeleton className="h-4 w-40 rounded-lg" />
+              <Skeleton tone="soft" className="h-4 w-16 rounded-md" />
+            </div>
+            <Skeleton tone="soft" className="h-3 w-72 max-w-full rounded-md" />
           </div>
         </div>
         <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
-          <div className="h-8 w-20 rounded-xl bg-slate-100" />
-          <div className="h-9 w-28 rounded-xl bg-slate-200" />
+          <Skeleton tone="blue" className="h-8 w-20 rounded-xl" />
+          <Skeleton tone="amber" className="h-9 w-28 rounded-xl" />
         </div>
       </div>
     ))}

@@ -27,6 +27,7 @@ import { AppTopBar } from '@/shared/components/layout/top-bar/AppTopBar'
 import { Button3D } from '@/shared/components/ui/Button3D'
 import { DidYouKnowCallout } from '@/shared/components/ui/DidYouKnowCallout'
 import { TransitionPanel } from '@/shared/components/ui/MotionPrimitives'
+import { Skeleton } from '@/shared/components/ui/Skeleton'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { useUser } from '@/features/user/hooks/useUser'
 import {
@@ -487,10 +488,69 @@ export const GrammarDetailPage = () => {
 
         {/* Loading state skeleton (1-column) */}
         {isLoading && (
-          <div className="space-y-5 animate-pulse">
-            <div className="h-44 rounded-3xl bg-white border-2 border-slate-200/80" />
-            <div className="h-64 rounded-3xl bg-white border-2 border-slate-200/80" />
-            <div className="h-40 rounded-3xl bg-white border-2 border-slate-200/80" />
+          <div
+            role="status"
+            aria-label="Memuat detail materi grammar"
+            className="space-y-5"
+          >
+            <header className="space-y-4 pt-1">
+              <div className="flex flex-wrap items-center justify-between gap-2.5">
+                <div className="flex items-center gap-2">
+                  <Skeleton tone="blue" className="h-6 w-16 rounded-md" />
+                  <Skeleton tone="soft" className="h-4 w-28 rounded-md" />
+                  <Skeleton tone="emerald" className="h-4 w-16 rounded-md" />
+                </div>
+                <Skeleton className="h-8 w-36 rounded-xl border border-slate-200/80" />
+              </div>
+              <Skeleton className="h-9 w-2/3 sm:w-1/2 rounded-xl" />
+              <div className="flex items-center gap-2 border-b border-slate-200 pb-2.5">
+                <Skeleton tone="blue" className="h-7 w-28 rounded-lg" />
+                <Skeleton tone="soft" className="h-7 w-28 rounded-lg" />
+                <Skeleton tone="soft" className="h-7 w-28 rounded-lg" />
+              </div>
+            </header>
+
+            <section className="rounded-3xl bg-white border-2 border-slate-200/90 p-5 sm:p-6 space-y-5 shadow-[0_4px_0_0_#E2E8F0]">
+              <div className="flex items-center justify-between gap-3">
+                <Skeleton tone="blue" className="h-3.5 w-40 rounded-md" />
+                <div className="flex items-center gap-2">
+                  <Skeleton tone="blue" className="h-8 w-24 rounded-xl" />
+                  <Skeleton tone="soft" className="h-8 w-12 rounded-xl" />
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-3 pt-1">
+                <Skeleton tone="blue" className="h-14 w-20 rounded-xl" />
+                <Skeleton tone="emerald" className="h-14 w-28 rounded-xl" />
+                <Skeleton tone="amber" className="h-14 w-18 rounded-xl" />
+                <Skeleton tone="soft" className="h-14 w-24 rounded-xl" />
+              </div>
+              <div className="pt-3 border-t border-slate-100 space-y-2">
+                <Skeleton className="h-5 w-4/5 rounded-lg" />
+                <Skeleton tone="soft" className="h-3.5 w-1/2 rounded-md" />
+              </div>
+            </section>
+
+            <section className="rounded-3xl bg-white border-2 border-slate-200/90 p-5 space-y-3 shadow-[0_3px_0_0_#E2E8F0]">
+              <div className="flex items-center gap-2.5">
+                <Skeleton tone="amber" className="w-8 h-8 rounded-xl" />
+                <Skeleton className="h-5 w-48 rounded-lg" />
+              </div>
+              <Skeleton tone="blue" className="h-12 w-full rounded-2xl" />
+              <Skeleton tone="soft" className="h-4 w-5/6 rounded-md" />
+            </section>
+
+            {[0, 1].map((idx) => (
+              <div
+                key={idx}
+                className="h-14 rounded-2xl bg-white border-2 border-slate-200/80 px-5 flex items-center justify-between"
+              >
+                <div className="flex items-center gap-3">
+                  <Skeleton tone="soft" className="w-7 h-7 rounded-lg" />
+                  <Skeleton className="h-4 w-48 rounded-md" />
+                </div>
+                <Skeleton tone="soft" variant="circle" className="w-5 h-5" />
+              </div>
+            ))}
           </div>
         )}
 

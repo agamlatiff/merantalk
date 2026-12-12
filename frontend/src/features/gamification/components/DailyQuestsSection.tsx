@@ -8,6 +8,7 @@ import {
 } from '@phosphor-icons/react'
 import { Button3D } from "@/shared/components/ui/Button3D"
 import { KodiCharacter } from "@/shared/components/ui/KodiCharacter"
+import { Skeleton } from "@/shared/components/ui/Skeleton"
 import { GemIcon, XpBoltIcon } from "@/shared/components/ui/GamificationIcons"
 import { CountdownBadge } from "@/features/gamification/components/CountdownBadge"
 import { DailyQuestIconBadge } from "@/features/gamification/components/DailyQuestIconBadge"
@@ -115,6 +116,36 @@ export const DailyQuestsSection = ({
       </div>
 
       {/* Connected 3-Tier Progress Milestone Track */}
+      {isLoading && quests.length === 0 ? (
+        <div
+          role="status"
+          aria-label="Memuat progres peti hadiah harian"
+          className="bg-gradient-to-br from-amber-50/65 via-amber-50/35 to-orange-50/35 border-2 border-amber-200/80 rounded-2xl p-4 space-y-3"
+        >
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <Skeleton tone="amber" className="h-4 w-48 rounded-md" />
+            <Skeleton tone="amber" className="h-3.5 w-32 rounded-md" />
+          </div>
+          <Skeleton tone="amber" variant="pill" className="h-2.5 w-full" />
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            {[0, 1, 2].map((idx) => (
+              <div
+                key={idx}
+                className="p-3 rounded-2xl border-2 border-slate-200/80 bg-white flex items-center gap-3"
+              >
+                <Skeleton tone="amber" className="w-11 h-11 rounded-xl shrink-0" />
+                <div className="min-w-0 flex-1 space-y-1.5">
+                  <div className="flex items-center justify-between gap-1">
+                    <Skeleton className="h-3.5 w-20 rounded-md" />
+                    <Skeleton tone="soft" className="h-3.5 w-10 rounded" />
+                  </div>
+                  <Skeleton tone="blue" className="h-3.5 w-24 rounded-md" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
       <div className="bg-gradient-to-br from-amber-50/75 via-amber-50/40 to-orange-50/40 border-2 border-amber-200/90 rounded-2xl p-4 space-y-3">
         <div className="flex items-center justify-between gap-2 text-xs font-brand font-black flex-wrap">
           <span className="text-amber-950 flex items-center gap-1.5">
@@ -213,6 +244,7 @@ export const DailyQuestsSection = ({
           })}
         </div>
       </div>
+      )}
 
       {/* 3 Daily Quests Chunky Cards Feed */}
       <div className="space-y-3.5 pt-0.5">
@@ -220,8 +252,27 @@ export const DailyQuestsSection = ({
           ? [0, 1, 2].map((i) => (
               <div
                 key={`quest-skeleton-${i}`}
-                className="h-[88px] rounded-2xl border-2 border-slate-200/80 bg-slate-50/70 animate-pulse"
-              />
+                role="status"
+                aria-label="Memuat misi harian"
+                className="border-2 rounded-2xl border-slate-200/90 border-b-[4px] border-b-slate-300 bg-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              >
+                <div className="flex items-center gap-4 min-w-0 flex-1">
+                  <Skeleton tone={i === 0 ? 'blue' : 'amber'} className="w-12 h-12 rounded-2xl shrink-0" />
+                  <div className="space-y-2 min-w-0 flex-1">
+                    <div className="flex items-center gap-2">
+                      <Skeleton tone="blue" className="h-4.5 w-20 rounded-lg" />
+                      <Skeleton tone="soft" className="h-3.5 w-14 rounded-md" />
+                    </div>
+                    <Skeleton className="h-4.5 w-3/4 max-w-xs rounded-lg" />
+                    <div className="flex items-center gap-2.5 flex-wrap">
+                      <Skeleton tone="soft" variant="pill" className="w-28 sm:w-40 h-2" />
+                      <Skeleton tone="soft" className="h-3 w-10 rounded-md" />
+                      <Skeleton tone="amber" className="h-5 w-16 rounded-lg" />
+                    </div>
+                  </div>
+                </div>
+                <Skeleton tone="blue" className="h-9 w-28 rounded-xl self-end sm:self-center shrink-0" />
+              </div>
             ))
           : null}
         {quests.map((questItem) => {

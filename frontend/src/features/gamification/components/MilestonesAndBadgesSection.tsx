@@ -15,6 +15,7 @@ import {
 import { Button3D } from '@/shared/components/ui/Button3D'
 import { XpBoltIcon } from '@/shared/components/ui/GamificationIcons'
 import { KodiCharacter } from '@/shared/components/ui/KodiCharacter'
+import { Skeleton } from '@/shared/components/ui/Skeleton'
 import { AchievementBadgeEmblem } from '@/features/gamification/components/AchievementBadgeEmblem'
 import { triggerHaptic } from '@/shared/utils/haptics'
 import type {
@@ -79,16 +80,41 @@ export const MilestonesAndBadgesSection = ({
     <div className="space-y-5">
       {/* ── BLOK ATAS: KARTU HERO UJIAN KESIAPAN LEVEL ── */}
       {isLoading && !examSummary ? (
-        <div className="bg-white border-2 border-slate-200/90 rounded-3xl p-6 space-y-4 animate-pulse">
-          <div className="h-5 w-48 bg-slate-200 rounded-lg" />
-          <div className="h-4 w-full max-w-md bg-slate-100 rounded-lg" />
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            {[1, 2, 3, 4].map((idx) => (
-              <div key={idx} className="h-12 bg-slate-100 rounded-xl" />
-            ))}
+        <section
+          role="status"
+          aria-label="Memuat ringkasan ujian kesiapan"
+          className="bg-white border-2 border-slate-200/90 border-b-[4px] border-b-slate-300 rounded-3xl overflow-hidden shadow-2xs"
+        >
+          <Skeleton tone="blue" className="h-1.5 w-full rounded-none" />
+          <div className="p-5 sm:p-6 space-y-4">
+            <div className="flex items-start gap-3.5">
+              <Skeleton tone="blue" className="w-12 h-12 rounded-2xl shrink-0" />
+              <div className="space-y-2 flex-1 min-w-0">
+                <div className="flex items-center gap-2">
+                  <Skeleton tone="blue" className="h-4.5 w-32 rounded-md" />
+                  <Skeleton tone="amber" className="h-4.5 w-24 rounded-md" />
+                </div>
+                <Skeleton className="h-5 w-56 rounded-lg" />
+                <Skeleton tone="soft" className="h-3.5 w-full max-w-md rounded-md" />
+              </div>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {[1, 2, 3, 4].map((idx) => (
+                <div
+                  key={idx}
+                  className="h-12 rounded-xl bg-slate-50 border border-slate-200/80 px-3 flex items-center gap-2"
+                >
+                  <Skeleton tone="soft" className="w-5 h-5 rounded-md shrink-0" />
+                  <Skeleton tone="soft" className="h-3.5 w-16 rounded-md" />
+                </div>
+              ))}
+            </div>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+              <Skeleton tone="blue" variant="pill" className="h-2.5 flex-1" />
+              <Skeleton tone="blue" className="h-9 w-44 rounded-xl shrink-0" />
+            </div>
           </div>
-          <div className="h-10 w-full bg-slate-100 rounded-2xl" />
-        </div>
+        </section>
       ) : examSummary ? (
         <section className="relative bg-white border-2 border-slate-200/90 border-b-[4px] border-b-slate-300 rounded-3xl overflow-hidden shadow-2xs">
           {/* Status Accent Strip */}
@@ -379,7 +405,39 @@ export const MilestonesAndBadgesSection = ({
         </div>
 
         {/* Badge Collectible Grid */}
-        {badges.length === 0 ? (
+        {isLoading && badges.length === 0 ? (
+          <div
+            role="status"
+            aria-label="Memuat koleksi lencana pencapaian"
+            className="grid grid-cols-1 sm:grid-cols-2 gap-3.5"
+          >
+            {[0, 1, 2, 3].map((idx) => (
+              <div
+                key={idx}
+                className="rounded-3xl border-2 border-slate-200/90 border-b-[4px] border-b-slate-300 bg-white p-4 flex flex-col justify-between gap-3.5"
+              >
+                <div className="flex items-start gap-3.5">
+                  <Skeleton tone={idx === 0 ? 'amber' : 'soft'} variant="circle" className="w-14 h-14 shrink-0" />
+                  <div className="min-w-0 flex-1 space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <Skeleton className="h-4 w-32 rounded-md" />
+                      <Skeleton tone="amber" className="h-4.5 w-14 rounded-lg shrink-0" />
+                    </div>
+                    <Skeleton tone="soft" className="h-3 w-full rounded-md" />
+                    <Skeleton tone="soft" className="h-3 w-4/5 rounded-md" />
+                  </div>
+                </div>
+                <div className="pt-2.5 border-t border-slate-100 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <Skeleton tone="soft" className="h-3 w-20 rounded-md" />
+                    <Skeleton tone="blue" className="h-3 w-10 rounded-md" />
+                  </div>
+                  <Skeleton tone="blue" variant="pill" className="h-2 w-full" />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : badges.length === 0 ? (
           <div className="bg-white border-2 border-slate-200/90 rounded-3xl p-8 text-center space-y-3 shadow-2xs">
             <div className="flex justify-center">
               <KodiCharacter

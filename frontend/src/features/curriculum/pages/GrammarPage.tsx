@@ -7,6 +7,7 @@ import { AppTopBar } from '@/shared/components/layout/top-bar/AppTopBar'
 import { FilterToolbar } from '@/shared/components/ui/FilterToolbar'
 import { Button3D } from '@/shared/components/ui/Button3D'
 import { KodiCharacter } from '@/shared/components/ui/KodiCharacter'
+import { Skeleton } from '@/shared/components/ui/Skeleton'
 import { useUser } from '@/features/user/hooks/useUser'
 import { useActiveLanguageCode } from '@/features/exercise/hooks/useActiveSpeechLocale'
 import {
@@ -408,12 +409,52 @@ export const GrammarPage = () => {
             onSelectFreeLevel={() => handleSelectLevel(defaultLevel)}
           />
         ) : isLoading ? (
-          <div className="space-y-4">
+          <div
+            role="status"
+            aria-label="Memuat daftar materi grammar"
+            className="space-y-4"
+          >
             {Array.from({ length: 4 }).map((_, idx) => (
               <div
                 key={idx}
-                className="h-48 rounded-3xl bg-white border-2 border-slate-200/80 animate-pulse"
-              />
+                className="bg-white border-2 border-slate-200/90 rounded-3xl overflow-hidden shadow-[0_4px_0_0_#E2E8F0] flex flex-col md:flex-row"
+              >
+                <Skeleton tone="blue" className="h-1.5 w-full md:h-auto md:w-2 rounded-none shrink-0" />
+                <div className="md:w-[316px] lg:w-[356px] shrink-0 p-5 sm:p-6 bg-slate-50/75 border-b md:border-b-0 md:border-r border-slate-200/70 flex items-center justify-between gap-3">
+                  <div className="space-y-2.5 flex-1 min-w-0">
+                    <Skeleton variant="pill" className="h-4.5 w-28" />
+                    <Skeleton className="h-6 w-40 rounded-lg" />
+                    <Skeleton className="h-3.5 w-28 rounded-md" />
+                    <Skeleton className="h-3 w-24 rounded-md" />
+                  </div>
+                  <Skeleton variant="circle" tone="soft" className="w-20 h-20 border border-slate-200/80 shrink-0" />
+                </div>
+                <div className="flex-1 min-w-0 p-5 sm:p-6 flex flex-col justify-between gap-3.5 bg-white">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5">
+                        <Skeleton className="h-5 w-11 rounded-lg" />
+                        <Skeleton tone="soft" className="h-5 w-24 rounded-lg" />
+                        <Skeleton tone="emerald" className="h-5 w-16 rounded-lg" />
+                      </div>
+                      <Skeleton className="h-4 w-8 rounded-md" />
+                    </div>
+                    <Skeleton className="h-6 w-3/4 rounded-lg" />
+                    <div className="rounded-2xl bg-blue-50/55 border border-blue-100 border-l-4 border-l-blue-300 px-4 py-2.5 space-y-1.5">
+                      <Skeleton tone="blue" className="h-4 w-5/6 rounded-md" />
+                      <Skeleton tone="blue" className="h-3 w-1/2 rounded-md" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Skeleton tone="soft" className="h-3.5 w-full rounded-md" />
+                      <Skeleton tone="soft" className="h-3.5 w-4/5 rounded-md" />
+                    </div>
+                  </div>
+                  <div className="pt-2.5 flex items-center justify-between gap-2 border-t border-slate-100">
+                    <Skeleton tone="soft" className="h-3.5 w-48 rounded-md" />
+                    <Skeleton tone="blue" className="h-4 w-28 rounded-md" />
+                  </div>
+                </div>
+              </div>
             ))}
           </div>
         ) : isError ? (

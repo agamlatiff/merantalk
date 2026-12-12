@@ -156,6 +156,38 @@ const RATING_OPTIONS: RatingOption[] = [
   },
 ]
 
+const FlashcardDeckSkeletonCard = () => (
+  <div className="rounded-3xl bg-white border-2 border-slate-200/90 p-5 shadow-[0_4px_0_0_#E2E8F0] flex flex-col justify-between gap-4 overflow-hidden">
+    <div className="-mx-5 -mt-5 mb-0.5 px-5 pt-4 pb-2.5 border-b border-slate-100 bg-slate-50/70 flex items-center justify-center gap-2">
+      <Skeleton tone="soft" className="w-14 h-16 rounded-xl -rotate-6 border border-slate-200/80" />
+      <Skeleton tone="blue" className="w-16 h-18 rounded-xl z-10 border border-blue-200/70" />
+      <Skeleton tone="soft" className="w-14 h-16 rounded-xl rotate-6 border border-slate-200/80" />
+    </div>
+    <div className="flex items-start gap-3.5">
+      <Skeleton tone="blue" className="w-12 h-12 rounded-2xl shrink-0" />
+      <div className="min-w-0 flex-1 space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <Skeleton tone="soft" className="h-4 w-24 rounded-md" />
+          <Skeleton tone="blue" className="h-4 w-16 rounded-md" />
+        </div>
+        <Skeleton className="h-5 w-4/5 rounded-lg" />
+        <Skeleton tone="soft" className="h-3.5 w-full rounded-md" />
+      </div>
+    </div>
+    <div className="space-y-2.5 pt-2 border-t border-slate-100">
+      <Skeleton tone="soft" variant="pill" className="h-1.5 w-full" />
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5">
+          <Skeleton tone="blue" className="h-4.5 w-11 rounded-md" />
+          <Skeleton tone="amber" className="h-4.5 w-11 rounded-md" />
+          <Skeleton tone="emerald" className="h-4.5 w-12 rounded-md" />
+        </div>
+        <Skeleton tone="blue" className="h-4 w-20 rounded-md" />
+      </div>
+    </div>
+  </div>
+)
+
 /**
  * Hybrid Flashcard page (/flashcards):
  * - Lobby: Scheduled Smart Review banner + JLPT N5-N1 filter tabs + 3-state Topic Decks.
@@ -1318,7 +1350,24 @@ export const FlashcardPage = () => {
             </Button3D>
           </div>
         ) : dueLoading ? (
-          <Skeleton className="h-[76px] w-full rounded-3xl border border-slate-200/70" />
+          <section
+            role="status"
+            aria-label="Memuat ringkasan ulasan terjadwal"
+            className="rounded-3xl border-2 border-amber-200/80 bg-gradient-to-r from-amber-50/75 via-orange-50/40 to-yellow-50/50 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          >
+            <div className="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
+              <Skeleton tone="amber" className="w-11 h-11 rounded-2xl shrink-0" />
+              <div className="space-y-2 flex-1 min-w-0">
+                <div className="flex items-center gap-2">
+                  <Skeleton tone="amber" className="h-4 w-32 rounded-md" />
+                  <Skeleton tone="amber" className="h-3.5 w-24 rounded-md" />
+                </div>
+                <Skeleton className="h-4 w-56 rounded-md" />
+                <Skeleton tone="soft" className="h-3 w-full max-w-md rounded-md" />
+              </div>
+            </div>
+            <Skeleton tone="amber" className="h-11 w-full sm:w-44 rounded-2xl shrink-0" />
+          </section>
         ) : totalDue > 0 && (dueQueue?.cards.length ?? 0) > 0 ? (
           <section
             aria-label="Daftar Ulasan Terjadwal"
@@ -1496,19 +1545,13 @@ export const FlashcardPage = () => {
               onSelectFreeLevel={() => handleSelectLevel(defaultLevel)}
             />
           ) : decksLoading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            <div
+              role="status"
+              aria-label="Memuat daftar dek flashcard"
+              className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"
+            >
               {Array.from({ length: 6 }).map((_, idx) => (
-                <div
-                  key={idx}
-                  className="h-64 rounded-3xl bg-white border-2 border-slate-200/80 p-5 flex flex-col justify-between shadow-[0_4px_0_0_#E2E8F0]"
-                >
-                  <Skeleton className="h-24 w-full rounded-2xl" />
-                  <div className="space-y-2">
-                    <Skeleton className="h-4 w-3/4 rounded-lg" />
-                    <Skeleton className="h-3 w-full rounded-md" />
-                  </div>
-                  <Skeleton className="h-5 w-full rounded-lg" />
-                </div>
+                <FlashcardDeckSkeletonCard key={idx} />
               ))}
             </div>
           ) : decksError && loadedDecks.length === 0 ? (
@@ -1577,10 +1620,7 @@ export const FlashcardPage = () => {
                 ))}
                 {isFetchingNextPage &&
                   Array.from({ length: 3 }).map((_, idx) => (
-                    <div
-                      key={`next-skeleton-${idx}`}
-                      className="h-64 rounded-3xl bg-white border-2 border-slate-200/80 animate-pulse"
-                    />
+                    <FlashcardDeckSkeletonCard key={`next-skeleton-${idx}`} />
                   ))}
               </div>
 

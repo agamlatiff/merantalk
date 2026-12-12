@@ -22,7 +22,19 @@ export const SrsMistakeReviewCard = () => {
   })
 
   if (user && isLoading) {
-    return <Skeleton className="h-[42px] w-full rounded-2xl" />
+    return (
+      <div
+        role="status"
+        aria-label="Memuat status ulasan soal salah"
+        className="flex items-center justify-between gap-2 rounded-2xl border border-slate-200/90 bg-white px-3 py-2.5"
+      >
+        <div className="flex items-center gap-2 min-w-0 flex-1">
+          <Skeleton tone="rose" className="w-6 h-6 rounded-lg shrink-0" />
+          <Skeleton tone="soft" className="h-3.5 w-40 max-w-full rounded-md" />
+        </div>
+        <Skeleton tone="soft" className="w-3.5 h-3.5 rounded-sm shrink-0" />
+      </div>
+    )
   }
 
   const totalDue = data?.total_due ?? 0

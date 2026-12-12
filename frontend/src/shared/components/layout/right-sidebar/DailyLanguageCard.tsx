@@ -53,18 +53,47 @@ export const DailyLanguageCard: FC<DailyLanguageCardProps> = ({
 
   if (isLoading) {
     return (
-      <div id="daily-language-card" className={`space-y-2.5 select-none scroll-mt-20 ${className}`}>
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-6 rounded-lg bg-slate-200 animate-pulse" />
+      <div
+        id="daily-language-card"
+        role="status"
+        aria-label="Memuat kosakata harian"
+        className={`space-y-2.5 select-none scroll-mt-20 ${className}`}
+      >
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="w-8 h-6 rounded-lg bg-slate-200/80 skeleton-shimmer shrink-0" />
             <div className="space-y-1">
-              <div className="w-28 h-3 bg-slate-200 rounded animate-pulse" />
-              <div className="w-16 h-2 bg-slate-100 rounded animate-pulse" />
+              <div className="w-24 h-3 bg-slate-200/80 rounded-md skeleton-shimmer" />
+              <div className="w-16 h-2.5 bg-slate-100 rounded-md skeleton-shimmer" />
             </div>
           </div>
-          <div className="w-16 h-5 bg-slate-100 rounded-full animate-pulse" />
+          <div className="w-20 h-6 bg-slate-100 rounded-full skeleton-shimmer shrink-0" />
         </div>
-        <div className="h-32 bg-rose-50/40 border-2 border-rose-100 rounded-2xl animate-pulse" />
+
+        <div className="bg-white border-2 border-rose-200/75 rounded-2xl overflow-hidden shadow-[0_4px_0_0_#FECDD3]">
+          <div className="h-1 w-full bg-rose-200/80 skeleton-shimmer" />
+          <div className="h-1 w-full bg-rose-50" />
+          <div className="p-3 space-y-2.5">
+            <div className="flex items-start justify-between gap-2">
+              <div className="space-y-1.5 flex-1">
+                <div className="h-3.5 w-20 rounded bg-slate-100 skeleton-shimmer" />
+                <div className="h-7 w-28 rounded-lg bg-slate-200/80 skeleton-shimmer" />
+              </div>
+              <div className="flex items-center gap-1 shrink-0 pt-0.5">
+                <div className="w-7 h-7 rounded-xl bg-rose-100/80 skeleton-shimmer" />
+                <div className="w-11 h-7 rounded-xl bg-slate-100 skeleton-shimmer" />
+              </div>
+            </div>
+            <div className="space-y-1 pt-0.5">
+              <div className="h-3.5 w-32 rounded-md bg-blue-100/70 skeleton-shimmer" />
+              <div className="h-3 w-40 rounded-md bg-slate-100 skeleton-shimmer" />
+            </div>
+            <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div className="h-3 w-28 rounded-md bg-slate-100 skeleton-shimmer" />
+              <div className="h-5 w-16 rounded-lg bg-rose-100/70 skeleton-shimmer" />
+            </div>
+          </div>
+        </div>
       </div>
     )
   }

@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { CaretUp } from '@phosphor-icons/react'
 import { Button3D } from '@/shared/components/ui/Button3D'
 import { KodiCharacter } from '@/shared/components/ui/KodiCharacter'
+import { Skeleton } from '@/shared/components/ui/Skeleton'
 import { triggerHaptic } from '@/shared/utils/haptics'
 import type { DivisionConfig, NextDivisionProgress } from '@/features/leaderboard/constants/divisions'
 import type { WeeklyLeaderboardResponse } from '@/features/leaderboard/types/leaderboard'
@@ -43,31 +44,37 @@ export const LeaderboardStandingsList = ({
         aria-label={`Memuat klasemen ${divisionConfig.name}`}
         className="space-y-3 py-2"
       >
-        <div className="grid grid-cols-3 gap-2.5 sm:gap-3 pt-2">
+        <div className="grid grid-cols-3 gap-2.5 sm:gap-3 pt-2 items-end">
           {[0, 1, 2].map((i) => (
             <div
               key={i}
-              className={`rounded-3xl border-2 border-slate-200/80 bg-slate-50/80 p-3 flex flex-col items-center gap-2 animate-pulse ${
-                i === 1 ? 'h-38 -mt-2' : 'h-34'
+              className={`rounded-3xl border-2 border-slate-200/90 bg-white p-3 sm:p-4 flex flex-col items-center justify-between gap-2 shadow-2xs ${
+                i === 1 ? 'min-h-[168px] border-amber-200/80' : 'min-h-[146px]'
               }`}
             >
-              <div className="w-11 h-11 rounded-full bg-slate-200/90" />
-              <div className="h-3.5 w-16 rounded-full bg-slate-200/90" />
-              <div className="h-3 w-12 rounded-full bg-slate-200/80" />
+              <Skeleton tone={i === 1 ? 'amber' : 'soft'} variant="pill" className="h-5 w-10" />
+              <Skeleton tone={i === 1 ? 'amber' : 'blue'} variant="circle" className="w-12 h-12" />
+              <div className="w-full space-y-1.5 flex flex-col items-center">
+                <Skeleton className="h-3.5 w-20 rounded-md" />
+                <Skeleton tone="amber" variant="pill" className="h-4.5 w-16" />
+              </div>
             </div>
           ))}
         </div>
         {[0, 1, 2, 3, 4].map((i) => (
           <div
             key={i}
-            className="h-14 rounded-2xl border-2 border-slate-200/80 bg-slate-50/70 px-4 flex items-center justify-between gap-3 animate-pulse"
+            className="h-15 rounded-2xl border-2 border-slate-200/80 bg-white px-4 flex items-center justify-between gap-3"
           >
-            <div className="flex items-center gap-3">
-              <div className="w-6 h-4 rounded bg-slate-200/90" />
-              <div className="w-9 h-9 rounded-full bg-slate-200/90" />
-              <div className="h-4 w-28 rounded-full bg-slate-200/90" />
+            <div className="flex items-center gap-3 min-w-0">
+              <Skeleton tone="soft" className="w-6 h-5 rounded-md shrink-0" />
+              <Skeleton tone={i === 0 ? 'blue' : 'soft'} variant="circle" className="w-9 h-9 shrink-0" />
+              <div className="space-y-1.5">
+                <Skeleton className="h-3.5 w-28 sm:w-36 rounded-md" />
+                <Skeleton tone="soft" className="h-2.5 w-20 rounded-md" />
+              </div>
             </div>
-            <div className="h-4 w-16 rounded-full bg-slate-200/90" />
+            <Skeleton tone="amber" variant="pill" className="h-6 w-20 shrink-0" />
           </div>
         ))}
       </div>

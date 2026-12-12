@@ -69,7 +69,7 @@ export const ExerciseSessionStatusView = (props: ExerciseSessionStatusViewProps)
             {[0, 1, 2].map((i) => (
               <div
                 key={i}
-                className="h-14 rounded-2xl bg-white border-2 border-slate-200 shadow-[0_3px_0_0_#E2E8F0] px-4 flex items-center gap-3 animate-pulse"
+                className="h-14 rounded-2xl bg-white border-2 border-slate-200 shadow-[0_3px_0_0_#E2E8F0] px-4 flex items-center gap-3"
               >
                 <Skeleton className="w-7 h-7 rounded-lg" />
                 <Skeleton className="h-4 flex-1 max-w-[220px]" />

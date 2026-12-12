@@ -12,6 +12,7 @@ import { AppLeftSidebar } from '@/shared/components/layout/left-sidebar/AppLeftS
 import { AppTopBar } from '@/shared/components/layout/top-bar/AppTopBar'
 import { Button3D } from '@/shared/components/ui/Button3D'
 import { KodiCharacter } from '@/shared/components/ui/KodiCharacter'
+import { Skeleton } from '@/shared/components/ui/Skeleton'
 import { triggerHaptic } from '@/shared/utils/haptics'
 import { playSound } from '@/shared/utils/sound'
 import { useAuthStore } from '@/features/auth/store/authStore'
@@ -140,16 +141,25 @@ export const LeaderboardPage = () => {
                 {/* Left: Badges + Title + Option A Rule + Compact Prize Strip */}
                 <div className="space-y-2 min-w-0 flex-1">
                   <div className="flex items-center flex-wrap gap-2">
-                    <span
-                      className={`border text-[10px] font-brand font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider inline-flex items-center gap-1 ${currentDivisionConfig.accentBadgeClass}`}
-                    >
-                      <Trophy weight="fill" className="w-3.5 h-3.5" />
-                      <span>Liga Global Mingguan • Musim #{leaderboard?.season_week ?? 1}</span>
-                    </span>
-                    <span className="bg-white/90 text-slate-700 border border-slate-200 text-[10px] font-brand font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
-                      <Clock weight="bold" className="w-3 h-3 text-blue-600" />
-                      <span>{daysLabel}</span>
-                    </span>
+                    {isLoading && !leaderboard ? (
+                      <>
+                        <Skeleton tone="amber" variant="pill" className="h-5 w-44" />
+                        <Skeleton tone="soft" variant="pill" className="h-5 w-36" />
+                      </>
+                    ) : (
+                      <>
+                        <span
+                          className={`border text-[10px] font-brand font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider inline-flex items-center gap-1 ${currentDivisionConfig.accentBadgeClass}`}
+                        >
+                          <Trophy weight="fill" className="w-3.5 h-3.5" />
+                          <span>Liga Global Mingguan • Musim #{leaderboard?.season_week ?? 1}</span>
+                        </span>
+                        <span className="bg-white/90 text-slate-700 border border-slate-200 text-[10px] font-brand font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
+                          <Clock weight="bold" className="w-3 h-3 text-blue-600" />
+                          <span>{daysLabel}</span>
+                        </span>
+                      </>
+                    )}
                   </div>
 
                   <div>

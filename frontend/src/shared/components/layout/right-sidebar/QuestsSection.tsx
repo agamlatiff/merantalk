@@ -83,11 +83,39 @@ export const QuestsSection: FC<QuestsSectionProps> = ({
         {/* Merantalk Integrated Progress Track with Aligned Chest Button */}
         {isLoading ? (
           <>
-            <Skeleton className="h-14 w-full rounded-xl" />
+            <div
+              role="status"
+              aria-label="Memuat progres misi harian"
+              className="p-2.5 bg-amber-50/35 border border-amber-100/90 rounded-xl space-y-2"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <Skeleton tone="amber" className="h-3 w-28 rounded-md" />
+                <Skeleton tone="amber" className="h-3 w-16 rounded-md" />
+              </div>
+              <div className="flex items-center gap-2">
+                <Skeleton tone="amber" variant="pill" className="flex-1 h-2.5" />
+                <Skeleton tone="amber" className="w-7 h-7 rounded-lg shrink-0" />
+              </div>
+            </div>
             <div className="space-y-1.5">
-              <Skeleton className="h-[52px] w-full rounded-xl" />
-              <Skeleton className="h-[52px] w-full rounded-xl" />
-              <Skeleton className="h-[52px] w-full rounded-xl" />
+              {[0, 1, 2].map((idx) => (
+                <div
+                  key={idx}
+                  className="p-2 sm:p-2.5 bg-white border border-slate-200/90 rounded-xl flex items-center justify-between gap-2"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                    <Skeleton tone={idx === 0 ? 'blue' : 'amber'} className="w-8 h-8 rounded-xl shrink-0" />
+                    <div className="space-y-1.5 min-w-0 flex-1">
+                      <Skeleton className="h-3 w-4/5 rounded-md" />
+                      <div className="flex items-center gap-1">
+                        <Skeleton tone="amber" className="h-3.5 w-12 rounded" />
+                        <Skeleton tone="soft" className="h-3.5 w-14 rounded" />
+                      </div>
+                    </div>
+                  </div>
+                  <Skeleton tone="blue" className="h-6 w-12 rounded-lg shrink-0" />
+                </div>
+              ))}
             </div>
           </>
         ) : (

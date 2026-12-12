@@ -195,9 +195,30 @@ const TrackSwitcherDialog = ({
           {/* Body */}
           <div className="p-6 space-y-5 flex-1 overflow-y-auto custom-scrollbar">
             {isLoading && enrolledLanguages.length === 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <Skeleton className="h-28 w-full rounded-2xl" />
-                <Skeleton className="h-28 w-full rounded-2xl" />
+              <div
+                role="status"
+                aria-label="Memuat daftar bahasa"
+                className="grid grid-cols-1 sm:grid-cols-2 gap-3.5"
+              >
+                {[0, 1, 2, 3].map((idx) => (
+                  <div
+                    key={idx}
+                    className="rounded-2xl p-4 border-2 border-slate-200/90 bg-white flex flex-col justify-between gap-3"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <Skeleton tone="soft" className="w-14 h-10 rounded-xl border border-slate-200/80" />
+                      <Skeleton tone={idx === 0 ? 'emerald' : 'soft'} variant="pill" className="h-5 w-16" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Skeleton className="h-5 w-32 rounded-lg" />
+                      <Skeleton tone="soft" className="h-3.5 w-40 rounded-md" />
+                    </div>
+                    <div className="space-y-1.5 pt-1">
+                      <Skeleton tone={idx === 0 ? 'blue' : 'soft'} variant="pill" className="h-2 w-full" />
+                      <Skeleton tone="soft" className="h-3 w-28 rounded-md" />
+                    </div>
+                  </div>
+                ))}
               </div>
             ) : enrolledLanguages.length === 0 ? (
               <p className="text-sm text-slate-500 text-center py-6">

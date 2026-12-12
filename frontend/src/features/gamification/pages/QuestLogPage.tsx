@@ -19,6 +19,7 @@ import {
 } from "@/features/gamification/constants/gamificationCatalog"
 import { Button3D } from "@/shared/components/ui/Button3D"
 import { KodiCharacter } from "@/shared/components/ui/KodiCharacter"
+import { Skeleton } from "@/shared/components/ui/Skeleton"
 import { triggerHaptic } from "@/shared/utils/haptics"
 import {
   Sparkle,
@@ -365,6 +366,21 @@ export const QuestLogPage = () => {
 
                   {/* Monthly Progress Bar & Detail Button */}
                   <div className="space-y-2.5 bg-white/80 border border-amber-200/80 rounded-2xl p-3.5">
+                    {isLoading && monthlyCompletedCount === 0 ? (
+                      <div
+                        role="status"
+                        aria-label="Memuat progres lencana bulanan"
+                        className="space-y-2.5"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <Skeleton tone="amber" className="h-4 w-28 rounded-md" />
+                          <Skeleton tone="amber" className="h-3.5 w-14 rounded-md" />
+                        </div>
+                        <Skeleton tone="amber" variant="pill" className="h-2.5 w-full" />
+                        <Skeleton tone="soft" className="h-9 w-full rounded-xl" />
+                      </div>
+                    ) : (
+                      <>
                     <div className="flex items-center justify-between text-xs font-brand font-black">
                       <span className="text-slate-700 inline-flex items-center gap-1.5">
                         <Medal weight="fill" className="w-4 h-4 text-amber-500" />
@@ -419,6 +435,8 @@ export const QuestLogPage = () => {
                         </span>
                       )}
                     </Button3D>
+                      </>
+                    )}
                   </div>
 
                   {/* Interactive Kodi Companion Block */}
@@ -471,7 +489,26 @@ export const QuestLogPage = () => {
                   )}
                 </div>
 
-                {ownedBagEntries.length === 0 ? (
+                {isLoading && ownedBagEntries.length === 0 ? (
+                  <div
+                    role="status"
+                    aria-label="Memuat isi tas perlengkapan"
+                    className="grid grid-cols-2 gap-2"
+                  >
+                    {[0, 1, 2, 3].map((idx) => (
+                      <div
+                        key={idx}
+                        className="p-2.5 rounded-2xl border-2 border-slate-200/80 bg-white flex items-center gap-2.5"
+                      >
+                        <Skeleton tone={idx === 0 ? 'blue' : 'soft'} className="w-8 h-8 rounded-xl shrink-0" />
+                        <div className="min-w-0 flex-1 space-y-1.5">
+                          <Skeleton className="h-3 w-16 rounded-md" />
+                          <Skeleton tone="blue" className="h-2.5 w-14 rounded-md" />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : ownedBagEntries.length === 0 ? (
                   <div className="rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/70 p-4 text-center space-y-2.5">
                     <p className="text-xs font-medium text-slate-600">
                       Tas perlengkapanmu masih kosong. Tukarkan Gems untuk proteksi streak, XP Booster, atau kosmetik profil!

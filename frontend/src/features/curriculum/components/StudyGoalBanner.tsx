@@ -108,7 +108,23 @@ export const StudyGoalBanner = ({
   }
 
   if (isLoading && !goal) {
-    return <Skeleton className="h-[74px] w-full rounded-2xl border border-slate-200/80" />
+    return (
+      <div
+        role="status"
+        aria-label="Memuat target belajar"
+        className="rounded-2xl border border-slate-200/90 bg-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-3"
+      >
+        <div className="flex flex-wrap items-center gap-2.5 min-w-0">
+          <Skeleton tone="blue" className="w-4 h-4 rounded-md shrink-0" />
+          <Skeleton className="h-4 w-36 rounded-md" />
+          <Skeleton tone="soft" className="h-3.5 w-32 rounded-md hidden sm:block" />
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
+          <Skeleton tone="emerald" variant="pill" className="h-6 w-24" />
+          <Skeleton tone="blue" className="h-7 w-22 rounded-xl" />
+        </div>
+      </div>
+    )
   }
 
   if (!goal) {

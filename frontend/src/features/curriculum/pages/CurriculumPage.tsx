@@ -19,6 +19,7 @@ import { AppRightSidebar } from "@/shared/components/layout/right-sidebar/AppRig
 import { TrackSwitcherModal } from "@/shared/components/layout/top-bar/TrackSwitcherModal"
 import { GuestLoginPromptModal } from "@/features/auth/components/GuestLoginPromptModal"
 import { Button3D } from "@/shared/components/ui/Button3D"
+import { Skeleton } from "@/shared/components/ui/Skeleton"
 import { TierUpgradeBanner } from "@/shared/components/ui/TierUpgradeBanner"
 import { checkLevelAccess } from "@/shared/utils/levelAccess"
 import { BUTTON_3D_TOKENS } from "@/shared/tokens/elevationTokens"
@@ -363,6 +364,31 @@ export const CurriculumPage = () => {
               >
                 Coba Lagi
               </Button3D>
+            </div>
+          )}
+
+          {/* ── INITIAL LOADING SKELETON FOR LEVEL & GOAL STRIPS ── */}
+          {status.isLoading && !curriculum.data && (
+            <div className="space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-white border border-slate-200/90 rounded-2xl p-2">
+                <div className="flex items-center gap-1.5 bg-slate-100/85 p-1 rounded-xl flex-1">
+                  {[0, 1, 2, 3, 4].map((idx) => (
+                    <Skeleton
+                      key={idx}
+                      tone={idx === 0 ? 'blue' : 'soft'}
+                      className="flex-1 h-8 rounded-lg"
+                    />
+                  ))}
+                </div>
+                <Skeleton tone="emerald" className="h-8 w-32 rounded-xl shrink-0" />
+              </div>
+              <div className="rounded-2xl border border-slate-200/90 bg-white px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5">
+                  <Skeleton tone="blue" className="w-5 h-5 rounded-md" />
+                  <Skeleton className="h-4 w-48 sm:w-64 rounded-md" />
+                </div>
+                <Skeleton tone="blue" className="h-7 w-24 rounded-xl" />
+              </div>
             </div>
           )}
 
