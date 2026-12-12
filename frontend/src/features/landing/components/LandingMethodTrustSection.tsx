@@ -26,7 +26,7 @@ const TRUST_PILLARS: readonly TrustPillar[] = [
     badge: '4 Jalur Bahasa Aktif',
     title: 'Jalur Terstruktur Resmi',
     description:
-      'Aktif sekarang untuk JLPT N5–N1, Inggris US CEFR A1–C2 (TOEFL iBT), Jerman CEFR A1–C2 (Goethe-Zertifikat), & Mandarin HSK 1; jalur IELTS UK, HSK 2–6, dan DELF segera hadir.',
+      'Aktif sekarang untuk JLPT N5–N1, Inggris US CEFR A1–C2 (TOEFL iBT), Jerman CEFR A1–C2 (Goethe-Zertifikat), & Mandarin HSK 1–6; jalur IELTS UK dan DELF segera hadir.',
     cardClass: 'border-sky-200 shadow-[0_5px_0_0_#BAE6FD]',
     iconNestClass: 'bg-sky-50/90 border-sky-100',
     badgeClass: 'bg-sky-50 border-sky-200 text-sky-800',

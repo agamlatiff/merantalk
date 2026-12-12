@@ -29,8 +29,8 @@ const HERO_TRUST_ITEMS_EN = [
 
 const HERO_TRUST_ITEMS_ZH = [
   'Mulai HSK 1 tanpa login',
-  'Studio Pinyin & 4 nada gratis',
-  '30 Unit lengkap dengan audio Mandarin',
+  'HSK 2–3 gratis dengan akun',
+  'HSK 4–6 & bebas lompat unit di Pro',
 ] as const
 
 const FALLBACK_LANGUAGE_IDS: Partial<Record<DemoLanguageCode, string>> = {

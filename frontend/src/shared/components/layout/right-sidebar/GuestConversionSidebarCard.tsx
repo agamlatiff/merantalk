@@ -54,8 +54,8 @@ export const GuestConversionSidebarCard = () => {
           </h3>
           <p className="text-xs text-slate-600 leading-relaxed">
             {completedCount > 0
-              ? `Kamu sudah mencoba ${completedCount} pelajaran Unit 1. Buat akun gratis sekarang agar progres & XP tidak hilang.`
-              : 'Unit 1 terbuka penuh untuk dicoba gratis. Masuk atau daftar kapan saja untuk membuka seluruh unit & jalur bahasa!'}
+              ? `Kamu sudah mencoba ${completedCount} pelajaran awal. Buat akun gratis sekarang agar progres & XP tidak hilang.`
+              : 'Unit awal terbuka penuh untuk dicoba gratis. Masuk atau daftar kapan saja untuk membuka seluruh unit & jalur bahasa!'}
           </p>
         </div>
 

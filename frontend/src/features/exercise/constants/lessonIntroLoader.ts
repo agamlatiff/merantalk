@@ -32,6 +32,11 @@ const loadEnB2C2 = () => loadChunkOnce('en-b2c2', () => import('./lessonIntroEnB
 const loadDeA1B1 = () => loadChunkOnce('de-a1b1', () => import('./lessonIntroDeA1B1').then((m) => m.LESSON_INTRO_DECKS_DE_A1_B1))
 const loadDeB2C2 = () => loadChunkOnce('de-b2c2', () => import('./lessonIntroDeB2C2').then((m) => m.LESSON_INTRO_DECKS_DE_B2_C2))
 const loadZhHsk1 = () => loadChunkOnce('zh-hsk1', () => import('./lessonIntroZhHsk1').then((m) => m.LESSON_INTRO_DECKS_ZH_HSK1))
+const loadZhHsk2 = () => loadChunkOnce('zh-hsk2', () => import('./lessonIntroZhHsk2').then((m) => m.LESSON_INTRO_DECKS_ZH_HSK2))
+const loadZhHsk3 = () => loadChunkOnce('zh-hsk3', () => import('./lessonIntroZhHsk3').then((m) => m.LESSON_INTRO_DECKS_ZH_HSK3))
+const loadZhHsk4 = () => loadChunkOnce('zh-hsk4', () => import('./lessonIntroZhHsk4').then((m) => m.LESSON_INTRO_DECKS_ZH_HSK4))
+const loadZhHsk5 = () => loadChunkOnce('zh-hsk5', () => import('./lessonIntroZhHsk5').then((m) => m.LESSON_INTRO_DECKS_ZH_HSK5))
+const loadZhHsk6 = () => loadChunkOnce('zh-hsk6', () => import('./lessonIntroZhHsk6').then((m) => m.LESSON_INTRO_DECKS_ZH_HSK6))
 
 /**
  * Dynamically imports only the per-track/level intro chunk matching a lesson slug
@@ -89,6 +94,26 @@ export const ensureIntroDecksLoaded = async (slug?: string | null): Promise<void
   if (s.startsWith('de-')) {
     await loadDeA1B1()
     if (!loadedDecks[rawSlug]) await loadDeB2C2()
+    return
+  }
+  if (s.startsWith('zh-hsk2-') || s.startsWith('hsk2')) {
+    await loadZhHsk2()
+    return
+  }
+  if (s.startsWith('zh-hsk3-') || s.startsWith('hsk3')) {
+    await loadZhHsk3()
+    return
+  }
+  if (s.startsWith('zh-hsk4-') || s.startsWith('hsk4')) {
+    await loadZhHsk4()
+    return
+  }
+  if (s.startsWith('zh-hsk5-') || s.startsWith('hsk5')) {
+    await loadZhHsk5()
+    return
+  }
+  if (s.startsWith('zh-hsk6-') || s.startsWith('hsk6')) {
+    await loadZhHsk6()
     return
   }
   if (s.startsWith('zh-') || s.startsWith('hsk')) {

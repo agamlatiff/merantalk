@@ -87,8 +87,8 @@ const COMPARISON_ROWS: Array<{
   {
     feature: 'Kurikulum Interaktif (4 Pilar)',
     guest: 'Jepang N5, Inggris US & Jerman A1, Mandarin HSK 1',
-    free: 'Jepang N5–N3, Inggris US & Jerman A1–B1, Mandarin HSK 1',
-    pro: 'Semua Level Aktif: N5–N1, A1–C2 & Mandarin HSK 1 (bebas lompat unit)',
+    free: 'Jepang N5–N3, Inggris US & Jerman A1–B1, Mandarin HSK 1–3',
+    pro: 'Semua Level Aktif: N5–N1, A1–C2 & Mandarin HSK 1–6 (bebas lompat unit)',
   },
   {
     feature: 'Target Belajar & Estimasi Siap',
@@ -110,15 +110,15 @@ const COMPARISON_ROWS: Array<{
   },
   {
     feature: 'Panduan Grammar & Latihan Kalimat',
-    guest: 'Level N5 & A1',
-    free: 'Level N5–N3 & A1–B1',
-    pro: 'Semua Level N5–N1 & A1–C2',
+    guest: 'Level N5, A1 & HSK 1',
+    free: 'Level N5–N3, A1–B1 & HSK 1–3',
+    pro: 'Semua Level N5–N1, A1–C2 & HSK 1–6',
   },
   {
     feature: 'Kartu Kosakata & Pengingat Ulang',
-    guest: 'Deck dasar N5 & A1',
-    free: 'Deck N5–N3 & A1–B1',
-    pro: 'Semua Deck N5–N1 & A1–C2 (TOEFL & Goethe)',
+    guest: 'Deck dasar N5, A1 & HSK 1',
+    free: 'Deck N5–N3, A1–B1 & HSK 1–3',
+    pro: 'Semua Deck N5–N1, A1–C2 & HSK 1–6',
   },
   {
     feature: 'Aksara Jepang & Pengucapan Audio',
@@ -136,18 +136,18 @@ const COMPARISON_ROWS: Array<{
     feature: 'Materi Bisnis, Akademik & Ujian Lanjutan',
     guest: 'Terkunci',
     free: 'Terkunci',
-    pro: 'Terbuka penuh (N2–N1 & B2–C2 / TOEFL iBT & Goethe)',
+    pro: 'Terbuka penuh (N2–N1, B2–C2 & HSK 4–6)',
   },
 ]
 
 const FAQ_ITEMS = [
   {
     q: 'Apakah saya harus bayar untuk belajar dari nol?',
-    a: 'Tidak. Level pemula — N5 (Jepang), A1 (Inggris US & Jerman), dan HSK 1 (Mandarin) — bisa langsung dicoba tanpa login. Begitu kamu daftar satu akun gratis, level N4–N3 dan A2–B1 langsung terbuka penuh di Kurikulum, Grammar, dan Kartu Kosakata.',
+    a: 'Tidak. Level pemula — N5 (Jepang), A1 (Inggris US & Jerman), dan HSK 1 (Mandarin) — bisa langsung dicoba tanpa login. Begitu kamu daftar satu akun gratis, level N4–N3, A2–B1, dan HSK 2–3 langsung terbuka penuh di Kurikulum, Grammar, dan Kartu Kosakata.',
   },
   {
     q: 'Apa bedanya paket Bulanan, 6 Bulan, dan Tahunan?',
-    a: 'Semua periode membuka satu langganan Pro untuk seluruh jalur bahasa aktif — Jepang (N5–N1), Inggris US (A1–C2 / TOEFL iBT), Jerman (A1–C2 / Goethe-Zertifikat), dan Mandarin (HSK 1) — termasuk Klinik Kesalahan tanpa batas dan simulasi ujian berwaktu + pembahasan penuh. Bulanan Rp 49.000 (hemat 42%), 6 Bulan Rp 239.000 (~Rp 39.800/bln), dan Tahunan Rp 399.000 (~Rp 33.250/bln).',
+    a: 'Semua periode membuka satu langganan Pro untuk seluruh jalur bahasa aktif — Jepang (N5–N1), Inggris US (A1–C2 / TOEFL iBT), Jerman (A1–C2 / Goethe-Zertifikat), dan Mandarin (HSK 1–6) — termasuk Klinik Kesalahan tanpa batas dan simulasi ujian berwaktu + pembahasan penuh. Bulanan Rp 49.000 (hemat 42%), 6 Bulan Rp 239.000 (~Rp 39.800/bln), dan Tahunan Rp 399.000 (~Rp 33.250/bln).',
   },
   {
     q: 'Metode pembayaran apa saja yang didukung?',
@@ -182,8 +182,8 @@ export const PricingPage = () => {
     activeLanguageCode.startsWith('de-')
   const isHskTrack = activeLanguageCode === 'zh' || activeLanguageCode.startsWith('zh-')
   const guestEntryLevel = isHskTrack ? 'HSK1' : isCefrTrack ? 'A1' : 'N5'
-  const freeNextLevel = isHskTrack ? 'HSK1' : isCefrTrack ? 'A2' : 'N4'
-  const proEntryLevel = isHskTrack ? 'HSK1' : isCefrTrack ? 'B2' : 'N2'
+  const freeNextLevel = isHskTrack ? 'HSK2' : isCefrTrack ? 'A2' : 'N4'
+  const proEntryLevel = isHskTrack ? 'HSK4' : isCefrTrack ? 'B2' : 'N2'
 
   const initialCycleParam = searchParams.get('cycle')
   const initialCycle: BillingCycle =
@@ -356,9 +356,9 @@ export const PricingPage = () => {
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
             Satu akun untuk jalur <strong>Jepang (N5–N1)</strong>,{' '}
             <strong>Inggris US (A1–C2 / TOEFL iBT)</strong>,{' '}
-            <strong>Jerman (A1–C2 / Goethe)</strong> &amp; <strong>Mandarin (HSK 1)</strong>. Mulai dari{' '}
-            <strong>N5 / A1 / HSK 1 tanpa login</strong>, lanjutkan <strong>N4–N3 &amp; A2–B1 gratis</strong>{' '}
-            dengan akun, atau buka <strong>N2–N1, B2–C2 &amp; bebas lompat unit</strong> di Pro.
+            <strong>Jerman (A1–C2 / Goethe)</strong> &amp; <strong>Mandarin (HSK 1–6)</strong>. Mulai dari{' '}
+            <strong>N5 / A1 / HSK 1 tanpa login</strong>, lanjutkan <strong>N4–N3, A2–B1 &amp; HSK 2–3 gratis</strong>{' '}
+            dengan akun, atau buka <strong>N2–N1, B2–C2, HSK 4–6 &amp; bebas lompat unit</strong> di Pro.
           </p>
         </header>
 
@@ -464,14 +464,14 @@ export const PricingPage = () => {
                   Akun Gratis
                 </span>
                 <span className="text-xs font-brand font-bold text-blue-700 whitespace-nowrap shrink-0">
-                  N5–N3 &amp; A1–B1
+                  N5–N3, A1–B1 &amp; HSK 1–3
                 </span>
               </div>
 
               <div>
                 <h2 className="font-brand font-black text-xl text-slate-900">Paket Gratis</h2>
                 <p className="text-xs text-slate-500 mt-1">
-                  Satu akun gratis untuk membangun fondasi kerja, studi &amp; percakapan menengah di kedua bahasa.
+                  Satu akun gratis untuk membangun fondasi kerja, studi &amp; percakapan menengah di semua bahasa.
                 </p>
               </div>
 
@@ -485,9 +485,9 @@ export const PricingPage = () => {
               <ul className="space-y-2.5 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-700 font-medium">
                 {[
                   'Semua materi pemula Jepang N5, Inggris US & Jerman A1, Mandarin HSK 1',
-                  'Buka penuh Kurikulum N4–N3 & A2–B1 dalam satu akun',
-                  'Panduan Grammar menengah N4–N3 & A2–B1 + kuis',
-                  'Deck kartu kosakata N4–N3 & A2–B1 dengan pengingat ulang',
+                  'Buka penuh Kurikulum N4–N3, A2–B1 & HSK 2–3 dalam satu akun',
+                  'Panduan Grammar menengah N4–N3, A2–B1 & HSK 2–3 + kuis',
+                  'Deck kartu kosakata N4–N3, A2–B1 & HSK 2–3 dengan pengingat ulang',
                   'Progres, XP, Streak & Misi Harian tersimpan di semua perangkat',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2">
@@ -512,7 +512,7 @@ export const PricingPage = () => {
                 {isPro
                   ? 'Termasuk di Paket Pro'
                   : isHskTrack
-                    ? 'Lanjut Belajar HSK 1 Gratis'
+                    ? 'Lanjut Belajar HSK 2–3 Gratis'
                     : isCefrTrack
                       ? 'Lanjut Belajar A2–B1 Gratis'
                       : 'Lanjut Belajar N4–N3 Gratis'}
@@ -542,7 +542,7 @@ export const PricingPage = () => {
                   <span>{activePlan.badge}</span>
                 </span>
                 <span className="text-xs font-brand font-black text-amber-200 whitespace-nowrap shrink-0">
-                  N5–N1 &amp; A1–C2
+                  N5–N1, A1–C2 &amp; HSK 1–6
                 </span>
               </div>
 
@@ -568,9 +568,9 @@ export const PricingPage = () => {
               <ul className="space-y-2.5 pt-2 border-t border-white/20 text-xs sm:text-sm text-white/95 font-medium">
                 {[
                   '1 langganan Pro untuk semua jalur aktif (Jepang, Inggris US, Jerman & Mandarin)',
-                  'Semua fitur Paket Gratis (N5–N3, A1–B1 & HSK 1)',
+                  'Semua fitur Paket Gratis (N5–N3, A1–B1 & HSK 1–3)',
                   'Bebas lompat ke unit mana pun tanpa harus urut',
-                  'Buka penuh Kurikulum N2–N1 & B2–C2 (TOEFL iBT & Goethe)',
+                  'Buka penuh Kurikulum N2–N1, B2–C2 (TOEFL/Goethe) & HSK 4–6',
                   'Panduan Grammar & kartu kosakata bisnis, akademik & ujian lanjutan',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2">
@@ -646,7 +646,7 @@ export const PricingPage = () => {
                   className="text-blue-700 font-brand font-black"
                 >
                   {isHskTrack
-                    ? 'Pro Aktif — Lanjut Mandarin HSK 1'
+                    ? 'Pro Aktif — Buka Mandarin HSK 4'
                     : isCefrTrack
                       ? 'Pro Aktif — Buka CEFR B2'
                       : 'Pro Aktif — Buka JLPT N2'}

@@ -33,6 +33,9 @@ module.registerHooks({
 const introModuleUrl = pathToFileURL(
   path.resolve(frontendRoot, 'src/features/exercise/constants/lessonIntroCards.ts')
 ).href
+const loaderModuleUrl = pathToFileURL(
+  path.resolve(frontendRoot, 'src/features/exercise/constants/lessonIntroLoader.ts')
+).href
 
 const {
   buildDynamicLessonIntroDeck,
@@ -41,6 +44,11 @@ const {
   getStaticLessonIntroSlugs,
   normalizeStudySymbolKey,
 } = await import(introModuleUrl)
+
+const {
+  ensureIntroDecksLoaded,
+  getLoadedLessonIntroDeck,
+} = await import(loaderModuleUrl)
 
 /**
  * Asserts the anti-skip invariant:
@@ -294,6 +302,27 @@ for (const slug of allSlugs) {
   assert.ok(!fallbackEnDeck.subtitle.includes('pelafalan IPA Amerika'))
   assert.ok(!(fallbackEnDeck.contrastiveTip ?? '').includes('kolokasi preposisi'))
   totalCheckedCases += 1
+}
+
+// ── 6. Lazy chunk loader parity across Mandarin HSK 1–6 ──
+{
+  const hskSampleSlugs = [
+    'zh-hsk1-u0-empat-nada',
+    'zh-hsk2-u1-kosakata',
+    'zh-hsk3-u1-kosakata',
+    'zh-hsk4-u1-kosakata',
+    'zh-hsk5-u1-kosakata',
+    'zh-hsk6-u1-kosakata',
+  ]
+  for (const slug of hskSampleSlugs) {
+    await ensureIntroDecksLoaded(slug)
+    const deck = getLoadedLessonIntroDeck(slug)
+    assert.ok(deck, `Expected lazy loader to load deck for ${slug}`)
+    assert.ok(deck.items.length >= 5, `Expected >= 5 intro cards on ${slug}`)
+    assert.ok(deck.zeroBeginnerGuide, `Expected zeroBeginnerGuide on ${slug}`)
+    assert.equal(deck.zeroBeginnerGuide.cards.length, 3, `Expected 3 guide cards on ${slug}`)
+    totalCheckedCases += 1
+  }
 }
 
 console.log(
