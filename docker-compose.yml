@@ -137,7 +137,9 @@ services:
 # -----------------------------------------------------------------------------
 volumes:
   merantalk_postgres_data:
+    name: merantalk_postgres_data
   merantalk_redis_data:
+    name: merantalk_redis_data
 
 networks:
   merantalk-network:
