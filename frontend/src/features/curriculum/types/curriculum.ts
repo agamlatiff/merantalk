@@ -328,6 +328,36 @@ export interface KanaPracticeResponse {
   mastered_total: number
 }
 
+export interface ScriptProgressItem {
+  language_code: string
+  category?: string
+  symbol: string
+  practice_count: number
+  correct_count: number
+  mastery_score: number
+  is_mastered: boolean
+  last_practiced_at?: string | null
+}
+
+export interface ScriptProgressResponse {
+  language_code: string
+  total_mastered: number
+  items: ScriptProgressItem[]
+}
+
+export interface ScriptPracticeResultItem {
+  symbol: string
+  category?: string
+  is_correct: boolean
+}
+
+export interface ScriptPracticeResponse {
+  language_code: string
+  updated_count: number
+  mastered_count: number
+  items: ScriptProgressItem[]
+}
+
 export interface CompleteLessonRequest {
   lesson_id?: string
   score: number

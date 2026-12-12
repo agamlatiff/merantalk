@@ -381,6 +381,7 @@ func (h *Handler) RegisterRoutes(rg *gin.RouterGroup, authMiddleware gin.Handler
 		curriculumPreview.GET("/lessons/:id", h.GetLessonDetail)
 		curriculumPreview.GET("/grammar-points", h.GetGrammarPoints)
 		curriculumPreview.GET("/kana", h.GetKanaChart)
+		curriculumPreview.GET("/script-progress", h.GetScriptProgress)
 	}
 
 	curriculumProtected := rg.Group("/curriculum")
@@ -389,6 +390,7 @@ func (h *Handler) RegisterRoutes(rg *gin.RouterGroup, authMiddleware gin.Handler
 		curriculumProtected.POST("/lessons/:id/complete", completeRateLimiter, h.CompleteLesson)
 		curriculumProtected.POST("/grammar-points/:id/check", grammarCheckRateLimiter, h.SubmitGrammarCheck)
 		curriculumProtected.POST("/kana/practice", kanaPracticeRateLimiter, h.SubmitKanaPractice)
+		curriculumProtected.POST("/script-practice", kanaPracticeRateLimiter, h.SubmitScriptPractice)
 	}
 }
 

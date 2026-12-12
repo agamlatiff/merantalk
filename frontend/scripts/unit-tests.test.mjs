@@ -65,6 +65,17 @@ import {
   getExamUrgencyState,
 } from '../src/features/exercise/utils/examTimerHelpers.ts'
 
+import {
+  extractPrimaryToneNumber,
+  filterMandarinStudioItems,
+  getToneContourSvgPath,
+  groupMandarinStudioItems,
+  isItemStrokeTraceable,
+  normalizePinyinForSearch,
+} from '../src/features/curriculum/utils/mandarinStudioHelpers.ts'
+
+import { MANDARIN_STUDIO_ITEMS } from '../src/features/curriculum/constants/mandarinPinyinCatalog.ts'
+
 describe('authRedirect utilities (AUTH-09)', () => {
   it('allows safe same-origin relative paths', () => {
     assert.equal(resolveSafeRedirectPath('/curriculum'), '/curriculum')
@@ -618,5 +629,49 @@ describe('examTimerHelpers countdown and skew compensation', () => {
     assert.equal(getExamUrgencyState(120), 'warning')
     assert.equal(getExamUrgencyState(60), 'critical')
     assert.equal(getExamUrgencyState(0), 'expired')
+  })
+})
+
+describe('mandarinStudioHelpers tone parsing, search, grouping & tracing eligibility', () => {
+  it('extracts Mandarin tone contours and normalizes Pinyin search queries cleanly', () => {
+    assert.equal(extractPrimaryToneNumber('mā · Nada 1 (55)'), 1)
+    assert.equal(extractPrimaryToneNumber('rén'), 2)
+    assert.equal(extractPrimaryToneNumber('zǐ / zi'), 3)
+    assert.equal(extractPrimaryToneNumber('dà'), 4)
+    assert.equal(extractPrimaryToneNumber('ma'), 5)
+    assert.equal(extractPrimaryToneNumber('ma · Nada Netral'), 5)
+    assert.ok(getToneContourSvgPath(1).startsWith('M8 8'))
+    assert.ok(getToneContourSvgPath(3).includes('C'))
+
+    assert.equal(normalizePinyinForSearch('nǚ'), 'nu')
+    assert.equal(normalizePinyinForSearch('hǎo'), 'hao')
+    assert.equal(normalizePinyinForSearch('Xué'), 'xue')
+  })
+
+  it('groups all 129 Mandarin items without loss and filters by Pinyin/status', () => {
+    for (const tab of ['tones', 'basic', 'radicals', 'hsk1']) {
+      const tabItems = MANDARIN_STUDIO_ITEMS.filter((item) => item.category === tab)
+      const groups = groupMandarinStudioItems(tabItems, tab)
+      const groupedCount = groups.reduce((acc, g) => acc + g.items.length, 0)
+      assert.equal(groupedCount, tabItems.length, `expected full coverage for tab=${tab}`)
+      assert.ok(groups.length >= 2, `expected thematic subgroups for tab=${tab}`)
+    }
+
+    const progressMap = new Map([
+      ['人', { language_code: 'zh', symbol: '人', practice_count: 1, correct_count: 1, mastery_score: 70, is_mastered: true }],
+    ])
+    const masteredOnly = filterMandarinStudioItems(MANDARIN_STUDIO_ITEMS, '', 'mastered', progressMap)
+    assert.equal(masteredOnly.length, 1)
+    assert.equal(masteredOnly[0].symbol, '人')
+
+    const searchRen = filterMandarinStudioItems(MANDARIN_STUDIO_ITEMS, 'ren', 'all', progressMap)
+    assert.ok(searchRen.some((item) => item.symbol === '人'))
+
+    const basicRen = MANDARIN_STUDIO_ITEMS.find((i) => i.id === 'hz-ren')
+    const radicalWater = MANDARIN_STUDIO_ITEMS.find((i) => i.id === 'rad-shui')
+    const sandhi33 = MANDARIN_STUDIO_ITEMS.find((i) => i.id === 'tone-sandhi-33')
+    assert.equal(isItemStrokeTraceable(basicRen), true)
+    assert.equal(isItemStrokeTraceable(radicalWater), false)
+    assert.equal(isItemStrokeTraceable(sandhi33), false)
   })
 })
