@@ -85,14 +85,14 @@ export const GLOBAL_LANGUAGE_CATALOG: ReadonlyArray<LanguageCatalogMeta> = [
     code: 'fr',
     name: 'Prancis',
     shortName: 'Prancis',
-    examTag: 'DELF A1 – DALF C1',
+    examTag: 'DELF A1 – DALF C2',
     examShort: 'DELF / DALF',
-    countryLabel: 'Prancis • DELF A1 – C1',
+    countryLabel: 'Prancis • DELF / DALF A1–C2',
     description:
-      'Komunikasi profesional dan akademik berbahasa Prancis standar DELF.',
-    badgeLabel: 'Tersedia',
-    hasDedicatedScriptBoard: false,
-    fallbackActive: false,
+      'Komunikasi profesional, studi kampus, & sertifikasi DELF A1 hingga DALF C2 standar Prancis.',
+    badgeLabel: 'Baru',
+    hasDedicatedScriptBoard: true,
+    fallbackActive: true,
   },
 ]
 
@@ -286,16 +286,16 @@ export const LANGUAGE_TRACK_CONFIG: Readonly<Record<string, LanguageTrackConfig>
     examLabel: 'DELF / DALF',
     levels: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'],
     beginnerLevel: 'A1',
-    scriptBoardRoute: null,
-    scriptBoardLabel: null,
-    scriptBoardShortLabel: null,
+    scriptBoardRoute: '/alfabet/fr',
+    scriptBoardLabel: 'Huruf & Bunyi Prancis',
+    scriptBoardShortLabel: 'Alfabet & Bunyi',
     readingLabel: 'IPA',
     readingToggleLabel: 'IPA',
     hasFurigana: false,
     hasToneMarks: false,
     freeTypingPlaceholder: 'Contoh: Bonjour, je suis étudiant.',
     freeTypingHint: 'Ketik jawaban dalam bahasa Prancis dengan ejaan yang tepat.',
-    unit0EntrySlug: '',
+    unit0EntrySlug: 'fr-a1-u0-alfabet-aksen',
   },
   ko: {
     code: 'ko',
@@ -405,6 +405,10 @@ export function supportsMandarinPinyinStudio(code?: string): boolean {
   return normalizeTrackLanguageCode(code) === 'zh'
 }
 
+export function supportsFrenchAlphabetStudio(code?: string): boolean {
+  return normalizeTrackLanguageCode(code) === 'fr'
+}
+
 /**
  * Resolves the canonical guest default language matching backend `/curriculum` SSOT:
  * explicit request (UUID or code) -> active Japanese (`ja`) -> first active language.
@@ -438,7 +442,13 @@ export function getLanguageLevelsForFilter(code?: string): string[] {
   if (normalized === 'zh' || normalized.includes('cn')) {
     return ['HSK1', 'HSK2', 'HSK3', 'HSK4', 'HSK5', 'HSK6']
   }
-  if (normalized.startsWith('en') || normalized === 'de' || normalized.startsWith('de-')) {
+  if (
+    normalized.startsWith('en') ||
+    normalized === 'de' ||
+    normalized.startsWith('de-') ||
+    normalized === 'fr' ||
+    normalized.startsWith('fr-')
+  ) {
     return ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
   }
   return ['A1', 'A2', 'B1', 'B2', 'C1']

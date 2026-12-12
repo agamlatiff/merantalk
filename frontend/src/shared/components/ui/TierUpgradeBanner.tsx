@@ -49,6 +49,10 @@ export const TierUpgradeBanner: FC<TierUpgradeBannerProps> = ({
     normalizedLang === 'de' ||
     normalizedLang.startsWith('de-') ||
     /^\/curriculum\/de(?:\/|$)/.test(location.pathname.toLowerCase())
+  const isFrenchTrack =
+    normalizedLang === 'fr' ||
+    normalizedLang.startsWith('fr-') ||
+    /^\/curriculum\/fr(?:\/|$)/.test(location.pathname.toLowerCase())
   const examPrefix = isHskTrack ? 'HSK' : isCefrTrack ? 'CEFR' : 'JLPT'
   const displayLevel =
     isHskTrack && normalized.startsWith('HSK') ? normalized.replace(/^HSK/, '') : normalized
@@ -58,7 +62,11 @@ export const TierUpgradeBanner: FC<TierUpgradeBannerProps> = ({
     : isCefrTrack
       ? 'CEFR A2 & B1'
       : 'JLPT N4 & N3'
-  const cefrProExamLabel = isGermanTrack ? 'Goethe B2–C2' : 'TOEFL iBT 72–120'
+  const cefrProExamLabel = isGermanTrack
+    ? 'Goethe B2–C2'
+    : isFrenchTrack
+      ? 'DELF B2 / DALF C1–C2'
+      : 'TOEFL iBT 72–120'
   const proRange = isHskTrack
     ? 'HSK 4, 5 & 6'
     : isCefrTrack

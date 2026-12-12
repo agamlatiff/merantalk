@@ -19,6 +19,7 @@ const resolveStudioRouteLanguageCode = (pathname: string): string | null => {
   if (path === '/pinyin' || path === '/alfabet/zh') return 'zh'
   if (path === '/alfabet/de') return 'de'
   if (path === '/alfabet/en') return 'en-us'
+  if (path === '/alfabet/fr') return 'fr'
   if (path === '/kana' || path.startsWith('/kana/')) return 'ja'
   return null
 }

@@ -24,6 +24,10 @@ func normalizeLimit(limit int, defaultLimit int, maxLimit int) int {
 var comparablePunctuationReplacer = strings.NewReplacer(
 	"ß", "ss",
 	"ẞ", "ss",
+	"œ", "oe",
+	"Œ", "oe",
+	"æ", "ae",
+	"Æ", "ae",
 	"\u3000", " ",
 	"。", " ",
 	"、", " ",
@@ -63,6 +67,34 @@ func isJapaneseLanguageCode(code string) bool {
 func isChineseLanguageCode(code string) bool {
 	c := strings.ToLower(strings.TrimSpace(code))
 	return c == "zh" || strings.HasPrefix(c, "zh-") || c == "cmn" || strings.HasPrefix(c, "cmn-")
+}
+
+func isFrenchLanguageCode(code string) bool {
+	c := strings.ToLower(strings.TrimSpace(code))
+	return c == "fr" || strings.HasPrefix(c, "fr-")
+}
+
+var frenchDiacriticReplacer = strings.NewReplacer(
+	"à", "a", "â", "a", "ä", "a",
+	"é", "e", "è", "e", "ê", "e", "ë", "e",
+	"î", "i", "ï", "i",
+	"ô", "o", "ö", "o",
+	"ù", "u", "û", "u", "ü", "u",
+	"ç", "c",
+	"ÿ", "y",
+)
+
+// foldFrenchDiacritics normalizes French diacritics and typographic ligatures (é/è/ê/à/ç/œ)
+// so learners typing on standard QWERTY keyboards remain fairly evaluated on free_typing/speaking.
+func foldFrenchDiacritics(raw string) string {
+	lower := strings.ToLower(strings.TrimSpace(raw))
+	if lower == "" {
+		return ""
+	}
+	lower = comparablePunctuationReplacer.Replace(lower)
+	lower = frenchDiacriticReplacer.Replace(lower)
+	fields := strings.Fields(lower)
+	return strings.Join(fields, " ")
 }
 
 var pinyinDiacriticReplacer = strings.NewReplacer(
@@ -899,6 +931,7 @@ func (h *Helper) EvaluateExerciseAnswer(ex *Exercise, userAnswer string) bool {
 
 	allowJapanese := isJapaneseExercise(ex)
 	allowMandarin := isChineseLanguageCode(ex.LanguageCode)
+	allowFrench := isFrenchLanguageCode(ex.LanguageCode)
 
 	candidates := make([]string, 0, 16)
 	candidates = append(candidates, normalizeSpeechCandidate(ex.CorrectAnswer, allowJapanese)...)
@@ -1004,6 +1037,36 @@ func (h *Helper) EvaluateExerciseAnswer(ex *Exercise, userAnswer string) bool {
 				}
 				if uCollapsed != "" {
 					if _, ok := pinyinCollapsedSet[uCollapsed]; ok {
+						return true
+					}
+				}
+			}
+		}
+	}
+
+	// French diacritic & typographic ligature folding for free_typing / speaking_repeat
+	// (e.g. "Je suis étudiant à Paris" <-> "Je suis etudiant a Paris", "cœur" <-> "coeur").
+	if allowFrench {
+		frenchSources := make([]string, 0, 8+len(ex.AcceptableAnswers))
+		frenchSources = append(frenchSources, ex.CorrectAnswer)
+		frenchSources = append(frenchSources, ex.AcceptableAnswers...)
+		if ex.Content != nil {
+			for _, key := range []string{"display_text", "audio_text", "phrase", "expected_text"} {
+				if s, ok := ex.Content[key].(string); ok {
+					frenchSources = append(frenchSources, s)
+				}
+			}
+		}
+		frSet := make(map[string]struct{}, len(frenchSources))
+		for _, src := range frenchSources {
+			if folded := foldFrenchDiacritics(src); folded != "" {
+				frSet[folded] = struct{}{}
+			}
+		}
+		if len(frSet) > 0 {
+			for _, userVariant := range userVariants {
+				if uFolded := foldFrenchDiacritics(userVariant); uFolded != "" {
+					if _, ok := frSet[uFolded]; ok {
 						return true
 					}
 				}

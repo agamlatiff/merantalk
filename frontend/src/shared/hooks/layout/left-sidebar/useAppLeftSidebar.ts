@@ -29,6 +29,7 @@ import {
 import { useActiveLanguageCode } from '@/features/exercise/hooks/useActiveSpeechLocale'
 import {
   supportsEnglishAlphabetStudio,
+  supportsFrenchAlphabetStudio,
   supportsGermanAlphabetStudio,
   supportsKanaBoard,
   supportsMandarinPinyinStudio,
@@ -145,7 +146,17 @@ export const useAppLeftSidebar = () => {
                     tourId: 'nav-kana',
                   },
                 ]
-              : []),
+              : supportsFrenchAlphabetStudio(activeLanguageCode)
+                ? [
+                    {
+                      label: 'Huruf',
+                      tooltip: 'Langkah 1 • Aksen (é, è, ç, œ), Vokal Nasal & Bunyi Prancis',
+                      href: '/alfabet/fr',
+                      icon: Translate,
+                      tourId: 'nav-kana',
+                    },
+                  ]
+                : []),
       {
         label: 'Flashcard',
         tooltip:

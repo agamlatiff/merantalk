@@ -25,6 +25,8 @@ export function resolveGrammarDidYouKnow(
     normalizedLang === 'zh' || normalizedLang.startsWith('zh-') || codeUpper.startsWith('GP-ZH-')
   const isGerman =
     normalizedLang === 'de' || normalizedLang.startsWith('de-') || codeUpper.startsWith('GP-DE-')
+  const isFrench =
+    normalizedLang === 'fr' || normalizedLang.startsWith('fr-') || codeUpper.startsWith('GP-FR-')
   const isEnglish =
     normalizedLang.startsWith('en') || codeUpper.startsWith('GP-EN-')
 
@@ -69,12 +71,18 @@ export function resolveGrammarDidYouKnow(
     }
   }
 
-  if (isGerman || isEnglish) {
+  if (isGerman || isEnglish || isFrench) {
     return {
-      title: isGerman ? 'Tip Pola Kalimat Bahasa Jerman' : 'Tip Pola Kalimat Bahasa Inggris',
+      title: isGerman
+        ? 'Tip Pola Kalimat Bahasa Jerman'
+        : isFrench
+          ? 'Tip Pola Kalimat Bahasa Prancis'
+          : 'Tip Pola Kalimat Bahasa Inggris',
       description: isGerman
         ? 'Dalam kalimat pernyataan bahasa Jerman, kata kerja terkonjugasi selalu menempati posisi ke-2 (aturan V2), sementara kata benda selalu diawali huruf kapital beserta artikel gendernya (der/die/das).'
-        : 'Perhatikan kesesuaian subjek dengan kata kerja (subject-verb agreement) dan penanda waktu kalimat sebelum memilih bentuk kata kerjanya.',
+        : isFrench
+          ? 'Kalimat bahasa Prancis wajib mengapit kata kerja terkonjugasi saat menyangkal (ne ... pas), menyesuaikan gender kata benda/sifat (le/la), serta menyingkat le/je/ce menjadi l’/j’/c’ sebelum huruf vokal atau H bisu.'
+          : 'Perhatikan kesesuaian subjek dengan kata kerja (subject-verb agreement) dan penanda waktu kalimat sebelum memilih bentuk kata kerjanya.',
       example: 'Putar audio Normal & 0.6x Pelan di bawah ini sambil mengikuti ritme kalimat penutur asli.',
       tone: 'blue',
       emotion: 'explaining',

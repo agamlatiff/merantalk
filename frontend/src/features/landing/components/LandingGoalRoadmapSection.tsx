@@ -211,7 +211,7 @@ const GOAL_ROADMAPS: readonly GoalRoadmapConfig[] = [
       { code: 'ja', label: 'JLPT N5–N1' },
       { code: 'de', label: 'Goethe A1–C1' },
       { code: 'zh', label: 'HSK 1–6' },
-      { code: 'fr', label: 'DELF A1–C1' },
+      { code: 'fr', label: 'DELF A1–C2' },
     ],
     stages: [
       {

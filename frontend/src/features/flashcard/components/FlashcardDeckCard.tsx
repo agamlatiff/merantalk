@@ -83,7 +83,10 @@ function getThematicDeckWatermark(iconName: string, jlptLevel: string, frontText
         return '语'
     }
   }
-  const stripped = (frontText ?? '').replace(/^(der|die|das|ein|eine|the|to|a|an)\s+/i, '').trim()
+  const stripped = (frontText ?? '')
+    .replace(/^(der|die|das|ein|eine|the|to|a|an|le|la|les|un|une|des|du|au)\s+/i, '')
+    .replace(/^[ldjcnsqm]['’]/i, '')
+    .trim()
   return (stripped.charAt(0) || jlptLevel || 'A1').toUpperCase()
 }
 

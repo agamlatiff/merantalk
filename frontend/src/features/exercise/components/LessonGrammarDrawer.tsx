@@ -24,6 +24,7 @@ function inferLanguageFromGrammarCode(code?: string): string | undefined {
   if (upper.startsWith('GP-ZH-')) return 'zh'
   if (upper.startsWith('GP-DE-')) return 'de'
   if (upper.startsWith('GP-EN-')) return 'en-us'
+  if (upper.startsWith('GP-FR-')) return 'fr'
   if (upper.startsWith('GP-JA-')) return 'ja'
   return undefined
 }

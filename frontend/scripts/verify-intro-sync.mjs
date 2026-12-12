@@ -325,6 +325,36 @@ for (const slug of allSlugs) {
   }
 }
 
+// ── 7. Lazy chunk loader parity across French DELF A1–B1 ──
+{
+  const frA1Slugs = [
+    'fr-a1-u0-alfabet-aksen',
+    'fr-a1-u1-kosakata-dasar',
+    'fr-a1-u29-bicara-rakit',
+    'fr-a2-u1-kosakata-dasar',
+    'fr-a2-u10-bicara-rakit',
+    'fr-b1-u1-kosakata-dasar',
+    'fr-b1-u10-bicara-rakit',
+    'fr-b2-u1-kosakata-dasar',
+    'fr-b2-u10-bicara-rakit',
+    'fr-c1-u1-kosakata-dasar',
+    'fr-c1-u10-bicara-rakit',
+    'fr-c2-u1-kosakata-dasar',
+    'fr-c2-u10-bicara-rakit',
+  ]
+  for (const slug of frA1Slugs) {
+    await ensureIntroDecksLoaded(slug)
+    const deck = getLoadedLessonIntroDeck(slug)
+    assert.ok(deck, `Expected lazy loader to load deck for ${slug}`)
+    assert.ok(deck.items.length >= 4, `Expected >= 4 intro cards on ${slug}`)
+    totalCheckedCases += 1
+  }
+  const u0 = getLoadedLessonIntroDeck('fr-a1-u0-alfabet-aksen')
+  assert.ok(u0?.zeroBeginnerGuide, 'Expected zeroBeginnerGuide on fr-a1-u0-alfabet-aksen')
+  assert.equal(u0.zeroBeginnerGuide.cards.length, 3)
+  totalCheckedCases += 1
+}
+
 console.log(
   `PASS: Verified ${allSlugs.length} curated static intro decks and ${totalCheckedCases} total sync/invariant test cases — 0 exercises appear before their intro card batch.`
 )

@@ -42,6 +42,14 @@ export const MANDARIN_CATEGORY_LABELS: Record<string, string> = {
   honorific: 'Sapaan & Kesopanan',
 }
 
+export const FRENCH_CATEGORY_LABELS: Record<string, string> = {
+  sentence_pattern: 'Struktur Kalimat',
+  conjugation: 'Konjugasi & Verba',
+  particle: 'Artikel, Pronomina & Preposisi',
+  tense: 'Kala Waktu (Temps)',
+  honorific: 'Sapaan (Vous) & Gaya Resmi',
+}
+
 export interface LevelAccentTheme {
   topStrip: string
   badge: string
@@ -266,14 +274,17 @@ export function formatCategoryLabel(category?: string, languageCode?: string): s
   const normalizedLang = languageCode?.trim().toLowerCase() ?? ''
   const isMandarin = normalizedLang === 'zh' || normalizedLang.startsWith('zh-')
   const isGerman = normalizedLang === 'de' || normalizedLang.startsWith('de-')
+  const isFrench = normalizedLang === 'fr' || normalizedLang.startsWith('fr-')
   const isEnglish = normalizedLang.startsWith('en')
   const labels = isMandarin
     ? MANDARIN_CATEGORY_LABELS
     : isGerman
       ? GERMAN_CATEGORY_LABELS
-      : isEnglish
-        ? ENGLISH_CATEGORY_LABELS
-        : CATEGORY_LABELS
+      : isFrench
+        ? FRENCH_CATEGORY_LABELS
+        : isEnglish
+          ? ENGLISH_CATEGORY_LABELS
+          : CATEGORY_LABELS
   return labels[normalizedCategory] ?? normalizedCategory.replace(/_/g, ' ')
 }
 

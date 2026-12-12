@@ -4,7 +4,7 @@ import type {
 } from '@/features/curriculum/components/LatinPhonicsStudio'
 import type { ScriptProgressItem } from '@/features/curriculum/types/curriculum'
 
-export type LatinLanguageCode = 'de' | 'en-us' | 'en-gb'
+export type LatinLanguageCode = 'de' | 'en-us' | 'en-gb' | 'fr'
 export type LatinStatusFilter = 'all' | 'unmastered' | 'mastered'
 
 export interface LatinPhonicsGroup {
@@ -31,6 +31,8 @@ export function normalizeLatinSearch(raw: string): string {
     .replace(/ö/g, 'o')
     .replace(/ü/g, 'u')
     .replace(/ß/g, 'ss')
+    .replace(/œ/g, 'oe')
+    .replace(/æ/g, 'ae')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .trim()
@@ -79,21 +81,62 @@ const EN_DIGRAPH_COMBO_IDS = new Set([
   'en-c-ph',
 ])
 
+const FR_VOWEL_IDS = new Set(['fr-a', 'fr-e', 'fr-i', 'fr-o', 'fr-u', 'fr-y'])
+const FR_UNIQUE_CONSONANT_IDS = new Set([
+  'fr-c',
+  'fr-g',
+  'fr-h',
+  'fr-j',
+  'fr-q',
+  'fr-r',
+  'fr-s',
+  'fr-w',
+  'fr-x',
+])
+const FR_VOWEL_COMBO_IDS = new Set([
+  'fr-c-nasal-on',
+  'fr-c-nasal-an',
+  'fr-c-nasal-in',
+  'fr-c-ou',
+  'fr-c-oi',
+  'fr-c-eau',
+  'fr-c-eu',
+  'fr-c-ai',
+])
+
 export function classifyLatinPhoneticBadge(
   item: LatinPhonicsItem,
   languageCode: string
 ): LatinPhoneticBadgeMeta {
-  const isGerman = languageCode.toLowerCase().startsWith('de')
+  const normalizedLang = languageCode.toLowerCase()
+  const isGerman = normalizedLang.startsWith('de')
+  const isFrench = normalizedLang.startsWith('fr')
 
   if (item.category === 'special') {
     return {
-      label: isGerman ? 'Huruf Khusus' : 'Kontras Vokal',
+      label: isGerman ? 'Huruf Khusus' : isFrench ? 'Aksen & Karakter' : 'Kontras Vokal',
       badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
       accentTextClass: 'text-amber-700',
     }
   }
 
   if (item.category === 'combinations') {
+    if (isFrench) {
+      const isVowelOrNasal = FR_VOWEL_COMBO_IDS.has(item.id)
+      const isSilentOrLiaison = item.id === 'fr-c-silent' || item.id === 'fr-c-liaison'
+      if (isSilentOrLiaison) {
+        return {
+          label: item.id === 'fr-c-liaison' ? 'Liaison FR' : 'Huruf Bisu',
+          badgeClass: 'bg-violet-50 text-violet-700 border-violet-200',
+          accentTextClass: 'text-violet-700',
+        }
+      }
+      return {
+        label: isVowelOrNasal ? 'Nasal / Vokal FR' : 'Gabungan Konsonan',
+        badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
+        accentTextClass: 'text-sky-700',
+      }
+    }
     const isSilent = !isGerman && item.label.toLowerCase().includes('bisu')
     if (isSilent) {
       return {
@@ -109,7 +152,11 @@ export function classifyLatinPhoneticBadge(
     }
   }
 
-  const isVowel = isGerman ? DE_VOWEL_IDS.has(item.id) : EN_VOWEL_IDS.has(item.id)
+  const isVowel = isGerman
+    ? DE_VOWEL_IDS.has(item.id)
+    : isFrench
+      ? FR_VOWEL_IDS.has(item.id)
+      : EN_VOWEL_IDS.has(item.id)
   if (isVowel) {
     return {
       label: 'Vokal',
@@ -120,10 +167,12 @@ export function classifyLatinPhoneticBadge(
 
   const isUniqueConsonant = isGerman
     ? DE_UNIQUE_CONSONANT_IDS.has(item.id)
-    : EN_TRICKY_CONSONANT_IDS.has(item.id)
+    : isFrench
+      ? FR_UNIQUE_CONSONANT_IDS.has(item.id)
+      : EN_TRICKY_CONSONANT_IDS.has(item.id)
   if (isUniqueConsonant) {
     return {
-      label: isGerman ? 'Bunyi Khas DE' : 'Khas Inggris',
+      label: isGerman ? 'Bunyi Khas DE' : isFrench ? 'Khas Prancis' : 'Khas Inggris',
       badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
       accentTextClass: 'text-indigo-700',
     }
@@ -223,7 +272,60 @@ export function groupLatinPhonicsItems(
   activeTab: LatinPhonicsCategory,
   languageCode: string
 ): LatinPhonicsGroup[] {
-  const isGerman = languageCode.toLowerCase().startsWith('de')
+  const normalizedLang = languageCode.toLowerCase()
+  const isGerman = normalizedLang.startsWith('de')
+  const isFrench = normalizedLang.startsWith('fr')
+
+  if (isFrench) {
+    if (activeTab === 'alphabet_az') {
+      return bucketLatinItems(items, [
+        {
+          id: 'fr-vowels',
+          title: '6 Vokal Dasar (A, E, I, O, U, Y)',
+          subtitle: 'Kuasai kontras "u" (/y/ bibir bersiul) vs e pepet dan akhir kata bisu',
+          match: (item) => FR_VOWEL_IDS.has(item.id),
+        },
+        {
+          id: 'fr-unique',
+          title: 'Konsonan Berbunyi Khas Prancis',
+          subtitle: 'Fokus pada C (k vs s), G (zy vs g), H (selalu bisu!), J, Q, R tenggorokan, S, W & X',
+          match: (item) => FR_UNIQUE_CONSONANT_IDS.has(item.id),
+        },
+        {
+          id: 'fr-regular',
+          title: 'Konsonan Standar Lainnya',
+          subtitle: 'Pelafalan jernih lengkap dengan nama ejaan Épeler standar DELF',
+          match: () => true,
+        },
+      ])
+    }
+
+    if (activeTab === 'special') {
+      return bucketLatinItems(items, [
+        {
+          id: 'fr-accents',
+          title: '15 Tanda Aksen, Cédille (Ç) & Ligatur (Œ / ’)',
+          subtitle: 'Tanda diakritik penentu pelafalan é/è/ê dan pembeda arti kata Prancis',
+          match: () => true,
+        },
+      ])
+    }
+
+    return bucketLatinItems(items, [
+      {
+        id: 'fr-nasal-vowel-combos',
+        title: 'Vokal Nasal & Diftong Ikonik (on, an, in, ou, oi, eau, ai)',
+        subtitle: 'Jangan tertukar "oi" (/wa/), "ai" (/ɛ/), dan 3 kelompok bunyi nasal lewat hidung',
+        match: (item) => FR_VOWEL_COMBO_IDS.has(item.id),
+      },
+      {
+        id: 'fr-consonant-silent-liaison',
+        title: 'Konsonan Gabungan, Huruf Bisu & Liaison',
+        subtitle: 'Pola ch ("sy"), gn ("ny"), qu, -tion, akhiran CaReFuL vs huruf bisu, & sambungan liaison',
+        match: () => true,
+      },
+    ])
+  }
 
   if (isGerman) {
     if (activeTab === 'alphabet_az') {

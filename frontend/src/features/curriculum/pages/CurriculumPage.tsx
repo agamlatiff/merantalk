@@ -38,6 +38,7 @@ import {
   formatLevelDisplayLabel,
   getDefaultBeginnerLevel,
   supportsEnglishAlphabetStudio,
+  supportsFrenchAlphabetStudio,
   supportsGermanAlphabetStudio,
   supportsKanaBoard,
   supportsMandarinPinyinStudio,
@@ -48,6 +49,7 @@ const buildCurriculumTourSteps = (langCode: string): SpotlightTourStep[] => {
   const isDe = supportsGermanAlphabetStudio(langCode)
   const isEn = supportsEnglishAlphabetStudio(langCode)
   const isZh = supportsMandarinPinyinStudio(langCode)
+  const isFr = supportsFrenchAlphabetStudio(langCode)
 
   return [
     {
@@ -61,7 +63,7 @@ const buildCurriculumTourSteps = (langCode: string): SpotlightTourStep[] => {
       placement: 'bottom',
       padding: 12,
     },
-    ...(isJa || isDe || isEn || isZh
+    ...(isJa || isDe || isEn || isZh || isFr
       ? [
           {
             id: 'nav-kana',
@@ -73,14 +75,18 @@ const buildCurriculumTourSteps = (langCode: string): SpotlightTourStep[] => {
                 ? 'Kenali Bunyi & Ejaan Inggris'
                 : isZh
                   ? 'Kenali Aksara Hanzi'
-                  : 'Kenali Aksara Dasar',
+                  : isFr
+                    ? 'Kenali Aksen & Bunyi Prancis'
+                    : 'Kenali Aksara Dasar',
             description: isDe
               ? 'Baru mulai dari nol? Kenali 26 huruf A–Z, huruf khusus (Ä, Ö, Ü, ß), dan cara mengeja dengan audio penutur asli di menu Huruf.'
               : isEn
                 ? 'Baru mulai dari nol? Latih vokal pendek vs panjang, bunyi th/sh/ch, dan cara mengeja huruf A–Z Amerika di menu Huruf.'
                 : isZh
                   ? 'Kenali Hanzi dasar, radikal pembentuk makna, dan 4 nada lengkap dengan audio & latihan tulis di menu Aksara.'
-                  : 'Baru mulai dari nol? Kenali huruf Hiragana, Katakana & Kanji lengkap dengan audio penutur asli dan latihan cepat di menu Aksara.',
+                  : isFr
+                    ? 'Baru mulai dari nol? Kenali 5 aksen Prancis (é, è, ê, ç, œ), 4 vokal nasal, huruf akhir bisu, & latihan Épeler di menu Huruf.'
+                    : 'Baru mulai dari nol? Kenali huruf Hiragana, Katakana & Kanji lengkap dengan audio penutur asli dan latihan cepat di menu Aksara.',
             mascotEmotion: 'explaining' as const,
             placement: 'right' as const,
             padding: 8,
@@ -196,6 +202,15 @@ function resolveStudioShortcutMeta(langCode: string): StudioShortcutMeta | null 
       usesBrushSticker: false,
       title: 'Studio Huruf & Ejaan Inggris AS',
       description: 'Latih abjad A–Z, bunyi vokal kontras & pola fonik',
+      mobileLabel: 'Huruf',
+    }
+  }
+  if (supportsFrenchAlphabetStudio(langCode)) {
+    return {
+      route: '/alfabet/fr',
+      usesBrushSticker: false,
+      title: 'Studio Huruf & Bunyi Prancis',
+      description: 'Kuasai tanda aksen (é è ç œ), vokal nasal & aturan liaison',
       mobileLabel: 'Huruf',
     }
   }

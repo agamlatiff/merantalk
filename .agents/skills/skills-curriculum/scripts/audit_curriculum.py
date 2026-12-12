@@ -59,6 +59,7 @@ CEFR_FLASHCARD_CATEGORIES = frozenset({
     "phrasal_idioms",
     "academic_goethe",
     "academic_toefl",
+    "academic_delf",
 })
 
 HSK_FLASHCARD_CATEGORIES = frozenset({
@@ -115,6 +116,12 @@ KNOWN_LEVEL_CODE_BY_ID: dict[str, str] = {
     "519a0338-f5c6-4bab-9cb8-ad11cbd4c178": "HSK4",
     "78103873-45ab-4c5e-8545-6671ca7f0a57": "HSK5",
     "40017629-0c51-4d2c-991f-3e305ce13264": "HSK6",
+    "05ea0cc2-ebc1-4335-9f4b-3ff2d6c65a81": "A1",
+    "2e422340-bdce-40c9-b3fc-df8d40ba192e": "A2",
+    "41400785-87a0-40d8-b372-377ef20f15d0": "B1",
+    "f5bdc132-2f23-4cc4-ab00-35824aec8e6d": "B2",
+    "77735785-c5b9-47e5-90ed-26b52b98a06d": "C1",
+    "f9000001-0000-4000-8000-000000000006": "C2",
 }
 
 CEFR_ADVANCED_LEVELS = frozenset({"B2", "C1", "C2", "B2–C2"})
@@ -1467,23 +1474,32 @@ def audit_sql(files: list[str], lang: str, strict: bool, output: str) -> int:
                 "category": cat,
                 "message": f"CEFR deck category '{cat}' not in {sorted(CEFR_FLASHCARD_CATEGORIES)}",
             })
-        elif d_lang == "de" and cat == "academic_toefl":
+        elif d_lang == "de" and cat in ("academic_toefl", "academic_delf"):
             errors.append({
                 "rule": "flashcard_cross_track_category",
                 "file": deck["file"],
                 "line": deck["line"],
                 "deck_id": deck["id"],
                 "category": cat,
-                "message": "German flashcard deck must use 'academic_goethe', not 'academic_toefl'",
+                "message": "German flashcard deck must use 'academic_goethe', not 'academic_toefl' or 'academic_delf'",
             })
-        elif d_lang.startswith("en") and cat == "academic_goethe":
+        elif d_lang.startswith("en") and cat in ("academic_goethe", "academic_delf"):
             errors.append({
                 "rule": "flashcard_cross_track_category",
                 "file": deck["file"],
                 "line": deck["line"],
                 "deck_id": deck["id"],
                 "category": cat,
-                "message": "English flashcard deck must use 'academic_toefl', not 'academic_goethe'",
+                "message": "English flashcard deck must use 'academic_toefl', not 'academic_goethe' or 'academic_delf'",
+            })
+        elif d_lang.startswith("fr") and cat in ("academic_goethe", "academic_toefl"):
+            errors.append({
+                "rule": "flashcard_cross_track_category",
+                "file": deck["file"],
+                "line": deck["line"],
+                "deck_id": deck["id"],
+                "category": cat,
+                "message": "French flashcard deck must use 'academic_delf', not 'academic_goethe' or 'academic_toefl'",
             })
 
     for card in cards_state.values():
@@ -1645,12 +1661,14 @@ INTRO_STOPWORDS = frozenset({
     "der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "einem", "einer",
     "eines", "kein", "keine", "ich", "du", "er", "sie", "es", "wir", "ihr", "und", "oder",
     "the", "an", "to", "in", "on", "at", "of", "for", "is", "are", "am", "was", "were",
+    "le", "la", "les", "un", "une", "des", "du", "au", "aux", "je", "tu", "il", "elle",
+    "nous", "vous", "ils", "elles", "et", "ou", "de", "en", "est", "sont",
     "wa", "ga", "wo", "ni", "de", "no", "he", "to",
 })
 
 
 def _extract_vocab_tokens(text: str) -> list[str]:
-    clean = re.sub(r"[^\w\u3040-\u30ff\u4e00-\u9fafäöüßÄÖÜ]+", " ", text.lower()).strip()
+    clean = re.sub(r"[^\w\u3040-\u30ff\u4e00-\u9fafäöüßÄÖÜàâéèêëîïôöùûüçœæÿ]+", " ", text.lower()).strip()
     tokens: list[str] = []
     for tok in clean.split():
         if tok in INTRO_STOPWORDS or tok.isdigit():

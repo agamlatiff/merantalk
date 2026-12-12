@@ -341,6 +341,17 @@ const LessonIntroViewInner: FC<LessonIntroViewProps> = ({
         </Link>
       )
     }
+    if (speechLocale === 'fr-FR' || languageCodeProp === 'fr') {
+      return (
+        <Link
+          to="/alfabet/fr"
+          className="inline-flex items-center gap-1.5 text-xs font-brand font-black text-blue-700 hover:text-blue-800 px-3 py-2 rounded-xl hover:bg-blue-50 transition-colors"
+        >
+          <Translate weight="bold" className="w-4 h-4" />
+          Huruf &amp; Bunyi Prancis
+        </Link>
+      )
+    }
     return null
   }
 

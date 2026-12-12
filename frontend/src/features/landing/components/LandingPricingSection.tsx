@@ -47,7 +47,7 @@ export const LandingPricingSection = () => {
           </h2>
 
           <p className="mt-3 text-sm sm:text-base font-medium text-[#475569] leading-relaxed">
-            Satu akun untuk Jepang, Inggris US, Jerman, dan Mandarin. Belajar dasar gratis
+            Satu akun untuk Jepang, Inggris US, Jerman, Prancis, dan Mandarin. Belajar dasar gratis
             selamanya, atau buka seluruh level ujian di Pro.
           </p>
         </div>

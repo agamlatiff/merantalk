@@ -31,7 +31,7 @@ export const LandingFaqSection = () => {
           </h2>
 
           <p className="mt-3 text-sm sm:text-base font-medium text-[#475569] leading-relaxed">
-            Penjelasan singkat soal akses gratis, cakupan 4 bahasa, serta pembayaran Merantalk Pro lewat Midtrans.
+            Penjelasan singkat soal akses gratis, cakupan 5 bahasa aktif, serta pembayaran Merantalk Pro lewat Midtrans.
           </p>
         </div>
 

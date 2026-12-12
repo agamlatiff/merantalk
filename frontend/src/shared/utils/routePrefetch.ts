@@ -26,6 +26,8 @@ export function prefetchRouteChunk(rawHref: string): void {
     loader = () => import('@/features/curriculum/pages/EnglishAlphabetPage')
   } else if (path === '/alfabet/zh' || path === '/pinyin') {
     loader = () => import('@/features/curriculum/pages/MandarinPinyinStudioPage')
+  } else if (path === '/alfabet/fr') {
+    loader = () => import('@/features/curriculum/pages/FrenchAlphabetPage')
   } else if (path === '/quests') {
     loader = () => import('@/features/gamification/pages/QuestLogPage')
   } else if (path === '/leaderboard') {

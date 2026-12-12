@@ -85,6 +85,7 @@ import {
 
 import { GERMAN_PHONICS_ITEMS } from '../src/features/curriculum/constants/germanAlphabetCatalog.ts'
 import { ENGLISH_PHONICS_ITEMS } from '../src/features/curriculum/constants/englishAlphabetCatalog.ts'
+import { FRENCH_PHONICS_ITEMS } from '../src/features/curriculum/constants/frenchAlphabetCatalog.ts'
 
 describe('authRedirect utilities (AUTH-09)', () => {
   it('allows safe same-origin relative paths', () => {
@@ -287,6 +288,23 @@ describe('resolveDefaultGuestLanguage SSOT sync', () => {
     assert.equal(formatCompactLevelLabel('JLPT', 'N5'), 'JLPT N5')
     assert.equal(resolveLanguageCodeFromSlug('zh-hsk1-u1-sapaan'), 'zh')
     assert.equal(resolveLevelFromSlug('zh-hsk1-u1-sapaan'), 'HSK1')
+  })
+
+  it('exposes French DELF A1 to DALF C2 SSOT helpers and studio metadata', () => {
+    const meta = getLanguageCatalogMeta('fr')
+    assert.equal(meta.code, 'fr')
+    assert.equal(meta.fallbackActive, true)
+    assert.equal(meta.hasDedicatedScriptBoard, true)
+    assert.match(meta.examTag, /DELF A1.*DALF C2/)
+    assert.deepEqual(getLanguageLevelsForFilter('fr'), ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'])
+
+    const track = getLanguageTrackConfig('fr')
+    assert.equal(track.beginnerLevel, 'A1')
+    assert.equal(track.scriptBoardRoute, '/alfabet/fr')
+    assert.equal(track.speechLocale, 'fr-FR')
+    assert.equal(track.unit0EntrySlug, 'fr-a1-u0-alfabet-aksen')
+    assert.equal(resolveLanguageCodeFromSlug('fr-a1-u1-kosakata'), 'fr')
+    assert.equal(resolveLevelFromSlug('fr-a1-u1-kosakata'), 'A1')
   })
 })
 
@@ -728,5 +746,34 @@ describe('latinStudioHelpers umlaut search, badges & DE/EN grouping', () => {
 
     const germanUmlaut = GERMAN_PHONICS_ITEMS.find((i) => i.id === 'ue')
     assert.equal(classifyLatinPhoneticBadge(germanUmlaut, 'de').label, 'Huruf Khusus')
+
+    assert.equal(normalizeLatinSearch('Français'), 'francais')
+    assert.equal(normalizeLatinSearch('Cœur'), 'coeur')
+    assert.equal(normalizeLatinSearch('Æquo'), 'aequo')
+    assert.equal(FRENCH_PHONICS_ITEMS.length, 57)
+
+    for (const tab of ['alphabet_az', 'special', 'combinations']) {
+      const frSub = FRENCH_PHONICS_ITEMS.filter((i) => i.category === tab)
+      const frGroups = groupLatinPhonicsItems(frSub, tab, 'fr')
+      assert.equal(
+        frGroups.reduce((sum, g) => sum + g.items.length, 0),
+        frSub.length,
+        `expected full FR coverage for ${tab}`
+      )
+    }
+
+    const frProgressMap = new Map([
+      ['É é', { language_code: 'fr', symbol: 'É é', practice_count: 1, correct_count: 1, mastery_score: 75, is_mastered: true }],
+    ])
+    const matchedEacute = filterLatinPhonicsItems(FRENCH_PHONICS_ITEMS, 'etudiant', 'mastered', frProgressMap)
+    assert.equal(matchedEacute.length, 1)
+    assert.equal(matchedEacute[0].symbol, 'É é')
+
+    const frEacute = FRENCH_PHONICS_ITEMS.find((i) => i.id === 'fr-sp-eacute')
+    const frGn = FRENCH_PHONICS_ITEMS.find((i) => i.id === 'fr-c-gn')
+    const frLiaison = FRENCH_PHONICS_ITEMS.find((i) => i.id === 'fr-c-liaison')
+    assert.equal(classifyLatinPhoneticBadge(frEacute, 'fr').label, 'Aksen & Karakter')
+    assert.equal(classifyLatinPhoneticBadge(frGn, 'fr').label, 'Gabungan Konsonan')
+    assert.equal(classifyLatinPhoneticBadge(frLiaison, 'fr').label, 'Liaison FR')
   })
 })

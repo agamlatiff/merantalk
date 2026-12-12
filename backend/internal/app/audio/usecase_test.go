@@ -183,3 +183,19 @@ func TestResolveVoiceID_MandarinGoogleAzureAndOverride(t *testing.T) {
 		t.Fatalf("expected overridden Mandarin voice cmn-CN-Wavenet-A, got %q", got)
 	}
 }
+
+func TestResolveVoiceID_FrenchDefaultAzureAndOverride(t *testing.T) {
+	norm, ok := audio.NormalizeLocale("fr")
+	if !ok || norm != "fr-FR" {
+		t.Fatalf("NormalizeLocale(\"fr\") = (%q, %v), want (\"fr-FR\", true)", norm, ok)
+	}
+	if got := audio.ResolveVoiceID("fr-FR", config.AudioConfig{TTSProvider: "google"}); got != "fr-FR-Neural2-A" {
+		t.Fatalf("expected Google French default fr-FR-Neural2-A, got %q", got)
+	}
+	if got := audio.ResolveVoiceID("fr-FR", config.AudioConfig{TTSProvider: "azure"}); got != "fr-FR-DeniseNeural" {
+		t.Fatalf("expected Azure French default fr-FR-DeniseNeural, got %q", got)
+	}
+	if got := audio.ResolveVoiceID("fr-FR", config.AudioConfig{TTSProvider: "google", VoiceFR: "fr-FR-Neural2-B"}); got != "fr-FR-Neural2-B" {
+		t.Fatalf("expected overridden French voice fr-FR-Neural2-B, got %q", got)
+	}
+}

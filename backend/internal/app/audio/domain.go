@@ -108,6 +108,14 @@ func ResolveVoiceID(locale string, cfg config.AudioConfig) string {
 			return "zh-CN-XiaoxiaoNeural"
 		}
 		return "cmn-CN-Wavenet-D"
+	case "fr-FR":
+		if strings.TrimSpace(cfg.VoiceFR) != "" {
+			return strings.TrimSpace(cfg.VoiceFR)
+		}
+		if provider == "azure" {
+			return "fr-FR-DeniseNeural"
+		}
+		return "fr-FR-Neural2-A"
 	default:
 		if strings.TrimSpace(cfg.VoiceENUS) != "" {
 			return strings.TrimSpace(cfg.VoiceENUS)

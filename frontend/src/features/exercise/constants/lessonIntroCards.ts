@@ -13,6 +13,9 @@ import { LESSON_INTRO_DECKS_ZH_HSK3 } from './lessonIntroZhHsk3'
 import { LESSON_INTRO_DECKS_ZH_HSK4 } from './lessonIntroZhHsk4'
 import { LESSON_INTRO_DECKS_ZH_HSK5 } from './lessonIntroZhHsk5'
 import { LESSON_INTRO_DECKS_ZH_HSK6 } from './lessonIntroZhHsk6'
+import { LESSON_INTRO_DECKS_FR_A1 } from './lessonIntroFrA1'
+import { LESSON_INTRO_DECKS_FR_A2_B1 } from './lessonIntroFrA2B1'
+import { LESSON_INTRO_DECKS_FR_B2_C2 } from './lessonIntroFrB2C2'
 import {
   INLINE_LESSON_INTRO_DECKS,
   buildDynamicLessonIntroDeckWithLookup,
@@ -37,6 +40,9 @@ const LESSON_INTRO_DECKS: Record<string, LessonIntroDeck> = {
   ...LESSON_INTRO_DECKS_ZH_HSK4,
   ...LESSON_INTRO_DECKS_ZH_HSK5,
   ...LESSON_INTRO_DECKS_ZH_HSK6,
+  ...LESSON_INTRO_DECKS_FR_A1,
+  ...LESSON_INTRO_DECKS_FR_A2_B1,
+  ...LESSON_INTRO_DECKS_FR_B2_C2,
 }
 
 export const getStaticLessonIntroSlugs = (): string[] => Object.keys(LESSON_INTRO_DECKS)

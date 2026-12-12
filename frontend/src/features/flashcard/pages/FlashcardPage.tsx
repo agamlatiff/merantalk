@@ -116,6 +116,14 @@ const MANDARIN_DECK_CATEGORY_OPTIONS: Array<{ value: string; label: string }> = 
   { value: 'academic_hsk', label: 'Kosakata Resmi HSK' },
 ]
 
+const FRENCH_DECK_CATEGORY_OPTIONS: Array<{ value: string; label: string }> = [
+  { value: 'ALL', label: 'Semua Jenis Dek' },
+  { value: 'daily', label: 'Percakapan Harian' },
+  { value: 'work_study', label: 'Karier & Kampus' },
+  { value: 'phrasal_idioms', label: 'Ekspresi, Verba & Idiom' },
+  { value: 'academic_delf', label: 'Akademik & DELF/DALF' },
+]
+
 interface RatingOption {
   quality: number
   previewKey: keyof ReviewIntervalPreviews
@@ -228,6 +236,7 @@ export const FlashcardPage = () => {
   )
   const validLevelSet = useMemo(() => new Set(['ALL', ...levelCodes]), [levelCodes])
   const isGermanTrack = activeLanguageCode === 'de' || activeLanguageCode.startsWith('de-')
+  const isFrenchTrack = activeLanguageCode === 'fr' || activeLanguageCode.startsWith('fr-')
   const isMandarinTrack = supportsMandarinPinyinStudio(activeLanguageCode)
   const categoryOptions = useMemo(
     () =>
@@ -235,10 +244,12 @@ export const FlashcardPage = () => {
         ? JAPANESE_DECK_CATEGORY_OPTIONS
         : isGermanTrack
           ? GERMAN_DECK_CATEGORY_OPTIONS
-          : isMandarinTrack
-            ? MANDARIN_DECK_CATEGORY_OPTIONS
-            : ENGLISH_DECK_CATEGORY_OPTIONS,
-    [isGermanTrack, isJapaneseTrack, isMandarinTrack]
+          : isFrenchTrack
+            ? FRENCH_DECK_CATEGORY_OPTIONS
+            : isMandarinTrack
+              ? MANDARIN_DECK_CATEGORY_OPTIONS
+              : ENGLISH_DECK_CATEGORY_OPTIONS,
+    [isFrenchTrack, isGermanTrack, isJapaneseTrack, isMandarinTrack]
   )
   const validCategorySet = useMemo(
     () => new Set(categoryOptions.map((opt) => opt.value)),

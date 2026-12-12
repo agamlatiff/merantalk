@@ -110,7 +110,9 @@ export const GrammarDetailPage = () => {
         ? 'de'
         : targetId.startsWith('zh-') || targetId.startsWith('gp-zh-')
           ? 'zh'
-          : activeLanguageCode
+          : targetId.startsWith('fr-') || targetId.startsWith('gp-fr-')
+            ? 'fr'
+            : activeLanguageCode
   const trackConfig = getLanguageTrackConfig(effectiveLanguageCode)
   const speechLocale = resolveSpeechLocale(effectiveLanguageCode)
   const effectiveHtmlLang = trackConfig.htmlLang

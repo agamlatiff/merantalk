@@ -67,7 +67,9 @@ export const PricingPage = () => {
   const isCefrTrack =
     activeLanguageCode.startsWith('en') ||
     activeLanguageCode === 'de' ||
-    activeLanguageCode.startsWith('de-')
+    activeLanguageCode.startsWith('de-') ||
+    activeLanguageCode === 'fr' ||
+    activeLanguageCode.startsWith('fr-')
   const isHskTrack = activeLanguageCode === 'zh' || activeLanguageCode.startsWith('zh-')
   const guestEntryLevel = isHskTrack ? 'HSK1' : isCefrTrack ? 'A1' : 'N5'
   const freeNextLevel = isHskTrack ? 'HSK2' : isCefrTrack ? 'A2' : 'N4'

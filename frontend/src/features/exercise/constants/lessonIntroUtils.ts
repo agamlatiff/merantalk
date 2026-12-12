@@ -639,6 +639,7 @@ export const buildDynamicLessonIntroDeckWithLookup = (
   const isEnglishLesson = lowerSlug.startsWith('en-')
   const isGermanLesson = lowerSlug.startsWith('de-')
   const isChineseLesson = lowerSlug.startsWith('zh-')
+  const isFrenchLesson = lowerSlug.startsWith('fr-')
   const grammarSummary: LessonIntroGrammarSummary | undefined = primaryGrammar
     ? {
         code: primaryGrammar.code,
@@ -720,7 +721,9 @@ export const buildDynamicLessonIntroDeckWithLookup = (
             ? 'Perhatikan artikel gender (der/die/das), posisi kata kerja V2, dan kasus Nominativ/Akkusativ/Dativ sebelum menjawab.'
             : isChineseLesson
               ? 'Perhatikan 4 nada Pinyin, susunan Subjek + Waktu + Predikat + Objek, serta kata pengukur (量词) sebelum menjawab.'
-              : 'Perhatikan bentuk huruf kembar & fungsi partikel sebelum memilih jawaban di kuis.'),
+              : isFrenchLesson
+                ? 'Perhatikan gender kata benda (le/la/un/une), kesesuaian akhiran konjugasi, tanda aksen, serta bunyi vokal nasal sebelum menjawab.'
+                : 'Perhatikan bentuk huruf kembar & fungsi partikel sebelum memilih jawaban di kuis.'),
     }
   }
 
@@ -737,7 +740,9 @@ export const buildDynamicLessonIntroDeckWithLookup = (
         ? 'Pelajari kosakata kunci, pelafalan standar Jerman (Hochdeutsch), rumus kalimat, dan jebakan umum sebelum masuk ke kuis interaktif.'
         : isChineseLesson
           ? 'Pelajari Hanzi, nada Pinyin, rumus kalimat Mandarin, dan jebakan umum sebelum masuk ke sesi kuis interaktif.'
-          : 'Pelajari aksara, kosakata kunci, rumus pola kalimat, dan jebakan umum sebelum masuk ke sesi kuis interaktif.',
+          : isFrenchLesson
+            ? 'Pelajari kosakata kunci, pelafalan standar Prancis (fr-FR), rumus kalimat, dan jebakan aksen sebelum masuk ke kuis interaktif.'
+            : 'Pelajari aksara, kosakata kunci, rumus pola kalimat, dan jebakan umum sebelum masuk ke sesi kuis interaktif.',
     kanaLinkScript: detectScriptHint(lesson),
     items,
     grammarSummary,
@@ -749,6 +754,8 @@ export const buildDynamicLessonIntroDeckWithLookup = (
           ? 'Perhatikan artikel kata benda, konjugasi subjek, dan posisi kata kerja utama sebelum menjawab.'
           : isChineseLesson
             ? 'Perhatikan 4 nada Pinyin, urutan kata Mandarin (S + Waktu + P + O), dan kata pengukur sebelum menjawab.'
-            : 'Perhatikan bentuk huruf kembar, pelafalan panjang-pendek, serta posisi partikel sebelum menjawab.'),
+            : isFrenchLesson
+              ? 'Perhatikan artikel maskulin/feminin (le/la), konjugasi verba Prancis, serta liaison/elision sebelum menjawab.'
+              : 'Perhatikan bentuk huruf kembar, pelafalan panjang-pendek, serta posisi partikel sebelum menjawab.'),
   }
 }

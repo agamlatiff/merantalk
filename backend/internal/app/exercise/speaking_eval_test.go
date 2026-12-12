@@ -613,4 +613,35 @@ func TestEvaluateExerciseAnswer_MandarinIsolationAndPinyin(t *testing.T) {
 	if _, hasFurigana := sanitizedZH.Content["furigana_tokens"]; hasFurigana {
 		t.Fatalf("expected EnrichExerciseFurigana to skip Mandarin exercise, got %+v", sanitizedZH.Content["furigana_tokens"])
 	}
+
+	// French diacritic & ligature forgiving normalization (free_typing + speaking_repeat)
+	frStudentEx := &Exercise{
+		ExerciseType:  ExerciseTypeFreeTyping,
+		LanguageCode:  "fr",
+		CorrectAnswer: "Bonjour, je suis étudiant à Lyon !",
+		Content: map[string]any{
+			"display_text": "Bonjour, je suis étudiant à Lyon !",
+		},
+	}
+	for _, accepted := range []string{
+		"Bonjour, je suis étudiant à Lyon !",
+		"bonjour je suis etudiant a lyon",
+		"Bonjour, je suis etudiant a Lyon",
+	} {
+		if !h.EvaluateExerciseAnswer(frStudentEx, accepted) {
+			t.Errorf("expected French exercise to accept %q", accepted)
+		}
+	}
+	if h.EvaluateExerciseAnswer(frStudentEx, "Bonjour, je suis médecin à Paris") {
+		t.Fatalf("expected mismatched French answer to return false")
+	}
+
+	frHeartEx := &Exercise{
+		ExerciseType:  ExerciseTypeFreeTyping,
+		LanguageCode:  "fr",
+		CorrectAnswer: "C'est mon cœur.",
+	}
+	if !h.EvaluateExerciseAnswer(frHeartEx, "c’est mon coeur") || !h.EvaluateExerciseAnswer(frHeartEx, "C'est mon cœur!") {
+		t.Fatalf("expected French œ -> oe and typographic apostrophe normalization to match")
+	}
 }

@@ -32,6 +32,7 @@ type AudioConfig struct {
 	VoiceENGB          string
 	VoiceDE            string
 	VoiceZH            string
+	VoiceFR            string
 	BlobReadWriteToken string
 	S3Endpoint         string
 	S3Bucket           string
@@ -51,6 +52,7 @@ func loadAudioConfig() AudioConfig {
 		VoiceENGB:          getEnv("AUDIO_VOICE_EN_GB", "en-GB-Neural2-A"),
 		VoiceDE:            getEnv("AUDIO_VOICE_DE", "de-DE-Neural2-B"),
 		VoiceZH:            getEnv("AUDIO_VOICE_ZH", ""),
+		VoiceFR:            getEnv("AUDIO_VOICE_FR", ""),
 		BlobReadWriteToken: getEnv("BLOB_READ_WRITE_TOKEN", ""),
 		S3Endpoint:         getEnv("AUDIO_S3_ENDPOINT", ""),
 		S3Bucket:           getEnv("AUDIO_S3_BUCKET", ""),

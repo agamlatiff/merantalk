@@ -95,7 +95,7 @@ export interface LatinLetterSpellingEntry {
 }
 
 export interface LatinPhonicsStudioConfig {
-  languageCode: 'de' | 'en-us'
+  languageCode: 'de' | 'en-us' | 'fr'
   locale: string
   curriculumRoute: string
   unitLinkLabel: string
@@ -1476,7 +1476,13 @@ export const LatinPhonicsStudio = ({ config }: { config: LatinPhonicsStudioConfi
                           className="w-full inline-flex items-center justify-center gap-1.5 py-1.5 rounded-xl text-[11px] font-brand font-black text-blue-700 hover:bg-blue-50 transition-colors cursor-pointer"
                         >
                           <Keyboard weight="bold" className="w-3.5 h-3.5" />
-                          Buka Latihan Mengeja ({config.languageCode === 'de' ? 'Buchstabieren' : 'Spell Your Name'})
+                          Buka Latihan Mengeja (
+                          {config.languageCode === 'de'
+                            ? 'Buchstabieren'
+                            : config.languageCode === 'fr'
+                              ? 'Épeler'
+                              : 'Spell Your Name'}
+                          )
                         </button>
                       </div>
                     </div>

@@ -59,7 +59,7 @@ export const TIER_LEVEL_BADGES = {
 } as const
 
 export const GUEST_TIER_FEATURES = [
-  'Kurikulum pemula: Jepang N5, A1 & HSK 1',
+  'Kurikulum pemula: Jepang N5, Inggris/Jerman/Prancis A1 & HSK 1',
   'Panduan Grammar & audio penutur asli',
   'Studio Aksara, Phonik & Pinyin dasar',
 ] as const
@@ -84,8 +84,8 @@ export const PRICING_COMPARISON_ROWS: ReadonlyArray<{
 }> = [
   {
     feature: 'Kurikulum Interaktif (4 Pilar)',
-    guest: 'Jepang N5, Inggris US & Jerman A1, Mandarin HSK 1',
-    free: 'Jepang N5–N3, Inggris US & Jerman A1–B1, Mandarin HSK 1–3',
+    guest: 'Jepang N5, Inggris US / Jerman / Prancis A1, Mandarin HSK 1',
+    free: 'Jepang N5–N3, Inggris US / Jerman / Prancis A1–B1, Mandarin HSK 1–3',
     pro: 'Semua Level Aktif: N5–N1, A1–C2 & Mandarin HSK 1–6 (bebas lompat unit)',
   },
   {
@@ -148,12 +148,12 @@ export const LANDING_FAQ_ITEMS: readonly FaqItem[] = [
   {
     category: 'Akses & Kurikulum',
     q: 'Apakah saya benar-benar bisa belajar dari nol secara gratis?',
-    a: 'Ya. Kamu bisa langsung mencoba materi pemula N5 (Jepang), A1 (Inggris US & Jerman), dan HSK 1 (Mandarin) tanpa membuat akun. Jika kamu mendaftar akun gratis, seluruh level menengah awal (N4–N3, A2–B1, dan HSK 2–3) juga terbuka penuh lengkap dengan progres streak, Flashcard, dan kuis Grammar.',
+    a: 'Ya. Kamu bisa langsung mencoba materi pemula N5 (Jepang), A1 (Inggris US, Jerman & Prancis), dan HSK 1 (Mandarin) tanpa membuat akun. Jika kamu mendaftar akun gratis, seluruh level menengah awal (N4–N3, A2–B1, dan HSK 2–3) juga terbuka penuh lengkap dengan progres streak, Flashcard, dan kuis Grammar.',
   },
   {
     category: 'Akses & Kurikulum',
-    q: 'Jika berlangganan Merantalk Pro, apakah semua 4 bahasa langsung terbuka?',
-    a: 'Betul. Satu langganan Merantalk Pro otomatis membuka seluruh level lanjutan di semua jalur bahasa aktif — Jepang (N5–N1), Inggris US (A1–C2 / TOEFL iBT), Jerman (A1–C2 / Goethe-Zertifikat), dan Mandarin (HSK 1–6) — tanpa biaya tambahan per bahasa.',
+    q: 'Jika berlangganan Merantalk Pro, apakah semua 5 bahasa langsung terbuka?',
+    a: 'Betul. Satu langganan Merantalk Pro otomatis membuka seluruh level lanjutan di semua jalur bahasa aktif — Jepang (N5–N1), Inggris US (A1–C2 / TOEFL iBT), Jerman (A1–C2 / Goethe-Zertifikat), Prancis (A1–C2 / DELF–DALF), dan Mandarin (HSK 1–6) — tanpa biaya tambahan per bahasa.',
   },
   {
     category: 'Pembayaran & Pro',

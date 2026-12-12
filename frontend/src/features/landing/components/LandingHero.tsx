@@ -38,6 +38,7 @@ const FALLBACK_LANGUAGE_IDS: Partial<Record<DemoLanguageCode, string>> = {
   'en-us': 'd0e37fce-33c2-4091-afc7-131867f5d20d',
   de: 'f2b394fb-8a3a-46ea-b9a5-a4dfd548210c',
   zh: '02e1bdbf-300e-4e32-ad34-24d6c445e320',
+  fr: '8954aadd-4c31-44d3-9fa4-af0a8a23aeb6',
 }
 
 function findMatchedLanguage(
@@ -58,7 +59,13 @@ function isPackTrackActive(
 ): boolean {
   const matched = findMatchedLanguage(languages, packCode)
   if (matched) return Boolean(matched.is_active)
-  return packCode === 'ja' || packCode === 'en-us' || packCode === 'de' || packCode === 'zh'
+  return (
+    packCode === 'ja' ||
+    packCode === 'en-us' ||
+    packCode === 'de' ||
+    packCode === 'zh' ||
+    packCode === 'fr'
+  )
 }
 
 export const LandingHero = () => {
@@ -93,7 +100,8 @@ export const LandingHero = () => {
         : `/curriculum/${encodeURIComponent(selectedPack.code.toLowerCase())}`
       : '/curriculum'
   const leadPhrase = selectedPack.phrases[0]
-  const isCefrSelected = selectedPack.code === 'en-us' || selectedPack.code === 'de'
+  const isCefrSelected =
+    selectedPack.code === 'en-us' || selectedPack.code === 'de' || selectedPack.code === 'fr'
   const isHskSelected = selectedPack.code === 'zh'
   const heroSubheadlineCta = isHskSelected
     ? 'Mulai HSK 1 tanpa login, gratis.'

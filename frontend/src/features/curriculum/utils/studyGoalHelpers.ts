@@ -15,6 +15,7 @@ export function getGoalPurposeOptions(languageCode?: string | null): StudyGoalPu
   const isDe = code === 'de' || code.startsWith('de-')
   const isEn = code.startsWith('en')
   const isZh = code === 'zh' || code.startsWith('zh-')
+  const isFr = code === 'fr' || code.startsWith('fr-')
 
   return [
     {
@@ -28,7 +29,9 @@ export function getGoalPurposeOptions(languageCode?: string | null): StudyGoalPu
             ? 'Komunikasi kantor, meeting internasional, dan kerja jarak jauh.'
             : isZh
               ? 'Komunikasi kerja di ekosistem bisnis Tiongkok, Taiwan, atau perusahaan multinasional.'
-              : 'Komunikasi kerja dan relokasi profesional ke negara tujuan.',
+              : isFr
+                ? 'Komunikasi kerja di perusahaan Prancis, perusahaan multinasional Francophone, atau relokasi profesional.'
+                : 'Komunikasi kerja dan relokasi profesional ke negara tujuan.',
     },
     {
       value: 'certification',
@@ -41,7 +44,9 @@ export function getGoalPurposeOptions(languageCode?: string | null): StudyGoalPu
             ? 'Target skor tinggi TOEFL iBT / IELTS dan standar CEFR.'
             : isZh
               ? 'Target kelulusan ujian resmi HSK 1 hingga HSK 6 dengan progres terukur.'
-              : 'Persiapan ujian sertifikasi resmi bertaraf internasional.',
+              : isFr
+                ? 'Target kelulusan ujian resmi DELF A1 hingga DALF C2 (France Éducation international).'
+                : 'Persiapan ujian sertifikasi resmi bertaraf internasional.',
     },
     {
       value: 'study_scholarship',
@@ -54,7 +59,9 @@ export function getGoalPurposeOptions(languageCode?: string | null): StudyGoalPu
             ? 'Persiapan kuliah luar negeri, LPDP, dan komunikasi akademik.'
             : isZh
               ? 'Persiapan kuliah di Tiongkok/Taiwan, beasiswa CSC, atau pertukaran pelajar.'
-              : 'Persiapan bahasa akademik untuk studi dan beasiswa luar negeri.',
+              : isFr
+                ? 'Persiapan kuliah di Prancis (Campus France), beasiswa Eiffel, atau pertukaran pelajar.'
+                : 'Persiapan bahasa akademik untuk studi dan beasiswa luar negeri.',
     },
     {
       value: 'daily_fluency',

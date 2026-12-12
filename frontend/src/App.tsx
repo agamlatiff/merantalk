@@ -51,6 +51,11 @@ const MandarinPinyinStudioPage = lazy(() =>
     default: m.MandarinPinyinStudioPage,
   }))
 )
+const FrenchAlphabetPage = lazy(() =>
+  import('@/features/curriculum/pages/FrenchAlphabetPage').then((m) => ({
+    default: m.FrenchAlphabetPage,
+  }))
+)
 const QuestLogPage = lazy(() =>
   import('@/features/gamification/pages/QuestLogPage').then((m) => ({ default: m.QuestLogPage }))
 )
@@ -143,6 +148,7 @@ function App() {
                 <Route path="/alfabet/de" element={<GermanAlphabetPage />} />
                 <Route path="/alfabet/en" element={<EnglishAlphabetPage />} />
                 <Route path="/alfabet/zh" element={<MandarinPinyinStudioPage />} />
+                <Route path="/alfabet/fr" element={<FrenchAlphabetPage />} />
                 <Route path="/pinyin" element={<MandarinPinyinStudioPage />} />
                 <Route path="/pricing" element={<PricingPage />} />
                 <Route path="/leaderboard" element={<LeaderboardPage />} />
