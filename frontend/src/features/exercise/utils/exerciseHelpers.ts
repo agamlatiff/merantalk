@@ -140,7 +140,12 @@ export const parseExerciseContent = (exercise: CurriculumExercise): ParsedExerci
       `${exercise.id}:options`
     ),
     hint: exercise.hint ?? readString(raw, 'hint'),
-    targetCharacter: readString(raw, 'target_character'),
+    targetCharacter:
+      readString(raw, 'target_character') ??
+      readString(raw, 'hanzi') ??
+      readString(raw, 'kanji') ??
+      readString(raw, 'kana') ??
+      readString(raw, 'character'),
     script: readKanaScript(raw, 'script'),
     expectedStrokes:
       typeof raw.expected_strokes === 'number' && Number.isFinite(raw.expected_strokes)

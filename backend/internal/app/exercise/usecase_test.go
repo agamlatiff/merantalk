@@ -500,6 +500,24 @@ func TestParseCorrectAndAcceptableAnswersJSON(t *testing.T) {
 	if got := exercise.ParseCorrectAnswerJSON([]byte(`{"selected":"を"}`)); got != "を" {
 		t.Errorf("expected selected particle extraction, got %q", got)
 	}
+	if got := exercise.ParseCorrectAnswerJSON([]byte(`{"character":"一"}`)); got != "一" {
+		t.Errorf("expected character extraction for writing_trace, got %q", got)
+	}
+	if got := exercise.ParseCorrectAnswerJSON([]byte(`{"expected_text":"你好。","accepted_variants":["你好"]}`)); got != "你好。" {
+		t.Errorf("expected expected_text extraction for free_typing, got %q", got)
+	}
+
+	var hydrated exercise.Exercise
+	exercise.HydrateExerciseJSONFields(
+		&hydrated,
+		[]byte(`{"pinyin":"Nǐ hǎo."}`),
+		[]byte(`{"expected_text":"你好。","accepted_variants":["你好","ni hao"]}`),
+		nil,
+		nil,
+	)
+	if hydrated.CorrectAnswer != "你好。" || len(hydrated.AcceptableAnswers) != 2 {
+		t.Errorf("expected HydrateExerciseJSONFields to unpack expected_text + accepted_variants, got CorrectAnswer=%q AcceptableAnswers=%v", hydrated.CorrectAnswer, hydrated.AcceptableAnswers)
+	}
 
 	nested := exercise.ParseAcceptableAnswersJSON([]byte(`[["毎朝", "ご飯", "を", "食べます"], ["毎朝", "ごはん", "を", "たべます"]]`))
 	if len(nested) != 2 || nested[0] != "毎朝 ご飯 を 食べます" {

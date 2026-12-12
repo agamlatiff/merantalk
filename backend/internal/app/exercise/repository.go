@@ -55,7 +55,16 @@ func ParseCorrectAnswerJSON(correctJSON []byte) string {
 
 	var mapAnswer map[string]any
 	if err := json.Unmarshal(correctJSON, &mapAnswer); err == nil {
-		for _, key := range []string{"selected", "selected_id", "expected_transcript", "exact_match", "answer", "correct"} {
+		for _, key := range []string{
+			"selected",
+			"selected_id",
+			"expected_transcript",
+			"expected_text",
+			"character",
+			"exact_match",
+			"answer",
+			"correct",
+		} {
 			if val, ok := mapAnswer[key].(string); ok && strings.TrimSpace(val) != "" {
 				return strings.TrimSpace(val)
 			}
@@ -274,6 +283,18 @@ func HydrateExerciseJSONFields(ex *Exercise, contentJSON, correctJSON, acceptabl
 
 	ex.CorrectAnswer = ParseCorrectAnswerJSON(correctJSON)
 	ex.AcceptableAnswers = ParseAcceptableAnswersJSON(acceptableJSON)
+	if len(correctJSON) > 0 {
+		var correctMap map[string]any
+		if err := json.Unmarshal(correctJSON, &correctMap); err == nil {
+			if rawVariants, ok := correctMap["accepted_variants"].([]any); ok {
+				for _, item := range rawVariants {
+					if s, ok := item.(string); ok && strings.TrimSpace(s) != "" {
+						ex.AcceptableAnswers = append(ex.AcceptableAnswers, strings.TrimSpace(s))
+					}
+				}
+			}
+		}
+	}
 	syncObjectOptionAcceptableAnswers(ex)
 
 	ex.DiagnosticRubric = unmarshalJSONMap(diagnosticJSON, fmt.Sprintf("exercise diagnostic_rubric (%s)", ex.ID))
