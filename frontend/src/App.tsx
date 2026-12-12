@@ -10,7 +10,7 @@ import {
 import { ErrorBoundary } from '@/shared/components/ui/ErrorBoundary'
 import { GlobalTopProgressBar } from '@/shared/components/ui/GlobalTopProgressBar'
 import { GlobalActionBlocker } from '@/shared/components/ui/GlobalActionBlocker'
-import { Skeleton } from '@/shared/components/ui/Skeleton'
+import { RouteLoadingFallback } from '@/shared/components/routing/RouteLoadingFallback'
 import { ScrollToTop } from '@/shared/components/routing/ScrollToTop'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { Toaster } from '@/components/ui/sonner'
@@ -100,74 +100,6 @@ const PricingPage = lazy(() =>
 )
 const NotFoundPage = lazy(() =>
   import('@/shared/pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
-)
-
-const RouteLoadingFallback = () => (
-  <div
-    role="status"
-    aria-live="polite"
-    className="min-h-screen bg-[#FAFAF9] flex"
-  >
-    {/* Desktop Compact Left Rail Skeleton */}
-    <div className="hidden md:flex w-[76px] shrink-0 border-r-2 border-slate-200/80 bg-white py-5 flex-col items-center gap-4">
-      <Skeleton tone="blue" className="w-10 h-10 rounded-2xl" />
-      <div className="w-8 h-px bg-slate-200/80 my-1" />
-      {[0, 1, 2, 3, 4, 5].map((i) => (
-        <Skeleton
-          key={i}
-          tone={i === 0 ? 'blue' : 'soft'}
-          className="w-10 h-10 rounded-xl"
-        />
-      ))}
-    </div>
-
-    <div className="flex-1 min-w-0 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
-      {/* AppTopBar Skeleton */}
-      <div className="h-14 rounded-2xl border-2 border-slate-200/80 bg-white px-4 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <Skeleton tone="soft" className="h-6 w-24 rounded-lg" />
-          <Skeleton tone="soft" className="h-4 w-32 rounded-md hidden sm:block" />
-        </div>
-        <div className="flex items-center gap-2">
-          <Skeleton tone="blue" variant="pill" className="h-8 w-28" />
-          <Skeleton tone="amber" variant="pill" className="h-8 w-20 hidden sm:block" />
-        </div>
-      </div>
-
-      {/* Loading Indicator Chip */}
-      <div className="inline-flex items-center gap-2.5 rounded-2xl border-2 border-blue-200 bg-[#EFF6FF] px-4 py-2 shadow-[0_3px_0_0_#DBEAFE]">
-        <div className="w-4 h-4 rounded-full border-2 border-blue-300 border-t-[#2563EB] animate-spin shrink-0" />
-        <span className="text-xs font-brand font-extrabold text-[#2563EB]">
-          Memuat halaman...
-        </span>
-      </div>
-
-      {/* Main Content Card Skeleton */}
-      <div className="rounded-3xl border-2 border-slate-200/80 bg-white p-5 sm:p-6 shadow-[0_4px_0_0_#E2E8F0] space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-2 flex-1">
-            <Skeleton tone="blue" variant="pill" className="h-5 w-28" />
-            <Skeleton className="h-7 w-2/3 sm:w-1/2 rounded-xl" />
-            <Skeleton tone="soft" className="h-4 w-5/6 rounded-md" />
-          </div>
-          <Skeleton tone="blue" variant="circle" className="w-20 h-20 hidden sm:block shrink-0" />
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2 border-t border-slate-100">
-          {[0, 1, 2].map((idx) => (
-            <div
-              key={idx}
-              className="rounded-2xl border border-slate-200/80 p-4 space-y-2.5"
-            >
-              <Skeleton tone={idx === 0 ? 'blue' : 'soft'} className="w-10 h-10 rounded-xl" />
-              <Skeleton className="h-4 w-3/4 rounded-md" />
-              <Skeleton tone="soft" className="h-3 w-full rounded-md" />
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  </div>
 )
 
 function App() {
