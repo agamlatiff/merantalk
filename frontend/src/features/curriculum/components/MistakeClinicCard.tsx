@@ -81,7 +81,7 @@ export const MistakeClinicCard = ({
 
       <Link
         to="/mistakes"
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-200/90 border-b-[3px] border-b-rose-300 active:translate-y-0.5 active:border-b-2 text-xs font-brand font-black text-rose-800 transition-all shrink-0"
+        className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-200/90 border-b-[3px] border-b-rose-300 active:translate-y-0.5 active:border-b-2 text-xs font-brand font-black text-rose-800 transition-all shrink-0 whitespace-nowrap"
       >
         <span>Latih Kelemahan</span>
         <ArrowRight weight="bold" className="w-3.5 h-3.5" />

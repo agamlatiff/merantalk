@@ -135,7 +135,7 @@ export const LeaderboardTopPodium: FC<LeaderboardTopPodiumProps> = ({ topThree }
             {/* Name + self badge */}
             <div className="min-w-0 w-full space-y-0.5">
               <div className="flex items-center justify-center gap-1.5">
-                <span className="font-brand font-black text-xs sm:text-sm text-slate-900 truncate max-w-[140px]">
+                <span className="font-brand font-black text-xs sm:text-sm text-slate-900 truncate max-w-full sm:max-w-[140px]">
                   {entry.name}
                 </span>
                 {entry.is_current_user && (

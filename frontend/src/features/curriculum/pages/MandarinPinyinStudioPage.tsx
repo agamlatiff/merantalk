@@ -760,10 +760,11 @@ export const MandarinPinyinStudioPage = () => {
                   </div>
 
                   {/* Single Primary CTA + Subtle Unit 0 Link */}
-                  <div className="flex sm:flex-col items-stretch gap-2">
+                  <div className="flex flex-col items-stretch gap-2 w-full sm:w-auto">
                     <Button3D
                       variant="emerald"
                       size="sm"
+                      fullWidth
                       onClick={handleOpenQuiz}
                       icon={<Sparkle weight="fill" className="w-4 h-4" />}
                       className="text-xs whitespace-nowrap"
@@ -772,7 +773,7 @@ export const MandarinPinyinStudioPage = () => {
                     </Button3D>
                     <Link
                       to="/curriculum/zh"
-                      className="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-brand font-black text-blue-700 hover:bg-blue-50 transition-colors"
+                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-blue-200/80 bg-blue-50/70 hover:bg-blue-100/70 text-[11px] font-brand font-black text-blue-700 transition-colors whitespace-nowrap"
                     >
                       Mulai Unit 0 Pinyin
                       <ArrowRight weight="bold" className="w-3 h-3" />
@@ -782,7 +783,7 @@ export const MandarinPinyinStudioPage = () => {
               </section>
 
               {/* 4 Illustrated Tactile Mode Switcher Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
                 {MANDARIN_MENU_CARDS.map((card) => {
                   const isActive = activeTab === card.tab
                   const stat = tabStats.get(card.tab) ?? { total: 0, mastered: 0 }
@@ -792,36 +793,36 @@ export const MandarinPinyinStudioPage = () => {
                       type="button"
                       onClick={() => handleSelectTab(card.tab)}
                       aria-pressed={isActive}
-                      className={`group relative overflow-hidden rounded-2xl border-2 p-3.5 text-left transition-all cursor-pointer flex items-center gap-3 ${
+                      className={`group relative overflow-hidden rounded-2xl border-2 p-3 sm:p-3.5 text-left transition-all cursor-pointer flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3 ${
                         isActive ? card.themeActiveCard : card.themeInactiveCard
                       }`}
                     >
                       <span
                         aria-hidden="true"
-                        className={`pointer-events-none select-none absolute -right-1 -bottom-3 text-6xl font-black leading-none rotate-12 transition-transform duration-300 group-hover:scale-110 ${card.themeWatermark}`}
+                        className={`pointer-events-none select-none absolute -right-1 -bottom-3 text-5xl sm:text-6xl font-black leading-none rotate-12 transition-transform duration-300 group-hover:scale-110 ${card.themeWatermark}`}
                       >
                         {card.watermark}
                       </span>
 
                       {renderMandarinModeEmblem(card.tab, isActive)}
 
-                      <div className="min-w-0 flex-1 space-y-1 relative z-10">
+                      <div className="min-w-0 w-full flex-1 space-y-1 relative z-10">
                         <div className="flex items-center justify-between gap-1.5">
-                          <span className="font-brand font-black text-sm text-slate-900 leading-tight">
+                          <span className="font-brand font-black text-xs sm:text-sm text-slate-900 leading-tight">
                             {card.title}
                           </span>
                         </div>
-                        <p className="text-[11px] font-medium text-slate-600 leading-snug line-clamp-2">
+                        <p className="hidden sm:line-clamp-2 text-[11px] font-medium text-slate-600 leading-snug">
                           {card.subtitle}
                         </p>
                         <div className="pt-0.5 flex items-center gap-1.5">
                           <span
-                            className={`px-2 py-0.5 rounded-full text-[10px] font-brand font-black tabular-nums ${
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-brand font-black tabular-nums whitespace-nowrap ${
                               isActive ? card.themeBadgeActive : card.themeBadgeInactive
                             }`}
                           >
                             {stat.mastered > 0
-                              ? `${stat.mastered}/${stat.total} Selesai`
+                              ? `${stat.mastered}/${stat.total}`
                               : card.badgeLabel}
                           </span>
                         </div>

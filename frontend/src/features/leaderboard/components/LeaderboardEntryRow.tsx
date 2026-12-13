@@ -26,7 +26,7 @@ export const LeaderboardEntryRow = ({
   return (
     <div
       style={rowStyle}
-      className={`lb-row-enter flex items-center justify-between gap-3 rounded-2xl border-2 transition-all ${
+      className={`lb-row-enter flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3 rounded-2xl border-2 transition-all ${
         compact ? 'p-3 sm:p-3.5' : 'p-3.5 sm:p-4'
       } ${
         isUser
@@ -36,8 +36,8 @@ export const LeaderboardEntryRow = ({
           : 'bg-white border-slate-200/80 shadow-2xs hover:border-slate-300'
       }`}
     >
-      {/* Left: Rank Badge + User Avatar + User Info */}
-      <div className={`flex items-center min-w-0 ${compact ? 'gap-2.5' : 'gap-3 sm:gap-3.5'}`}>
+      {/* Left: Rank Badge + User Avatar + User Info (2-tier responsive on phones so full name shows) */}
+      <div className={`flex items-start sm:items-center min-w-0 flex-1 ${compact ? 'gap-2.5' : 'gap-2.5 sm:gap-3.5'}`}>
         <div
           className={`rounded-xl flex items-center justify-center font-brand font-black shrink-0 ${
             compact ? 'w-7 h-7 sm:w-8 sm:h-8 text-xs' : 'w-8 h-8 sm:w-9 sm:h-9 text-xs sm:text-sm'
@@ -66,29 +66,40 @@ export const LeaderboardEntryRow = ({
             active_frame_id: entry.active_frame_id,
           }}
           size="sm"
+          className="shrink-0"
         />
 
-        <div className="min-w-0 space-y-0.5">
-          <div className="flex items-center gap-2">
-            <span
-              className={`font-brand font-black text-xs sm:text-sm truncate ${
-                isUser ? 'text-blue-900' : 'text-slate-900'
-              }`}
-            >
-              {entry.name}
-            </span>
-            {isUser && (
-              <span className="bg-blue-600 text-white text-[9px] font-brand font-black px-2 py-0.5 rounded-md shrink-0">
-                KAMU
+        <div className="min-w-0 flex-1 space-y-1">
+          <div className="flex items-center justify-between gap-2 min-w-0">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span
+                className={`font-brand font-black text-xs sm:text-sm truncate ${
+                  isUser ? 'text-blue-900' : 'text-slate-900'
+                }`}
+              >
+                {entry.name}
               </span>
-            )}
-            {isTop3PrizeEligible && (
-              <span className="bg-emerald-100 text-emerald-800 text-[9px] font-brand font-bold px-2 py-0.5 rounded-md hidden sm:inline-flex items-center gap-1 shrink-0">
-                <Trophy weight="fill" className="w-3 h-3 text-emerald-600" />
-                <span>Top 3 Hadiah Gems</span>
-              </span>
-            )}
+              {isUser && (
+                <span className="bg-blue-600 text-white text-[9px] font-brand font-black px-1.5 py-0.5 rounded-md shrink-0">
+                  KAMU
+                </span>
+              )}
+              {isTop3PrizeEligible && (
+                <span className="bg-emerald-100 text-emerald-800 text-[9px] font-brand font-bold px-2 py-0.5 rounded-md hidden sm:inline-flex items-center gap-1 shrink-0">
+                  <Trophy weight="fill" className="w-3 h-3 text-emerald-600" />
+                  <span>Top 3 Hadiah Gems</span>
+                </span>
+              )}
+            </div>
+
+            {/* Mobile Score inline on Row 1 so full display name breathes cleanly */}
+            <div className="sm:hidden flex items-center gap-1 font-brand font-black text-xs text-slate-900 tabular-nums shrink-0 whitespace-nowrap">
+              <Star weight="fill" className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <span>{entry.weekly_xp.toLocaleString('id-ID')}</span>
+              <span className="text-[10px] font-mono text-slate-500">XP</span>
+            </div>
           </div>
+
           {entry.active_title_id === 'title-polyglot' && (
             <div className="flex items-center">
               <span className="inline-flex items-center gap-1 rounded-full bg-amber-100/90 border border-amber-300/90 text-amber-900 text-[9px] font-brand font-black px-2 py-0.5">
@@ -97,19 +108,33 @@ export const LeaderboardEntryRow = ({
               </span>
             </div>
           )}
-          <div className="flex items-center gap-2 text-[10px] text-slate-500 font-mono font-bold">
-            <span>Lv. {entry.current_level}</span>
-            <span>•</span>
-            <span className="flex items-center gap-0.5 text-amber-700">
-              <Flame weight="fill" className={`${compact ? 'w-3 h-3' : 'w-3.5 h-3.5'} text-amber-500`} />
-              <span>{compact ? `${entry.streak}h streak` : `${entry.streak} hari streak`}</span>
-            </span>
+
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <div className="flex items-center gap-1.5 text-[10px] text-slate-500 font-mono font-bold whitespace-nowrap">
+              <span>Lv. {entry.current_level}</span>
+              <span>•</span>
+              <span className="inline-flex items-center gap-0.5 text-amber-700">
+                <Flame weight="fill" className={`${compact ? 'w-3 h-3' : 'w-3.5 h-3.5'} text-amber-500 shrink-0`} />
+                <span>{compact ? `${entry.streak}h streak` : `${entry.streak} hari streak`}</span>
+              </span>
+            </div>
+
+            {isTop3PrizeEligible ? (
+              <span className="sm:hidden text-[10px] font-mono font-bold rounded-md bg-sky-50 text-sky-900 border border-sky-200 inline-flex items-center gap-1 px-1.5 py-0.5 whitespace-nowrap">
+                <LeaderboardGemIcon className="w-3 h-3" />
+                <span>+{entry.rank === 1 ? '100' : entry.rank === 2 ? '50' : '25'}{!compact ? ' Gems' : ''}</span>
+              </span>
+            ) : isTop3 ? (
+              <span className="sm:hidden text-[10px] font-brand font-bold rounded-md bg-slate-100 text-slate-500 border border-slate-200 inline-flex items-center px-1.5 py-0.5 whitespace-nowrap">
+                <span>Minimal 1 XP</span>
+              </span>
+            ) : null}
           </div>
         </div>
       </div>
 
-      {/* Right: Weekly XP Score & Reward Badge */}
-      <div className="text-right shrink-0 flex flex-col items-end gap-1">
+      {/* Desktop Right: Weekly XP Score & Reward Badge */}
+      <div className="hidden sm:flex text-right shrink-0 flex-col items-end gap-1">
         <div className="flex items-baseline justify-end gap-1.5">
           <div
             className={`flex items-center justify-end font-brand font-black text-slate-900 tabular-nums ${

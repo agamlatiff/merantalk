@@ -105,9 +105,9 @@ export const CurriculumMapUnitSection: FC<CurriculumMapUnitSectionProps> = ({
 
   return (
     <section id={`unit-section-${unit.unitNumber}`} className="space-y-4 scroll-mt-6">
-      {/* ── UNIT BANNER HEADER — Game-Chapter Archway Card ── */}
+      {/* ── UNIT BANNER HEADER — Game-Chapter Archway Card (sticky only md+ so phones keep Node 1 visible) ── */}
       <div
-        className={`relative sticky top-3 z-20 w-full text-white rounded-[24px] px-4 py-4 sm:px-6 sm:py-5 overflow-hidden border transition-transform duration-200 hover:-translate-y-0.5 ${bannerSurfaceClasses}`}
+        className={`relative md:sticky md:top-3 z-20 w-full text-white rounded-[24px] px-4 py-4 sm:px-6 sm:py-5 overflow-hidden border transition-transform duration-200 hover:-translate-y-0.5 ${bannerSurfaceClasses}`}
       >
         {/* Top inner gloss & ambient radial depth */}
         <div

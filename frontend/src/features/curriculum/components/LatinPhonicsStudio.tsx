@@ -740,10 +740,11 @@ export const LatinPhonicsStudio = ({ config }: { config: LatinPhonicsStudioConfi
                     </div>
                   </div>
 
-                  <div className="flex sm:flex-col items-stretch gap-2">
+                  <div className="flex flex-col items-stretch gap-2 w-full sm:w-auto">
                     <Button3D
                       variant="emerald"
                       size="sm"
+                      fullWidth
                       onClick={handleOpenQuiz}
                       icon={<Sparkle weight="fill" className="w-4 h-4" />}
                       className="text-xs whitespace-nowrap"
@@ -754,7 +755,7 @@ export const LatinPhonicsStudio = ({ config }: { config: LatinPhonicsStudioConfi
                     </Button3D>
                     <Link
                       to={config.curriculumRoute}
-                      className="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-brand font-black text-blue-700 hover:bg-blue-50 transition-colors"
+                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-blue-200/80 bg-blue-50/70 hover:bg-blue-100/70 text-[11px] font-brand font-black text-blue-700 transition-colors whitespace-nowrap"
                     >
                       {config.unitLinkLabel}
                       <ArrowRight weight="bold" className="w-3 h-3" />
@@ -764,7 +765,7 @@ export const LatinPhonicsStudio = ({ config }: { config: LatinPhonicsStudioConfi
               </section>
 
               {/* 3 Illustrated Tactile Mode Switcher Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3.5">
                 {config.tabs.map((tab) => {
                   const isActive = tab.key === activeTab
                   const theme = LATIN_MODE_THEMES[tab.key]
@@ -776,36 +777,38 @@ export const LatinPhonicsStudio = ({ config }: { config: LatinPhonicsStudioConfi
                       type="button"
                       onClick={() => handleSelectTab(tab.key)}
                       aria-pressed={isActive}
-                      className={`group relative overflow-hidden rounded-2xl border-2 p-3.5 text-left transition-all cursor-pointer flex items-center gap-3.5 ${
+                      className={`group relative overflow-hidden rounded-2xl border-2 p-2.5 sm:p-3.5 text-center sm:text-left transition-all cursor-pointer flex flex-col sm:flex-row items-center gap-2 sm:gap-3.5 ${
                         isActive ? theme.activeCard : theme.inactiveCard
                       }`}
                     >
                       <span
                         aria-hidden="true"
-                        className={`pointer-events-none select-none absolute -right-1 -bottom-3 text-6xl font-black leading-none rotate-12 transition-transform duration-300 group-hover:scale-110 ${theme.watermark}`}
+                        className={`pointer-events-none select-none absolute -right-1 -bottom-3 text-5xl sm:text-6xl font-black leading-none rotate-12 transition-transform duration-300 group-hover:scale-110 ${theme.watermark}`}
                       >
                         {watermark}
                       </span>
 
-                      {renderLatinModeEmblem(tab.key, watermark, isActive)}
+                      <div className="shrink-0 relative z-10">
+                        {renderLatinModeEmblem(tab.key, watermark, isActive)}
+                      </div>
 
-                      <div className="min-w-0 flex-1 space-y-1 relative z-10">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-brand font-black text-sm text-slate-900 leading-tight">
+                      <div className="min-w-0 w-full flex-1 space-y-1 relative z-10">
+                        <div className="flex items-center justify-center sm:justify-between gap-2">
+                          <span className="font-brand font-black text-[11px] sm:text-sm text-slate-900 leading-tight line-clamp-2">
                             {tab.label}
                           </span>
                         </div>
-                        <p className="text-[11px] font-medium text-slate-600 leading-snug line-clamp-2">
+                        <p className="hidden sm:line-clamp-2 text-[11px] font-medium text-slate-600 leading-snug">
                           {tab.subtitle}
                         </p>
-                        <div className="pt-0.5">
+                        <div className="pt-0.5 flex justify-center sm:justify-start">
                           <span
-                            className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-brand font-black tabular-nums ${
+                            className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-brand font-black tabular-nums whitespace-nowrap ${
                               isActive ? theme.badgeActive : theme.badgeInactive
                             }`}
                           >
                             {stat.mastered > 0
-                              ? `${stat.mastered}/${stat.total} Selesai`
+                              ? `${stat.mastered}/${stat.total}`
                               : tab.countLabel}
                           </span>
                         </div>
@@ -1188,14 +1191,14 @@ export const LatinPhonicsStudio = ({ config }: { config: LatinPhonicsStudioConfi
                   </div>
 
                   {/* Quick Audio Controls */}
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
                     {selectedItem.speakLetter && (
                       <button
                         type="button"
                         onClick={() =>
                           playAudio(`letter-${selectedItem.id}`, selectedItem.speakLetter!, 0.75)
                         }
-                        className={`flex-1 min-w-[104px] min-h-[40px] px-3 rounded-2xl border-2 text-xs font-brand font-black inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
+                        className={`col-span-2 sm:col-span-1 sm:flex-1 min-h-[42px] px-3 rounded-2xl border-2 text-xs font-brand font-black inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap ${
                           playingKey === `letter-${selectedItem.id}`
                             ? 'bg-emerald-600 border-emerald-700 text-white'
                             : 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100'
@@ -1210,14 +1213,14 @@ export const LatinPhonicsStudio = ({ config }: { config: LatinPhonicsStudioConfi
                       onClick={() =>
                         playAudio(`detail-${selectedItem.id}`, selectedItem.speakSample)
                       }
-                      className={`flex-1 min-w-[96px] min-h-[40px] px-3 rounded-2xl border-2 text-xs font-brand font-black inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
+                      className={`sm:flex-1 min-h-[40px] px-3 rounded-2xl border-2 text-xs font-brand font-black inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap ${
                         playingKey === `detail-${selectedItem.id}`
                           ? 'bg-slate-900 border-slate-900 text-white'
                           : 'bg-blue-50 border-blue-200 text-blue-700 hover:bg-blue-100'
                       }`}
                     >
                       <SpeakerHigh weight="fill" className="w-4 h-4 shrink-0" />
-                      <span>Contoh</span>
+                      <span>Contoh Kata</span>
                     </button>
                     <button
                       type="button"
@@ -1228,13 +1231,13 @@ export const LatinPhonicsStudio = ({ config }: { config: LatinPhonicsStudioConfi
                           SLOW_SPEECH_RATE
                         )
                       }
-                      className={`min-h-[40px] px-3.5 rounded-2xl border-2 text-xs font-brand font-black cursor-pointer transition-colors shrink-0 ${
+                      className={`min-h-[40px] px-3.5 rounded-2xl border-2 text-xs font-brand font-black inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap ${
                         playingKey === `detail-slow-${selectedItem.id}`
                           ? 'bg-slate-900 border-slate-900 text-white'
                           : 'border-slate-200 bg-white hover:border-blue-300 text-slate-700'
                       }`}
                     >
-                      0.6× Pelan
+                      <span>0.6× Pelan</span>
                     </button>
                   </div>
 

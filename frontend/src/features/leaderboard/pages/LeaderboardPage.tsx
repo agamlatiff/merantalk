@@ -184,24 +184,26 @@ export const LeaderboardPage = () => {
                   </div>
 
                   {/* Elevated Prize Showcase Pills */}
-                  <div className="flex items-center flex-wrap gap-2 pt-0.5">
-                    <span className="text-[10px] font-brand font-black uppercase tracking-wider text-slate-500">
+                  <div className="space-y-1.5 pt-0.5">
+                    <span className="block text-[10px] font-brand font-black uppercase tracking-wider text-slate-500">
                       Hadiah Top 3:
                     </span>
-                    {[
-                      { rank: 1 as const, gems: 100, chipClass: 'border-amber-300 bg-amber-50/90 text-amber-950' },
-                      { rank: 2 as const, gems: 50, chipClass: 'border-slate-300 bg-white/95 text-slate-800' },
-                      { rank: 3 as const, gems: 25, chipClass: 'border-orange-200 bg-orange-50/80 text-orange-950' },
-                    ].map(({ rank, gems, chipClass }) => (
-                      <span
-                        key={rank}
-                        className={`inline-flex items-center gap-1.5 border text-[11px] font-mono font-bold px-2.5 py-1 rounded-xl shadow-2xs ${chipClass}`}
-                      >
-                        <LeaderboardRankMedalIcon rank={rank} className="w-3.5 h-3.5" />
-                        <LeaderboardGemIcon className="w-3.5 h-3.5" />
-                        <span>+{gems} Gems</span>
-                      </span>
-                    ))}
+                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                      {[
+                        { rank: 1 as const, gems: 100, chipClass: 'border-amber-300 bg-amber-50/90 text-amber-950' },
+                        { rank: 2 as const, gems: 50, chipClass: 'border-slate-300 bg-white/95 text-slate-800' },
+                        { rank: 3 as const, gems: 25, chipClass: 'border-orange-200 bg-orange-50/80 text-orange-950' },
+                      ].map(({ rank, gems, chipClass }) => (
+                        <span
+                          key={rank}
+                          className={`inline-flex items-center gap-1 sm:gap-1.5 border text-[10px] sm:text-[11px] font-mono font-bold px-2 sm:px-2.5 py-1 rounded-xl shadow-2xs whitespace-nowrap ${chipClass}`}
+                        >
+                          <LeaderboardRankMedalIcon rank={rank} className="w-3.5 h-3.5 shrink-0" />
+                          <LeaderboardGemIcon className="w-3.5 h-3.5 shrink-0" />
+                          <span>+{gems} Gems</span>
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
@@ -273,7 +275,7 @@ export const LeaderboardPage = () => {
                   )}
                 </div>
                 <div className="min-w-0 space-y-0.5">
-                  <p className="font-brand font-black text-xs sm:text-sm truncate">
+                  <p className="font-brand font-black text-xs sm:text-sm leading-snug">
                     {lastWeekReward.claimed
                       ? `Hadiah Juara #${lastWeekReward.rank} ${lastWeekReward.division_name} (Musim #${lastWeekReward.season_week}) sudah diklaim`
                       : `Selamat! Kamu Juara #${lastWeekReward.rank} di ${lastWeekReward.division_name} (Musim #${lastWeekReward.season_week})`}
@@ -308,7 +310,7 @@ export const LeaderboardPage = () => {
           )}
 
           {/* ── 4 GLOBAL LEAGUE DIVISION SELECTOR TABS ── */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
             {LEAGUE_DIVISIONS.map((div) => {
               const isSelected = activeDivision === div.id
               const isUserDivision = userActualDivision === div.id
@@ -320,19 +322,19 @@ export const LeaderboardPage = () => {
                   disabled={isClaimingReward}
                   aria-pressed={isSelected}
                   onClick={() => handleSelectDivision(div.id)}
-                  className={`p-3.5 sm:p-4 rounded-2xl border-2 text-left transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex flex-col justify-between gap-2 relative ${
+                  className={`p-3 sm:p-4 rounded-2xl border-2 text-left transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex flex-col justify-between gap-2.5 relative ${
                     isSelected
                       ? div.activeTabClass
                       : 'bg-white border-slate-200 hover:border-slate-300 active:translate-y-0.5'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="min-w-0">
-                      <span className="font-brand font-black text-xs sm:text-sm text-slate-900 block truncate">
+                  <div className="flex items-start justify-between gap-2 w-full">
+                    <div className="min-w-0 space-y-1">
+                      <span className="font-brand font-black text-xs sm:text-sm text-slate-900 block leading-tight">
                         {div.name}
                       </span>
                       {isUserDivision && (
-                        <span className="mt-1 inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-brand font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-200">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-brand font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-200">
                           Divisimu
                         </span>
                       )}
@@ -344,9 +346,9 @@ export const LeaderboardPage = () => {
                     />
                   </div>
 
-                  <div className="flex items-center gap-1.5 flex-wrap">
+                  <div className="flex flex-col sm:flex-row sm:items-center items-start gap-1 sm:gap-1.5 mt-auto pt-0.5">
                     <span
-                      className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-md inline-block ${
+                      className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-md inline-block whitespace-nowrap ${
                         isSelected
                           ? div.xpBadgeActiveClass
                           : 'bg-slate-100 text-slate-700'
@@ -354,7 +356,7 @@ export const LeaderboardPage = () => {
                     >
                       {div.xpRange}
                     </span>
-                    <span className="text-[10px] font-brand font-bold text-slate-500">
+                    <span className="text-[10px] font-brand font-bold text-slate-500 whitespace-nowrap">
                       {div.levelLabel}
                     </span>
                   </div>

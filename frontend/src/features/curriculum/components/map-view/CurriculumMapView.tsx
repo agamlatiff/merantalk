@@ -372,9 +372,9 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
                 </div>
 
                 {(units.length > 1 || onOpenCommandPalette) && (
-                  <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                  <div className="grid grid-cols-[minmax(0,1fr)_auto] sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
                     {units.length > 1 && (
-                      <div className="flex-1 sm:flex-initial min-w-[160px] sm:w-48">
+                      <div className="col-span-2 sm:col-span-1 sm:flex-initial sm:w-48">
                         <Select
                           value=""
                           onValueChange={(val) => {
@@ -425,9 +425,10 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
                         onClick={onOpenCommandPalette}
                         aria-label="Cari materi atau unit (Ctrl+K)"
                         title="Cari pelajaran atau unit (Ctrl+K)"
-                        className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 border-2 border-slate-200/90 border-b-[3px] border-b-slate-300 text-xs font-brand font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer shrink-0 active:translate-y-0.5 active:border-b-2"
+                        className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border-2 border-slate-200/90 border-b-[3px] border-b-slate-300 text-xs font-brand font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer shrink-0 active:translate-y-0.5 active:border-b-2"
                       >
                         <MagnifyingGlass weight="bold" className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                        <span className="sm:hidden">Cari</span>
                         <kbd className="hidden sm:inline font-mono text-[10px] font-black text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200/80">
                           ⌘K
                         </kbd>
@@ -464,7 +465,7 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
 
       {/* ── FLOATING QUICK-NAV BAR (Sticky Centered in Curriculum Column) ── */}
       {showFloatingNav && units.length > 1 && !hasError && (
-        <div className="sticky bottom-20 md:bottom-5 z-30 flex flex-col items-center pointer-events-none pt-2">
+        <div className="sticky bottom-[84px] md:bottom-5 z-30 flex flex-col items-center pointer-events-none pt-3">
           <div className="pointer-events-auto bg-white/95 backdrop-blur-md border-2 border-blue-200 rounded-2xl p-1.5 shadow-[0_4px_0_0_#DBEAFE,0_12px_24px_-6px_rgba(37,99,235,0.18)] flex items-center gap-1">
             <Popover open={isQuickJumpOpen} onOpenChange={setIsQuickJumpOpen}>
               <PopoverTrigger asChild>

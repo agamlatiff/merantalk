@@ -435,7 +435,7 @@ export const CurriculumPage = () => {
       <AppLeftSidebar />
 
       {/* ── 2. MAIN APP CANVAS (CENTER STAGE + RIGHT SIDEBAR) ── */}
-      <div className="flex-1 min-w-0 flex flex-col xl:flex-row pb-20 md:pb-8 xl:pb-0">
+      <div className="flex-1 min-w-0 flex flex-col xl:flex-row pb-24 md:pb-8 xl:pb-0">
         {/* ══════ CENTER CONTENT STAGE ══════ */}
         <main className="flex-1 min-w-0 px-3.5 sm:px-8 py-4 sm:py-5 pb-12 space-y-4 sm:space-y-5">
           {/* ── CONTEXTUAL TOP BAR ── */}

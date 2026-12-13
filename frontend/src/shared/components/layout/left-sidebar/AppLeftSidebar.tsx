@@ -14,6 +14,7 @@ import { LOGOUT_MUTATION_KEY } from '@/shared/constants/queryKeys'
 import { triggerHaptic } from "@/shared/utils/haptics"
 import { prefetchRouteChunk } from '@/shared/utils/routePrefetch'
 import { useAppLeftSidebar } from "@/shared/hooks/layout/left-sidebar/useAppLeftSidebar"
+import { MobileBottomNav } from './MobileBottomNav'
 import { useIsInsideAppShell } from '@/shared/components/layout/AppShellContext'
 import { GuestLoginPromptModal } from '@/features/auth/components/GuestLoginPromptModal'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -205,38 +206,13 @@ const AppLeftSidebarContent = () => {
         </div>
       </aside>
 
-      {/* ── MOBILE BOTTOM NAVIGATION BAR (Clean Light Mode) ── */}
-      <nav
-        aria-label="Navigasi seluler"
-        className="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t-2 border-slate-200/90 px-2 py-2 z-40 flex items-center justify-between sm:justify-around gap-1 overflow-x-auto shadow-sm"
-      >
-        {navItems.map((item) => {
-          const Icon = item.icon
-
-          return (
-            <Link
-              key={item.label}
-              to={item.href}
-              data-tour={item.tourId}
-              aria-label={item.label}
-              onTouchStart={() => prefetchRouteChunk(item.href)}
-              onClick={(e) => handleNavClick(e, item.requiresAuth)}
-              className={`flex flex-col items-center gap-0.5 p-1.5 min-w-[48px] shrink-0 rounded-xl transition-all relative ${
-                item.isActive ? 'text-blue-600 font-bold' : 'text-slate-500'
-              }`}
-            >
-              <Icon weight={item.isActive ? 'duotone' : 'bold'} className="w-5 h-5" />
-              <span className="text-[10px] font-brand">{item.label}</span>
-              {item.hasBadge && (
-                <span className="absolute top-1 right-2 w-2 h-2 bg-amber-500 rounded-full" />
-              )}
-              {!user && item.requiresAuth && (
-                <span className="absolute top-1 right-1.5 w-2.5 h-2.5 rounded-full bg-slate-700 border border-white" />
-              )}
-            </Link>
-          )
-        })}
-      </nav>
+      {/* ── MOBILE BOTTOM NAVIGATION BAR (4–5 Primary Slots + "Lainnya" Sheet) ── */}
+      <MobileBottomNav
+        navItems={navItems}
+        isAuthenticated={Boolean(user)}
+        onNavClick={handleNavClick}
+        onPrefetch={prefetchRouteChunk}
+      />
 
       {/* ── MERANTALK 3D ACCOUNT SETTINGS MODAL ── */}
       {user && (

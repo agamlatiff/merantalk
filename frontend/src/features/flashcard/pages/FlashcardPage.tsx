@@ -1352,15 +1352,15 @@ export const FlashcardPage = () => {
         )}
 
         {/* Quiet Underline Primary Switcher + Subtle Deck Count */}
-        <div className="flex items-center justify-between gap-4 border-b border-slate-200">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-slate-200">
           <Tabs
             value={lobbyTab}
             onValueChange={(value) => setLobbyTab(value as 'decks' | 'history')}
-            className="gap-0"
+            className="gap-0 max-w-full"
           >
             <TabsList
               aria-label="Tampilan Flashcard"
-              className="inline-flex h-auto items-center gap-5 bg-transparent border-0 p-0 rounded-none"
+              className="inline-flex h-auto items-center gap-3.5 sm:gap-5 bg-transparent border-0 p-0 rounded-none"
             >
               <TabsTrigger
                 value="decks"

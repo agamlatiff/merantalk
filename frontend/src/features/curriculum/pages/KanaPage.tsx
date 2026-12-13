@@ -645,7 +645,7 @@ export const KanaPage = () => {
 
             <Link
               to="/curriculum/ja"
-              className="inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-xl border border-blue-200 bg-blue-50/70 hover:bg-blue-100/70 text-[11px] font-brand font-black text-blue-700 transition-colors shrink-0"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl border border-blue-200 bg-blue-50/70 hover:bg-blue-100/70 text-[11px] font-brand font-black text-blue-700 transition-colors shrink-0 whitespace-nowrap"
             >
               Mulai Unit 0 Jepang
               <ArrowRight weight="bold" className="w-3 h-3" />
@@ -655,7 +655,7 @@ export const KanaPage = () => {
 
         {/* Eye-Catching Illustrated 3-Script Menu (Hiragana / Katakana / Kanji) */}
         <section aria-label="Pilih jenis huruf Jepang" className="space-y-2.5">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div className="grid grid-cols-3 gap-2 sm:gap-3.5">
             {SCRIPT_MENU_META.map((item) => {
               const isActive = activeScript === item.script
               return (
@@ -664,31 +664,31 @@ export const KanaPage = () => {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => handleSelectScript(item.script)}
-                  className={`group relative overflow-hidden rounded-2xl border-2 p-3.5 text-left transition-all cursor-pointer flex items-center gap-3.5 ${
+                  className={`group relative overflow-hidden rounded-2xl border-2 p-2.5 sm:p-3.5 text-center sm:text-left transition-all cursor-pointer flex flex-col sm:flex-row items-center gap-2 sm:gap-3.5 ${
                     isActive ? item.activeCardClass : item.inactiveCardClass
                   }`}
                 >
                   {/* Decorative Slanted Calligraphic Glyph Watermark */}
                   <span
                     aria-hidden="true"
-                    className={`pointer-events-none select-none absolute -right-2 -bottom-4 text-6xl font-black leading-none rotate-12 transition-transform duration-300 group-hover:scale-110 ${item.watermarkClass}`}
+                    className={`pointer-events-none select-none absolute -right-2 -bottom-4 text-5xl sm:text-6xl font-black leading-none rotate-12 transition-transform duration-300 group-hover:scale-110 ${item.watermarkClass}`}
                   >
                     {item.glyph}
                   </span>
 
                   {/* Custom Vector Emblem */}
-                  <div className="relative z-10 transition-transform duration-200 group-hover:scale-105">
+                  <div className="relative z-10 transition-transform duration-200 group-hover:scale-105 shrink-0">
                     {renderScriptMenuEmblem(item.script, isActive)}
                   </div>
 
                   {/* Label + Count Pill + Short Description */}
-                  <div className="relative z-10 min-w-0 flex-1 space-y-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-brand font-black text-sm sm:text-base text-slate-900 leading-tight">
+                  <div className="relative z-10 min-w-0 w-full flex-1 space-y-1">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2">
+                      <span className="font-brand font-black text-xs sm:text-base text-slate-900 leading-tight truncate">
                         {item.title}
                       </span>
                       <span
-                        className={`inline-flex items-center gap-1 text-[10px] font-brand font-black px-2 py-0.5 rounded-full whitespace-nowrap tabular-nums ${
+                        className={`inline-flex items-center justify-center self-center sm:self-auto gap-1 text-[10px] font-brand font-black px-2 py-0.5 rounded-full whitespace-nowrap tabular-nums ${
                           isActive ? item.badgeActiveClass : item.badgeInactiveClass
                         }`}
                       >
@@ -696,11 +696,11 @@ export const KanaPage = () => {
                           <span className="w-2.5 h-2.5 rounded-full border-2 border-current border-t-transparent animate-spin" />
                         )}
                         {isActive && kanaMastered > 0
-                          ? `${kanaMastered}/${kanaTotal} Selesai`
+                          ? `${kanaMastered}/${kanaTotal}`
                           : item.countLabel}
                       </span>
                     </div>
-                    <p className="text-[11px] font-medium text-slate-500 leading-snug line-clamp-2">
+                    <p className="hidden sm:line-clamp-2 text-[11px] font-medium text-slate-500 leading-snug">
                       {item.subtitle}
                     </p>
                   </div>

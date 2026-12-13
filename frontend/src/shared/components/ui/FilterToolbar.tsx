@@ -54,15 +54,24 @@ export const FilterToolbar: FC<FilterToolbarProps> = ({
       aria-label="Filter dan pencarian"
       className={`flex flex-col lg:flex-row lg:items-center justify-between gap-3 ${className}`}
     >
-      <div className="flex flex-wrap items-center gap-2.5 min-w-0">
-        {/* Segmented Control for JLPT Levels */}
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 min-w-0">
+        {/* Segmented Control for Level Tiers (balanced grid on phones, inline stadium bar on sm+) */}
         <div
           role="group"
           aria-label="Filter level"
-          className="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl bg-slate-100/90 border border-slate-200/80 shadow-inner"
+          className={`w-full sm:w-auto sm:inline-flex sm:flex-wrap items-center gap-1 p-1 rounded-2xl bg-slate-100/90 border border-slate-200/80 shadow-inner ${
+            levelOptions.length === 7
+              ? 'grid grid-cols-4'
+              : levelOptions.length === 6
+                ? 'grid grid-cols-3'
+                : levelOptions.length <= 4
+                  ? 'grid grid-cols-2'
+                  : 'flex flex-wrap'
+          }`}
         >
-          {levelOptions.map((opt) => {
+          {levelOptions.map((opt, idx) => {
             const active = selectedLevel === opt.value
+            const isFullSpanLastOn7 = levelOptions.length === 7 && idx === levelOptions.length - 1
             return (
               <button
                 key={opt.value}
@@ -72,16 +81,18 @@ export const FilterToolbar: FC<FilterToolbarProps> = ({
                   triggerHaptic('tap')
                   onSelectLevel(opt.value)
                 }}
-                className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-brand font-black transition-all cursor-pointer active:translate-y-0.5 ${
+                className={`inline-flex items-center justify-center gap-1 sm:gap-1.5 px-1.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-brand font-black transition-all cursor-pointer active:translate-y-0.5 min-w-0 whitespace-nowrap ${
+                  isFullSpanLastOn7 ? 'col-span-2 sm:col-span-1' : ''
+                } ${
                   active
                     ? 'bg-[#2563EB] text-white shadow-[0_2px_0_0_#1D4ED8]'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'
                 }`}
               >
-                <span>{opt.label}</span>
+                <span className="truncate">{opt.label}</span>
                 {typeof opt.count === 'number' && (
                   <span
-                    className={`px-1.5 py-0.5 rounded-md text-[10px] leading-none ${
+                    className={`px-1.5 py-0.5 rounded-md text-[10px] leading-none shrink-0 tabular-nums ${
                       active ? 'bg-white/20 text-white' : 'bg-white text-slate-500 border border-slate-200/70'
                     }`}
                   >
@@ -104,7 +115,7 @@ export const FilterToolbar: FC<FilterToolbarProps> = ({
           >
             <SelectTrigger
               aria-label="Filter kategori"
-              className="h-auto min-w-[160px] pl-3 pr-3 py-2 rounded-2xl bg-white border-2 border-slate-200/90 hover:border-slate-300 text-xs font-brand font-black text-slate-700 shadow-[0_2px_0_0_#E2E8F0]"
+              className="h-auto w-full sm:w-auto min-w-[160px] pl-3 pr-3 py-2 rounded-2xl bg-white border-2 border-slate-200/90 hover:border-slate-300 text-xs font-brand font-black text-slate-700 shadow-[0_2px_0_0_#E2E8F0]"
             >
               <span className="inline-flex items-center gap-2 min-w-0 truncate">
                 <Funnel weight="bold" className="w-3.5 h-3.5 text-slate-500 shrink-0" />
