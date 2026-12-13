@@ -221,7 +221,8 @@ func isValidMidtransStatusCode(code string) bool {
 }
 
 func (u *usecase) HandleMidtransWebhook(ctx context.Context, req *MidtransWebhookRequest, rawBody []byte) error {
-	if strings.TrimSpace(u.cfg.ServerKey) == "" {
+	sigKey := u.cfg.WebhookSignatureKey()
+	if sigKey == "" {
 		return ErrPaymentUnavailable
 	}
 	if req == nil || strings.TrimSpace(req.OrderID) == "" || strings.TrimSpace(req.StatusCode) == "" ||
@@ -229,7 +230,7 @@ func (u *usecase) HandleMidtransWebhook(ctx context.Context, req *MidtransWebhoo
 		return ErrInvalidWebhookPayload
 	}
 
-	expectedSig := ComputeMidtransSignature(req.OrderID, req.StatusCode, req.GrossAmount, u.cfg.ServerKey)
+	expectedSig := ComputeMidtransSignature(req.OrderID, req.StatusCode, req.GrossAmount, sigKey)
 	actualSig := strings.ToLower(strings.TrimSpace(req.SignatureKey))
 	if !hmac.Equal([]byte(expectedSig), []byte(actualSig)) {
 		log.Printf("[SECURITY] midtrans webhook invalid signature for order_id=%s", req.OrderID)

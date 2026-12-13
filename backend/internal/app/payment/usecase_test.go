@@ -316,3 +316,70 @@ func TestPaymentHandler_CrossUserIDOR_Returns404Not403(t *testing.T) {
 		t.Fatalf("expected 401 on invalid webhook signature, got %d", wWh.Code)
 	}
 }
+
+func TestPaymentUsecase_WebhookUsesDedicatedSignatureKey(t *testing.T) {
+	serverKey := "Mid-server-dedicated-snap-key"
+	signatureKey := "SB-Mid-signature-secret-key"
+	repo := newMockPaymentRepo()
+	snap := &mockSnapClient{}
+	cache := &mockCacheInvalidator{}
+	userRepo := user.NewMockRepository()
+
+	uc := NewUsecase(repo, userRepo, snap, cache, config.MidtransConfig{
+		ServerKey:    serverKey,
+		SignatureKey: signatureKey,
+		ClientKey:    "Mid-client-test-key",
+		IsProduction: false,
+	})
+
+	res, err := uc.CreateCheckout(context.Background(), "user-sig", &CheckoutRequest{PlanCode: "monthly"})
+	if err != nil {
+		t.Fatalf("checkout failed: %v", err)
+	}
+
+	// Webhook signed with ServerKey must be rejected when SignatureKey is configured
+	wrongSig := ComputeMidtransSignature(res.OrderID, "200", "49000.00", serverKey)
+	if err := uc.HandleMidtransWebhook(context.Background(), &MidtransWebhookRequest{
+		OrderID:           res.OrderID,
+		StatusCode:        "200",
+		GrossAmount:       "49000.00",
+		SignatureKey:      wrongSig,
+		TransactionStatus: "settlement",
+		Currency:          "IDR",
+	}, nil); !errors.Is(err, ErrInvalidWebhookSignature) {
+		t.Fatalf("expected ErrInvalidWebhookSignature when signed with ServerKey instead of SignatureKey, got %v", err)
+	}
+
+	// Webhook signed with SignatureKey must succeed and grant Pro
+	validSig := ComputeMidtransSignature(res.OrderID, "200", "49000.00", signatureKey)
+	if err := uc.HandleMidtransWebhook(context.Background(), &MidtransWebhookRequest{
+		OrderID:           res.OrderID,
+		StatusCode:        "200",
+		GrossAmount:       "49000.00",
+		SignatureKey:      validSig,
+		TransactionStatus: "settlement",
+		PaymentType:       "qris",
+		TransactionID:     "tx-sig-1",
+		Currency:          "IDR",
+	}, nil); err != nil {
+		t.Fatalf("expected webhook signed with SignatureKey to succeed, got %v", err)
+	}
+	if repo.txs[res.OrderID].Status != "paid" || repo.proGranted["user-sig"] != 30 || len(cache.invalidated) != 1 {
+		t.Fatalf("expected paid + 30 Pro days + 1 cache invalidation, got status=%s days=%d inv=%d",
+			repo.txs[res.OrderID].Status, repo.proGranted["user-sig"], len(cache.invalidated))
+	}
+
+	// Midtrans Dashboard Test Notification signed with SignatureKey must return nil (200 OK)
+	testOrderID := "payment_notif_test_12345"
+	testSig := ComputeMidtransSignature(testOrderID, "200", "10000.00", signatureKey)
+	if err := uc.HandleMidtransWebhook(context.Background(), &MidtransWebhookRequest{
+		OrderID:           testOrderID,
+		StatusCode:        "200",
+		GrossAmount:       "10000.00",
+		SignatureKey:      testSig,
+		TransactionStatus: "settlement",
+		Currency:          "IDR",
+	}, nil); err != nil {
+		t.Fatalf("expected dashboard test notification signed with SignatureKey to succeed, got %v", err)
+	}
+}

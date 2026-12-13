@@ -4,6 +4,7 @@ import "strings"
 
 type MidtransConfig struct {
 	ServerKey    string
+	SignatureKey string
 	ClientKey    string
 	IsProduction bool
 }
@@ -15,9 +16,19 @@ func (c MidtransConfig) SnapBaseURL() string {
 	return "https://app.sandbox.midtrans.com/snap/v1/transactions"
 }
 
+// WebhookSignatureKey returns the dedicated Midtrans Signature Secret Key when configured
+// (Midtrans Multiple Server Keys), falling back to ServerKey for legacy accounts.
+func (c MidtransConfig) WebhookSignatureKey() string {
+	if sig := strings.TrimSpace(c.SignatureKey); sig != "" {
+		return sig
+	}
+	return strings.TrimSpace(c.ServerKey)
+}
+
 func loadMidtransConfig() MidtransConfig {
 	return MidtransConfig{
 		ServerKey:    getEnv("MIDTRANS_SERVER_KEY", ""),
+		SignatureKey: getEnv("MIDTRANS_SIGNATURE_KEY", ""),
 		ClientKey:    getEnv("MIDTRANS_CLIENT_KEY", ""),
 		IsProduction: parseBoolEnv("MIDTRANS_IS_PRODUCTION", false),
 	}
