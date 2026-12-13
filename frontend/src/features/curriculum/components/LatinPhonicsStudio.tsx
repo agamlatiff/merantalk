@@ -794,7 +794,7 @@ export const LatinPhonicsStudio = ({ config }: { config: LatinPhonicsStudioConfi
 
                       <div className="min-w-0 w-full flex-1 space-y-1 relative z-10">
                         <div className="flex items-center justify-center sm:justify-between gap-2">
-                          <span className="font-brand font-black text-[11px] sm:text-sm text-slate-900 leading-tight line-clamp-2">
+                          <span className="font-brand font-black text-[11px] sm:text-sm text-slate-900 leading-tight">
                             {tab.label}
                           </span>
                         </div>
