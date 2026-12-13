@@ -196,7 +196,7 @@ export const LeaderboardPage = () => {
                       ].map(({ rank, gems, chipClass }) => (
                         <span
                           key={rank}
-                          className={`inline-flex items-center justify-center gap-1 sm:gap-1.5 border text-[10px] sm:text-[11px] font-mono font-bold px-1.5 sm:px-2.5 py-1 rounded-xl shadow-2xs whitespace-nowrap ${chipClass}`}
+                          className={`inline-flex items-center justify-center gap-0.5 sm:gap-1.5 border text-[10px] sm:text-[11px] font-mono tracking-tight sm:tracking-normal font-bold px-1 sm:px-2.5 py-1 rounded-xl shadow-2xs whitespace-nowrap ${chipClass}`}
                         >
                           <LeaderboardRankMedalIcon rank={rank} className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
                           <LeaderboardGemIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
