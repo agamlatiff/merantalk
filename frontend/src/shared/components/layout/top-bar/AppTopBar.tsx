@@ -117,34 +117,45 @@ export const AppTopBar = ({
     typeof activeUser?.gems !== 'number'
 
   const normalizedLevelCode = activeLevelCode?.trim() || ''
+  const MOBILE_TRACK_TAGS: Record<string, string> = {
+    ja: 'JP',
+    'en-us': 'EN',
+    'en-gb': 'UK',
+    de: 'DE',
+    zh: 'ZH',
+    fr: 'FR',
+  }
+  const normalizedLangCode = (currentTrackConfig.languageCode ?? '').trim().toLowerCase()
+  const compactTrackTag =
+    MOBILE_TRACK_TAGS[normalizedLangCode] ??
+    (normalizedLangCode ? normalizedLangCode.toUpperCase() : currentTrackConfig.shortTitle)
+  const displayTrackCompactTitle = normalizedLevelCode
+    ? `${compactTrackTag} ${normalizedLevelCode}`
+    : compactTrackTag
+
   const displayTrackTitle = normalizedLevelCode
     ? currentTrackConfig.title.includes('•')
       ? `${currentTrackConfig.title.split('•')[0].trim()} • ${normalizedLevelCode}`
       : `${currentTrackConfig.title} • ${normalizedLevelCode}`
     : currentTrackConfig.title
-  const displayTrackShortTitle = normalizedLevelCode
-    ? currentTrackConfig.title.includes('•')
-      ? `${currentTrackConfig.title.split('•')[0].trim()} ${normalizedLevelCode}`
-      : `${currentTrackConfig.shortTitle} ${normalizedLevelCode}`
-    : currentTrackConfig.shortTitle
 
   const trackLabelContent =
     isTrackLoading && !currentTrackConfig.languageCode ? (
       <>
         <Skeleton className="w-6 h-4 rounded-sm shrink-0" />
-        <Skeleton variant="pill" className="h-3.5 w-24 sm:w-32" />
+        <Skeleton variant="pill" className="h-3.5 w-20 sm:w-32" />
       </>
     ) : (
       <>
-        <div className="w-6 h-4 rounded-sm overflow-hidden flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+        <div className="w-5 sm:w-6 h-3.5 sm:h-4 rounded-sm overflow-hidden flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
           {currentTrackConfig.languageCode ? (
             <LanguageFlagIllustration code={currentTrackConfig.languageCode} compact className="w-full h-full object-contain" />
           ) : (
             <Translate weight="bold" className="w-3.5 h-3.5 text-blue-600" />
           )}
         </div>
-        <span className="text-[11px] sm:text-xs font-brand font-black text-slate-900 leading-tight truncate">
-          <span className="sm:hidden">{displayTrackShortTitle}</span>
+        <span className="text-[11px] sm:text-xs font-brand font-black text-slate-900 leading-tight whitespace-nowrap">
+          <span className="sm:hidden">{displayTrackCompactTitle}</span>
           <span className="hidden sm:inline">{displayTrackTitle}</span>
         </span>
       </>
@@ -153,9 +164,9 @@ export const AppTopBar = ({
   return (
     <div className="flex flex-col gap-2 sm:gap-3 min-w-0 w-full">
       {/* ── TOP / MAIN ROW: TRACK SWITCHER (LEFT) & GAME HUD CHIPS (RIGHT) ── */}
-      <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 min-w-0 w-full">
+      <div className="flex items-center justify-between gap-1.5 sm:gap-2 min-w-0 w-full">
         {/* Left: Track Switcher Pill (interactive only when 2+ languages & handler passed) & Optional Progress (XL) */}
-        <div className="order-1 flex items-center gap-2.5 min-w-0 max-w-full shrink sm:shrink">
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0 min-w-0">
           {canSwitchLanguage && onOpenCourseSwitcher ? (
             <button
               type="button"
@@ -163,14 +174,14 @@ export const AppTopBar = ({
                 triggerHaptic('tap')
                 onOpenCourseSwitcher()
               }}
-              className="flex items-center gap-2 sm:gap-2.5 px-2.5 sm:px-3.5 py-1.5 bg-white border-2 border-slate-200/90 hover:border-blue-400 rounded-2xl shadow-[0_2px_0_0_#CBD5E1] active:shadow-none active:translate-y-0.5 text-xs font-brand font-black text-slate-800 transition-all cursor-pointer group shrink min-w-0"
+              className="flex items-center gap-1.5 sm:gap-2.5 px-2 sm:px-3.5 py-1.5 bg-white border-2 border-slate-200/90 hover:border-blue-400 rounded-2xl shadow-[0_2px_0_0_#CBD5E1] active:shadow-none active:translate-y-0.5 text-xs font-brand font-black text-slate-800 transition-all cursor-pointer group shrink-0"
               title="Bahasa dan jalur belajar saat ini. Klik untuk beralih."
             >
               {trackLabelContent}
-              <CaretDown weight="bold" className="w-3.5 h-3.5 text-blue-500 group-hover:text-blue-600 transition-colors shrink-0 ml-0.5" />
+              <CaretDown weight="bold" className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-blue-500 group-hover:text-blue-600 transition-colors shrink-0" />
             </button>
           ) : (
-            <div className="flex items-center gap-2 sm:gap-2.5 px-2.5 sm:px-3.5 py-1.5 bg-white border-2 border-slate-200/90 rounded-2xl shadow-2xs text-xs font-brand font-black text-slate-800 shrink min-w-0">
+            <div className="flex items-center gap-1.5 sm:gap-2.5 px-2 sm:px-3.5 py-1.5 bg-white border-2 border-slate-200/90 rounded-2xl shadow-2xs text-xs font-brand font-black text-slate-800 shrink-0">
               {trackLabelContent}
             </div>
           )}
@@ -190,28 +201,22 @@ export const AppTopBar = ({
         </div>
 
         {/* ── RIGHT: GAME STATUS HUD (AUTH) OR CONVERSION PILLS (GUEST) ── */}
-        <div
-          className={
-            activeUser
-              ? 'contents sm:flex sm:items-center sm:gap-2 shrink-0'
-              : 'order-2 ml-auto sm:ml-0 flex items-center gap-1.5 sm:gap-2 shrink-0'
-          }
-        >
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           {activeUser ? (
-            <div className="order-3 basis-full w-full sm:basis-auto sm:w-auto sm:order-none bg-white border-2 border-slate-200/90 rounded-2xl p-1 sm:p-1.5 flex items-center justify-between sm:justify-start gap-1 sm:gap-1.5 shadow-2xs shrink-0">
+            <div className="bg-white border-2 border-slate-200/90 rounded-2xl p-1 sm:p-1.5 flex items-center gap-1 sm:gap-1.5 shadow-2xs shrink-0">
               {/* Streak Fire Chip */}
               <div
-                className="flex-1 sm:flex-initial justify-center flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-xl bg-orange-50/90 border border-orange-200/80 text-orange-600 font-brand font-black text-[11px] sm:text-xs shrink-0 whitespace-nowrap shadow-2xs"
+                className="flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-xl bg-orange-50/90 border border-orange-200/80 text-orange-600 font-brand font-black text-[11px] sm:text-xs shrink-0 whitespace-nowrap shadow-2xs"
                 title={`Streak Belajar: ${userStreak} Hari`}
               >
                 <Fire weight="fill" className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-orange-500 shrink-0" />
                 <SlidingNumber value={userStreak} animateOnMount={false} />
-                <span>&nbsp;Hari</span>
+                <span className="hidden sm:inline">&nbsp;Hari</span>
               </div>
 
               {/* Gems Diamond Chip */}
               <div
-                className="flex-1 sm:flex-initial justify-center flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-xl bg-cyan-50/90 border border-cyan-200/80 text-cyan-700 font-brand font-black text-[11px] sm:text-xs shrink-0 whitespace-nowrap shadow-2xs"
+                className="flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-xl bg-cyan-50/90 border border-cyan-200/80 text-cyan-700 font-brand font-black text-[11px] sm:text-xs shrink-0 whitespace-nowrap shadow-2xs"
                 title={`Saldo Gems: ${resolvedUserGems} Gems`}
               >
                 <GemIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
@@ -327,21 +332,21 @@ export const AppTopBar = ({
                 triggerHaptic('tap')
                 onOpenMobileSidebar()
               }}
-              className={`xl:hidden order-2 ${activeUser ? 'ml-auto sm:ml-0' : ''} w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-b from-amber-400 via-amber-500 to-amber-600 hover:from-amber-500 hover:to-amber-700 text-white shadow-[0_3px_0_0_#B45309] active:shadow-none active:translate-y-0.5 border-2 border-amber-300/90 flex items-center justify-center shrink-0 transition-all cursor-pointer relative group`}
+              className="xl:hidden w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-b from-amber-400 via-amber-500 to-amber-600 hover:from-amber-500 hover:to-amber-700 text-white shadow-[0_2px_0_0_#B45309] sm:shadow-[0_3px_0_0_#B45309] active:shadow-none active:translate-y-0.5 border-2 border-amber-300/90 flex items-center justify-center shrink-0 transition-all cursor-pointer relative group"
               title="Buka Misi Harian, Streak, & Peti Hadiah"
               aria-label="Buka Menu Misi & Peti Hadiah"
             >
-              <Gift weight="fill" className="w-5 h-5 sm:w-5.5 sm:h-5.5 text-white drop-shadow-xs" />
+              <Gift weight="fill" className="w-4 h-4 sm:w-5.5 sm:h-5.5 text-white drop-shadow-xs" />
               <span
                 aria-hidden="true"
-                className="absolute -top-1 -right-1 inline-flex rounded-full h-3 w-3 bg-red-500 border-2 border-white shadow-2xs"
+                className="absolute -top-1 -right-1 inline-flex rounded-full h-2.5 w-2.5 sm:h-3 sm:w-3 bg-red-500 border-2 border-white shadow-2xs"
               />
             </button>
           )}
 
-          {/* Mobile (< md) Account Menu Button: Settings & Logout */}
+              {/* Mobile (< md) Account Menu Button: Settings & Logout */}
           {activeUser && (
-            <div className={`md:hidden order-2 ${!onOpenMobileSidebar ? 'ml-auto' : ''}`}>
+            <div className="md:hidden shrink-0">
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <button
@@ -349,7 +354,7 @@ export const AppTopBar = ({
                     onClick={() => triggerHaptic('tap')}
                     aria-label="Menu Akun & Pengaturan"
                     title="Pengaturan Akun & Keluar"
-                    className="relative flex items-center justify-center p-1 rounded-2xl bg-white border-2 border-slate-200/90 hover:border-blue-400 shadow-[0_2px_0_0_#CBD5E1] active:shadow-none active:translate-y-0.5 transition-all cursor-pointer"
+                    className="relative flex items-center justify-center p-0.5 sm:p-1 rounded-xl sm:rounded-2xl bg-white border-2 border-slate-200/90 hover:border-blue-400 shadow-[0_2px_0_0_#CBD5E1] active:shadow-none active:translate-y-0.5 transition-all cursor-pointer"
                   >
                     <UserAvatar
                       user={activeUser}

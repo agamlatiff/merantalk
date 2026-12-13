@@ -212,7 +212,7 @@ export const StudyGoalBanner = ({
                   ? `Pasang target belajar ${languageName}`
                   : `Ubah target ${targetShortLabel} ${languageName}`
               }
-              className={`group relative inline-flex items-center justify-center gap-1.5 h-8 px-2 sm:px-0 sm:w-8 rounded-xl border border-b-[2px] active:translate-y-0.5 active:border-b text-xs font-brand font-black transition-all cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+              className={`group relative inline-flex items-center justify-center w-8 h-8 rounded-xl border border-b-[2px] active:translate-y-0.5 active:border-b text-xs font-brand font-black transition-all cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                 !goal.has_goal
                   ? 'bg-gradient-to-b from-sky-50 to-blue-50/90 hover:from-blue-50 hover:to-blue-100/80 border-blue-200/90 border-b-blue-300 text-blue-900'
                   : isTargetReached
@@ -226,13 +226,10 @@ export const StudyGoalBanner = ({
                 shadow={false}
                 className="group-hover:scale-110 transition-transform"
               />
-              <span className="sm:hidden text-[11px] font-brand font-black whitespace-nowrap">
-                {goal.has_goal ? targetShortLabel : 'Target'}
-              </span>
               {goal.has_goal && (
                 <span
                   aria-hidden="true"
-                  className={`hidden sm:block absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full border-2 border-white ${
+                  className={`absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full border-2 border-white ${
                     isTargetReached ? 'bg-emerald-500' : 'bg-blue-500'
                   }`}
                 />

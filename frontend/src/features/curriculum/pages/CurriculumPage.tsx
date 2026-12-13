@@ -294,7 +294,7 @@ export const CurriculumPage = () => {
                       disabled={status.isSwitchingLanguage}
                       aria-pressed={isActive}
                       onClick={() => actions.handleSelectLevel(code)}
-                      className={`inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 h-7 rounded-lg text-[11px] font-brand font-black transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                      className={`inline-flex items-center justify-center gap-0.5 sm:gap-1 px-1.5 sm:px-2.5 h-7 rounded-lg text-[11px] font-brand font-black transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                         isActive
                           ? 'bg-[#2563EB] text-white shadow-[0_2px_0_0_#1D4ED8]'
                           : !access.allowed
@@ -347,14 +347,14 @@ export const CurriculumPage = () => {
         )}
 
         {hasRightActionIcons && (
-          <div className="flex items-center flex-wrap gap-1.5">
+          <div className="flex items-center flex-wrap gap-1 sm:gap-1.5">
             {studioMeta && (
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Link
                     to={studioMeta.route}
                     aria-label={studioMeta.title}
-                    className="group inline-flex items-center justify-center gap-1.5 h-8 px-2 sm:px-0 sm:w-8 rounded-xl bg-gradient-to-b from-emerald-50 to-teal-50/90 hover:from-emerald-100/80 hover:to-teal-50 border border-emerald-200/90 border-b-[2px] border-b-emerald-300 active:translate-y-0.5 active:border-b text-emerald-950 transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                    className="group inline-flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-b from-emerald-50 to-teal-50/90 hover:from-emerald-100/80 hover:to-teal-50 border border-emerald-200/90 border-b-[2px] border-b-emerald-300 active:translate-y-0.5 active:border-b text-emerald-950 transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                   >
                     <StickerIcon
                       kind={studioMeta.usesBrushSticker ? 'brush' : 'headphones'}
@@ -362,9 +362,6 @@ export const CurriculumPage = () => {
                       shadow={false}
                       className="group-hover:scale-110 transition-transform"
                     />
-                    <span className="sm:hidden text-[11px] font-brand font-black whitespace-nowrap">
-                      {studioMeta.mobileLabel}
-                    </span>
                   </Link>
                 </TooltipTrigger>
                 <TooltipContent side="bottom">
@@ -386,7 +383,7 @@ export const CurriculumPage = () => {
                   <Link
                     to={`/exam/${encodeURIComponent(activeLanguage.code.trim().toLowerCase())}/${encodeURIComponent(curriculum.selectedLevelCode.trim().toLowerCase())}`}
                     aria-label={`Ujian Kesiapan ${curriculum.selectedLevelCode}`}
-                    className="group inline-flex items-center justify-center gap-1.5 h-8 px-2 sm:px-0 sm:w-8 rounded-xl bg-gradient-to-b from-amber-50 to-yellow-50/90 hover:from-amber-100/80 hover:to-yellow-50 border border-amber-200/90 border-b-[2px] border-b-amber-300 active:translate-y-0.5 active:border-b text-amber-950 transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                    className="group inline-flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-b from-amber-50 to-yellow-50/90 hover:from-amber-100/80 hover:to-yellow-50 border border-amber-200/90 border-b-[2px] border-b-amber-300 active:translate-y-0.5 active:border-b text-amber-950 transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
                   >
                     <StickerIcon
                       kind="certificate"
@@ -394,9 +391,6 @@ export const CurriculumPage = () => {
                       shadow={false}
                       className="group-hover:scale-110 transition-transform"
                     />
-                    <span className="sm:hidden text-[11px] font-brand font-black whitespace-nowrap">
-                      Ujian {curriculum.selectedLevelCode}
-                    </span>
                   </Link>
                 </TooltipTrigger>
                 <TooltipContent side="bottom">
