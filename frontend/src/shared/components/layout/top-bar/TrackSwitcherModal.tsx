@@ -17,6 +17,17 @@ import { triggerHaptic } from '@/shared/utils/haptics'
 import type { CareerTrackOption } from '@/features/curriculum/types/curriculum'
 import { useCurriculumSwitcherModal } from '@/features/curriculum/hooks/useCurriculumSwitcherModal'
 import { LanguageFlagIllustration } from '@/features/onboarding/components/illustrations/FlagIllustrations'
+import { getLanguageCatalogMeta } from '@/shared/constants/languageCatalog'
+import { MERA_MASCOT_IMAGES } from '@/shared/assets/meraMascots'
+
+const TRACK_CARD_ACCENTS: Record<string, { borderBar: string; pill: string }> = {
+  ja: { borderBar: 'bg-rose-500', pill: 'bg-rose-50 text-rose-700 border-rose-200/90' },
+  'en-us': { borderBar: 'bg-blue-600', pill: 'bg-blue-50 text-blue-700 border-blue-200/90' },
+  'en-gb': { borderBar: 'bg-indigo-600', pill: 'bg-indigo-50 text-indigo-700 border-indigo-200/90' },
+  de: { borderBar: 'bg-amber-500', pill: 'bg-amber-50 text-amber-800 border-amber-200/90' },
+  zh: { borderBar: 'bg-red-500', pill: 'bg-red-50 text-red-700 border-red-200/90' },
+  fr: { borderBar: 'bg-sky-600', pill: 'bg-sky-50 text-sky-700 border-sky-200/90' },
+}
 
 export interface TrackSwitcherModalProps {
   isOpen: boolean
@@ -81,6 +92,11 @@ const TrackSwitcherDialog = ({
     const completed = stats?.completed ?? 0
     const total = stats?.total ?? 0
     const percent = total > 0 ? Math.min(100, Math.round((completed / total) * 100)) : 0
+    const langMeta = getLanguageCatalogMeta(track.languageCode, track.title)
+    const accent = TRACK_CARD_ACCENTS[(track.languageCode ?? '').toLowerCase()] ?? {
+      borderBar: 'bg-blue-500',
+      pill: 'bg-slate-100 text-slate-700 border-slate-200/90',
+    }
 
     return (
       <button
@@ -92,17 +108,35 @@ const TrackSwitcherDialog = ({
           triggerHaptic('tap')
           setSelectedTrack(track.id)
         }}
-        className={`group text-left rounded-2xl p-4 border-2 transition-all cursor-pointer disabled:cursor-not-allowed disabled:opacity-65 flex flex-col justify-between gap-3 ${
+        className={`group relative overflow-hidden text-left rounded-2xl p-4 border-2 border-b-[3px] transition-all cursor-pointer disabled:cursor-not-allowed disabled:opacity-65 flex flex-col justify-between gap-3 ${
           isSelected
-            ? 'bg-blue-50/70 border-[#2563EB] shadow-sm -translate-y-0.5'
+            ? 'bg-gradient-to-br from-blue-50/90 via-white to-sky-50/70 border-[#2563EB] border-b-[#1D4ED8] shadow-[0_6px_16px_rgba(37,99,235,0.12)] -translate-y-0.5'
             : isUnenrolled
-              ? 'bg-slate-50/70 enabled:hover:bg-white border-slate-200 enabled:hover:border-blue-300'
-              : 'bg-white enabled:hover:bg-slate-50 border-slate-200 enabled:hover:border-blue-300'
+              ? 'bg-slate-50/75 enabled:hover:bg-white border-slate-200/90 border-b-slate-300 enabled:hover:border-blue-300'
+              : 'bg-white enabled:hover:bg-slate-50/80 border-slate-200/90 border-b-slate-300 enabled:hover:border-blue-300'
         }`}
       >
-        <div className="flex items-start justify-between gap-2 w-full">
-          <div className="w-14 h-10 rounded-xl border border-slate-200 bg-white overflow-hidden flex items-center justify-center shrink-0">
-            <LanguageFlagIllustration code={track.languageCode} className="w-full h-full object-contain" />
+        <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-1 ${accent.borderBar}`} />
+
+        <div className="flex items-start justify-between gap-2 w-full pt-0.5">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="relative w-13 h-9 rounded-xl overflow-hidden shadow-[0_2px_8px_rgba(15,23,42,0.12)] ring-1 ring-slate-900/10 bg-slate-100 shrink-0 group-hover:scale-105 transition-transform">
+              <LanguageFlagIllustration
+                code={track.languageCode}
+                fullBleed
+                className="w-full h-full"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/30 via-transparent to-slate-900/10"
+              />
+            </div>
+
+            <span
+              className={`px-2 py-0.5 rounded-lg border text-[10px] font-brand font-black tracking-tight whitespace-nowrap ${accent.pill}`}
+            >
+              {langMeta.examShort}
+            </span>
           </div>
 
           {isSelected ? (
@@ -111,7 +145,7 @@ const TrackSwitcherDialog = ({
               <span>{isCurrent ? 'Aktif' : 'Dipilih'}</span>
             </span>
           ) : isUnenrolled ? (
-            <span className="bg-slate-100 text-slate-600 font-brand font-bold text-[10px] px-2 py-0.5 rounded-full inline-flex items-center gap-1 shrink-0">
+            <span className="bg-white border border-slate-200 text-slate-600 font-brand font-bold text-[10px] px-2 py-0.5 rounded-full inline-flex items-center gap-1 shrink-0">
               <LockSimple weight="bold" className="w-2.5 h-2.5 text-blue-600" />
               <span>Daftar</span>
             </span>
@@ -166,15 +200,22 @@ const TrackSwitcherDialog = ({
           className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 bg-white rounded-3xl border-2 border-slate-200/90 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col select-none focus:outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95"
         >
           {/* Header */}
-          <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/70 shrink-0">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600">
-                <Translate weight="bold" className="w-5 h-5" />
+          <div className="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-3 bg-gradient-to-r from-sky-50/70 via-white to-blue-50/50 shrink-0">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-12 h-12 rounded-2xl bg-white border-2 border-blue-200/80 shadow-xs flex items-center justify-center shrink-0 overflow-hidden p-0.5">
+                <img
+                  src={MERA_MASCOT_IMAGES.explorer}
+                  alt="Mera Penjelajah Bahasa"
+                  className="w-full h-full object-contain select-none"
+                />
               </div>
-              <div>
-                <DialogTitle className="font-brand font-black text-lg text-slate-900">
-                  Ganti Bahasa
-                </DialogTitle>
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <Translate weight="bold" className="w-4 h-4 text-blue-600 shrink-0" />
+                  <DialogTitle className="font-brand font-black text-base sm:text-lg text-slate-900">
+                    Ganti Bahasa
+                  </DialogTitle>
+                </div>
                 <DialogDescription className="text-xs sm:text-sm text-slate-500 font-medium">
                   Progres tiap bahasa tersimpan terpisah.
                 </DialogDescription>

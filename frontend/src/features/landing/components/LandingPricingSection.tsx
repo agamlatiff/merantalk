@@ -10,6 +10,7 @@ import {
   UserCircle,
 } from '@phosphor-icons/react'
 import { BorderBeamGlow } from '@/shared/components/ui/VoiceVisualizer'
+import { BillingCycleSelector } from '@/features/pricing/components/BillingCycleSelector'
 import {
   FREE_TIER_FEATURES,
   GUEST_TIER_FEATURES,
@@ -54,40 +55,10 @@ export const LandingPricingSection = () => {
 
         {/* Billing Cycle Toggle */}
         <div className="mt-8 sm:mt-10 flex justify-center">
-          <div
-            role="group"
-            aria-label="Pilih siklus langganan Merantalk Pro"
-            className="inline-flex flex-wrap sm:flex-nowrap items-center justify-center gap-1.5 rounded-2xl bg-white border-2 border-slate-200/90 p-1.5 shadow-[0_4px_0_0_#E2E8F0] max-w-full"
-          >
-            {PRO_BILLING_OPTIONS.map((option) => {
-              const isActive = option.id === selectedCycle
-
-              return (
-                <button
-                  key={option.id}
-                  type="button"
-                  aria-pressed={isActive}
-                  onClick={() => setSelectedCycle(option.id)}
-                  className={`inline-flex items-center justify-center gap-2 rounded-xl px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-brand font-bold transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/40 ${
-                    isActive
-                      ? 'bg-[#2563EB] text-white shadow-[0_3px_0_0_#1D4ED8]'
-                      : 'text-[#475569] hover:text-[#1E293B] hover:bg-slate-50'
-                  }`}
-                >
-                  <span>{option.label}</span>
-                  <span
-                    className={`rounded-full px-2 py-0.5 text-[10px] sm:text-[11px] font-bold whitespace-nowrap leading-none ${
-                      isActive
-                        ? 'bg-amber-300 text-amber-950'
-                        : 'bg-amber-50 text-amber-800 border border-amber-200/90'
-                    }`}
-                  >
-                    {option.badge}
-                  </span>
-                </button>
-              )
-            })}
-          </div>
+          <BillingCycleSelector
+            selectedCycle={selectedCycle}
+            onSelectCycle={setSelectedCycle}
+          />
         </div>
 
         {/* 3 Consistent Tier Cards */}

@@ -31,10 +31,14 @@ const resolveStudioRouteLanguageCode = (pathname: string): string | null => {
 export const useActiveLanguageCode = (): string => {
   const userId = useAuthStore((state) => state.user?.id ?? 'anonymous')
   const guestPreferredLanguageId = useGuestTrialStore((state) => state.preferredLanguageId)
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
   const { languageId: routeLanguageId } = useParams<{ languageId?: string }>()
   const isGuest = userId === 'anonymous'
   const studioLang = resolveStudioRouteLanguageCode(pathname)
+  const queryLangParam = useMemo(
+    () => new URLSearchParams(search).get('lang')?.trim().toLowerCase() ?? '',
+    [search]
+  )
 
   const enrollmentsQuery = useQuery({
     queryKey: getLanguageEnrollmentsQueryKey(userId),
@@ -59,25 +63,25 @@ export const useActiveLanguageCode = (): string => {
 
     if (!isGuest) {
       const enrollments = enrollmentsQuery.data ?? []
-      if (routeLanguageId) {
-        const requested = routeLanguageId.trim().toLowerCase()
+      const explicitLang = (routeLanguageId || queryLangParam).trim().toLowerCase()
+      if (explicitLang) {
         const matched = enrollments.find(
           (item) =>
-            item.language_id?.toLowerCase() === requested ||
-            item.language?.code?.trim().toLowerCase() === requested
+            item.language_id?.toLowerCase() === explicitLang ||
+            item.language?.code?.trim().toLowerCase() === explicitLang
         )
         if (matched?.language?.code) {
           return matched.language.code.trim().toLowerCase()
         }
         const catalogMatched = (languagesQuery.data ?? []).find(
           (item) =>
-            item.id?.toLowerCase() === requested ||
-            item.code?.trim().toLowerCase() === requested
+            item.id?.toLowerCase() === explicitLang ||
+            item.code?.trim().toLowerCase() === explicitLang
         )
         if (catalogMatched?.code) {
           return catalogMatched.code.trim().toLowerCase()
         }
-        const slugResolved = resolveLanguageCodeFromSlug(requested)
+        const slugResolved = resolveLanguageCodeFromSlug(explicitLang)
         if (slugResolved) {
           return slugResolved
         }
@@ -87,7 +91,7 @@ export const useActiveLanguageCode = (): string => {
     }
 
     const languages = languagesQuery.data ?? []
-    const requested = (routeLanguageId || guestPreferredLanguageId || '').trim().toLowerCase()
+    const requested = (routeLanguageId || queryLangParam || guestPreferredLanguageId || '').trim().toLowerCase()
     const target = resolveDefaultGuestLanguage(languages, requested)
     return target?.code?.trim().toLowerCase() || 'ja'
   }, [
@@ -95,6 +99,7 @@ export const useActiveLanguageCode = (): string => {
     guestPreferredLanguageId,
     isGuest,
     languagesQuery.data,
+    queryLangParam,
     routeLanguageId,
     studioLang,
   ])

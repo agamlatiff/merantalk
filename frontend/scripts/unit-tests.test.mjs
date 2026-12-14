@@ -35,7 +35,9 @@ import {
 } from '../src/shared/constants/languageCatalog.ts'
 
 import {
+  computeTraceScore,
   evaluateInkAgainstGlyphMask,
+  getTracePraiseLabel,
   validateKanaTrace,
 } from '../src/features/curriculum/utils/kanaTraceValidator.ts'
 
@@ -452,6 +454,22 @@ describe('kanaTraceValidator stroke order, direction & mask checks', () => {
     const mismatched = evaluateInkAgainstGlyphMask(disjointUser, glyphRgba, size)
     assert.equal(mismatched.precision, 0)
     assert.equal(mismatched.coverage, 0)
+  })
+
+  it('computes calligraphy accuracy scores and encouraging praise labels', () => {
+    assert.equal(
+      computeTraceScore({ userInkCells: 200, glyphCells: 200, precision: 0.96, coverage: 0.94 }),
+      95
+    )
+    assert.equal(
+      computeTraceScore({ userInkCells: 180, glyphCells: 200, precision: 0.8, coverage: 0.8 }),
+      80
+    )
+    assert.equal(computeTraceScore(undefined), 88)
+
+    assert.equal(getTracePraiseLabel(95).badge, 'Kaligrafi Sempurna')
+    assert.equal(getTracePraiseLabel(82).badge, 'Tulisan Bagus!')
+    assert.equal(getTracePraiseLabel(65).badge, 'Tersimpan Rapi!')
   })
 })
 

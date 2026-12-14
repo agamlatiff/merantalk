@@ -176,3 +176,23 @@ export const LANDING_FAQ_ITEMS: readonly FaqItem[] = [
     a: 'Pengguna Gratis mengikuti alur unit terstruktur secara bertahap agar fondasi tetap kuat, sementara pengguna Merantalk Pro bebas melompat ke unit, level, atau topik mana pun (termasuk N2–N1, B2–C2, dan HSK 4–6) kapan saja.',
   },
 ] as const
+
+export const PAYMENT_STATUS_BADGE_MAP: Record<string, { label: string; className: string }> = {
+  paid: { label: 'Berhasil', className: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
+  pending: { label: 'Menunggu', className: 'bg-amber-100 text-amber-800 border-amber-200' },
+  failed: { label: 'Gagal', className: 'bg-rose-100 text-rose-800 border-rose-200' },
+  expired: { label: 'Kedaluwarsa', className: 'bg-slate-100 text-slate-600 border-slate-200' },
+  cancelled: { label: 'Dibatalkan', className: 'bg-slate-100 text-slate-600 border-slate-200' },
+  refunded: { label: 'Dikembalikan', className: 'bg-indigo-100 text-indigo-800 border-indigo-200' },
+}
+
+export function formatProExpiryDate(isoDate?: string | null): string | null {
+  if (!isoDate) return null
+  const parsed = new Date(isoDate)
+  if (Number.isNaN(parsed.getTime())) return null
+  return parsed.toLocaleDateString('id-ID', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  })
+}

@@ -463,6 +463,17 @@ export const KanaPage = () => {
     )
   }, [activeScript, activeSubTab, groupedRows, searchQuery, statusFilter])
 
+  const nextKanaChar = useMemo(() => {
+    const pool = visibleRows.flatMap((row) => row.items)
+    const list = pool.length > 0 ? pool : characters
+    if (!selectedChar || list.length <= 1) return null
+    const idx = list.findIndex(
+      (item) => item.character === selectedChar.character && item.script === selectedChar.script
+    )
+    if (idx < 0) return list[0]
+    return list[(idx + 1) % list.length]
+  }, [characters, selectedChar, visibleRows])
+
   const handleSelectSubTab = (tab: KanaSubTab) => {
     if (activeScript === 'kanji') return
     triggerHaptic('tap')
@@ -1167,6 +1178,12 @@ export const KanaPage = () => {
                       isSaving={
                         practiceMutation.isPending &&
                         practiceMutation.variables?.some((v) => v.character === selectedChar.character) === true
+                      }
+                      nextCharacterLabel={
+                        nextKanaChar ? `${nextKanaChar.character} (${nextKanaChar.romaji})` : undefined
+                      }
+                      onNextCharacter={
+                        nextKanaChar ? () => handleSelectCell(nextKanaChar) : undefined
                       }
                       onMarkPracticed={handleMarkSelectedPracticed}
                     />

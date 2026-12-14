@@ -1,5 +1,6 @@
 import { useState, type FC } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useQuery } from '@tanstack/react-query'
 import { AccessibleModal } from '@/shared/components/ui/AccessibleModal'
 import {
   X,
@@ -16,6 +17,9 @@ import {
   Clock,
   LockKey,
   CaretDown,
+  Crown,
+  Receipt,
+  ArrowRight,
 } from '@phosphor-icons/react'
 import { Button3D } from "@/shared/components/ui/Button3D"
 import { Switch } from '@/components/ui/switch'
@@ -24,8 +28,15 @@ import { UserAvatar } from './UserAvatar'
 import { triggerHaptic } from "@/shared/utils/haptics"
 import { useAudioStore } from "@/shared/store/audioStore"
 import { computeXpLevelProgress } from "@/shared/utils/progression"
+import { isUserPro } from "@/shared/utils/levelAccess"
 import { sanitizeAxiosErrorMessage } from "@/shared/services/api"
 import { authService } from "@/features/auth/services/authService"
+import {
+  PAYMENT_TRANSACTIONS_QUERY_KEY,
+  paymentService,
+} from "@/features/pricing/services/paymentService"
+import { TransactionHistoryList } from "@/features/pricing/components/TransactionHistoryList"
+import { formatProExpiryDate } from "@/features/pricing/constants/pricingCatalog"
 import {
   DAILY_GOAL_MINUTES_OPTIONS,
   useSettingsModal,
@@ -61,6 +72,17 @@ export const SettingsModal: FC<SettingsModalProps> = (props) => {
   } = useSettingsModal(props)
 
   const { audioMode, setAudioMode, autoPlayVoice, toggleAutoPlayVoice } = useAudioStore()
+
+  // Collapsible Subscription & Transaction History state (moved from Pricing page clutter)
+  const [isBillingOpen, setIsBillingOpen] = useState(false)
+  const isPro = isUserPro(user)
+  const formattedProExpiry = formatProExpiryDate(user?.subscription_expires_at)
+  const { data: billingTransactions = [], isLoading: billingTransactionsLoading } = useQuery({
+    queryKey: [...PAYMENT_TRANSACTIONS_QUERY_KEY, user?.id ?? 'guest'],
+    queryFn: () => paymentService.listTransactions(),
+    enabled: Boolean(isOpen && isBillingOpen && user),
+    staleTime: 30_000,
+  })
 
   // Collapsible Change Password state (AUTH-13 Phase 1)
   const [isPasswordOpen, setIsPasswordOpen] = useState(false)
@@ -506,7 +528,87 @@ export const SettingsModal: FC<SettingsModalProps> = (props) => {
           </div>
         </form>
 
-        {/* ── 4. KEAMANAN AKUN: GANTI KATA SANDI (COLLAPSIBLE) ── */}
+        {/* ── 4. LANGGANAN & RIWAYAT PEMBAYARAN (COLLAPSIBLE) ── */}
+        {user && (
+          <Collapsible
+            open={isBillingOpen}
+            onOpenChange={(open) => {
+              triggerHaptic('tap')
+              setIsBillingOpen(open)
+            }}
+            className="pt-3 border-t border-slate-200/80 space-y-3"
+          >
+            <CollapsibleTrigger asChild>
+              <button
+                type="button"
+                className="w-full flex items-center justify-between gap-2 text-left py-1.5 px-2 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer"
+              >
+                <span className="flex items-center gap-2 text-xs font-brand font-black uppercase text-slate-700 tracking-wider min-w-0">
+                  <Receipt weight="bold" className="w-4 h-4 text-blue-600 shrink-0" />
+                  <span className="truncate">Langganan &amp; Pembayaran</span>
+                </span>
+                <span className="flex items-center gap-2 shrink-0">
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-brand font-black ${
+                      isPro
+                        ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                        : 'bg-slate-100 text-slate-600 border border-slate-200'
+                    }`}
+                  >
+                    {isPro ? 'Pro Aktif' : 'Gratis'}
+                  </span>
+                  <CaretDown
+                    weight="bold"
+                    className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${
+                      isBillingOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </span>
+              </button>
+            </CollapsibleTrigger>
+
+            <CollapsibleContent>
+              <div className="rounded-2xl bg-slate-50 border border-slate-200/80 overflow-hidden">
+                <div className="px-3.5 py-2.5 border-b border-slate-200/70 bg-white flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <Crown
+                      weight="fill"
+                      className={`w-4 h-4 shrink-0 ${isPro ? 'text-amber-500' : 'text-slate-400'}`}
+                    />
+                    <span className="text-xs font-brand font-black text-slate-800">
+                      {isPro
+                        ? formattedProExpiry
+                          ? `Pro Aktif s.d. ${formattedProExpiry}`
+                          : 'Merantalk Pro Selamanya'
+                        : 'Paket Gratis (Dasar)'}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      triggerHaptic('tap')
+                      onClose()
+                      navigate('/pricing')
+                    }}
+                    className="inline-flex items-center gap-1 text-[11px] font-brand font-black text-blue-600 hover:text-blue-800 cursor-pointer shrink-0"
+                  >
+                    <span>{isPro ? 'Perpanjang' : 'Upgrade Pro'}</span>
+                    <ArrowRight weight="bold" className="w-3 h-3" />
+                  </button>
+                </div>
+
+                <TransactionHistoryList
+                  transactions={billingTransactions}
+                  isLoading={billingTransactionsLoading}
+                  compact
+                  limit={5}
+                />
+              </div>
+            </CollapsibleContent>
+          </Collapsible>
+        )}
+
+        {/* ── 5. KEAMANAN AKUN: GANTI KATA SANDI (COLLAPSIBLE) ── */}
         <Collapsible
           open={isPasswordOpen}
           onOpenChange={(open) => {

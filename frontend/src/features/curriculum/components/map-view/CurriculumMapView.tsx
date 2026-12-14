@@ -372,7 +372,7 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
                 </div>
 
                 {(units.length > 1 || onOpenCommandPalette) && (
-                  <div className="grid grid-cols-[minmax(0,1fr)_auto] sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
+                  <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
                     {units.length > 1 && (
                       <div className="col-span-2 sm:col-span-1 sm:flex-initial sm:w-48">
                         <Select
@@ -387,7 +387,7 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
                           <SelectTrigger
                             id="map-unit-jump-select"
                             aria-label="Pilih Unit Kurikulum"
-                            className="w-full bg-white hover:bg-slate-50 border-2 border-slate-200/90 shadow-2xs"
+                            className="w-full h-9.5 rounded-xl bg-white hover:bg-slate-50 border-2 border-slate-200/90 border-b-[3px] border-b-slate-300 text-xs font-brand font-bold text-slate-700"
                           >
                             <SelectValue placeholder="Lompat ke Unit..." />
                           </SelectTrigger>
@@ -412,7 +412,7 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
                         type="button"
                         onClick={scrollToActiveLesson}
                         aria-label={`Lompat ke pelajaran aktif di Unit ${activeUnit.unitNumber}`}
-                        className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-b from-blue-50 to-sky-50 hover:from-blue-100/80 border-2 border-blue-200/90 border-b-[3px] border-b-blue-300 text-xs font-brand font-black text-blue-800 transition-all cursor-pointer shrink-0 active:translate-y-0.5 active:border-b-2"
+                        className="w-full sm:w-auto h-9.5 inline-flex items-center justify-center gap-1.5 px-3 rounded-xl bg-gradient-to-b from-blue-50 to-sky-50 hover:from-blue-100/80 border-2 border-blue-200/90 border-b-[3px] border-b-blue-300 text-xs font-brand font-black text-blue-800 transition-all cursor-pointer active:translate-y-0.5 active:border-b-2 whitespace-nowrap"
                       >
                         <StickerIcon kind="star-target" size={18} shadow={false} />
                         <span>Aktif · Unit {activeUnit.unitNumber}</span>
@@ -425,10 +425,10 @@ export const CurriculumMapView: FC<CurriculumMapViewProps> = ({
                         onClick={onOpenCommandPalette}
                         aria-label="Cari materi atau unit (Ctrl+K)"
                         title="Cari pelajaran atau unit (Ctrl+K)"
-                        className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border-2 border-slate-200/90 border-b-[3px] border-b-slate-300 text-xs font-brand font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer shrink-0 active:translate-y-0.5 active:border-b-2"
+                        className="w-full sm:w-auto h-9.5 inline-flex items-center justify-center gap-1.5 px-3 rounded-xl bg-white hover:bg-slate-50 border-2 border-slate-200/90 border-b-[3px] border-b-slate-300 text-xs font-brand font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer active:translate-y-0.5 active:border-b-2 whitespace-nowrap"
                       >
                         <MagnifyingGlass weight="bold" className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                        <span className="sm:hidden">Cari</span>
+                        <span className="sm:hidden">Cari Materi</span>
                         <kbd className="hidden sm:inline font-mono text-[10px] font-black text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200/80">
                           ⌘K
                         </kbd>

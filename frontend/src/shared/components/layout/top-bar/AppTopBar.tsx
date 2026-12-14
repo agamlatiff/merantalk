@@ -50,6 +50,8 @@ import { Skeleton } from "@/shared/components/ui/Skeleton"
 import { GemIcon } from "@/shared/components/ui/GamificationIcons"
 import { SlidingNumber } from "@/shared/components/ui/MotionPrimitives"
 import { useAppTopBar } from "@/shared/hooks/layout/top-bar/useAppTopBar"
+import { useGlobalTrackSwitcher } from "@/shared/hooks/layout/top-bar/useGlobalTrackSwitcher"
+import { TrackSwitcherModal } from "@/shared/components/layout/top-bar/TrackSwitcherModal"
 import { triggerHaptic } from "@/shared/utils/haptics"
 import { computeXpLevelProgress } from "@/shared/utils/progression"
 
@@ -101,6 +103,8 @@ export const AppTopBar = ({
   const logout = useLogout()
   const isLoggingOut = useIsMutating({ mutationKey: LOGOUT_MUTATION_KEY }) > 0
   const xpProgress = computeXpLevelProgress(rawXp, userLevel)
+  const globalSwitcher = useGlobalTrackSwitcher(currentTrackConfig.id, !onOpenCourseSwitcher)
+  const resolvedOpenSwitcher = onOpenCourseSwitcher ?? globalSwitcher.open
 
   const gamificationStatusQuery = useQuery({
     queryKey: [...GAMIFICATION_STATUS_QUERY_KEY, activeUser?.id ?? 'anonymous'],
@@ -165,14 +169,14 @@ export const AppTopBar = ({
     <div className="flex flex-col gap-2 sm:gap-3 min-w-0 w-full">
       {/* ── TOP / MAIN ROW: TRACK SWITCHER (LEFT) & GAME HUD CHIPS (RIGHT) ── */}
       <div className="flex items-center justify-between gap-1.5 sm:gap-2 min-w-0 w-full">
-        {/* Left: Track Switcher Pill (interactive only when 2+ languages & handler passed) & Optional Progress (XL) */}
+        {/* Left: Track Switcher Pill (interactive on all pages whenever 2+ languages exist) & Optional Progress (XL) */}
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0 min-w-0">
-          {canSwitchLanguage && onOpenCourseSwitcher ? (
+          {canSwitchLanguage ? (
             <button
               type="button"
               onClick={() => {
                 triggerHaptic('tap')
-                onOpenCourseSwitcher()
+                resolvedOpenSwitcher()
               }}
               className="flex items-center gap-1.5 sm:gap-2.5 px-2 sm:px-3.5 py-1.5 bg-white border-2 border-slate-200/90 hover:border-blue-400 rounded-2xl shadow-[0_2px_0_0_#CBD5E1] active:shadow-none active:translate-y-0.5 text-xs font-brand font-black text-slate-800 transition-all cursor-pointer group shrink-0"
               title="Bahasa dan jalur belajar saat ini. Klik untuk beralih."
@@ -454,6 +458,15 @@ export const AppTopBar = ({
           onClose={() => setIsGuestSaveModalOpen(false)}
           reason="save_progress"
           pendingXp={guestXp}
+        />
+      )}
+
+      {!onOpenCourseSwitcher && (
+        <TrackSwitcherModal
+          isOpen={globalSwitcher.isOpen}
+          onClose={globalSwitcher.close}
+          currentTrack={currentTrackConfig.id}
+          onSelectTrack={globalSwitcher.handleSelectTrack}
         />
       )}
 

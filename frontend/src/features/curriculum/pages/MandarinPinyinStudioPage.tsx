@@ -620,6 +620,19 @@ export const MandarinPinyinStudioPage = () => {
   const selectedToneVisual = getToneVisualMeta(selectedTone)
   const canTraceSelected = isItemStrokeTraceable(selectedItem)
 
+  const nextTraceableItem = useMemo(() => {
+    if (!canTraceSelected) return null
+    const visibleTraceable = filteredTabItems.filter(isItemStrokeTraceable)
+    const pool =
+      visibleTraceable.length > 0
+        ? visibleTraceable
+        : MANDARIN_STUDIO_ITEMS.filter(isItemStrokeTraceable)
+    if (pool.length <= 1) return null
+    const idx = pool.findIndex((item) => item.id === selectedItem.id)
+    if (idx < 0) return pool[0]
+    return pool[(idx + 1) % pool.length]
+  }, [canTraceSelected, filteredTabItems, selectedItem.id])
+
   const activeToneCombo = MANDARIN_TONE_COMBOS[toneComboIdx] ?? MANDARIN_TONE_COMBOS[0]
   const activeQuiz = MANDARIN_PINYIN_QUIZ[quizIdx]
 
@@ -1396,6 +1409,14 @@ export const MandarinPinyinStudioPage = () => {
                           practiceMutation.variables?.some(
                             (v) => v.symbol === selectedItem.symbol
                           ) === true
+                        }
+                        nextCharacterLabel={
+                          nextTraceableItem
+                            ? `${nextTraceableItem.symbol} (${nextTraceableItem.pinyin})`
+                            : undefined
+                        }
+                        onNextCharacter={
+                          nextTraceableItem ? () => handleSelectItem(nextTraceableItem) : undefined
                         }
                         onMarkPracticed={() => recordPracticeOutcome(selectedItem, true)}
                       />

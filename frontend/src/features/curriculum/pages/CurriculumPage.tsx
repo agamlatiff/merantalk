@@ -269,13 +269,13 @@ export const CurriculumPage = () => {
       <div
         role="region"
         aria-label="Kontrol level dan target kurikulum"
-        className="flex items-center flex-wrap gap-1.5 sm:gap-2"
+        className="w-full sm:w-auto flex items-center justify-between sm:justify-start flex-wrap gap-1.5 sm:gap-2"
       >
         {hasLevelSwitcher && (
           <div
             role="group"
             aria-label="Level kurikulum"
-            className="inline-flex items-center flex-wrap sm:flex-nowrap gap-0.5 bg-white/95 p-0.5 rounded-xl border border-slate-200/90 shadow-2xs"
+            className="flex-1 sm:flex-initial min-w-0 flex sm:inline-flex items-center justify-between gap-0.5 bg-white/95 p-0.5 rounded-xl border border-slate-200/90 shadow-2xs"
           >
             {curriculum.availableLevelCodes.map((code) => {
               const isActive = curriculum.selectedLevelCode === code
@@ -294,7 +294,7 @@ export const CurriculumPage = () => {
                       disabled={status.isSwitchingLanguage}
                       aria-pressed={isActive}
                       onClick={() => actions.handleSelectLevel(code)}
-                      className={`inline-flex items-center justify-center gap-0.5 sm:gap-1 px-1.5 sm:px-2.5 h-7 rounded-lg text-[11px] font-brand font-black transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                      className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-0.5 sm:gap-1 px-1.5 sm:px-2.5 h-7 rounded-lg text-[11px] font-brand font-black transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 whitespace-nowrap ${
                         isActive
                           ? 'bg-[#2563EB] text-white shadow-[0_2px_0_0_#1D4ED8]'
                           : !access.allowed
@@ -347,7 +347,7 @@ export const CurriculumPage = () => {
         )}
 
         {hasRightActionIcons && (
-          <div className="flex items-center flex-wrap gap-1 sm:gap-1.5">
+          <div className="flex items-center shrink-0 ml-auto sm:ml-0 gap-1 sm:gap-1.5">
             {studioMeta && (
               <Tooltip>
                 <TooltipTrigger asChild>

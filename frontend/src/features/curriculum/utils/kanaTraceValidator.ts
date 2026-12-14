@@ -337,3 +337,36 @@ export function validateKanaTrace({
     message: 'Goresan dan urutan sudah sesuai!',
   }
 }
+
+/**
+ * Computes a 0-100 calligraphy accuracy score combining stroke precision and glyph coverage.
+ */
+export function computeTraceScore(maskEval?: GlyphMaskEvaluation): number {
+  if (!maskEval || maskEval.glyphCells === 0) {
+    return 88
+  }
+  const weighted = (maskEval.precision * 0.55 + maskEval.coverage * 0.45) * 100
+  return Math.max(0, Math.min(100, Math.round(weighted)))
+}
+
+/**
+ * Returns encouraging Indonesian feedback tailored to a calligraphy trace accuracy score.
+ */
+export function getTracePraiseLabel(score: number): { badge: string; note: string } {
+  if (score >= 90) {
+    return {
+      badge: 'Kaligrafi Sempurna',
+      note: 'Bentuk dan presisi goresanmu sangat rapi!',
+    }
+  }
+  if (score >= 78) {
+    return {
+      badge: 'Tulisan Bagus!',
+      note: 'Proporsi karakter sudah tepat dan seimbang.',
+    }
+  }
+  return {
+    badge: 'Tersimpan Rapi!',
+    note: 'Teruskan latihan agar tarikan makin mantap.',
+  }
+}
