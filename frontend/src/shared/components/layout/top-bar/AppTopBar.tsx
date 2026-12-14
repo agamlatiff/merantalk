@@ -66,6 +66,7 @@ export interface AppTopBarProps {
   unitLabel?: string
   breadcrumbs?: BreadcrumbItem[]
   breadcrumbRightSlot?: ReactNode
+  breadcrumbRightSlotClassName?: string
 }
 
 export const AppTopBar = ({
@@ -79,6 +80,7 @@ export const AppTopBar = ({
   unitLabel = 'Modul',
   breadcrumbs,
   breadcrumbRightSlot,
+  breadcrumbRightSlotClassName,
 }: AppTopBarProps) => {
   const location = useLocation()
   const currentRedirectTarget = `${location.pathname}${location.search}`
@@ -491,6 +493,7 @@ export const AppTopBar = ({
         <AppBreadcrumb
           items={breadcrumbs ?? []}
           rightSlot={breadcrumbRightSlot}
+          rightSlotClassName={breadcrumbRightSlotClassName}
           className="pt-0.5"
         />
       ) : null}

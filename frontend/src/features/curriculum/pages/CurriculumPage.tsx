@@ -294,7 +294,7 @@ export const CurriculumPage = () => {
                       disabled={status.isSwitchingLanguage}
                       aria-pressed={isActive}
                       onClick={() => actions.handleSelectLevel(code)}
-                      className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-0.5 sm:gap-1 px-1.5 sm:px-2.5 h-7 rounded-lg text-[11px] font-brand font-black transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 whitespace-nowrap ${
+                      className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-0.5 sm:gap-1 px-1 sm:px-2.5 h-7 rounded-lg text-[10.5px] sm:text-[11px] font-brand font-black transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 whitespace-nowrap ${
                         isActive
                           ? 'bg-[#2563EB] text-white shadow-[0_2px_0_0_#1D4ED8]'
                           : !access.allowed
@@ -450,6 +450,7 @@ export const CurriculumPage = () => {
                 : []),
             ]}
             breadcrumbRightSlot={breadcrumbControls}
+            breadcrumbRightSlotClassName="w-full sm:w-auto"
           />
 
           {/* ── CELEBRATORY TRIAL SYNC BANNER (AFTER LOGIN/REGISTER) ── */}

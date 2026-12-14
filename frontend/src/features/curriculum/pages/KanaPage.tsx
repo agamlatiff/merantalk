@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { toast } from 'sonner'
 import {
   ArrowRight,
   BookOpen,
@@ -345,10 +346,22 @@ export const KanaPage = () => {
     },
   })
 
-  const characters: KanaCharacterItem[] = useMemo(
-    () => kanaQuery.data?.characters ?? [],
-    [kanaQuery.data?.characters]
-  )
+  const [guestPracticedChars, setGuestPracticedChars] = useState<Record<string, true>>({})
+
+  const characters: KanaCharacterItem[] = useMemo(() => {
+    const raw = kanaQuery.data?.characters ?? []
+    if (isAuthenticated || Object.keys(guestPracticedChars).length === 0) return raw
+    return raw.map((item) =>
+      guestPracticedChars[item.character]
+        ? {
+            ...item,
+            is_mastered: true,
+            practice_count: Math.max(1, item.practice_count),
+            mastery_score: Math.max(85, item.mastery_score),
+          }
+        : item
+    )
+  }, [guestPracticedChars, isAuthenticated, kanaQuery.data?.characters])
 
   const urlCharParam = searchParams.get('char')?.trim() ?? ''
   const urlDrillParam = searchParams.get('drill')?.trim() ?? ''
@@ -565,7 +578,10 @@ export const KanaPage = () => {
     if (!selectedChar || practiceMutation.isPending) return
     triggerHaptic('success')
     if (!isAuthenticated) {
-      setIsGuestKanaModalOpen(true)
+      setGuestPracticedChars((prev) => ({ ...prev, [selectedChar.character]: true }))
+      toast.success('Latihan tersimpan di sesi coba! Daftar gratis untuk menyimpan permanen.', {
+        duration: 2400,
+      })
       return
     }
     void practiceMutation.mutate([{ character: selectedChar.character, is_correct: true }])
@@ -586,7 +602,9 @@ export const KanaPage = () => {
         : 'Kanji'
 
   const kanaTotal = kanaQuery.data?.total ?? characters.length
-  const kanaMastered = kanaQuery.data?.mastered_count ?? 0
+  const kanaMastered = isAuthenticated
+    ? (kanaQuery.data?.mastered_count ?? 0)
+    : characters.filter((item) => item.is_mastered).length
   const kanaMasteredPercent = kanaTotal > 0 ? Math.round((kanaMastered / kanaTotal) * 100) : 0
 
   return (

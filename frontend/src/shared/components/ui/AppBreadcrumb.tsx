@@ -11,6 +11,7 @@ export interface BreadcrumbItem {
 export interface AppBreadcrumbProps {
   items: BreadcrumbItem[]
   rightSlot?: ReactNode
+  rightSlotClassName?: string
   className?: string
 }
 
@@ -20,6 +21,7 @@ export interface AppBreadcrumbProps {
 export const AppBreadcrumb: FC<AppBreadcrumbProps> = ({
   items,
   rightSlot,
+  rightSlotClassName = '',
   className = '',
 }) => {
   if (items.length === 0 && !rightSlot) return null
@@ -64,7 +66,11 @@ export const AppBreadcrumb: FC<AppBreadcrumbProps> = ({
         </ol>
       </nav>
 
-      {rightSlot && <div className="min-w-0 max-w-full sm:shrink-0">{rightSlot}</div>}
+      {rightSlot && (
+        <div className={`min-w-0 max-w-full sm:shrink-0 ${rightSlotClassName}`.trim()}>
+          {rightSlot}
+        </div>
+      )}
     </div>
   )
 }
