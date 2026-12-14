@@ -438,9 +438,18 @@ export const PricingPage = () => {
             <BorderBeamGlow active={activePlan.id === 'semiannual'} tone="amber" />
             <div className="relative z-10 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-300 text-amber-950 text-[11px] font-brand font-black uppercase tracking-wider whitespace-nowrap shrink-0">
-                  <Crown weight="fill" className="w-3.5 h-3.5 text-amber-900 shrink-0" />
-                  <span>{activePlan.badge}</span>
+                <span
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-brand font-black uppercase tracking-wider whitespace-nowrap shrink-0 ${
+                    isPro
+                      ? 'bg-emerald-300 text-emerald-950'
+                      : 'bg-amber-300 text-amber-950'
+                  }`}
+                >
+                  <Crown
+                    weight="fill"
+                    className={`w-3.5 h-3.5 shrink-0 ${isPro ? 'text-emerald-900' : 'text-amber-900'}`}
+                  />
+                  <span>{isPro ? 'Pro Aktif' : activePlan.badge}</span>
                 </span>
                 <span className="rounded-full bg-white/15 border border-white/25 px-2.5 py-0.5 text-[11px] font-brand font-bold text-amber-100 whitespace-nowrap">
                   {TIER_LEVEL_BADGES.pro}
@@ -507,57 +516,66 @@ export const PricingPage = () => {
             )}
 
             {isPro ? (
-              <div className="space-y-2.5">
-                {proExpiresAt && (
-                  <p className="text-[11px] font-semibold text-blue-100 text-center">
-                    Pro aktif hingga{' '}
-                    {new Date(proExpiresAt).toLocaleDateString('id-ID', {
-                      day: 'numeric',
-                      month: 'short',
-                      year: 'numeric',
-                      hour: '2-digit',
-                      minute: '2-digit',
-                    })}
-                  </p>
-                )}
-                {!isLifetimePro && (
-                  <Button3D
-                    variant="white"
-                    size="md"
-                    fullWidth
-                    disabled={isCheckingOut}
-                    icon={
-                      isCheckingOut ? (
-                        <CircleNotch weight="bold" className="w-4 h-4 text-blue-700 animate-spin" />
-                      ) : (
-                        <ArrowRight weight="bold" className="w-4 h-4 text-blue-700" />
-                      )
-                    }
-                    onClick={() => void handleStartCheckout()}
-                    className="text-blue-700 font-brand font-black"
-                  >
-                    {isCheckingOut
-                      ? 'Memproses Pembayaran...'
-                      : `Perpanjang / Langganan Pro (${activePlan.label})`}
-                  </Button3D>
-                )}
+              <div className="relative z-10 space-y-2.5">
+                <div className="rounded-2xl bg-white/12 border border-white/25 px-3.5 py-2 flex items-center justify-between gap-2 text-xs">
+                  <span className="inline-flex items-center gap-1.5 font-brand font-black text-emerald-200 whitespace-nowrap">
+                    <CheckCircle weight="fill" className="w-4 h-4 text-emerald-300 shrink-0" />
+                    <span>Langganan Aktif</span>
+                  </span>
+                  <span className="font-semibold text-blue-50 text-[11px] text-right tabular-nums">
+                    {isLifetimePro
+                      ? 'Akses Selamanya'
+                      : proExpiresAt
+                        ? `s.d. ${new Date(proExpiresAt).toLocaleDateString('id-ID', {
+                            day: 'numeric',
+                            month: 'short',
+                            year: 'numeric',
+                          })}`
+                        : 'Aktif'}
+                  </span>
+                </div>
+
                 <Button3D
                   variant="white"
-                  size="sm"
+                  size="md"
                   fullWidth
                   icon={<ArrowRight weight="bold" className="w-4 h-4 text-blue-700" />}
                   onClick={() => {
                     triggerHaptic('tap')
-                    navigate(`/curriculum?level=${proEntryLevel}`)
+                    const targetBase =
+                      activeLanguageCode && activeLanguageCode !== 'ja'
+                        ? `/curriculum/${encodeURIComponent(activeLanguageCode)}`
+                        : '/curriculum'
+                    navigate(`${targetBase}?level=${proEntryLevel}`)
                   }}
-                  className="text-blue-700 font-brand font-black"
+                  className="text-blue-700 font-brand font-black whitespace-nowrap"
                 >
                   {isHskTrack
-                    ? 'Pro Aktif — Buka Mandarin HSK 4'
+                    ? 'Buka Materi HSK 4'
                     : isCefrTrack
-                      ? 'Pro Aktif — Buka CEFR B2'
-                      : 'Pro Aktif — Buka JLPT N2'}
+                      ? 'Buka Materi CEFR B2'
+                      : 'Buka Materi JLPT N2'}
                 </Button3D>
+
+                {!isLifetimePro && (
+                  <button
+                    type="button"
+                    disabled={isCheckingOut}
+                    onClick={() => void handleStartCheckout()}
+                    className="w-full min-h-[40px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-2xl bg-white/12 hover:bg-white/20 disabled:opacity-60 border border-white/25 text-xs font-brand font-black text-white transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    {isCheckingOut ? (
+                      <CircleNotch weight="bold" className="w-3.5 h-3.5 animate-spin shrink-0" />
+                    ) : (
+                      <Crown weight="fill" className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                    )}
+                    <span>
+                      {isCheckingOut
+                        ? 'Memproses Pembayaran...'
+                        : `Perpanjang Paket (${activePlan.label})`}
+                    </span>
+                  </button>
+                )}
               </div>
             ) : (
               <Button3D
@@ -573,7 +591,7 @@ export const PricingPage = () => {
                   )
                 }
                 onClick={() => void handleStartCheckout()}
-                className="text-blue-700 font-brand font-black"
+                className="relative z-10 text-blue-700 font-brand font-black whitespace-nowrap"
               >
                 {isCheckingOut
                   ? 'Membuka Pembayaran...'
