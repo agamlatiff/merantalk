@@ -91,6 +91,8 @@ export const PricingPage = () => {
   } | null>(null)
   const isMountedRef = useRef(true)
 
+  const prevPaidCountRef = useRef<number | null>(null)
+
   useEffect(() => {
     isMountedRef.current = true
     return () => {
@@ -98,12 +100,35 @@ export const PricingPage = () => {
     }
   }, [])
 
+  useEffect(() => {
+    if (!isAuthenticated) return
+    void queryClient.invalidateQueries({ queryKey: getProfileQueryKey(userData.user?.id) })
+  }, [isAuthenticated, queryClient, userData.user?.id])
+
   const { data: transactions = [], isLoading: transactionsLoading } = useQuery({
     queryKey: [...PAYMENT_TRANSACTIONS_QUERY_KEY, userData.user?.id ?? 'guest'],
     queryFn: () => paymentService.listTransactions(),
     enabled: isAuthenticated,
-    staleTime: 30_000,
+    staleTime: 15_000,
+    refetchInterval: (query) => {
+      const list = query.state.data
+      return Array.isArray(list) && list.some((t) => t.status === 'pending') ? 10_000 : false
+    },
   })
+
+  useEffect(() => {
+    if (transactionsLoading) return
+    const paidCount = transactions.filter((t) => t.status === 'paid').length
+    if (prevPaidCountRef.current !== null && paidCount > prevPaidCountRef.current) {
+      void Promise.all([
+        queryClient.invalidateQueries({ queryKey: getProfileQueryKey(userData.user?.id) }),
+        queryClient.invalidateQueries({ queryKey: CURRICULUM_QUERY_KEY }),
+        queryClient.invalidateQueries({ queryKey: GRAMMAR_POINTS_QUERY_KEY }),
+        queryClient.invalidateQueries({ queryKey: FLASHCARD_DECKS_QUERY_KEY }),
+      ])
+    }
+    prevPaidCountRef.current = paidCount
+  }, [queryClient, transactions, transactionsLoading, userData.user?.id])
 
   const pollPaymentVerification = useCallback(
     async (orderId: string) => {
@@ -193,7 +218,10 @@ export const PricingPage = () => {
             tone: 'info',
             text: `Transaksi ${checkout.order_id} menunggu pembayaran. Selesaikan pembayaran untuk mengaktifkan Pro secara otomatis.`,
           })
-          void queryClient.invalidateQueries({ queryKey: PAYMENT_TRANSACTIONS_QUERY_KEY })
+          void Promise.all([
+            queryClient.invalidateQueries({ queryKey: PAYMENT_TRANSACTIONS_QUERY_KEY }),
+            queryClient.invalidateQueries({ queryKey: getProfileQueryKey(userData.user?.id) }),
+          ])
         },
         onError: () => {
           setPaymentBanner({
@@ -202,7 +230,10 @@ export const PricingPage = () => {
           })
         },
         onClose: () => {
-          void queryClient.invalidateQueries({ queryKey: PAYMENT_TRANSACTIONS_QUERY_KEY })
+          void Promise.all([
+            queryClient.invalidateQueries({ queryKey: PAYMENT_TRANSACTIONS_QUERY_KEY }),
+            queryClient.invalidateQueries({ queryKey: getProfileQueryKey(userData.user?.id) }),
+          ])
         },
       })
     } catch (err) {
@@ -215,7 +246,7 @@ export const PricingPage = () => {
         setIsCheckingOut(false)
       }
     }
-  }, [isAuthenticated, isCheckingOut, navigate, pollPaymentVerification, queryClient, selectedCycle])
+  }, [isAuthenticated, isCheckingOut, navigate, pollPaymentVerification, queryClient, selectedCycle, userData.user?.id])
 
   const activePlan =
     PRO_BILLING_OPTIONS.find((item) => item.id === selectedCycle) ?? PRO_BILLING_OPTIONS[1]
