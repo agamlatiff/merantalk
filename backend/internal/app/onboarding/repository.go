@@ -172,8 +172,8 @@ func (s *PostgresStore) CompleteOnboardingTx(ctx context.Context, params *Comple
 	}
 	if _, err := tx.Exec(ctx, `
 		INSERT INTO user_activity_logs (user_id, activity_type, xp_earned, metadata, created_at)
-		VALUES ($1::uuid, 'onboarding_completed', $2, $3, NOW())
-	`, params.UserID, welcomeBonusXP, metaJSON); err != nil {
+		VALUES ($1::uuid, 'onboarding_completed', $2, $3::jsonb, NOW())
+	`, params.UserID, welcomeBonusXP, postgres.JSONText(metaJSON)); err != nil {
 		return nil, fmt.Errorf("failed to log onboarding activity: %w", err)
 	}
 

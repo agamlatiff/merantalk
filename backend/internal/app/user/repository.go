@@ -574,8 +574,8 @@ func (r *PostgresRepository) LogActivity(ctx context.Context, log *UserActivityL
 	if _, err := tx.Exec(
 		ctx,
 		`INSERT INTO user_activity_logs (user_id, activity_type, xp_earned, metadata, created_at)
-		 VALUES ($1::uuid, $2, $3, $4, NOW())`,
-		log.UserID, log.ActivityType, log.XPEarned, metaJSON,
+		 VALUES ($1::uuid, $2, $3, $4::jsonb, NOW())`,
+		log.UserID, log.ActivityType, log.XPEarned, postgres.NullableJSONText(metaJSON),
 	); err != nil {
 		return fmt.Errorf("failed to log user activity: %w", err)
 	}
@@ -664,8 +664,8 @@ func RecordXPActivityTx(
 	if _, err = tx.Exec(
 		ctx,
 		`INSERT INTO user_activity_logs (user_id, activity_type, xp_earned, metadata, created_at)
-		 VALUES ($1::uuid, $2, $3, $4, NOW())`,
-		userID, activityType, xpAwarded, metaJSON,
+		 VALUES ($1::uuid, $2, $3, $4::jsonb, NOW())`,
+		userID, activityType, xpAwarded, postgres.JSONText(metaJSON),
 	); err != nil {
 		return 0, 0, 0, 0, fmt.Errorf("failed to insert xp activity log: %w", err)
 	}
@@ -805,8 +805,8 @@ func (r *PostgresRepository) EnsureDailyLogin(
 	if _, err := tx.Exec(
 		ctx,
 		`INSERT INTO user_activity_logs (user_id, activity_type, xp_earned, metadata, created_at)
-		 VALUES ($1::uuid, 'daily_login', 0, $2, NOW())`,
-		userID, metaJSON,
+		 VALUES ($1::uuid, 'daily_login', 0, $2::jsonb, NOW())`,
+		userID, postgres.JSONText(metaJSON),
 	); err != nil {
 		return false, fmt.Errorf("failed to insert daily login activity: %w", err)
 	}
@@ -997,7 +997,7 @@ func (r *PostgresRepository) ClaimDailyReward(
 		),
 		inserted_log AS (
 			INSERT INTO user_activity_logs (user_id, activity_type, xp_earned, metadata, created_at)
-			SELECT $1::uuid, $5, $2, $6, NOW()
+			SELECT $1::uuid, $5, $2, $6::jsonb, NOW()
 			FROM updated_stats
 			RETURNING created_at
 		)
@@ -1007,7 +1007,7 @@ func (r *PostgresRepository) ClaimDailyReward(
 	`
 	var updatedXP, updatedLevel, updatedGems, currentStreak int
 	var claimedAt time.Time
-	err = tx.QueryRow(ctx, updateQuery, userID, xpAwarded, newLevel, gemsAwarded, activityType, metaJSON, newStreak, streakBroken, streak).
+	err = tx.QueryRow(ctx, updateQuery, userID, xpAwarded, newLevel, gemsAwarded, activityType, postgres.JSONText(metaJSON), newStreak, streakBroken, streak).
 		Scan(&updatedXP, &updatedLevel, &updatedGems, &currentStreak, &claimedAt)
 	if err != nil {
 		return nil, fmt.Errorf("failed to execute atomic daily reward claim: %w", err)

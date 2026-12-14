@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 
+	"merantalk/backend/infrastructure/postgres"
 	"merantalk/backend/internal/shared/apperror"
 	"merantalk/backend/internal/shared/progression"
 	"github.com/jackc/pgx/v5"
@@ -290,9 +291,9 @@ func (r *PostgresRepository) SubmitMistakeDrillTx(
 	attemptQuery := `
 		INSERT INTO public.user_exercise_attempts (
 			id, user_id, exercise_id, is_correct, selected_answer, time_spent_seconds, created_at
-		) VALUES (gen_random_uuid(), $1::uuid, $2::uuid, $3, $4, $5, NOW())
+		) VALUES (gen_random_uuid(), $1::uuid, $2::uuid, $3, $4::jsonb, $5, NOW())
 	`
-	if _, err := tx.Exec(ctx, attemptQuery, userID, exerciseID, isCorrect, attemptPayload, timeSpentSeconds); err != nil {
+	if _, err := tx.Exec(ctx, attemptQuery, userID, exerciseID, isCorrect, postgres.JSONText(attemptPayload), timeSpentSeconds); err != nil {
 		return 0, false, fmt.Errorf("failed to insert mistake drill attempt: %w", err)
 	}
 

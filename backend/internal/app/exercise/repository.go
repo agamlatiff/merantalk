@@ -724,12 +724,12 @@ func (r *PostgresRepository) CreateAttempt(ctx context.Context, attempt *UserExe
 
 	query := `
 		INSERT INTO user_exercise_attempts (user_id, exercise_id, is_correct, selected_answer, time_spent_seconds, created_at)
-		VALUES ($1, $2, $3, $4, $5, NOW())
+		VALUES ($1, $2, $3, $4::jsonb, $5, NOW())
 		RETURNING id, created_at
 	`
 	err = r.db.Pool.QueryRow(
 		ctx, query,
-		attempt.UserID, attempt.ExerciseID, attempt.IsCorrect, selectedJSON, attempt.TimeSpentSeconds,
+		attempt.UserID, attempt.ExerciseID, attempt.IsCorrect, postgres.JSONText(selectedJSON), attempt.TimeSpentSeconds,
 	).Scan(&attempt.ID, &attempt.CreatedAt)
 	if err != nil {
 		return fmt.Errorf("failed to insert exercise attempt: %w", err)
@@ -1021,7 +1021,7 @@ func prepareExamAttemptFields(attempt *ReadinessExamAttempt) (map[string]any, []
 const insertExamAttemptQuery = `
 	INSERT INTO readiness_exam_attempts (
 		user_id, level_id, reading_score, listening_score, writing_score, speaking_score, overall_score, is_passed, analysis_report, attempted_at
-	) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+	) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb, $10)
 	RETURNING id
 `
 
@@ -1042,7 +1042,7 @@ func (r *PostgresRepository) CreateExamAttempt(ctx context.Context, attempt *Rea
 		ctx, insertExamAttemptQuery,
 		attempt.UserID, attempt.LevelID,
 		attempt.ReadingScore, attempt.ListeningScore, attempt.WritingScore, attempt.SpeakingScore,
-		overall, attempt.IsPassed, reportJSON, attempt.AttemptedAt,
+		overall, attempt.IsPassed, postgres.JSONText(reportJSON), attempt.AttemptedAt,
 	).Scan(&attempt.ID)
 	if err != nil {
 		return fmt.Errorf("failed to insert readiness exam attempt: %w", err)
@@ -1109,7 +1109,7 @@ func (r *PostgresRepository) RecordExamSubmissionTx(
 		ctx, insertExamAttemptQuery,
 		attempt.UserID, attempt.LevelID,
 		attempt.ReadingScore, attempt.ListeningScore, attempt.WritingScore, attempt.SpeakingScore,
-		overall, attempt.IsPassed, reportJSON, attempt.AttemptedAt,
+		overall, attempt.IsPassed, postgres.JSONText(reportJSON), attempt.AttemptedAt,
 	).Scan(&attempt.ID); err != nil {
 		return false, fmt.Errorf("failed to insert readiness exam attempt: %w", err)
 	}

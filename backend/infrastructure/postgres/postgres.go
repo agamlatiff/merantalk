@@ -103,3 +103,23 @@ func (p *PostgresDB) Ping(ctx context.Context) error {
 	}
 	return p.Pool.Ping(ctx)
 }
+
+// JSONText converts marshaled JSON bytes into plain UTF-8 text (defaulting to "{}")
+// so pgx SimpleProtocol / PgBouncer never serializes []byte as bytea hex into jsonb columns.
+func JSONText(raw []byte) string {
+	trimmed := strings.TrimSpace(string(raw))
+	if trimmed == "" {
+		return "{}"
+	}
+	return trimmed
+}
+
+// NullableJSONText converts optional marshaled JSON bytes into a nullable UTF-8 text pointer
+// for PgBouncer / SimpleProtocol safety while preserving SQL NULL when raw is empty.
+func NullableJSONText(raw []byte) *string {
+	trimmed := strings.TrimSpace(string(raw))
+	if trimmed == "" {
+		return nil
+	}
+	return &trimmed
+}

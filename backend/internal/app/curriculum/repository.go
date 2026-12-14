@@ -894,7 +894,7 @@ func (r *PostgresRepository) RecordLessonCompletionTx(ctx context.Context, paylo
 	// 5. Telemetry activity log insertion reflecting the exact verified XPEarned & synced metadata
 	activityQuery := `
 		INSERT INTO user_activity_logs (user_id, activity_type, xp_earned, metadata, created_at)
-		VALUES ($1::uuid, $2, $3, $4, NOW())
+		VALUES ($1::uuid, $2, $3, $4::jsonb, NOW())
 	`
 	var metadataBytes []byte
 	if payload.Metadata != nil {
@@ -902,13 +902,11 @@ func (r *PostgresRepository) RecordLessonCompletionTx(ctx context.Context, paylo
 		if err != nil {
 			return fmt.Errorf("failed to marshal xp metadata: %w", err)
 		}
-	} else {
-		metadataBytes = []byte("{}")
 	}
 
 	_, err = tx.Exec(
 		ctx, activityQuery,
-		payload.Progress.UserID, payload.ActivityType, payload.XPEarned, metadataBytes,
+		payload.Progress.UserID, payload.ActivityType, payload.XPEarned, postgres.JSONText(metadataBytes),
 	)
 	if err != nil {
 		return fmt.Errorf("failed to insert user activity log in tx: %w", err)

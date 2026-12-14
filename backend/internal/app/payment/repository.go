@@ -253,10 +253,10 @@ func (r *postgresRepository) ApplyWebhookTx(
 			     payment_type = COALESCE(NULLIF($2, ''), payment_type),
 			     midtrans_transaction_id = COALESCE(NULLIF($3, ''), midtrans_transaction_id),
 			     midtrans_transaction_status = COALESCE(NULLIF($4, ''), midtrans_transaction_status),
-			     raw_webhook_payload = $5,
+			     raw_webhook_payload = $5::jsonb,
 			     updated_at = NOW()
 			 WHERE order_id = $1`,
-			orderID, paymentType, midtransTxID, midtransStatus, rawPayload,
+			orderID, paymentType, midtransTxID, midtransStatus, postgres.NullableJSONText(rawPayload),
 		)
 		if err != nil {
 			return "", false, true, fmt.Errorf("update refunded payment transaction: %w", err)
@@ -297,10 +297,10 @@ func (r *postgresRepository) ApplyWebhookTx(
 			     payment_type = COALESCE(NULLIF($2, ''), payment_type),
 			     midtrans_transaction_id = COALESCE(NULLIF($3, ''), midtrans_transaction_id),
 			     midtrans_transaction_status = COALESCE(NULLIF($4, ''), midtrans_transaction_status),
-			     raw_webhook_payload = $5,
+			     raw_webhook_payload = $5::jsonb,
 			     updated_at = NOW()
 			 WHERE order_id = $1`,
-			orderID, paymentType, midtransTxID, midtransStatus, rawPayload,
+			orderID, paymentType, midtransTxID, midtransStatus, postgres.NullableJSONText(rawPayload),
 		)
 		if err != nil {
 			return "", false, true, fmt.Errorf("mark payment transaction paid: %w", err)
@@ -331,10 +331,10 @@ func (r *postgresRepository) ApplyWebhookTx(
 			     payment_type = COALESCE(NULLIF($3, ''), payment_type),
 			     midtrans_transaction_id = COALESCE(NULLIF($4, ''), midtrans_transaction_id),
 			     midtrans_transaction_status = COALESCE(NULLIF($5, ''), midtrans_transaction_status),
-			     raw_webhook_payload = $6,
+			     raw_webhook_payload = $6::jsonb,
 			     updated_at = NOW()
 			 WHERE order_id = $1`,
-			orderID, targetStatus, paymentType, midtransTxID, midtransStatus, rawPayload,
+			orderID, targetStatus, paymentType, midtransTxID, midtransStatus, postgres.NullableJSONText(rawPayload),
 		)
 		if err != nil {
 			return "", false, true, fmt.Errorf("update payment transaction status: %w", err)
