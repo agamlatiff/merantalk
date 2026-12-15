@@ -1,5 +1,6 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
+import { feedbackPose, nextCombo } from '../src/features/exercise/utils/meraFeedback.ts'
 
 import {
   resolveSafeRedirectPath,
@@ -793,5 +794,25 @@ describe('latinStudioHelpers umlaut search, badges & DE/EN grouping', () => {
     assert.equal(classifyLatinPhoneticBadge(frEacute, 'fr').label, 'Aksen & Karakter')
     assert.equal(classifyLatinPhoneticBadge(frGn, 'fr').label, 'Gabungan Konsonan')
     assert.equal(classifyLatinPhoneticBadge(frLiaison, 'fr').label, 'Liaison FR')
+  })
+})
+
+describe('Mera lesson feedback', () => {
+  it('resets the combo after a miss and starts again at one', () => {
+    let count = 0
+    const reactions = [true, true, true, false, true].map((correct) => {
+      count = nextCombo(count, correct)
+      return feedbackPose(correct, count, false)
+    })
+    assert.deepEqual(reactions, ['happy', 'happy', 'cheer', 'confused', 'happy'])
+    assert.equal(count, 1)
+  })
+
+  it('prioritizes retry, then wrong answers, then five over three', () => {
+    assert.equal(feedbackPose(true, 15, true), 'cry')
+    assert.equal(feedbackPose(false, 15, false), 'confused')
+    assert.equal(feedbackPose(true, 15, false), 'laugh')
+    assert.equal(feedbackPose(true, 6, false), 'cheer')
+    assert.equal(feedbackPose(true, 0, false), 'happy')
   })
 })

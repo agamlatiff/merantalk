@@ -1,3 +1,4 @@
+import { meraVoice } from '@/shared/services/meraVoice'
 import { create } from 'zustand'
 import { persist, createJSONStorage, type StateStorage } from 'zustand/middleware'
 import {
@@ -32,6 +33,10 @@ if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
 
 export interface AudioState {
   audioMode: AudioPlaybackMode
+  meraEnabled: boolean
+  meraVolume: number
+  setMeraEnabled: (enabled: boolean) => void
+  setMeraVolume: (volume: number) => void
   autoPlayVoice: boolean
   masterVolume: number
   bgmVolume: number
@@ -129,6 +134,10 @@ export const useAudioStore = create<AudioState>()(
       audioMode: initial.audioMode,
       autoPlayVoice: true,
       masterVolume: initial.masterVolume,
+      meraEnabled: true,
+      meraVolume: 0.55,
+      setMeraEnabled: (meraEnabled) => set({ meraEnabled }),
+      setMeraVolume: (volume) => set({ meraVolume: Math.max(0, Math.min(1, volume)) }),
       bgmVolume: initial.bgmVolume,
       soundscapeTrack: 'universal',
 
@@ -222,3 +231,10 @@ export const useAudioStore = create<AudioState>()(
     }
   )
 )
+
+function syncMeraVolume(state: AudioState) {
+  meraVoice.setVolume(state.meraEnabled && state.audioMode === 'all'
+    ? state.meraVolume * state.masterVolume : 0)
+}
+syncMeraVolume(useAudioStore.getState())
+useAudioStore.subscribe(syncMeraVolume)

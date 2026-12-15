@@ -1,10 +1,10 @@
+import { Mera } from '@/shared/components/ui/Mera'
 import { Sparkle, Check } from '@phosphor-icons/react'
 import { Modal3D } from './Modal3D'
 import { Button3D } from "@/shared/components/ui/Button3D"
 import { GemIcon, XpBoltIcon } from "@/shared/components/ui/GamificationIcons"
 import { triggerHaptic } from "@/shared/utils/haptics"
 import { audioEngine } from "@/shared/utils/audio"
-import { KodiCharacter } from "@/shared/components/ui/KodiCharacter"
 import { QuestChestIllustration } from "@/features/gamification/components/QuestChestIllustration"
 
 export interface ChestRewardModalProps {
@@ -80,7 +80,7 @@ export const ChestRewardModal = ({
           <div className="absolute w-36 h-36 bg-amber-300/30 rounded-full blur-2xl" />
 
           <div className="relative z-10 flex items-center justify-center">
-            <KodiCharacter emotion="celebrate" size={110} interactive />
+            <Mera voice pose="surprise" interactive className="size-28" />
             <div className="absolute -bottom-2 -right-5 w-15 h-15 bg-white rounded-2xl border-2 border-amber-300 shadow-md flex items-center justify-center z-20 p-1">
               <QuestChestIllustration
                 tier={tier}

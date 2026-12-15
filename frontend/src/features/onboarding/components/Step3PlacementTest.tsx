@@ -1,3 +1,4 @@
+import { meraVoice } from '@/shared/services/meraVoice'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CheckCircle, ArrowLeft, ArrowRight, SpeakerHigh, Trash } from '@phosphor-icons/react'
 import type { PlacementQuestionItem, PlacementQuestionOption } from '@/features/onboarding/types/onboarding'
@@ -82,6 +83,10 @@ export const Step3PlacementTest = ({
 }: Step3PlacementTestProps) => {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isPlayingAudio, setIsPlayingAudio] = useState(false)
+  useEffect(() => {
+    if (isPlayingAudio) return meraVoice.hold()
+  }, [isPlayingAudio])
+
   const [selectedTokensByQuestion, setSelectedTokensByQuestion] = useState<Record<string, number[]>>({})
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const audioSessionIdRef = useRef(0)
@@ -144,6 +149,7 @@ export const Step3PlacementTest = ({
       }
 
       if (mediaUrl) {
+        meraVoice.stop()
         const audio = new Audio(mediaUrl)
         audio.volume = Math.max(0, Math.min(1, masterVolume))
         audio.playbackRate = typeof rate === 'number' && rate > 0 ? rate : 1

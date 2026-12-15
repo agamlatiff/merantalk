@@ -1,3 +1,5 @@
+import { feedbackPose } from '@/features/exercise/utils/meraFeedback'
+import { Mera } from '@/shared/components/ui/Mera'
 import type { SubmitExerciseAnswerResponse } from '@/features/exercise/types/exercise'
 import type { LessonIntroItem } from '@/features/exercise/constants/lessonIntroUtils'
 import { useActiveSpeechLocale } from '@/features/exercise/hooks/useActiveSpeechLocale'
@@ -6,17 +8,16 @@ import { audioService } from '@/shared/services/audioService'
 import { triggerHaptic } from '@/shared/utils/haptics'
 import {
   ArrowCounterClockwise,
-  CheckCircle,
   Lightbulb,
   SpeakerHigh,
   Sparkle,
-  XCircle,
 } from '@phosphor-icons/react'
 
 const JAPANESE_CHAR_REGEX = /[\u3040-\u30ff\u4e00-\u9faf]/
 const HANZI_CHAR_REGEX = /[\u4e00-\u9fff]/
 
 interface LessonFeedbackFooterProps {
+  combo: number
   submittedResult: SubmitExerciseAnswerResponse | null
   resolvedCorrectAnswer?: string
   exerciseType?: string
@@ -38,6 +39,7 @@ interface LessonFeedbackFooterProps {
  * Merantalk tactile sticky bottom verification & diagnostic feedback footer.
  */
 export const LessonFeedbackFooter = ({
+  combo,
   submittedResult,
   resolvedCorrectAnswer,
   exerciseType,
@@ -57,6 +59,7 @@ export const LessonFeedbackFooter = ({
   const activeSpeechLocale = useActiveSpeechLocale()
   const speechLocale = speechLocaleProp || activeSpeechLocale
   const isCorrect = submittedResult?.is_correct === true
+  const reaction = feedbackPose(isCorrect, combo, canRetryLesson)
   const isIncorrect = submittedResult?.is_correct === false
   const htmlLang = speechLocale.startsWith('ja')
     ? 'ja'
@@ -101,19 +104,9 @@ export const LessonFeedbackFooter = ({
 
           {submittedResult && (
             <div className="flex items-start gap-3">
-              {isCorrect ? (
-                <CheckCircle
-                  weight="fill"
-                  className="w-8 h-8 shrink-0 text-emerald-600 mt-0.5"
-                />
-              ) : (
-                <XCircle
-                  weight="fill"
-                  className="w-8 h-8 shrink-0 text-rose-600 mt-0.5"
-                />
-              )}
+              <Mera voice key={reaction} pose={reaction} className="size-14 sm:size-16" />
 
-              <div className="space-y-1 min-w-0">
+              <div className="space-y-1 min-w-0 [overflow-wrap:anywhere]">
                 <div className="flex flex-wrap items-center gap-2">
                   <p
                     className={`text-base font-brand font-extrabold ${
@@ -122,6 +115,12 @@ export const LessonFeedbackFooter = ({
                   >
                     {isCorrect ? 'Hebat! Jawaban Tepat' : 'Kurang Tepat, Periksa Penjelasan'}
                   </p>
+
+                  {(reaction === 'laugh' || reaction === 'cheer') && (
+                    <span className="rounded-full bg-amber-100 px-2 py-1 text-xs font-bold text-amber-900">
+                      {combo}× beruntun
+                    </span>
+                  )}
 
                   {isCorrect && submittedResult.xp_earned > 0 && (
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-200/70 text-emerald-900 text-xs font-black">

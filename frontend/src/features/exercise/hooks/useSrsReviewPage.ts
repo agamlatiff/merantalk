@@ -1,3 +1,4 @@
+import { nextCombo } from '@/features/exercise/utils/meraFeedback'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -41,6 +42,7 @@ export const useSrsReviewPage = () => {
 
   const [currentIndex, setCurrentIndex] = useState(0)
   const [extraRetryQueue, setExtraRetryQueue] = useState<UserSRSReview[]>([])
+  const [combo, setCombo] = useState(0)
   const [submittedResult, setSubmittedResult] =
     useState<SubmitExerciseAnswerResponse | null>(null)
   const [submitError, setSubmitError] = useState<string | null>(null)
@@ -191,6 +193,7 @@ export const useSrsReviewPage = () => {
         }
       }
 
+      setCombo((count) => nextCombo(count, res.is_correct))
       setSubmittedResult(res)
 
       if (!srsSyncedIdsRef.current.has(currentExercise.id)) {
@@ -296,6 +299,7 @@ export const useSrsReviewPage = () => {
     selectedTokens,
     selectedOptionValue,
     textInput,
+    combo,
     submittedResult,
     submitError,
     showHint,

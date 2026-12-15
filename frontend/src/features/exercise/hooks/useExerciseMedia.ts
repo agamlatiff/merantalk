@@ -1,3 +1,4 @@
+import { meraVoice } from '@/shared/services/meraVoice'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useAudioStore } from '@/shared/store/audioStore'
 import { audioEngine } from '@/shared/utils/audio'
@@ -56,6 +57,10 @@ export const useExerciseMedia = ({
 }: UseExerciseMediaOptions) => {
   const [isSpeakingAudio, setIsSpeakingAudio] = useState(false)
   const [isRecordingSpeech, setIsRecordingSpeech] = useState(false)
+  useEffect(() => {
+    if (isSpeakingAudio || (isRecordingSpeech && !isLocked)) return meraVoice.hold()
+  }, [isSpeakingAudio, isRecordingSpeech, isLocked])
+
   const [audioPlaybackError, setAudioPlaybackError] = useState<string | null>(null)
 
   const recognitionRef = useRef<BrowserSpeechRecognition | null>(null)
@@ -196,6 +201,7 @@ export const useExerciseMedia = ({
           speakFallback()
         }
 
+        meraVoice.stop()
         const audio = new Audio(audioUrl)
         audio.volume = Math.max(0, Math.min(1, masterVolume))
         if (typeof rate === 'number' && rate > 0) {
@@ -279,6 +285,7 @@ export const useExerciseMedia = ({
         stopActiveRecognition()
         setIsRecordingSpeech(false)
       }, 10_000)
+      meraVoice.stop()
       recognition.start()
       triggerHaptic('tap')
     } catch {

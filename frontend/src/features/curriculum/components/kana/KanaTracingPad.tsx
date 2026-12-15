@@ -27,7 +27,7 @@ import {
   validateSingleStrokeAgainstGuide,
   type TraceStroke,
 } from '@/features/curriculum/utils/kanaTraceValidator'
-import { MERA_MASCOT_IMAGES } from '@/shared/assets/meraMascots'
+import { Mera } from '@/shared/components/ui/Mera'
 import { triggerHaptic } from '@/shared/utils/haptics'
 import { playSound } from '@/shared/utils/sound'
 import { Button3D } from '@/shared/components/ui/Button3D'
@@ -483,13 +483,7 @@ export const KanaTracingPad: FC<KanaTracingPadProps> = ({
           className="rounded-2xl bg-gradient-to-br from-emerald-50 via-white to-blue-50/70 border-2 border-emerald-200 p-3.5 shadow-[0_3px_0_0_#A7F3D0] space-y-3"
         >
           <div className="flex items-center gap-3">
-            <img
-              src={MERA_MASCOT_IMAGES.calligraphy}
-              alt="Mera merayakan hasil tulisan tanganmu"
-              width={56}
-              height={56}
-              className="w-14 h-14 object-contain shrink-0"
-            />
+            <Mera voice pose="cheer" className="size-14" />
             <div className="min-w-0 flex-1 space-y-1">
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-brand font-black">

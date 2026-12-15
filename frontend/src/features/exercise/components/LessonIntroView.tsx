@@ -1,3 +1,4 @@
+import { Mera } from '@/shared/components/ui/Mera'
 import { useCallback, useEffect, useMemo, useRef, useState, type FC, type TouchEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
@@ -28,7 +29,6 @@ import {
 import { useActiveSpeechLocale } from '@/features/exercise/hooks/useActiveSpeechLocale'
 import { Button3D } from '@/shared/components/ui/Button3D'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { KodiCharacter } from '@/shared/components/ui/KodiCharacter'
 import { audioService } from '@/shared/services/audioService'
 import { useAudioStore } from '@/shared/store/audioStore'
 import { triggerHaptic } from '@/shared/utils/haptics'
@@ -425,12 +425,7 @@ const LessonIntroViewInner: FC<LessonIntroViewProps> = ({
               >
                 <div className="flex items-center justify-between gap-3 px-5 sm:px-6 pt-5 pb-4 border-b border-slate-100">
                   <div className="flex items-center gap-3 min-w-0">
-                    <KodiCharacter
-                      emotion="happy"
-                      size={44}
-                      interactive={false}
-                      className="shrink-0"
-                    />
+                    <Mera voice pose="curious" canNap className="size-11" />
                     <div className="min-w-0">
                       <p className="text-[11px] font-brand font-black uppercase tracking-wider text-blue-600 leading-none">
                         Bekal Pemula · {safeGuideStep + 1} dari {guideTotal}
@@ -531,12 +526,7 @@ const LessonIntroViewInner: FC<LessonIntroViewProps> = ({
                 {/* Compact context header */}
                 <header className="flex items-center justify-between gap-3 px-1">
                   <div className="flex items-center gap-3 min-w-0">
-                    <KodiCharacter
-                      emotion="studying"
-                      size={44}
-                      interactive={false}
-                      className="shrink-0"
-                    />
+                    <Mera voice pose="curious" canNap className="size-11" />
                     <div className="min-w-0">
                       <p className="text-[11px] font-brand font-extrabold text-blue-600 truncate">
                         {resolvedCounter} · {lessonTitle}
@@ -1039,12 +1029,7 @@ const LessonIntroViewInner: FC<LessonIntroViewProps> = ({
       <main className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 sm:py-7">
         <div className="max-w-3xl mx-auto space-y-5 pb-6">
           <div className="bg-white rounded-3xl border-2 border-blue-200/90 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center gap-4">
-            <KodiCharacter
-              emotion="studying"
-              size={72}
-              interactive={false}
-              className="shrink-0 mx-auto sm:mx-0"
-            />
+            <Mera voice pose="curious" canNap className="size-18 mx-auto sm:mx-0" />
             <div className="space-y-1.5 min-w-0 text-center sm:text-left">
               <span className="inline-flex items-center gap-1 text-[10px] font-brand font-black uppercase tracking-wider text-blue-600">
                 <Sparkle weight="fill" className="w-3 h-3" />

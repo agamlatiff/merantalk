@@ -1,3 +1,4 @@
+import { Mera } from '@/shared/components/ui/Mera'
 import { useState, useRef } from 'react'
 import { useIsMutating } from '@tanstack/react-query'
 import { Check, X, RocketLaunch, Translate, LockSimple } from '@phosphor-icons/react'
@@ -18,7 +19,6 @@ import type { CareerTrackOption } from '@/features/curriculum/types/curriculum'
 import { useCurriculumSwitcherModal } from '@/features/curriculum/hooks/useCurriculumSwitcherModal'
 import { LanguageFlagIllustration } from '@/features/onboarding/components/illustrations/FlagIllustrations'
 import { getLanguageCatalogMeta } from '@/shared/constants/languageCatalog'
-import { MERA_MASCOT_IMAGES } from '@/shared/assets/meraMascots'
 
 const TRACK_CARD_ACCENTS: Record<string, { borderBar: string; pill: string }> = {
   ja: { borderBar: 'bg-rose-500', pill: 'bg-rose-50 text-rose-700 border-rose-200/90' },
@@ -203,11 +203,7 @@ const TrackSwitcherDialog = ({
           <div className="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-3 bg-gradient-to-r from-sky-50/70 via-white to-blue-50/50 shrink-0">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-12 h-12 rounded-2xl bg-white border-2 border-blue-200/80 shadow-xs flex items-center justify-center shrink-0 overflow-hidden p-0.5">
-                <img
-                  src={MERA_MASCOT_IMAGES.explorer}
-                  alt="Mera Penjelajah Bahasa"
-                  className="w-full h-full object-contain select-none"
-                />
+                <Mera voice pose="idle" className="size-full" canNap />
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">

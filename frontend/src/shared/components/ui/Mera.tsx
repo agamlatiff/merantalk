@@ -1,0 +1,153 @@
+import { meraVoice } from '@/shared/services/meraVoice'
+import { useAudioStore } from '@/shared/store/audioStore'
+import { useEffect, useState } from 'react'
+import { MERA_MASCOT_IMAGES } from '@/shared/assets/meraMascots'
+import { triggerHaptic } from '@/shared/utils/haptics'
+import { playSound } from '@/shared/utils/sound'
+import { useMeraRig } from './useMeraRig'
+import './Mera.css'
+
+export type MeraPose =
+  | 'idle'
+  | 'happy'
+  | 'confused'
+  | 'cheer'
+  | 'laugh'
+  | 'win'
+  | 'proud'
+  | 'sleep'
+  | 'cry'
+  | 'curious'
+  | 'surprise'
+  | 'shy'
+
+interface MeraProps {
+  pose: MeraPose
+  className: string
+  interactive?: boolean
+  canNap?: boolean
+  onClick?: () => void
+  voice?: boolean
+  locale?: string
+  preview?: { svg?: string; buffer?: ArrayBuffer; speed: number }
+}
+
+const art = MERA_MASCOT_IMAGES.idle
+// A distinct URL prevents Chromium from reusing the animated picture source.
+const still = art + (art.includes('?') ? '&still' : '?still')
+
+export function Mera({
+  pose,
+  className,
+  interactive,
+  canNap,
+  onClick,
+  voice = false,
+  locale,
+  preview,
+}: MeraProps) {
+  const [sleeping, setSleeping] = useState(false)
+  const [shy, setShy] = useState(false)
+  const [landed, setLanded] = useState(false)
+
+  useEffect(() => {
+    if (!canNap) return
+    let timer: number
+    function wake() {
+      setSleeping(false)
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => setSleeping(true), 60000)
+    }
+    wake()
+    const events = ['pointerdown', 'keydown', 'scroll', 'focus']
+    events.forEach((event) => window.addEventListener(event, wake, true))
+    return () => {
+      window.clearTimeout(timer)
+      events.forEach((event) => window.removeEventListener(event, wake, true))
+    }
+  }, [canNap])
+
+  useEffect(() => {
+    if (!shy) return
+    const timer = window.setTimeout(() => setShy(false), 1500)
+    return () => window.clearTimeout(timer)
+  }, [shy])
+
+  const current = shy ? 'shy' : sleeping ? 'sleep' : pose === 'happy' && landed ? 'idle' : pose
+  const canvas = useMeraRig(current, !preview?.svg, preview?.buffer)
+  useEffect(() => {
+    if (!shy && (!voice || landed)) return
+    let cancel: (() => void) | undefined
+    const timer = window.setTimeout(
+      () => {
+        const target = canvas.current
+        if (!target || !target.getClientRects().length) return
+        const speech = useAudioStore.getState().autoPlayVoice ? locale : undefined
+        cancel = meraVoice.play(current, speech)
+      },
+      current === 'win' ? 260 : 80,
+    )
+    return () => {
+      window.clearTimeout(timer)
+      cancel?.()
+    }
+  }, [canvas, current, landed, locale, shy, voice])
+  const source = preview?.svg ?? art
+  useEffect(() => {
+    if (!preview) return
+    const host = canvas.current?.closest('[data-mera]')
+    host?.getAnimations({ subtree: true }).forEach(animation => {
+      animation.playbackRate = preview.speed
+    })
+  }, [canvas, current, preview])
+  const fragment = current === 'happy' ? 'mera' : current
+  const picture = (
+    <span className="relative block size-full" data-mera={current}>
+      <span
+        className="mera-art block size-full"
+        onAnimationEnd={current === 'happy' && !preview ? () => setLanded(true) : undefined}
+      >
+        <picture className="block size-full">
+          <source media="(prefers-reduced-motion: reduce)" srcSet={`${still}#${fragment}-still`} />
+          <img
+            alt=""
+            className="size-full object-contain"
+            src={current === 'idle' ? source : `${source}#${fragment}`}
+          />
+        </picture>
+        <canvas
+          aria-hidden="true"
+          ref={canvas}
+          className="pointer-events-none absolute inset-0 size-full"
+        />
+      </span>
+      {current === 'win' &&
+        Array.from({ length: 16 }, (_, i) => (
+          <i
+            key={i}
+            aria-hidden="true"
+            style={{ left: `${((i * 37) % 130) - 15}%`, animationDelay: `${i * 41}ms` }}
+          />
+        ))}
+    </span>
+  )
+
+  const classes = `relative block shrink-0 ${className}`
+  if (!interactive) return <span className={classes}>{picture}</span>
+  return (
+    <button
+      type="button"
+      aria-label="Sapa Mera"
+      className={`${classes} cursor-pointer rounded-full`}
+      onClick={(event) => {
+        event.stopPropagation()
+        triggerHaptic('tap')
+        playSound('node_tap')
+        setShy(true)
+        onClick?.()
+      }}
+    >
+      {picture}
+    </button>
+  )
+}
