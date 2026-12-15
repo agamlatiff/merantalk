@@ -21,7 +21,7 @@ import { AppLeftSidebar } from '@/shared/components/layout/left-sidebar/AppLeftS
 import { AppTopBar } from '@/shared/components/layout/top-bar/AppTopBar'
 import { Button3D } from '@/shared/components/ui/Button3D'
 import { BorderBeamGlow } from '@/shared/components/ui/VoiceVisualizer'
-import { MERA_MASCOT_IMAGES } from '@/shared/assets/meraMascots'
+import { Mera } from '@/shared/components/ui/Mera'
 import { useAuthStore } from '@/features/auth/store/authStore'
 import { useUser } from '@/features/user/hooks/useUser'
 import { useActiveLanguageCode } from '@/features/exercise/hooks/useActiveSpeechLocale'
@@ -294,13 +294,7 @@ export const PricingPage = () => {
             className="rounded-3xl bg-gradient-to-br from-blue-600 via-blue-600 to-indigo-700 text-white border-2 border-blue-500 p-5 sm:p-6 shadow-[0_6px_0_0_#1E40AF] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
           >
             <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
-              <img
-                src={MERA_MASCOT_IMAGES.proCrown}
-                alt="Mera memakai mahkota Merantalk Pro"
-                width={72}
-                height={72}
-                className="w-16 h-16 sm:w-20 sm:h-20 object-contain shrink-0"
-              />
+              <Mera pose="proud" className="size-16 sm:size-20" />
               <div className="min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-300 text-emerald-950 text-[11px] font-brand font-black">

@@ -40,6 +40,7 @@ export const MistakeClinicPage = () => {
     selectedTokens,
     selectedOptionValue,
     textInput,
+    combo,
     submittedResult,
     submitError,
     showHint,
@@ -322,6 +323,7 @@ export const MistakeClinicPage = () => {
       </main>
 
       <LessonFeedbackFooter
+        combo={combo}
         submittedResult={submittedResult}
         resolvedCorrectAnswer={resolvedCorrectAnswer}
         exerciseType={currentExercise.exercise_type}

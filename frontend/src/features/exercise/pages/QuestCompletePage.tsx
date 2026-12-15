@@ -1,3 +1,4 @@
+import { Mera } from '@/shared/components/ui/Mera'
 import { useEffect, useState, type FC } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { MotionConfig, motion, useReducedMotion } from 'motion/react'
@@ -16,7 +17,6 @@ import {
   UserPlus,
 } from '@phosphor-icons/react'
 import { Button3D } from '@/shared/components/ui/Button3D'
-import { KodiCharacter } from '@/shared/components/ui/KodiCharacter'
 import { Skeleton } from '@/shared/components/ui/Skeleton'
 import { AchievementBadgeEmblem } from '@/features/gamification/components/AchievementBadgeEmblem'
 import { useLessonCompletePage } from '@/features/exercise/hooks/useLessonCompletePage'
@@ -387,7 +387,7 @@ export const QuestCompletePage = () => {
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-2 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.92)_0%,rgba(219,234,254,0.35)_65%,transparent_100%)] blur-xs"
                   />
-                  <KodiCharacter emotion="celebrate" size={124} interactive className="relative z-10" />
+                  <Mera voice pose="win" locale={speechLocale} interactive className="z-10 size-36 sm:size-40" />
                 </div>
 
                 <div className="space-y-1 max-w-sm">

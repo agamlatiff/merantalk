@@ -1,3 +1,4 @@
+import { nextCombo } from '@/features/exercise/utils/meraFeedback'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -105,6 +106,7 @@ export const useLearnWorkspace = (id?: string) => {
 
   const initialDraft = useMemo(() => loadLessonDraft(userId, id), [userId, id])
   const [currentIndex, setCurrentIndex] = useState(initialDraft.currentIndex)
+  const [combo, setCombo] = useState(0)
   const [submittedResult, setSubmittedResult] =
     useState<SubmitExerciseAnswerResponse | null>(null)
   const [submitError, setSubmitError] = useState<string | null>(null)
@@ -298,6 +300,7 @@ export const useLearnWorkspace = (id?: string) => {
     triggerHaptic('tap')
     audioEngine.playPop()
     resetInputs()
+    setCombo(0)
     setCurrentIndex(0)
     setCorrectExerciseIds([])
     setRequeuedExerciseIds([])
@@ -358,6 +361,7 @@ export const useLearnWorkspace = (id?: string) => {
       ]
       recordedAttemptsRef.current = nextAttempts
       setRecordedAttempts(nextAttempts)
+      setCombo((count) => nextCombo(count, res.is_correct))
       setSubmittedResult(res)
       if (res.is_correct) {
         triggerHaptic('success')
@@ -631,6 +635,7 @@ export const useLearnWorkspace = (id?: string) => {
     selectedTokens,
     selectedOptionValue,
     textInput,
+    combo,
     submittedResult,
     submitError,
     isScoreTooLowError,
