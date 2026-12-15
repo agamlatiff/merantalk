@@ -36,7 +36,7 @@ const PROMPT_COPY_BY_REASON: Record<GuestLoginPromptReason, PromptCopyConfig> = 
     badge: 'Unit Lanjutan',
     title: 'Buka Semua Unit Lanjutan Secara Gratis!',
     description:
-      'Kamu sudah melihat alur Unit 1. Buat akun gratis untuk membuka unit berikutnya dan menyimpan progres belajarmu.',
+      'Kamu sudah melihat alur unit awal. Buat akun gratis untuk membuka unit berikutnya dan menyimpan progres belajarmu.',
     emotion: 'happy',
   },
   save_progress: {

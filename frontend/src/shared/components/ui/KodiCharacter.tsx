@@ -77,6 +77,7 @@ export const KodiCharacter: FC<KodiCharacterProps> = ({
         <Mera
           key={emotion}
           pose={poses[emotion]}
+          keepSmile={emotion === 'happy'}
           interactive={interactive}
           onClick={onClick}
           voice={emotion === 'celebrate'}

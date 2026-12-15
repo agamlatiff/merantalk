@@ -20,6 +20,7 @@ interface LessonFeedbackFooterProps {
   feedback: MeraFeedback
   submittedResult: SubmitExerciseAnswerResponse | null
   resolvedCorrectAnswer?: string
+  retryPending?: boolean
   exerciseType?: string
   answerStudyItem?: LessonIntroItem | null
   speechLocale?: string
@@ -43,6 +44,7 @@ export const LessonFeedbackFooter = ({
   submittedResult,
   resolvedCorrectAnswer,
   exerciseType,
+  retryPending,
   answerStudyItem,
   speechLocale: speechLocaleProp,
   submitError,
@@ -123,6 +125,9 @@ export const LessonFeedbackFooter = ({
                     </span>
                   )}
 
+                  {!isCorrect && retryPending && (
+                    <p className="text-xs font-semibold text-rose-800">Soal ini akan muncul lagi di akhir.</p>
+                  )}
                   {isCorrect && submittedResult.xp_earned > 0 && (
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-200/70 text-emerald-900 text-xs font-black">
                       <Sparkle weight="fill" className="w-3.5 h-3.5" />+
@@ -211,7 +216,13 @@ export const LessonFeedbackFooter = ({
               >
                 {isChecking
                   ? 'Memeriksa jawabanmu...'
-                  : 'Pilih atau susun jawabanmu lalu tekan Periksa.'}
+                  : exerciseType === 'speaking_repeat'
+                    ? 'Rekam suaramu atau ketik kalimatnya, lalu tekan Periksa.'
+                    : exerciseType === 'free_typing'
+                      ? 'Ketik jawabanmu lalu tekan Periksa.'
+                      : exerciseType === 'writing_trace'
+                        ? 'Ikuti pola tulisan lalu tekan Periksa.'
+                        : 'Pilih atau susun jawabanmu lalu tekan Periksa.'}
               </p>
             </div>
           )}

@@ -57,7 +57,7 @@ export const LandingFooter = () => {
             <span className="inline-flex flex-wrap items-center gap-x-1.5 rounded-full border border-slate-200 bg-[#F8FAFC] px-3.5 py-1.5 text-xs font-semibold text-[#475569] max-w-full">
               <span>Tanpa Kartu Kredit</span>
               <span aria-hidden="true">•</span>
-              <span>Unit 1 Terbuka Gratis</span>
+              <span>Unit Awal Terbuka Gratis</span>
             </span>
           </div>
 

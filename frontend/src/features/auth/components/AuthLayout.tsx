@@ -166,7 +166,7 @@ export const AuthLayout: FC<AuthLayoutProps> = ({
           <div className="flex flex-wrap items-center gap-2 z-10">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1.5 text-[11px] font-brand font-bold text-blue-50">
               <Sparkle weight="fill" className="w-3.5 h-3.5 text-amber-300" />
-              <span>Unit 1 Gratis</span>
+              <span>Unit Awal Gratis</span>
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1.5 text-[11px] font-brand font-bold text-blue-50">
               <GlobeHemisphereWest weight="fill" className="w-3.5 h-3.5 text-sky-200" />

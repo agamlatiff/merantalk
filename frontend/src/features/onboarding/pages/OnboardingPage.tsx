@@ -278,7 +278,9 @@ export function OnboardingPage() {
               >
                 {currentStep === 2 && form.initialPlacementType === 'zero_beginner'
                   ? 'Mulai Belajar'
-                  : 'Lanjutkan'}
+                  : currentStep === 1 && selectedLanguage
+                    ? `Lanjut · ${selectedLanguage.name.split(' (')[0]}`
+                    : 'Lanjutkan'}
                 <ArrowRight className="ml-1.5 inline h-4 w-4" weight="bold" />
               </Button3D>
             </div>

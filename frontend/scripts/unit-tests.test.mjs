@@ -1,3 +1,4 @@
+import { lessonOutcome } from '../src/features/exercise/utils/lessonOutcome.ts'
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import { initialFeedback, reactToAnswer } from '../src/features/exercise/utils/meraFeedback.ts'
@@ -826,5 +827,23 @@ describe('Mera lesson feedback', () => {
       else if(i%5===0) assert.equal(next.pose,'laugh')
       state=next
     }
+  })
+})
+
+describe('Lesson outcome', () => {
+  it('keeps first-try credit separate from successful corrections', () => {
+    assert.deepEqual(lessonOutcome(['a', 'b', 'c'], ['a', 'a'], 3), {
+      firstCorrect: 2, recovered: 1, total: 3,
+    })
+  })
+  it('does not award corrections for unanswered or still incorrect questions', () => {
+    assert.deepEqual(lessonOutcome(['b'], ['a', 'a'], 3), {
+      firstCorrect: 1, recovered: 0, total: 3,
+    })
+  })
+  it('counts a perfect round without counting duplicate IDs twice', () => {
+    assert.deepEqual(lessonOutcome(['a', 'a', 'b'], [], 2), {
+      firstCorrect: 2, recovered: 0, total: 2,
+    })
   })
 })
