@@ -46,23 +46,27 @@ export function Mera({
   locale,
   preview,
 }: MeraProps) {
-  const [sleeping, setSleeping] = useState(false)
+  const [rest, setRest] = useState<MeraPose | null>(null)
   const [shy, setShy] = useState(false)
   const [landed, setLanded] = useState(false)
 
   useEffect(() => {
     if (!canNap) return
     let timer: number
+    let look: number
     function wake() {
-      setSleeping(false)
+      setRest(null)
+      window.clearTimeout(look)
+      look = window.setTimeout(() => setRest('curious'), 15000)
       window.clearTimeout(timer)
-      timer = window.setTimeout(() => setSleeping(true), 60000)
+      timer = window.setTimeout(() => setRest('sleep'), 60000)
     }
     wake()
     const events = ['pointerdown', 'keydown', 'scroll', 'focus']
     events.forEach((event) => window.addEventListener(event, wake, true))
     return () => {
       window.clearTimeout(timer)
+      window.clearTimeout(look)
       events.forEach((event) => window.removeEventListener(event, wake, true))
     }
   }, [canNap])
@@ -73,10 +77,10 @@ export function Mera({
     return () => window.clearTimeout(timer)
   }, [shy])
 
-  const current = shy ? 'shy' : sleeping ? 'sleep' : pose === 'happy' && landed ? 'idle' : pose
+  const current = shy ? 'shy' : canNap && rest ? rest : pose === 'happy' && landed ? 'idle' : pose
   const canvas = useMeraRig(current, !preview?.svg, preview?.buffer)
   useEffect(() => {
-    if (!shy && (!voice || landed)) return
+    if (!shy && (!voice || landed || (canNap && rest))) return
     let cancel: (() => void) | undefined
     const timer = window.setTimeout(
       () => {
@@ -91,12 +95,12 @@ export function Mera({
       window.clearTimeout(timer)
       cancel?.()
     }
-  }, [canvas, current, landed, locale, shy, voice])
+  }, [canvas, current, landed, locale, shy, voice, canNap, rest])
   const source = preview?.svg ?? art
   useEffect(() => {
     if (!preview) return
     const host = canvas.current?.closest('[data-mera]')
-    host?.getAnimations({ subtree: true }).forEach(animation => {
+    host?.getAnimations({ subtree: true }).forEach((animation) => {
       animation.playbackRate = preview.speed
     })
   }, [canvas, current, preview])

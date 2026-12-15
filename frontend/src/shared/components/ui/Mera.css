@@ -95,3 +95,20 @@
     opacity: 0;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mera-enter {
+    animation: mera-arrive 240ms ease-out;
+  }
+}
+
+@keyframes mera-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

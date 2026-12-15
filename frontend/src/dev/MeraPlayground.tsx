@@ -16,7 +16,7 @@ import {
 } from '@phosphor-icons/react'
 import { Mera, type MeraPose } from '@/shared/components/ui/Mera'
 import { MERA_MASCOT_IMAGES } from '@/shared/assets/meraMascots'
-import { feedbackPose, nextCombo } from '@/features/exercise/utils/meraFeedback'
+import { initialFeedback, reactToAnswer } from '@/features/exercise/utils/meraFeedback'
 import { useAudioStore } from '@/shared/store/audioStore'
 import { meraVoice } from '@/shared/services/meraVoice'
 import { previewAssets } from './previewAssets'
@@ -46,7 +46,7 @@ const devices = [
 export default function MeraPlayground() {
   const [pose, setPose] = useState<MeraPose>('idle')
   const [take, setTake] = useState(0)
-  const [combo, setCombo] = useState(0)
+  const [feedback, setFeedback] = useState(initialFeedback)
   const [width, setWidth] = useState(0)
   const [bounds, setBounds] = useState([0, 0])
   const height = width === 360 ? 740 : width === 768 ? 1024 : 780
@@ -102,10 +102,10 @@ export default function MeraPlayground() {
     setTake((n) => n + 1)
     if (sound && enabled) meraVoice.play(next, undefined, true, variant)
   }
-  function answer(correct: boolean) {
-    const count = nextCombo(combo, correct)
-    setCombo(count)
-    play(feedbackPose(correct, count, false))
+  function answer(correct: boolean, seconds = 5) {
+    const next = reactToAnswer(feedback, correct, seconds)
+    setFeedback(next)
+    play(next.pose)
   }
   return (
     <main className="mera-lab">
@@ -248,12 +248,16 @@ export default function MeraPlayground() {
         <section className="lab-sim">
           <h2>
             <Lightning weight="fill" />
-            Simulasi latihan <small aria-live="polite">Combo {combo}×</small>
+            Simulasi latihan <small aria-live="polite">Combo {feedback.combo}×</small>
           </h2>
           <div className="lab-row">
             <button onClick={() => answer(true)}>
               <Check />
               Benar
+            </button>
+            <button onClick={() => answer(true, 1)}>
+              <Lightning />
+              Cepat
             </button>
             <button onClick={() => answer(false)}>
               <X />
@@ -261,7 +265,7 @@ export default function MeraPlayground() {
             </button>
             <button
               onClick={() => {
-                setCombo(3)
+                setFeedback({ combo: 3, misses: 0, pose: 'cheer' })
                 play('cheer')
               }}
             >
@@ -270,7 +274,7 @@ export default function MeraPlayground() {
             </button>
             <button
               onClick={() => {
-                setCombo(5)
+                setFeedback({ combo: 5, misses: 0, pose: 'laugh' })
                 play('laugh')
               }}
             >
@@ -283,7 +287,7 @@ export default function MeraPlayground() {
             </button>
             <button
               onClick={() => {
-                setCombo(0)
+                setFeedback(initialFeedback)
                 play('win')
               }}
             >

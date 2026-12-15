@@ -16,11 +16,12 @@ class MeraVoice {
   private variants = new Map<MeraPose, number>()
   private lastStart = -Infinity
   private volume = 0
+  private gain = 1
 
   setVolume(volume: number) {
     this.volume = Math.max(0, Math.min(1, volume))
     if (!this.volume) this.stop()
-    else if (this.player) this.player.volume = this.volume
+    else if (this.player) this.player.volume = this.volume * this.gain
   }
 
   hold() {
@@ -53,7 +54,9 @@ class MeraVoice {
     if (sample === undefined) this.variants.set(pose, variant + 1)
     const player = new Audio(`/audio/mera/${pose}-${variant}.mp3`)
     this.player = player
-    player.volume = this.volume
+    // Reserve the full user-selected volume for celebrations and sample previews.
+    this.gain = preview || pose === 'win' ? 1 : pose === 'cheer' || pose === 'laugh' ? 0.92 : 0.78
+    player.volume = this.volume * this.gain
     let praiseWord: SpeechSynthesisUtterance | undefined
     const clear = () => {
       if (this.player === player) this.player = undefined

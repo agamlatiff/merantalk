@@ -29,7 +29,7 @@ export const SrsReviewPage = () => {
     selectedTokens,
     selectedOptionValue,
     textInput,
-    combo,
+    feedback,
     submittedResult,
     submitError,
     showHint,
@@ -218,7 +218,7 @@ export const SrsReviewPage = () => {
       </main>
 
       <LessonFeedbackFooter
-        combo={combo}
+        feedback={feedback}
         submittedResult={submittedResult}
         resolvedCorrectAnswer={resolvedCorrectAnswer}
         exerciseType={currentExercise.exercise_type}

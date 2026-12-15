@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { feedbackPose, nextCombo } from '../src/features/exercise/utils/meraFeedback.ts'
+import { initialFeedback, reactToAnswer } from '../src/features/exercise/utils/meraFeedback.ts'
 
 import {
   resolveSafeRedirectPath,
@@ -798,21 +798,33 @@ describe('latinStudioHelpers umlaut search, badges & DE/EN grouping', () => {
 })
 
 describe('Mera lesson feedback', () => {
-  it('resets the combo after a miss and starts again at one', () => {
-    let count = 0
-    const reactions = [true, true, true, false, true].map((correct) => {
-      count = nextCombo(count, correct)
-      return feedbackPose(correct, count, false)
+  it('varies ten ordinary answers and keeps milestone reactions', () => {
+    let state = initialFeedback
+    const poses = Array.from({length:10},()=>{
+      state = reactToAnswer(state,true,5)
+      return state.pose
     })
-    assert.deepEqual(reactions, ['happy', 'happy', 'cheer', 'confused', 'happy'])
-    assert.equal(count, 1)
+    assert.deepEqual(poses,['happy','proud','cheer','surprise','laugh','proud','happy','shy','cheer','win'])
   })
 
-  it('prioritizes retry, then wrong answers, then five over three', () => {
-    assert.equal(feedbackPose(true, 15, true), 'cry')
-    assert.equal(feedbackPose(false, 15, false), 'confused')
-    assert.equal(feedbackPose(true, 15, false), 'laugh')
-    assert.equal(feedbackPose(true, 6, false), 'cheer')
-    assert.equal(feedbackPose(true, 0, false), 'happy')
+  it('recognizes recovery and resets the combo', () => {
+    let state=reactToAnswer(initialFeedback,true,4)
+    state=reactToAnswer(state,false,1)
+    assert.deepEqual(state,{combo:0,misses:1,pose:'confused'})
+    state=reactToAnswer(state,false,3)
+    assert.equal(state.pose,'curious')
+    assert.deepEqual(reactToAnswer(state,true,1),{combo:1,misses:0,pose:'proud'})
+  })
+
+  it('varies fast answers without repeating or losing milestones',()=>{
+    let state=initialFeedback
+    for(let i=1;i<=40;i++){
+      const next=reactToAnswer(state,true,2)
+      assert.notEqual(next.pose,state.pose)
+      if(i===1) assert.equal(next.pose,'surprise')
+      if(i%10===0) assert.equal(next.pose,'win')
+      else if(i%5===0) assert.equal(next.pose,'laugh')
+      state=next
+    }
   })
 })

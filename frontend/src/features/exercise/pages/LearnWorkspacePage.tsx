@@ -61,7 +61,7 @@ const LearnWorkspaceContent = ({ lessonId }: { lessonId?: string }) => {
     selectedTokens,
     selectedOptionValue,
     textInput,
-    combo,
+    feedback,
     submittedResult,
     submitError,
     isScoreTooLowError,
@@ -545,7 +545,7 @@ const LearnWorkspaceContent = ({ lessonId }: { lessonId?: string }) => {
 
       {/* Sticky Bottom Verification & Feedback Footer */}
       <LessonFeedbackFooter
-        combo={combo}
+        feedback={feedback}
         submittedResult={submittedResult}
         resolvedCorrectAnswer={resolvedCorrectAnswer}
         exerciseType={currentExercise.exercise_type}

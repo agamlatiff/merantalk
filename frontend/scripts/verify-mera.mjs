@@ -28,6 +28,7 @@ const server = await createServer({
             media.isRecordingSpeech?'recording':media.audioPlaybackError || 'ready')
         }
         window.mountMic=()=>root.render(createElement(Speaking))
+        window.waitForAnswer=()=>root.render(createElement(Mera,{pose:'idle',canNap:true,className:'size-9'}))
         window.renderPose=pose=>root.render(createElement(Mera,{pose,interactive:true,className:'size-64'}))
         window.voice=meraVoice
         window.preferences=useAudioStore.getState
@@ -191,6 +192,11 @@ try {
   await press('SVG')
   await page.waitForSelector('.lab-view [data-rendered]', { state: 'detached' })
   for (const [action, pose] of [
+    ['Cepat', 'surprise'],
+    ['Salah', 'confused'],
+    ['Salah', 'curious'],
+    ['Benar', 'proud'],
+    ['Benar', 'happy'],
     ['Combo 3×', 'cheer'],
     ['Combo 5×', 'laugh'],
     ['Streak', 'proud'],
@@ -203,6 +209,17 @@ try {
     await page.setViewportSize({ width, height: 844 })
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   }
+  await page.clock.install()
+  await page.goto(server.resolvedUrls.local[0] + 'mera-check.html')
+  await page.waitForFunction(() => window.waitForAnswer !== undefined)
+  await page.evaluate(() => window.waitForAnswer())
+  await page.waitForSelector('[data-mera="idle"] [data-rendered]')
+  await page.clock.fastForward(16000)
+  await page.waitForSelector('[data-mera="curious"]')
+  await page.clock.fastForward(45000)
+  await page.waitForSelector('[data-mera="sleep"]')
+  await page.keyboard.press('Space')
+  await page.waitForSelector('[data-mera="idle"]')
   assert.deepEqual(errors, [])
   console.log(
     'Passed: 12 Rive poses, tap, reduced motion, 36 decoded clips, mute and audio priority',

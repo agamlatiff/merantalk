@@ -141,7 +141,7 @@
   grid-column: 1/-1;
 }
 .lab-sim .lab-row {
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(7, 1fr);
 }
 .lab-sim button svg {
   color: #346bf1;
@@ -151,7 +151,7 @@
 .lab-sim button:first-child svg {
   color: #079468;
 }
-.lab-sim button:nth-child(2) svg {
+.lab-sim button:nth-child(3) svg {
   color: #dc4862;
 }
 .lab-sim button:nth-last-child(-n + 2) svg {

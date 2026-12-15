@@ -27,3 +27,14 @@ Select a device a second time to return to the large stage. The frames scale the
 stage only. Check actual page layouts separately in browser device emulation.
 Changing speed affects motion only. Non-default Rive speeds depend on the record
 format in build-mera.mjs, so run the browser test after changing the generator.
+
+## Lesson reactions
+
+Lessons, spaced review and mistake practice share reactToAnswer. Each accepted
+answer updates the session combo, recent misses and previous expression. Fast
+correct answers (up to two reported seconds) can trigger surprise. Recovery after
+two consecutive mistakes triggers pride. Milestones and the lesson retry prompt
+take priority. No reaction state is persisted or used for scoring.
+
+The waiting mascot stays silent, looks curious after 15 seconds of inactivity
+and sleeps after 60. Try Cepat, Salah twice and Benar in the playground.
