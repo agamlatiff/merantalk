@@ -1,3 +1,4 @@
+import { achievement } from '@/shared/mera/dialogue'
 import { lessonOutcome } from '../utils/lessonOutcome'
 import { initialFeedback, reactToAnswer } from '@/features/exercise/utils/meraFeedback'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -505,6 +506,7 @@ export const useLearnWorkspace = (id?: string) => {
 
       const navState: LessonCompletionNavigationState = {
         completionResult,
+        achievement: achievement(previousUser, completionResult.gamification),
         lesson,
         outcome,
         totalExercises: baseExercises.length,

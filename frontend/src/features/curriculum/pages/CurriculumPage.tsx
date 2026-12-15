@@ -455,7 +455,7 @@ export const CurriculumPage = () => {
           />
 
           {/* ── CELEBRATORY TRIAL SYNC BANNER (AFTER LOGIN/REGISTER) ── */}
-          {!status.isGuest && <MeraWelcome />}
+          {!status.isGuest && !modals.isTourOpen && <MeraWelcome code={activeLangCode} />}
           {status.syncedSummary && (
             <div className="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 flex items-center justify-between gap-3 shadow-xs animate-pop">
               <div className="flex items-start gap-2.5 min-w-0">

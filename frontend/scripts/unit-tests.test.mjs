@@ -1,3 +1,4 @@
+import { lines, languages, phrase, greeting, lineIndex, answerMoment, achievement } from '../src/shared/mera/dialogue.ts'
 import { lessonOutcome } from '../src/features/exercise/utils/lessonOutcome.ts'
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
@@ -845,5 +846,43 @@ describe('Lesson outcome', () => {
     assert.deepEqual(lessonOutcome(['a', 'a', 'b'], [], 2), {
       firstCorrect: 2, recovered: 0, total: 2,
     })
+  })
+})
+
+describe('Mera personality', () => {
+  it('has 160 distinct lines and a phrase for every supported language and context', () => {
+    const all = Object.values(lines).flat()
+    assert.equal(new Set(all).size, 160)
+    assert.equal(languages.length, 5)
+    for (const event of Object.keys(lines)) {
+      for (const code of languages) assert.ok(phrase(event, code))
+    }
+    assert.equal(phrase('morning', 'ja-JP'), 'おはよう！')
+    assert.equal(phrase('night', 'unknown'), '')
+  })
+  it('uses the entire set before repeating and handles invalid storage', () => {
+    let last = NaN
+    const indices = Array.from({ length: 10 }, () => (last = lineIndex(last, 10)))
+    assert.equal(new Set(indices).size, 10)
+    assert.equal(lineIndex(last, 10), 0)
+  })
+  it('greets by local time and recognizes a returning learner', () => {
+    assert.deepEqual([0, 5, 11, 17, 22].map(h => greeting(h, false)),
+      ['night', 'morning', 'day', 'evening', 'night'])
+    assert.equal(greeting(9, true), 'return')
+  })
+  it('reacts to struggle, recovery and combos', () => {
+    assert.equal(answerMoment(0, 3, false), 'encourage')
+    assert.equal(answerMoment(0, 1, false), 'wrong')
+    assert.equal(answerMoment(1, 0, true), 'comeback')
+    assert.equal(answerMoment(5, 0, false), 'combo')
+    assert.equal(answerMoment(10, 0, false), 'ten')
+  })
+  it('only celebrates milestones after a verified change', () => {
+    const before = { current_level: 3, streak: 6 }
+    assert.equal(achievement(before, { ...before, streak: 7 }), 'week')
+    assert.equal(achievement(before, { ...before, current_level: 4 }), 'level')
+    assert.equal(achievement(before, before), undefined)
+    assert.equal(achievement(null, before), undefined)
   })
 })

@@ -1,0 +1,41 @@
+.mera-bubble {
+  display: block;
+  position: relative;
+  max-width: 32ch;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid #c7ddfa;
+  border-radius: 1rem 1rem 1rem 0.25rem;
+  box-shadow: 0 2px 0 #dfeaff;
+  background: white;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #203456;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.mera-bubble strong {
+  color: #194bc1;
+}
+.mera-bubble.compact {
+  max-width: 100%;
+  width: fit-content;
+  font-size: 0.8125rem;
+  padding: 0.25rem 0.625rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mera-bubble {
+    animation: mera-say 0.22s ease-out both;
+    transform-origin: bottom left;
+  }
+}
+@keyframes mera-say {
+  from {
+    opacity: 0;
+    transform: translateY(3px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

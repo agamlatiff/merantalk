@@ -30,6 +30,7 @@ interface MeraProps {
   onClick?: () => void
   voice?: boolean
   locale?: string
+  phrase?: string
   preview?: { svg?: string; buffer?: ArrayBuffer; speed: number }
 }
 
@@ -46,6 +47,7 @@ export function Mera({
   onClick,
   voice = false,
   locale,
+  phrase,
   preview,
 }: MeraProps) {
   const [rest, setRest] = useState<MeraPose | null>(null)
@@ -89,7 +91,7 @@ export function Mera({
         const target = canvas.current
         if (!target || !target.getClientRects().length) return
         const speech = useAudioStore.getState().autoPlayVoice ? locale : undefined
-        cancel = meraVoice.play(current, speech)
+        cancel = meraVoice.play(current, speech, false, undefined, shy ? undefined : phrase)
       },
       current === 'win' ? 260 : 80,
     )
@@ -97,7 +99,7 @@ export function Mera({
       window.clearTimeout(timer)
       cancel?.()
     }
-  }, [canvas, current, landed, locale, shy, voice, canNap, rest])
+  }, [canvas, current, landed, locale, phrase, shy, voice, canNap, rest])
   const source = preview?.svg ?? art
   useEffect(() => {
     if (!preview) return

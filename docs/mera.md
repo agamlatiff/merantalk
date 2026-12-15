@@ -38,3 +38,23 @@ take priority. No reaction state is persisted or used for scoring.
 
 The waiting mascot stays silent, looks curious after 15 seconds of inactivity
 and sleeps after 60. Try Cepat, Salah twice and Benar in the playground.
+
+## Personality and dialogue
+
+The catalogue in `frontend/src/shared/mera/dialogue.ts` contains ten Indonesian
+lines for each of sixteen moments. Greetings and lesson summaries pair a line
+with a short expression in the study language. Short answer feedback uses the
+Indonesian line and a mascot call so learners can still see the correction.
+The optional speech synthesis reads the foreign expression only when the
+browser has a local voice and automatic pronunciation is enabled.
+
+The curriculum greets a signed-in learner once per local calendar day after
+the guided tour. Three days away takes precedence over time of day. Night
+greetings are silent. At lesson completion the seven-day streak takes priority
+over a simultaneous level change. Both require a before/after comparison.
+
+The browser stores one rotation index per account (or guest), locale and event,
+plus the last greeting date per account. These values do not sync across
+devices. Blocking storage limits memory to the running app. The dev playground
+uses a separate in-memory rotation. Choose a situation, then use Dialog lain
+to check the next response. No generated text or paid AI service is needed.

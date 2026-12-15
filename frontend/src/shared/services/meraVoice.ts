@@ -42,7 +42,7 @@ class MeraVoice {
     }
   }
 
-  play(pose: MeraPose, locale?: string, preview = false, sample?: 0 | 1 | 2) {
+  play(pose: MeraPose, locale?: string, preview = false, sample?: 0 | 1 | 2, phrase?: string) {
     const now = performance.now()
     const synth = window.speechSynthesis
     if (!this.volume || document.hidden || this.blockers.size || synth?.speaking || synth?.pending)
@@ -50,7 +50,7 @@ class MeraVoice {
     if (!preview && now - this.lastStart < 1250) return
     this.stop()
     this.lastStart = now
-    const variant = sample ?? ((this.variants.get(pose) ?? 0) % 3)
+    const variant = sample ?? (this.variants.get(pose) ?? 0) % 3
     if (sample === undefined) this.variants.set(pose, variant + 1)
     const player = new Audio(`/audio/mera/${pose}-${variant}.mp3`)
     this.player = player
@@ -64,14 +64,22 @@ class MeraVoice {
     player.onended = () => {
       if (this.player !== player) return
       clear()
-      if (pose !== 'win' || !locale || !synth || synth.speaking || synth.pending || document.hidden)
+      if (
+        (!phrase && pose !== 'win') ||
+        !locale ||
+        !synth ||
+        synth.speaking ||
+        synth.pending ||
+        document.hidden
+      )
         return
       const lang = locale.split('-')[0]
       const local = synth.getVoices().filter((v) => v.localService)
       const voice =
         local.find((v) => v.lang === locale) ?? local.find((v) => v.lang.split('-')[0] === lang)
-      if (!voice || !praise[lang]) return
-      const word = new SpeechSynthesisUtterance(praise[lang])
+      const text = phrase || praise[lang]
+      if (!voice || !text) return
+      const word = new SpeechSynthesisUtterance(text)
       word.voice = voice
       word.lang = voice.lang
       word.pitch = 1.23
