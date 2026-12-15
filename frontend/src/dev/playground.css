@@ -342,3 +342,14 @@
   font-size: 13px;
   color: #465b7e;
 }
+
+.lab-conversation select,.lab-conversation button {
+  background:#f3f7ff;
+  border-radius:12px;
+  border:1px solid #ccdffa;
+  padding:10px;
+  font-size:14px;
+  font-weight:700;
+  max-width:100%;
+}
+.lab-conversation button:disabled{opacity:.5}

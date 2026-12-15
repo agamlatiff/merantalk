@@ -1,3 +1,5 @@
+import { MeraBubble } from '@/shared/mera/MeraBubble'
+import { phrase, eventPoses } from '@/shared/mera/dialogue'
 import { Mera } from '@/shared/components/ui/Mera'
 import { useEffect, useState, type FC } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -159,6 +161,7 @@ export const QuestCompletePage = () => {
     currentLevel,
     accuracyPercent,
     outcome,
+    achievement,
     unlockedNextLessonId,
     awardedBadges,
     learnedItems,
@@ -278,6 +281,7 @@ export const QuestCompletePage = () => {
   const xpProgress = computeXpLevelProgress(totalXp, currentLevel)
   const perfect = outcome && outcome.total > 0 && outcome.firstCorrect === outcome.total
   const recovered = outcome?.recovered ?? 0
+  const moment = achievement ?? (perfect ? 'perfect' : recovered ? 'recovered' : 'finish')
   const predicate = perfect ? 'Sempurna!' : recovered ? 'Berhasil diperbaiki!' : 'Latihan tuntas'
   const headline = recovered ? 'Usahamu membuahkan hasil!' : getCelebrationHeadline(accuracyPercent)
   const targetProgressWidth = `${Math.max(5, xpProgress.progressPercent)}%`
@@ -384,9 +388,10 @@ export const QuestCompletePage = () => {
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-2 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.92)_0%,rgba(219,234,254,0.35)_65%,transparent_100%)] blur-xs"
                   />
-                  <Mera voice pose={perfect ? 'win' : recovered ? 'proud' : 'cheer'} locale={speechLocale} interactive className="z-10 size-36 sm:size-40" />
+                  <Mera voice phrase={phrase(moment,speechLocale)} pose={eventPoses[moment]} locale={speechLocale} interactive className="z-10 size-36 sm:size-40" />
                 </div>
 
+                <MeraBubble moment={moment} locale={speechLocale}/>
                 <div className="space-y-1 max-w-sm">
                   <h1 className="text-2xl sm:text-[32px] font-brand font-black text-[#1E293B] tracking-tight leading-tight">
                     {headline}

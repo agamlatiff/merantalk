@@ -1,3 +1,5 @@
+import { MeraBubble } from '@/shared/mera/MeraBubble'
+import { answerMoment, eventPoses, phrase, type Moment } from '@/shared/mera/dialogue'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowClockwise,
@@ -43,7 +45,28 @@ const devices = [
   ['Desktop', 1180, Monitor],
 ] as const
 
+const situations: Record<Moment, string> = {
+  morning: 'Pagi',
+  day: 'Siang',
+  evening: 'Sore',
+  night: 'Larut malam',
+  return: 'Kembali belajar',
+  correct: 'Benar',
+  wrong: 'Salah',
+  encourage: 'Tiga kali salah',
+  comeback: 'Bangkit',
+  combo: 'Combo',
+  ten: 'Combo 10×',
+  perfect: 'Sempurna',
+  recovered: 'Koreksi berhasil',
+  finish: 'Selesai',
+  week: 'Streak 7 hari',
+  level: 'Naik level',
+}
 export default function MeraPlayground() {
+  const [locale, setLocale] = useState('en-US')
+  const [moment, setMoment] = useState<Moment | null>(null)
+  const [dialogueId, setDialogueId] = useState(0)
   const [pose, setPose] = useState<MeraPose>('idle')
   const [take, setTake] = useState(0)
   const [feedback, setFeedback] = useState(initialFeedback)
@@ -96,16 +119,26 @@ export default function MeraPlayground() {
       if (id === request.current) setError('Pratinjau gagal dimuat. Coba kecepatan normal.')
     }
   }
-  function play(next: MeraPose, variant = sample) {
+  function play(next: MeraPose, event: Moment | null = null, language = locale) {
+    setMoment(event)
+    setDialogueId((n) => n + 1)
     setPose(next)
-    setSample(variant)
+
     setTake((n) => n + 1)
-    if (sound && enabled) meraVoice.play(next, undefined, true, variant)
+    if (sound && enabled)
+      meraVoice.play(
+        next,
+        event ? language : undefined,
+        true,
+        sample,
+        event ? phrase(event, language) : undefined,
+      )
   }
   function answer(correct: boolean, seconds = 5) {
     const next = reactToAnswer(feedback, correct, seconds)
     setFeedback(next)
-    play(next.pose)
+    const event = answerMoment(next.combo, next.misses, next.combo === 1 && next.pose === 'proud')
+    play(event === 'encourage' ? 'curious' : next.pose, event)
   }
   return (
     <main className="mera-lab">
@@ -148,7 +181,11 @@ export default function MeraPlayground() {
           </div>
           <div className="lab-view" ref={stage}>
             <span className="lab-status">{status} aktif</span>
-            <button className="lab-reset" onClick={() => play(pose)} aria-label="Putar ulang">
+            <button
+              className="lab-reset"
+              onClick={() => play(pose, moment)}
+              aria-label="Putar ulang"
+            >
               <ArrowClockwise size={21} weight="bold" />
             </button>
             <div
@@ -245,6 +282,46 @@ export default function MeraPlayground() {
             {!enabled && <p>Aktifkan Suara Mera dan mode BGM &amp; SFX di pengaturan.</p>}
           </section>
         </div>
+        <section className="lab-sim lab-conversation">
+          <h2>Dialog Mera</h2>
+          <div className="flex flex-wrap gap-2 items-center">
+            <select
+              aria-label="Bahasa Mera"
+              value={locale}
+              onChange={(e) => {
+                setLocale(e.target.value)
+                if (moment) play(pose, moment, e.target.value)
+              }}
+            >
+              <option value="en-US">Inggris</option>
+              <option value="ja-JP">Jepang</option>
+              <option value="de-DE">Jerman</option>
+              <option value="zh-CN">Mandarin</option>
+              <option value="fr-FR">Prancis</option>
+            </select>
+            <select
+              aria-label="Situasi Mera"
+              value={moment ?? ''}
+              onChange={(e) => {
+                const m = e.target.value as Moment
+                play(eventPoses[m], m)
+              }}
+            >
+              <option value="" disabled>
+                Pilih situasi
+              </option>
+              {Object.entries(situations).map(([k, label]) => (
+                <option key={k} value={k}>
+                  {label}
+                </option>
+              ))}
+            </select>
+            <button disabled={!moment} onClick={() => moment && play(pose, moment)}>
+              Dialog lain
+            </button>
+            {moment && <MeraBubble preview key={dialogueId} moment={moment} locale={locale} />}
+          </div>
+        </section>
         <section className="lab-sim">
           <h2>
             <Lightning weight="fill" />
@@ -266,7 +343,7 @@ export default function MeraPlayground() {
             <button
               onClick={() => {
                 setFeedback({ combo: 3, misses: 0, pose: 'cheer' })
-                play('cheer')
+                play('cheer', 'combo')
               }}
             >
               <Lightning />
@@ -275,20 +352,20 @@ export default function MeraPlayground() {
             <button
               onClick={() => {
                 setFeedback({ combo: 5, misses: 0, pose: 'laugh' })
-                play('laugh')
+                play('laugh', 'combo')
               }}
             >
               <Lightning />
               Combo 5×
             </button>
-            <button onClick={() => play('proud')}>
+            <button onClick={() => play('proud', 'week')}>
               <Fire />
               Streak
             </button>
             <button
               onClick={() => {
                 setFeedback(initialFeedback)
-                play('win')
+                play('win', 'perfect')
               }}
             >
               <Trophy />

@@ -1,3 +1,5 @@
+import { MeraBubble } from '@/shared/mera/MeraBubble'
+import { answerMoment } from '@/shared/mera/dialogue'
 import type { MeraFeedback } from '@/features/exercise/utils/meraFeedback'
 import { Mera } from '@/shared/components/ui/Mera'
 import type { SubmitExerciseAnswerResponse } from '@/features/exercise/types/exercise'
@@ -62,7 +64,8 @@ export const LessonFeedbackFooter = ({
   const speechLocale = speechLocaleProp || activeSpeechLocale
   const isCorrect = submittedResult?.is_correct === true
   const { combo } = feedback
-  const reaction = canRetryLesson ? 'cry' : feedback.pose
+  const moment = answerMoment(combo,feedback.misses,combo===1 && feedback.pose==='proud')
+  const reaction = canRetryLesson ? 'cry' : moment==='encourage' ? 'curious' : feedback.pose
   const isIncorrect = submittedResult?.is_correct === false
   const htmlLang = speechLocale.startsWith('ja')
     ? 'ja'
@@ -116,7 +119,7 @@ export const LessonFeedbackFooter = ({
                       isCorrect ? 'text-emerald-900' : 'text-rose-900'
                     }`}
                   >
-                    {isCorrect ? 'Hebat! Jawaban Tepat' : 'Kurang Tepat, Periksa Penjelasan'}
+                    {isCorrect ? 'Jawaban Tepat' : 'Kurang Tepat'}
                   </p>
 
                   {(reaction === 'laugh' || reaction === 'cheer' || reaction === 'win') && (
@@ -136,6 +139,7 @@ export const LessonFeedbackFooter = ({
                   )}
                 </div>
 
+                {!canRetryLesson && <MeraBubble compact moment={moment} locale={speechLocale}/>}
                 {isIncorrect && displayedCorrectAnswer && (
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-sm font-bold text-rose-800">
