@@ -16,11 +16,18 @@ const server = await createServer({
         return `
         import {createElement} from 'react'
         import {createRoot} from 'react-dom/client'
+        import {useExerciseMedia} from '/src/features/exercise/hooks/useExerciseMedia.ts'
         import {Mera} from '/src/shared/components/ui/Mera.tsx'
         import {meraVoice} from '/src/shared/services/meraVoice.ts'
         import {useAudioStore} from '/src/shared/store/audioStore.ts'
         import '/src/index.css'
         const root=createRoot(document.getElementById('root'))
+        function Speaking() {
+          const media=useExerciseMedia({speechLocale:'en-US',isLocked:false,onTranscript:t=>window.answer=t})
+          return createElement('button',{id:'mic',onClick:media.handleToggleRecording},
+            media.isRecordingSpeech?'recording':media.audioPlaybackError || 'ready')
+        }
+        window.mountMic=()=>root.render(createElement(Speaking))
         window.renderPose=pose=>root.render(createElement(Mera,{pose,interactive:true,className:'size-64'}))
         window.voice=meraVoice
         window.preferences=useAudioStore.getState
@@ -31,6 +38,7 @@ const server = await createServer({
 })
 await server.listen()
 const browser = await chromium.launch({
+  args: ['--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'],
   executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium',
 })
 try {
@@ -108,6 +116,57 @@ try {
     return clips
   }, names)
   assert.equal(audio, 36)
+
+  // Verify Chromium capture independently of the network-dependent Web Speech service.
+  await page.context().grantPermissions(['microphone'])
+  await page.evaluate(async () => {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+    const ctx = new AudioContext()
+    try {
+      const meter = ctx.createAnalyser()
+      const source = ctx.createMediaStreamSource(stream)
+      source.connect(meter)
+      const samples = new Float32Array(meter.fftSize)
+      for (let i = 0; i < 80; i++) {
+        await new Promise((resolve) => setTimeout(resolve, 30))
+        meter.getFloatTimeDomainData(samples)
+        if (samples.some((value) => Math.abs(value) > 0.001)) return
+      }
+      throw Error('No microphone signal')
+    } finally {
+      stream.getTracks().forEach((track) => track.stop())
+      await ctx.close()
+    }
+  })
+  await page.evaluate(() => {
+    window.SpeechRecognition = class {
+      start() {
+        window.capture = this
+      }
+      stop() {
+        this.stopped = true
+      }
+    }
+    window.mountMic()
+  })
+  const mic = page.locator('#mic')
+  await mic.click()
+  await page.waitForFunction(() => document.querySelector('#mic').textContent === 'recording')
+  await page.evaluate(() => {
+    if (window.voice.play('happy', undefined, true)) throw Error('Mera interrupted recording')
+    if (window.capture.lang !== 'en-US') throw Error('Incorrect locale')
+    window.capture.onresult({ results: [[{ transcript: '  Water  ' }]] })
+    window.capture.onend()
+  })
+  assert.equal(await page.evaluate(() => window.answer), 'Water')
+  await page.waitForFunction(() => document.querySelector('#mic').textContent === 'ready')
+  await mic.click()
+  await page.evaluate(() => window.capture.onerror({ error: 'not-allowed' }))
+  await page.getByText(/ketik manual/i).waitFor()
+  await mic.click()
+  await mic.click()
+  assert.ok(await page.evaluate(() => window.capture.stopped && !window.capture.onresult))
+  console.log('Passed virtual microphone, simulated transcript, permission error and stop')
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto(server.resolvedUrls.local[0] + 'dev/mera', { waitUntil: 'domcontentloaded' })
   const press = (name) => page.getByRole('button', { name, exact: true }).click()
