@@ -49,6 +49,7 @@ const LearnWorkspaceContent = ({ lessonId }: { lessonId?: string }) => {
     speechLocale: lessonSpeechLocale,
     exercises,
     baseExercisesCount,
+    retryPending,
     currentExercise,
     parsedContent,
     currentIndex,
@@ -256,7 +257,7 @@ const LearnWorkspaceContent = ({ lessonId }: { lessonId?: string }) => {
           mode="status"
           emotion="thinking"
           title="Materi Lanjutan Membutuhkan Akun Gratis"
-          message="Di Mode Coba Tanpa Login, kamu bisa mengerjakan seluruh pelajaran Unit 1 pemula. Buat akun gratis dalam 10 detik untuk membuka materi lanjutan dan menyimpan progresmu."
+          message="Di Mode Coba Tanpa Login, kamu bisa mengerjakan seluruh pelajaran awal pemula. Buat akun gratis dalam 10 detik untuk membuka materi lanjutan dan menyimpan progresmu."
           primaryLabel="Daftar Gratis & Buka Materi"
           onPrimary={() =>
             navigate(buildAuthPathWithRedirect('/register', currentRedirectTarget, { from: 'guest' }))
@@ -300,7 +301,7 @@ const LearnWorkspaceContent = ({ lessonId }: { lessonId?: string }) => {
     )
   }
 
-  const totalTimelineSteps = exercises.length + studyBatches.size
+  const totalTimelineSteps = baseExercisesCount + studyBatches.size
   let completedBatchCount = 0
   for (const idx of studyBatches.keys()) {
     if (dismissedStudyBatchSet.has(idx)) {
@@ -316,7 +317,7 @@ const LearnWorkspaceContent = ({ lessonId }: { lessonId?: string }) => {
 
   const timelineSteps: TimelineStepSegment[] | undefined =
     !isCheckpoint && !isRetryRound && studyBatches.size > 0
-      ? Array.from({ length: exercises.length }, (_, idx) => {
+      ? Array.from({ length: baseExercisesCount }, (_, idx) => {
           const items: TimelineStepSegment[] = []
           if (studyBatches.has(idx)) {
             const isDismissed = dismissedStudyBatchSet.has(idx)
@@ -430,12 +431,14 @@ const LearnWorkspaceContent = ({ lessonId }: { lessonId?: string }) => {
         onExit={requestExitSession}
         exitAriaLabel="Keluar ke Kurikulum"
         exitDisabled={isChecking || isCompleting}
-        progressPercent={unifiedProgressPercent}
+        progressPercent={isRetryRound
+          ? 100 * (currentIndex - baseExercisesCount + Number(!!submittedResult)) / Math.max(1, exercises.length - baseExercisesCount)
+          : unifiedProgressPercent}
         progressFillClass={isRetryRound ? 'bg-amber-500' : 'bg-emerald-500'}
         counterLabel={
-          exercises.length > 0
-            ? `${Math.min(currentIndex + 1, exercises.length)}/${exercises.length}`
-            : '0/0'
+          isRetryRound
+            ? `${currentIndex - baseExercisesCount + 1}/${exercises.length - baseExercisesCount}`
+            : `${currentIndex + 1}/${baseExercisesCount}`
         }
         timelineSteps={timelineSteps}
         rightSlot={
@@ -546,6 +549,7 @@ const LearnWorkspaceContent = ({ lessonId }: { lessonId?: string }) => {
       {/* Sticky Bottom Verification & Feedback Footer */}
       <LessonFeedbackFooter
         feedback={feedback}
+        retryPending={retryPending}
         submittedResult={submittedResult}
         resolvedCorrectAnswer={resolvedCorrectAnswer}
         exerciseType={currentExercise.exercise_type}

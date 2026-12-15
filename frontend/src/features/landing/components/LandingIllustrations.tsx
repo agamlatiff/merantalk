@@ -95,7 +95,7 @@ const CURRICULUM_ORBIT_NODES: ReadonlyArray<CurriculumOrbitNode> = [
     mood: 'excited',
     badgeText: '+1',
     flagCode: 'ja',
-    previewTitle: 'Unit 1 Aktif · Hiragana & Dasar',
+    previewTitle: 'Unit Awal Aktif · Hiragana & Dasar',
     previewNote: 'Coba pelajaran pertama Jepang & Inggris US tanpa login.',
   },
   {
@@ -111,7 +111,7 @@ const CURRICULUM_ORBIT_NODES: ReadonlyArray<CurriculumOrbitNode> = [
     mood: 'excited',
     badgeText: '15',
     flagCode: 'ja',
-    previewTitle: 'Peti Hadiah Unit 1 · +15 Gems',
+    previewTitle: 'Peti Hadiah Unit Awal · +15 Gems',
     previewNote: 'Selesaikan unit untuk buka bonus XP & peti hadiah.',
   },
 ]
@@ -149,7 +149,7 @@ export const CurriculumPathIllustration = () => {
       const requestId = ++speechRequestIdRef.current
       setIsSpeaking(true)
       audioService.speakLanguage(
-        'Good morning! Ready to start Unit 1?',
+        'Good morning! Ready to start the first unit?',
         'en-GB',
         () => {
           if (speechRequestIdRef.current === requestId) {
@@ -212,12 +212,12 @@ export const CurriculumPathIllustration = () => {
         <div className="snap-center shrink-0 sm:absolute sm:top-4 sm:right-0 md:right-1 z-20">
           <FloatingStickerCard
             kind="star-target"
-            label="Unit 1 Aktif"
+            label="Unit Awal Aktif"
             sublabel="Mulai Gratis"
             active={activeId === 'target'}
             onClick={() => handleSelectNode('target')}
             className="rotate-6"
-            ariaLabel="Unit 1 Aktif: Mulai gratis tanpa login"
+            ariaLabel="Unit Awal Aktif: Mulai gratis tanpa login"
           />
         </div>
 
@@ -247,7 +247,7 @@ export const CurriculumPathIllustration = () => {
             active={activeId === 'chest'}
             onClick={() => handleSelectNode('chest')}
             className="rotate-4"
-            ariaLabel="Peti Hadiah Unit 1: klik untuk membuka peti hadiah"
+            ariaLabel="Peti Hadiah Unit Awal: klik untuk membuka peti hadiah"
           />
         </div>
       </div>

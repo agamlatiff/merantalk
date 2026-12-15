@@ -24,12 +24,6 @@ import { audioService } from '@/shared/services/audioService'
 import { triggerHaptic } from '@/shared/utils/haptics'
 import { computeXpLevelProgress } from '@/shared/utils/progression'
 
-function getAccuracyPredicate(accuracyPercent: number): string {
-  if (accuracyPercent >= 95) return 'Sempurna!'
-  if (accuracyPercent >= 80) return 'Hebat!'
-  return 'Bagus!'
-}
-
 function getCelebrationHeadline(accuracyPercent: number): string {
   if (accuracyPercent >= 95) return 'Luar Biasa!'
   if (accuracyPercent >= 80) return 'Kerja Hebat!'
@@ -164,6 +158,7 @@ export const QuestCompletePage = () => {
     streakDays,
     currentLevel,
     accuracyPercent,
+    outcome,
     unlockedNextLessonId,
     awardedBadges,
     learnedItems,
@@ -281,8 +276,10 @@ export const QuestCompletePage = () => {
   }
 
   const xpProgress = computeXpLevelProgress(totalXp, currentLevel)
-  const predicate = getAccuracyPredicate(accuracyPercent)
-  const headline = getCelebrationHeadline(accuracyPercent)
+  const perfect = outcome && outcome.total > 0 && outcome.firstCorrect === outcome.total
+  const recovered = outcome?.recovered ?? 0
+  const predicate = perfect ? 'Sempurna!' : recovered ? 'Berhasil diperbaiki!' : 'Latihan tuntas'
+  const headline = recovered ? 'Usahamu membuahkan hasil!' : getCelebrationHeadline(accuracyPercent)
   const targetProgressWidth = `${Math.max(5, xpProgress.progressPercent)}%`
 
   const statCards = [
@@ -300,7 +297,7 @@ export const QuestCompletePage = () => {
     {
       id: 'accuracy',
       value: `${accuracyPercent}%`,
-      label: 'Akurasi',
+      label: 'Skor akhir',
       delay: 0.12,
       cardClass: 'border-emerald-200 bg-emerald-50/85 shadow-[0_4px_0_0_#A7F3D0]',
       iconBgClass: 'bg-emerald-100 border-emerald-200 text-emerald-600',
@@ -377,7 +374,7 @@ export const QuestCompletePage = () => {
                   </span>
                   <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-blue-200 text-[#2563EB] font-brand font-black text-[11px] shadow-2xs">
                     <Sparkle weight="fill" className="w-3.5 h-3.5 text-amber-500" />
-                    <span>Akurasi {predicate}</span>
+                    <span>{predicate}</span>
                   </span>
                 </div>
 
@@ -387,13 +384,19 @@ export const QuestCompletePage = () => {
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-2 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.92)_0%,rgba(219,234,254,0.35)_65%,transparent_100%)] blur-xs"
                   />
-                  <Mera voice pose="win" locale={speechLocale} interactive className="z-10 size-36 sm:size-40" />
+                  <Mera voice pose={perfect ? 'win' : recovered ? 'proud' : 'cheer'} locale={speechLocale} interactive className="z-10 size-36 sm:size-40" />
                 </div>
 
                 <div className="space-y-1 max-w-sm">
                   <h1 className="text-2xl sm:text-[32px] font-brand font-black text-[#1E293B] tracking-tight leading-tight">
                     {headline}
                   </h1>
+                  {outcome && (
+                    <p className="text-sm font-bold text-blue-800">
+                      {outcome.firstCorrect}/{outcome.total} benar langsung
+                      {recovered > 0 && ` · ${recovered} diperbaiki`}
+                    </p>
+                  )}
                   <p className="text-xs sm:text-sm font-medium text-slate-600 leading-snug break-words">
                     {lessonTitle}
                   </p>

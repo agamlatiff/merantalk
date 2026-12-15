@@ -74,8 +74,15 @@ const normalizePromptComparison = (text: string): string =>
     .trim()
     .toLowerCase()
 
+// Match legacy prompts while older curriculum responses are still cached.
+const correctedPrompts = new Map([
+  ['Dengarkan kata berikut yang dimulai huruf R Amerika tanpa getar:', 'Dengarkan dan pilih kata yang kamu dengar.'],
+  ['Ucapkan kalimat lengkap menyebutkan dan mengeja huruf awal namamu:', 'Tirukan kalimat Raka, termasuk ejaan namanya.'],
+  ['Sebutkan dua kata harian dengan pelafalan R Amerika:', 'Ulangi ketiga kata sesuai urutan dalam rekaman.'],
+])
+
 const formatPromptText = (prompt: string, sentenceTemplate?: string): string => {
-  let cleaned = prompt.trim()
+  let cleaned = correctedPrompts.get(prompt.trim()) ?? prompt.trim()
   if (sentenceTemplate && cleaned.includes(':')) {
     const colonIdx = cleaned.indexOf(':')
     const instructionPart = cleaned.slice(0, colonIdx).trim()
@@ -443,7 +450,7 @@ export const ExercisePromptRenderer = ({
               {formatSentenceTemplateWithBlank(fillBlankReadingTemplate, '')}
             </p>
           )}
-          {parsedContent.translation && (
+          {submittedResult && parsedContent.translation && (
             <p className="text-sm text-slate-500 font-medium">
               Artinya: “{parsedContent.translation}”
             </p>

@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useGuestTrialStore } from '@/features/auth/store/guestTrialStore'
+import { useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import axios from 'axios'
@@ -66,6 +67,14 @@ export function useOnboardingWizard() {
     queryFn: onboardingService.getLanguages,
     staleTime: 5 * 60 * 1000,
   })
+
+  const preferredId = useGuestTrialStore(s => s.preferredLanguageId)
+  useEffect(() => {
+    if (currentStep !== 1 || form.languageId || !preferredId) return
+    if (languages.some(lang => lang.id === preferredId && lang.is_active)) {
+      updateForm({ languageId: preferredId })
+    }
+  }, [currentStep, form.languageId, preferredId, languages, updateForm])
 
   const selectedLanguage = useMemo(
     () => languages.find((lang) => lang.id === form.languageId),

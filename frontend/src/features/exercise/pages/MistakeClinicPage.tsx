@@ -186,7 +186,7 @@ export const MistakeClinicPage = () => {
     return (
       <ExerciseSessionStatusView
         mode="status"
-        emotion="celebrate"
+        emotion="proud"
         title="Sesi Klinik Kesalahan Selesai!"
         message={`Kamu baru berlatih ${attemptedInSession} soal dan menuntaskan ${resolvedInSession} kesalahan sehingga tidak lagi menumpuk di daftar kelemahan.`}
         primaryLabel="Kembali ke Peta Belajar"
@@ -202,11 +202,11 @@ export const MistakeClinicPage = () => {
     return (
       <ExerciseSessionStatusView
         mode="status"
-        emotion="celebrate"
+        emotion="happy"
         title={selectedPillar === 'all' ? 'Tidak Ada Kesalahan Aktif!' : 'Pilar Ini Sudah Bersih!'}
         message={
           selectedPillar === 'all'
-            ? 'Semua soal kurikulum pada bahasa ini terjawab tuntas. Lanjutkan pelajaran berikutnya atau pilih filter lain.'
+            ? 'Belum ada kesalahan yang perlu diulang. Yuk, lanjut ke pelajaran berikutnya!'
             : 'Tidak ada soal salah tersisa pada pilar ini. Pilih pilar lain atau kembali ke Peta Belajar.'
         }
         primaryLabel="Kembali ke Peta Belajar"

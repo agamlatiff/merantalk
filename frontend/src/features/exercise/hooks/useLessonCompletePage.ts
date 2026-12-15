@@ -230,6 +230,7 @@ export const useLessonCompletePage = () => {
     streakDays,
     currentLevel,
     accuracyPercent,
+    outcome: state?.outcome,
     unlockedNextLessonId,
     awardedBadges,
     learnedItems,

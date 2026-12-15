@@ -26,6 +26,7 @@ interface MeraProps {
   className: string
   interactive?: boolean
   canNap?: boolean
+  keepSmile?: boolean
   onClick?: () => void
   voice?: boolean
   locale?: string
@@ -41,6 +42,7 @@ export function Mera({
   className,
   interactive,
   canNap,
+  keepSmile = false,
   onClick,
   voice = false,
   locale,
@@ -109,7 +111,9 @@ export function Mera({
     <span className="relative block size-full" data-mera={current}>
       <span
         className="mera-art block size-full"
-        onAnimationEnd={current === 'happy' && !preview ? () => setLanded(true) : undefined}
+        onAnimationEnd={
+          current === 'happy' && !preview && !keepSmile ? () => setLanded(true) : undefined
+        }
       >
         <picture className="block size-full">
           <source media="(prefers-reduced-motion: reduce)" srcSet={`${still}#${fragment}-still`} />

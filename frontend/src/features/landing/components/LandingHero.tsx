@@ -147,22 +147,22 @@ export const LandingHero = () => {
   return (
     <section
       id="hero-section"
-      className="relative bg-white pt-8 pb-12 sm:pt-14 sm:pb-20 px-4 sm:px-6 overflow-x-clip"
+      className="relative bg-white pt-4 pb-12 sm:pt-14 sm:pb-20 px-4 sm:px-6 overflow-x-clip"
     >
       <div className="max-w-[1140px] mx-auto text-center">
         {/* Centered Merantalk Display Headline */}
-        <h1 className="font-brand font-black text-[#1E293B] text-[30px] sm:text-5xl lg:text-[62px] leading-[1.12] tracking-tight max-w-4xl mx-auto">
+        <h1 className="font-brand font-black text-[#1E293B] text-[25px] sm:text-5xl lg:text-[62px] leading-[1.12] tracking-tight max-w-4xl mx-auto">
           Belajar bahasa asing untuk karier, beasiswa, dan merantau.
         </h1>
 
-        <p className="mt-4 sm:mt-5 text-base sm:text-2xl font-semibold text-[#475569] leading-[1.38] max-w-2xl mx-auto">
+        <p className="mt-3 sm:mt-5 text-sm sm:text-2xl font-semibold text-[#475569] leading-[1.38] max-w-2xl mx-auto">
           Jalur terstruktur dari nol hingga siap kerja &amp; kuliah di luar negeri.{' '}
           <span className="underline decoration-[#93C5FD] decoration-[3px] underline-offset-4 text-[#1E293B]">
             {heroSubheadlineCta}
           </span>
         </p>
 
-        <p className="mt-7 sm:mt-11 font-brand font-bold text-base sm:text-xl text-[#1E293B]">
+        <p className="mt-4 sm:mt-11 font-brand font-bold text-base sm:text-xl text-[#1E293B]">
           Mulai jelajahi bahasa pilihanmu...
         </p>
 
@@ -189,7 +189,7 @@ export const LandingHero = () => {
                     ? { duration: 0.01 }
                     : { type: 'spring', stiffness: 420, damping: 24 }
                 }
-                className={`min-h-[124px] sm:min-h-[168px] rounded-[20px] sm:rounded-[24px] border-2 p-3 sm:p-4 flex flex-col items-center justify-between text-center cursor-pointer relative transition-colors shadow-[0_6px_0_0_rgba(45,64,150,0.06)] hover:shadow-[0_8px_0_0_rgba(37,99,235,0.12)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/20 ${
+                className={`min-h-[92px] sm:min-h-[168px] rounded-[20px] sm:rounded-[24px] border-2 p-2 sm:p-4 flex flex-col items-center justify-between text-center cursor-pointer relative transition-colors shadow-[0_6px_0_0_rgba(45,64,150,0.06)] hover:shadow-[0_8px_0_0_rgba(37,99,235,0.12)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/20 ${
                   isLastCard ? 'col-span-2 sm:col-span-1' : ''
                 } ${
                   isSelected
@@ -216,8 +216,8 @@ export const LandingHero = () => {
                   />
                 )}
 
-                <div className="relative z-10 w-full flex-1 flex flex-col items-center justify-between gap-2 sm:gap-2.5">
-                  <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-slate-50 border border-slate-200/80 flex items-center justify-center p-2 sm:p-2.5 overflow-hidden shrink-0">
+                <div className="relative z-10 w-full flex-1 flex flex-col items-center justify-between gap-1 sm:gap-2.5">
+                  <div className="w-8 h-8 sm:w-14 sm:h-14 rounded-full bg-slate-50 border border-slate-200/80 flex items-center justify-center p-2 sm:p-2.5 overflow-hidden shrink-0">
                     <LanguageFlagIllustration
                       code={pack.code}
                       compact
@@ -260,7 +260,7 @@ export const LandingHero = () => {
         </div>
 
         {/* Hero Action & Audio Dock */}
-        <div className="mt-7 sm:mt-8 flex flex-col items-center gap-3.5 max-w-2xl mx-auto">
+        <div className="mt-4 sm:mt-8 flex flex-col items-center gap-3.5 max-w-2xl mx-auto">
           <AnimatePresence mode="wait">
             <motion.div
               key={selectedPack.code}
@@ -275,7 +275,7 @@ export const LandingHero = () => {
                   to={targetRoute}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-5 min-[360px]:px-7 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-brand font-black shadow-[0_5px_0_0_#1D4ED8] active:translate-y-0.5 active:shadow-none transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/30"
                 >
-                  <span>Coba Unit 1 {selectedPack.label} Gratis</span>
+                  <span>Coba {selectedPack.label} Gratis</span>
                   <ArrowRight weight="bold" className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </Link>
               ) : (

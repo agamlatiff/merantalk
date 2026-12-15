@@ -37,7 +37,7 @@ export const RegisterPage = () => {
       heroSubtitle="Bangun kebiasaan belajar lintas bahasa dengan kurikulum terstruktur, latihan kosakata harian, dan persiapan sertifikasi global."
       heroEmotion="happy"
       speechBubble="Yuk mulai petualangan bahasa barumu bareng Mera!"
-      helperBanner="Progres Unit 1 yang sudah kamu coba tanpa login akan tersimpan otomatis."
+      helperBanner="Progres belajar yang sudah kamu coba tanpa login akan tersimpan otomatis."
       isBusy={isBusy}
       busyLabel={googleLoading ? 'Memverifikasi akun Google kamu...' : null}
       error={status.error || googleError}

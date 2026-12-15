@@ -60,7 +60,7 @@ export const LandingFloatingCta = () => {
   const isLoggedIn = isAuthenticated && Boolean(user)
   const targetPath =
     isLoggedIn && user ? (user.is_onboarded ? '/curriculum' : '/onboarding') : '/curriculum'
-  const ctaLabel = isLoggedIn && user ? 'Lanjut Belajar' : 'Coba Unit 1 Gratis'
+  const ctaLabel = isLoggedIn && user ? 'Lanjut Belajar' : 'Coba Unit Awal Gratis'
 
   return (
     <AnimatePresence>

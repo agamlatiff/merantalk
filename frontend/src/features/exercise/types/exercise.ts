@@ -210,6 +210,7 @@ export interface LessonCompletionNavigationState {
   completionResult?: CompleteLessonResponse
   lesson: LessonDetailResponse
   totalExercises: number
+  outcome?: { firstCorrect: number; recovered: number; total: number }
   correctCount: number
   totalXpEarned: number
   accuracyPercent: number
