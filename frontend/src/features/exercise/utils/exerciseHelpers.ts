@@ -133,7 +133,9 @@ export const parseExerciseContent = (exercise: CurriculumExercise): ParsedExerci
     audioUrl: exercise.media_url ?? readString(raw, 'audio_url') ?? readString(raw, 'media_url'),
     romaji: readString(raw, 'pinyin') ?? readString(raw, 'romaji'),
     pinyin: readString(raw, 'pinyin'),
-    phoneticBreakdown: readStringArray(raw, 'phonetic_breakdown'),
+    phoneticBreakdown: typeof raw.phonetic_breakdown === 'string'
+      ? [raw.phonetic_breakdown.trim()].filter(Boolean)
+      : readStringArray(raw, 'phonetic_breakdown'),
     furigana: readFurigana(raw),
     choiceOptions: shuffleChoiceOptionsDeterministically(
       readChoiceOptions(raw, exercise.options),
@@ -246,11 +248,11 @@ export const matchesChoiceOption = (
   option: ExerciseChoiceOption,
   rawValue: string
 ): boolean => {
-  const normalized = rawValue.trim().toLowerCase()
+  const normalized = rawValue.trim()
   if (!normalized) return false
   return (
-    option.id.trim().toLowerCase() === normalized ||
-    option.text.trim().toLowerCase() === normalized
+    option.id.trim() === normalized ||
+    option.text.trim() === normalized
   )
 }
 
