@@ -1,3 +1,4 @@
+import { formatSentenceTemplateWithBlank } from '../src/features/exercise/utils/sentenceTemplate.ts'
 import { lines, languages, phrase, greeting, lineIndex, answerMoment, achievement } from '../src/shared/mera/dialogue.ts'
 import { lessonOutcome } from '../src/features/exercise/utils/lessonOutcome.ts'
 import { describe, it } from 'node:test'
@@ -884,5 +885,17 @@ describe('Mera personality', () => {
     assert.equal(achievement(before, { ...before, current_level: 4 }), 'level')
     assert.equal(achievement(before, before), undefined)
     assert.equal(achievement(null, before), undefined)
+  })
+})
+
+describe('sentence previews', () => {
+  it('places each German verb part in its own blank', () => {
+    for (const pair of ['lade ... herunter', 'schicke ... zurück', 'ziehen ... ein', 'laden ... ein']) {
+      const [first, second] = pair.split(' ... ')
+      assert.equal(formatSentenceTemplateWithBlank('[blank]X[blank]', pair), ` 「${first}」 X 「${second}」 `)
+    }
+  })
+  it('repeats a single Mandarin answer across blanks', () => {
+    assert.equal(formatSentenceTemplateWithBlank('[blank]不[blank]', '好'), ' 「好」 不 「好」 ')
   })
 })

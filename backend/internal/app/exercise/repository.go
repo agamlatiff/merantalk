@@ -11,10 +11,10 @@ import (
 	"strings"
 	"time"
 
+	"github.com/jackc/pgx/v5"
 	"merantalk/backend/infrastructure/postgres"
 	"merantalk/backend/internal/app/language"
 	"merantalk/backend/internal/shared/apperror"
-	"github.com/jackc/pgx/v5"
 )
 
 // PostgresRepository implements Repository, SRSRepository, and ReadinessExamRepository
@@ -212,6 +212,23 @@ func unmarshalJSONMap(raw []byte, contextLabel string) map[string]any {
 	return out
 }
 
+// Keep legacy curriculum snapshots compatible until migration 151 has run.
+func normalizeLessonContent(ex *Exercise) {
+	if v, ok := ex.Content["phonetic_breakdown"].(string); ok && strings.TrimSpace(v) != "" {
+		ex.Content["phonetic_breakdown"] = []any{v}
+	}
+	if ex.ExerciseType != ExerciseTypeFreeTyping {
+		return
+	}
+	if ex.ID == "f4200001-0000-4000-8000-000000010009" {
+		ex.Prompt = "Ketik kata tanya bahasa Prancis untuk 'di mana'. Perhatikan aksennya."
+	}
+	if v, ok := ex.Content["translation"].(string); ok && strings.HasPrefix(v, "Gunakan ") {
+		delete(ex.Content, "translation")
+		delete(ex.Content, "hint_translation")
+	}
+}
+
 // HydrateSanitizedExerciseJSONFields populates only student-safe exercise fields (skipping answer/rubric JSONB unmarshaling).
 func HydrateSanitizedExerciseJSONFields(ex *Exercise, contentJSON []byte) {
 	ex.XPReward = 10
@@ -248,6 +265,7 @@ func HydrateSanitizedExerciseJSONFields(ex *Exercise, contentJSON []byte) {
 		}
 	}
 	ex.Content = sanitizedContent
+	normalizeLessonContent(ex)
 }
 
 // HydrateExerciseJSONFields populates normalized JSONB fields on an Exercise from raw DB columns.
@@ -299,6 +317,7 @@ func HydrateExerciseJSONFields(ex *Exercise, contentJSON, correctJSON, acceptabl
 
 	ex.DiagnosticRubric = unmarshalJSONMap(diagnosticJSON, fmt.Sprintf("exercise diagnostic_rubric (%s)", ex.ID))
 	syncObjectOptionDiagnosticRubric(ex)
+	normalizeLessonContent(ex)
 }
 
 const (
@@ -1190,4 +1209,3 @@ func (r *PostgresRepository) GetLatestPassedAttempt(ctx context.Context, userID 
 	}
 	return a, nil
 }
-

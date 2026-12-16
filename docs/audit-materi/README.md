@@ -1,5 +1,15 @@
 # Audit materi Merantalk
 
+## Hasil perbaikan lokal
+
+CSV dan tangkapan layar di bawah merekam kondisi awal. Audit statis masih mengenali pola data lama meski aplikasi kini mendukungnya.
+
+- P0. Chromium menampilkan konteks pada 20 isian penempatan yang sebelumnya bermasalah. Setelah migrasi 151, pengujian 21.703 soal dan 47.794 pilihan tidak menemukan lagi IPA yang diterima sebagai jawaban ketik Prancis atau pilihan ganda dengan dua jawaban yang diterima. Migrasi memperbaiki 13 target terjemahan dan satu soal aksen.
+- P1. API dan antarmuka membaca panduan bunyi dalam bentuk teks maupun daftar. Pemeriksaan split_preview tetap menandai empat pasangan kata berformat elipsis. Tes frontend memeriksa keempat pasangan dan pola pengulangan Mandarin.
+- P2. Dari 282 kemunculan ulang, 149 sudah memiliki contoh berbeda. Migrasi menambahkan 133 contoh tanpa mengubah ID kartu. Setelah migrasi, setiap kemunculan ulang memiliki contoh yang berbeda dari semua kemunculan sebelumnya untuk kata dan arti yang sama. Uji rollback menghasilkan ekspor identik dengan kondisi awal.
+
+## Kondisi awal
+
 **Prioritas pertama** — pulihkan kalimat tes penempatan, lalu perbaiki penilaian ejaan dan kunci yang terlihat. Semua pengujian memakai data lokal dan kode aplikasi di `446064e`. Tiga teks Inggris lama masih ada di snapshot lokal. Perubahan sebelumnya sudah menanganinya lewat tampilan dan migrasi 150. Database produksi tidak diperiksa.
 
 [Rekap 29 level](levels.csv) · [Indeks temuan per ID](findings.csv) · [Bukti tampilan](placement.png)

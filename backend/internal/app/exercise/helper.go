@@ -922,6 +922,18 @@ func (h *Helper) EvaluateExerciseAnswer(ex *Exercise, userAnswer string) bool {
 		return false
 	}
 
+	// For case-sensitive contrasts (ich / Ich), folding case changes the lesson.
+	if ex.ExerciseType == ExerciseTypeFillBlank {
+		for _, option := range ex.Options {
+			if option != ex.CorrectAnswer && strings.EqualFold(option, ex.CorrectAnswer) {
+				return strings.TrimSpace(userAnswer) == ex.CorrectAnswer
+			}
+		}
+	}
+	// "ou" means "or". This spelling exercise explicitly tests the accent.
+	if ex.ExerciseType == ExerciseTypeFreeTyping && isFrenchLanguageCode(ex.LanguageCode) && ex.CorrectAnswer == "où" {
+		return strings.EqualFold(strings.TrimSpace(userAnswer), "où")
+	}
 	if h.EvaluateAnswer(ex.CorrectAnswer, ex.AcceptableAnswers, userAnswer) {
 		return true
 	}
@@ -941,14 +953,18 @@ func (h *Helper) EvaluateExerciseAnswer(ex *Exercise, userAnswer string) bool {
 	if ex.Content != nil {
 		contentKeys := []string{"display_text", "audio_text", "phrase", "romaji", "pinyin"}
 		if ex.ExerciseType == ExerciseTypeFreeTyping {
-			contentKeys = append(contentKeys, "reading")
+			// Pronunciation hints (in particular French IPA) are not written answers.
+			contentKeys = nil
+			if allowJapanese || allowMandarin {
+				contentKeys = []string{"romaji", "pinyin", "reading"}
+			}
 		}
 		for _, key := range contentKeys {
 			if s, ok := ex.Content[key].(string); ok {
 				candidates = append(candidates, normalizeSpeechCandidate(s, allowJapanese)...)
 			}
 		}
-		if rawBreakdown, ok := ex.Content["phonetic_breakdown"].([]any); ok {
+		if rawBreakdown, ok := ex.Content["phonetic_breakdown"].([]any); ok && ex.ExerciseType == ExerciseTypeSpeakingRepeat {
 			parts := make([]string, 0, len(rawBreakdown))
 			for _, item := range rawBreakdown {
 				if s, isStr := item.(string); isStr && strings.TrimSpace(s) != "" {
@@ -960,7 +976,7 @@ func (h *Helper) EvaluateExerciseAnswer(ex *Exercise, userAnswer string) bool {
 				candidates = append(candidates, joined, strings.ReplaceAll(joined, "-", ""))
 				candidates = append(candidates, strings.ReplaceAll(strings.Join(parts, ""), "-", ""))
 			}
-		} else if breakdownSlice, ok := ex.Content["phonetic_breakdown"].([]string); ok && len(breakdownSlice) > 0 {
+		} else if breakdownSlice, ok := ex.Content["phonetic_breakdown"].([]string); ok && ex.ExerciseType == ExerciseTypeSpeakingRepeat && len(breakdownSlice) > 0 {
 			joined := strings.Join(breakdownSlice, " ")
 			candidates = append(candidates, joined, strings.ReplaceAll(joined, "-", ""))
 			candidates = append(candidates, strings.ReplaceAll(strings.Join(breakdownSlice, ""), "-", ""))
@@ -1321,4 +1337,3 @@ func (h *Helper) ExtractDiagnosticFeedback(rubric map[string]any, userAnswer str
 	}
 	return nil
 }
-

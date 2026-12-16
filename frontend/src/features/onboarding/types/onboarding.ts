@@ -48,6 +48,7 @@ export interface PlacementQuestionItem {
     tokens?: string[]
     question?: string
     sentence?: string
+    sentence_template?: string
     audio_text?: string
     display_text?: string
     target_translation?: string

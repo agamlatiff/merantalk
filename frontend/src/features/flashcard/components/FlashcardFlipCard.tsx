@@ -34,7 +34,8 @@ export const FlashcardFlipCard: FC<FlashcardFlipCardProps> = ({
   const isExplanatoryMeaning = trimmedBack.length > 32
   const isCompactMeaning = !isExplanatoryMeaning && trimmedBack.length > 18
   const isLongFrontText = !isCharacterCard && trimmedFront.length > 10
-  const readingIsIpa = isIpaText(card.reading)
+  const [reading, example] = (card.reading ?? '').split(' • Contoh: ')
+  const readingIsIpa = isIpaText(reading)
   const isIpaVisible = shownIpaCardId === card.id
   const activeAudioWarning = audioWarningByCard?.id === card.id ? audioWarningByCard.msg : null
   const normalizedLocale = speechLocale.trim().toLowerCase()
@@ -228,7 +229,7 @@ export const FlashcardFlipCard: FC<FlashcardFlipCardProps> = ({
               </div>
             </div>
 
-            <div className="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-center text-center space-y-2 py-2 overflow-y-auto pointer-events-none">
+            <div className="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-center-safe text-center space-y-2 py-2 overflow-y-auto pointer-events-auto">
               <p
                 lang={cardHtmlLang}
                 className={
@@ -239,12 +240,12 @@ export const FlashcardFlipCard: FC<FlashcardFlipCardProps> = ({
               >
                 {card.front_text}
               </p>
-              {card.reading &&
+              {reading &&
                 (readingIsIpa ? (
                   <div className="flex flex-col items-center gap-1.5 pointer-events-auto">
                     {isIpaVisible && (
                       <p className="text-xs sm:text-sm font-mono font-bold text-blue-600 px-3 py-1 rounded-xl bg-blue-50/80 border border-blue-100">
-                        {card.reading}
+                        {reading}
                       </p>
                     )}
                     <button
@@ -261,9 +262,12 @@ export const FlashcardFlipCard: FC<FlashcardFlipCardProps> = ({
                   </div>
                 ) : (
                   <p className="text-xs font-mono font-bold text-blue-700 px-3 py-1 rounded-xl bg-blue-50/85 border border-blue-200/75 max-w-sm leading-snug">
-                    {card.reading}
+                    {reading}
                   </p>
                 ))}
+              {example && (
+                <p className="max-w-sm text-sm text-slate-700 leading-snug">{example}</p>
+              )}
               {isExplanatoryMeaning ? (
                 <div className="w-full max-w-sm max-h-32 overflow-y-auto pointer-events-auto rounded-2xl border border-slate-200/80 bg-slate-50/85 px-3.5 py-2.5">
                   <p className="text-xs sm:text-[13px] font-semibold text-slate-700 leading-relaxed">

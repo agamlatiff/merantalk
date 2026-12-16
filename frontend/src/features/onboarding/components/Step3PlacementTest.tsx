@@ -331,6 +331,9 @@ export const Step3PlacementTest = ({
     )
   }
 
+  const template = currentQuestion.content?.sentence_template
+  const sentence = currentQuestion.content?.question || currentQuestion.content?.sentence ||
+    (template && !/_{2,}|\[blank\]/.test(currentQuestion.prompt) ? template : '')
   const isSentenceBuilder = currentQuestion.exercise_type === 'sentence_builder' && tokens.length > 0
   const answeredCount = questions.filter((q) => Boolean((answers[q.id] ?? '').trim())).length
   const progressPercent = Math.round(((safeIndex + 1) / questions.length) * 100)
@@ -411,12 +414,12 @@ export const Step3PlacementTest = ({
         <h3 className="text-base sm:text-lg font-extrabold text-slate-900 leading-snug break-words">
           {currentQuestion.prompt}
         </h3>
-        {(currentQuestion.content?.question || currentQuestion.content?.sentence) && (
+        {sentence && (
           <p
             lang={htmlLang}
             className="text-sm font-semibold text-slate-700 bg-slate-50 border border-slate-200/80 rounded-2xl px-3.5 sm:px-4 py-2.5 sm:py-3 break-words"
           >
-            {currentQuestion.content.question || currentQuestion.content.sentence}
+            {sentence.replace(/\[blank\]/g, '______')}
           </p>
         )}
       </div>
