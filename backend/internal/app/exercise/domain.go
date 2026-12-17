@@ -64,6 +64,7 @@ func SanitizeExercises(exercises []Exercise) []Exercise {
 				}
 			}
 			ex.Content = cloned
+			prepareEnglishQuestion(&ex)
 		}
 		sanitized[i] = ex
 	}

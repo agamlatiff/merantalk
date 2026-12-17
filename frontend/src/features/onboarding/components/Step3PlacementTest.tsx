@@ -186,8 +186,7 @@ export const Step3PlacementTest = ({
     currentQuestion?.content?.audio_text ||
     currentQuestion?.content?.sentence ||
     currentQuestion?.content?.question ||
-    currentQuestion?.prompt ||
-    ''
+    (currentMediaUrl ? '' : currentQuestion?.prompt || '')
   const hasAudioPrompt = Boolean(
     currentQuestion &&
       (currentMediaUrl ||

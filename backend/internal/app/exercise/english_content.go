@@ -1,0 +1,83 @@
+package exercise
+
+import (
+	"crypto/sha256"
+	_ "embed"
+	"encoding/json"
+	"fmt"
+	"slices"
+	"strings"
+)
+
+//go:embed en_a1_audio.json
+var englishAudioManifest []byte
+
+var englishClips = func() map[string]string {
+	var clips map[string]string
+	if err := json.Unmarshal(englishAudioManifest, &clips); err != nil {
+		panic(err)
+	}
+	return clips
+}()
+
+// Work only on a student-facing copy. Keep both option lists in sync.
+// Sorting by an item-specific digest makes drafts stable across requests
+// without retaining information about the author's original ordering.
+func prepareEnglishQuestion(ex *Exercise) {
+	if !strings.EqualFold(ex.LanguageCode, "en-us") {
+		return
+	}
+	switch ex.ExerciseType {
+	case ExerciseTypeListeningChoice:
+		text, _ := ex.Content["audio_text"].(string)
+		if clip, ok := englishClips[fmt.Sprintf("%x", sha256.Sum256([]byte(text)))]; ok {
+			path := "/audio/en-a1/" + clip + ".mp3"
+			ex.MediaURL = &path
+			delete(ex.Content, "audio_text")
+			// Legacy opt_1 was correct for 213 of 299 items. The grader
+			// accepts labels as well, so expose labels without ordinal IDs.
+			if options, ok := ex.Content["options"].([]any); ok {
+				labels := make([]any, len(options))
+				for i, opt := range options {
+					_, label, valid := parseObjectOptionPair(opt)
+					if !valid {
+						return
+					}
+					labels[i] = label
+				}
+				setEnglishOptions(ex, labels)
+			}
+		}
+	case ExerciseTypeSentenceBuilder:
+		// An IPA rendering of the full sentence gives away the token order.
+		delete(ex.Content, "romaji")
+		if tokens, ok := ex.Content["tokens"].([]any); ok {
+			ex.Content["tokens"] = orderEnglishItems(ex.ID, tokens)
+		}
+	case ExerciseTypeFillBlank:
+		if items, ok := ex.Content["options"].([]any); ok && len(items) > 0 {
+			for _, v := range items {
+				if _, ok := v.(string); !ok {
+					return
+				}
+			}
+			setEnglishOptions(ex, items)
+		}
+	}
+}
+
+func setEnglishOptions(ex *Exercise, items []any) {
+	ordered := orderEnglishItems(ex.ID, items)
+	ex.Content["options"] = ordered
+	ex.Options = make([]string, len(ordered))
+	for i, v := range ordered {
+		ex.Options[i] = v.(string)
+	}
+}
+
+func orderEnglishItems(id string, items []any) []any {
+	ordered := slices.Clone(items)
+	digest := func(v any) string { sum := sha256.Sum256([]byte(id + "\x00" + fmt.Sprint(v))); return string(sum[:]) }
+	slices.SortStableFunc(ordered, func(a, b any) int { return strings.Compare(digest(a), digest(b)) })
+	return ordered
+}

@@ -50,6 +50,37 @@ func main() {
 			out.Write([]string{ex.LanguageCode, level, slug, string(row[4]), ex.ID, ex.ExerciseType, kind, value})
 		}
 		counts["exercises"]++
+		if ex.LanguageCode == "en-us" && level == "A1" {
+			public := exercise.SanitizeExercises([]exercise.Exercise{ex})[0]
+			if public.CorrectAnswer != "" || len(public.AcceptableAnswers) > 0 || public.Explanation != nil || len(public.DiagnosticRubric) > 0 {
+				flag("solution_exposed", "")
+			}
+			for _, bad := range []string{"", "   ", "zz_nonexistent_answer_981"} {
+				if h.EvaluateExerciseAnswer(&ex, bad) {
+					flag("invalid_accepted", bad)
+				}
+			}
+			switch ex.ExerciseType {
+			case "listening_choice", "fill_blank":
+				if ex.ExerciseType == "listening_choice" && (public.MediaURL == nil || public.Content["audio_text"] != nil) {
+					flag("listening_exposure", "")
+				}
+				valid := 0
+				for i, opt := range public.Options {
+					if h.EvaluateExerciseAnswer(&ex, opt) {
+						valid++
+						counts[ex.ExerciseType+"_position_"+strconv.Itoa(i+1)]++
+					}
+				}
+				if valid != 1 {
+					flag("public_labels_accepted", strconv.Itoa(valid))
+				}
+			case "sentence_builder":
+				if public.Content["romaji"] != nil {
+					flag("phonetic_order_exposed", "")
+				}
+			}
+		}
 		if ex.ID == "" {
 			flag("empty_lesson", "")
 			continue

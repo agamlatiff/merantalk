@@ -34,3 +34,31 @@ func TestLegacyPronunciationGuide(t *testing.T) {
 		}
 	}
 }
+
+func TestEnglishStudentContent(t *testing.T) {
+	raw := []Exercise{
+		{LanguageCode: "en-us", ExerciseType: ExerciseTypeListeningChoice, Content: map[string]any{"audio_text": "America", "options": []any{map[string]any{"id": "opt_1", "text": "America"}, map[string]any{"id": "opt_2", "text": "Berlin"}}}},
+		{LanguageCode: "en-us", ExerciseType: ExerciseTypeSentenceBuilder, Content: map[string]any{"romaji": "answer", "tokens": []any{"can", "I", "can"}}},
+		{ID: "test", LanguageCode: "en-us", ExerciseType: ExerciseTypeFillBlank, Content: map[string]any{"options": []any{"am", "are", "is", "be"}}},
+	}
+	got := SanitizeExercises(raw)
+	if got[0].MediaURL == nil || got[0].Content["audio_text"] != nil || raw[0].Content["audio_text"] != "America" {
+		t.Fatal("listening clip or source lost")
+	}
+	if len(got[0].Options) != 2 || len(raw[0].Options) != 0 {
+		t.Fatal("listening choices missing or modified")
+	}
+	for _, v := range got[0].Content["options"].([]any) {
+		if v != "America" && v != "Berlin" {
+			t.Fatal("ordinal ID exposed")
+		}
+	}
+	if got[1].Content["romaji"] != nil || len(got[1].Content["tokens"].([]any)) != 3 {
+		t.Fatal("token leak or loss")
+	}
+	for i, opt := range got[2].Content["options"].([]any) {
+		if got[2].Options[i] != opt || SanitizeExercises(got)[2].Options[i] != opt {
+			t.Fatal("inconsistent options")
+		}
+	}
+}

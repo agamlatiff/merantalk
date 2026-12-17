@@ -265,6 +265,7 @@ func HydrateSanitizedExerciseJSONFields(ex *Exercise, contentJSON []byte) {
 		}
 	}
 	ex.Content = sanitizedContent
+	prepareEnglishQuestion(ex)
 	normalizeLessonContent(ex)
 }
 
