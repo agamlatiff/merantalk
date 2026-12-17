@@ -424,9 +424,9 @@ export const ExercisePromptRenderer = ({
               {formatSentenceTemplateWithBlank(fillBlankReadingTemplate, '')}
             </p>
           )}
-          {submittedResult && parsedContent.translation && (
+          {submittedResult && (submittedResult.translation || parsedContent.translation) && (
             <p className="text-sm text-slate-500 font-medium">
-              Artinya: “{parsedContent.translation}”
+              Artinya: “{submittedResult.translation || parsedContent.translation}”
             </p>
           )}
         </div>

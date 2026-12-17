@@ -162,7 +162,7 @@ export const useExerciseMedia = ({
         if (!spokenText) {
           setIsSpeakingAudio(false)
           if (!isAutoPlay) {
-            setAudioPlaybackError('Teks audio tidak tersedia untuk latihan ini.')
+            setAudioPlaybackError(audioUrl ? 'Rekaman gagal dimuat. Periksa koneksi lalu coba lagi.' : 'Teks audio tidak tersedia untuk latihan ini.')
           }
           return
         }

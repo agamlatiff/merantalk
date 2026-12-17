@@ -58,6 +58,7 @@ export interface SubmitExerciseAnswerRequest {
 }
 
 export interface SubmitExerciseAnswerResponse {
+  translation?: string
   is_correct: boolean
   correct_answer: string
   explanation?: string | null

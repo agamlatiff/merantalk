@@ -21,13 +21,20 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
         },
         {
           badge: 'Dasar 3',
-          heading: 'Susunan Kalimat Selalu Subjek + Verba',
-          description: 'Setiap kalimat selalu memakai Subjek + Kata Kerja (atau am/is/are untuk sifat dan profesi), dengan audio 0.6x Pelan siap diputar kapan saja.',
+          heading: 'Pola Dasar Kalimat Berita',
+          description: 'Kalimat berita biasanya memiliki subjek dan kata kerja. Dalam perintah singkat seperti Sit down, subjek tidak perlu diucapkan.',
           example: 'I work here. • She is a student.',
         },
       ],
     },
     items: [
+      {
+        symbol: 'first',
+        reading: '/fɝst/',
+        meaning: 'pertama',
+        speakText: 'What is the first letter?',
+        mnemonic: 'Eja satu huruf dari namamu. Perhatikan bunyi hurufnya.',
+      },
       {
         symbol: 'E = /iː/ vs I = /aɪ/',
         reading: 'E (ii) • I (ai)',
@@ -239,6 +246,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     subtitle: 'Di kampus dan kantor AS, orang menyapa dengan hangat namun ringkas. Pelajari ungkapan pembuka paling alami sebelum mulai latihan interaktif pertamamu!',
     items: [
       {
+        symbol: 'friend',
+        reading: '/frend/',
+        meaning: 'teman',
+        speakText: 'This is my friend Sam.',
+        mnemonic: 'Kenalkan satu teman dengan This is, lalu sebutkan namanya.',
+      },
+      {
         symbol: 'Hi, I\'m...',
         reading: '/haɪ, aɪm/',
         meaning: 'Halo, saya... (perkenalan ramah & profesional)',
@@ -384,6 +398,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     subtitle: 'Orang Amerika jarang memakai format 24 jam (seperti 14:00) dalam percakapan sehari-hari—mereka memakai a.m. (pagi) dan p.m. (siang–malam).',
     items: [
       {
+        symbol: 'checks',
+        reading: '/tʃeks/',
+        meaning: 'memeriksa',
+        speakText: 'She checks her messages at nine.',
+        mnemonic: 'Untuk she, tambahkan -s pada check saat menceritakan rutinitas.',
+      },
+      {
         symbol: 'commute',
         reading: '/kəˈmjuːt/',
         meaning: 'Pulang-pergi kerja / kuliah',
@@ -521,6 +542,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     headline: 'Pahami Angka, Dolar & Sen AS',
     subtitle: 'Kejutan terbesar pendatang baru di AS: harga di rak toko BELUM termasuk pajak penjualan (sales tax), sehingga angka di kasir sedikit lebih tinggi!',
     items: [
+      {
+        symbol: 'on sale',
+        reading: '/ɑn seɪl/',
+        meaning: 'sedang diskon',
+        speakText: 'Are these shoes on sale?',
+        mnemonic: 'Gunakan is untuk satu barang dan are untuk beberapa barang.',
+      },
       {
         symbol: '$14.99 (fourteen ninety-nine)',
         reading: '/ˌfɔːrˈtiːn ˈnaɪnti naɪn/',
@@ -660,6 +688,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     subtitle: 'Di Amerika ada istilah khusus untuk makan di tempat, bungkus bawa pulang, air putih gratis, hingga meminta tagihan makan!',
     items: [
       {
+        symbol: 'toast',
+        reading: '/toʊst/',
+        meaning: 'roti panggang',
+        speakText: 'Can I have some toast, please?',
+        mnemonic: 'Minta satu makanan dengan Can I have dan akhiri dengan please.',
+      },
+      {
         symbol: 'for here or to go?',
         reading: '/fɔːr hɪr ɔːr tə ɡoʊ/',
         meaning: 'Makan di sini atau dibungkus bawa pulang?',
@@ -797,6 +832,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     headline: 'Kenali Tempat Kota, Subway & Bandara',
     subtitle: 'Kota di AS tersusun rapi seperti papan catur menggunakan hitungan \'block\', dan banyak istilah tempat umum di AS berbeda jauh dari British English.',
     items: [
+      {
+        symbol: 'crosswalk',
+        reading: '/ˈkrɔs.wɔk/',
+        meaning: 'tempat penyeberangan',
+        speakText: 'Turn left at the crosswalk.',
+        mnemonic: 'Berikan satu petunjuk arah dengan turn left atau turn right.',
+      },
       {
         symbol: 'two blocks away',
         reading: '/tuː blɑːks əˈweɪ/',
@@ -936,6 +978,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     subtitle: 'Saat menyebutkan pekerjaan dalam Bahasa Inggris, kita WAJIB menyisipkan \'a\' atau \'an\' di depan nama profesi tunggal!',
     items: [
       {
+        symbol: 'lounge',
+        reading: '/laʊndʒ/',
+        meaning: 'ruang santai',
+        speakText: 'The students’ lounge is upstairs.',
+        mnemonic: 'Perhatikan apostrof setelah s untuk menunjukkan ruang milik para mahasiswa.',
+      },
+      {
         symbol: 'siblings',
         reading: '/ˈsɪblɪŋz/',
         meaning: 'Saudara kandung (kakak/adik laki-laki maupun perempuan)',
@@ -1073,6 +1122,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     headline: 'Bedakan Lafal Bisa vs Tidak Bisa',
     subtitle: 'Di film atau rapat Amerika, huruf \'t\' di akhir \'can\'t\' sering tidak terdengar meletup! Lalu bagaimana orang Amerika membedakan \'bisa\' dan \'tidak bisa\'? Dari BUNYI VOKAL & TEKANANNYA!',
     items: [
+      {
+        symbol: 'swim',
+        reading: '/swɪm/',
+        meaning: 'berenang',
+        speakText: 'My sister can swim.',
+        mnemonic: 'Ganti my sister dengan I. Bentuk swim tetap sama setelah can.',
+      },
       {
         symbol: 'I can code (/kən/)',
         reading: '/aɪ kən koʊd/',
@@ -1212,6 +1268,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     subtitle: 'Untuk menyatakan kata \'sedang\' dalam Bahasa Inggris, kita butuh DUA unsur sekaligus: To Be (am/is/are) DAN akhiran -ing pada kata kerja!',
     items: [
       {
+        symbol: 'password',
+        reading: '/ˈpæs.wɝd/',
+        meaning: 'kata sandi',
+        speakText: 'I am typing my password.',
+        mnemonic: 'Gunakan am dan kata kerja berakhiran -ing untuk aktivitas saat ini.',
+      },
+      {
         symbol: 'right now / at the moment',
         reading: '/raɪt naʊ / æt ðə ˈmoʊmənt/',
         meaning: 'Saat ini / Detik ini juga',
@@ -1350,6 +1413,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     subtitle: 'Saat melihat ramalan cuaca \'70 degrees\' di ponsel Amerika, jangan panik mengira air mendidih—AS menggunakan skala Fahrenheit (°F), di mana 70°F justru sejuk nyaman (~21°C)!',
     items: [
       {
+        symbol: 'sweater',
+        reading: '/ˈswet.ɚ/',
+        meaning: 'sweter',
+        speakText: 'It is cold. Bring a sweater.',
+        mnemonic: 'Sebutkan cuacanya, lalu pilih pakaian yang cocok.',
+      },
+      {
         symbol: 'in the fall',
         reading: '/ɪn ðə fɔːl/',
         meaning: 'Pada musim gugur (September–November)',
@@ -1487,6 +1557,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     headline: 'Kenali Istilah Silabus & Jadwal Kampus',
     subtitle: 'Kenali istilah akademik dan profesional yang akan kamu temui sejak minggu pertama kuliah maupun bekerja di AS.',
     items: [
+      {
+        symbol: 'meet',
+        reading: '/miːt/',
+        meaning: 'bertemu',
+        speakText: 'Can we meet at two?',
+        mnemonic: 'Pakai at untuk jam dan on untuk hari.',
+      },
       {
         symbol: 'due date / due on Friday',
         reading: '/duː deɪt / duː ɑːn ˈfraɪdeɪ/',
@@ -2676,6 +2753,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     subtitle: 'Kenali kosakata ruangan utama dan istilah khusus hunian di Amerika (apartment, elevator, closet, sink).',
     items: [
       {
+        symbol: 'basement',
+        reading: '/ˈbeɪs.mənt/',
+        meaning: 'ruang bawah tanah',
+        speakText: 'There is a sofa in the basement.',
+        mnemonic: 'Pakai there is untuk satu benda.',
+      },
+      {
         symbol: 'living room',
         reading: '/ˈlɪvɪŋ ruːm/',
         meaning: 'Ruang tamu / ruang santai',
@@ -2885,6 +2969,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     headline: 'Kenali Buah, Sayur, Daging & Susu',
     subtitle: 'Kenali bahan makanan utama di dapur dan bagian segar supermarket: produce (buah/sayur), meat (daging), serta dairy (susu & keju).',
     items: [
+      {
+        symbol: 'spinach',
+        reading: '/ˈspɪn.ɪtʃ/',
+        meaning: 'bayam',
+        speakText: 'We need some spinach.',
+        mnemonic: 'Gunakan some untuk jumlah yang tidak ditentukan.',
+      },
       {
         symbol: 'produce (fruit & vegetables)',
         reading: '/ˈprɑːduːs/',
@@ -3096,6 +3187,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     subtitle: 'Belanja bahan pangan di Amerika memakai wadah & satuan berat khusus: carton, bottle, bag, dozen (12), serta pound/lb (~454 gram).',
     items: [
       {
+        symbol: 'watermelon',
+        reading: '/ˈwɔ.t̬ɚˌmel.ən/',
+        meaning: 'semangka',
+        speakText: 'How much is this watermelon?',
+        mnemonic: 'Tanyakan harga satu buah dengan How much is.',
+      },
+      {
         symbol: 'a bottle / carton of...',
         reading: '/ˈbɑːtəl / ˈkɑːrtən/',
         meaning: 'Sebotol (air/minyak) / sekotak (susu/jus)',
@@ -3305,6 +3403,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     headline: 'Kenali Hobi, Musik & Olahraga Populer',
     subtitle: 'Kuasai kata benda dan kolokasi hobi: watch movies, go hiking, work out, play guitar, serta soccer vs American football.',
     items: [
+      {
+        symbol: 'music',
+        reading: '/ˈmjuː.zɪk/',
+        meaning: 'musik',
+        speakText: 'My friends like music.',
+        mnemonic: 'Ganti subjek dengan I dan sebutkan hal yang kamu sukai.',
+      },
       {
         symbol: 'work out',
         reading: '/wɜːrk aʊt/',
@@ -3516,6 +3621,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     subtitle: 'Hafalkan urutan tingkat keseringan aktivitas dari 100% sampai 0%: always, usually, often, sometimes, rarely, never!',
     items: [
       {
+        symbol: 'drives',
+        reading: '/draɪvz/',
+        meaning: 'mengemudi',
+        speakText: 'She usually drives to work.',
+        mnemonic: 'Letakkan usually sebelum kata kerja utama.',
+      },
+      {
         symbol: 'always / usually',
         reading: '/ˈɔːlweɪz / ˈjuːʒuəli/',
         meaning: 'Selalu (100%) / Biasanya (~80%)',
@@ -3725,6 +3837,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     headline: 'Kenali Busana, Warna & Kamar Pas',
     subtitle: 'Belanja pakaian di mal atau toko AS lebih mudah saat kamu tahu bedanya shirt vs T-shirt, pants (celana), shoes (selalu jamak), serta kamar pas (\'fitting room\').',
     items: [
+      {
+        symbol: 'try on',
+        reading: '/traɪ ɑn/',
+        meaning: 'mencoba pakaian',
+        speakText: 'Can I try it on?',
+        mnemonic: 'Letakkan it atau this di antara try dan on.',
+      },
       {
         symbol: 'shirt vs T-shirt',
         reading: '/ʃɜːrt vs ˈtiːʃɜːrt/',
@@ -3936,6 +4055,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     subtitle: 'Hafalkan kosakata kunci mengenali orang di bandara atau pertemuan pertama: tinggi badan, model rambut, kumis/jenggot, serta kacamata.',
     items: [
       {
+        symbol: 'twin',
+        reading: '/twɪn/',
+        meaning: 'saudara kembar',
+        speakText: 'My twin has short hair.',
+        mnemonic: 'Gunakan has untuk menjelaskan ciri rambut seseorang.',
+      },
+      {
         symbol: 'tall / medium height / short',
         reading: '/tɔːl / ʃɔːrt/',
         meaning: 'Tinggi / sedang / pendek (tinggi badan)',
@@ -4146,6 +4272,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     subtitle: 'Sampaikan gejala kesehatan secara tepat kepada dokter, apoteker, atau rekan kerja saat izin sakit.',
     items: [
       {
+        symbol: 'fever',
+        reading: '/ˈfiː.vɚ/',
+        meaning: 'demam',
+        speakText: 'He has a fever.',
+        mnemonic: 'Gunakan have untuk I dan has untuk he atau she.',
+      },
+      {
         symbol: 'headache / stomachache',
         reading: '/ˈhɛdeɪk / ˈstʌməkeɪk/',
         meaning: 'Sakit kepala / sakit perut',
@@ -4355,6 +4488,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     headline: 'Kenali Negara, Kebangsaan & Bahasa Dunia',
     subtitle: 'Kuasai pasangan nama negara, kata sifat kebangsaan/bahasa, dan aturan huruf kapital untuk obrolan kelas internasional.',
     items: [
+      {
+        symbol: 'from',
+        reading: '/frəm/',
+        meaning: 'dari',
+        speakText: 'We are from Indonesia.',
+        mnemonic: 'Pasangkan I dengan am dan we dengan are untuk menyebut asal.',
+      },
       {
         symbol: 'Indonesia -> Indonesian',
         reading: '/ˌɪndəˈniːʒən/',
@@ -4567,6 +4707,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     items: [
       {
         symbol: 'yesterday',
+        reading: '/ˈjes.tɚ.deɪ/',
+        meaning: 'kemarin',
+        speakText: 'She walked to work yesterday.',
+        mnemonic: 'Walk menjadi walked. Peristiwa ini sudah selesai.',
+      },
+      {
+        symbol: 'yesterday',
         reading: '/ˈjɛstərdeɪ/',
         meaning: 'Kemarin',
         mnemonic: 'Contoh: Yesterday morning / Yesterday afternoon.',
@@ -4755,6 +4902,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     subtitle: 'Hafalkan tujuh pasangan kata kerja paling sering muncul saat menceritakan pengalaman akhir pekan tanpa akhiran \'-ed\'.',
     items: [
       {
+        symbol: 'stayed',
+        reading: '/steɪd/',
+        meaning: 'tinggal atau tetap berada',
+        speakText: 'She stayed at home on Sunday.',
+        mnemonic: 'Gunakan stayed untuk masa lalu. Setelah did, gunakan stay.',
+      },
+      {
         symbol: 'go → went',
         reading: '/wɛnt/',
         meaning: 'Pergi (telah pergi)',
@@ -4929,6 +5083,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     headline: 'Sifat Untuk Membandingkan Produk & Tempat',
     subtitle: 'Kuasai kata sifat inti sehari-hari untuk menilai harga, waktu tempuh, kenyamanan, dan kualitas sebelum membuat perbandingan.',
     items: [
+      {
+        symbol: 'noisier',
+        reading: '/ˈnɔɪ.zi.ɚ/',
+        meaning: 'lebih bising',
+        speakText: 'This street is noisier than mine.',
+        mnemonic: 'Ubah akhiran -y menjadi -ier sebelum membandingkan dua hal.',
+      },
       {
         symbol: 'cheap ↔ expensive',
         reading: '/tʃiːp/ · /ɪkˈspɛnsɪv/',
@@ -5105,6 +5266,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     subtitle: 'Kenali istilah wajib saat bepergian dengan pesawat dan menginap di hotel Amerika—dari \'boarding pass\' hingga \'check-out\'.',
     items: [
       {
+        symbol: 'room',
+        reading: '/ruːm/',
+        meaning: 'kamar',
+        speakText: 'We need a room for two nights.',
+        mnemonic: 'Sebutkan kebutuhan, lalu tambahkan jumlah malam.',
+      },
+      {
         symbol: 'boarding pass / gate',
         reading: '/ˈbɔːrdɪŋ pæs/ · /ɡeɪt/',
         meaning: 'Kartu naik pesawat / Gerbang keberangkatan',
@@ -5279,6 +5447,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     headline: 'Jenis Acara & Budaya Pesta Di AS',
     subtitle: 'Kenali tradisi pesta dan undangan khas Amerika—mulai dari \'potluck\' (bawa makanan bersama) hingga \'housewarming\' dan ucapan selamat.',
     items: [
+      {
+        symbol: 'invitation',
+        reading: '/ˌɪn.vəˈteɪ.ʃən/',
+        meaning: 'undangan',
+        speakText: 'Thank you for your invitation.',
+        mnemonic: 'Gunakan thanks for atau thank you for untuk menanggapi undangan.',
+      },
       {
         symbol: 'potluck',
         reading: '/ˈpɑːtlʌk/',
@@ -5455,6 +5630,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     subtitle: 'Kenali kosakata penting ketika mengurus urusan harian penting di Amerika—membuka rekening debit, mengambil uang di ATM, hingga mengirim paket.',
     items: [
       {
+        symbol: 'branch',
+        reading: '/bræntʃ/',
+        meaning: 'kantor cabang',
+        speakText: 'Where is the nearest bank branch?',
+        mnemonic: 'Tanyakan lokasi dengan where is.',
+      },
+      {
         symbol: 'checking / savings account',
         reading: '/ˈtʃɛkɪŋ əˈkaʊnt/',
         meaning: 'Rekening transaksi harian / Tabungan',
@@ -5629,6 +5811,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     headline: 'Istilah Harian Wi-Fi, Akun & Rapat Video',
     subtitle: 'Kuasai kata-kata penting untuk tersambung ke internet dan menjalani panggilan video kantor atau kuliah di Amerika.',
     items: [
+      {
+        symbol: 'signal',
+        reading: '/ˈsɪɡ.nəl/',
+        meaning: 'sinyal',
+        speakText: 'The signal is weak here.',
+        mnemonic: 'Jelaskan masalah dengan kalimat pendek sebelum meminta bantuan.',
+      },
       {
         symbol: 'Wi-Fi password / network',
         reading: '/ˈwaɪfaɪ ˈpæswɜːrd/',
@@ -5805,6 +5994,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     subtitle: 'Kenali istilah utama toko daring di Amerika—dari \'cart\' dan \'free shipping\' hingga \'out of stock\' dan \'delivered at the front door\'.',
     items: [
       {
+        symbol: 'package',
+        reading: '/ˈpæk.ɪdʒ/',
+        meaning: 'paket',
+        speakText: 'My package is at the door.',
+        mnemonic: 'Untuk menanyakan lokasi, pindahkan is ke depan my package dan mulai dengan where.',
+      },
+      {
         symbol: 'add to cart / checkout',
         reading: '/æd tuː kɑːrt/',
         meaning: 'Masukkan keranjang / Lanjut bayar',
@@ -5980,6 +6176,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     subtitle: 'Kenali kosakata penting penghuni gedung dan kawasan tinggal di Amerika—jam tenang malam, pemilahan daur ulang, hingga kartu tamu.',
     items: [
       {
+        symbol: 'leash',
+        reading: '/liːʃ/',
+        meaning: 'tali penuntun hewan',
+        speakText: 'Dogs must be on a leash.',
+        mnemonic: 'Must berarti wajib. Don’t have to berarti tidak wajib.',
+      },
+      {
         symbol: 'residents / tenants / landlord',
         reading: '/ˈrɛzɪdənts/ · /ˈtɛnənts/',
         meaning: 'Penghuni gedung / Penyewa / Pemilik properti',
@@ -6154,6 +6357,13 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
     headline: 'Membaca Pengumuman, Formulir & Lowongan Kerja',
     subtitle: 'Kuasai istilah kunci yang muncul di papan pengumuman publik, formulir pendaftaran, serta info kerja paruh waktu atau magang di Amerika.',
     items: [
+      {
+        symbol: 'start',
+        reading: '/stɑrt/',
+        meaning: 'mulai',
+        speakText: 'Can you start on Friday?',
+        mnemonic: 'Jawab dengan I can start, lalu tambahkan hari yang cocok.',
+      },
       {
         symbol: 'part-time / full-time / shift',
         reading: '/pɑːrt taɪm/',
