@@ -74,7 +74,7 @@ async () => {
                     buttons[i].click();
                     buttons[i] = null
                 }
-            } else if (t === 'speaking_repeat') {
+            } else if (t === 'speaking_repeat' || t === 'free_typing') {
                 const input = el.querySelector('input')
                 Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, key)
                 input.dispatchEvent(new Event('input', {

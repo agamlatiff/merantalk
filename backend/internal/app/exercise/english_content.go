@@ -55,6 +55,8 @@ func prepareEnglishQuestion(ex *Exercise) {
 			ex.Content["tokens"] = orderEnglishItems(ex.ID, tokens)
 		}
 	case ExerciseTypeFillBlank:
+		// The translation may contain the completed sentence. Release it only after submission.
+		delete(ex.Content, "translation")
 		if items, ok := ex.Content["options"].([]any); ok && len(items) > 0 {
 			for _, v := range items {
 				if _, ok := v.(string); !ok {

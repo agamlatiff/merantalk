@@ -1,8 +1,18 @@
 # Inggris A1 · hasil uji lokal
 
-[Urutan dan tujuan 30 unit](unit.csv) · [Antrean tinjauan pelafalan](review.csv)
+[Urutan dan tujuan 30 unit](unit.csv) · [Perbandingan 156 latihan ucapan](review.csv)
 
-## Hasil
+## Revisi A1 dan ujian kesiapan · migrasi 153
+
+Setiap unit memiliki satu contoh pembuka tambahan. Urutan unit tetap sama agar ID pelajaran dan riwayat tidak berubah. [Pemetaan unit](unit.csv) mencantumkan prasyarat yang disarankan dan skala CEFR utama untuk tinjauan pengajar. Unit awal melatih identitas dan kebutuhan konkret, unit 20 memperkenalkan masa lalu sebelum cerita unit 21, dan unit 29 menggabungkan perkenalan, jadwal serta alasan sederhana. Topik perbankan dan wawancara diperlakukan sebagai situasi terbimbing. Kosakata baru masih perlu diuji dengan pengguna pemula, terutama pada istilah lokal AS dan kata yang hanya muncul di tes unit.
+
+- 156 ucapan disederhanakan dan 44 terjemahan ditambahkan. Semua 457 contoh pengulangan punya terjemahan dan maksimal 14 kata berdasarkan spasi. Batas ini merupakan pilihan editorial. Ejaan fonetik lama dihapus dari 156 contoh agar tidak bertentangan dengan rekaman suara yang dihasilkan dari teks baru.
+- 12 latihan terpadu meminta satu kalimat tanpa bank kata. Ujian memakai empat isian, empat listening, dua susun kalimat, dua ketik mandiri dan empat tirukan. Soal ketik menguji kemampuan dan peristiwa lampau. Varian kalimat yang tidak tercantum di kunci masih dapat ditolak. Ujian ini belum mengukur percakapan spontan atau memberikan sertifikasi CEFR.
+- Enam soal checkpoint diperbaiki, termasuk penjelasan bunyi akhir -ed dan pilihan kalimat yang tidak lengkap. Empat listening ujian memakai opsi yang lebih singkat. Terjemahan isian Inggris dikirim setelah submit.
+- Audit lokal setelah migrasi dan pada snapshot asli memeriksa 1.921 soal serta 4.172 opsi per snapshot. Distribusi posisi benar isian 190/218/183/153 dan listening 72/72/75/80. Tidak ada temuan dari pemeriksaan otomatis tersebut. Uji rollback 226 baris memulihkan ekspor Inggris A1 secara identik. Playwright menguji 210 penyelesaian pelajaran melalui API, 16 soal ujian, dan interaksi 1.921 soal di komponen Chromium. Akun uji berakhir di A2 dengan XP 4.540 dan streak 1.
+- Backend memuat salinan revisi untuk 245 soal dari migrasi 150, 152 dan 153 ketika ID, instruksi dan isi data asli cocok. Jalur ini membantu instalasi dengan seed lama. Data mentah PostgreSQL tetap memerlukan migrasi. Jalankan ekspor uji dari basis data yang sudah dimigrasi agar kunci simulasi sesuai. Jangan memakai data produksi untuk simulasi.
+
+## Hasil awal sebelum revisi 153
 
 Salinan PostgreSQL lokal sampai migrasi 152 memuat 210 pelajaran reguler dengan 1.890 soal, 15 soal penempatan dan 16 soal ujian kesiapan. Migrasi 152 memperjelas 13 instruksi dan menyederhanakan tiga latihan susun kalimat di unit 7, 8, dan 28. Uji naik, turun, dan naik kembali mengenai 13 + 3 baris pada masing-masing langkah setelah seluruh skrip tersedia.
 

@@ -231,6 +231,9 @@ func normalizeLessonContent(ex *Exercise) {
 
 // HydrateSanitizedExerciseJSONFields populates only student-safe exercise fields (skipping answer/rubric JSONB unmarshaling).
 func HydrateSanitizedExerciseJSONFields(ex *Exercise, contentJSON []byte) {
+	if r, ok := englishRevisionFor(ex, contentJSON); ok {
+		contentJSON = r.Content
+	}
 	ex.XPReward = 10
 	rawContent := unmarshalJSONMap(contentJSON, fmt.Sprintf("exercise content (%s)", ex.ID))
 	if rawOpts, ok := rawContent["options"].([]any); ok {
@@ -269,8 +272,13 @@ func HydrateSanitizedExerciseJSONFields(ex *Exercise, contentJSON []byte) {
 	normalizeLessonContent(ex)
 }
 
-// HydrateExerciseJSONFields populates normalized JSONB fields on an Exercise from raw DB columns.
-func HydrateExerciseJSONFields(ex *Exercise, contentJSON, correctJSON, acceptableJSON, diagnosticJSON []byte) {
+// HydrateExerciseJSONFields populates the exercise and returns the effective raw key for curriculum audits.
+func HydrateExerciseJSONFields(ex *Exercise, contentJSON, correctJSON, acceptableJSON, diagnosticJSON []byte) []byte {
+	if r, ok := englishRevisionFor(ex, contentJSON); ok {
+		contentJSON = r.Content
+		correctJSON = r.Answer
+		ex.Explanation = &r.Explanation
+	}
 	ex.XPReward = 10
 
 	ex.Content = unmarshalJSONMap(contentJSON, fmt.Sprintf("exercise content (%s)", ex.ID))
@@ -319,6 +327,7 @@ func HydrateExerciseJSONFields(ex *Exercise, contentJSON, correctJSON, acceptabl
 	ex.DiagnosticRubric = unmarshalJSONMap(diagnosticJSON, fmt.Sprintf("exercise diagnostic_rubric (%s)", ex.ID))
 	syncObjectOptionDiagnosticRubric(ex)
 	normalizeLessonContent(ex)
+	return correctJSON
 }
 
 const (

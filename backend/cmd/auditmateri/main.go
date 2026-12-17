@@ -41,7 +41,7 @@ func main() {
 		decode(row[5], &ex.ID)
 		decode(row[6], &ex.ExerciseType)
 		decode(row[7], &ex.Prompt)
-		exercise.HydrateExerciseJSONFields(&ex, row[8], row[9], row[11], nil)
+		row[9] = exercise.HydrateExerciseJSONFields(&ex, row[8], row[9], row[11], nil)
 		c := ex.Content
 		key := ex.CorrectAnswer
 		field := func(k string) string { v, _ := c[k].(string); return v }
@@ -64,6 +64,9 @@ func main() {
 			case "listening_choice", "fill_blank":
 				if ex.ExerciseType == "listening_choice" && (public.MediaURL == nil || public.Content["audio_text"] != nil) {
 					flag("listening_exposure", "")
+				}
+				if ex.ExerciseType == "fill_blank" && public.Content["translation"] != nil {
+					flag("translation_before_submit", "")
 				}
 				valid := 0
 				for i, opt := range public.Options {

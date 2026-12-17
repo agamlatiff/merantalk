@@ -70,8 +70,15 @@ for n, lesson in enumerate(lessons[1:-1], 1):
     assert [q["id"] for q in qs] == [r[6] for r in lesson]
     for q in qs:
         assert not q.get("correct_answer")
+        if q["exercise_type"] == "fill_blank":
+            assert "translation" not in q["content"]
+        if q["exercise_type"] == "speaking_repeat":
+            assert q["content"]["translation"]
+            assert len(q["content"]["display_text"].split()) < 15
         questions.append(q)
         result = call("exercises/submit", answer(q["id"]))
+        if n == 1 and q["order_index"] == 1:
+            assert result.get("translation")
         assert result["is_correct"], (q["id"], keys[q["id"]], result)
     path = "curriculum/lessons/" + lid + "/complete"
     done = call(path, dict(score=100))
@@ -90,6 +97,7 @@ for n, lesson in enumerate(lessons[1:-1], 1):
 exam = call("exams/start", dict(level_id=level))
 qs = exam["questions"]
 print("exam", len(qs))
+assert sum(q["exercise_type"] == "free_typing" for q in qs) == 2
 for q in qs:
     questions.append(q)
 result = call(
