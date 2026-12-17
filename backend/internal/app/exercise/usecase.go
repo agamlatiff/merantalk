@@ -14,8 +14,8 @@ import (
 
 	"merantalk/backend/internal/app/gamification"
 	"merantalk/backend/internal/app/language"
-	"merantalk/backend/internal/shared/apperror"
 	"merantalk/backend/internal/app/user"
+	"merantalk/backend/internal/shared/apperror"
 )
 
 type LeaderboardCacheInvalidator interface {
@@ -219,6 +219,10 @@ func (u *usecase) SubmitAnswer(ctx context.Context, userID string, req *SubmitEx
 		return nil, err
 	}
 
+	var translation string
+	if ex.ExerciseType == ExerciseTypeFillBlank && strings.EqualFold(ex.LanguageCode, "en-us") {
+		translation, _ = ex.Content["translation"].(string)
+	}
 	isCorrect := u.helper.EvaluateExerciseAnswer(ex, req.UserAnswer)
 	var diagnosticFeedback *string
 	if !isCorrect {
@@ -229,6 +233,7 @@ func (u *usecase) SubmitAnswer(ctx context.Context, userID string, req *SubmitEx
 		return &SubmitExerciseAnswerResponse{
 			IsCorrect:          isCorrect,
 			CorrectAnswer:      ex.CorrectAnswer,
+			Translation:        translation,
 			Explanation:        ex.Explanation,
 			DiagnosticFeedback: diagnosticFeedback,
 			XPEarned:           0,
@@ -286,6 +291,7 @@ func (u *usecase) SubmitAnswer(ctx context.Context, userID string, req *SubmitEx
 	return &SubmitExerciseAnswerResponse{
 		IsCorrect:          isCorrect,
 		CorrectAnswer:      ex.CorrectAnswer,
+		Translation:        translation,
 		Explanation:        ex.Explanation,
 		DiagnosticFeedback: diagnosticFeedback,
 		XPEarned:           0,
@@ -1158,4 +1164,3 @@ func (u *usecase) awardExamBadges(ctx context.Context, userID string, lvl *langu
 	}
 	return awarded
 }
-
