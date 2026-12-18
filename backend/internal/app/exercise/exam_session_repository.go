@@ -7,8 +7,9 @@ import (
 	"fmt"
 	"time"
 
-	"merantalk/backend/internal/shared/apperror"
 	"github.com/jackc/pgx/v5"
+	"merantalk/backend/infrastructure/postgres"
+	"merantalk/backend/internal/shared/apperror"
 )
 
 func normalizeExamMode(raw string) string {
@@ -246,11 +247,11 @@ func (r *PostgresRepository) RecordTimedExamSubmissionTx(
 		`INSERT INTO public.readiness_exam_attempts (
 			user_id, level_id, reading_score, listening_score, writing_score, speaking_score,
 			overall_score, is_passed, analysis_report, attempted_at, session_id, mode, duration_seconds
-		) VALUES ($1::uuid, $2::uuid, $3, $4, $5, $6, $7, $8, $9, $10, $11::uuid, $12, $13)
+		) VALUES ($1::uuid, $2::uuid, $3, $4, $5, $6, $7, $8, $9::jsonb, $10, $11::uuid, $12, $13)
 		RETURNING id::text`,
 		attempt.UserID, attempt.LevelID,
 		attempt.ReadingScore, attempt.ListeningScore, attempt.WritingScore, attempt.SpeakingScore,
-		overall, attempt.IsPassed, reportJSON, attempt.AttemptedAt,
+		overall, attempt.IsPassed, postgres.JSONText(reportJSON), attempt.AttemptedAt,
 		sess.ID, attempt.Mode, attempt.DurationSeconds,
 	).Scan(&attempt.ID); err != nil {
 		return nil, false, fmt.Errorf("failed to insert timed exam attempt: %w", err)
