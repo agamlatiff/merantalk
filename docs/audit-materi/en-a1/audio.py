@@ -8,19 +8,22 @@ import sys
 import tempfile
 
 root = Path(__file__).resolve().parents[3]
-dest = root / "frontend/public/audio/en-a1"
+level = sys.argv[1] if len(sys.argv) > 1 else "A1"
+if level not in {"A1", "A2"}:
+    raise SystemExit("Expected A1 or A2")
+dest = root / f"frontend/public/audio/en-{level.lower()}"
 dest.mkdir(parents=True, exist_ok=True)
 manifest = {}
 with tempfile.TemporaryDirectory() as tmp:
     source = Path(tmp) / "line.txt"
     for row in map(json.loads, sys.stdin):
-        if row[:3] != ["exercise", "en-us", "A1"] or row[6] != "listening_choice":
+        if row[:3] != ["exercise", "en-us", level] or row[6] != "listening_choice":
             continue
         line = row[8]["audio_text"]
         key = hashlib.sha256(line.encode()).hexdigest()
         if key in manifest:
             continue
-        source.write_text(line)
+        source.write_text(line, encoding="utf-8")
         output = dest / (row[5] + ".mp3")
         subprocess.run(
             [
@@ -43,7 +46,7 @@ with tempfile.TemporaryDirectory() as tmp:
         )
         assert output.stat().st_size > 1000
         manifest[key] = row[5]
-assert len(manifest) >= 250
-(root / "backend/internal/app/exercise/en_a1_audio.json").write_text(
+assert len(manifest) >= {"A1": 250, "A2": 100}[level]
+(root / f"backend/internal/app/exercise/en_{level.lower()}_audio.json").write_text(
     json.dumps(manifest, indent=2, sort_keys=True) + "\n"
 )

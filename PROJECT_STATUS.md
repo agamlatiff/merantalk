@@ -1,6 +1,6 @@
 # Merantalk · status proyek
 
-**Fokus berikutnya — audit Inggris A2.** [Data awal](docs/audit-materi/levels.csv) mencatat 71 pelajaran termasuk ujian dan 626 soal. Audit mendalam A2 belum dimulai. Periksa jumlah aktual dari ekspor baru sebelum mengubah materi.
+**Fokus berikutnya — tinjauan pengajar dan rilis A2.** [Audit Inggris A2](docs/audit-materi/en-a2/README.md) memeriksa 70 pelajaran reguler, satu ujian, dan 626 soal dari PostgreSQL lokal. Migrasi 154 merevisi 51 soal dan lulus uji rollback. Simulasi API dan Chromium lulus, dengan akun A2 naik ke B1. Aset listening A2 perlu tersedia di frontend sebelum backend baru dirilis.
 
 ## Rilis terakhir yang diperiksa
 
@@ -13,7 +13,6 @@ Vercel melaporkan frontend dan backend berhasil deploy untuk `main` di `a0a7036`
 
 ## Cara melanjutkan
 
-1. Cek branch dan perubahan lokal. Gunakan [ekspor SQL](docs/audit-materi/export.sql) di database uji terisolasi dan jalankan pemeriksa Go di `backend/cmd/auditmateri`. Simpan kunci jawaban hasil ekspor di luar Git.
-2. Sesuaikan [simulasi A1](docs/audit-materi/en-a1/journey.py) untuk A2 dan kenaikan ke B1. Periksa urutan kompetensi, kosakata, terjemahan, opsi ambigu dan data yang terlihat sebelum submit. Pertahankan ID serta riwayat belajar.
-3. Uji migrasi naik dan turun, penilaian, audio, XP, streak, akses terkunci dan ujian. Jika ada klip baru, rilis aset sebelum backend mengirim URL baru.
-4. Perbarui ringkasan ini setelah pekerjaan selesai. Gunakan bahasa Indonesia santai, simpan laporan rinci di repo, dan tampilkan hasil penting serta kendala saja di chat.
+1. Tinjau padanan kosakata kampus dan kantor, kewajaran pengecoh, serta variasi jawaban ketik. Periksa pelafalan klip dan mikrofon di perangkat fisik.
+2. Saat merilis, pastikan aset frontend sudah tersedia. Terapkan migrasi 154 dan periksa layanan serta data di lingkungan tujuan.
+3. Gunakan [ekspor SQL](docs/audit-materi/export.sql), pemeriksa Go di `backend/cmd/auditmateri`, dan [simulasi lokal](docs/audit-materi/en-a1/journey.py) untuk audit berikutnya. Simpan ekspor kunci jawaban di luar Git.

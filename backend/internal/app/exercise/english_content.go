@@ -12,13 +12,30 @@ import (
 //go:embed en_a1_audio.json
 var englishAudioManifest []byte
 
-var englishClips = func() map[string]string {
+//go:embed en_a2_audio.json
+var englishA2AudioManifest []byte
+
+var englishClips = loadEnglishClips(englishAudioManifest)
+var englishA2Clips = loadEnglishClips(englishA2AudioManifest)
+
+func loadEnglishClips(manifest []byte) map[string]string {
 	var clips map[string]string
-	if err := json.Unmarshal(englishAudioManifest, &clips); err != nil {
+	if err := json.Unmarshal(manifest, &clips); err != nil {
 		panic(err)
 	}
 	return clips
-}()
+}
+
+func englishListeningClip(text string) string {
+	key := fmt.Sprintf("%x", sha256.Sum256([]byte(text)))
+	if clip, ok := englishClips[key]; ok {
+		return "/audio/en-a1/" + clip + ".mp3"
+	}
+	if clip, ok := englishA2Clips[key]; ok {
+		return "/audio/en-a2/" + clip + ".mp3"
+	}
+	return ""
+}
 
 // Work only on a student-facing copy. Keep both option lists in sync.
 // Sorting by an item-specific digest makes drafts stable across requests
@@ -30,8 +47,7 @@ func prepareEnglishQuestion(ex *Exercise) {
 	switch ex.ExerciseType {
 	case ExerciseTypeListeningChoice:
 		text, _ := ex.Content["audio_text"].(string)
-		if clip, ok := englishClips[fmt.Sprintf("%x", sha256.Sum256([]byte(text)))]; ok {
-			path := "/audio/en-a1/" + clip + ".mp3"
+		if path := englishListeningClip(text); path != "" {
 			ex.MediaURL = &path
 			delete(ex.Content, "audio_text")
 			// Legacy opt_1 was correct for 213 of 299 items. The grader
