@@ -9,9 +9,9 @@ import tempfile
 
 root = Path(__file__).resolve().parents[3]
 level = sys.argv[1] if len(sys.argv) > 1 else "A1"
-minimum_clips = {"A1": 250, "A2": 100, "B1": 84, "B2": 84}
+minimum_clips = {"A1": 250, "A2": 100, "B1": 84, "B2": 84, "C1": 84}
 if level not in minimum_clips:
-    raise SystemExit("Expected A1, A2, B1, or B2")
+    raise SystemExit("Expected one of: A1, A2, B1, B2, C1")
 dest = root / f"frontend/public/audio/en-{level.lower()}"
 dest.mkdir(parents=True, exist_ok=True)
 manifest = {}
