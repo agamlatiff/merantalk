@@ -1,6 +1,14 @@
 # Merantalk · status proyek
 
-**Fokus berikutnya — tinjauan pengajar dan persiapan rilis B1.** [Audit Inggris B1](docs/audit-materi/en-b1/README.md) menguji 40 pelajaran reguler, satu ujian, dan 336 soal melalui API lokal dan Chromium. Migrasi 155 merevisi 50 soal dan lulus rollback. Akun Pro lulus 16/16 dan naik ke B2. Akun gratis lulus 16/16 serta tetap di B1 sesuai aturan akses. Aset 84 klip B1 perlu terbit sebelum backend.
+**Fokus berikutnya — tinjauan pengajar dan pelafalan B1.**
+
+## Rilis Inggris B1
+
+[Audit Inggris B1](docs/audit-materi/en-b1/README.md) menguji 40 pelajaran reguler, satu ujian, dan 336 soal melalui API lokal dan Chromium. Uji rollback migrasi 155 lulus. Akun gratis lokal lulus 16/16 dan tetap di B1 sesuai aturan akses.
+
+- Aset audio dirilis lewat `d5a5008`. Seluruh 84 klip MP3 di `merantalk.com` cocok byte demi byte dengan file lokal sebelum backend `6920295` diaktifkan. [Deploy backend di Vercel](https://vercel.com/agam-latifullahs-projects-58b25af9/merantalk-d21r/EeKnS9jYnjNE9sL9uaCy5FjFbPbu)
+- Neon produksi terverifikasi di versi `155` dengan `dirty=false`. Migrasi merevisi 50 dari 336 soal B1. Ujian memuat dua soal ketik dan semua latihan tirukan memiliki terjemahan.
+- Akun QA Pro produksi lulus ujian melalui API dengan **16/16**, naik dari **B1 ke B2**, dan berhasil membuka ujian B2. Akses Pro sementara dicabut setelah pengujian.
 
 ## Rilis Inggris A2
 
