@@ -1,8 +1,10 @@
 # Merantalk · status proyek
 
-**Fokus berikutnya — tinjauan pengajar dan audio A2.** [Audit Inggris A2](docs/audit-materi/en-a2/README.md) memeriksa 70 pelajaran reguler, satu ujian, dan 626 soal. Simulasi lokal melalui API dan Chromium serta uji rollback migrasi 154 lulus.
+**Fokus berikutnya — tinjauan pengajar dan persiapan rilis B1.** [Audit Inggris B1](docs/audit-materi/en-b1/README.md) menguji 40 pelajaran reguler, satu ujian, dan 336 soal melalui API lokal dan Chromium. Migrasi 155 merevisi 50 soal dan lulus rollback. Akun Pro lulus 16/16 dan naik ke B2. Akun gratis lulus 16/16 serta tetap di B1 sesuai aturan akses. Aset 84 klip B1 perlu terbit sebelum backend.
 
 ## Rilis Inggris A2
+
+[Audit Inggris A2](docs/audit-materi/en-a2/README.md) memeriksa 70 pelajaran reguler, satu ujian, dan 626 soal. Simulasi lokal melalui API dan Chromium serta uji rollback migrasi 154 lulus.
 
 - Aset audio dirilis lewat `9685001`. Seluruh 154 MP3 di `merantalk.com` cocok byte demi byte sebelum backend `659c955` diaktifkan.
 - Neon produksi dimigrasikan berurutan dari 149 ke 154. Pemeriksaan pascamigrasi mengonfirmasi versi `154`, `dirty=false`, 51 soal direvisi, dan 626 soal A2 tetap tersedia. Ujian memuat dua soal ketik dan semua latihan tirukan memiliki terjemahan.

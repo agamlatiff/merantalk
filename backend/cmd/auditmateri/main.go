@@ -50,7 +50,7 @@ func main() {
 			out.Write([]string{ex.LanguageCode, level, slug, string(row[4]), ex.ID, ex.ExerciseType, kind, value})
 		}
 		counts["exercises"]++
-		if ex.LanguageCode == "en-us" && (level == "A1" || level == "A2") {
+		if ex.LanguageCode == "en-us" && (level == "A1" || level == "A2" || level == "B1") {
 			public := exercise.SanitizeExercises([]exercise.Exercise{ex})[0]
 			if public.CorrectAnswer != "" || len(public.AcceptableAnswers) > 0 || public.Explanation != nil || len(public.DiagnosticRubric) > 0 {
 				flag("solution_exposed", "")

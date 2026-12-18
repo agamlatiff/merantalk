@@ -4,13 +4,16 @@ from pathlib import Path
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--local-test-db", action="store_true", required=True)
-parser.add_argument("--level", choices=["A1", "A2"], default="A1")
+parser.add_argument("--level", choices=["A1", "A2", "B1"], default="A1")
+parser.add_argument("--b1-pro", action="store_true")
 args = parser.parse_args()
+if args.b1_pro and args.level != "B1":
+    parser.error("--b1-pro requires --level B1")
 from playwright.sync_api import sync_playwright
 
 rows = list(map(json.loads, sys.stdin))
 lang, level = rows[0][:2]
-a2 = args.level == "A2"
+beginner = args.level == "A1"
 keys = {
     r[6]: " ".join(r[8]) if isinstance(r[8], list) else next(iter(r[8].values()))
     for r in rows
@@ -42,38 +45,51 @@ def call(path, data=None, deny=False):
 
 
 name = "qa" + secrets.token_hex(6)
-auth = call(
-    "auth/register",
-    dict(
-        name="QA English",
-        username=name,
-        email=name + "@example.org",
-        password=secrets.token_urlsafe(20) + "A1!",
-    ),
-)
+if args.b1_pro:
+    auth = call(
+        "auth/login",
+        dict(email=os.environ["AUDIT_PRO_EMAIL"], password=os.environ["AUDIT_PRO_PASSWORD"]),
+    )
+else:
+    auth = call(
+        "auth/register",
+        dict(
+            name="QA English",
+            username=name,
+            email=name + "@example.org",
+            password=secrets.token_urlsafe(20) + "Audit!",
+        ),
+    )
 headers["Authorization"] = "Bearer " + auth["access_token"]
-print(name)
+profile = call("users/me")
+assert profile["subscription_tier"] == ("pro" if args.b1_pro else "free")
+print(profile["username"])
 onboarding = call(
     "onboarding",
     dict(
         language_id=lang,
         daily_goal_minutes=15,
-        initial_placement_type="manual_select" if a2 else "zero_beginner",
-        manual_level_id=level if a2 else None,
+        initial_placement_type="zero_beginner" if beginner else "manual_select",
+        manual_level_id=None if beginner else level,
     ),
 )
+assert onboarding["assigned_level"]["code"] == args.level
 lessons = [list(g) for _, g in itertools.groupby(rows, key=lambda r: r[2])]
-call("exercises/lesson/" + lessons[5][0][2], deny=403)
+later_lesson = "exercises/lesson/" + lessons[5][0][2]
+if args.b1_pro:
+    assert call(later_lesson)
+else:
+    call(later_lesson, deny=403)
 questions = []
-placement = [] if a2 else call("onboarding/placement-questions/" + lang)["questions"]
+placement = call("onboarding/placement-questions/" + lang)["questions"] if beginner else []
 for q in placement:
     questions.append(q)
-expected_counts = (71, 626, 0) if a2 else (212, 1921, 15)
+expected_counts = {"A1": (212, 1921, 15), "A2": (71, 626, 0), "B1": (41, 336, 0)}[args.level]
 assert (len(lessons), len(rows), len(placement)) == expected_counts
 starting_xp = onboarding["gamification_stats"]["xp"]
 badge_xp = 0
 xp = 0
-for n, lesson in enumerate(lessons[:-1] if a2 else lessons[1:-1], 1):
+for n, lesson in enumerate(lessons[1:-1] if beginner else lessons[:-1], 1):
     lid = lesson[0][2]
     qs = call("exercises/lesson/" + lid)
     assert len(qs) == len(lesson)
@@ -135,7 +151,15 @@ assert profile["streak"] == 1
 print("final XP:", profile["xp"])
 assert len(qs) == 16 and len(questions) == len(rows)
 enrollment = next(e for e in call("languages/enrollments") if e["language_id"] == lang)
-assert enrollment["current_level"]["code"] == ("B1" if a2 else "A2")
+next_level = {"A1": "A2", "A2": "B1", "B1": "B2" if args.b1_pro else "B1"}
+assert enrollment["current_level"]["code"] == next_level[args.level]
+if args.level == "B1":
+    levels = call("languages/" + lang)["levels"]
+    b2_id = next(item["id"] for item in levels if item["code"] == "B2")
+    if args.b1_pro:
+        assert call("exams/questions/" + b2_id)
+    else:
+        call("exams/questions/" + b2_id, deny=403)
 assert xp > 0
 print("lesson XP:", xp, "badge XP:", badge_xp, "level:", enrollment["current_level"]["code"])
 assert {q["id"] for q in questions} == set(keys)

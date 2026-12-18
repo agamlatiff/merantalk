@@ -9,8 +9,9 @@ import tempfile
 
 root = Path(__file__).resolve().parents[3]
 level = sys.argv[1] if len(sys.argv) > 1 else "A1"
-if level not in {"A1", "A2"}:
-    raise SystemExit("Expected A1 or A2")
+minimum_clips = {"A1": 250, "A2": 100, "B1": 84}
+if level not in minimum_clips:
+    raise SystemExit("Expected A1, A2, or B1")
 dest = root / f"frontend/public/audio/en-{level.lower()}"
 dest.mkdir(parents=True, exist_ok=True)
 manifest = {}
@@ -46,7 +47,7 @@ with tempfile.TemporaryDirectory() as tmp:
         )
         assert output.stat().st_size > 1000
         manifest[key] = row[5]
-assert len(manifest) >= {"A1": 250, "A2": 100}[level]
+assert len(manifest) >= minimum_clips[level]
 (root / f"backend/internal/app/exercise/en_{level.lower()}_audio.json").write_text(
     json.dumps(manifest, indent=2, sort_keys=True) + "\n"
 )
