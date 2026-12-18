@@ -1,6 +1,6 @@
 # Merantalk · status proyek
 
-**Fokus berikutnya — tinjauan pengajar dan pelafalan C1.**
+**Fokus berikutnya — tinjauan pengajar dan persiapan rilis C2.** [Audit Inggris C2](docs/audit-materi/en-c2/README.md) menguji 40 pelajaran reguler, satu ujian, dan 336 soal melalui API lokal serta Chromium. Migrasi 158 merevisi 50 soal dan lulus rollback. Akun Pro lokal lulus ujian akhir 16/16 dan sertifikat C2 dapat diambil kembali. Aset 84 klip C2 perlu terbit sebelum backend.
 
 ## Rilis Inggris C1
 

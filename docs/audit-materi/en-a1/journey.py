@@ -4,16 +4,16 @@ from pathlib import Path
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--local-test-db", action="store_true", required=True)
-parser.add_argument("--level", choices=["A1", "A2", "B1", "B2", "C1"], default="A1")
+parser.add_argument("--level", choices=["A1", "A2", "B1", "B2", "C1", "C2"], default="A1")
 parser.add_argument("--pro", action="store_true")
 parser.add_argument("--b1-pro", action="store_true", help=argparse.SUPPRESS)
 args = parser.parse_args()
 if args.b1_pro and args.level != "B1":
     parser.error("--b1-pro requires --level B1")
 pro = args.pro or args.b1_pro
-if pro and args.level not in {"B1", "B2", "C1"}:
-    parser.error("--pro requires --level B1, B2, or C1")
-if args.level in {"B2", "C1"} and not pro:
+if pro and args.level not in {"B1", "B2", "C1", "C2"}:
+    parser.error("--pro requires --level B1, B2, C1, or C2")
+if args.level in {"B2", "C1", "C2"} and not pro:
     parser.error(f"--level {args.level} requires a local Pro fixture")
 
 from playwright.sync_api import sync_playwright
@@ -91,7 +91,7 @@ questions = []
 placement = call("onboarding/placement-questions/" + lang)["questions"] if beginner else []
 for q in placement:
     questions.append(q)
-expected_counts = {"A1": (212, 1921, 15), "A2": (71, 626, 0), "B1": (41, 336, 0), "B2": (41, 336, 0), "C1": (41, 336, 0)}[args.level]
+expected_counts = {"A1": (212, 1921, 15), "A2": (71, 626, 0), "B1": (41, 336, 0), "B2": (41, 336, 0), "C1": (41, 336, 0), "C2": (41, 336, 0)}[args.level]
 assert (len(lessons), len(rows), len(placement)) == expected_counts
 starting_xp = onboarding["gamification_stats"]["xp"]
 badge_xp = 0
@@ -158,7 +158,7 @@ assert profile["streak"] == 1
 print("final XP:", profile["xp"])
 assert len(qs) == 16 and len(questions) == len(rows)
 enrollment = next(e for e in call("languages/enrollments") if e["language_id"] == lang)
-next_level = {"A1": "A2", "A2": "B1", "B1": "B2" if pro else "B1", "B2": "C1", "C1": "C2"}
+next_level = {"A1": "A2", "A2": "B1", "B1": "B2" if pro else "B1", "B2": "C1", "C1": "C2", "C2": "C2"}
 assert enrollment["current_level"]["code"] == next_level[args.level]
 if args.level in {"B1", "B2", "C1"}:
     target = {"B1": "B2", "B2": "C1", "C1": "C2"}[args.level]
@@ -168,6 +168,16 @@ if args.level in {"B1", "B2", "C1"}:
         assert call("exams/questions/" + target_id)
     else:
         call("exams/questions/" + target_id, deny=403)
+if args.level == "C2":
+    certificate = result["certificate"]
+    assert certificate["level_code"] == "C2" and certificate["percentage"] == 100
+    persisted = call("exams/result/" + level)
+    assert persisted["attempt"]["id"] == result["attempt"]["id"]
+    assert persisted["attempt"]["is_passed"] and persisted["attempt"]["score_percent"] == 100
+    assert persisted["certificate"]["certificate_id"] == certificate["certificate_id"]
+    assert len(result["question_reviews"]) == 16 and not result.get("review_locked_count")
+    call("exams/start", dict(level_id=level), deny=409)
+    print("C2 certificate and saved result verified")
 assert xp > 0
 print("lesson XP:", xp, "badge XP:", badge_xp, "level:", enrollment["current_level"]["code"])
 assert {q["id"] for q in questions} == set(keys)
