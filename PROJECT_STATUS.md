@@ -1,6 +1,14 @@
 # Merantalk · status proyek
 
-**Fokus berikutnya — tinjauan pengajar dan persiapan rilis C2.** [Audit Inggris C2](docs/audit-materi/en-c2/README.md) menguji 40 pelajaran reguler, satu ujian, dan 336 soal melalui API lokal serta Chromium. Migrasi 158 merevisi 50 soal dan lulus rollback. Akun Pro lokal lulus ujian akhir 16/16 dan sertifikat C2 dapat diambil kembali. Aset 84 klip C2 perlu terbit sebelum backend.
+**Fokus berikutnya — tinjauan pengajar dan pelafalan C2.**
+
+## Rilis Inggris C2
+
+[Audit Inggris C2](docs/audit-materi/en-c2/README.md) menguji 40 pelajaran reguler, satu ujian, dan 336 soal melalui API lokal serta Chromium. Uji rollback migrasi 158 lulus.
+
+- Aset audio dirilis lewat `217aa31`. Seluruh 84 klip MP3 di `merantalk.com` cocok byte demi byte dengan file lokal sebelum backend `f879e9f` diaktifkan. [Deploy backend di Vercel](https://vercel.com/agam-latifullahs-projects-58b25af9/merantalk-d21r/FvwEPMQrWAuHKqJCsGmxdLfLGvhP)
+- Neon produksi terverifikasi di versi `158` dengan `dirty=false`. Migrasi merevisi 50 dari 336 soal C2. Ujian memuat dua soal ketik dan semua latihan tirukan memiliki terjemahan.
+- Akun QA Pro produksi lulus ujian akhir **16/16**. Hasil tersimpan dan ID sertifikat C2 cocok saat diambil kembali lewat API. Percobaan sertifikasi ulang ditolak dengan HTTP 409. Akses Pro sementara dicabut setelah pengujian.
 
 ## Rilis Inggris C1
 
