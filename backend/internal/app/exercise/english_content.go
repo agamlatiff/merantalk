@@ -18,9 +18,13 @@ var englishA2AudioManifest []byte
 //go:embed en_b1_audio.json
 var englishB1AudioManifest []byte
 
+//go:embed en_b2_audio.json
+var englishB2AudioManifest []byte
+
 var englishClips = loadEnglishClips(englishAudioManifest)
 var englishA2Clips = loadEnglishClips(englishA2AudioManifest)
 var englishB1Clips = loadEnglishClips(englishB1AudioManifest)
+var englishB2Clips = loadEnglishClips(englishB2AudioManifest)
 
 func loadEnglishClips(manifest []byte) map[string]string {
 	var clips map[string]string
@@ -40,6 +44,9 @@ func englishListeningClip(text string) string {
 	}
 	if clip, ok := englishB1Clips[key]; ok {
 		return "/audio/en-b1/" + clip + ".mp3"
+	}
+	if clip, ok := englishB2Clips[key]; ok {
+		return "/audio/en-b2/" + clip + ".mp3"
 	}
 	return ""
 }

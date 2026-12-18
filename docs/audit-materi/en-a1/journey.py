@@ -4,11 +4,18 @@ from pathlib import Path
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--local-test-db", action="store_true", required=True)
-parser.add_argument("--level", choices=["A1", "A2", "B1"], default="A1")
-parser.add_argument("--b1-pro", action="store_true")
+parser.add_argument("--level", choices=["A1", "A2", "B1", "B2"], default="A1")
+parser.add_argument("--pro", action="store_true")
+parser.add_argument("--b1-pro", action="store_true", help=argparse.SUPPRESS)
 args = parser.parse_args()
 if args.b1_pro and args.level != "B1":
     parser.error("--b1-pro requires --level B1")
+pro = args.pro or args.b1_pro
+if pro and args.level not in {"B1", "B2"}:
+    parser.error("--pro requires --level B1 or B2")
+if args.level == "B2" and not pro:
+    parser.error("--level B2 requires a local Pro fixture")
+
 from playwright.sync_api import sync_playwright
 
 rows = list(map(json.loads, sys.stdin))
@@ -45,7 +52,7 @@ def call(path, data=None, deny=False):
 
 
 name = "qa" + secrets.token_hex(6)
-if args.b1_pro:
+if pro:
     auth = call(
         "auth/login",
         dict(email=os.environ["AUDIT_PRO_EMAIL"], password=os.environ["AUDIT_PRO_PASSWORD"]),
@@ -62,7 +69,7 @@ else:
     )
 headers["Authorization"] = "Bearer " + auth["access_token"]
 profile = call("users/me")
-assert profile["subscription_tier"] == ("pro" if args.b1_pro else "free")
+assert profile["subscription_tier"] == ("pro" if pro else "free")
 print(profile["username"])
 onboarding = call(
     "onboarding",
@@ -76,7 +83,7 @@ onboarding = call(
 assert onboarding["assigned_level"]["code"] == args.level
 lessons = [list(g) for _, g in itertools.groupby(rows, key=lambda r: r[2])]
 later_lesson = "exercises/lesson/" + lessons[5][0][2]
-if args.b1_pro:
+if pro:
     assert call(later_lesson)
 else:
     call(later_lesson, deny=403)
@@ -84,7 +91,7 @@ questions = []
 placement = call("onboarding/placement-questions/" + lang)["questions"] if beginner else []
 for q in placement:
     questions.append(q)
-expected_counts = {"A1": (212, 1921, 15), "A2": (71, 626, 0), "B1": (41, 336, 0)}[args.level]
+expected_counts = {"A1": (212, 1921, 15), "A2": (71, 626, 0), "B1": (41, 336, 0), "B2": (41, 336, 0)}[args.level]
 assert (len(lessons), len(rows), len(placement)) == expected_counts
 starting_xp = onboarding["gamification_stats"]["xp"]
 badge_xp = 0
@@ -151,15 +158,16 @@ assert profile["streak"] == 1
 print("final XP:", profile["xp"])
 assert len(qs) == 16 and len(questions) == len(rows)
 enrollment = next(e for e in call("languages/enrollments") if e["language_id"] == lang)
-next_level = {"A1": "A2", "A2": "B1", "B1": "B2" if args.b1_pro else "B1"}
+next_level = {"A1": "A2", "A2": "B1", "B1": "B2" if pro else "B1", "B2": "C1"}
 assert enrollment["current_level"]["code"] == next_level[args.level]
-if args.level == "B1":
+if args.level in {"B1", "B2"}:
+    target = "B2" if args.level == "B1" else "C1"
     levels = call("languages/" + lang)["levels"]
-    b2_id = next(item["id"] for item in levels if item["code"] == "B2")
-    if args.b1_pro:
-        assert call("exams/questions/" + b2_id)
+    target_id = next(item["id"] for item in levels if item["code"] == target)
+    if pro:
+        assert call("exams/questions/" + target_id)
     else:
-        call("exams/questions/" + b2_id, deny=403)
+        call("exams/questions/" + target_id, deny=403)
 assert xp > 0
 print("lesson XP:", xp, "badge XP:", badge_xp, "level:", enrollment["current_level"]["code"])
 assert {q["id"] for q in questions} == set(keys)
