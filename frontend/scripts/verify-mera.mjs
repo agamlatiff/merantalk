@@ -14,8 +14,12 @@ const server = await createServer({
       load(id) {
         if (id !== '/mera-check.js') return
         return `
-        import {createElement} from 'react'
+        import {createElement, useState} from 'react'
         import {createRoot} from 'react-dom/client'
+        import {MemoryRouter} from 'react-router-dom'
+        import {QueryClient, QueryClientProvider} from '@tanstack/react-query'
+        import {ExercisePromptRenderer} from '/src/features/exercise/components/ExercisePromptRenderer.tsx'
+        import {LessonFeedbackFooter} from '/src/features/exercise/components/LessonFeedbackFooter.tsx'
         import {useExerciseMedia} from '/src/features/exercise/hooks/useExerciseMedia.ts'
         import {Mera} from '/src/shared/components/ui/Mera.tsx'
         import {meraVoice} from '/src/shared/services/meraVoice.ts'
@@ -38,6 +42,35 @@ const server = await createServer({
         window.renderPose=pose=>root.render(createElement(Mera,{pose,interactive:true,className:'size-64'}))
         window.voice=meraVoice
         window.preferences=useAudioStore.getState
+        const fixtureClient = new QueryClient()
+        const noop = () => {}
+        function LessonPreview({isCheckpoint, feedback}) {
+          const [showHint, setShowHint] = useState(false)
+          if (feedback) return createElement(LessonFeedbackFooter, {
+            feedback: {pose:'curious', misses:2, combo:0}, retryPending:true,
+            submittedResult:{is_correct:false, correct_answer:'at'},
+            exerciseType:'fill_blank', speechLocale:'en-US', submitError:null,
+            canCheckAnswer:false, isChecking:false, isCompleting:false, isLastExercise:false,
+            onCheckAnswer:noop, onContinue:noop,
+          })
+          return createElement(ExercisePromptRenderer, {
+            exercise:{id:'preview', exercise_type:'fill_blank', skill_pillar:'reading', prompt:'I am ___ school.', content:{}},
+            parsedContent:{tokens:[], phoneticBreakdown:[], furigana:[], choiceOptions:[{id:'a',text:'at'}]},
+            languageCode:'en-us', textInput:'', selectedTokenIndices:[], selectedTokens:[],
+            submittedResult:null, showHint, isCheckpoint, offerMeraHint:true,
+            fallbackHint:'Coba perhatikan kata yang menunjukkan tempat.',
+            isSpeakingAudio:false, isRecordingSpeech:false, speechRecognitionSupported:false, audioPlaybackError:null,
+            onAddToken:noop, onRemoveToken:noop, onClearTokens:noop, onSelectOption:noop,
+            onSetTextInput:noop, onPlayAudio:noop, onToggleRecording:noop,
+            onToggleHint:() => setShowHint(shown => !shown),
+          })
+        }
+        window.lessonPreview = (isCheckpoint, feedback) => {
+          useAudioStore.getState().setAudioMode('muted')
+          root.render(createElement(QueryClientProvider, {client:fixtureClient},
+            createElement(MemoryRouter, null,
+              createElement(LessonPreview, {key:String(isCheckpoint)+String(feedback),isCheckpoint,feedback}))))
+        }
       `
       },
     },
@@ -52,15 +85,16 @@ try {
   const page = await browser.newPage()
   const errors = []
   page.on('pageerror', (e) => errors.push(e.message))
-  page.setDefaultTimeout(10000)
+  page.setDefaultTimeout(30000)
   await page.route('**/api/**', (route) => route.fulfill({ json: {} }))
-  await page.route('**/mera-check.html', async (route) => {
+  const serveFixture = async (route) => {
     const html = await server.transformIndexHtml(
       '/mera-check.html',
-      '<html><head></head><body><div id="root"></div><script type="module" src="/mera-check.js"></script></body></html>',
+      '<html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><div id="root"></div><script type="module" src="/mera-check.js"></script></body></html>',
     )
     await route.fulfill({ contentType: 'text/html', body: html })
-  })
+  }
+  await page.route('**/mera-check.html', serveFixture)
   await page.goto(server.resolvedUrls.local[0] + 'mera-check.html')
   await page.waitForFunction(() => window.renderPose !== undefined)
   const names = [
@@ -93,6 +127,45 @@ try {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.waitForSelector('[data-rendered]', { state: 'detached' })
   await page.waitForFunction(() => document.querySelector('img').currentSrc.endsWith('-still'))
+  const mobile = await browser.newPage({
+    viewport: { width: 320, height: 700 },
+    reducedMotion: 'reduce',
+  })
+  mobile.on('pageerror', (error) => errors.push(error.message))
+  await mobile.route('**/api/**', (route) => route.fulfill({ json: { data: [] } }))
+  await mobile.route('**/mera-check.html', serveFixture)
+  const voiceRequests = []
+  mobile.on('request', (request) => {
+    if (request.url().includes('/audio/mera/')) voiceRequests.push(request.url())
+  })
+  await mobile.goto(server.resolvedUrls.local[0] + 'mera-check.html')
+  await mobile.waitForFunction(() => window.lessonPreview !== undefined)
+  await mobile.evaluate(() => window.lessonPreview(false, false))
+  const hintButton = mobile.getByRole('button', { name: 'Lihat Petunjuk Mera' })
+  const hintText = mobile.getByText('Coba perhatikan kata yang menunjukkan tempat.')
+  await hintButton.waitFor()
+  assert.equal(await hintButton.getAttribute('aria-expanded'), 'false')
+  assert.equal(await hintText.isVisible(), false)
+  await hintButton.press('Enter')
+  await hintText.waitFor()
+  const hideHint = mobile.getByRole('button', { name: 'Sembunyikan Petunjuk' })
+  assert.equal(await hideHint.getAttribute('aria-expanded'), 'true')
+  assert.equal(await hideHint.getAttribute('aria-controls'), await hintText.locator('..').getAttribute('id'))
+  await hideHint.press('Space')
+  await hintText.waitFor({ state: 'hidden' })
+  await mobile.evaluate(() => window.lessonPreview(true, false))
+  await hintButton.waitFor({ state: 'detached' })
+  assert.equal(await hintText.count(), 0)
+  await mobile.evaluate(() => window.lessonPreview(false, true))
+  const feedback = mobile.getByRole('status')
+  await feedback.waitFor({ state: 'attached' })
+  assert.match(await feedback.textContent(), /Kurang tepat.*soal ini akan muncul lagi/i)
+  await mobile.waitForFunction(() => document.querySelector('footer img').currentSrc.endsWith('-still'))
+  assert.ok((await mobile.locator('footer img').boundingBox()).width >= 56)
+  assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  assert.equal(voiceRequests.length, 0)
+  await mobile.close()
+  console.log('Passed mobile hint disclosure, checkpoint suppression and muted still feedback')
   const audio = await page.evaluate(async (poses) => {
     const ctx = new AudioContext()
     let clips = 0

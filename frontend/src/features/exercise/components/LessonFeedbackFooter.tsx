@@ -102,6 +102,10 @@ export const LessonFeedbackFooter = ({
 
   return (
     <footer className={`shrink-0 border-t-2 px-4 sm:px-6 py-4 transition-colors ${containerStyle}`}>
+      <p className="sr-only" role="status" aria-atomic="true">
+        {isCorrect && 'Jawaban tepat.'}
+        {isIncorrect && (retryPending ? 'Kurang tepat. Soal ini akan muncul lagi di akhir.' : 'Kurang tepat.')}
+      </p>
       <div className="max-w-3xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex-1 min-w-0">
           {submitError && (
@@ -110,7 +114,14 @@ export const LessonFeedbackFooter = ({
 
           {submittedResult && (
             <div className="flex items-start gap-3">
-              <Mera voice key={reaction} pose={reaction} className="mera-enter size-14 sm:size-16" />
+              <Mera
+                voice
+                key={reaction}
+                pose={reaction}
+                className={`mera-enter size-[4.5rem] rounded-2xl border p-1 sm:size-20 ${isCorrect
+                  ? 'border-emerald-200 bg-white/90'
+                  : 'border-rose-200 bg-white/90'}`}
+              />
 
               <div className="space-y-1 min-w-0 [overflow-wrap:anywhere]">
                 <div className="flex flex-wrap items-center gap-2">
@@ -139,7 +150,7 @@ export const LessonFeedbackFooter = ({
                   )}
                 </div>
 
-                {!canRetryLesson && <MeraBubble compact moment={moment} locale={speechLocale}/>}
+                {!canRetryLesson && <MeraBubble compact moment={moment} locale={speechLocale} announce={false} />}
                 {isIncorrect && displayedCorrectAnswer && (
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-sm font-bold text-rose-800">

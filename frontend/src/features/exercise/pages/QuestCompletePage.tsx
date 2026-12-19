@@ -161,6 +161,7 @@ export const QuestCompletePage = () => {
     currentLevel,
     accuracyPercent,
     outcome,
+    progressMessage,
     achievement,
     unlockedNextLessonId,
     awardedBadges,
@@ -391,7 +392,7 @@ export const QuestCompletePage = () => {
                   <Mera voice phrase={phrase(moment,speechLocale)} pose={eventPoses[moment]} locale={speechLocale} interactive className="z-10 size-36 sm:size-40" />
                 </div>
 
-                <MeraBubble moment={moment} locale={speechLocale}/>
+                <MeraBubble moment={moment} locale={speechLocale} detail={progressMessage} />
                 <div className="space-y-1 max-w-sm">
                   <h1 className="text-2xl sm:text-[32px] font-brand font-black text-[#1E293B] tracking-tight leading-tight">
                     {headline}

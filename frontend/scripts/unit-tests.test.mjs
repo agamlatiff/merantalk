@@ -1,6 +1,6 @@
 import { formatSentenceTemplateWithBlank } from '../src/features/exercise/utils/sentenceTemplate.ts'
 import { lines, languages, phrase, greeting, lineIndex, answerMoment, achievement } from '../src/shared/mera/dialogue.ts'
-import { lessonOutcome } from '../src/features/exercise/utils/lessonOutcome.ts'
+import { lessonOutcome, recoveryMessage } from '../src/features/exercise/utils/lessonOutcome.ts'
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import { initialFeedback, reactToAnswer } from '../src/features/exercise/utils/meraFeedback.ts'
@@ -882,6 +882,19 @@ describe('Mera lesson feedback', () => {
 })
 
 describe('Lesson outcome', () => {
+  it('names the area with the most corrected questions without counting repeat attempts', () => {
+    const exercises = [
+      { id: 'a', skill_pillar: 'reading' },
+      { id: 'b', skill_pillar: 'reading' },
+      { id: 'c', skill_pillar: 'listening' },
+      { id: 'd', skill_pillar: 'speaking' },
+    ]
+    assert.equal(
+      recoveryMessage(exercises, ['a', 'b', 'c'], ['a', 'a', 'b', 'c', 'd']),
+      'Kamu berhasil memperbaiki 2 soal membaca dan tata bahasa setelah mencoba lagi.',
+    )
+    assert.equal(recoveryMessage(exercises, ['a'], ['b']), undefined)
+  })
   it('keeps first-try credit separate from successful corrections', () => {
     assert.deepEqual(lessonOutcome(['a', 'b', 'c'], ['a', 'a'], 3), {
       firstCorrect: 2, recovered: 1, total: 3,

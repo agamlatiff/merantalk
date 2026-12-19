@@ -231,6 +231,7 @@ export const useLessonCompletePage = () => {
     currentLevel,
     accuracyPercent,
     outcome: state?.outcome,
+    progressMessage: state?.progressMessage,
     achievement: state?.achievement,
     unlockedNextLessonId,
     awardedBadges,

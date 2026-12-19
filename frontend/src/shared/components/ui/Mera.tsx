@@ -148,7 +148,7 @@ export function Mera({
     <button
       type="button"
       aria-label="Sapa Mera"
-      className={`${classes} cursor-pointer rounded-full`}
+      className={`${classes} cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700`}
       onClick={(event) => {
         event.stopPropagation()
         triggerHaptic('tap')

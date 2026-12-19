@@ -1,5 +1,5 @@
 import { BLANK_TOKEN_REGEX, formatSentenceTemplateWithBlank } from '../utils/sentenceTemplate'
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { KanaTracingPad } from '@/features/curriculum/components/kana/KanaTracingPad'
 import type { CurriculumExercise } from '@/features/curriculum/types/curriculum'
 import { useActiveLanguageCode } from '@/features/exercise/hooks/useActiveSpeechLocale'
@@ -12,6 +12,7 @@ import {
   matchesChoiceOption,
 } from '@/features/exercise/utils/exerciseHelpers'
 import { Button3D } from '@/shared/components/ui/Button3D'
+import { Mera } from '@/shared/components/ui/Mera'
 import { ThinkingOrbs, VoiceWaveform } from '@/shared/components/ui/VoiceVisualizer'
 import {
   getLanguageTrackConfig,
@@ -43,6 +44,7 @@ interface ExercisePromptRendererProps {
   showHint: boolean
   isCheckpoint?: boolean
   fallbackHint?: string
+  offerMeraHint?: boolean
   onOpenStudyDrawer?: () => void
   isSpeakingAudio: boolean
   isRecordingSpeech: boolean
@@ -163,6 +165,7 @@ export const ExercisePromptRenderer = ({
   showHint,
   isCheckpoint = false,
   fallbackHint,
+  offerMeraHint = false,
   onOpenStudyDrawer,
   isSpeakingAudio,
   isRecordingSpeech,
@@ -213,6 +216,7 @@ export const ExercisePromptRenderer = ({
   const showIpaGuide = ipaGuideExerciseId === exercise.id
   const showFurigana = hiddenFuriganaExerciseId !== exercise.id
   const effectiveHint = isCheckpoint ? undefined : parsedContent.hint || fallbackHint
+  const hintId = useId()
   const hideListeningTranscript = exerciseType === 'listening_choice' && !isLocked
   const hideSpeakingCheckpointAnswers = isCheckpoint && exerciseType === 'speaking_repeat'
   const hideFreeTypingTranscript = exerciseType === 'free_typing' && !isLocked
@@ -367,10 +371,16 @@ export const ExercisePromptRenderer = ({
             <button
               type="button"
               onClick={onToggleHint}
+              aria-expanded={showHint}
+              aria-controls={hintId}
               className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-xl text-xs font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition-colors cursor-pointer"
             >
-              <Lightbulb weight="fill" className="w-4 h-4 text-amber-500" />
-              {showHint ? 'Sembunyikan Petunjuk' : 'Lupa? Petunjuk'}
+              {offerMeraHint ? (
+                <Mera pose="curious" className="size-8" />
+              ) : (
+                <Lightbulb weight="fill" aria-hidden="true" className="size-4 text-amber-500" />
+              )}
+              {showHint ? 'Sembunyikan Petunjuk' : offerMeraHint ? 'Lihat Petunjuk Mera' : 'Lupa? Petunjuk'}
             </button>
           )}
         </div>
@@ -379,8 +389,8 @@ export const ExercisePromptRenderer = ({
           {formatPromptText(exercise.prompt, parsedContent.sentenceTemplate)}
         </h1>
 
-        {showHint && effectiveHint && (
-          <div className="p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-200 text-sm text-amber-900 font-medium space-y-2">
+        {effectiveHint && (
+          <div id={hintId} hidden={!showHint} className="p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-200 text-sm text-amber-900 font-medium space-y-2">
             <div>
               <span className="font-extrabold">Petunjuk: </span>
               {effectiveHint}
