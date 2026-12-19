@@ -804,25 +804,25 @@ const LessonIntroViewInner: FC<LessonIntroViewProps> = ({
                               </Link>
                             </div>
 
-                            <div className="rounded-2xl bg-slate-900 text-white px-4 py-4 space-y-1.5">
-                              <p className="text-[10px] font-brand font-black uppercase tracking-wider text-emerald-300">
+                            <div className="rounded-2xl bg-blue-50/70 border border-blue-200/80 text-slate-900 px-4 py-4 space-y-1.5">
+                              <p className="text-[10px] font-brand font-black uppercase tracking-wider text-blue-700">
                                 Susunan Kalimat
                               </p>
-                              <p className="text-base sm:text-lg font-brand font-black tracking-tight leading-relaxed">
+                              <p className="text-base sm:text-lg font-brand font-black tracking-tight leading-relaxed text-slate-900">
                                 {activeStudyStep.grammar.formula}
                               </p>
                               {activeStudyStep.grammar.formulaReading &&
                                 (isIpaText(activeStudyStep.grammar.formulaReading) ? (
                                   <div className="pt-0.5 flex flex-wrap items-center gap-2">
                                     {revealedIpaKeys[`batch-${batchNumber}-formula-ipa`] && (
-                                      <p className="text-xs font-mono font-semibold text-blue-200">
+                                      <p className="text-xs font-mono font-semibold text-blue-700">
                                         {activeStudyStep.grammar.formulaReading}
                                       </p>
                                     )}
                                     <button
                                       type="button"
                                       onClick={() => toggleIpaKey(`batch-${batchNumber}-formula-ipa`)}
-                                      className="text-[11px] font-brand font-bold text-blue-300 hover:text-blue-200 underline underline-offset-2 cursor-pointer"
+                                      className="text-[11px] font-brand font-bold text-blue-600 hover:text-blue-700 underline underline-offset-2 cursor-pointer"
                                     >
                                       {revealedIpaKeys[`batch-${batchNumber}-formula-ipa`]
                                         ? 'Sembunyikan Panduan Baca'
@@ -830,7 +830,7 @@ const LessonIntroViewInner: FC<LessonIntroViewProps> = ({
                                     </button>
                                   </div>
                                 ) : (
-                                  <p className="text-xs font-semibold text-slate-300">
+                                  <p className="text-xs font-semibold text-slate-600">
                                     Cara baca: {activeStudyStep.grammar.formulaReading}
                                   </p>
                                 ))}
@@ -1205,25 +1205,25 @@ const LessonIntroViewInner: FC<LessonIntroViewProps> = ({
                     </p>
                   </div>
 
-                  <div className="rounded-2xl bg-slate-900 text-white p-4 space-y-1">
-                    <p className="text-[10px] font-brand font-black uppercase tracking-wider text-emerald-300">
+                  <div className="rounded-2xl bg-blue-50/70 border border-blue-200/80 text-slate-900 p-4 space-y-1">
+                    <p className="text-[10px] font-brand font-black uppercase tracking-wider text-blue-700">
                       Rumus Pola Kalimat
                     </p>
-                    <p className="text-base sm:text-lg font-black tracking-wide">
+                    <p className="text-base sm:text-lg font-black tracking-wide text-slate-900">
                       {deck.grammarSummary.formula}
                     </p>
                     {deck.grammarSummary.formulaReading &&
                       (isIpaText(deck.grammarSummary.formulaReading) ? (
                         <div className="pt-1 flex flex-wrap items-center gap-2">
                           {revealedIpaKeys['legacy-formula-ipa'] && (
-                            <p className="text-xs font-mono font-semibold text-slate-300">
+                            <p className="text-xs font-mono font-semibold text-blue-700">
                               {deck.grammarSummary.formulaReading}
                             </p>
                           )}
                           <button
                             type="button"
                             onClick={() => toggleIpaKey('legacy-formula-ipa')}
-                            className="text-[11px] font-brand font-bold text-blue-300 hover:text-blue-200 underline underline-offset-2 cursor-pointer"
+                            className="text-[11px] font-brand font-bold text-blue-600 hover:text-blue-700 underline underline-offset-2 cursor-pointer"
                           >
                             {revealedIpaKeys['legacy-formula-ipa']
                               ? 'Sembunyikan Panduan Baca'
@@ -1231,7 +1231,7 @@ const LessonIntroViewInner: FC<LessonIntroViewProps> = ({
                           </button>
                         </div>
                       ) : (
-                        <p className="text-xs font-semibold text-slate-300">
+                        <p className="text-xs font-semibold text-slate-600">
                           Cara baca: {deck.grammarSummary.formulaReading}
                         </p>
                       ))}
