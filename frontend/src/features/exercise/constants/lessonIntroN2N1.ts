@@ -44,6 +44,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Perintisan / peluncuran (bisnis atau proyek)',
         mnemonic: 'Bentuk kata benda dari verba 立ち上げる (memulai/merintis inisiatif baru).',
         speakText: '新規事業の立ち上げにあたり予算案が策定された',
+        speakMode: 'example',
       },
     ],
     contrastiveTip:
@@ -203,6 +204,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Pemusatan / konsentrasi (penduduk, perhatian)',
         mnemonic: 'Selain bermakna fokus belajar, di berita demografi dipakai untuk 人口集中 (konsentrasi penduduk).',
         speakText: '都市部への人口集中に伴い住宅価格が上がっている',
+        speakMode: 'example',
       },
     ],
     contrastiveTip:
@@ -362,6 +364,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Penilaian / apresiasi / evaluasi',
         mnemonic: 'Kolokasi N2: 高い評価を得る (memperoleh penilaian atau reputasi tinggi).',
         speakText: 'この映画は海外でも高い評価を得ている',
+        speakMode: 'example',
       },
     ],
     contrastiveTip:
@@ -521,6 +524,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Pembiaran / menelantarkan masalah',
         mnemonic: 'Sering muncul bersama わけにはいかない untuk menegaskan masalah tidak boleh didiamkan.',
         speakText: '曖昧なまま放置するわけにはいかない',
+        speakMode: 'example',
       },
     ],
     contrastiveTip:
@@ -680,6 +684,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Pemendekan / penyingkatan (durasi / jam)',
         mnemonic: 'Dipakai untuk memotong durasi (時間の短縮), berbeda dengan 縮小 (skala ruang/organisasi).',
         speakText: '人手不足により営業時間の短縮をせざるを得なくなった',
+        speakMode: 'example',
       },
     ],
     contrastiveTip:
@@ -839,6 +844,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Upaya keras / kerja keras',
         mnemonic: 'Dalam teks resmi N2 sering dipasangkan dengan kata sifat 懸命な (sungguh-sungguh).',
         speakText: '懸命な努力にもかかわらず合意に至らなかった',
+        speakMode: 'example',
       },
     ],
     contrastiveTip:
@@ -998,6 +1004,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Penguasaan / pemahaman menyeluruh atas kondisi',
         mnemonic: 'Lebih analitis dari 理解; menekankan pemahaman situasi, fakta, atau masalah terkini secara akurat.',
         speakText: '現状の課題を正確に把握した上で計画を立てよう',
+        speakMode: 'example',
       },
     ],
     contrastiveTip:
@@ -1309,6 +1316,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Penurunan (kualitas, semangat, tingkat)',
         mnemonic: 'Sering dipasangkan dengan ～しかねない untuk memperingatkan turunnya mutu atau moral tim.',
         speakText: '軽率な行動はチームの士気が低下しかねない',
+        speakMode: 'example',
       },
     ],
     contrastiveTip:
@@ -1468,6 +1476,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Beristirahat / tidur (bahasa hormat untuk lawan bicara)',
         mnemonic: 'Bentuk permintaan sopannya memakai お休みください.',
         speakText: '今夜はゆっくりお休みください',
+        speakMode: 'example',
       },
     ],
     contrastiveTip:
@@ -1627,6 +1636,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Penandatanganan / pengesahan resmi (perjanjian, traktat)',
         mnemonic: 'Kolokasi wajib N1: 条約の締結に至る (mencapai penandatanganan perjanjian).',
         speakText: '長年の交渉の末、平和条約の締結に至った',
+        speakMode: 'example',
       },
     ],
     contrastiveTip:
@@ -1786,6 +1796,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Penarikan diri / mundur dari pasar atau proyek',
         mnemonic: 'Lawan kata dari 進出 (ekspansi masuk ke pasar baru).',
         speakText: '採算が取れないため海外市場からの撤退を決定した',
+        speakMode: 'example',
       },
       {
         symbol: '削減',
@@ -1793,6 +1804,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Pemangkasan / pengurangan (personel, anggaran, emisi)',
         mnemonic: 'Sering dipasangkan dengan ～を余儀なくされた saat perusahaan melakukan efisiensi darurat.',
         speakText: '業績悪化のため人員の削減を余儀なくされた',
+        speakMode: 'example',
       },
     ],
     contrastiveTip:
@@ -1952,6 +1964,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Kesepakatan / konsensus bersama',
         mnemonic: 'Frasa editorial N1: 暫定的な合意とはいえ (meskipun baru kesepakatan sementara).',
         speakText: '暫定的な合意とはいえ対話が再開された意義は大きい',
+        speakMode: 'example',
       },
     ],
     contrastiveTip:
@@ -2111,6 +2124,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Penutupan resmi (rapat, seminar, upacara)',
         mnemonic: 'Pasangan lawan kata dari 開会 (pembukaan resmi).',
         speakText: '本日の会議はこれをもって閉会といたします',
+        speakMode: 'example',
       },
     ],
     contrastiveTip:
@@ -2270,6 +2284,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Tercela / jahat / berniat buruk',
         mnemonic: 'Sering berkolokasi dengan 極まりない untuk mengecam pelanggaran berat.',
         speakText: '根拠のない誹謗中傷は悪質極まりない行為だ',
+        speakMode: 'example',
       },
     ],
     contrastiveTip:
@@ -2581,6 +2596,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Riak gelombang kontroversi / dampak meluas di publik',
         mnemonic: 'Idiom N1: 大きな波紋を呼ぶ (mengundang perdebatan/reaksi luas).',
         speakText: 'この法案の可決は社会全体に大きな波紋を呼ばずにはおかない',
+        speakMode: 'example',
       },
     ],
     contrastiveTip:
@@ -2740,6 +2756,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Strategi jangka panjang',
         mnemonic: 'Kolokasi N1: 経営戦略を描く (merancang strategi manajemen).',
         speakText: '役員クラスともなると長期的な経営戦略を描く力が求められる',
+        speakMode: 'example',
       },
     ],
     contrastiveTip:
@@ -2899,6 +2916,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Denda pelanggaran kontrak / penalti',
         mnemonic: '違約 (melanggar janji/kontrak) + 金 (uang denda).',
         speakText: '理由のいかんによらず契約違反には違約金が科される',
+        speakMode: 'example',
       },
     ],
     contrastiveTip:
@@ -3058,6 +3076,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Verifikasi / pengujian kebenaran hipotesis atau data',
         mnemonic: 'Kolokasi ilmiah: 妥当性を徹底的に検証する (memverifikasi keabsahan secara menyeluruh).',
         speakText: '仮説の妥当性を実験によって徹底的に検証した',
+        speakMode: 'example',
       },
       {
         symbol: '信頼',
@@ -3065,6 +3084,7 @@ export const LESSON_INTRO_DECKS_N2_N1: Record<string, LessonIntroDeck> = {
         meaning: 'Kepercayaan yang mendalam (basis kredibilitas)',
         mnemonic: 'Kolokasi wajib N1: 信頼に足る (benar-benar layak dipercaya).',
         speakText: 'この報告書は十分に信頼に足る資料です',
+        speakMode: 'example',
       },
     ],
     contrastiveTip:

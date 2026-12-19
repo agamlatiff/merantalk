@@ -16,15 +16,23 @@ export interface LessonIntroItem {
   firstExerciseIndex?: number
 }
 
-const normalizeSpokenCompare = (value: string): string =>
-  value
+const CJK_CHAR_RE = /[\u3040-\u30ff\u3400-\u9fff]/
+
+const normalizeSpokenCompare = (value: string): string => {
+  const cleaned = value
     .replace(/\/[^/\s]+\//g, ' ')
     .replace(/\([^)]*\)/g, ' ')
+    .replace(/（[^）]*）/g, ' ')
     .replace(/[’']/g, "'")
-    .replace(/[↔→=•|!?.,;:"“”()[\]—–/-]+/g, ' ')
+    .replace(/[↔→=•|!?.,;:"“”()[\]—–/\-、。・！？「」『』～〜【】\u3000]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
     .toLowerCase()
+  if (CJK_CHAR_RE.test(cleaned)) {
+    return cleaned.replace(/\s+/g, '')
+  }
+  return cleaned
+}
 
 /**
  * Returns true whenever the spoken audio text differs meaningfully from the
@@ -294,6 +302,7 @@ export const INLINE_LESSON_INTRO_DECKS: Record<string, LessonIntroDeck> = {
         meaning: '25 tahun (angka puluhan + さい)',
         mnemonic: 'Gabungkan puluhan (にじゅう) + satuan (ご) + akhiran umur さい.',
         speakText: 'にじゅうごさい',
+        speakMode: 'example',
       },
       {
         symbol: 'アメリカじん',

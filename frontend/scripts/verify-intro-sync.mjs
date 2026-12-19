@@ -356,9 +356,11 @@ for (const slug of allSlugs) {
   totalCheckedCases += 1
 }
 
-// ── 8. Strict intro card audio-text sync invariant (en-us & de A1–C2) ──
+// ── 8. Strict intro card audio-text sync invariant (en-us, de A1–C2, & ja N5–N1) ──
 {
-  const strictSlugs = allSlugs.filter((s) => s.startsWith('en-') || s.startsWith('de-'))
+  const strictSlugs = allSlugs.filter(
+    (s) => !s.startsWith('fr-') && !s.startsWith('zh-')
+  )
   for (const slug of strictSlugs) {
     const deck = getLessonIntroDeck(slug)
     assert.ok(deck, `Expected intro deck for ${slug}`)
@@ -374,7 +376,8 @@ for (const slug of allSlugs) {
           `[${slug}] symbol "${item.symbol}" differs from speakText "${item.speakText}" without speakMode: 'example'`
         )
       }
-      if (item.reading && item.reading.includes('•') && !item.reading.includes('/')) {
+      const isLatinTrack = slug.startsWith('en-') || slug.startsWith('de-') || slug.startsWith('fr-')
+      if (isLatinTrack && item.reading && item.reading.includes('•') && !item.reading.includes('/')) {
         const parts = item.reading
           .split(/•|\bvs\b/i)
           .map((p) => p.trim())
@@ -388,6 +391,13 @@ for (const slug of allSlugs) {
             )
           }
         }
+      }
+      if (!isLatinTrack) {
+        assert.equal(
+          /\([A-Za-z][A-Za-z0-9 -]*\)/.test(item.speakText),
+          false,
+          `[${slug}] CJK speakText "${item.speakText}" contains parenthetical romaji/pinyin`
+        )
       }
       totalCheckedCases += 1
     }

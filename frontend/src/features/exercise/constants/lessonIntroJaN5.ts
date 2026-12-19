@@ -1079,6 +1079,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bunyi P dengan lingkaran kecil maru (゜ / handakuon)",
         mnemonic: "Lingkaran kecil ゜ di kanan atas deret H mengubah は→ぱ (pa), ひ→ぴ (pi), ふ→ぷ (pu).",
         speakText: "ぱ",
+        speakMode: 'example',
       },
       {
         symbol: "えんぴつ",
@@ -1165,6 +1166,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Menggandakan konsonan huruf berikutnya",
         mnemonic: "っ tidak dibaca \"tsu\", melainkan menahan konsonan setelahnya selama 1 ketukan penuh.",
         speakText: "きって",
+        speakMode: 'example',
       },
       {
         symbol: "がっこう",
@@ -1178,7 +1180,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         reading: "kya / kyu / kyo",
         meaning: "Bunyi gabungan (yoon) baris K",
         mnemonic: "Huruf berakhiran -i (き, し, ち, に, ひ, み, り) + ゃ/ゅ/ょ kecil melebur jadi satu bunyi.",
-        speakText: "きゃ",
+        speakText: "きゃ、きゅ、きょ",
       },
       {
         symbol: "おちゃ",
@@ -1286,6 +1288,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Juga (menggantikan partikel は)",
         mnemonic: "Contoh: わたしも インドネシアじんです (Saya juga orang Indonesia).",
         speakText: "わたしもインドネシアじんです",
+        speakMode: 'example',
       },
       {
         symbol: "せんせい",
@@ -1299,7 +1302,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         reading: "kore / kaban",
         meaning: "Ini (kore) / Tas (kaban)",
         mnemonic: "Gunakan いいえ、～ではありません untuk menjawab sanggahan: いいえ、かばんではありません.",
-        speakText: "かばん",
+        speakText: "これ、かばん",
       },
     ],
     contrastiveTip: "Partikel も menggantikan は (jangan tulis はも bersamaan!): わたしも がくせい です.",
@@ -1335,7 +1338,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         reading: "mo / desu",
         meaning: "Partikel \"juga\" (も) dan kopula sopan (です)",
         mnemonic: "Contoh: たなかさん も がくせい です (Tanaka juga murid).",
-        speakText: "です",
+        speakText: "も、です",
       },
       {
         symbol: "～ですか",
@@ -1343,6 +1346,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Apakah ...? (kalimat tanya sopan)",
         mnemonic: "Tambahkan partikel か di akhir kalimat sopan (tanpa wajib memakai tanda tanya '?' dalam tulisan baku).",
         speakText: "あなた も インドネシアじん ですか",
+        speakMode: 'example',
       },
       {
         symbol: "はい、わたしも",
@@ -1350,6 +1354,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ya, saya juga",
         mnemonic: "Jawab pertanyaan ～も dengan mengulang pola: はい、わたし も がくせい です.",
         speakText: "はい、わたし も がくせい です",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Pastikan partikel topik selalu ditulis は (bukan わ) dan kopula negatif memakai ではありません.",
@@ -1450,6 +1455,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Milik / kepunyaan (Pemilik の Benda)",
         mnemonic: "Urutan selalu Pemilik dulu baru Benda: やまださん の かばん (tas milik Yamada).",
         speakText: "わたしのほん",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Ingat urutan partikel の: bahasa Indonesia \"tas saya\" dibalik menjadi わたし (saya) + の + かばん (tas).",
@@ -1629,6 +1635,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Buku bahasa Jepang",
         mnemonic: "Partikel の juga menyatakan isi/topik benda, bukan hanya pemilik orang.",
         speakText: "にほんごのほん",
+        speakMode: 'example',
       },
       {
         symbol: "わたしの です",
@@ -1700,6 +1707,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ibu saya (母) / Keluarga (家族 = かぞく)",
         mnemonic: "母 (haha = ibu sendiri), sedangkan 家族 (かぞく) berarti keluarga.",
         speakText: "かぞく",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Ingat pembedanya: おんなのひと (wanita dewasa) memakai 人, sedangkan おんなのこ (anak perempuan) memakai 子.",
@@ -1736,6 +1744,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Akhiran sopan standar (Tuan/Nona/Saudara)",
         mnemonic: "Tambahkan さん setelah nama orang lain (contoh: すずきさん), bukan nama sendiri.",
         speakText: "すずきさん",
+        speakMode: 'example',
       },
       {
         symbol: "子・かぞく",
@@ -1743,6 +1752,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Anak (子) / Keluarga (かぞく)",
         mnemonic: "Contoh kata: おとこのこ, おんなのこ, dan かぞく (keluarga).",
         speakText: "かぞく",
+        speakMode: 'example',
       },
       {
         symbol: "ともだち",
@@ -1765,6 +1775,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Gelar panggilan sopan netral (Tuan/Nyonya/Kak)",
         mnemonic: "Bisa dipakai untuk pria maupun wanita, baik nama marga maupun nama depan.",
         speakText: "たなかさん",
+        speakMode: 'example',
       },
       {
         symbol: "いしゃ",
@@ -1786,6 +1797,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Panggilan akrab untuk anak-anak / teman dekat",
         mnemonic: "Contoh: さくらちゃん terdengar hangat, akrab, dan menyayangi.",
         speakText: "さくらちゃん",
+        speakMode: 'example',
       },
       {
         symbol: "どなた",
@@ -1800,6 +1812,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Orang / Beliau (lebih hormat daripada ひと)",
         mnemonic: "あのかた は どなた ですか = Beliau di sana siapa?",
         speakText: "あのかた",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Pasangan sopan: だれ + あのひと (biasa) naik tingkat menjadi どなた + あのかた (sopan).",
@@ -1872,6 +1885,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Teman juga seorang dokter",
         mnemonic: "Partikel も menambahkan keterangan \"juga\": わたしの ともだちも いしゃ です.",
         speakText: "わたしのともだちもいしゃです",
+        speakMode: 'example',
       },
       {
         symbol: "あね は かいしゃいん です",
@@ -1928,7 +1942,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         reading: "otousan / chichi",
         meaning: "Ayah lawan bicara vs Ayah sendiri",
         mnemonic: "Tanya: やまださんの おとうさん, lalu jawab tentang diri sendiri memakai ちち.",
-        speakText: "ちち",
+        speakText: "おとうさん、ちち",
       },
       {
         symbol: "はい、そうです",
@@ -1971,7 +1985,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         reading: "u / tesuto",
         meaning: "Vokal U (ウ) dan kata serapan \"Tes\" (テスト)",
         mnemonic: "ウ memiliki topi datar seperti Hiragana う; テスト dibaca te-su-to.",
-        speakText: "テスト",
+        speakText: "ウ、テスト",
       },
       {
         symbol: "タイ",
@@ -1985,7 +1999,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         reading: "ka / aisu",
         meaning: "Katakana KA (カ) dan kata \"Es / Es krim\" (アイス)",
         mnemonic: "カ sama dengan か tanpa titik kanan atas; アイス = a-i-su.",
-        speakText: "アイス",
+        speakText: "カ、アイス",
       },
       {
         symbol: "コ",
@@ -2015,6 +2029,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Angka 5 (五) dan 25 (二十五)",
         mnemonic: "Gabungkan 二 (2) + 十 (10) + 五 (5) untuk membentuk 25.",
         speakText: "にじゅうご",
+        speakMode: 'example',
       },
       {
         symbol: "インドネシア",
@@ -2029,6 +2044,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Kanji angka 4 (四), 5 (五), dan 6 (六)",
         mnemonic: "四 berkotak seperti jendela, 六 tampak seperti topi dan dua kaki.",
         speakText: "よん、ご、ろく",
+        speakMode: 'example',
       },
       {
         symbol: "ろく〜じゅう",
@@ -2036,6 +2052,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Angka 6 sampai 10",
         mnemonic: "Latih pelafalan berurutan 6–10 dengan intonasi mantap.",
         speakText: "ろく、なな、はち、きゅう、じゅう",
+        speakMode: 'example',
       },
       {
         symbol: "ネ",
@@ -2050,6 +2067,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tiga buah (hitungan benda umum)",
         mnemonic: "Tambahan ～つ mengubah angka menjadi jumlah benda: 一つ, 二つ, 三つ (mittsu).",
         speakText: "みっつ",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Hati-hati pada pasangan Katakana mirip: ネ (ne) memiliki tiang tegak penuh, berbeda dari ホ atau ス.",
@@ -2065,6 +2083,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Memperpanjang bunyi vokal huruf tepat di depannya",
         mnemonic: "Pada teks mendatar, tanda ー ditulis horizontal sepanjang 1 karakter.",
         speakText: "ケーキ",
+        speakMode: 'example',
       },
       {
         symbol: "ケーキ",
@@ -2115,6 +2134,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Angka 1 (一), 2 (二), dan 3 (三)",
         mnemonic: "Jumlah garis mendatar sama persis dengan angkanya: 1, 2, dan 3.",
         speakText: "いち、に、さん",
+        speakMode: 'example',
       },
       {
         symbol: "四 (よん／し)",
@@ -2122,6 +2142,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Angka 4 (umumnya dibaca \"yon\")",
         mnemonic: "Dalam percakapan sehari-hari dan menghitung umur/uang, \"yon\" lebih sering dipakai.",
         speakText: "よん",
+        speakMode: 'example',
       },
       {
         symbol: "七 (なな／しち)",
@@ -2129,6 +2150,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Angka 7 (umumnya dibaca \"nana\")",
         mnemonic: "\"nana\" menghindari salah dengar dengan \"ichi\" (1) atau \"shi\" (4).",
         speakText: "なな",
+        speakMode: 'example',
       },
       {
         symbol: "十",
@@ -2136,6 +2158,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Angka 10",
         mnemonic: "Bentuk tanda tambah (+) — garis mendatar dulu baru vertikal.",
         speakText: "じゅう",
+        speakMode: 'example',
       },
       {
         symbol: "いち〜ご",
@@ -2143,6 +2166,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Urutan 1 sampai 5",
         mnemonic: "Ucapkan 1–5 tanpa jeda sebagai dasar membentuk angka puluhan.",
         speakText: "いち、に、さん、よん、ご",
+        speakMode: 'example',
       },
       {
         symbol: "八・九",
@@ -2150,6 +2174,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Angka 8 (八) dan 9 (九)",
         mnemonic: "八 terbuka ke bawah seperti angka 8; 九 sering dibaca \"kyuu\" (atau \"ku\" untuk jam).",
         speakText: "はち、きゅう",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Angka 4, 7, dan 9 masing-masing punya dua bacaan; saat berhitung maju standar, gunakan よん, なな, きゅう.",
@@ -2172,6 +2197,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Orang / warga negara ...",
         mnemonic: "Contoh: アリさんは インドネシアじん です.",
         speakText: "インドネシアじん",
+        speakMode: 'example',
       },
       {
         symbol: "二十二さい",
@@ -2179,6 +2205,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "22 tahun",
         mnemonic: "二十 (20) + 二 (2) + さい (tahun usia).",
         speakText: "にじゅうにさい",
+        speakMode: 'example',
       },
       {
         symbol: "では ありません",
@@ -2186,6 +2213,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bukan (menyanggah kewarganegaraan)",
         mnemonic: "Contoh: いいえ、アメリカじん では ありません.",
         speakText: "アメリカじんではありません",
+        speakMode: 'example',
       },
       {
         symbol: "ブラジルじん",
@@ -2215,6 +2243,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "300 Yen (百 berubah jadi \"byaku\")",
         mnemonic: "Ingat 3 pengecualian ratusan: 300 (sanbyaku), 600 (roppyaku), 800 (happyaku).",
         speakText: "さんびゃくえん",
+        speakMode: 'example',
       },
       {
         symbol: "千二百円",
@@ -2222,6 +2251,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "1.200 Yen (千 = 1.000)",
         mnemonic: "1.000 cukup dibaca \"sen\" (tanpa \"ichi\"), lalu lanjut 二百 (nihyaku).",
         speakText: "せんにひゃくえん",
+        speakMode: 'example',
       },
       {
         symbol: "いくらですか",
@@ -2236,6 +2266,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "100 Yen (百 = 100)",
         mnemonic: "Untuk 100 juga cukup baca \"hyaku\" tanpa \"ichi\".",
         speakText: "ひゃくえん",
+        speakMode: 'example',
       },
       {
         symbol: "三千円",
@@ -2243,6 +2274,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "3.000 Yen (千 berubah jadi \"zen\")",
         mnemonic: "Pengecualian ribuan: 3.000 dibaca san-zen, dan 8.000 dibaca has-sen.",
         speakText: "さんぜんえん",
+        speakMode: 'example',
       },
       {
         symbol: "一万円",
@@ -2250,6 +2282,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "10.000 Yen (万 wajib pakai \"ichi\")",
         mnemonic: "Berbeda dengan 百/千, puluh ribuan 万 wajib diawali 一 (ichi-man).",
         speakText: "いちまんえん",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "100 = ひゃく dan 1.000 = せん (tanpa いち), tetapi 10.000 wajib memakai いち → いちまん (一万).",
@@ -2265,6 +2298,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "..., ..., dan lain-lain (menyebut sebagian contoh)",
         mnemonic: "Pakai や saat hanya menyebut beberapa contoh dari banyak benda: ペン や ノート など.",
         speakText: "ペンやノートなど",
+        speakMode: 'example',
       },
       {
         symbol: "ふたつ・みっつ",
@@ -2279,6 +2313,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Dan (menyebut SEMUA benda secara lengkap)",
         mnemonic: "Bila hanya ada dua barang itu saja, hubungkan memakai と: ノート と えんぴつ.",
         speakText: "ノートとえんぴつ",
+        speakMode: 'example',
       },
       {
         symbol: "ください",
@@ -2286,6 +2321,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tolong berikan ... (memesan barang)",
         mnemonic: "Pola standar memesan: [Benda] を [Jumlah] ください.",
         speakText: "パンをふたつください",
+        speakMode: 'example',
       },
       {
         symbol: "さんぜんえん",
@@ -2329,6 +2365,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tolong (berikan) ...",
         mnemonic: "Letakkan jumlah setelah partikel を: りんご を ひとつ ください.",
         speakText: "りんごをひとつください",
+        speakMode: 'example',
       },
       {
         symbol: "とお",
@@ -2379,6 +2416,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "1.000 Yen",
         mnemonic: "千 (sen = 1.000) + 円 (en = Yen).",
         speakText: "せんえん",
+        speakMode: 'example',
       },
       {
         symbol: "万",
@@ -2386,6 +2424,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Kelipatan 10.000 (puluh ribuan)",
         mnemonic: "Di Jepang pengelompokan angka besar terjadi tiap 4 angka nol (10.000), bukan tiap 3 nol.",
         speakText: "いちまん",
+        speakMode: 'example',
       },
       {
         symbol: "いちまんえん",
@@ -2415,6 +2454,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "2 batang (untuk benda panjang/silinder seperti pensil, payung)",
         mnemonic: "Satuan ～本 (-hon / -pon / -bon) dipakai untuk pulpen, pensil, payung, botol.",
         speakText: "にほん",
+        speakMode: 'example',
       },
       {
         symbol: "五人・ふたり",
@@ -2422,6 +2462,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "5 orang / 2 orang",
         mnemonic: "Untuk jumlah orang: 1 = ひとり, 2 = ふたり, mulai 3 ke atas = angka + にん.",
         speakText: "ふたり",
+        speakMode: 'example',
       },
       {
         symbol: "ありますか",
@@ -2436,6 +2477,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Murah",
         mnemonic: "Kata sifat-i dasar saat berbelanja: これ は やすい です (Ini murah).",
         speakText: "やすいです",
+        speakMode: 'example',
       },
       {
         symbol: "全部で",
@@ -2443,6 +2485,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Total semuanya",
         mnemonic: "Kasir sering menyebut: 全部で 五百円です (Total semuanya 500 Yen).",
         speakText: "ぜんぶで",
+        speakMode: 'example',
       },
       {
         symbol: "レシートをお願いします",
@@ -2464,7 +2507,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         reading: "issatsu / ichimai",
         meaning: "1 jilid (buku) / 1 lembar (kertas, prangko)",
         mnemonic: "～冊 (-satsu) untuk buku/majalah (1 = issatsu); ～枚 (-mai) untuk kertas/prangko/kaos.",
-        speakText: "いっさつ",
+        speakText: "いっさつ、いちまい",
       },
       {
         symbol: "一万二千円",
@@ -2472,6 +2515,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "12.000 Yen",
         mnemonic: "Pisahkan 4 digit belakang: 1万 (10.000) + 2千 (2.000).",
         speakText: "いちまんにせんえん",
+        speakMode: 'example',
       },
       {
         symbol: "ふたつ あります",
@@ -2493,6 +2537,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Uang Anda saya terima (ucapan standar kasir)",
         mnemonic: "Kasir menyebut nominal yang diserahkan pembeli sebelum mengembalikan uang kembalian.",
         speakText: "いちまんえんおあずかりします",
+        speakMode: 'example',
       },
       {
         symbol: "ありがとうございました",
@@ -2500,6 +2545,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Terima kasih banyak (selesai transaksi / kegiatan)",
         mnemonic: "Gunakan bentuk lampau ございました saat berterima kasih setelah selesai dilayani.",
         speakText: "どうもありがとうございました",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Gunakan ありがとうございました (bentuk lampau) ketika berterima kasih atas pelayanan yang baru selesai diberikan.",
@@ -2515,6 +2561,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Matahari / hari (日) & hari Senin (月曜日)",
         mnemonic: "Hampir semua hari memakai elemen alam + 曜日 (youbi): 日ようび (Minggu), 月ようび (Senin).",
         speakText: "げつようび",
+        speakMode: 'example',
       },
       {
         symbol: "月・あした",
@@ -2522,6 +2569,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bulan (月) & Besok (あした)",
         mnemonic: "あした tidak memakai partikel に, cukup: あした とうきょう へ いきます.",
         speakText: "あした",
+        speakMode: 'example',
       },
       {
         symbol: "どようび・にちようび",
@@ -2529,6 +2577,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sabtu (土曜日) dan Minggu (日曜日)",
         mnemonic: "土 = tanah (Sabtu), 日 = matahari (Minggu).",
         speakText: "どようびとにちようび",
+        speakMode: 'example',
       },
       {
         symbol: "水・すいようび",
@@ -2536,6 +2585,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Air (水) & hari Rabu (水曜日)",
         mnemonic: "Pasangan lengkap: 火 (api = Selasa), 水 (air = Rabu), 木 (pohon = Kamis), 金 (emas = Jumat).",
         speakText: "すいようび",
+        speakMode: 'example',
       },
       {
         symbol: "山",
@@ -2543,6 +2593,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Gunung (contoh: 富士山 = Gunung Fuji)",
         mnemonic: "Tiga garis tegak seperti puncak gunung; tarik garis tengah dahulu.",
         speakText: "やま",
+        speakMode: 'example',
       },
       {
         symbol: "時 (なんじ)",
@@ -2550,6 +2601,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Jam / Pukul (時)",
         mnemonic: "Tanyakan jam saat ini dengan: いま 何時（なんじ）ですか.",
         speakText: "いまなんじですか",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Hari yang pasti (月ようびに) memakai partikel に, sedangkan waktu relatif seperti きょう dan あした tidak memakai に.",
@@ -2565,6 +2617,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bangun pada pukul 7",
         mnemonic: "Angka jam spesifik diikuti partikel に sebelum kata kerja.",
         speakText: "しちじにおきます",
+        speakMode: 'example',
       },
       {
         symbol: "から ～ まで",
@@ -2572,6 +2625,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Dari ... sampai ...",
         mnemonic: "Contoh jam kerja: ９じ から ５じ まで はたらきます (Bekerja jam 9–5).",
         speakText: "くじからごじまで",
+        speakMode: 'example',
       },
       {
         symbol: "ねます",
@@ -2586,6 +2640,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sekarang",
         mnemonic: "Contoh: いま じゅうにじ です (Sekarang pukul 12).",
         speakText: "いま",
+        speakMode: 'example',
       },
       {
         symbol: "十二時",
@@ -2593,6 +2648,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pukul 12",
         mnemonic: "十 (10) + 二 (2) + 時 (pukul).",
         speakText: "じゅうにじ",
+        speakMode: 'example',
       },
       {
         symbol: "あさ",
@@ -2615,6 +2671,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Setengah jam / lewat 30 menit",
         mnemonic: "Tambahkan tepat di belakang 時: さんじはん = pukul 03.30.",
         speakText: "さんじはん",
+        speakMode: 'example',
       },
       {
         symbol: "九時半",
@@ -2622,6 +2679,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pukul 09.30 (9 dibaca \"ku\" saat jadi jam)",
         mnemonic: "Pukul 9 selalu dibaca くじ (bukan きゅうじ).",
         speakText: "くじはん",
+        speakMode: 'example',
       },
       {
         symbol: "十分 (じゅっぷん)",
@@ -2629,6 +2687,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "10 menit",
         mnemonic: "Menit 1, 3, 4, 6, 8, 10 memakai akhiran \"-pun\" (いっぷん, さんぷん, ろっぷん, じゅっぷん).",
         speakText: "じゅっぷん",
+        speakMode: 'example',
       },
       {
         symbol: "五分 (ごふん)",
@@ -2636,6 +2695,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "5 menit",
         mnemonic: "Menit 2, 5, 7, 9 memakai akhiran lembut \"-fun\" (にふん, ごふん, ななふん, きゅうふん).",
         speakText: "ごふん",
+        speakMode: 'example',
       },
       {
         symbol: "一時十分",
@@ -2643,6 +2703,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pukul 01.10",
         mnemonic: "Sebutkan jam (一時) lebih dulu lalu menit (十分).",
         speakText: "いちじじゅっぷん",
+        speakMode: 'example',
       },
       {
         symbol: "よじ・しちじ・くじ",
@@ -2665,6 +2726,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Dari / Mulai ...",
         mnemonic: "Selalu diletakkan SESUDAH titik awal waktu/tempat: ９時 から.",
         speakText: "くじから",
+        speakMode: 'example',
       },
       {
         symbol: "くじ から ごじ まで",
@@ -2686,6 +2748,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sampai / Hingga ...",
         mnemonic: "Untuk menanya batas tutup: 何時 まで ですか (Sampai jam berapa?).",
         speakText: "なんじまでですか",
+        speakMode: 'example',
       },
       {
         symbol: "ひるやすみ",
@@ -2736,6 +2799,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Kapan?",
         mnemonic: "Kata tanya kapan (いつ) TIDAK pernah diikuti partikel に.",
         speakText: "いつですか",
+        speakMode: 'example',
       },
       {
         symbol: "はつか",
@@ -2750,6 +2814,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bangun tidur",
         mnemonic: "Contoh rutinitas pagi: まいあさ 六時 に おきます.",
         speakText: "まいあさろくじにおきます",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Tanya \"いつ ですか\" (kapan?) dan waktu relatif (らいげつ, きょう, あした) jangan ditambah partikel に.",
@@ -2779,6 +2844,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pukul 05.30",
         mnemonic: "Bisa ditulis ５じはん atau Kanji 五時半.",
         speakText: "ごじはん",
+        speakMode: 'example',
       },
       {
         symbol: "しちじ・くじ",
@@ -2793,6 +2859,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Dari jam berapa sampai jam berapa?",
         mnemonic: "Tanya jam operasional toko/kantor dengan pola ganda から～まで.",
         speakText: "なんじからなんじまでですか",
+        speakMode: 'example',
       },
       {
         symbol: "７時 に おきます",
@@ -2800,6 +2867,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bangun pada pukul 7",
         mnemonic: "Gunakan partikel に setelah waktu spesifik, bukan で atau を.",
         speakText: "しちじにおきます",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Saat ujian, cermati beda suara じゅうじ (10.00) dengan じゅっぷん (10 menit) serta partikel waktu に.",
@@ -2814,14 +2882,14 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         reading: "na / naifu",
         meaning: "Katakana NA (ナ) & Pisau (ナイフ)",
         mnemonic: "ナ menyerupai salib/huruf ＋ melengkung ke kiri; ナイフ = na-i-fu.",
-        speakText: "ナイフ",
+        speakText: "ナ、ナイフ",
       },
       {
         symbol: "ネ・ネクタイ",
         reading: "ne / nekutai",
         meaning: "Katakana NE (ネ) & Dasi (ネクタイ)",
         mnemonic: "ネ membentuk dasi gantung di lemari — ne-ku-ta-i.",
-        speakText: "ネクタイ",
+        speakText: "ネ、ネクタイ",
       },
       {
         symbol: "ハ",
@@ -2835,7 +2903,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         reading: "ho / hoteru",
         meaning: "Katakana HO (ホ) & Hotel (ホテル)",
         mnemonic: "ホ mirip pohon Natal kecil dengan 2 cabang samping; ホテル = ho-te-ru.",
-        speakText: "ホテル",
+        speakText: "ホ、ホテル",
       },
       {
         symbol: "コーヒー",
@@ -2850,6 +2918,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pukul 7 (七 dibaca \"shichi\")",
         mnemonic: "Review jam: 今 七時 です (Sekarang pukul 7).",
         speakText: "しちじ",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Bedakan チ (chi) dengan テ (te), dan jangan tertukar ホ (ho, bertangkai vertikal) dengan オ (o).",
@@ -2865,6 +2934,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Nasi / Makan",
         mnemonic: "まいあさ ごはん を たべます = Setiap pagi makan nasi.",
         speakText: "ごはんをたべます",
+        speakMode: 'example',
       },
       {
         symbol: "うち で",
@@ -2879,6 +2949,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Air putih / Minum",
         mnemonic: "Objek yang diminum ditandai dengan を: みず を のみます.",
         speakText: "みずをのみます",
+        speakMode: 'example',
       },
       {
         symbol: "パン",
@@ -2893,6 +2964,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Dingin (untuk minuman/benda tersentuh)",
         mnemonic: "Contoh: つめたい みず (air dingin).",
         speakText: "つめたいみず",
+        speakMode: 'example',
       },
       {
         symbol: "かいます",
@@ -2900,6 +2972,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Membeli",
         mnemonic: "Contoh: ほん を かいます (membeli buku).",
         speakText: "ほんをかいます",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Jangan tertukar partikel tempat: で dipakai jika ada aksi aktif (うちで のみます), sedangkan に untuk keberadaan statis.",
@@ -2935,7 +3008,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         reading: "nu / nooto",
         meaning: "Katakana NU (ヌ) & Buku catatan (ノート)",
         mnemonic: "ヌ memiliki goresan menyilang seperti sumpit (berbeda dari フ).",
-        speakText: "ヌ",
+        speakText: "ヌ、ノート",
       },
       {
         symbol: "サンドイッチ",
@@ -2965,6 +3038,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Penanda objek langsung kata kerja tindakan",
         mnemonic: "Ditulis を, namun dalam percakapan normal dilafalkan lembut seperti \"o\".",
         speakText: "パンをたべます",
+        speakMode: 'example',
       },
       {
         symbol: "のみます",
@@ -3000,6 +3074,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Dan (menghubungkan dua kata benda)",
         mnemonic: "Contoh pesanan ganda: パン と コーヒー を ください (Tolong roti dan kopi).",
         speakText: "パンとコーヒー",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Urutan kalimat Jepang adalah [Objek + を + Kata Kerja], kebalikan dari bahasa Indonesia.",
@@ -3022,6 +3097,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Total semuanya ...",
         mnemonic: "Kasir konbini sering menyapa: ありがとうございます。ぜんぶで さんびゃくえん です.",
         speakText: "ぜんぶでさんびゃくえんです",
+        speakMode: 'example',
       },
       {
         symbol: "で (tempat aksi)",
@@ -3029,6 +3105,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Di ... (tempat berlangsungnya kegiatan)",
         mnemonic: "Contoh: スーパー で やさい を かいます (Membeli sayur di supermarket).",
         speakText: "スーパーでかいます",
+        speakMode: 'example',
       },
       {
         symbol: "オレンジジュース",
@@ -3043,6 +3120,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Air putih (lebih halus dengan awalan お)",
         mnemonic: "Pesan sopan di restoran: すみません、おみずを ください.",
         speakText: "おみずをください",
+        speakMode: 'example',
       },
       {
         symbol: "いくらですか",
@@ -3050,6 +3128,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Berapa harganya?",
         mnemonic: "Subjek ditandai は: この コーヒー は いくら ですか.",
         speakText: "このコーヒーはいくらですか",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Jangan tertukar: memesan benda pakai を + ください, sedangkan menanyakan harga benda pakai は + いくらですか.",
@@ -3071,7 +3150,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         reading: "hanbaagaa / ippai",
         meaning: "Burger / 1 gelas atau cangkir penuh",
         mnemonic: "Penghitung gelas/cangkir: 1 = いっぱい, 2 = にはい, 3 = さんばい.",
-        speakText: "ハンバーガー",
+        speakText: "ハンバーガー、いっぱい",
       },
       {
         symbol: "飲みます",
@@ -3079,6 +3158,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Minum (memakai Kanji 飲)",
         mnemonic: "まいあさ コーヒー を 飲みます (Setiap pagi saya minum kopi).",
         speakText: "のみます",
+        speakMode: 'example',
       },
       {
         symbol: "かしこまりました",
@@ -3115,6 +3195,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Makan",
         mnemonic: "Bentuk atap tudung saji di atas mangkuk nasi; dibaca \"ta\" pada 食べます.",
         speakText: "たべます",
+        speakMode: 'example',
       },
       {
         symbol: "読 (よみます)",
@@ -3122,6 +3203,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Membaca",
         mnemonic: "Memakai radikal 言 (kata-kata) di sisi kiri: 本を 読みます (membaca buku).",
         speakText: "よみます",
+        speakMode: 'example',
       },
       {
         symbol: "見 (みます)",
@@ -3129,6 +3211,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Melihat / Menonton",
         mnemonic: "Mata 目 berdiri di atas dua kaki; negasinya adalah 見ません (tidak menonton).",
         speakText: "みます",
+        speakMode: 'example',
       },
       {
         symbol: "聞 (ききます)",
@@ -3136,6 +3219,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Mendengar / Bertanya",
         mnemonic: "Unsur telinga 耳 mengintip dari balik gerbang 門: おんがく を 聞きます.",
         speakText: "ききます",
+        speakMode: 'example',
       },
       {
         symbol: "えいが",
@@ -3165,6 +3249,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Mendengarkan",
         mnemonic: "Contoh: いえで おんがく を ききます (Mendengar musik di rumah).",
         speakText: "おんがくをききます",
+        speakMode: 'example',
       },
       {
         symbol: "よみます",
@@ -3172,6 +3257,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Membaca",
         mnemonic: "Contoh: へや で ほん を よみます (Membaca buku di kamar).",
         speakText: "ほんをよみます",
+        speakMode: 'example',
       },
       {
         symbol: "ニュース",
@@ -3215,6 +3301,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Makan (食べます)",
         mnemonic: "Selalu diikuti べます dalam bentuk sopan positif.",
         speakText: "たべます",
+        speakMode: 'example',
       },
       {
         symbol: "見",
@@ -3222,6 +3309,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Melihat / Menonton (見ます)",
         mnemonic: "Dipakai untuk TV (テレビ), film (えいが), maupun berita (ニュース).",
         speakText: "みます",
+        speakMode: 'example',
       },
       {
         symbol: "聞",
@@ -3229,6 +3317,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Mendengar (聞きます)",
         mnemonic: "Perhatikan unsur telinga 耳 di tengah gerbang 門.",
         speakText: "ききます",
+        speakMode: 'example',
       },
       {
         symbol: "読",
@@ -3236,6 +3325,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Membaca (読みます)",
         mnemonic: "Sisi kiri berupa 言 (kata/tulisan).",
         speakText: "よみます",
+        speakMode: 'example',
       },
       {
         symbol: "書",
@@ -3243,6 +3333,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Menulis (書きます)",
         mnemonic: "Contoh objek: てがみ を 書きます (menulis surat).",
         speakText: "かきます",
+        speakMode: 'example',
       },
       {
         symbol: "飲",
@@ -3250,6 +3341,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Minum (飲みます)",
         mnemonic: "Mengandung radikal makan/minum di sebelah kiri.",
         speakText: "のみます",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Jangan tertukar 聞 (kiku = mendengar) dengan 読 (yomu = membaca): 聞 memakai telinga 耳, 読 memakai kata 言.",
@@ -3293,6 +3385,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Setiap malam / Bangun tidur",
         mnemonic: "まいあさ しちじ に おきます; まいばん じゅういちじ に ねます.",
         speakText: "まいあさしちじにおきます",
+        speakMode: 'example',
       },
       {
         symbol: "おんがく を ききます",
@@ -3314,7 +3407,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         reading: "itsumo / yoku",
         meaning: "Selalu (100%) / Sering (70–80%)",
         mnemonic: "Keduanya berpasangan dengan kata kerja POSITIF (～ます): よく スポーツ を します.",
-        speakText: "よく",
+        speakText: "いつも、よく",
       },
       {
         symbol: "あまり ～ません",
@@ -3322,6 +3415,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Jarang / Tidak terlalu ...",
         mnemonic: "Kata あまり WAJIB diikuti bentuk negatif ～ません: あまり みません.",
         speakText: "あまりみません",
+        speakMode: 'example',
       },
       {
         symbol: "ときどき",
@@ -3336,6 +3430,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sama sekali tidak ... (0%)",
         mnemonic: "Kata ぜんぜん juga WAJIB berpasangan dengan ～ません: ぜんぜん のみません.",
         speakText: "ぜんぜんのみません",
+        speakMode: 'example',
       },
       {
         symbol: "こうえん",
@@ -3365,6 +3460,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tidak ... (negasi kata kerja)",
         mnemonic: "Untuk kata kerja seperti のみます atau みます, ubah akhiran ます → ません (bukan ではありません!).",
         speakText: "のみません",
+        speakMode: 'example',
       },
       {
         symbol: "おきて、読みます",
@@ -3372,6 +3468,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bangun, lalu membaca",
         mnemonic: "Bentuk sambung kata kerja untuk merangkai dua aktivitas berurutan.",
         speakText: "おきてよみます",
+        speakMode: 'example',
       },
       {
         symbol: "ぜんぜん 飲みません",
@@ -3379,6 +3476,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sama sekali tidak minum",
         mnemonic: "Contoh kalimat: わたし は ぜんぜん おちゃを 飲みません.",
         speakText: "ぜんぜんのみません",
+        speakMode: 'example',
       },
       {
         symbol: "しませんでした",
@@ -3386,6 +3484,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tidak melakukan (lampau)",
         mnemonic: "Tambahkan でした di belakang ～ません untuk negasi lampau: なにも しませんでした.",
         speakText: "なにもしませんでした",
+        speakMode: 'example',
       },
       {
         symbol: "ともだち と あそびました",
@@ -3400,6 +3499,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sudah melihat / menonton",
         mnemonic: "Contoh cerita akhir pekan: テレビ を みました.",
         speakText: "テレビをみました",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Jangan pernah mencampur akhiran kata benda dan kata kerja: kata benda pakai ではありません, kata kerja pakai ～ません／～ませんでした.",
@@ -3415,6 +3515,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Di ... (tempat berlangsungnya tindakan aktif)",
         mnemonic: "Contoh: としょかん で 本を 読みます (Membaca buku di perpustakaan).",
         speakText: "としょかんでほんをよみます",
+        speakMode: 'example',
       },
       {
         symbol: "デパート",
@@ -3436,6 +3537,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Toko / Kedai",
         mnemonic: "Contoh: 店 で 買います (Membeli di toko).",
         speakText: "みせ",
+        speakMode: 'example',
       },
       {
         symbol: "食堂",
@@ -3443,6 +3545,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Kantin / Ruang makan",
         mnemonic: "食 (makan) + 堂 (aula) = tempat makan bersama (kantin).",
         speakText: "しょくどう",
+        speakMode: 'example',
       },
       {
         symbol: "本屋",
@@ -3450,6 +3553,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Toko buku",
         mnemonic: "Akhiran ～屋 (-ya) menandakan nama toko penjualnya: 本屋 (toko buku), パン屋 (toko roti).",
         speakText: "ほんや",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Gunakan akhiran ～屋 (-ya) di belakang nama benda untuk menyebut tokonya (honya = toko buku).",
@@ -3479,6 +3583,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Menulis memakai pulpen",
         mnemonic: "Bisa dipakai untuk alat tulis: ペン, えんぴつ, パソコン.",
         speakText: "ペンでかきます",
+        speakMode: 'example',
       },
       {
         symbol: "語 (ご)",
@@ -3486,6 +3591,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bahasa (contoh: 日本語, 英語)",
         mnemonic: "Tambahkan 語 di belakang nama negara untuk menyebut bahasanya: Indonesia-go.",
         speakText: "にほんご",
+        speakMode: 'example',
       },
       {
         symbol: "英語 (えいご)",
@@ -3493,6 +3599,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bahasa Inggris",
         mnemonic: "Contoh kalimat: 英語 で 話します (Berbicara dalam bahasa Inggris).",
         speakText: "えいご",
+        speakMode: 'example',
       },
       {
         symbol: "ハサミ",
@@ -3536,6 +3643,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ini dalam bahasa Jepang apa?",
         mnemonic: "Kalimat paling berguna bagi pelajar bahasa Jepang saat menanyakan kosakata baru.",
         speakText: "これはにほんごでなんですか",
+        speakMode: 'example',
       },
       {
         symbol: "てがみ",
@@ -3622,6 +3730,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Berbicara di sekolah",
         mnemonic: "Satu kalimat bisa memuat beberapa partikel: waktu + tempat で + alat で.",
         speakText: "がっこうではなします",
+        speakMode: 'example',
       },
       {
         symbol: "しょくどう で 食べます",
@@ -3629,6 +3738,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Makan di kantin",
         mnemonic: "Urutan umum: 八じに (waktu) しょくどうで (tempat) ごはんを 食べます.",
         speakText: "しょくどうでたべます",
+        speakMode: 'example',
       },
       {
         symbol: "います vs あります",
@@ -3636,6 +3746,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ada (orang/hewan) vs Ada (benda mati)",
         mnemonic: "Di kalimat keberadaan (います/あります), tempat wajib memakai に: 教室 に 学生 が います.",
         speakText: "きょうしつにがくせいがいます",
+        speakMode: 'example',
       },
       {
         symbol: "東京 に 行きます",
@@ -3643,6 +3754,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pergi ke Tokyo",
         mnemonic: "Kata kerja perpindahan (行きます/来ます/帰ります) memakai に atau へ (bukan で).",
         speakText: "とうきょうにいきます",
+        speakMode: 'example',
       },
       {
         symbol: "友達 と カフェ で",
@@ -3650,6 +3762,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Di kafe bersama teman",
         mnemonic: "Contoh kalimat lengkap: 友達と カフェで コーヒーを 飲みます.",
         speakText: "ともだちとカフェでコーヒーをのみます",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Ingat rumus cepat: Aksi aktif → で | Keberadaan (います・あります) → に | Arah pindah (行きます) → へ/に.",
@@ -3672,6 +3785,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Menonton film di rumah",
         mnemonic: "Kegiatan santai di rumah tetap menandai うち dengan で.",
         speakText: "うちでえいがをみます",
+        speakMode: 'example',
       },
       {
         symbol: "しゃしん を とります",
@@ -3700,6 +3814,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Membaca buku",
         mnemonic: "としょかん で 本を 読みます (Membaca buku di perpustakaan).",
         speakText: "としょかんでほんをよみます",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Untuk janji bertemu di suatu tempat, gunakan [Tempat] で あいましょう (bukan に atau へ).",
@@ -3715,6 +3830,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Maukah ... bersama? (ajakan halus & sopan)",
         mnemonic: "Memberi ruang lawan bicara menjawab ya/tidak: いっしょに コーヒーを 飲みませんか.",
         speakText: "のみませんか",
+        speakMode: 'example',
       },
       {
         symbol: "ええ、～ましょう",
@@ -3722,6 +3838,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ya, ayo kita ...! (menerima ajakan dengan antusias)",
         mnemonic: "Balasan positif yang hangat: ええ、いっしょに 食べましょう！",
         speakText: "ええ、たべましょう",
+        speakMode: 'example',
       },
       {
         symbol: "すこし 休みましょう",
@@ -3729,6 +3846,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ayo beristirahat sebentar",
         mnemonic: "すこし berarti sebentar / sedikit.",
         speakText: "すこしやすみましょう",
+        speakMode: 'example',
       },
       {
         symbol: "みませんか",
@@ -3736,6 +3854,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Maukah menonton?",
         mnemonic: "えいが を みませんか = Maukah menonton film?",
         speakText: "えいがをみませんか",
+        speakMode: 'example',
       },
       {
         symbol: "見に行きませんか",
@@ -3743,6 +3862,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Maukah pergi untuk menonton?",
         mnemonic: "Pola tujuan pergi: [Kata kerja stem] + に 行きます.",
         speakText: "えいがをみにいきませんか",
+        speakMode: 'example',
       },
       {
         symbol: "ええ、行きましょう",
@@ -3750,6 +3870,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ya, ayo pergi!",
         mnemonic: "Ucapkan penuh semangat saat menyetujui ajakan rekan.",
         speakText: "ええ、いきましょう",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Pakai ～ませんか saat baru mengajak (meminta kesediaan), lalu pakai ～ましょう saat menyetujui atau mengajak rekan akrab.",
@@ -3765,6 +3886,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bolehkah saya bantu ...? / Mari saya ...kan?",
         mnemonic: "Contoh: かばんを もちましょうか (Bolehkah saya bawakan tasnya?).",
         speakText: "かばんをもちましょうか",
+        speakMode: 'example',
       },
       {
         symbol: "それから",
@@ -3779,6 +3901,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Agak ... (penolakan sangat halus di Jepang)",
         mnemonic: "Dalam budaya Jepang, kata ちょっと… sudah dipahami sebagai penolakan sopan tanpa berkata \"tidak\" langsung.",
         speakText: "きょうはちょっと",
+        speakMode: 'example',
       },
       {
         symbol: "都合がわるいです",
@@ -3786,6 +3909,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Waktunya kurang pas / berhalangan",
         mnemonic: "Kalimat alasan sopan saat tidak bisa memenuhi ajakan.",
         speakText: "つごうがわるいです",
+        speakMode: 'example',
       },
       {
         symbol: "また今度",
@@ -3793,6 +3917,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Lain kali ya",
         mnemonic: "Menjaga hubungan baik setelah menolak: また 今度 おねがいします.",
         speakText: "またこんどおねがいします",
+        speakMode: 'example',
       },
       {
         symbol: "ですから・閉めましょうか",
@@ -3800,6 +3925,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Oleh karena itu / Bolehkah saya tutupkan?",
         mnemonic: "ですから menyambung sebab → akibat; 窓を 閉めましょうか = Bolehkah saya tutupkan jendelanya?",
         speakText: "ですから",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Bedakan ～ましょう (Ayo bersama!) dengan ～ましょうか (Biar saya bantu / tawarkan?).",
@@ -3829,6 +3955,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bolehkah saya bukakan?",
         mnemonic: "Contoh: まど を あけましょうか (Bolehkah saya buka jendela?).",
         speakText: "まどをあけましょうか",
+        speakMode: 'example',
       },
       {
         symbol: "お願いします",
@@ -3836,6 +3963,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ya, tolong ya (menerima tawaran bantuan)",
         mnemonic: "Selalu tambahkan ええ di depan: ええ、おねがいします.",
         speakText: "ええ、おねがいします",
+        speakMode: 'example',
       },
       {
         symbol: "エアコン を つけましょうか",
@@ -3850,6 +3978,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sudah cukup / Tidak usah, terima kasih",
         mnemonic: "Untuk menolak bantuan dengan halus, jawab: いいえ、けっこう です.",
         speakText: "いいえ、けっこうです",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Saat menolak tawaran, selalu pakai いいえ、けっこう です — hindari menjawab \"だめ\" atau \"いや\" karena terdengar kasar.",
@@ -3872,6 +4001,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Kalau begitu / Baiklah",
         mnemonic: "Dipakai untuk memulai atau menutup pembicaraan: それでは はじめましょう.",
         speakText: "それでははじめましょう",
+        speakMode: 'example',
       },
       {
         symbol: "それから",
@@ -3915,6 +4045,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Maukah makan ...?",
         mnemonic: "Contoh: いっしょに ひるごはんを たべませんか.",
         speakText: "いっしょにひるごはんをたべませんか",
+        speakMode: 'example',
       },
       {
         symbol: "のみましょう",
@@ -3922,6 +4053,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ayo minum!",
         mnemonic: "Contoh santai saat istirahat kerja: ちょっと コーヒーを のみましょう.",
         speakText: "ちょっとコーヒーをのみましょう",
+        speakMode: 'example',
       },
       {
         symbol: "かえりませんか",
@@ -3929,6 +4061,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Maukah pulang bersama?",
         mnemonic: "Digunakan menjelang jam pulang kerja/kuliah.",
         speakText: "いっしょにかえりませんか",
+        speakMode: 'example',
       },
       {
         symbol: "いきませんか",
@@ -3936,6 +4069,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Maukah pergi ke ...?",
         mnemonic: "Gabungkan partikel arah へ: いっしょに カフェへ いきませんか.",
         speakText: "いっしょにカフェへいきませんか",
+        speakMode: 'example',
       },
       {
         symbol: "もちましょうか",
@@ -3943,6 +4077,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bolehkah saya bawakan?",
         mnemonic: "Tawarkan bantuan kepada rekan yang membawa banyak barang.",
         speakText: "にもつをもちましょうか",
+        speakMode: 'example',
       },
       {
         symbol: "かしましょうか",
@@ -3950,6 +4085,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bolehkah saya pinjamkan?",
         mnemonic: "かします = meminjamkan; contoh: かさを かしましょうか.",
         speakText: "かさをかしましょうか",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Hafalkan akhiran kata kerja bentuk ajakan: ubah ます → ませんか (mengajak sopan) atau ましょう (ayo!).",
@@ -3960,11 +4096,12 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
     kanaLinkScript: 'kanji',
     items: [
       {
-        symbol: "でも (kontras)",
+        symbol: "でも",
         reading: "demo",
         meaning: "Tetapi / Namun",
         mnemonic: "にほんごは むずかしいです。でも、おもしろいです.",
         speakText: "でもおもしろいです",
+        speakMode: 'example',
       },
       {
         symbol: "テニスを しませんか",
@@ -3972,6 +4109,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Maukah bermain tenis?",
         mnemonic: "Olahraga maupun permainan memakai kata kerja します.",
         speakText: "いっしょにテニスをしませんか",
+        speakMode: 'example',
       },
       {
         symbol: "しょくどうで 食べませんか",
@@ -3979,6 +4117,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Maukah makan di kantin?",
         mnemonic: "Urutan lengkap: [kebersamaan] + [tempat で] + [objek を] + [ajakan].",
         speakText: "しょくどうでたべませんか",
+        speakMode: 'example',
       },
       {
         symbol: "いい ですね",
@@ -4000,6 +4139,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ya, tentu ayo pergi!",
         mnemonic: "Kata ぜひ (zehi = tentu saja / dengan senang hati) menambah antusiasme.",
         speakText: "はい、ぜひいきましょう",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Tambahkan kata ぜひ sebelum ～ましょう saat menerima ajakan untuk menunjukkan antusiasme yang sopan.",
@@ -4015,6 +4155,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pergi (menuju suatu tempat)",
         mnemonic: "Contoh: バス で えき へ いきます (Pergi ke stasiun naik bus).",
         speakText: "いきます",
+        speakMode: 'example',
       },
       {
         symbol: "２ばんせん",
@@ -4022,6 +4163,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Peron jalur nomor 2",
         mnemonic: "Pengumuman stasiun sering memakai ～ばんせん (jalur) dan ～ほうめん (arah tujuan).",
         speakText: "しぶやほうめん",
+        speakMode: 'example',
       },
       {
         symbol: "でんしゃ で いきます",
@@ -4036,6 +4178,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ke / Menuju ... (arah tujuan)",
         mnemonic: "Sama seperti partikel は dibaca \"wa\", partikel arah へ selalu dibaca \"e\".",
         speakText: "おおさかへいきます",
+        speakMode: 'example',
       },
       {
         symbol: "かえります (帰ります)",
@@ -4050,6 +4193,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sudah datang",
         mnemonic: "Contoh: きょねん 日本 へ 来ました (Tahun lalu datang ke Jepang).",
         speakText: "にほんへきました",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Partikel へ ditulis \"he\", tetapi ketika menjadi penunjuk arah di tengah kalimat wajib dibaca \"e\".",
@@ -4065,6 +4209,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sekitar ... / Membutuhkan waktu ...",
         mnemonic: "Contoh: えきまで １０ぷん くらい かかります (Kira-kira butuh 10 menit).",
         speakText: "じゅっぷんくらいかかります",
+        speakMode: 'example',
       },
       {
         symbol: "じてんしゃ で",
@@ -4072,6 +4217,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Naik sepeda",
         mnemonic: "Rentang perjalanan: りょう から かいしゃ まで じてんしゃ で いきます.",
         speakText: "じてんしゃでいきます",
+        speakMode: 'example',
       },
       {
         symbol: "から ～ まで",
@@ -4079,6 +4225,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Dari ... sampai ... (jarak tempat)",
         mnemonic: "Selain jam, から dan まで juga dipakai untuk rute tempat: うち から えき まで.",
         speakText: "うちからえきまで",
+        speakMode: 'example',
       },
       {
         symbol: "ともだち と",
@@ -4086,6 +4233,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bersama teman",
         mnemonic: "Partikel と menandai teman seperjalanan; kalau sendirian pakai ひとりで.",
         speakText: "ともだちといきます",
+        speakMode: 'example',
       },
       {
         symbol: "ひとりで",
@@ -4093,6 +4241,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sendirian",
         mnemonic: "Kebalikan dari ともだち と: わたし は ひとりで いきます (Tidak perlu と!).",
         speakText: "ひとりでいきます",
+        speakMode: 'example',
       },
       {
         symbol: "くうこう (空港)",
@@ -4122,6 +4271,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pergi ke Jepang",
         mnemonic: "Kanji 行 pada 行きます berarti pergi.",
         speakText: "にほんへいきます",
+        speakMode: 'example',
       },
       {
         symbol: "帰ります (かえります)",
@@ -4129,6 +4279,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pulang (ke rumah / kampung halaman)",
         mnemonic: "Khusus untuk kembali ke rumah/tanah air, pakai 帰ります (bukan 行きます): うちへ 帰ります.",
         speakText: "うちへかえります",
+        speakMode: 'example',
       },
       {
         symbol: "きました (来ました)",
@@ -4136,6 +4287,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Telah datang",
         mnemonic: "Bentuk sopan dari 来ます dalam waktu lampau: せんせい が きました.",
         speakText: "せんせいがきました",
+        speakMode: 'example',
       },
       {
         symbol: "あした きょうと へ",
@@ -4143,6 +4295,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Besok ke Kyoto",
         mnemonic: "あした adalah waktu relatif sehingga tidak memerlukan に.",
         speakText: "あしたきょうとへいきます",
+        speakMode: 'example',
       },
       {
         symbol: "どこ へ 行きますか",
@@ -4150,6 +4303,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Mau pergi ke mana?",
         mnemonic: "Ganti nama tempat dengan どこ lalu tambah か di akhir.",
         speakText: "どこへいきますか",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Untuk \"pulang ke rumah\", bahasa Jepang tidak memakai 行きます melainkan kata kerja khusus 帰ります (うち へ かえります).",
@@ -4179,13 +4333,15 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Naik bus",
         mnemonic: "Contoh: バス で 行きます (Pergi naik bus).",
         speakText: "バスでいきます",
+        speakMode: 'example',
       },
       {
-        symbol: "あるいて (tanpa で)",
+        symbol: "あるいて",
         reading: "aruite",
         meaning: "Berjalan kaki (TANPA partikel で!)",
         mnemonic: "Pengecualian wajib N5: jangan katakan あるいて で, cukup あるいて いきます.",
         speakText: "あるいていきます",
+        speakMode: 'example',
       },
       {
         symbol: "ひこうき",
@@ -4215,6 +4371,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Jalan kaki sampai ke stasiun",
         mnemonic: "Gabungkan batas tujuan まで dengan kata kerja あるいて いきます.",
         speakText: "えきまであるいていきます",
+        speakMode: 'example',
       },
       {
         symbol: "８じ から ５じ まで",
@@ -4222,6 +4379,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Dari jam 8 sampai jam 5",
         mnemonic: "から (titik mula) → まで (titik akhir).",
         speakText: "はちじからごじまで",
+        speakMode: 'example',
       },
       {
         symbol: "ちかてつ で ２０ぷん",
@@ -4229,6 +4387,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "20 menit dengan subway",
         mnemonic: "Gabungkan sarana (ちかてつ で) + durasi (２０ぷん) + かかります.",
         speakText: "ちかてつでにじゅっぷんかかります",
+        speakMode: 'example',
       },
       {
         symbol: "しんかんせん で きょうとへ",
@@ -4236,6 +4395,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ke Kyoto naik Shinkansen",
         mnemonic: "Sarana + で, tujuan + へ.",
         speakText: "しんかんせんできょうとへいきます",
+        speakMode: 'example',
       },
       {
         symbol: "よる ９じまで",
@@ -4243,6 +4403,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sampai jam 9 malam",
         mnemonic: "Contoh info toko: この みせ は よる ９じ まで です.",
         speakText: "よるくじまでです",
+        speakMode: 'example',
       },
       {
         symbol: "とうきょう から おおさか まで",
@@ -4265,6 +4426,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Topik (は), arah tujuan (へ), kendaraan (で)",
         mnemonic: "わたし は とうきょう へ しんかんせん で いきます.",
         speakText: "とうきょうへしんかんせんでいきます",
+        speakMode: 'example',
       },
       {
         symbol: "なに で いきますか",
@@ -4272,6 +4434,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pergi naik apa?",
         mnemonic: "Gunakan なに で (atau なん で) untuk menanyakan sarana transportasi.",
         speakText: "なにでとうきょうへいきますか",
+        speakMode: 'example',
       },
       {
         symbol: "ひこうき で 行きます",
@@ -4279,6 +4442,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pergi naik pesawat",
         mnemonic: "Pesawat (ひこうき) diikuti partikel sarana で.",
         speakText: "ひこうきでいきます",
+        speakMode: 'example',
       },
       {
         symbol: "かぞく と",
@@ -4286,6 +4450,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bersama keluarga",
         mnemonic: "Pasangan partikel kebersamaan adalah と: かぞく と にほんへ いきます.",
         speakText: "かぞくとにほんへいきます",
+        speakMode: 'example',
       },
       {
         symbol: "えき から あるいて",
@@ -4293,6 +4458,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Berjalan kaki dari stasiun",
         mnemonic: "あるいて tidak memakai で, dan \"dari\" tetap memakai から.",
         speakText: "えきからあるいていきました",
+        speakMode: 'example',
       },
       {
         symbol: "どのくらい かかりますか",
@@ -4328,7 +4494,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         reading: "mu / chiimu",
         meaning: "Katakana MU (ム) & Tim (チーム)",
         mnemonic: "ム berbentuk segitiga terbuka dengan titik/goresan kanan: チ-ー-ム.",
-        speakText: "チーム",
+        speakText: "ム、チーム",
       },
       {
         symbol: "ラ",
@@ -4365,6 +4531,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Kantor administrasi ada di mana?",
         mnemonic: "じむしょ = kantor administrasi/ruang kerja staf.",
         speakText: "じむしょはどこですか",
+        speakMode: 'example',
       },
       {
         symbol: "２かい に あります",
@@ -4372,6 +4539,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ada di lantai 2",
         mnemonic: "Satuan lantai adalah ～かい (1 = ikkai, 2 = nikai, 3 = sangai).",
         speakText: "にかいにあります",
+        speakMode: 'example',
       },
       {
         symbol: "すみません、えき は どこ",
@@ -4379,6 +4547,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Permisi, di mana stasiun?",
         mnemonic: "Awali dengan すみません saat bertanya arah kepada orang di jalan.",
         speakText: "すみませんえきはどこですか",
+        speakMode: 'example',
       },
       {
         symbol: "ほんや が あります",
@@ -4435,7 +4604,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         reading: "me / kamera",
         meaning: "Katakana ME (メ) & Kamera (カメラ)",
         mnemonic: "メ seperti tanda silang melengkung mirip mata yang menyipit.",
-        speakText: "カメラ",
+        speakText: "メ、カメラ",
       },
       {
         symbol: "ホテル",
@@ -4465,6 +4634,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ada (khusus benda mati, bangunan, dan tumbuhan)",
         mnemonic: "Contoh: ほん が あります, コンビニ が あります.",
         speakText: "ほんがあります",
+        speakMode: 'example',
       },
       {
         symbol: "いぬ が います",
@@ -4479,6 +4649,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ada (khusus manusia dan hewan)",
         mnemonic: "Contoh: せんせい が います (Ada guru).",
         speakText: "せんせいがいます",
+        speakMode: 'example',
       },
       {
         symbol: "だれ が いますか",
@@ -4486,6 +4657,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ada siapa?",
         mnemonic: "Menanyakan keberadaan orang: へや に だれ が いますか.",
         speakText: "へやにだれがいますか",
+        speakMode: 'example',
       },
       {
         symbol: "だれ も いません",
@@ -4515,6 +4687,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Di atas meja",
         mnemonic: "Keberadaan memakai partikel に sebelum あります: パソコンが あります.",
         speakText: "つくえのうえにパソコンがあります",
+        speakMode: 'example',
       },
       {
         symbol: "かいぎしつ に います",
@@ -4522,6 +4695,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ada (seseorang) di ruang rapat",
         mnemonic: "Contoh: かいぎしつ に たなかさん が います.",
         speakText: "かいぎしつにたなかさんがいます",
+        speakMode: 'example',
       },
       {
         symbol: "ねこ が います",
@@ -4529,6 +4703,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ada kucing",
         mnemonic: "へや に ねこ が います (Ada kucing di dalam kamar).",
         speakText: "へやにねこがいます",
+        speakMode: 'example',
       },
       {
         symbol: "みせ は ありません",
@@ -4543,6 +4718,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Berada di ruang kantor",
         mnemonic: "じむしょ に たなかさん が います.",
         speakText: "じむしょにたなかさんがいます",
+        speakMode: 'example',
       },
       {
         symbol: "たくさん います",
@@ -4550,6 +4726,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ada banyak (orang/hewan)",
         mnemonic: "Letakkan たくさん tepat sebelum kata kerja: ひと が たくさん います.",
         speakText: "ひとがたくさんいます",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Dalam kalimat negatif keberadaan (\"di taman tidak ada toko\"), partikel が umum diganti menjadi は.",
@@ -4572,6 +4749,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ada di sana (に) vs Melakukan aktivitas di sana (で)",
         mnemonic: "えきに コンビニが あります。コンビニで 水を 買いました.",
         speakText: "えきにコンビニがあります",
+        speakMode: 'example',
       },
       {
         symbol: "トイレ は どこ に ありますか",
@@ -4579,6 +4757,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Di manakah letak toilet?",
         mnemonic: "Tambahkan すみません di depan agar sopan.",
         speakText: "すみませんトイレはどこにありますか",
+        speakMode: 'example',
       },
       {
         symbol: "でんち は ありますか",
@@ -4615,6 +4794,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sebelah kiri",
         mnemonic: "Perhatikan bagian dalam 左 seperti huruf カ/工 (kiri). Contoh: 駅の 左.",
         speakText: "ひだり",
+        speakMode: 'example',
       },
       {
         symbol: "中 (なか)",
@@ -4622,6 +4802,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Di dalam / tengah",
         mnemonic: "Garis tegak membelah kotak tepat di tengah: かばん の 中 (di dalam tas).",
         speakText: "なか",
+        speakMode: 'example',
       },
       {
         symbol: "となり",
@@ -4636,6 +4817,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Atas",
         mnemonic: "Batang tegak menjulang ke atas garis dasar: つくえ の 上 (di atas meja).",
         speakText: "うえ",
+        speakMode: 'example',
       },
       {
         symbol: "机・鍵",
@@ -4643,6 +4825,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Meja (机) / Kunci (鍵)",
         mnemonic: "机の上に鍵があります = Kunci ada di atas meja.",
         speakText: "つくえのうえにかぎがあります",
+        speakMode: 'example',
       },
       {
         symbol: "庭に犬がいます",
@@ -4650,6 +4833,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ada anjing di halaman",
         mnemonic: "庭 (niwa = halaman), 犬 (inu = anjing) — hewan memakai います.",
         speakText: "にわにいぬがいます",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Polanya tetap: [Benda Acuan] の [Kata Posisi: 上/下/中/左] に [Objek] が あります／います.",
@@ -4665,6 +4849,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Di dalam",
         mnemonic: "Contoh: かばん の なか に かぎ が あります.",
         speakText: "かばんのなか",
+        speakMode: 'example',
       },
       {
         symbol: "まえ",
@@ -4672,6 +4857,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Di depan",
         mnemonic: "Lawan kata うしろ (belakang): えき の まえ に ぎんこう が あります.",
         speakText: "えきのまえ",
+        speakMode: 'example',
       },
       {
         symbol: "となり",
@@ -4686,6 +4872,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Di bawah",
         mnemonic: "Tangkai menunjuk ke bawah garis datar: いす の した に ねこ が います.",
         speakText: "いすのした",
+        speakMode: 'example',
       },
       {
         symbol: "スマホ・テレビ",
@@ -4693,6 +4880,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Smartphone / Televisi",
         mnemonic: "スマホ は テレビ の まえ に あります (HP di depan TV).",
         speakText: "テレビのまえ",
+        speakMode: 'example',
       },
       {
         symbol: "ゆうびんきょく・ぎんこう",
@@ -4700,6 +4888,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Kantor pos / Bank",
         mnemonic: "ゆうびんきょく は ぎんこう の となり です.",
         speakText: "ぎんこうのとなり",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Kata posisi diperlakukan seperti kata benda, sehingga selalu dihubungkan memakai partikel の (つくえ の うえ).",
@@ -4715,6 +4904,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Kanan",
         mnemonic: "Berbeda dengan 左 (memakai 工), bagian bawah kanan 右 memiliki bentuk kotak mulut 口 (\"makan pakai tangan kanan\").",
         speakText: "みぎ",
+        speakMode: 'example',
       },
       {
         symbol: "左 (ひだり)",
@@ -4722,6 +4912,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Kiri",
         mnemonic: "Pasangan 右: 右 と 左 (Kanan dan kiri).",
         speakText: "ひだり",
+        speakMode: 'example',
       },
       {
         symbol: "後 (うしろ)",
@@ -4729,6 +4920,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Belakang (後ろ)",
         mnemonic: "Selain \"setelah\", 後ろ berarti arah belakang.",
         speakText: "うしろ",
+        speakMode: 'example',
       },
       {
         symbol: "はこの なか",
@@ -4750,6 +4942,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Dalam / Tengah",
         mnemonic: "Contoh: つくえ の 下 (di bawah meja) vs はこ の 中 (di dalam kotak).",
         speakText: "なか",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Trik mengingat 右 vs 左: 左 (hidari = kiri) berakhir bentuk huruf H/工, sedangkan 右 (migi = kanan) memakai kotak 口.",
@@ -4786,6 +4979,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Di antara A dan B",
         mnemonic: "Pola wajib 2 titik acuan: [A] と [B] の あいだ に.",
         speakText: "ぎんこうとびょういんのあいだ",
+        speakMode: 'example',
       },
       {
         symbol: "ほんや と はなや",
@@ -4793,6 +4987,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Toko buku dan toko bunga",
         mnemonic: "ほんや と はなや の あいだ (Di antara toko buku dan toko bunga).",
         speakText: "ほんやとはなやのあいだ",
+        speakMode: 'example',
       },
       {
         symbol: "ぎんこう の となり",
@@ -4800,6 +4995,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Di sebelah bank",
         mnemonic: "ぎんこう の となり に あります.",
         speakText: "ぎんこうのとなりにあります",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "となり untuk hal yang langsung bersebelahan (toko sebelah toko), sedangkan ちかく lebih luas (\"di area sekitar\").",
@@ -4821,7 +5017,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         reading: "purintaa / kopiiki",
         meaning: "Printer / Mesin fotokopi",
         mnemonic: "プリンター は コピーき の となり に あります.",
-        speakText: "プリンター",
+        speakText: "プリンター、コピーき",
       },
       {
         symbol: "うしろ",
@@ -4836,6 +5032,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Berapa orang?",
         mnemonic: "Menanyakan jumlah orang di ruangan: がくせい が なんにん いますか.",
         speakText: "なんにんいますか",
+        speakMode: 'example',
       },
       {
         symbol: "しゃいん・さんにん",
@@ -4843,13 +5040,14 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Karyawan / 3 orang",
         mnemonic: "きゅうけいしつ に しゃいん が さんにん います.",
         speakText: "しゃいんがさんにんいます",
+        speakMode: 'example',
       },
       {
         symbol: "げんかん・よこ・みぎへまがる",
         reading: "genkan / yoko / migi e magaru",
         meaning: "Pintu masuk (genkan) / Di samping / Belok kanan",
         mnemonic: "いえ の よこ に 木が あります; つぎの かどを みぎ へ まがってください.",
-        speakText: "げんかん",
+        speakText: "げんかん、よこ、みぎへまがる",
       },
     ],
     contrastiveTip: "よこ berarti \"di samping\" secara umum (misalnya pohon di samping rumah), lebih luas dari となり.",
@@ -4865,6 +5063,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "..., ..., dan sebagainya",
         mnemonic: "かばん に 本 や ペン など が あります (hanya menyebut sebagian isi tas).",
         speakText: "ほんやペンなど",
+        speakMode: 'example',
       },
       {
         symbol: "あいだ に あります",
@@ -4879,6 +5078,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Di depan sekolah",
         mnemonic: "学校の 前 に こうえん が あります.",
         speakText: "がっこうのまえ",
+        speakMode: 'example',
       },
       {
         symbol: "ちかく に えき が ありますか",
@@ -4900,6 +5100,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Belok ke kanan",
         mnemonic: "Untuk instruksi sopan, ubah menjadi bentuk -te kudasai: 右 へ まがってください.",
         speakText: "みぎへまがってください",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Gunakan [Nama Jalan/Lampu] を [Arah] へ まがってください untuk memberi arahan belok dengan sopan.",
@@ -4915,6 +5116,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Katakana SHI — dua titik tegak, sapuan NAIK ke kanan atas",
         mnemonic: "Ingat senyum \"she\": titik tersusun vertikal dan garis bawah menyapu ke atas. Contoh: シャツ (shatsu = kemeja).",
         speakText: "シ、シャツ",
+        speakMode: 'example',
       },
       {
         symbol: "ツ (tsu)",
@@ -4950,6 +5152,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Depan (前) lawan kata Belakang (後)",
         mnemonic: "Review Kanji posisi: 前 = depan, 後 = belakang.",
         speakText: "まえ、うしろ",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Cara anti-tertukar シ vs ツ: bayangkan titik pada シ sejajar garis kiri seperti senyum miring, sedangkan pada ツ menggantung dari garis atap atas.",
@@ -4965,6 +5168,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Besar >< Kecil",
         mnemonic: "Sifat-I selalu diakhiri huruf い sebelum です.",
         speakText: "おおきい、ちいさい",
+        speakMode: 'example',
       },
       {
         symbol: "やすい >< 高い (たかい)",
@@ -4972,6 +5176,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Murah >< Mahal / Tinggi",
         mnemonic: "Contoh kontras: 安い (murah) vs 高い (mahal).",
         speakText: "やすい、たかい",
+        speakMode: 'example',
       },
       {
         symbol: "あたらしい",
@@ -5000,6 +5205,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tidak dingin (negatif Sifat-I)",
         mnemonic: "Untuk menyangkal Sifat-I, ganti huruf い paling belakang menjadi くない: 寒い → 寒くないです.",
         speakText: "さむくないです",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Tidak semua kata berakhiran -i adalah Sifat-I; contoh penting: きれい (indah) dan ゆうめい (terkenal) masuk Sifat-NA.",
@@ -5015,6 +5221,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "ツ (sapuan turun dari atas) vs シ (sapuan naik dari kiri bawah)",
         mnemonic: "Tulis シ seperti menggaris bawah naik; tulis ツ seperti tetesan hujan jatuh ke bawah.",
         speakText: "ツ、シ",
+        speakMode: 'example',
       },
       {
         symbol: "タクシー",
@@ -5036,13 +5243,14 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "ソ (turun dari kanan atas) vs ン (naik dari kiri bawah)",
         mnemonic: "Aturan sama dengan ツ/シ: ン hanya punya 1 titik lalu naik ke atas; ソ turun dari atas.",
         speakText: "ソ、ン",
+        speakMode: 'example',
       },
       {
         symbol: "ソース・フランス",
         reading: "soosu / furansu",
         meaning: "Saus (ソース) / Prancis (フランス)",
         mnemonic: "ソース dimulai ソ (turun), sedangkan フランス ditutup ン (naik).",
-        speakText: "ソース",
+        speakText: "ソース、フランス",
       },
       {
         symbol: "ジュース",
@@ -5086,6 +5294,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Enak / Lezat",
         mnemonic: "Contoh pujian: これ は とても おいしい です.",
         speakText: "とてもおいしいです",
+        speakMode: 'example',
       },
       {
         symbol: "おもしろい",
@@ -5100,6 +5309,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Baru >< Lama / Usang (bukan untuk umur orang)",
         mnemonic: "ふるい dipakai untuk benda/bangunan lama, tidak untuk usia manusia.",
         speakText: "あたらしい、ふるい",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "ふるい berarti \"lama/tua\" khusus benda mati (buku lama, gedung tua), jangan dipakai untuk menanyakan atau menyebut umur orang.",
@@ -5115,6 +5325,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tidak ... (negasi kata sifat-I)",
         mnemonic: "Buang huruf い terakhir, ganti dengan くないです: たかい → たかくないです.",
         speakText: "たかくないです",
+        speakMode: 'example',
       },
       {
         symbol: "あつい",
@@ -5129,6 +5340,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tidak besar",
         mnemonic: "Ingat hanya buang satu い terakhir (bukan dua-duanya!): おおき-くない.",
         speakText: "おおきくないです",
+        speakMode: 'example',
       },
       {
         symbol: "いい → よくない",
@@ -5136,6 +5348,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bagus → Tidak bagus (pengecualian wajib!)",
         mnemonic: "Kata いい berasal dari よい, jadi semua perubahannya memakai stem よ- → よくないです.",
         speakText: "よくないです",
+        speakMode: 'example',
       },
       {
         symbol: "はやい・からい",
@@ -5143,6 +5356,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Cepat (はやい) / Pedas (からい)",
         mnemonic: "すこし からい です = Sedikit pedas.",
         speakText: "すこしからいです",
+        speakMode: 'example',
       },
       {
         symbol: "大きい家",
@@ -5150,6 +5364,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Rumah yang besar (langsung di depan kata benda)",
         mnemonic: "Sifat-I langsung menempel di depan kata benda tanpa partikel な atau の.",
         speakText: "おおきいいえ",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Dua aturan wajib Sifat-I: (1) negatifnya memakai くないです (BUKAN じゃない), (2) いい selalu berubah menjadi よくない.",
@@ -5165,6 +5380,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tidak bagus / Tidak baik",
         mnemonic: "Jangan pernah menulis \"いくない\" — bentuk bakunya selalu よくない です.",
         speakText: "てんきがよくないです",
+        speakMode: 'example',
       },
       {
         symbol: "高くない・安い",
@@ -5172,6 +5388,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tidak mahal / Murah",
         mnemonic: "Contoh: この カメラ は 高くない です。安い です.",
         speakText: "たかくないです",
+        speakMode: 'example',
       },
       {
         symbol: "さむくない です",
@@ -5186,6 +5403,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Menyenangkan",
         mnemonic: "Dipakai untuk aktivitas, acara, atau perjalanan wisata: とても たのしい です.",
         speakText: "とてもたのしいです",
+        speakMode: 'example',
       },
       {
         symbol: "にぎやか です",
@@ -5193,6 +5411,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ramai / Meriah",
         mnemonic: "とうきょう は とても にぎやか です (Tokyo sangat ramai).",
         speakText: "とうきょうはとてもにぎやかです",
+        speakMode: 'example',
       },
       {
         symbol: "とても おいしい です",
@@ -5215,6 +5434,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Putih",
         mnemonic: "Kanji 白 berakhir huruf い saat menjelaskan benda: 白い シャツ (kemeja putih).",
         speakText: "しろい",
+        speakMode: 'example',
       },
       {
         symbol: "古い・新しい",
@@ -5222,6 +5442,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Lama/usang >< Baru",
         mnemonic: "Contoh kontras: 古い 自転車 (sepeda lama) vs 新しいの (yang baru).",
         speakText: "ふるい、あたらしい",
+        speakMode: 'example',
       },
       {
         symbol: "安い (やすい)",
@@ -5229,6 +5450,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Murah",
         mnemonic: "Contoh: あの 白い シャツ は 安いです (Kemeja putih itu murah).",
         speakText: "やすい",
+        speakMode: 'example',
       },
       {
         symbol: "青 (あおい)",
@@ -5236,6 +5458,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Biru",
         mnemonic: "Bisa dipakai untuk warna baju maupun alam: 青い 空 (langit biru).",
         speakText: "あおい",
+        speakMode: 'example',
       },
       {
         symbol: "赤 (あかい)",
@@ -5243,6 +5466,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Merah",
         mnemonic: "Contoh: 赤い 車 (mobil merah).",
         speakText: "あかい",
+        speakMode: 'example',
       },
       {
         symbol: "黒 (くろい)",
@@ -5250,6 +5474,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Hitam",
         mnemonic: "Pasangan empat warna Sifat-I utama N5: 白 (putih), 黒 (hitam), 赤 (merah), 青 (biru).",
         speakText: "くろい",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Putih (しろい), hitam (くろい), merah (あかい), dan biru (あおい) berbentuk Sifat-I; warna lain seperti hijau (みどり) memakai の saat menempel kata benda.",
@@ -5265,6 +5490,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Memakai (bagian bawah: sepatu, celana, rok, kaos kaki)",
         mnemonic: "Setiap pakaian yang dimasukkan dari kaki memakai 履きます.",
         speakText: "くつをはきます",
+        speakMode: 'example',
       },
       {
         symbol: "着ます (きます)",
@@ -5272,6 +5498,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Memakai (bagian atas tubuh: kemeja, jaket, mantel)",
         mnemonic: "Contoh: 白い シャツ を 着ます (Memakai kemeja putih).",
         speakText: "シャツをきます",
+        speakMode: 'example',
       },
       {
         symbol: "かぶります",
@@ -5279,6 +5506,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Memakai (di kepala: topi, helm)",
         mnemonic: "Contoh: あかい ぼうし を かぶります (Memakai topi merah).",
         speakText: "ぼうしをかぶります",
+        speakMode: 'example',
       },
       {
         symbol: "白 (しろい)",
@@ -5286,6 +5514,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Putih",
         mnemonic: "Review Kanji: 白 = putih.",
         speakText: "しろい",
+        speakMode: 'example',
       },
       {
         symbol: "靴・帽子",
@@ -5293,6 +5522,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sepatu (靴) / Topi (帽子)",
         mnemonic: "靴 pakai はきます; 帽子 pakai かぶります.",
         speakText: "くつ、ぼうし",
+        speakMode: 'example',
       },
       {
         symbol: "眼鏡をかけています",
@@ -5300,6 +5530,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sedang memakai kacamata",
         mnemonic: "Untuk kacamata selalu gunakan かけます (dalam kondisi sedang dipakai: かけています).",
         speakText: "めがねをかけています",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "4 kata kerja \"memakai\": Atas (きます) • Bawah/Kaki (はきます) • Kepala (かぶります) • Kacamata (かけます).",
@@ -5315,6 +5546,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tidak ... (negasi Sifat-I)",
         mnemonic: "Hapus huruf い terakhir, sambungkan dengan くないです: たかい → たかくないです.",
         speakText: "たかくないです",
+        speakMode: 'example',
       },
       {
         symbol: "さむくない です",
@@ -5329,6 +5561,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bagus → Tidak bagus",
         mnemonic: "Pengecualian mutlak: ubah いい menjadi よくない です.",
         speakText: "よくないです",
+        speakMode: 'example',
       },
       {
         symbol: "あまり ～くない",
@@ -5336,6 +5569,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tidak begitu / kurang ...",
         mnemonic: "あまり よくない です (Tidak begitu bagus).",
         speakText: "あまりよくないです",
+        speakMode: 'example',
       },
       {
         symbol: "あまり おいしくない",
@@ -5343,6 +5577,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Kurang enak / tidak terlalu lezat",
         mnemonic: "Ungkapan sopan mengomentari rasa yang kurang pas.",
         speakText: "あまりおいしくないです",
+        speakMode: 'example',
       },
       {
         symbol: "ひろくない です",
@@ -5393,6 +5628,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Putih / Hitam",
         mnemonic: "くろい くつ を はきます (Memakai sepatu hitam).",
         speakText: "しろいシャツ、くろいくつ",
+        speakMode: 'example',
       },
       {
         symbol: "あかい・赤",
@@ -5400,6 +5636,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Merah",
         mnemonic: "あかい シャツ を きます (Memakai kemeja merah).",
         speakText: "あかいシャツ",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Warna bentuk Sifat-I (しろい, くろい, あかい, あおい) langsung menempel di depan kata benda tanpa partikel の.",
@@ -5422,6 +5659,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Jaket / Mantel (memakai 着ます)",
         mnemonic: "くろい ジャケット, コート を 着ます.",
         speakText: "コートをきます",
+        speakMode: 'example',
       },
       {
         symbol: "ふるい・かるい",
@@ -5429,6 +5667,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Lama/usang / Ringan",
         mnemonic: "かるい (ringan) >< おもい (berat).",
         speakText: "かるいです",
+        speakMode: 'example',
       },
       {
         symbol: "ちいさくて たかい",
@@ -5436,6 +5675,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Kecil dan mahal (menyambung 2 Sifat-I)",
         mnemonic: "Untuk menyambung 2 Sifat-I dalam satu kalimat, ganti い sifat pertama menjadi くて!",
         speakText: "ちいさくてたかいです",
+        speakMode: 'example',
       },
       {
         symbol: "みどり の かさ",
@@ -5450,6 +5690,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Murah dan ringan",
         mnemonic: "やすい + かるい → やすくて かるい です.",
         speakText: "やすくてかるいです",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Menyambung dua Sifat-I selalu pakai -くて (ちいさくて たかい); sedangkan warna みどり memakai partikel の (みどりの かさ).",
@@ -5465,6 +5706,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "... yang seperti apa? (menanyakan jenis/kriteria)",
         mnemonic: "Bedakan: どの (yang mana dari beberapa benda terlihat) vs どんな (kriteria/sifat seperti apa).",
         speakText: "どんなふくがいいですか",
+        speakMode: 'example',
       },
       {
         symbol: "もっと やすい",
@@ -5472,6 +5714,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Yang lebih murah",
         mnemonic: "Tanya stok: もっと やすい シャツ は ありますか.",
         speakText: "もっとやすいシャツはありますか",
+        speakMode: 'example',
       },
       {
         symbol: "くろい かばん が すき",
@@ -5479,6 +5722,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Suka tas hitam",
         mnemonic: "Objek kesukaan ditandai partikel が sebelum すきです.",
         speakText: "くろいかばんがすきです",
+        speakMode: 'example',
       },
       {
         symbol: "見ても いいですか",
@@ -5486,6 +5730,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bolehkah saya melihat (menyentuh/mencoba)?",
         mnemonic: "Minta izin sopan sebelum menyentuh barang di toko: これを 見ても いいですか.",
         speakText: "これをみてもいいですか",
+        speakMode: 'example',
       },
       {
         symbol: "ほかの サイズ",
@@ -5493,6 +5738,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ukuran yang lain",
         mnemonic: "Tanya stok ukuran lain: ほかの サイズ は ありますか.",
         speakText: "ほかのサイズはありますか",
+        speakMode: 'example',
       },
       {
         symbol: "いかがですか・ちょうどいい",
@@ -5500,6 +5746,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bagaimana (sopan)? / Pas sekali!",
         mnemonic: "Saat dicoba dan pas, jawab pelayan: ちょうど いい です.",
         speakText: "ちょうどいいです",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "どんな menanyakan sifat/model (\"baju yang seperti apa?\"), sedangkan どの menunjuk satu pilihan spesifik di depan mata.",
@@ -5529,6 +5776,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tenang dan indah",
         mnemonic: "Menyambung 2 Sifat-Na memakai で (berbeda dengan Sifat-I yang memakai くて): しずかで きれい です.",
         speakText: "しずかできれいです",
+        speakMode: 'example',
       },
       {
         symbol: "ひま ではありません",
@@ -5550,6 +5798,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Orang yang terkenal",
         mnemonic: "Perhatian: きれい (indah) dan ゆうめい (terkenal) berakhir \"i\" TETAPI termasuk Sifat-Na!",
         speakText: "ゆうめいなひと",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Waspadai Sifat-Na berakhiran \"-i\": きれい (indah) dan ゆうめい (terkenal) tetap wajib memakai な (きれいなまち, ゆうめいなひと).",
@@ -5565,6 +5814,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bentuk lampau positif Sifat-I",
         mnemonic: "Ganti い terakhir dengan かったです: たのしい → たのしかった です.",
         speakText: "たのしかったです",
+        speakMode: 'example',
       },
       {
         symbol: "ひま でした",
@@ -5586,6 +5836,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tidak ... (lampau negatif Sifat-I)",
         mnemonic: "さむい → さむくない → さむくなかった です (kemarin tidak dingin).",
         speakText: "さむくなかったです",
+        speakMode: 'example',
       },
       {
         symbol: "べんり でした",
@@ -5600,6 +5851,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Apa kabar? / Sehatkah? (げんきな = sehat)",
         mnemonic: "げんき termasuk Sifat-Na: げんきな がくせい.",
         speakText: "おげんきですか",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Ingat pasangan lampau: Sifat-I → ～かったです / ～くなかったです; Sifat-Na → ～でした / ～ではありませんでした.",
@@ -5622,6 +5874,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "A lebih ... dibandingkan B",
         mnemonic: "ひこうき は しんかんせん より はやい です (Pesawat lebih cepat dari Shinkansen).",
         speakText: "ひこうきはしんかんせんよりはやいです",
+        speakMode: 'example',
       },
       {
         symbol: "A より B のほうが",
@@ -5629,6 +5882,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Dibandingkan A, B lebih ...",
         mnemonic: "Tambahkan のほうが setelah pilihan yang lebih unggul.",
         speakText: "でんしゃのほうがはやいです",
+        speakMode: 'example',
       },
       {
         symbol: "どちら が すきですか",
@@ -5650,6 +5904,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Paling ... (superlatif)",
         mnemonic: "にほんご が いちばん すき です (Paling suka bahasa Jepang).",
         speakText: "いちばんすきです",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Untuk 2 pilihan gunakan kata tanya どちら; untuk 3 pilihan atau lebih (misalnya 4 musim/semua makanan) gunakan どれ/どこ/なに + いちばん.",
@@ -5665,6 +5920,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Musim semi / Musim panas",
         mnemonic: "はる = musim bunga sakura; なつ = musim panas terik.",
         speakText: "はる、なつ",
+        speakMode: 'example',
       },
       {
         symbol: "いい てんき です",
@@ -5672,6 +5928,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Cuacanya bagus / cerah",
         mnemonic: "てんき (天気) artinya cuaca.",
         speakText: "きょうはいいてんきです",
+        speakMode: 'example',
       },
       {
         symbol: "秋 (あき)・冬 (ふゆ)",
@@ -5679,6 +5936,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Musim gugur / Musim dingin",
         mnemonic: "Urutan 4 musim Jepang: 春 (はる), 夏 (なつ), 秋 (あき), 冬 (ふゆ).",
         speakText: "あき、ふゆ",
+        speakMode: 'example',
       },
       {
         symbol: "雨 (あめ) が ふります",
@@ -5686,6 +5944,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Hujan turun",
         mnemonic: "Kata kerja ふります (turun dari langit) dipakai untuk hujan maupun salju.",
         speakText: "あめがふります",
+        speakMode: 'example',
       },
       {
         symbol: "さむい です",
@@ -5693,6 +5952,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Dingin (suhu udara)",
         mnemonic: "ふゆ は さむい です (Musim dingin itu suhunya dingin).",
         speakText: "ふゆはさむいです",
+        speakMode: 'example',
       },
       {
         symbol: "雪 (ゆき)",
@@ -5700,6 +5960,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Salju",
         mnemonic: "ふゆ は ゆき が ふります (Musim dingin turun salju).",
         speakText: "ゆきがふります",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Bedakan dingin suhu udara/cuaca (さむい) dari dingin benda saat disentuh/minuman (つめたい).",
@@ -5715,6 +5976,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Daripada / dibandingkan ...",
         mnemonic: "でんしゃ は バス より はやいです.",
         speakText: "バスよりはやいです",
+        speakMode: 'example',
       },
       {
         symbol: "～で いちばん",
@@ -5722,6 +5984,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Di antara ..., paling ...",
         mnemonic: "Lingkup perbandingan ditandai partikel で: にほん で はる が いちばん すき です.",
         speakText: "はるがいちばんすきです",
+        speakMode: 'example',
       },
       {
         symbol: "どちら が すき",
@@ -5729,6 +5992,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Mana yang lebih disukai?",
         mnemonic: "コーヒー と おちゃ と どちら が すき ですか.",
         speakText: "どちらがすきですか",
+        speakMode: 'example',
       },
       {
         symbol: "のほうが すきです",
@@ -5736,6 +6000,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Saya lebih suka ...",
         mnemonic: "みかん より りんご のほうが すき です (Lebih suka apel daripada jeruk).",
         speakText: "りんごのほうがすきです",
+        speakMode: 'example',
       },
       {
         symbol: "あおい うみ",
@@ -5750,6 +6015,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Suka / menyukai (Sifat-Na)",
         mnemonic: "わたし は りんご が すき です; 日本 の 映画 が 好き です.",
         speakText: "すきです",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Objek yang disukai (りんご) atau dibenci selalu ditandai partikel が sebelum すき／きらい, BUKAN を!",
@@ -5765,6 +6031,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Di antara satu tahun ...",
         mnemonic: "一年 の なか で 春 が いちばん すきです.",
         speakText: "はるがいちばんすきです",
+        speakMode: 'example',
       },
       {
         symbol: "どちら が にぎやか",
@@ -5772,6 +6039,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Mana yang lebih ramai?",
         mnemonic: "とうきょう と おおさか と どちら が にぎやか ですか.",
         speakText: "どちらがにぎやかですか",
+        speakMode: 'example',
       },
       {
         symbol: "東京 のほうが",
@@ -5779,6 +6047,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tokyo lebih ...",
         mnemonic: "東京 のほうが にぎやか です (Tokyo lebih ramai).",
         speakText: "とうきょうのほうがにぎやかです",
+        speakMode: 'example',
       },
       {
         symbol: "きれい では ありませんでした",
@@ -5793,6 +6062,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Panas / Dingin (lampau Sifat-I)",
         mnemonic: "きのう は 寒かったです (Kemarin dingin).",
         speakText: "きのうはさむかったです",
+        speakMode: 'example',
       },
       {
         symbol: "すき では ありません",
@@ -5822,6 +6092,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tolong bicara (はなします → はなして)",
         mnemonic: "Grup 1 berakhiran し cukup tambah て: はなして.",
         speakText: "ゆっくりはなしてください",
+        speakMode: 'example',
       },
       {
         symbol: "おしえて ください",
@@ -5843,6 +6114,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pergi (pengecualian khusus!)",
         mnemonic: "Walau berakhiran き, 行きます tidak jadi いいて melainkan いって.",
         speakText: "いってください",
+        speakMode: 'example',
       },
       {
         symbol: "つけて / もう一度言って",
@@ -5850,6 +6122,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tolong nyalakan / Tolong katakan sekali lagi",
         mnemonic: "Pola baku permintaan sopan: [Bentuk-TE] + ください.",
         speakText: "もういちどいってください",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Catat 1 pengecualian wajib Grup 1: かきます → かいて, tetapi 行きます (ikimasu = pergi) berubah menjadi いって!",
@@ -5865,6 +6138,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tolong belok (まがります → まがって)",
         mnemonic: "Grup 1 berakhiran い・ち・り berubah menjadi って (まがります → まがって).",
         speakText: "みぎへまがってください",
+        speakMode: 'example',
       },
       {
         symbol: "わたって ください",
@@ -5872,6 +6146,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tolong seberangi (わたります → わたって)",
         mnemonic: "Jalan/jembatan yang diseberangi memakai partikel を: 橋 を わたります.",
         speakText: "はしをわたってください",
+        speakMode: 'example',
       },
       {
         symbol: "まっすぐ 行って",
@@ -5879,6 +6154,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Jalan lurus terus",
         mnemonic: "まっすぐ (lurus) + 行って ください.",
         speakText: "まっすぐいってください",
+        speakMode: 'example',
       },
       {
         symbol: "あけて ください",
@@ -5886,6 +6162,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tolong buka (Grup 2)",
         mnemonic: "あけます (membuka) termasuk Grup 2 sehingga menjadi あけて: ドア を 開けて ください.",
         speakText: "ドアをあけてください",
+        speakMode: 'example',
       },
       {
         symbol: "次の角 (つぎのかど)",
@@ -5893,6 +6170,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tikungan / sudut jalan berikutnya",
         mnemonic: "次の 角 を 右 に 曲がってください.",
         speakText: "つぎのかどをみぎへまがってください",
+        speakMode: 'example',
       },
       {
         symbol: "橋 (はし) を わたります",
@@ -5900,6 +6178,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Menyeberangi jembatan",
         mnemonic: "Partikel lintasan (jalan, jembatan, lampu merah) selalu memakai を.",
         speakText: "はしをわたります",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Menyeberangi jembatan/jalan dan menyusuri jalan memakai partikel を di depan kata kerja gerak (橋をわたります).",
@@ -5915,6 +6194,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Menulis (かきます → かいて)",
         mnemonic: "Bunyi き sebelum ます berubah jadi いて; ぎ jadi いで (およぎます → およいで).",
         speakText: "かいてください",
+        speakMode: 'example',
       },
       {
         symbol: "たべて・見て (Grup 2)",
@@ -5922,6 +6202,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Makan / Lihat",
         mnemonic: "Semua kata kerja Grup 2 cukup buang ます lalu tambah て.",
         speakText: "たべてください",
+        speakMode: 'example',
       },
       {
         symbol: "して・きて (Grup 3)",
@@ -5929,6 +6210,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Melakukan (します → して) / Datang (きます → きて)",
         mnemonic: "Dua kata kerja tak beraturan Grup 3 sangat pendek dan mudah dihafal.",
         speakText: "してください",
+        speakMode: 'example',
       },
       {
         symbol: "のんで・読んで (mi/bi/ni)",
@@ -5936,6 +6218,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Minum / Baca",
         mnemonic: "Bunyi み・び・に sebelum ます melebur menjadi んで: のんで, よんで, しんで.",
         speakText: "ほんをよんでください",
+        speakMode: 'example',
       },
       {
         symbol: "まって (i/chi/ri)",
@@ -5943,6 +6226,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tunggu (まちます → まって)",
         mnemonic: "Bunyi い・ち・り berubah menjadi って: ちょっと まって ください.",
         speakText: "ちょっとまってください",
+        speakMode: 'example',
       },
       {
         symbol: "いって (Pengecualian)",
@@ -5972,6 +6256,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Menyeberang",
         mnemonic: "Contoh: はし を わたって ください (Silakan seberangi jembatan).",
         speakText: "はしをわたってください",
+        speakMode: 'example',
       },
       {
         symbol: "しんごう",
@@ -5985,7 +6270,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         reading: "kado / kousaten",
         meaning: "Sudut tikungan / Perempatan jalan",
         mnemonic: "つぎ の かど を ひだり へ まがってください.",
-        speakText: "こうさてん",
+        speakText: "かど、こうさてん",
       },
       {
         symbol: "まっすぐ行ってください",
@@ -5993,6 +6278,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Silakan jalan lurus",
         mnemonic: "Ungkapan pertama yang sering dipakai saat memandu orang.",
         speakText: "まっすぐいってください",
+        speakMode: 'example',
       },
       {
         symbol: "みち",
@@ -6000,6 +6286,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Jalan / Jalan raya",
         mnemonic: "Contoh: この みち を まっすぐ いきます.",
         speakText: "このみちをまっすぐいきます",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Belok menggunakan arah へ/に (右へ まがる), sedangkan menyeberang/menyusuri jalan menggunakan を (みちを わたる).",
@@ -6015,6 +6302,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Jalan lurus terus",
         mnemonic: "この みち を まっすぐ いってください.",
         speakText: "このみちをまっすぐいってください",
+        speakMode: 'example',
       },
       {
         symbol: "こうさてん・しんごう",
@@ -6022,6 +6310,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Perempatan / Lampu lalu lintas",
         mnemonic: "しんごう を ひだり へ まがります.",
         speakText: "しんごうをひだりへまがります",
+        speakMode: 'example',
       },
       {
         symbol: "こうばん",
@@ -6043,6 +6332,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Di seberang",
         mnemonic: "くすりや は はなや の むかい に あります (Apotek di seberang toko bunga).",
         speakText: "はなやのむかいにあります",
+        speakMode: 'example',
       },
       {
         symbol: "みぎがわ・左に",
@@ -6050,6 +6340,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Di sisi kanan / Di sebelah kiri",
         mnemonic: "Tambah がわ (-gawa) berarti \"sisi/sebelah\": みぎがわ に あります.",
         speakText: "みぎがわにあります",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Pintu keluar stasiun selalu berakhiran \"-guchi\" (口): ひがしぐち (timur), にしぐち (barat), みなみぐち (selatan), きたぐち (utara).",
@@ -6065,6 +6356,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tolong pergi ...",
         mnemonic: "Ingat bentuk pengecualian: いそいで えき へ 行って ください.",
         speakText: "いってください",
+        speakMode: 'example',
       },
       {
         symbol: "もう一度 ゆっくり",
@@ -6072,6 +6364,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sekali lagi pelan-pelan",
         mnemonic: "すみませんが、もう いちど ゆっくり 言って ください (Minta lawan bicara mengulang).",
         speakText: "もういちどゆっくりいってください",
+        speakMode: 'example',
       },
       {
         symbol: "書いて ください",
@@ -6079,6 +6372,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tolong tulis",
         mnemonic: "ここ に 名前 を 書いて ください.",
         speakText: "ここになまえをかいてください",
+        speakMode: 'example',
       },
       {
         symbol: "すみません、えきは どこですか",
@@ -6100,6 +6394,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Terima kasih banyak",
         mnemonic: "Selalu tutup percakapan bertanya jalan dengan どうも ありがとう ございます.",
         speakText: "どうもありがとうございます",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Bila tidak menangkap petunjuk arah orang Jepang, ucapkan \"すみませんが、もう いちど ゆっくり 言って ください.\"",
@@ -6122,6 +6417,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tinggal / menetap",
         mnemonic: "Tempat tinggal ditandai partikel に: ジャカルタ に 住んでいます.",
         speakText: "すんでいます",
+        speakMode: 'example',
       },
       {
         symbol: "持っています (もっています)",
@@ -6129,6 +6425,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Memiliki / sedang membawa",
         mnemonic: "Contoh: わたし は じしょ を もっています (Saya punya/membawa kamus).",
         speakText: "もっています",
+        speakMode: 'example',
       },
       {
         symbol: "傘を持って",
@@ -6136,6 +6433,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Membawa payung",
         mnemonic: "傘 (kasa = payung) を 持って います.",
         speakText: "かさをもっています",
+        speakMode: 'example',
       },
       {
         symbol: "車を持って",
@@ -6143,6 +6441,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Memiliki mobil",
         mnemonic: "Kepemilikan jangka panjang (punya mobil/rumah) juga memakai 持っています.",
         speakText: "くるまをもっています",
+        speakMode: 'example',
       },
       {
         symbol: "知って います",
@@ -6150,6 +6449,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tahu / mengenal",
         mnemonic: "Status mengenal seseorang memakai Bentuk-TE + います: その人 を 知っています.",
         speakText: "しっています",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Pengecualian penting N5: \"Tahu\" = 知って います, tetapi \"Tidak tahu\" = 知りません (BUKAN 知っていません)!",
@@ -6165,6 +6465,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bangun, lalu minum",
         mnemonic: "Kata kerja depan pakai Bentuk-TE, sedangkan waktu kalimat ditentukan kata kerja paling akhir.",
         speakText: "おきて、コーヒーをのみます",
+        speakMode: 'example',
       },
       {
         symbol: "しごと を して、かえります",
@@ -6179,6 +6480,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Berbelanja, lalu ...",
         mnemonic: "Kata kerja akhir menentukan lampau: かいものを して、えいがを みました.",
         speakText: "かいものをしてえいがをみました",
+        speakMode: 'example',
       },
       {
         symbol: "かえって、シャワー",
@@ -6186,6 +6488,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pulang, lalu mandi shower",
         mnemonic: "かえります → かえって; あびます = mandi shower.",
         speakText: "うちへかえってシャワーをあびます",
+        speakMode: 'example',
       },
       {
         symbol: "～てから",
@@ -6193,6 +6496,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Setelah selesai ..., baru ...",
         mnemonic: "Lebih menekankan syarat urutan \"harus beres dulu baru lanjut\": しごとを おわってから.",
         speakText: "おわってから",
+        speakMode: 'example',
       },
       {
         symbol: "田中さん を 知っています",
@@ -6200,6 +6504,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Mengenal Tuan Tanaka",
         mnemonic: "Objek orang yang dikenal tetap memakai partikel を.",
         speakText: "たなかさんをしっています",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Waktu (sekarang vs lampau) hanya dipasang di kata kerja PALING BELAKANG; kata kerja Bentuk-TE di depan ikut menyesuaikan.",
@@ -6215,6 +6520,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sedang berlangsung saat ini ATAU status menetap",
         mnemonic: "Makna bergantung jenis kata kerja: makan/baca = sedang; menikah/tinggal = status.",
         speakText: "しています",
+        speakMode: 'example',
       },
       {
         symbol: "べんきょうして います",
@@ -6222,6 +6528,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sedang belajar (aksi sekarang)",
         mnemonic: "Sering disertai kata waktu いま (sekarang): いま テレビを 見ています.",
         speakText: "いまべんきょうしています",
+        speakMode: 'example',
       },
       {
         symbol: "テレビ を 見ています",
@@ -6229,6 +6536,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sedang menonton TV",
         mnemonic: "lihat/tonton = みます → みています.",
         speakText: "いまテレビをみています",
+        speakMode: 'example',
       },
       {
         symbol: "とうきょう に すんで います",
@@ -6279,6 +6587,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Setelah pekerjaan selesai",
         mnemonic: "Subjek peristiwa (仕事) memakai が sebelum 終わります: 仕事 が 終わってから 飲みに 行きます.",
         speakText: "しごとがおわってから",
+        speakMode: 'example',
       },
       {
         symbol: "～て、～て、～ます",
@@ -6286,6 +6595,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Merangkai banyak kegiatan berurutan",
         mnemonic: "Contoh: あさ おきて、シャワーを あびて、かいしゃへ いきます.",
         speakText: "あさおきてシャワーをあびます",
+        speakMode: 'example',
       },
       {
         symbol: "ジョギング を します",
@@ -6300,6 +6610,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Mandi berendam (di bak)",
         mnemonic: "Masuk ke bak mandi memakai はいります (+ に): うちへ 帰ってから お風呂に 入ります.",
         speakText: "おふろにはいります",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Mandi berendam ala Jepang memakai おふろ に はいります (dengan partikel に), sedangkan mandi pancuran memakai シャワー を あびます (dengan を).",
@@ -6322,6 +6633,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sedang turun hujan",
         mnemonic: "Cuaca berlangsung saat ini (hujan/salju turun) memakai ～ています.",
         speakText: "いまあめがふっています",
+        speakMode: 'example',
       },
       {
         symbol: "でんわ を かけて います",
@@ -6336,6 +6648,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sedang makan",
         mnemonic: "すずきさん は いま ひるごはん を たべて います.",
         speakText: "ひるごはんをたべています",
+        speakMode: 'example',
       },
       {
         symbol: "けっこん して います",
@@ -6343,6 +6656,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sudah menikah",
         mnemonic: "あね は けっこん して います (Kakak perempuan saya sudah menikah).",
         speakText: "あねはけっこんしています",
+        speakMode: 'example',
       },
       {
         symbol: "くすり を のんでから",
@@ -6350,6 +6664,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Setelah minum obat, ...",
         mnemonic: "Contoh urutan: 薬を 飲んでから 寝ます.",
         speakText: "くすりをのんでからねます",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Pengecualian pelafalan: ふります (turun hujan/salju) menjadi ふって います, dan かけます (menelepon) menjadi かけて います.",
@@ -6365,6 +6680,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Setelah makan (urutan waktu)",
         mnemonic: "ひるごはん を 食べてから かえります.",
         speakText: "ひるごはんをたべてからかえります",
+        speakMode: 'example',
       },
       {
         symbol: "飲んでいます",
@@ -6372,6 +6688,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sedang minum",
         mnemonic: "いま ともだちと カフェで コーヒーを 飲んでいます.",
         speakText: "コーヒーをのんでいます",
+        speakMode: 'example',
       },
       {
         symbol: "おきてから",
@@ -6379,6 +6696,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Setelah bangun tidur",
         mnemonic: "おきてから、みずを 飲みます.",
         speakText: "おきてからみずをのみます",
+        speakMode: 'example',
       },
       {
         symbol: "べんきょう しています",
@@ -6386,6 +6704,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sedang belajar",
         mnemonic: "いま にほんご を べんきょう しています.",
         speakText: "いまにほんごをべんきょうしています",
+        speakMode: 'example',
       },
       {
         symbol: "ふって いますか",
@@ -6393,6 +6712,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Apakah sedang turun (hujan/salju)?",
         mnemonic: "Untuk bertanya apakah suatu aksi sedang berlangsung, cukup tambah か di belakang います.",
         speakText: "あめがふっていますか",
+        speakMode: 'example',
       },
       {
         symbol: "ゆき が ふって います",
@@ -6400,6 +6720,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Salju sedang turun",
         mnemonic: "Contoh laporan cuaca: いま 雨／雪 が 降って います.",
         speakText: "いまゆきがふっています",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Dalam ～てから, aksi di depan harus tuntas sebelum aksi kedua mulai; dalam ～ています, aksi masih terus berlangsung sekarang.",
@@ -6436,6 +6757,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tidak minum (のみます → のまない)",
         mnemonic: "Huruf kolom -i sebelum ます digeser ke kolom -a: み → ま + ない.",
         speakText: "お酒を飲まないでください",
+        speakMode: 'example',
       },
       {
         symbol: "吸っては いけません",
@@ -6443,6 +6765,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Dilarang merokok (aturan tegas)",
         mnemonic: "Untuk larangan aturan tempat umum pakai Bentuk-TE + はいけません.",
         speakText: "たばこをすってはいけません",
+        speakMode: 'example',
       },
       {
         symbol: "書かない (き→か)",
@@ -6450,6 +6773,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tidak menulis (書きます → 書かない)",
         mnemonic: "Grup 1 (き→か): 書きます → 書かない. Untuk larangan halus pakai ～ないでください: ここで たばこを 吸わないで ください.",
         speakText: "かかない",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Trik Grup 1 Bentuk-NAI: ubah bunyi i sebelum ます ke bunyi a + ない, KECUALI bila bunyinya vokal \"i\" tunggal (かいます) maka berubah jadi わ (かわない).",
@@ -6465,6 +6789,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bolehkah saya ...? (meminta izin)",
         mnemonic: "Sambung Bentuk-TE + も いいですか: しゃしん を とっても いいですか.",
         speakText: "とってもいいですか",
+        speakMode: 'example',
       },
       {
         symbol: "～ては いけません",
@@ -6472,6 +6797,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tidak boleh / Dilarang ...",
         mnemonic: "Menyatakan larangan tegas di ruang publik: この へや に はいって は いけません.",
         speakText: "はいってはいけません",
+        speakMode: 'example',
       },
       {
         symbol: "つかっても いいですか",
@@ -6500,6 +6826,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bolehkah pakai?",
         mnemonic: "Bisa dijawab ramah: はい、いいですよ (Ya, silakan).",
         speakText: "つかってもいいですか",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Gunakan Bentuk-TE yang sama persis untuk kedua pola ini: + も いいですか (izin) dan + は いけません (larangan).",
@@ -6515,6 +6842,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tidak boleh / Dilarang ...",
         mnemonic: "Contoh papan peringatan: しゃしん を とっては いけません.",
         speakText: "とってはいけません",
+        speakMode: 'example',
       },
       {
         symbol: "遊んでは いけません",
@@ -6522,6 +6850,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Dilarang bermain di sini",
         mnemonic: "あそびます (bermain) bentuk-TE nya あそんで.",
         speakText: "ここであそんではいけません",
+        speakMode: 'example',
       },
       {
         symbol: "かかない (kolom -a + ない)",
@@ -6543,6 +6872,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Jangan lupa / Jangan khawatir",
         mnemonic: "Grup 3 します berubah menjadi しない → 心配 しないで ください.",
         speakText: "しんぱいしないでください",
+        speakMode: 'example',
       },
       {
         symbol: "こない (きます → こない)",
@@ -6565,6 +6895,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bolehkah saya ...?",
         mnemonic: "Meminta izin foto: しゃしん を とっても いい ですか.",
         speakText: "とってもいいですか",
+        speakMode: 'example',
       },
       {
         symbol: "すわっても いいですか",
@@ -6572,6 +6903,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bolehkah saya duduk?",
         mnemonic: "ここ に すわっても いいですか.",
         speakText: "ここにすわってもいいですか",
+        speakMode: 'example',
       },
       {
         symbol: "はい、いいですよ",
@@ -6586,6 +6918,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Dilarang merokok",
         mnemonic: "Rambu sangat umum di stasiun, restoran, dan gedung Jepang.",
         speakText: "きんえん",
+        speakMode: 'example',
       },
       {
         symbol: "とめては いけません",
@@ -6593,6 +6926,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Dilarang memarkir / menghentikan",
         mnemonic: "ここ に くるま を とめては いけません (Dilarang parkir di sini).",
         speakText: "くるまをとめてはいけません",
+        speakMode: 'example',
       },
       {
         symbol: "入っても いいですか",
@@ -6600,6 +6934,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bolehkah masuk?",
         mnemonic: "はいります (masuk) termasuk Grup 1 berakhir り → はいって.",
         speakText: "はいってもいいですか",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Kata はいります (masuk) terlihat seperti berakhiran -iru, TETAPI termasuk Grup 1 sehingga Bentuk-TE nya adalah はいって.",
@@ -6615,6 +6950,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Jangan lupa",
         mnemonic: "しりょう を わすれないで ください (Tolong jangan lupa dokumennya).",
         speakText: "しりょうをわすれないでください",
+        speakMode: 'example',
       },
       {
         symbol: "いわないで・はなさないで",
@@ -6622,6 +6958,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Jangan katakan / Jangan berbicara (keras)",
         mnemonic: "いいます → いわない; はなします → はなさない.",
         speakText: "はなさないでください",
+        speakMode: 'example',
       },
       {
         symbol: "つかわないで",
@@ -6629,6 +6966,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Jangan menggunakan",
         mnemonic: "けいたいでんわ を つかわないで ください (Jangan memakai ponsel).",
         speakText: "つかわないでください",
+        speakMode: 'example',
       },
       {
         symbol: "みないで ください",
@@ -6636,6 +6974,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tolong jangan melihat",
         mnemonic: "みます (Grup 2) → みない: こたえ を みないで ください.",
         speakText: "こたえをみないでください",
+        speakMode: 'example',
       },
       {
         symbol: "すてないで",
@@ -6643,6 +6982,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Jangan membuang",
         mnemonic: "こうえん に ゴミ を すてないで ください.",
         speakText: "ゴミをすてないでください",
+        speakMode: 'example',
       },
       {
         symbol: "わかりました・入らないで",
@@ -6650,6 +6990,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Baik, saya mengerti / Jangan masuk",
         mnemonic: "はい、わかりました menjawab instruksi; はいります → はいらないで ください.",
         speakText: "はい、わかりました",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Aturan vokal わ hanya muncul ketika batang kata sebelum ます berakhir dengan huruf vokal (いいます → いわない, かいます → かわない, つかいます → つかわない).",
@@ -6665,6 +7006,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Dilarang memotret",
         mnemonic: "Aturan museum: ここで しゃしんを とっては いけません.",
         speakText: "しゃしんをとってはいけません",
+        speakMode: 'example',
       },
       {
         symbol: "つかっても いいですか",
@@ -6672,6 +7014,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bolehkah memakai ...?",
         mnemonic: "すみません、この ペンを つかっても いいですか.",
         speakText: "このペンをつかってもいいですか",
+        speakMode: 'example',
       },
       {
         symbol: "入っても いいですか",
@@ -6679,6 +7022,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bolehkah masuk?",
         mnemonic: "Ketuk pintu ruang kerja lalu tanya: へや に 入っても いいですか.",
         speakText: "へやにはいってもいいですか",
+        speakMode: 'example',
       },
       {
         symbol: "すわないで ください",
@@ -6686,6 +7030,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tolong jangan merokok",
         mnemonic: "すいます → すわない: ここで たばこを すわないで ください.",
         speakText: "たばこをすわないでください",
+        speakMode: 'example',
       },
       {
         symbol: "すみません、ちょっと…",
@@ -6693,6 +7038,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Maaf, agak kurang boleh / tidak bisa ...",
         mnemonic: "Menolak izin secara lebih halus daripada berkata \"いけません\" langsung kepada tamu/atasan.",
         speakText: "すみませんちょっといけません",
+        speakMode: 'example',
       },
       {
         symbol: "どうぞ お入り ください",
@@ -6700,6 +7046,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Silakan masuk (sopan)",
         mnemonic: "Bentuk ramah dan hormat mempersilakan tamu masuk ruangan.",
         speakText: "どうぞおはいりください",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Saat menolak permintaan izin teman atau tamu, awali dengan \"すみません、ちょっと…\" agar tetap sopan.",
@@ -6715,6 +7062,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tangan",
         mnemonic: "Contoh: しごとの まえ に 手 を あらいます (Mencuci tangan sebelum kerja).",
         speakText: "てをあらいます",
+        speakMode: 'example',
       },
       {
         symbol: "入らないで ください",
@@ -6722,6 +7070,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tolong jangan masuk / berendam",
         mnemonic: "Anjuran dokter saat demam: きょう は おふろ に 入らないで ください.",
         speakText: "おふろにはいらないでください",
+        speakMode: 'example',
       },
       {
         symbol: "病院 (びょういん)",
@@ -6729,6 +7078,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Rumah sakit",
         mnemonic: "病 (sakit) + 院 (institusi). Beda vokal panjang dari びよういん (salon).",
         speakText: "びょういん",
+        speakMode: 'example',
       },
       {
         symbol: "足 (あし)",
@@ -6736,6 +7086,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Kaki",
         mnemonic: "Melaporkan sakit kaki: 足 が 痛い です (ashi ga itai desu).",
         speakText: "あしがいたいです",
+        speakMode: 'example',
       },
       {
         symbol: "痛い (いたい)",
@@ -6743,6 +7094,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sakit / Nyeri (Sifat-I)",
         mnemonic: "Pola baku keluhan tubuh: [Bagian Tubuh] が 痛い です.",
         speakText: "いたいです",
+        speakMode: 'example',
       },
       {
         symbol: "目 (め)",
@@ -6750,6 +7102,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Mata",
         mnemonic: "Contoh keluhan: 昨日 から 目 が 痛い です (Mata sakit sejak kemarin).",
         speakText: "めがいたいです",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Untuk menyebutkan bagian tubuh mana yang terasa sakit, selalu tandai dengan partikel が di depan いたい です.",
@@ -6765,6 +7118,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sakit kepala / pusing",
         mnemonic: "Bagian tubuh + が + いたいです.",
         speakText: "あたまがいたいです",
+        speakMode: 'example',
       },
       {
         symbol: "ねつ・おなか",
@@ -6772,6 +7126,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Demam / Perut",
         mnemonic: "ねつ が あって、おなか も いたいです.",
         speakText: "ねつがあります",
+        speakMode: 'example',
       },
       {
         symbol: "かぜ を ひきました",
@@ -6786,6 +7141,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Penyakit (病) + Institusi (院) = Rumah sakit",
         mnemonic: "病院 (byouin) dibaca tanpa jeda ekstra.",
         speakText: "びょういん",
+        speakMode: 'example',
       },
       {
         symbol: "熱 (ねつ) が あります",
@@ -6793,6 +7149,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Demam / Suhu badan naik",
         mnemonic: "Demam memakai kata kerja kepemilikan あります.",
         speakText: "ねつがあります",
+        speakMode: 'example',
       },
       {
         symbol: "食後に薬を飲んで",
@@ -6800,6 +7157,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Minumlah obat setelah makan",
         mnemonic: "食後 = setelah makan, 薬 (くすり) = obat. Obat di Jepang selalu \"diminum\" (のみます)!",
         speakText: "しょくごにくすりをのんでください",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Dalam bahasa Jepang, makan/minum obat (pil sekalipun) dan mengisap rokok memakai kata kerja のみます / すいます (tidak memakai たべます!).",
@@ -6815,6 +7173,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Harus melakukan ... (kewajiban)",
         mnemonic: "Ambil Bentuk-NAI, buang い, ganti dengan ければなりません: のまない → のまなければなりません.",
         speakText: "のまなければなりません",
+        speakMode: 'example',
       },
       {
         symbol: "病院 へ 行かなければ",
@@ -6822,6 +7181,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Harus pergi ke rumah sakit",
         mnemonic: "いきます → いかない → 行かなければ なりません.",
         speakText: "びょういんへいかなければなりません",
+        speakMode: 'example',
       },
       {
         symbol: "～なくても いいです",
@@ -6829,6 +7189,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tidak perlu / Boleh tidak ...",
         mnemonic: "Buang い pada Bentuk-NAI lalu tambah くてもいいです: こない → こなくてもいいです.",
         speakText: "こなくてもいいです",
+        speakMode: 'example',
       },
       {
         symbol: "払わなくても いいです",
@@ -6836,6 +7197,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tidak perlu membayar",
         mnemonic: "はらいます → はらわない → 払わなくても いいです.",
         speakText: "はらわなくてもいいです",
+        speakMode: 'example',
       },
       {
         symbol: "残業 (ざんぎょう)",
@@ -6843,6 +7205,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Lembur kerja",
         mnemonic: "きょう は 残業 しなければ なりません (Hari ini harus lembur).",
         speakText: "ざんぎょうしなければなりません",
+        speakMode: 'example',
       },
       {
         symbol: "いつ まで に",
@@ -6850,6 +7213,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Paling lambat kapan?",
         mnemonic: "Batas akhir tenggat waktu menggunakan まで に (berbeda dengan まで \"terus sampai\").",
         speakText: "いつまでにださなければなりませんか",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Keduanya berasal dari Bentuk-NAI (hilangkan い terakhir): + ければなりません = WAJIB | + くてもいいです = TIDAK PERLU.",
@@ -6872,6 +7236,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Mengalami demam",
         mnemonic: "Tambahkan periode sejak kapan memakai から: きのう から 熱が あります.",
         speakText: "きのうからねつがあります",
+        speakMode: 'example',
       },
       {
         symbol: "目 (め)",
@@ -6879,6 +7244,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Mata",
         mnemonic: "Kanji 目 berbentuk mata tegak bersekat 3 bagian.",
         speakText: "め",
+        speakMode: 'example',
       },
       {
         symbol: "かぜ を ひきました",
@@ -6900,6 +7266,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tenggorokan",
         mnemonic: "のど が 痛い です (Tenggorokan sakit).",
         speakText: "のどがいたいです",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Sebutkan durasi gejala sakit dengan [Waktu] から: きのう から 熱が あります (Demam sejak kemarin).",
@@ -6915,6 +7282,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Harus minum",
         mnemonic: "まいにち くすり を のまなければ なりません.",
         speakText: "まいにちくすりをのまなければなりません",
+        speakMode: 'example',
       },
       {
         symbol: "おきなくても いいです",
@@ -6922,6 +7290,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tidak perlu bangun",
         mnemonic: "あした は やすみ ですから、早く おきなくても いいです.",
         speakText: "はやくおきなくてもいいです",
+        speakMode: 'example',
       },
       {
         symbol: "ぬがなければ なりません",
@@ -6929,6 +7298,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Harus melepas (sepatu)",
         mnemonic: "ぬぎます → ぬがない → ぬがなければ なりません.",
         speakText: "くつをぬがなければなりません",
+        speakMode: 'example',
       },
       {
         symbol: "早く起きなければ",
@@ -6936,6 +7306,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Harus bangun pagi/cepat",
         mnemonic: "明日 早く 起きなければ なりません.",
         speakText: "あしたはやくおきなければなりません",
+        speakMode: 'example',
       },
       {
         symbol: "行かなくても いいです",
@@ -6943,6 +7314,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tidak usah pergi",
         mnemonic: "日曜日 は 学校 へ 行かなくても いいです.",
         speakText: "がっこうへいかなくてもいいです",
+        speakMode: 'example',
       },
       {
         symbol: "見せなければ なりません",
@@ -6950,6 +7322,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Harus menunjukkan",
         mnemonic: "パスポート を 見せなければ なりません.",
         speakText: "パスポートをみせなければなりません",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Jangan tertukar: ～てはいけません artinya \"dilarang melakukan\", sedangkan ～なくてもいいです artinya \"tidak wajib melakukan\".",
@@ -6965,6 +7338,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tidak perlu belajar",
         mnemonic: "Bentuk-NAI dari 勉強します adalah 勉強しない → 勉強しなくてもいいです.",
         speakText: "べんきょうしなくてもいいです",
+        speakMode: 'example',
       },
       {
         symbol: "どうしましたか",
@@ -6979,6 +7353,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Harus beristirahat",
         mnemonic: "Sebab-akibat dengan から: ねつが あります から、休まなければ なりません.",
         speakText: "やすまなければなりません",
+        speakMode: 'example',
       },
       {
         symbol: "いたくて、ねつが あります",
@@ -6986,6 +7361,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sakit dan ada demam",
         mnemonic: "Sambungkan keluhan Sifat-I いたい menjadi Bentuk-TE (いたくて) untuk merangkai gejala.",
         speakText: "あたまがいたくてねつがあります",
+        speakMode: 'example',
       },
       {
         symbol: "一日に三回",
@@ -6993,6 +7369,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tiga kali dalam sehari (dosis obat)",
         mnemonic: "Frekuensi per periode memakai に: 一日 に 三回 飲んで ください.",
         speakText: "いちにちにさんかいのんでください",
+        speakMode: 'example',
       },
       {
         symbol: "どうぞ お大事に (おだいじに)",
@@ -7000,6 +7377,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Semoga lekas sembuh / jaga kesehatan baik-baik",
         mnemonic: "Ucapan perpisahan hangat khusus kepada orang yang sedang sakit/kurang sehat.",
         speakText: "どうぞおだいじに",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Saat berpisah dengan teman atau kolega yang sedang sakit, ucapkan どうぞ お大事に (bukan おげんきで).",
@@ -7015,6 +7393,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Murah dan enak (Sifat-I + -くて)",
         mnemonic: "Untuk menyambung dua Sifat-I, ganti huruf い terakhir sifat pertama menjadi くて.",
         speakText: "やすくておいしい",
+        speakMode: 'example',
       },
       {
         symbol: "静かで きれい",
@@ -7022,6 +7401,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tenang dan indah (Sifat-Na + で)",
         mnemonic: "Sifat-Na (tanpa な) memakai partikel で saat disambungkan ke sifat berikutnya.",
         speakText: "しずかできれい",
+        speakMode: 'example',
       },
       {
         symbol: "明るくて 広い",
@@ -7029,6 +7409,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Terang dan luas",
         mnemonic: "この 部屋は 明るくて 広いです (Kamar ini terang dan luas).",
         speakText: "あかるくてひろいです",
+        speakMode: 'example',
       },
       {
         symbol: "明るくて (あかるくて)",
@@ -7036,6 +7417,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Terang dan ... (bentuk sambung あかるい)",
         mnemonic: "Buang い pada あかるい lalu tambahkan くて.",
         speakText: "あかるくて",
+        speakMode: 'example',
       },
       {
         symbol: "大きくて 重い",
@@ -7043,6 +7425,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Besar dan berat",
         mnemonic: "Bisa menyambungkan lebih dari satu Sifat-I dengan nuansa sejalan.",
         speakText: "おおきくておもい",
+        speakMode: 'example',
       },
       {
         symbol: "いい → よくて",
@@ -7050,6 +7433,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bagus dan ... (pengecualian いい)",
         mnemonic: "Selalu gunakan pangkal よ pada いい sehingga menjadi よくて (bukan いくて).",
         speakText: "よくて",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Sifat-I memakai -くて (やすい → やすくて), sedangkan Sifat-Na & Kata Benda memakai で (しずか → しずかで).",
@@ -7065,6 +7449,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Mahasiswa dan orang Indonesia",
         mnemonic: "Kata benda juga disambungkan dengan で: アリさんは がくせい で、インドネシア人です.",
         speakText: "がくせいでインドネシアじんです",
+        speakMode: 'example',
       },
       {
         symbol: "難しいですが、面白い",
@@ -7072,6 +7457,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sulit, tetapi menarik",
         mnemonic: "Jika dua sifat bertolak belakang (negatif vs positif), hubungkan dengan が (\"tetapi\").",
         speakText: "むずかしいですがおもしろいです",
+        speakMode: 'example',
       },
       {
         symbol: "優しくて 元気",
@@ -7079,6 +7465,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ramah dan ceria",
         mnemonic: "先生は やさしくて げんき です (Guru itu ramah dan ceria).",
         speakText: "やさしくてげんき",
+        speakMode: 'example',
       },
       {
         symbol: "暗く なりました",
@@ -7086,6 +7473,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Menjadi gelap",
         mnemonic: "Perubahan sifat-I memakai bentuk -く + なります (くらくなります).",
         speakText: "くらくなりました",
+        speakMode: 'example',
       },
       {
         symbol: "親切な (しんせつな)",
@@ -7093,6 +7481,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ramah / baik hati",
         mnemonic: "田中さんは とても 親切な 人です (Tanaka orang yang sangat baik hati).",
         speakText: "しんせつなひと",
+        speakMode: 'example',
       },
       {
         symbol: "便利で、いい (べんりで)",
@@ -7100,6 +7489,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Praktis dan bagus",
         mnemonic: "この 辞書は 便利で、いいです (Kamus ini praktis dan bagus).",
         speakText: "べんりでいいです",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Sifat-Na di depan Kata Benda wajib memakai な (親切な人), tetapi saat disambung ke klausa lain memakai で (親切で、いい人).",
@@ -7115,6 +7505,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Menjadi ... (untuk Sifat-I)",
         mnemonic: "Hapus い lalu tambahkan く なります: あたたかい → あたたかくなります.",
         speakText: "あたたかくなります",
+        speakMode: 'example',
       },
       {
         symbol: "涼しく なりました",
@@ -7122,6 +7513,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sudah menjadi sejuk",
         mnemonic: "涼しい (sejuk) → 涼しく なりました.",
         speakText: "すずしくなりました",
+        speakMode: 'example',
       },
       {
         symbol: "寒く なりました",
@@ -7129,6 +7521,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sudah menjadi dingin",
         mnemonic: "寒い (dingin) → 寒く なりました.",
         speakText: "さむくなりました",
+        speakMode: 'example',
       },
       {
         symbol: "～に なります",
@@ -7136,6 +7529,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Menjadi ... (untuk Sifat-Na & Kata Benda)",
         mnemonic: "Sifat-Na (元気) dan Kata Benda (医者) memakai に: 元気になります, 医者になります.",
         speakText: "げんきになります",
+        speakMode: 'example',
       },
       {
         symbol: "上手に なりました",
@@ -7143,6 +7537,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sudah menjadi mahir",
         mnemonic: "日本語が 上手に なりました ね (Bahasa Jepangmu sudah jadi mahir ya).",
         speakText: "じょうずになりました",
+        speakMode: 'example',
       },
       {
         symbol: "いい → よく なります",
@@ -7150,6 +7545,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Menjadi lebih baik",
         mnemonic: "Pengecualian mutlak: ubah いい menjadi よく なります.",
         speakText: "よくなります",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Ingat pasangan tetap: Sifat-I pakai く なります (さむくなります), sedangkan Sifat-Na & Kata Benda pakai に なります (げんきになります).",
@@ -7172,6 +7568,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Luas dan terang",
         mnemonic: "この 部屋は 広くて 明るいです.",
         speakText: "ひろくてあかるい",
+        speakMode: 'example',
       },
       {
         symbol: "静かで きれいな 町",
@@ -7179,6 +7576,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Kota yang tenang dan indah",
         mnemonic: "Sifat pertama pakai で, sifat terakhir sebelum kata benda tetap pakai な.",
         speakText: "しずかできれいなまち",
+        speakMode: 'example',
       },
       {
         symbol: "親切で 面白い 人",
@@ -7186,6 +7584,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Orang yang ramah dan menarik",
         mnemonic: "Gabungan Sifat-Na (親切で) ke Sifat-I (面白い) di depan kata benda 人.",
         speakText: "しんせつでおもしろいひと",
+        speakMode: 'example',
       },
       {
         symbol: "優しくて 親切",
@@ -7193,6 +7592,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Baik hati dan ramah",
         mnemonic: "田中さんは 親切で やさしい です.",
         speakText: "しんせつでやさしい",
+        speakMode: 'example',
       },
       {
         symbol: "頭が よくて",
@@ -7200,6 +7600,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pintar / cerdas dan ...",
         mnemonic: "あたまがいい saat disambung berubah menjadi あたまが よくて.",
         speakText: "あたまがよくて",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Untuk menghubungkan dua pujian sejalan gunakan -くて/-で; jangan pernah memakai と untuk menyambung kata sifat.",
@@ -7215,6 +7616,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Menjadi hangat",
         mnemonic: "春になりました。あたたかく なりましたね (Sudah musim semi, jadi hangat ya).",
         speakText: "あたたかくなりました",
+        speakMode: 'example',
       },
       {
         symbol: "にぎやかに なりました",
@@ -7229,6 +7631,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Perlahan-lahan menjadi hangat",
         mnemonic: "Kata keterangan だんだん (\"berangsur-angsur\") sering dipasangkan dengan なります.",
         speakText: "だんだんあたたかくなりました",
+        speakMode: 'example',
       },
       {
         symbol: "弟は 医者に なりました",
@@ -7236,6 +7639,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Adik laki-laki menjadi dokter",
         mnemonic: "Profesi adalah kata benda → pakai partikel に + なりました.",
         speakText: "おとうとはいしゃになりました",
+        speakMode: 'example',
       },
       {
         symbol: "将来 (しょうらい)",
@@ -7243,6 +7647,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Di masa depan",
         mnemonic: "将来 医者に なりたい です (Di masa depan saya ingin menjadi dokter).",
         speakText: "しょうらいいしゃになりたいです",
+        speakMode: 'example',
       },
       {
         symbol: "上手に (じょうずに)",
@@ -7250,6 +7655,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Menjadi mahir / pandai",
         mnemonic: "毎日 勉強して、日本語が 上手に なりました.",
         speakText: "じょうずになりました",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "上手 meskipun terasa seperti sifat dalam bahasa Indonesia, di bahasa Jepang berstatus Sifat-Na → harus 上手に なります (bukan 上手く).",
@@ -7265,6 +7671,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sempit dan gelap",
         mnemonic: "せまい (sempit) + くらい (gelap) → せまくて くらい です.",
         speakText: "せまくてくらい",
+        speakMode: 'example',
       },
       {
         symbol: "新しくて 便利",
@@ -7272,6 +7679,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Baru dan praktis/strategis",
         mnemonic: "この ホテルは あたらしくて べんり です.",
         speakText: "あたらしくてべんり",
+        speakMode: 'example',
       },
       {
         symbol: "慣れて 楽しくなりました",
@@ -7279,6 +7687,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Terbiasa lalu jadi menyenangkan",
         mnemonic: "日本の生活に 慣れて、楽しくなりました.",
         speakText: "なれてたのしくなりました",
+        speakMode: 'example',
       },
       {
         symbol: "来年 先生に なります",
@@ -7286,6 +7695,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tahun depan menjadi guru",
         mnemonic: "Kata benda 先生 + に + なります.",
         speakText: "らいねんせんせいになります",
+        speakMode: 'example',
       },
       {
         symbol: "午後から 暖かく",
@@ -7293,6 +7703,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Mulai sore menjadi hangat",
         mnemonic: "ごご から あたたかく なりました.",
         speakText: "ごごからあたたかくなりました",
+        speakMode: 'example',
       },
       {
         symbol: "きれいで 有名な 町",
@@ -7300,6 +7711,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Kota yang bersih dan terkenal",
         mnemonic: "Ingat: きれい berakhiran い tetapi tergolong Sifat-Na! Sambungnya pakai で.",
         speakText: "きれいでゆうめいなまち",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Waspada きれい (bersih/indah) dan ゆうめい (terkenal): keduanya Sifat-Na walau bunyinya berakhiran -i!",
@@ -7315,6 +7727,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sudah pergi / Tidak pergi (lampau sopan)",
         mnemonic: "Negatif lampau sopan selalu menambahkan でした di belakang ません.",
         speakText: "いきました、いきませんでした",
+        speakMode: 'example',
       },
       {
         symbol: "けさ (今朝)",
@@ -7336,6 +7749,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Membeli → Sudah membeli (Bentuk-TA)",
         mnemonic: "Aturan Bentuk-TA sama persis dengan Bentuk-TE, hanya mengganti て/で menjadi た/だ!",
         speakText: "かった",
+        speakMode: 'example',
       },
       {
         symbol: "新しい 服を 買いました",
@@ -7343,6 +7757,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Membeli baju baru",
         mnemonic: "きのう 本を 買いました (Kemarin membeli buku).",
         speakText: "あたらしいふくをかいました",
+        speakMode: 'example',
       },
       {
         symbol: "飲みましたか",
@@ -7350,6 +7765,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Apakah sudah minum?",
         mnemonic: "Tambahkan か untuk menanyakan kejadian yang sudah berlangsung.",
         speakText: "のみましたか",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Jika sudah hafal Bentuk-TE (かって, のんで, よんで), tinggal ganti て→た / で→だ untuk mendapat Bentuk-TA (かった, のんだ, よんだ)!",
@@ -7365,6 +7781,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Melakukan A, B, dan lain-lain",
         mnemonic: "Bentuk-TA + り pada tiap kata kerja contoh, lalu tutup dengan します/しました.",
         speakText: "えいがをみたりほんをよんだりします",
+        speakMode: 'example',
       },
       {
         symbol: "見たり 読んだり します",
@@ -7372,6 +7789,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Menonton, membaca, dan lain-lain",
         mnemonic: "映画を見たり 本を読んだり します.",
         speakText: "みたりよんだりします",
+        speakMode: 'example',
       },
       {
         symbol: "洗濯したり 料理したり",
@@ -7379,6 +7797,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Mencuci baju dan memasak",
         mnemonic: "Untuk kata kerja する (洗濯する), bentuk-TA-nya menjadi した → したり.",
         speakText: "せんたくしたりりょうりしたり",
+        speakMode: 'example',
       },
       {
         symbol: "飲んだり (のみます)",
@@ -7386,6 +7805,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Minum dan lain-lain",
         mnemonic: "Hati-hati: kata kerja -mi/-bi/-ni memakai -んだり (のんだり, bukan のみたり).",
         speakText: "のんだり",
+        speakMode: 'example',
       },
       {
         symbol: "ないで ください",
@@ -7393,6 +7813,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tolong jangan ...",
         mnemonic: "ここに 車を とめないで ください (Tolong jangan parkir mobil di sini).",
         speakText: "とめないでください",
+        speakMode: 'example',
       },
       {
         symbol: "食べた あとで",
@@ -7400,6 +7821,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Setelah makan ...",
         mnemonic: "Bentuk-TA + あとで menyatakan kejadian yang terjadi setelah aksi sebelumnya selesai.",
         speakText: "たべたあとでさんぽします",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Pola ～たり～たり tidak menyiratkan urutan waktu, sedangkan Bentuk-TA + あとで menegaskan urutan \"setelah A baru B\".",
@@ -7415,6 +7837,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Membaca, menonton, dan lain-lain",
         mnemonic: "本を 読んだり、テレビを 見たり します.",
         speakText: "ほんをよんだりテレビをみたりします",
+        speakMode: 'example',
       },
       {
         symbol: "最後に ～します",
@@ -7422,6 +7845,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Penutup wajib pola -たり",
         mnemonic: "Kalimat ～たり wajib ditutup kata kerja します / しました / したいです.",
         speakText: "したりします",
+        speakMode: 'example',
       },
       {
         symbol: "買い物・散歩 (さんぽ)",
@@ -7429,6 +7853,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Belanja / Jalan santai",
         mnemonic: "買い物をしたり 散歩をしたり します.",
         speakText: "かいもの、さんぽ",
+        speakMode: 'example',
       },
       {
         symbol: "掃除 (そうじ)",
@@ -7436,6 +7861,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bersih-bersih",
         mnemonic: "休みの日は 掃除をしたり、洗濯をしたり します.",
         speakText: "そうじをします",
+        speakMode: 'example',
       },
       {
         symbol: "洗濯 (せんたく)",
@@ -7443,6 +7869,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Mencuci pakaian",
         mnemonic: "洗濯を します (mencuci baju).",
         speakText: "せんたくをします",
+        speakMode: 'example',
       },
       {
         symbol: "～たり したい です",
@@ -7450,6 +7877,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ingin melakukan A, B, dan lain-lain",
         mnemonic: "テニスを したり、えいがを みたり したい です.",
         speakText: "テニスをしたりえいがをみたりしたいです",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Untuk menyatakan \"ingin melakukan beberapa hal seperti A dan B\", cukup ubah penutup します menjadi したいです.",
@@ -7465,6 +7893,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Setelah selesai ...",
         mnemonic: "仕事が 終わった あとで、飲みに 行きます.",
         speakText: "しごとがおわったあとで",
+        speakMode: 'example',
       },
       {
         symbol: "映画を 見た あとで",
@@ -7472,6 +7901,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Setelah menonton film",
         mnemonic: "Selalu gunakan Bentuk-TA (lampau) sebelum あとで meski kejadiannya nanti!",
         speakText: "えいがをみたあとでおちゃをのみました",
+        speakMode: 'example',
       },
       {
         symbol: "行った ことが あります",
@@ -7479,6 +7909,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pernah pergi (pengalaman)",
         mnemonic: "Bentuk-TA + ことが あります menyatakan pengalaman yang pernah dialami.",
         speakText: "にほんへいったことがあります",
+        speakMode: 'example',
       },
       {
         symbol: "登った ことが あります",
@@ -7486,6 +7917,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pernah mendaki",
         mnemonic: "富士山に 登った ことが あります (Saya pernah mendaki Gunung Fuji).",
         speakText: "ふじさんにのぼったことがあります",
+        speakMode: 'example',
       },
       {
         symbol: "食べた ことが あります",
@@ -7493,6 +7925,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pernah makan ...",
         mnemonic: "すしを 食べた ことが あります.",
         speakText: "すしをたべたことがあります",
+        speakMode: 'example',
       },
       {
         symbol: "一度も ありません (いちども)",
@@ -7500,6 +7933,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Belum pernah sekali pun",
         mnemonic: "いいえ、いちども ありません (Jawaban menyangkal pengalaman dengan sopan).",
         speakText: "いいえ、いちどもありません",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Baik ～た あとで maupun ～た ことが あります keduanya wajib memakai Bentuk-TA.",
@@ -7515,6 +7949,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pernah makan ...",
         mnemonic: "すしを 食べた ことが あります.",
         speakText: "すしをたべたことがあります",
+        speakMode: 'example',
       },
       {
         symbol: "行った ことが ありますか",
@@ -7522,6 +7957,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Apakah pernah pergi?",
         mnemonic: "日本へ 行った ことが ありますか.",
         speakText: "にほんへいったことがありますか",
+        speakMode: 'example',
       },
       {
         symbol: "富士山に 登った (のぼった)",
@@ -7529,6 +7965,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Mendaki Gunung Fuji",
         mnemonic: "のぼります → のぼった (Bentuk-TA mendaki).",
         speakText: "ふじさんにのぼったことがあります",
+        speakMode: 'example',
       },
       {
         symbol: "まだ ～た ことが ありません",
@@ -7536,6 +7973,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Belum pernah ...",
         mnemonic: "まだ すしを 食べた ことが ありません.",
         speakText: "まだたべたことがありません",
+        speakMode: 'example',
       },
       {
         symbol: "うなぎ・桜 (さくら)",
@@ -7543,6 +7981,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Belut panggang / Bunga sakura",
         mnemonic: "うなぎを 食べた ことが あります; 桜を 見た ことが あります.",
         speakText: "うなぎ、さくら",
+        speakMode: 'example',
       },
       {
         symbol: "雪を 見た (ゆき)",
@@ -7550,6 +7989,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Melihat salju",
         mnemonic: "雪を 見た ことが ありますか (Pernah lihat salju?).",
         speakText: "ゆきをみたことがありますか",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Jangan gunakan います pada pola pengalaman; kepemilikan pengalaman selalu memakai あります / ありません.",
@@ -7565,6 +8005,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pernah mendaki (kontras dengan のぼりました)",
         mnemonic: "Salah: のぼりましたことが; Benar: のぼった ことが あります.",
         speakText: "ふじさんにのぼったことがあります",
+        speakMode: 'example',
       },
       {
         symbol: "遊んだり (あそんだり)",
@@ -7572,6 +8013,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bermain-main dan lain-lain",
         mnemonic: "あそびます berujung -bimasu → Bentuk-TA menjadi あそんだ → あそんだり!",
         speakText: "ともだちとあそんだりテレビをみたりしました",
+        speakMode: 'example',
       },
       {
         symbol: "海へ 行ったり、山へ 登ったり",
@@ -7579,6 +8021,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pergi ke pantai, mendaki gunung, dan lain-lain",
         mnemonic: "うみ (pantai/laut) dan やま (gunung) memakai partikel arah へ atau に.",
         speakText: "うみへいったりやまにのぼったりしました",
+        speakMode: 'example',
       },
       {
         symbol: "終わった あとで、会いました",
@@ -7586,6 +8029,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Setelah selesai, bertemu",
         mnemonic: "仕事が 終わった あとで、友だちに 会いました.",
         speakText: "しごとがおわったあとでともだちにあいました",
+        speakMode: 'example',
       },
       {
         symbol: "読んだり、見たり",
@@ -7593,6 +8037,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Membaca, menonton, dan lain-lain",
         mnemonic: "にちよう日は 本を 読んだり、えいがを 見たり しました.",
         speakText: "ほんをよんだりえいがをみたりしました",
+        speakMode: 'example',
       },
       {
         symbol: "海へ 行ったり しました",
@@ -7600,6 +8045,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pergi ke laut dan sebagainya",
         mnemonic: "Bisa juga dipakai meski hanya menyebutkan satu contoh kegiatan yang mewakili aktivitas lain.",
         speakText: "うみへいったりしました",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Untuk akhiran yang punya dakuten seperti のんだ/あそんだ, akhiran -tari juga ikut berbunyi -dari (のんだり, あそんだり).",
@@ -7615,6 +8061,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Membaca (Bentuk Kamus)",
         mnemonic: "Kata kerja Grup 1 vokal -i sebelum ます turun ke vokal -u: よみます → よむ.",
         speakText: "ほんをよむ",
+        speakMode: 'example',
       },
       {
         symbol: "運転する (うんてんする)",
@@ -7622,6 +8069,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Menyetir / mengemudi",
         mnemonic: "くるま を 運転する ことが できます (Bisa menyetir mobil).",
         speakText: "くるまをうんてんすることができます",
+        speakMode: 'example',
       },
       {
         symbol: "～つもり です",
@@ -7629,6 +8077,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Berencana / berniat ...",
         mnemonic: "Bentuk Kamus + つもりです: 留学する つもりです (berencana kuliah ke luar negeri).",
         speakText: "りゅうがくするつもりです",
+        speakMode: 'example',
       },
       {
         symbol: "～ない つもり です",
@@ -7636,6 +8085,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Berencana untuk tidak ...",
         mnemonic: "残業しない つもりです (berencana tidak lembur).",
         speakText: "ざんぎょうしないつもりです",
+        speakMode: 'example',
       },
       {
         symbol: "日本語が できます",
@@ -7643,6 +8093,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bisa bahasa Jepang (langsung kata benda)",
         mnemonic: "Untuk kemampuan bahasa/kata benda langsung, gunakan partikel が sebelum できます.",
         speakText: "にほんごができます",
+        speakMode: 'example',
       },
       {
         symbol: "貯金する / 英語 (ちょきん / えいご)",
@@ -7650,6 +8101,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Menabung / Bahasa Inggris",
         mnemonic: "まい月 貯金する つもりです; 英語が すこし できます.",
         speakText: "ちょきんする、えいご",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Di depan つもりです, kata kerja selalu memakai Bentuk Kamus (する/いく) untuk niat positif atau Bentuk-NAI (しない) untuk niat tidak melakukan.",
@@ -7665,6 +8117,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Adalah menonton (hobi)",
         mnemonic: "わたしの しゅみは 映画を 見ること です.",
         speakText: "しゅみはえいがをみることです",
+        speakMode: 'example',
       },
       {
         symbol: "撮る (とる)",
@@ -7672,6 +8125,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Mengambil (foto)",
         mnemonic: "しゃしんを 撮る こと です (Hobi memotret foto).",
         speakText: "しゃしんをとることです",
+        speakMode: 'example',
       },
       {
         symbol: "泳ぐのが 好き (およぐ)",
@@ -7679,6 +8133,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Suka berenang",
         mnemonic: "Bentuk Kamus + のが 好きです = menyukai kegiatan tersebut.",
         speakText: "わたしはおよぐのがすきです",
+        speakMode: 'example',
       },
       {
         symbol: "書くことが できます",
@@ -7686,6 +8141,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bisa menulis",
         mnemonic: "ひらがなと カタカナを 書くことが できます.",
         speakText: "ひらがなをかくことができます",
+        speakMode: 'example',
       },
       {
         symbol: "読むことが できます",
@@ -7693,6 +8149,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bisa membaca",
         mnemonic: "漢字を 読むことが できます (Bisa membaca kanji).",
         speakText: "かんじをよむことができます",
+        speakMode: 'example',
       },
       {
         symbol: "百メートル 泳ぐ (ひゃくメートル)",
@@ -7700,6 +8157,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Berenang 100 meter",
         mnemonic: "百メートル 泳ぐことが できます.",
         speakText: "ひゃくメートルおよぐことができます",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Untuk mengubah kata kerja menjadi kata benda (\"berenang\", \"membaca\"), tempelkan こと atau の setelah Bentuk Kamus!",
@@ -7715,6 +8173,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sebelum melakukan ...",
         mnemonic: "Kata kerja di depan まえに WAJIB Bentuk Kamus: 寝る まえに (sebelum tidur).",
         speakText: "ねるまえにほんをよみます",
+        speakMode: 'example',
       },
       {
         symbol: "食べる まえに、手を 洗います",
@@ -7722,6 +8181,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sebelum makan, mencuci tangan",
         mnemonic: "Urutan rutin higienis sebelum makan.",
         speakText: "ごはんをたべるまえにてをあらいます",
+        speakMode: 'example',
       },
       {
         symbol: "日本へ 行く まえに",
@@ -7729,6 +8189,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sebelum pergi ke Jepang",
         mnemonic: "日本へ 行く まえに、日本語を 勉強します.",
         speakText: "にほんへいくまえににほんごをべんきょうします",
+        speakMode: 'example',
       },
       {
         symbol: "～とき",
@@ -7736,6 +8197,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ketika / saat ...",
         mnemonic: "こどもの とき (saat masih kecil), 時間が ある とき (saat ada waktu).",
         speakText: "こどものとき",
+        speakMode: 'example',
       },
       {
         symbol: "分からない とき (わからない)",
@@ -7743,6 +8205,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Saat tidak tahu/mengerti",
         mnemonic: "みちが 分からない とき、人に ききます.",
         speakText: "みちがわからないときひとにききます",
+        speakMode: 'example',
       },
       {
         symbol: "頭が 痛い とき",
@@ -7750,6 +8213,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ketika sakit kepala",
         mnemonic: "Sifat-I langsung menempel di depan とき tanpa tambahan な/の.",
         speakText: "あたまがいたいときくすりをのみます",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Kata benda sebelum とき/まえに wajib pakai の (こどものとき), sedangkan Sifat-I langsung menempel (いたいとき).",
@@ -7765,6 +8229,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bisa berbicara ...",
         mnemonic: "日本語を 話す ことが できます.",
         speakText: "にほんごをはなすことができます",
+        speakMode: 'example',
       },
       {
         symbol: "書く ことが できます",
@@ -7772,6 +8237,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bisa menulis",
         mnemonic: "漢字を 書く ことが できます.",
         speakText: "かんじをかくことができます",
+        speakMode: 'example',
       },
       {
         symbol: "泳ぐ ことが できます",
@@ -7779,6 +8245,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bisa berenang",
         mnemonic: "泳ぐ adalah Bentuk Kamus dari 泳ぎます.",
         speakText: "およぐことができます",
+        speakMode: 'example',
       },
       {
         symbol: "趣味は 何ですか (しゅみ)",
@@ -7786,6 +8253,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Hobi Anda apa?",
         mnemonic: "Jawab dengan: わたしの 趣味は [Bentuk Kamus] こと です.",
         speakText: "しゅみはなんですか",
+        speakMode: 'example',
       },
       {
         symbol: "聞くこと / 弾くこと (ひく)",
@@ -7793,6 +8261,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Mendengarkan / Memainkan (alat musik)",
         mnemonic: "音楽を 聞くこと (dengar musik); ピアノを 弾くこと (main piano).",
         speakText: "おんがくをきくこと、ピアノをひくこと",
+        speakMode: 'example',
       },
       {
         symbol: "することが できません",
@@ -7800,6 +8269,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tidak bisa melakukan ...",
         mnemonic: "りょうりを する ことが できません (Tidak bisa memasak).",
         speakText: "りょうりをすることができません",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Untuk alat musik petik atau tuts seperti piano/gitar, kata kerjanya selalu 弾きます (ひきます) → Bentuk Kamus 弾く.",
@@ -7815,6 +8285,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sebelum makan",
         mnemonic: "Selalu gunakan Bentuk Kamus sebelum まえに, bukan Bentuk-TA.",
         speakText: "たべるまえにてをあらいます",
+        speakMode: 'example',
       },
       {
         symbol: "来た とき (きたとき)",
@@ -7822,6 +8293,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ketika sudah tiba",
         mnemonic: "日本へ 来た とき、友だちが できました (saat sudah tiba di Jepang, mendapat teman).",
         speakText: "にほんへきたときともだちができました",
+        speakMode: 'example',
       },
       {
         symbol: "寝る まえに (ねるまえに)",
@@ -7829,6 +8301,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sebelum tidur",
         mnemonic: "ねる まえに、はを みがきます (Sebelum tidur menggosok gigi).",
         speakText: "ねるまえにはをみがきます",
+        speakMode: 'example',
       },
       {
         symbol: "帰る まえに (かえるまえに)",
@@ -7836,6 +8309,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sebelum pulang",
         mnemonic: "うちへ 帰る まえに、電話を かけます.",
         speakText: "うちへかえるまえにでんわをかけます",
+        speakMode: 'example',
       },
       {
         symbol: "行く まえに (いくまえに)",
@@ -7843,6 +8317,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sebelum pergi",
         mnemonic: "日本へ 行く まえに、きっぷを 買います.",
         speakText: "にほんへいくまえにきっぷをかいます",
+        speakMode: 'example',
       },
       {
         symbol: "時間が ありませんから",
@@ -7850,6 +8325,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Karena tidak ada waktu",
         mnemonic: "から menyambungkan alasan: 時間がありませんから、タクシーで 行きます.",
         speakText: "じかんがありませんからタクシーでいきます",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Perhatikan beda makna di depan とき: 日本へ 行く とき (\"saat dalam perjalanan menuju Jepang\") vs 日本へ 来た とき (\"saat sudah tiba di Jepang\").",
@@ -7865,6 +8341,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sesudah belajar",
         mnemonic: "Kontras: 勉強する まえに (\"sebelum\") vs 勉強した あとで (\"sesudah\").",
         speakText: "べんきょうしたあとでコーヒーをのみました",
+        speakMode: 'example',
       },
       {
         symbol: "百くらい 書くことが",
@@ -7872,6 +8349,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bisa menulis sekitar 100 ...",
         mnemonic: "わたしは かんじを 百くらい 書くことが できます.",
         speakText: "かんじをひゃくくらいかくことができます",
+        speakMode: 'example',
       },
       {
         symbol: "少し 話すことが",
@@ -7879,6 +8357,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bisa berbicara sedikit",
         mnemonic: "日本語を すこし はなす ことが できます.",
         speakText: "にほんごをすこしはなすことができます",
+        speakMode: 'example',
       },
       {
         symbol: "子どもの とき (こどもの)",
@@ -7886,6 +8365,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Saat masih anak-anak",
         mnemonic: "こどもの とき、大阪に 住んでいました.",
         speakText: "こどものときおおさかにすんでいました",
+        speakMode: 'example',
       },
       {
         symbol: "若い とき (わかい)",
@@ -7893,6 +8373,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Saat masih muda",
         mnemonic: "わかい とき、よく りょこうを しました.",
         speakText: "わかいときよくりょこうをしました",
+        speakMode: 'example',
       },
       {
         symbol: "暇な とき (ひまな)",
@@ -7900,6 +8381,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Saat sedang senggang/luang",
         mnemonic: "Sifat-Na memakai な di depan とき: 暇な とき、本を 読みます.",
         speakText: "ひまなときほんをよみます",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Sifat-Na wajib memakai な saat bertemu とき (暇な とき, 元気な とき) persis seperti bertemu kata benda!",
@@ -7915,6 +8397,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Saya kira turun hujan",
         mnemonic: "Di depan と思います, kata benda & Sifat-Na memakai だ (bukan です)!",
         speakText: "あしたはあめだとおもいます",
+        speakMode: 'example',
       },
       {
         symbol: "来る？ ー うん、行くよ",
@@ -7922,6 +8405,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Datang? - Ya, aku datang",
         mnemonic: "Percakapan santai cukup menaikkan intonasi kalimat kamus untuk bertanya, dan pakai うん (\"ya\").",
         speakText: "あしたうちにくる？うん、いくよ",
+        speakMode: 'example',
       },
       {
         symbol: "面白い と 思います",
@@ -7929,6 +8413,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Saya rasa menarik",
         mnemonic: "この えいがは おもしろい と 思います.",
         speakText: "このえいがはおもしろいとおもいます",
+        speakMode: 'example',
       },
       {
         symbol: "食べません → 食べない",
@@ -7936,6 +8421,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tidak makan (kasual)",
         mnemonic: "Bentuk biasa negatif masa kini memakai Bentuk-NAI (たべない).",
         speakText: "これたべる？",
+        speakMode: 'example',
       },
       {
         symbol: "飲みません → 飲まない",
@@ -7943,6 +8429,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tidak minum (kasual)",
         mnemonic: "Grup 1 berakhiran -mimasu berubah menjadi -manai: 飲みません → 飲まない.",
         speakText: "のまない",
+        speakMode: 'example',
       },
       {
         symbol: "行きました → 行った",
@@ -7950,6 +8437,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sudah pergi (kasual lampau)",
         mnemonic: "Bentuk lampau kasual memakai Bentuk-TA.",
         speakText: "いった",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Selalu ingat aturan emas: Sifat-I dan Kata Kerja menempel langsung di depan と思います, sedangkan Kata Benda & Sifat-Na wajib pakai だ (雨だ / 暇だ).",
@@ -7965,6 +8453,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tidak pergi (lampau negatif kasual)",
         mnemonic: "Ganti akhir い pada Bentuk-NAI (いかない) menjadi かった → いかなかった!",
         speakText: "どこへもいかなかったといいました",
+        speakMode: 'example',
       },
       {
         symbol: "行った と 言いました",
@@ -7972,6 +8461,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Berkata bahwa sudah pergi",
         mnemonic: "田中さんは きのう 東京へ 行った と 言いました.",
         speakText: "とうきょうへいったといいました",
+        speakMode: 'example',
       },
       {
         symbol: "にぎやか だ と 思います",
@@ -7979,6 +8469,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Saya rasa ramai",
         mnemonic: "東京は にぎやか だ と 思います (Sifat-Na pakai だ di depan と思います).",
         speakText: "とうきょうはにぎやかだとおもいます",
+        speakMode: 'example',
       },
       {
         symbol: "きのう 買った 本",
@@ -7986,6 +8477,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Buku yang dibeli kemarin",
         mnemonic: "Anak kalimat penjelas benda berdiri di depan kata benda yang dijelaskan.",
         speakText: "きのうかったほん",
+        speakMode: 'example',
       },
       {
         symbol: "物価が 高い (ぶっか)",
@@ -7993,6 +8485,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Harga barang mahal",
         mnemonic: "日本は 物価が 高い と 思います.",
         speakText: "にほんはぶっかがたかいとおもいます",
+        speakMode: 'example',
       },
       {
         symbol: "「明日 休んで ください」",
@@ -8000,6 +8493,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Kutipan langsung ucapan orang lain",
         mnemonic: "Kutipan langsung diapit tanda kurung「...」lalu disambung と 言いました.",
         speakText: "あしたやすんでくださいといいました",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Kutipan langsung「...」boleh tetap memakai bentuk sopan (です/ます/ください), sedangkan kutipan tidak langsung memakai bentuk biasa!",
@@ -8010,11 +8504,12 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
     kanaLinkScript: 'kanji',
     items: [
       {
-        symbol: "[Penjelas] + Kata Benda",
+        symbol: "きのう 買いに行った 店",
         reading: "[Modifikator] + Meishi",
         meaning: "Posisi penjelas selalu di depan benda",
         mnemonic: "Berbeda dari bahasa Indonesia (\"toko yang...\"), dalam bahasa Jepang penjelas diletakkan DI DEPAN kata benda.",
         speakText: "きのうかいにいったみせ",
+        speakMode: 'example',
       },
       {
         symbol: "母が 作った 料理",
@@ -8022,6 +8517,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Masakan yang dibuat ibu",
         mnemonic: "Subjek pelakunya (母) di dalam anak kalimat ditandai partikel が (bukan は)!",
         speakText: "ははがつくったりょうり",
+        speakMode: 'example',
       },
       {
         symbol: "わたしが 好きな 歌",
@@ -8029,6 +8525,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Lagu yang saya sukai",
         mnemonic: "わたし が すきな うた (bukan わたし は).",
         speakText: "わたしがすきなうた",
+        speakMode: 'example',
       },
       {
         symbol: "わたしが 撮った 写真",
@@ -8036,6 +8533,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Foto yang saya ambil",
         mnemonic: "これは わたしが とった しゃしん です.",
         speakText: "これはわたしがとったしゃしんです",
+        speakMode: 'example',
       },
       {
         symbol: "田中さんが くれた 本",
@@ -8043,6 +8541,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Buku pemberian Tanaka",
         mnemonic: "これは 田中さんが くれた 本です.",
         speakText: "たなかさんがくれたほんです",
+        speakMode: 'example',
       },
       {
         symbol: "めがねを かけている 人",
@@ -8050,6 +8549,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Orang yang memakai kacamata",
         mnemonic: "Kondisi sedang mengenakan juga bisa menjelaskan kata benda dengan Bentuk Biasa (~ている).",
         speakText: "めがねをかけているひと",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Dua syarat mutlak anak kalimat penjelas benda: (1) kata kerjanya wajib Bentuk Biasa (tanpa ます/です), (2) subjeknya memakai partikel が.",
@@ -8065,6 +8565,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Saya kira / menurut saya ...",
         mnemonic: "あした 雨が ふる と おもいます (Saya kira besok hujan).",
         speakText: "あしたあめがふるとおもいます",
+        speakMode: 'example',
       },
       {
         symbol: "いい 天気に なると",
@@ -8072,6 +8573,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "... akan menjadi cuaca cerah",
         mnemonic: "明日は いい 天気に なる と 思います.",
         speakText: "あしたはいいてんきになるとおもいます",
+        speakMode: 'example',
       },
       {
         symbol: "「あした 休む」と 言いました",
@@ -8079,6 +8581,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Berkata bahwa besok libur",
         mnemonic: "Partikel と berfungsi menutup kutipan sebelum 言いました.",
         speakText: "たなかさんはあしたやすむといいました",
+        speakMode: 'example',
       },
       {
         symbol: "「また あした」と 言いました",
@@ -8086,6 +8589,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Berkata \"Sampai jumpa besok\"",
         mnemonic: "先生は「また あした」と 言いました.",
         speakText: "せんせいはまたあしたといいました",
+        speakMode: 'example',
       },
       {
         symbol: "行かない と 言いました",
@@ -8093,6 +8597,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bilang tidak pergi",
         mnemonic: "田中さんは 行かない と 言いました.",
         speakText: "たなかさんはいかないといいました",
+        speakMode: 'example',
       },
       {
         symbol: "どう 思いますか",
@@ -8100,6 +8605,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bagaimana menurut Anda?",
         mnemonic: "それについて どう 思いますか (Bagaimana pendapatmu tentang hal itu?).",
         speakText: "それについてどうおもいますか",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Pakai kalimat kasual di depan と 思います maupun と 言いました; kata tanya opini adalah どう 思いますか (bukan なに).",
@@ -8115,6 +8621,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Kue yang dibuat ibu",
         mnemonic: "Benar: 作った ケーキ (bentuk biasa); Salah: 作りました ケーキ.",
         speakText: "ははがつくったケーキ",
+        speakMode: 'example',
       },
       {
         symbol: "めがねを かけている 人",
@@ -8122,6 +8629,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Orang yang memakai kacamata",
         mnemonic: "めがねを かけている 人は 佐藤さん です.",
         speakText: "めがねをかけているひとはさとうさんです",
+        speakMode: 'example',
       },
       {
         symbol: "きのう 買った 本",
@@ -8129,6 +8637,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Buku yang kubeli kemarin",
         mnemonic: "わたしが きのう 買った 本は おもしろいです.",
         speakText: "きのうかったほんはおもしろいです",
+        speakMode: 'example',
       },
       {
         symbol: "来ない と 思います",
@@ -8136,6 +8645,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Saya rasa tidak akan datang",
         mnemonic: "Bentuk-NAI dari きます adalah こない → こない と 思います.",
         speakText: "たなかさんはこないとおもいます",
+        speakMode: 'example',
       },
       {
         symbol: "あそこで 本を 読んでいる 人",
@@ -8143,6 +8653,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Orang yang sedang membaca buku di sana",
         mnemonic: "あそこで 本を 読んでいる 人は 誰ですか.",
         speakText: "あそこでほんをよんでいるひとはだれですか",
+        speakMode: 'example',
       },
       {
         symbol: "行きたい 所 (いきたい ところ)",
@@ -8150,6 +8661,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tempat yang ingin dikunjungi",
         mnemonic: "私が 行きたい 所は 京都です.",
         speakText: "わたしがいきたいところはきょうとです",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Klausa penjelas bisa pula memakai bentuk ingin (~たい): 行きたい 所 (\"tempat yang ingin dikunjungi\"), 食べたい 物 (\"makanan yang ingin dimakan\").",
@@ -8165,6 +8677,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Mau pergi ke mana? (kasual)",
         mnemonic: "Dalam obrolan kasual, akhirannya sering memakai の？ dengan nada naik.",
         speakText: "どこへいくの",
+        speakMode: 'example',
       },
       {
         symbol: "あした 暇？ (ひま)",
@@ -8172,6 +8685,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Besok kamu senggang? (kasual)",
         mnemonic: "Dalam tanya-jawab kasual ke teman, だ setelah Sifat-Na biasanya dihilangkan pada kalimat tanya!",
         speakText: "あしたひま",
+        speakMode: 'example',
       },
       {
         symbol: "うん、暇だよ",
@@ -8179,6 +8693,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ya, luang kok",
         mnemonic: "Laki-laki/akrab sering menambahkan だ sebelum partikel penegas よ.",
         speakText: "うん、ひまだよ",
+        speakMode: 'example',
       },
       {
         symbol: "ううん、ちがう",
@@ -8193,6 +8708,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Saya rasa paling bagus",
         mnemonic: "この プランが いちばん いい と 思います.",
         speakText: "このプランがいちばんいいとおもいます",
+        speakMode: 'example',
       },
       {
         symbol: "住んでいる 町 / 便利だ と",
@@ -8200,6 +8716,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Kota tempat tinggal / Saya rasa praktis",
         mnemonic: "わたしが 住んでいる 町; この 町は 便利だ と 思います.",
         speakText: "わたしがすんでいるまち",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Bedakan panjang pengucapan di gaya kasual: うん (pendek = ya) vs ううん (dua ketukan = bukan/tidak)!",
@@ -8215,6 +8732,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ingin melakukan ... (aksi)",
         mnemonic: "Ganti akhiran -ます dengan -たいです: はなします → はなしたいです (ingin berbicara).",
         speakText: "にほんごをじょうずにはなしたいです",
+        speakMode: 'example',
       },
       {
         symbol: "～が ほしい です",
@@ -8222,6 +8740,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ingin memiliki ... (benda)",
         mnemonic: "Untuk kata benda (kamus, laptop), gunakan partikel が + ほしいです!",
         speakText: "あたらしいじしょがほしいです",
+        speakMode: 'example',
       },
       {
         symbol: "受けたい です (うけたい)",
@@ -8229,6 +8748,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ingin mengikuti (ujian)",
         mnemonic: "らいねん JLPTを 受けたい です.",
         speakText: "しけんをうけたいです",
+        speakMode: 'example',
       },
       {
         symbol: "働きたい (はたらきたい)",
@@ -8236,6 +8756,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ingin bekerja",
         mnemonic: "しょうらい 日本の 会社で 働きたいです.",
         speakText: "にほんのかいしゃではたらきたいです",
+        speakMode: 'example',
       },
       {
         symbol: "食べたくない です",
@@ -8243,6 +8764,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tidak ingin makan",
         mnemonic: "Pola ～たい berubah layaknya Sifat-I: bentuk negatifnya adalah ～たくない です!",
         speakText: "なにもたべたくないです",
+        speakMode: 'example',
       },
       {
         symbol: "どこへも 行きたくない",
@@ -8250,6 +8772,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tidak ingin pergi ke mana-mana",
         mnemonic: "どこ + へ + も dengan kata kerja negatif berarti \"ke mana pun tidak\".",
         speakText: "どこへもいきたくないです",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Jangan tertukar: ingin AKSI pakai Kata Kerja + たいです (たべたい); ingin BENDA pakai Kata Benda + が ほしいです (パソコンが ほしい).",
@@ -8265,6 +8788,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pergi untuk membeli ...",
         mnemonic: "Buang ます dari kata kerja tujuan (かいます → かい) lalu sambung に いきます.",
         speakText: "やさいをかいにいきます",
+        speakMode: 'example',
       },
       {
         symbol: "散歩に 行きます (さんぽに)",
@@ -8272,6 +8796,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pergi untuk jalan-jalan",
         mnemonic: "Kata benda kegiatan + に いきます: こうえんへ 散歩に 行きます.",
         speakText: "こうえんへさんぽにいきます",
+        speakMode: 'example',
       },
       {
         symbol: "勉強に 行きます (べんきょうに)",
@@ -8279,6 +8804,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pergi untuk belajar",
         mnemonic: "わたしは ぎじゅつの 勉強に 東京へ 行きます.",
         speakText: "べんきょうにとうきょうへいきます",
+        speakMode: 'example',
       },
       {
         symbol: "忙しい から (いそがしい から)",
@@ -8286,6 +8812,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Karena sibuk",
         mnemonic: "Letakkan alasan terlebih dulu diikuti から/ですから, baru hasilnya.",
         speakText: "いそがしいからきょうはえいがをみません",
+        speakMode: 'example',
       },
       {
         symbol: "遅い ですから (おそい)",
@@ -8293,6 +8820,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Karena sudah larut / terlambat",
         mnemonic: "もう おそいですから、コーヒーを のみません.",
         speakText: "もうおそいですからのみません",
+        speakMode: 'example',
       },
       {
         symbol: "車が ほしい です",
@@ -8300,6 +8828,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ingin punya mobil",
         mnemonic: "Review: menginginkan barang memakai が ほしい です.",
         speakText: "くるまがほしいです",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Tujuan dengan partikel に hanya menerima akar kata kerja -masu (かいに, みに) atau kata benda aktivitas (べんきょうに, さんぽに).",
@@ -8315,6 +8844,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ingin makan",
         mnemonic: "たべます → たべ + たいです.",
         speakText: "たべたいです",
+        speakMode: 'example',
       },
       {
         symbol: "日本へ 行きたい です",
@@ -8322,6 +8852,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Saya ingin pergi ke Jepang",
         mnemonic: "いつか 日本へ 行きたい です (Suatu saat saya ingin ke Jepang).",
         speakText: "いつかにほんへいきたいです",
+        speakMode: 'example',
       },
       {
         symbol: "パソコンが ほしい です",
@@ -8329,6 +8860,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ingin laptop",
         mnemonic: "Benda yang diinginkan selalu ditandai が (パソコン が ほしいです).",
         speakText: "あたらしいパソコンがほしいです",
+        speakMode: 'example',
       },
       {
         symbol: "デパートへ 買い物に 行きます",
@@ -8336,6 +8868,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pergi ke mall untuk belanja",
         mnemonic: "Tempat + へ + Tujuan + に + 行きます.",
         speakText: "デパートへかいものにいきます",
+        speakMode: 'example',
       },
       {
         symbol: "図書館へ 勉強に 行きます",
@@ -8343,6 +8876,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pergi ke perpustakaan untuk belajar",
         mnemonic: "Kunjungan bertujuan memakai pola [Tempat]へ [Tujuan]に 行きます.",
         speakText: "としょかんへべんきょうにいきます",
+        speakMode: 'example',
       },
       {
         symbol: "映画を 見に 行きます",
@@ -8350,6 +8884,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pergi untuk menonton film",
         mnemonic: "みる (melihat/menonton) stem-nya hanya み → えいがを 見に 行きます.",
         speakText: "えいがをみにいきます",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Pada kalimat tujuan, objek kegiatan tetap bisa memakai を (映画を 見に 行きます = pergi untuk menonton film).",
@@ -8365,6 +8900,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Saya memberi kepada orang lain",
         mnemonic: "わたしは 友だちに プレゼントを あげました (Saya memberi kado ke teman).",
         speakText: "ともだちにプレゼントをあげました",
+        speakMode: 'example',
       },
       {
         symbol: "もらいます",
@@ -8372,6 +8908,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Menerima dari seseorang",
         mnemonic: "せんせいに 本を もらいました (Saya menerima buku dari guru).",
         speakText: "せんせいにほんをもらいました",
+        speakMode: 'example',
       },
       {
         symbol: "くれます",
@@ -8379,6 +8916,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Orang lain memberi kepada saya/keluarga",
         mnemonic: "Wajib pakai くれます saat pemberinya orang lain sebagai subjek (田中さんが 私に くれました)!",
         speakText: "たなかさんがわたしにおかしをくれました",
+        speakMode: 'example',
       },
       {
         symbol: "母に 時計を あげました",
@@ -8386,6 +8924,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Memberikan jam tangan kepada ibu",
         mnemonic: "Penerima pemberian pada pola あげます ditandai partikel に.",
         speakText: "ははにとけいをあげました",
+        speakMode: 'example',
       },
       {
         symbol: "手伝って くれて ありがとう",
@@ -8393,6 +8932,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Terima kasih sudah membantuku",
         mnemonic: "Bentuk-TE + くれて ありがとう menyatakan syukur atas kebaikan orang lain ke kita.",
         speakText: "てつだってくれてありがとうございます",
+        speakMode: 'example',
       },
       {
         symbol: "先生に/から もらいました",
@@ -8400,6 +8940,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Menerima dari guru",
         mnemonic: "Pada pola もらう, pemberi boleh ditandai に maupun から.",
         speakText: "せんせいにもらいました",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Pantangan bahasa Jepang: jangan pernah bilang \"Tanaka-san ga watashi ni agemashita\" — ketika hadiah mengarah ke dirimu, wajib memakai くれました!",
@@ -8415,6 +8956,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Memberikan oleh-oleh",
         mnemonic: "わたしは ともだちに おみやげを あげます.",
         speakText: "ともだちにおみやげをあげます",
+        speakMode: 'example',
       },
       {
         symbol: "かします ↔ かります",
@@ -8422,6 +8964,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Meminjamkan ↔ Meminjam",
         mnemonic: "わたしは 弟に 本を かします (meminjamkan) vs 先生に 辞書を かりました (meminjam).",
         speakText: "ほんをかします、じしょをかりました",
+        speakMode: 'example',
       },
       {
         symbol: "おしえます ↔ ならいます",
@@ -8429,6 +8972,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Mengajarkan ↔ Belajar dari",
         mnemonic: "山田さんに インドネシア語を おしえます; 田中さんに 書道を ならいました.",
         speakText: "おしえます、ならいました",
+        speakMode: 'example',
       },
       {
         symbol: "財布を もらいました (さいふ)",
@@ -8436,6 +8980,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Menerima dompet",
         mnemonic: "姉に さいふを もらいました (Menerima dompet dari kakak perempuan).",
         speakText: "あねにさいふをもらいました",
+        speakMode: 'example',
       },
       {
         symbol: "傘を かりました (かさ)",
@@ -8443,6 +8988,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Meminjam payung",
         mnemonic: "ともだちに かさを かりました (Meminjam payung dari teman).",
         speakText: "ともだちにかさをかりました",
+        speakMode: 'example',
       },
       {
         symbol: "つかれました から",
@@ -8450,6 +8996,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Karena capek ...",
         mnemonic: "Alasan yang tepat disambung kata sambung から: 疲れたから 帰ります.",
         speakText: "つかれたからかえります",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Pasangan arah timbal balik: かします (keluar: meminjamkan) ↔ かります (masuk: meminjam dari).",
@@ -8465,6 +9012,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Memberi saya hadiah",
         mnemonic: "たんじょう日に 友だちが プレゼントを くれました.",
         speakText: "ともだちがプレゼントをくれました",
+        speakMode: 'example',
       },
       {
         symbol: "買いに 行きます",
@@ -8472,6 +9020,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pergi untuk membeli",
         mnemonic: "デパートへ ともだちの おみやげを 買いに 行きます.",
         speakText: "おみやげをかいにいきます",
+        speakMode: 'example',
       },
       {
         symbol: "働きたい です",
@@ -8479,6 +9028,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Ingin bekerja",
         mnemonic: "らいねん 日本で 働きたい です.",
         speakText: "らいねんにほんではたらきたいです",
+        speakMode: 'example',
       },
       {
         symbol: "手伝って あげます (てつだって)",
@@ -8486,6 +9036,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Saya bantu ya",
         mnemonic: "Memberikan bantuan tindakan memakai Bentuk-TE + あげます.",
         speakText: "わたしがてつだってあげます",
+        speakMode: 'example',
       },
       {
         symbol: "持って あげましょうか",
@@ -8493,6 +9044,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bolehkah saya bawakan?",
         mnemonic: "Menawarkan bantuan secara halus dengan Bentuk-TE + あげましょうか: にもつを 持って あげましょうか.",
         speakText: "にもつをもってあげましょうか",
+        speakMode: 'example',
       },
       {
         symbol: "送って あげましょうか (おくって)",
@@ -8500,6 +9052,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bolehkah saya antar?",
         mnemonic: "駅まで 車で 送って あげましょうか.",
         speakText: "えきまでくるまでおくってあげましょうか",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Agar terdengar rendah hati saat menawarkan bantuan kepada senior/orang baru dikenal, ubah pertanyaan menjadi \"～ましょうか\" daripada memerintah.",
@@ -8515,6 +9068,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sekolah",
         mnemonic: "毎日 八時に 学校へ 行きます.",
         speakText: "がっこう",
+        speakMode: 'example',
       },
       {
         symbol: "先月、千円、二冊",
@@ -8522,6 +9076,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bulan lalu, 1.000 Yen, 2 jilid",
         mnemonic: "Gabungan angka + satuan buku (冊 satsu): 先月、千円の本を 二冊 買いました.",
         speakText: "せんげつ、せんえんのほんをにさつかいました",
+        speakMode: 'example',
       },
       {
         symbol: "毎日 (まいにち)",
@@ -8529,6 +9084,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Setiap hari",
         mnemonic: "Kanji 日 dibaca にち pada 毎日, bukan ひ.",
         speakText: "まいにち",
+        speakMode: 'example',
       },
       {
         symbol: "カフェで コーヒーを",
@@ -8536,6 +9092,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Minum kopi di kafe",
         mnemonic: "カフェで コーヒーを 飲んでいます (lancar membaca aksara Katakana panjang ー).",
         speakText: "カフェでコーヒーをのんでいます",
+        speakMode: 'example',
       },
       {
         symbol: "パソコン",
@@ -8545,11 +9102,12 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         speakText: "パソコン",
       },
       {
-        symbol: "46 huruf dasar (Gojuon)",
+        symbol: "あ・い・う・え・お",
         reading: "46 moji",
         meaning: "Jumlah huruf dasar Hiragana & Katakana",
         mnemonic: "Baik Hiragana maupun Katakana masing-masing berjumlah 46 huruf dasar.",
-        speakText: "にほんごのべんきょうはたのしいです",
+        speakText: "あ、い、う、え、お",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Kalimat bahasa Jepang memadukan tiga aksara sekaligus: Kanji untuk makna inti, Hiragana untuk partikel/imbuhan, dan Katakana untuk kata serapan.",
@@ -8565,6 +9123,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Mohon kerja samanya / Titip pesan ini",
         mnemonic: "あしたの 午後５時までに お願いします (Mohon paling lambat besok jam 5 sore).",
         speakText: "よろしくおねがいします",
+        speakMode: 'example',
       },
       {
         symbol: "いってらっしゃい ↔ おかえりなさい",
@@ -8579,6 +9138,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sekali lagi pelan-pelan",
         mnemonic: "もう一度 ゆっくり 言ってください (Tolong katakan sekali lagi perlahan).",
         speakText: "もういちどゆっくりいってください",
+        speakMode: 'example',
       },
       {
         symbol: "すみません、よく 分かりません",
@@ -8586,6 +9146,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Maaf, saya kurang mengerti",
         mnemonic: "Ungkapan sopan saat tidak paham ucapan lawan bicara (pakai 分かりません, bukan 知りません).",
         speakText: "すみませんよくわかりません",
+        speakMode: 'example',
       },
       {
         symbol: "ロビーで ５分くらい",
@@ -8593,6 +9154,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Di lobi sekitar 5 menit",
         mnemonic: "ロビーで ５分くらい 待ってください.",
         speakText: "ロビーでごふんくらいまってください",
+        speakMode: 'example',
       },
       {
         symbol: "冷たい (つめたい)",
@@ -8600,6 +9162,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Dingin (untuk benda / air)",
         mnemonic: "Bedakan dengan 寒い (samui = suhu ruangan/cuaca): minuman dingin memakai 冷たい 水!",
         speakText: "つめたいみず",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Bedakan 寒い (dingin udara/cuaca) vs 冷たい (dingin benda saat disentuh/diminum) serta 知りません (\"tidak tahu fakta\") vs 分かりません (\"tidak paham\").",
@@ -8615,6 +9178,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Di meja ada buku",
         mnemonic: "Keberadaan (あります/います/住んでいます) selalu memakai partikel に untuk lokasi!",
         speakText: "つくえにほんがあります",
+        speakMode: 'example',
       },
       {
         symbol: "日本語 で 書きました",
@@ -8622,6 +9186,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Menulis dengan bahasa Jepang",
         mnemonic: "Partikel で menandai alat, bahasa, maupun lokasi aktivitas aktif.",
         speakText: "にほんごでレポートをかきました",
+        speakMode: 'example',
       },
       {
         symbol: "だれ が 来ましたか",
@@ -8629,6 +9194,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Siapa yang datang?",
         mnemonic: "Kata tanya sebagai subjek kalimat (だれ, なに, どこ) WAJIB memakai が (dilarang は)!",
         speakText: "だれがきましたか",
+        speakMode: 'example',
       },
       {
         symbol: "東京 に 住んでいます",
@@ -8636,6 +9202,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tinggal menetap di Tokyo",
         mnemonic: "Kata kerja tinggal (住んでいます) memakai に sebagai titik lokasi.",
         speakText: "とうきょうにすんでいます",
+        speakMode: 'example',
       },
       {
         symbol: "パン は 食べますが...",
@@ -8643,13 +9210,15 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Roti makan, tetapi ... (kontras)",
         mnemonic: "Partikel は menonjolkan kontras dua hal yang berlawanan: パンは 食べますが、ご飯は 食べません.",
         speakText: "パンはたべますがごはんはたべません",
+        speakMode: 'example',
       },
       {
-        symbol: "あした 行きます (tanpa に)",
+        symbol: "あした 行きます",
         reading: "ashita ikimasu",
         meaning: "Besok akan pergi",
         mnemonic: "Kata waktu relatif seperti きょう, あした, まいにち tidak memakai partikel に!",
-        speakText: "あしたきます",
+        speakText: "あした いきます",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Aturan emas partikel N5: kata tanya subjek pakai が (だれが), kata waktu tanpa angka tidak pakai に (あした), dan keberadaan/tinggal pakai に.",
@@ -8665,6 +9234,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Hari libur rutin toko/restoran",
         mnemonic: "Sering tertera di pintu masuk toko di Jepang.",
         speakText: "ていきゅうび",
+        speakMode: 'example',
       },
       {
         symbol: "入館は 16:30 まで",
@@ -8672,6 +9242,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Masuk terakhir hingga pukul 16.30",
         mnemonic: "Jika buka 9:00–17:00 dan 入館は16:30まで, artinya pengunjung terakhir hanya boleh masuk jam 16.30.",
         speakText: "にゅうかんはよじはんまで",
+        speakMode: 'example',
       },
       {
         symbol: "まもなく ２番線に",
@@ -8679,6 +9250,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sebentar lagi di jalur 2 ...",
         mnemonic: "まもなく ２番線に 電車が まいります (pengumuman khas kereta akan tiba).",
         speakText: "まもなくにばんせんにでんしゃがまいります",
+        speakMode: 'example',
       },
       {
         symbol: "おつり と 切符 (きっぷ)",
@@ -8686,6 +9258,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Uang kembalian dan tiket",
         mnemonic: "おつりと 切符を お取り ください (Silakan ambil uang kembalian dan tiket Anda).",
         speakText: "きっぷをおとりください",
+        speakMode: 'example',
       },
       {
         symbol: "東京まで 一枚",
@@ -8693,6 +9266,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Satu lembar tiket sampai Tokyo",
         mnemonic: "Satuan untuk benda pipih seperti tiket, kertas, dan kartu adalah ～枚 (-mai).",
         speakText: "とうきょうまでいちまいおねがいします",
+        speakMode: 'example',
       },
       {
         symbol: "立入禁止 (たちいりきんし)",
@@ -8700,6 +9274,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Dilarang masuk (area terlarang)",
         mnemonic: "Papan peringatan darurat atau area khusus staf.",
         speakText: "たちいりきんし",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Dalam bahasa pengumuman resmi stasiun/toko, pola perintah halus sering ditulis dalam bentuk お + stem kerja + ください (お取りください = silakan ambil).",
@@ -8715,6 +9290,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pulang tanpa membeli ...",
         mnemonic: "かいます berakhiran vokal + い → Bentuk-NAI menjadi かわない (bukan かいない)!",
         speakText: "きょうはなにもかわないでかえります",
+        speakMode: 'example',
       },
       {
         symbol: "お先に 帰っても いいですか",
@@ -8722,6 +9298,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Bolehkah saya pulang lebih dulu?",
         mnemonic: "Etika pamit pulang mendahului rekan kerja di kantor Jepang.",
         speakText: "きょうはおさきにかえってもいいですか",
+        speakMode: 'example',
       },
       {
         symbol: "道が 混んでいます から",
@@ -8729,6 +9306,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Karena jalanan sedang macet",
         mnemonic: "みちが こんでいます から、ちかてつで 行きます.",
         speakText: "みちがこんでいますからちかてつでいきます",
+        speakMode: 'example',
       },
       {
         symbol: "文法を 習っています (ぶんぽう)",
@@ -8736,6 +9314,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Sedang mempelajari tata bahasa",
         mnemonic: "いま 日本語の 文法を 習っています.",
         speakText: "いまにほんごのぶんぽうをならっています",
+        speakMode: 'example',
       },
       {
         symbol: "せまい → せまくない",
@@ -8743,6 +9322,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tidak sempit (negatif Sifat-I)",
         mnemonic: "新しい オフィスは まったく せまくない です.",
         speakText: "まったくせまくないです",
+        speakMode: 'example',
       },
       {
         symbol: "準備が できました (じゅんび)",
@@ -8750,6 +9330,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Persiapan sudah selesai / siap",
         mnemonic: "JLPT N5 の 準備が できました!",
         speakText: "じゅんびができました",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Jangan lupa aturan khusus kata kerja akhiran -u setelah vokal (かいます, あいます, つかいます): Bentuk-NAI memakai わ (かわない, あわない, つかわない)!",
@@ -8765,6 +9346,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Tolong perkenalkan diri Anda",
         mnemonic: "じこしょうかい (perkenalan diri) dipadukan dengan してください (atau langsung じこしょうかいを おねがいします).",
         speakText: "じこしょうかいをしてください",
+        speakMode: 'example',
       },
       {
         symbol: "どうして 勉強して いますか",
@@ -8772,6 +9354,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Mengapa Anda belajar ...?",
         mnemonic: "Jawab dengan: 日本で 働きたい からです (Karena ingin bekerja di Jepang).",
         speakText: "どうしてにほんごをべんきょうしていますか",
+        speakMode: 'example',
       },
       {
         symbol: "どのくらい 日本語を",
@@ -8779,6 +9362,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Berapa lama (belajar) bahasa Jepang?",
         mnemonic: "どのくらい menanyakan durasi lamanya belajar: どのくらい 日本語を 勉強しましたか.",
         speakText: "どのくらいにほんごをべんきょうしましたか",
+        speakMode: 'example',
       },
       {
         symbol: "一年間 働いた ことが",
@@ -8786,6 +9370,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Pernah bekerja selama 1 tahun",
         mnemonic: "一年間 会社で 働いた ことが あります.",
         speakText: "いちねんかんかいしゃではたらいたことがあります",
+        speakMode: 'example',
       },
       {
         symbol: "一生懸命 頑張ります (いっしょうけんめい)",
@@ -8793,6 +9378,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Akan berjuang / berusaha sekuat tenaga",
         mnemonic: "Ungkapan kunci menutup wawancara agar memberi kesan berdedikasi tinggi!",
         speakText: "いっしょうけんめいがんばります",
+        speakMode: 'example',
       },
       {
         symbol: "ありがとう ございました",
@@ -8800,6 +9386,7 @@ export const LESSON_INTRO_DECKS_JA_N5: Record<string, LessonIntroDeck> = {
         meaning: "Terima kasih banyak (sesi sudah selesai)",
         mnemonic: "Setelah wawancara berakhir, gunakan bentuk lampau ございました!",
         speakText: "きょうはありがとうございました",
+        speakMode: 'example',
       },
     ],
     contrastiveTip: "Pakai ありがとうございます saat berterima kasih di awal/tengah aktivitas, dan ありがとうございました (bentuk lampau) ketika wawancara atau kelas telah usai!",
