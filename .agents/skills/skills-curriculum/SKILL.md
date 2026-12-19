@@ -24,11 +24,21 @@ Skill ini wajib dipakai bersama skill workspace berikut (tidak menduplikasi atur
 ## References & Scripts
 - [references/cross_language_standards.md](references/cross_language_standards.md) — 5 rujukan resmi per bahasa, constraint SQL, readability budget, dan status kepatuhan track.
 - [references/curriculum_templates.md](references/curriculum_templates.md) — **Template siap salin** (`grammar_points`, `units`/`lessons`/`exercises`, `flashcard_decks`/`cards`, `.down.sql`, dan `LessonIntroDeck` TS) beserta daftar UUID `level_id` aktif.
-- [scripts/audit_curriculum.py](scripts/audit_curriculum.py) & [scripts/test_audit_curriculum.py](scripts/test_audit_curriculum.py) — CLI validator otomatis & suite unit test-nya.
+- [scripts/audit_curriculum.py](scripts/audit_curriculum.py) & [scripts/test_audit_curriculum.py](scripts/test_audit_curriculum.py) — CLI validator SQL/Intro statis & suite unit test-nya.
+- `backend/cmd/curriculum-audit` — CLI audit Go multi-bahasa (`--lang=ja|de|fr|zh|en-us`, opsional `--level=A1|...`) langsung terhadap database PostgreSQL + grader asli (`exercise.Helper` & `exercise.SanitizeExercises`).
 
 ## Quick Start
 
-Jalankan perintah audit memakai `uv run` (atau `python` bila `uv` belum terpasang di PATH):
+Jalankan audit live DB memakai Go CLI (menggunakan kredensial `backend/.env.production` tanpa mencetak secret):
+
+```powershell
+# Audit penuh 1 bahasa atau 1 level langsung terhadap PostgreSQL + grader asli
+cd c:\Projects\merantalk\backend
+go run ./cmd/curriculum-audit --lang=de --level=A1
+go run ./cmd/curriculum-audit --lang=de
+```
+
+Jalankan perintah audit statis memakai `uv run` (atau `python` bila `uv` belum terpasang di PATH):
 
 ```bash
 # 1. Audit kumulatif 1 atau beberapa file migrasi SQL berurutan (stateful replay)
@@ -110,6 +120,37 @@ Jalankan `audit-sql --strict`, `audit-intros --strict`, dan `audit-ui-copy` sebe
 ### Tahap 5 — Cache Invalidation & Verifikasi Produksi
 - Jika migrasi mengubah judul/urutan/soal pada track yang sudah memiliki user login aktif, pastikan Redis curriculum cache (`curriculum:{userID}:*` / versi epoch) ikut di-refresh/invalidate bila diperlukan agar perubahan langsung terlihat tanpa menunggu TTL.
 - Jalankan `go test ./...` dan `npm run build` (`tsc -b && vite build`), lalu verifikasi live endpoint.
+
+---
+
+## Standar Audit Permanen 2-Lapis & 3-Gerbang (Playbook English A1–C2)
+
+Standar ini wajib diterapkan ke seluruh bahasa (`en-us`, `de`, `ja`, `fr`, `zh`) setiap kali mengaudit atau merilis kurikulum:
+
+### Lapis 1 — Integritas Data, Solvability & Skema (`P0–P1`)
+1. **`fill_blank`:** `correct_answer.selected` ada di `options`, ada `[blank]`/`___` atau `?`, `0` opsi duplikat, `0` meta-kalimat dobel/bocoran huruf (mis. *"Saat mengeja kata X, huruf pertama..."*), `0` prompt spoiler.
+2. **`free_typing`:** Format kanonis `expected_text` (bukan array `sentence_builder`), bebas bocoran `tokens`/`romaji` di lesson maupun Readiness Exam.
+3. **`speaking_repeat`:** `display_text === expected_transcript`, `translation` lengkap, `acceptable_answers` tersedia untuk variasi pengucapan (khususnya ujian), bebas `phonetic_breakdown`/`romaji` usang.
+4. **`sentence_builder`:** Semua token jawaban ada di `content.tokens`, wajib memiliki minimal +1 distraktor gramatikal (`len(tokens) > len(answerTokens)`), dan `target_translation` lengkap.
+5. **`listening_choice`:** `correct_answer.selected_id` valid, `audio_text` non-empty, `0` opsi duplikat.
+6. **Backend Pre-Submission Spoiler Check (`domain.go`):** `SanitizeExercises` wajib menyembunyikan `CorrectAnswer`, `AcceptableAnswers`, `Explanation`, `DiagnosticRubric`, `audio_text` (pada `listening_choice`), `romaji` (pada `sentence_builder`), dan `translation` pembocor pada `fill_blank` untuk **semua 5 bahasa**.
+7. **Flashcard Deduplication:** `0` duplikat **intra-level DAN lintas level** (100% unik dalam 1 bahasa).
+8. **Bias Panjang & Posisi Opsi (`P3`):** Rotasi bias posisi `opt_1` pada `listening_choice` (3-opsi & 4-opsi) dan seimbangkan panjang opsi pada **semua pilihan ganda (`fill_blank` + `listening_choice`)** kecuali soal kontras ejaan/bunyi yang disengaja.
+
+### Lapis 2 — Pedagogi, Kartu Intro, Board & Ujian (`P1–P2`)
+1. **Kartu Intro (`lessonIntro*.ts` + CI Gate `verify-intro-sync.mjs`):**
+   - `symbol` murni teks bahasa target (label aturan bahasa Indonesia dipindah ke `meaning`).
+   - `speakText` cocok 1-to-1 dengan `symbol` (atau bertanda `speakMode: 'example'`), dan semua kata contoh ber-bullet (`•`) pada `reading` wajib tercakup dalam `speakText`.
+   - Nyalakan strict CI gate di `verify-intro-sync.mjs` untuk setiap bahasa yang sudah selesai diaudit.
+   - Aturan skrip non-Latin (`ja`, `zh`): pastikan `reading` (hiragana/furigana atau Pinyin bernada) sinkron dengan `symbol` (Kanji/Hanzi) dan `speakText` bebas anotasi romaji/pinyin dalam tanda kurung.
+2. **Grammar Points:** Semua poin wajib memiliki analogi bahasa Indonesia yang unik (bukan template), plus `steps`, `forms`, `mistakes`, `breakdowns`, dan `quiz` terisi nyata tanpa bocoran istilah lintas bahasa.
+3. **Ujian Diagnostik:** KEDUA ujian — **Placement Test (15 soal)** DAN **Readiness Exam (16 soal)** — wajib mencakup keseimbangan 4 pilar (`reading`, `listening`, `writing`, `speaking`) dan berada di `order_index` paling akhir.
+4. **Script / Phonics Board:** Cek kelengkapan kartu, akurasi IPA/bacaan, tidak ada contoh bunyi yang salah kamar (mis. aturan bunyi khusus harus punya kartu sendiri), dan UI tombol `Lanjut` wajib `normal-case` agar simbol IPA/skrip tidak rusak.
+
+### 3 Gerbang Verifikasi (Definition of Done)
+- **Gerbang 1 (Build & Test):** `go vet ./...`, `go test -count=1 ./...`, `npx eslint .`, `npm test` (termasuk `verify-intro-sync.mjs` strict gate), dan `npm run build` semua **PASS**.
+- **Gerbang 2 (Produksi & Re-Audit):** Migrasi `.up.sql` diterapkan ke DB produksi (`dirty=false`), re-audit `curriculum-audit` menghasilkan **0 issues** untuk target scope, dan commit dipush ke `origin/main`.
+- **Gerbang 3 (Live Visual Check):** Verifikasi visual Unit 0 & sampel soal (Playwright/browser) untuk memastikan audio badge, IPA casing, kotak rumus tema terang, dan kartu intro tampil bersih.
 
 ---
 

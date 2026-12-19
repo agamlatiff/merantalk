@@ -356,12 +356,12 @@ for (const slug of allSlugs) {
   totalCheckedCases += 1
 }
 
-// ── 8. Strict English (en-us) intro card audio-text sync invariant ──
+// ── 8. Strict intro card audio-text sync invariant (en-us & de A1–C2) ──
 {
-  const enSlugs = allSlugs.filter((s) => s.startsWith('en-'))
-  for (const slug of enSlugs) {
+  const strictSlugs = allSlugs.filter((s) => s.startsWith('en-') || s.startsWith('de-'))
+  for (const slug of strictSlugs) {
     const deck = getLessonIntroDeck(slug)
-    assert.ok(deck, `Expected English intro deck for ${slug}`)
+    assert.ok(deck, `Expected intro deck for ${slug}`)
     for (const item of deck.items) {
       assert.ok(
         item.speakText && item.speakText.trim().length > 0,
@@ -378,7 +378,7 @@ for (const slug of allSlugs) {
         const parts = item.reading
           .split(/•|\bvs\b/i)
           .map((p) => p.trim())
-          .filter((p) => /^[A-Za-z0-9' -]+$/.test(p))
+          .filter((p) => /^[A-Za-zÄÖÜäöüß0-9' -]+$/.test(p))
         if (parts.length >= 2) {
           const spkLow = item.speakText.toLowerCase()
           for (const part of parts) {

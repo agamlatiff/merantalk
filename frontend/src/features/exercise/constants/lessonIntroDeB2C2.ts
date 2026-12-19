@@ -71,35 +71,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/naːx deːɐ̯ fɛɐ̯ˈapʃiːdʊŋ/",
         "meaning": "Setelah pengesahan (ganti 'nachdem ... verabschiedet wurde')",
         "mnemonic": "Preposisi 'nach' berpasangan dengan kasus Dativ. Untuk nomina feminin ('die Verabschiedung'), artikelnya menjadi 'der'.",
-        "speakText": "Nach der Verabschiedung des Gesetzes gelten neue Regeln."
+        "speakText": "Nach der Verabschiedung des Gesetzes gelten neue Regeln.",
+        "speakMode": "example"
       },
       {
         "symbol": "Wegen der unsicheren Speicherung",
         "reading": "/ˈveːɡn̩ deːɐ̯ ˈʊnzɪçəʁən ˈʃpaɪ̯çəʁʊŋ/",
         "meaning": "Karena penyimpanan yang tidak aman (ganti 'weil ...')",
         "mnemonic": "'Wegen' menuntut kasus Genitiv dalam bahasa tulis resmi. Artikel feminin 'die' berubah menjadi 'der', dan adjektiva mendapat akhiran '-en'.",
-        "speakText": "Wegen der unsicheren Speicherung wurden die Daten gelöscht."
+        "speakText": "Wegen der unsicheren Speicherung wurden die Daten gelöscht.",
+        "speakMode": "example"
       },
       {
         "symbol": "Trotz der Proteste",
         "reading": "/tʁɔts deːɐ̯ pʁoˈtɛstə/",
         "meaning": "Meskipun ada aksi protes (ganti 'obwohl es ... gab')",
         "mnemonic": "'Trotz' memakai Genitiv; untuk kata benda jamak 'die Proteste', bentuk Genitiv jamak adalah 'der Proteste'.",
-        "speakText": "Trotz der Proteste wurde die Plattform nicht abgeschaltet."
+        "speakText": "Trotz der Proteste wurde die Plattform nicht abgeschaltet.",
+        "speakMode": "example"
       },
       {
         "symbol": "Zum Schutz",
         "reading": "/tsʊm ʃʊts/",
         "meaning": "Untuk melindungi (ganti 'um ... zu schützen')",
         "mnemonic": "Gabungan 'zu + dem' = 'zum' dipakai untuk menyatakan tujuan dalam gaya berita/hukum, diikuti nomina maskulin 'der Schutz'.",
-        "speakText": "Zum Schutz der Nutzer werden alle Daten verschlüsselt."
+        "speakText": "Zum Schutz der Nutzer werden alle Daten verschlüsselt.",
+        "speakMode": "example"
       },
       {
         "symbol": "Bei der Einführung",
         "reading": "/baɪ̯ deːɐ̯ ˈaɪ̯nfyːʁʊŋ/",
         "meaning": "Saat peluncuran / pengenalan (ganti 'wenn ... eingeführt wird')",
         "mnemonic": "Menggantikan anak kalimat waktu atau kondisi ('wenn/als'): 'bei + Dativ' ('die Einführung' menjadi 'bei der Einführung').",
-        "speakText": "Bei der Einführung der neuen App muss der Datenschutz beachtet werden."
+        "speakText": "Bei der Einführung der neuen App muss der Datenschutz beachtet werden.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -254,35 +259,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/ˈhɛtə bəˈkɔmən/",
         "meaning": "seharusnya/akan telah menerima ('hätte + Partizip II')",
         "mnemonic": "Bentuk pengandaian lampau untuk hampir semua kata kerja memakai 'hätte/hätten' + Partizip II di akhir kalimat.",
-        "speakText": "Wenn ich das gewusst hätte, hätte ich eine Antwort bekommen."
+        "speakText": "Wenn ich das gewusst hätte, hätte ich eine Antwort bekommen.",
+        "speakMode": "example"
       },
       {
         "symbol": "wären ... angekommen",
         "reading": "/ˈvɛːʁən ˈanɡəkɔmən/",
         "meaning": "akan sudah tiba lebih cepat ('wäre + Partizip II')",
         "mnemonic": "Kata kerja perpindahan tempat atau perubahan keadaan (seperti 'ankommen' dan 'umziehen') memakai 'wäre/wären', bukan 'hätte'.",
-        "speakText": "Ohne den Streik wären wir pünktlich in München angekommen."
+        "speakText": "Ohne den Streik wären wir pünktlich in München angekommen.",
+        "speakMode": "example"
       },
       {
         "symbol": "hätte ... lesen müssen",
         "reading": "/ˈhɛtə ˈleːzn̩ ˈmʏsn̩/",
         "meaning": "seharusnya sudah membaca (modal ganda lampau)",
         "mnemonic": "Dengan verba modal lampau ('müssen/können/sollen'), selalu pakai 'hätte/hätten' + dua bentuk dasar (Infinitiv) berurutan di akhir.",
-        "speakText": "Sie hätte den Arbeitsvertrag vor der Unterschrift genau lesen müssen."
+        "speakText": "Sie hätte den Arbeitsvertrag vor der Unterschrift genau lesen müssen.",
+        "speakMode": "example"
       },
       {
         "symbol": "Hätte ich ... doch eingereicht!",
         "reading": "/ˈhɛtə ɪç dɔx ˈaɪ̯nɡəʁaɪ̯çt/",
         "meaning": "Andai saja dulu saya mengajukannya!",
         "mnemonic": "Kalimat penyesalan ringkas bisa membuang 'wenn' dan menempatkan 'Hätte/Wäre' di posisi pertama ditambah kata penegas 'doch'.",
-        "speakText": "Hätte ich die Unterlagen doch früher eingereicht!"
+        "speakText": "Hätte ich die Unterlagen doch früher eingereicht!",
+        "speakMode": "example"
       },
       {
         "symbol": "wäre ... umgezogen",
         "reading": "/ˈvɛːʁə ˈʊmɡətsoːɡn̩/",
         "meaning": "pasti sudah pindah ('umziehen' pakai 'wäre')",
         "mnemonic": "Verba berawalan terpisah 'umziehen' (pindah rumah) membentuk lampau dengan 'sein', sehingga pengandaian lampaunya memakai 'wäre + umgezogen'.",
-        "speakText": "Wenn ich die Stelle bekommen hätte, wäre ich sofort nach Hamburg umgezogen."
+        "speakText": "Wenn ich die Stelle bekommen hätte, wäre ich sofort nach Hamburg umgezogen.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -437,35 +447,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/diː ˈvaksn̩də ˈnaːxfʁaːɡə/",
         "meaning": "permintaan yang sedang tumbuh (Partisip I aktif)",
         "mnemonic": "Partisip I ('wachsend' = sedang tumbuh) dipakai untuk proses aktif yang masih berlangsung. Sesudah 'die' Nominativ feminin, akhiran adjektivanya '-e'.",
-        "speakText": "Die wachsende Nachfrage erfordert schnellere Systeme."
+        "speakText": "Die wachsende Nachfrage erfordert schnellere Systeme.",
+        "speakMode": "example"
       },
       {
         "symbol": "die veröffentlichte Studie",
         "reading": "/diː fɛɐ̯ˈʔœfn̩tlɪçtə ˈʃtuːdi̯ə/",
         "meaning": "studi yang sudah dipublikasikan (Partisip II selesai)",
         "mnemonic": "Partisip II ('veröffentlicht') dipakai karena aksinya sudah selesai dilakukan (makna pasif). Setelah 'die' Nominativ feminin, tambahkan '-e'.",
-        "speakText": "Die veröffentlichte Studie zeigt klare Ergebnisse."
+        "speakText": "Die veröffentlichte Studie zeigt klare Ergebnisse.",
+        "speakMode": "example"
       },
       {
         "symbol": "den arbeitenden Entwickler",
         "reading": "/deːn ˈaʁbaɪ̯tn̩dən ɛntˈvɪklɐ/",
         "meaning": "pengembang yang sedang bekerja (maskulin Akkusativ)",
         "mnemonic": "Objek maskulin sesudah preposisi atau verba Akkusativ memakai 'den' + akhiran '-en' pada partisip aktifnya ('den arbeitenden Entwickler').",
-        "speakText": "Wir unterstützen den dort arbeitenden Entwickler."
+        "speakText": "Wir unterstützen den dort arbeitenden Entwickler.",
+        "speakMode": "example"
       },
       {
         "symbol": "mit den eingereichten Daten",
         "reading": "/mɪt deːn ˈaɪ̯nɡəʁaɪ̯çtn̩ ˈdaːtn̩/",
         "meaning": "dengan data yang sudah diserahkan (jamak Dativ)",
         "mnemonic": "Partisip II jamak setelah 'den' (termasuk sesudah preposisi Dativ 'mit/bei/von') selalu berakhiran '-en': 'eingereichten'.",
-        "speakText": "Mit den eingereichten Daten können wir sofort testen."
+        "speakText": "Mit den eingereichten Daten können wir sofort testen.",
+        "speakMode": "example"
       },
       {
         "symbol": "ein zufriedengestellter Kunde",
         "reading": "/aɪ̯n tsuˈfʁiːdn̩ɡəˌʃtɛltɐ ˈkʊndə/",
         "meaning": "pelanggan yang terpuaskan (maskulin setelah 'ein')",
         "mnemonic": "Sesudah artikel tak tentu 'ein' untuk maskulin Nominativ ('der Kunde'), kata sifat atau partisip wajib membawa penanda '-er': 'zufriedengestellter'.",
-        "speakText": "Ein zufriedengestellter Kunde bleibt dem Unternehmen treu."
+        "speakText": "Ein zufriedengestellter Kunde bleibt dem Unternehmen treu.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -620,35 +635,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/deːɐ̯ fɛɐ̯ˈtʁaːk vɪʁt ɡəˈpʁyːft/",
         "meaning": "Kontraknya sedang diperiksa (proses berjalan)",
         "mnemonic": "'wird + Partizip II' (Vorgangspassiv) menekankan aksi atau proses pengerjaan yang saat ini masih berlangsung.",
-        "speakText": "Der Vertrag wird gerade von unserer Rechtsabteilung geprüft."
+        "speakText": "Der Vertrag wird gerade von unserer Rechtsabteilung geprüft.",
+        "speakMode": "example"
       },
       {
         "symbol": "Der Vertrag ist unterschrieben.",
         "reading": "/deːɐ̯ fɛɐ̯ˈtʁaːk ɪst ʊntɐˈʃʁiːbn̩/",
         "meaning": "Kontraknya sudah tertandatangani (status selesai)",
         "mnemonic": "'ist + Partizip II' (Zustandspassiv) menggambarkan keadaan atau status akhir sesudah tindakan selesai dilakukan.",
-        "speakText": "Der Vertrag ist bereits von beiden Seiten unterschrieben."
+        "speakText": "Der Vertrag ist bereits von beiden Seiten unterschrieben.",
+        "speakMode": "example"
       },
       {
         "symbol": "Die Rechnungen werden versendet.",
         "reading": "/diː ˈʁɛçnʊŋən ˈveːɐ̯dn̩ fɛɐ̯ˈzɛndət/",
         "meaning": "Faktur-faktur rutin/sedang dikirim (proses jamak)",
         "mnemonic": "Untuk subjek jamak, bentuk proses memakai 'werden + Partizip II' (aksi berkala atau sedang diproses saat ini).",
-        "speakText": "Die Rechnungen werden jeden Monat automatisch versendet."
+        "speakText": "Die Rechnungen werden jeden Monat automatisch versendet.",
+        "speakMode": "example"
       },
       {
         "symbol": "Das Büro ist geschlossen.",
         "reading": "/das byˈʁoː ɪst ɡəˈʃlɔsn̩/",
         "meaning": "Kantor dalam keadaan tutup (status hasil)",
         "mnemonic": "Menunjukkan kondisi layanan saat ini sudah dalam keadaan tertutup (status hasil), bukan aksi menutup pintu oleh seseorang detik ini.",
-        "speakText": "Ab achtzehn Uhr ist das Büro leider geschlossen."
+        "speakText": "Ab achtzehn Uhr ist das Büro leider geschlossen.",
+        "speakMode": "example"
       },
       {
         "symbol": "Die Bedingungen waren festgelegt.",
         "reading": "/diː bəˈdɪŋʊŋən ˈvaːʁən ˈfɛstɡəleːkt/",
         "meaning": "Ketentuan-ketentuan itu sudah ditetapkan sejak awal (status lampau)",
         "mnemonic": "Untuk menggambarkan status yang sudah selesai pada waktu lampau, gunakan Präteritum dari 'sein' ('war / waren + Partizip II').",
-        "speakText": "Alle Lieferbedingungen waren schon vor dem Termin festgelegt."
+        "speakText": "Alle Lieferbedingungen waren schon vor dem Termin festgelegt.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -803,35 +823,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/lɛst zɪç ˈløːzn̩/",
         "meaning": "dapat diselesaikan (= kann gelöst werden)",
         "mnemonic": "'sich lassen + Infinitiv' adalah cara elegan untuk menyatakan sesuatu bisa dilakukan tanpa mengulang verba modal 'können'.",
-        "speakText": "Dieser Konflikt lässt sich im offenen Gespräch gut lösen."
+        "speakText": "Dieser Konflikt lässt sich im offenen Gespräch gut lösen.",
+        "speakMode": "example"
       },
       {
         "symbol": "sind zu beachten",
         "reading": "/zɪnt tsuː bəˈʔaxtn̩/",
         "meaning": "harus/perlu diperhatikan (= müssen beachtet werden)",
         "mnemonic": "Pola 'sein + zu + Infinitiv' ('ist/sind zu + Infinitiv') bermakna keharusan ('müssen/sollen') atau kemungkinan ('können').",
-        "speakText": "Die neuen Qualitätsstandards sind im Team genau zu beachten."
+        "speakText": "Die neuen Qualitätsstandards sind im Team genau zu beachten.",
+        "speakMode": "example"
       },
       {
         "symbol": "gut messbar",
         "reading": "/ɡuːt ˈmɛsbaːɐ̯/",
         "meaning": "dapat diukur dengan baik (= kann gemessen werden)",
         "mnemonic": "Akhiran '-bar' pada akar kata kerja ('messen' → 'messbar') membentuk kata sifat bermakna 'dapat di-...'.",
-        "speakText": "Der Fortschritt des Projekts ist jetzt klar messbar."
+        "speakText": "Der Fortschritt des Projekts ist jetzt klar messbar.",
+        "speakMode": "example"
       },
       {
         "symbol": "leicht verständlich",
         "reading": "/laɪ̯çt fɛɐ̯ˈʃtɛntlɪç/",
         "meaning": "mudah dipahami (= kann leicht verstanden werden)",
         "mnemonic": "Akhiran '-lich' pada kata sifat tertentu ('verständlich', 'erklärlich') juga menggantikan makna pasif 'dapat dipahami'.",
-        "speakText": "Sein Feedback im Mitarbeitergespräch war konstruktiv und leicht verständlich."
+        "speakText": "Sein Feedback im Mitarbeitergespräch war konstruktiv und leicht verständlich.",
+        "speakMode": "example"
       },
       {
         "symbol": "schnell realisierbar",
         "reading": "/ʃnɛl ʁealiˈziːɐ̯baːɐ̯/",
         "meaning": "dapat segera direalisasikan (= kann realisiert werden)",
         "mnemonic": "Gabungan kata kerja '-ieren' + akhiran '-bar' ('realisierbar', 'umsetzbar') sangat sering muncul dalam presentasi strategi B2.",
-        "speakText": "Der Vorschlag ist mit dem aktuellen Budget schnell realisierbar."
+        "speakText": "Der Vorschlag ist mit dem aktuellen Budget schnell realisierbar.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -986,35 +1011,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/mʊs daː zaɪ̯n/",
         "meaning": "pasti masih ada di sana (dugaan ~95%)",
         "mnemonic": "'muss + Infinitiv' menyatakan kesimpulan logis yang hampir pasti benar berdasarkan bukti nyata saat ini.",
-        "speakText": "Das Licht brennt noch — die Chefin muss noch da sein."
+        "speakText": "Das Licht brennt noch — die Chefin muss noch da sein.",
+        "speakMode": "example"
       },
       {
         "symbol": "dürfte ... fertig sein",
         "reading": "/ˈdʏʁftə ˈfɛʁtɪç zaɪ̯n/",
         "meaning": "kemungkinan besar sudah selesai (~75%)",
         "mnemonic": "Bentuk Konjunktiv II 'dürfte' dipakai untuk perkiraan yang sangat masuk akal atau optimistis yang beralasan.",
-        "speakText": "Der neue Vertrag dürfte bis morgen fertig sein."
+        "speakText": "Der neue Vertrag dürfte bis morgen fertig sein.",
+        "speakMode": "example"
       },
       {
         "symbol": "könnte entstanden sein",
         "reading": "/ˈkœntə ɛntˈʃtandn̩ zaɪ̯n/",
         "meaning": "mungkin saja terjadi di masa lalu (~50%)",
         "mnemonic": "'könnte + Partizip II + haben/sein' mengungkapkan hipotesis terbuka mengenai sebab kejadian di masa lampau.",
-        "speakText": "Der Fehler könnte bei der Datenübertragung entstanden sein."
+        "speakText": "Der Fehler könnte bei der Datenübertragung entstanden sein.",
+        "speakMode": "example"
       },
       {
         "symbol": "soll eröffnen",
         "reading": "/zɔl ɛɐ̯ˈʔœfnən/",
         "meaning": "kabarnya akan membuka (laporan pihak lain)",
         "mnemonic": "'soll + Infinitiv' menyampaikan kabar atau berita dari pihak ketiga tanpa pembicara menjamin kebenarannya.",
-        "speakText": "Das Unternehmen soll demnächst einen neuen Standort eröffnen."
+        "speakText": "Das Unternehmen soll demnächst einen neuen Standort eröffnen.",
+        "speakMode": "example"
       },
       {
         "symbol": "will gearbeitet haben",
         "reading": "/vɪl ɡəˈʔaʁbaɪ̯tət ˈhaːbn̩/",
         "meaning": "mengklaim dirinya telah bekerja (skeptis)",
         "mnemonic": "'will + Infinitiv Perfekt' menandakan subjek sendiri yang mengklaim sesuatu, namun pembicara merasa ragu.",
-        "speakText": "Der Bewerber will fünf Jahre in der Schweiz gearbeitet haben."
+        "speakText": "Der Bewerber will fünf Jahre in der Schweiz gearbeitet haben.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -1169,35 +1199,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/zoː das/",
         "meaning": "begitu ..., sehingga ... (verba di akhir)",
         "mnemonic": "Sesudah pola 'so + kata sifat' di klausa utama, gunakan 'dass' untuk memperkenalkan akibat yang langsung terjadi.",
-        "speakText": "Der Vortrag war so gut strukturiert, dass niemand den roten Faden verlor."
+        "speakText": "Der Vortrag war so gut strukturiert, dass niemand den roten Faden verlor.",
+        "speakMode": "example"
       },
       {
         "symbol": "..., sodass ...",
         "reading": "/zoˈdas/",
         "meaning": "sehingga (akibat langsung, verba di akhir)",
         "mnemonic": "Menghubungkan klausa penyebab dan akibat secara langsung tanpa 'so' di depan; kata kerja anak kalimat tetap berada di posisi terakhir.",
-        "speakText": "Die Bahn hatte eine Stunde Verspätung, sodass wir den Beginn verpassten."
+        "speakText": "Die Bahn hatte eine Stunde Verspätung, sodass wir den Beginn verpassten.",
+        "speakMode": "example"
       },
       {
         "symbol": "; infolgedessen ...",
         "reading": "/ɪnˈfɔlɡəˌdɛsn̩/",
         "meaning": "akibatnya (penghubung formal, verba V2)",
         "mnemonic": "'infolgedessen' berdiri di posisi pertama sesudah titik atau titik koma dan langsung menarik kata kerja di posisi kedua.",
-        "speakText": "Die Nachfrage brach ein; infolgedessen musste das Werk sparen."
+        "speakText": "Die Nachfrage brach ein; infolgedessen musste das Werk sparen.",
+        "speakMode": "example"
       },
       {
         "symbol": ", damit ...",
         "reading": "/daˈmɪt/",
         "meaning": "agar (tujuan dengan dua subjek berbeda)",
         "mnemonic": "Gunakan 'damit' (verba di akhir) ketika pelaku di klausa utama berbeda dengan pelaku di klausa tujuan ('ich' vs. 'Sie').",
-        "speakText": "Ich schicke Ihnen die Folien vorab, damit Sie sich gut vorbereiten können."
+        "speakText": "Ich schicke Ihnen die Folien vorab, damit Sie sich gut vorbereiten können.",
+        "speakMode": "example"
       },
       {
         "symbol": "; deshalb / daher ...",
         "reading": "/ˈdɛshalp ˈdaːheːɐ̯/",
         "meaning": "oleh karena itu (alasan formal, verba V2)",
         "mnemonic": "Setelah titik koma atau titik, 'deshalb' dan 'daher' menempati posisi pertama, diikuti langsung oleh kata kerja sebelum subjek.",
-        "speakText": "Das Team hat das Budget überzogen; deshalb müssen wir einige Ausgaben streichen."
+        "speakText": "Das Team hat das Budget überzogen; deshalb müssen wir einige Ausgaben streichen.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -1352,35 +1387,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/tsuːɐ̯ fɛɐ̯ˈfyːɡʊŋ ˈʃtɛlən/",
         "meaning": "menyediakan (dana / data / fasilitas)",
         "mnemonic": "Bentuk aktifnya memakai 'stellen' ('etwas zur Verfügung stellen'), sedangkan kondisi 'tersedia' memakai 'stehen'.",
-        "speakText": "Die Stadt stellt Fördermittel für Solaranlagen zur Verfügung."
+        "speakText": "Die Stadt stellt Fördermittel für Solaranlagen zur Verfügung.",
+        "speakMode": "example"
       },
       {
         "symbol": "in Frage stellen",
         "reading": "/ɪn ˈfʁaːɡə ˈʃtɛlən/",
         "meaning": "mempertanyakan atau meragukan",
         "mnemonic": "Sering muncul dalam debat kebijakan dan bacaan ilmiah untuk menguji atau meragukan urgensi maupun kesahihan suatu klaim.",
-        "speakText": "Niemand stellt die Dringlichkeit des Klimaschutzes ernsthaft in Frage."
+        "speakText": "Niemand stellt die Dringlichkeit des Klimaschutzes ernsthaft in Frage.",
+        "speakMode": "example"
       },
       {
         "symbol": "in Betrieb nehmen",
         "reading": "/ɪn bəˈtʁiːp ˈneːmən/",
         "meaning": "mulai mengoperasikan mesin atau pembangkit",
         "mnemonic": "Untuk bentuk pasif memakai 'wurde in Betrieb genommen'; jika subjek fasilitasnya sendiri yang mulai berjalan, pakai 'in Betrieb gehen'.",
-        "speakText": "Der neue Windpark in der Nordsee wurde gestern in Betrieb genommen."
+        "speakText": "Der neue Windpark in der Nordsee wurde gestern in Betrieb genommen.",
+        "speakMode": "example"
       },
       {
         "symbol": "in Kauf nehmen",
         "reading": "/ɪn kaʊ̯f ˈneːmən/",
         "meaning": "menerima risiko atau konsekuensi",
         "mnemonic": "Banyak dipakai dalam analisis kebijakan ketika pencapaian suatu tujuan menuntut pengorbanan sementara ('Risiken in Kauf nehmen').",
-        "speakText": "Für schnellen Profit wurden erhebliche Umweltschäden in Kauf genommen."
+        "speakText": "Für schnellen Profit wurden erhebliche Umweltschäden in Kauf genommen.",
+        "speakMode": "example"
       },
       {
         "symbol": "eine Entscheidung treffen",
         "reading": "/ˈaɪ̯nə ɛntˈʃaɪ̯dʊŋ ˈtʁɛfn̩/",
         "meaning": "mengambil keputusan (bukan 'machen')",
         "mnemonic": "Pasangan kata kerja bakunya wajib 'treffen' bersama 'eine Entscheidung', sama halnya 'einen Beitrag leisten' untuk memberi kontribusi.",
-        "speakText": "Das Parlament muss bald eine klare Entscheidung über den Kohleausstieg treffen."
+        "speakText": "Das Parlament muss bald eine klare Entscheidung über den Kohleausstieg treffen.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -1535,35 +1575,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/jeː ˈfʁyːɐ ˈdɛsto ˈbɛsɐ/",
         "meaning": "Semakin dini ..., semakin baik ...",
         "mnemonic": "Klausa 'je' adalah anak kalimat (verba di akhir), diikuti 'desto' + bentuk perbandingan + kata kerja di klausa utama.",
-        "speakText": "Je früher Kinder gefördert werden, desto besser sind ihre Bildungschancen."
+        "speakText": "Je früher Kinder gefördert werden, desto besser sind ihre Bildungschancen.",
+        "speakMode": "example"
       },
       {
         "symbol": "desto stärker ist sie",
         "reading": "/ˈdɛsto ˈʃtɛʁkɐ ɪst ziː/",
         "meaning": "semakin banyak ia dicari (verba langsung menyusul)",
         "mnemonic": "Aturan penting B2: tepat setelah 'desto/umso + kata sifat lebih', kata kerja terkonjugasi ('ist/wird/finden') wajib berdiri sebelum subjek.",
-        "speakText": "Je qualifizierter die Bewerberin ist, desto stärker ist sie gefragt."
+        "speakText": "Je qualifizierter die Bewerberin ist, desto stärker ist sie gefragt.",
+        "speakMode": "example"
       },
       {
         "symbol": "Je älter ..., umso dringender",
         "reading": "/jeː ˈɛltɐ ˈʊmzo ˈdʁɪŋəndɐ/",
         "meaning": "Semakin menua ..., semakin mendesak ...",
         "mnemonic": "'umso' adalah sinonim baku yang sama kuatnya dengan 'desto' dalam ragam tulis berita maupun presentasi ekonomi.",
-        "speakText": "Je älter die Gesellschaft wird, umso dringender braucht das Land Fachkräfte."
+        "speakText": "Je älter die Gesellschaft wird, umso dringender braucht das Land Fachkräfte.",
+        "speakMode": "example"
       },
       {
         "symbol": "genauso angesehen wie",
         "reading": "/ɡəˈnaʊ̯zo ˈanɡəzeːən viː/",
         "meaning": "sama dihormatinya seperti (setara pakai 'wie')",
         "mnemonic": "Untuk perbandingan setara ('so/genauso + kata sifat polos'), pakai 'wie'; hanya bentuk lebih (-er) yang memakai 'als'.",
-        "speakText": "Die duale Ausbildung ist genauso angesehen wie ein Hochschulstudium."
+        "speakText": "Die duale Ausbildung ist genauso angesehen wie ein Hochschulstudium.",
+        "speakMode": "example"
       },
       {
         "symbol": "knapper als",
         "reading": "/ˈknapɐ als/",
         "meaning": "lebih terbatas daripada (komparatif pakai 'als')",
         "mnemonic": "Setelah bentuk perbandingan lebih berakhiran '-er' ('knapper', 'niedriger', 'höher'), bahasa Jerman selalu memakai 'als'.",
-        "speakText": "In Großstädten ist der Wohnraum deutlich knapper als in ländlichen Regionen."
+        "speakText": "In Großstädten ist der Wohnraum deutlich knapper als in ländlichen Regionen.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -1718,35 +1763,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/ˈzɔltn̩ ziː ˈfʁaːɡn̩ ˈhaːbn̩/",
         "meaning": "Apabila Anda memiliki pertanyaan, ... (syarat formal)",
         "mnemonic": "Dalam email dan kontrak bisnis, buang 'wenn' dan letakkan 'Sollte/Sollten' di posisi pertama untuk nada sopan namun resmi.",
-        "speakText": "Sollten Sie weitere Fragen haben, stehen wir Ihnen jederzeit zur Verfügung."
+        "speakText": "Sollten Sie weitere Fragen haben, stehen wir Ihnen jederzeit zur Verfügung.",
+        "speakMode": "example"
       },
       {
         "symbol": "Hätten wir mehr Budget, ...",
         "reading": "/ˈhɛtn̩ viːɐ̯ meːɐ̯ byˈdʒeː/",
         "meaning": "Seandainya kita punya anggaran lebih, ...",
         "mnemonic": "Menggantikan 'Wenn wir mehr Budget hätten': letakkan 'Hätten' atau 'Wären' di awal, lalu balas dengan 'könnten/würden/wären'.",
-        "speakText": "Hätten wir mehr Budget, könnten wir das Projekt sofort ausweiten."
+        "speakText": "Hätten wir mehr Budget, könnten wir das Projekt sofort ausweiten.",
+        "speakMode": "example"
       },
       {
         "symbol": "Wäre die Finanzierung gesichert, ...",
         "reading": "/ˈvɛːʁə diː finantsiːʁʊŋ ɡəˈzɪçɐt/",
         "meaning": "Seandainya pendanaannya terjamin, ...",
         "mnemonic": "Variasi elegan untuk syarat tak nyata berbentuk status hasil: mulai langsung dengan 'Wäre + subjek + Partizip II'.",
-        "speakText": "Wäre die Finanzierung gesichert, ließe sich der Plan sofort umsetzen."
+        "speakText": "Wäre die Finanzierung gesichert, ließe sich der Plan sofort umsetzen.",
+        "speakMode": "example"
       },
       {
         "symbol": "als ob er geforscht hätte",
         "reading": "/als ɔp eːɐ̯ ɡəˈfɔʁʃt ˈhɛtə/",
         "meaning": "seolah-olah dia telah meneliti (verba di akhir)",
         "mnemonic": "Setelah 'als ob' ('seolah-olah'), kata kerja berada di akhir anak kalimat dan berbentuk Konjunktiv II ('hätte/wäre/könnte').",
-        "speakText": "Er spricht so souverän, als ob er jahrelang geforscht hätte."
+        "speakText": "Er spricht so souverän, als ob er jahrelang geforscht hätte.",
+        "speakMode": "example"
       },
       {
         "symbol": "als hätte sie es bemerkt",
         "reading": "/als ˈhɛtə ziː ɛs bəˈmɛʁkt/",
         "meaning": "seolah-olah dia menyadarinya (inversi tanpa 'ob')",
         "mnemonic": "Jika kata 'ob' dihilangkan dan cukup memakai 'als', verba Konjunktiv II ('hätte/wäre/würde') langsung berdiri tepat sesudah 'als'.",
-        "speakText": "Sie tat so, als hätte sie den Fehler gar nicht bemerkt."
+        "speakText": "Sie tat so, als hätte sie den Fehler gar nicht bemerkt.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -1901,35 +1951,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/diː ʁeˈfɔʁm zaɪ̯ ˈʊnʔɛɐ̯ˌlɛslɪç/",
         "meaning": "reformasi (dilaporkan) tak terelakkan ('sein' → 'sei')",
         "mnemonic": "Untuk orang ketiga tunggal dalam kutipan netral, kata kerja 'sein' selalu berubah menjadi 'sei'.",
-        "speakText": "Die Ministerin erklärte, die Reform sei für das Gemeinwohl unerlässlich."
+        "speakText": "Die Ministerin erklärte, die Reform sei für das Gemeinwohl unerlässlich.",
+        "speakMode": "example"
       },
       {
         "symbol": "der Entwurf erfülle Standards",
         "reading": "/deːɐ̯ ɛntˈvʊʁf ɛɐ̯ˈfʏlə ˈʃtandaʁts/",
         "meaning": "rancangan (dikatakan) memenuhi standar (akar + '-e')",
         "mnemonic": "Pada kata kerja beraturan maupun modal tunggal, ambil akar infinitif lalu tambahkan akhiran '-e' ('erfüll-e').",
-        "speakText": "Der Gutachter betonte, der Entwurf erfülle alle ethischen Standards."
+        "speakText": "Der Gutachter betonte, der Entwurf erfülle alle ethischen Standards.",
+        "speakMode": "example"
       },
       {
         "symbol": "sie hätten Belege gefunden",
         "reading": "/ziː ˈhɛtn̩ bəˈleːɡə ɡəˈfʊndn̩/",
         "meaning": "mereka (dilaporkan) menemukan bukti (bentuk pengganti jamak)",
         "mnemonic": "Jika bentuk kutipan netral sama persis dengan bentuk langsung ('sie haben'), wajib beralih ke bentuk 'hätten / würden / könnten'.",
-        "speakText": "Die Forscher berichteten, sie hätten eindeutige Belege gefunden."
+        "speakText": "Die Forscher berichteten, sie hätten eindeutige Belege gefunden.",
+        "speakMode": "example"
       },
       {
         "symbol": "die Behörde wolle aufklären",
         "reading": "/diː bəˈhøːʁdə ˈvɔlə ˈaʊ̯fˌklɛːʁən/",
         "meaning": "otoritas (menyatakan) ingin mengusut ('wollen' → 'wolle')",
         "mnemonic": "Vokal kata kerja modal tunggal bertahan seperti kata dasarnya tanpa perubahan bunyi ('wolle', 'könne', 'müsse').",
-        "speakText": "Der Sprecher teilte mit, die Behörde wolle den Vorfall umfassend aufklären."
+        "speakText": "Der Sprecher teilte mit, die Behörde wolle den Vorfall umfassend aufklären.",
+        "speakMode": "example"
       },
       {
         "symbol": "sie werde ihn vorlegen",
         "reading": "/ziː ˈveːɐ̯də iːn ˈfoːɐ̯ˌleːɡn̩/",
         "meaning": "pihaknya (menyatakan) akan menyerahkannya ('werden' → 'werde')",
         "mnemonic": "'werde' dipakai baik untuk laporan rencana mendatang maupun kalimat pasif berita ('werde ... beraten').",
-        "speakText": "Die Kommission kündigte an, sie werde den Bericht im Herbst vorlegen."
+        "speakText": "Die Kommission kündigte an, sie werde den Bericht im Herbst vorlegen.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -2084,35 +2139,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/diː ˈɡɛstɐn fɛɐ̯ˈʔœfn̩tlɪçtə ˈʃtuːdi̯ə/",
         "meaning": "studi yang diterbitkan kemarin (makna pasif selesai)",
         "mnemonic": "Selipkan keterangan waktu/tempat tepat setelah artikel ('die gestern ...'), lalu tutup dengan Partizip II + akhiran kasus ('veröffentlichte') sebelum nomina.",
-        "speakText": "Die gestern in einer Fachzeitschrift veröffentlichte Studie liefert neue Erkenntnisse."
+        "speakText": "Die gestern in einer Fachzeitschrift veröffentlichte Studie liefert neue Erkenntnisse.",
+        "speakMode": "example"
       },
       {
         "symbol": "unter Stress leidende Menschen",
         "reading": "/ˈʊntɐ ʃtʁɛs ˈlaɪ̯dn̩də ˈmɛnʃn̩/",
         "meaning": "orang yang menderita stres (Partizip I aktif jamak)",
         "mnemonic": "Karena subjek melakukan aksinya sendiri, gunakan Partizip I ('leidend') + akhiran '-e' untuk jamak tanpa artikel.",
-        "speakText": "Dauerhaft unter hohem Stress leidende Menschen entwickeln häufiger Symptome."
+        "speakText": "Dauerhaft unter hohem Stress leidende Menschen entwickeln häufiger Symptome.",
+        "speakMode": "example"
       },
       {
         "symbol": "ein schwer zu durchbrechendes Muster",
         "reading": "/aɪ̯n ʃveːɐ̯ tsuː dʊʁçˈbʁɛçn̩dəs ˈmʊstɐ/",
         "meaning": "pola yang sulit ditembus ('zu + Partizip I')",
         "mnemonic": "Sesudah 'ein' untuk kata benda netral ('das Denkmuster'), kata sifat berakhiran '-es' dan menyatakan hal yang sulit/bisa dilakukan.",
-        "speakText": "Ein nur schwer zu durchbrechendes Denkmuster prägt viele Alltagsentscheidungen."
+        "speakText": "Ein nur schwer zu durchbrechendes Denkmuster prägt viele Alltagsentscheidungen.",
+        "speakMode": "example"
       },
       {
         "symbol": "die empirisch belegten Ergebnisse",
         "reading": "/diː ɛmˈpiːʁɪʃ bəˈleːktn̩ ɛɐ̯ˈɡeːpnɪsə/",
         "meaning": "hasil yang terbukti secara empiris (jamak + 'die')",
         "mnemonic": "Sesudah artikel tentu jamak 'die' pada Nominativ maupun Akkusativ, akhiran partisip selalu '-en'.",
-        "speakText": "Wir diskutierten über die empirisch belegten Ergebnisse."
+        "speakText": "Wir diskutierten über die empirisch belegten Ergebnisse.",
+        "speakMode": "example"
       },
       {
         "symbol": "der im Experiment beobachtete Effekt",
         "reading": "/deːɐ̯ ɪm ɛkspɛʁiˈmɛnt bəˈʔoːpbaxtətə eˈfɛkt/",
         "meaning": "efek yang diamati dalam eksperimen (uraian pasif)",
         "mnemonic": "Jika diuraikan ke anak kalimat relatif, frasa ini sama dengan 'der Effekt, der im Experiment beobachtet wurde'.",
-        "speakText": "Der im Experiment beobachtete Effekt trat überraschend deutlich auf."
+        "speakText": "Der im Experiment beobachtete Effekt trat überraschend deutlich auf.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -2267,35 +2327,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/diː ˈaɪ̯ntsuˌʁaɪ̯çn̩də biˈlants/",
         "meaning": "neraca yang harus diserahkan (verba terpisah)",
         "mnemonic": "Pada kata kerja berawalan terpisah ('einreichen', 'abbauen'), kata 'zu' menyisip di antara awalan dan batang kata: 'ein-zu-reichende'.",
-        "speakText": "Die bis Monatsende einzureichende Bilanz liegt nun den Prüfern vor."
+        "speakText": "Die bis Monatsende einzureichende Bilanz liegt nun den Prüfern vor.",
+        "speakMode": "example"
       },
       {
         "symbol": "eine kaum zu bewältigende Aufgabe",
         "reading": "/ˈaɪ̯nə kaʊ̯m tsuː bəˈvɛltɪɡn̩də ˈaʊ̯fɡaːbə/",
         "meaning": "tugas yang nyaris tak dapat diatasi (makna 'bisa')",
         "mnemonic": "Bersama kata penanda kadar seperti 'kaum', 'schwer', atau 'leicht', pola ini bermakna kemungkinan pasif ('dapat di-...').",
-        "speakText": "Eine kaum zu bewältigende Herausforderung ist die gleichzeitige Expansion."
+        "speakText": "Eine kaum zu bewältigende Herausforderung ist die gleichzeitige Expansion.",
+        "speakMode": "example"
       },
       {
         "symbol": "das nicht zu unterschätzende Risiko",
         "reading": "/das nɪçt tsuː ʊntɐˈʃɛtsn̩də ˈʁiːziko/",
         "meaning": "risiko yang tak boleh diremehkan (tak terpisah)",
         "mnemonic": "Untuk kata kerja berawalan tak terpisah ('unterschätzen'), 'zu' berdiri terpisah tepat di depan kata kerja ('zu unterschätzende').",
-        "speakText": "Das nicht zu unterschätzende Risiko einer Fehlinvestition muss beziffert werden."
+        "speakText": "Das nicht zu unterschätzende Risiko einer Fehlinvestition muss beziffert werden.",
+        "speakMode": "example"
       },
       {
         "symbol": "mit den umzusetzenden Reformen",
         "reading": "/mɪt deːn ˈʊmtsuˌzɛtsn̩dən ʁeˈfɔʁmən/",
         "meaning": "dengan reformasi yang harus dijalankan (Dativ jamak)",
         "mnemonic": "Sesudah 'mit den' (Dativ jamak), akhiran kata sifat kewajiban ini menjadi '-en': 'umzusetzenden'.",
-        "speakText": "Wir befassen uns heute mit den dringend umzusetzenden Reformen."
+        "speakText": "Wir befassen uns heute mit den dringend umzusetzenden Reformen.",
+        "speakMode": "example"
       },
       {
         "symbol": "ein noch abzuschließender Vertrag",
         "reading": "/aɪ̯n nɔx ˈaptsuˌʃliːsn̩dɐ fɛɐ̯ˈtʁaːk/",
         "meaning": "kontrak yang masih harus disepakati (maskulin Nominativ)",
         "mnemonic": "Sesudah 'ein' maskulin Nominativ, tambahkan akhiran '-er' ('abzuschließender'); maknanya selalu pasif dan belum selesai.",
-        "speakText": "Ein noch abzuschließender Vertrag regelt alle Bedingungen im Detail."
+        "speakText": "Ein noch abzuschließender Vertrag regelt alle Bedingungen im Detail.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -2450,35 +2515,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/anˈhant aktuˈɛlɐ ˈmɛsdaːtn̩/",
         "meaning": "Berdasarkan data ukur terkini ('anhand + Genitiv')",
         "mnemonic": "Menunjukkan instrumen, data, atau contoh yang menjadi bukti analisis; untuk jamak tanpa artikel, akhiran Genitivnya '-er'.",
-        "speakText": "Anhand aktueller Messdaten lässt sich der Trend eindeutig belegen."
+        "speakText": "Anhand aktueller Messdaten lässt sich der Trend eindeutig belegen.",
+        "speakMode": "example"
       },
       {
         "symbol": "Angesichts des Klimawandels",
         "reading": "/ˈanɡəzɪçts dɛs ˈkliːmaˌvandl̩s/",
         "meaning": "Mengingat kenyataan perubahan iklim ('angesichts + Genitiv')",
         "mnemonic": "Membuka argumen dengan menyoroti situasi penting atau kondisi nyata di hadapan kita ('des Klimawandels').",
-        "speakText": "Angesichts des Klimawandels gewinnt nachhaltige Stadtplanung an Dringlichkeit."
+        "speakText": "Angesichts des Klimawandels gewinnt nachhaltige Stadtplanung an Dringlichkeit.",
+        "speakMode": "example"
       },
       {
         "symbol": "Mangels ausreichender Finanzierung",
         "reading": "/ˈmaŋl̩s ˈaʊ̯sʁaɪ̯çn̩dɐ finantsiːʁʊŋ/",
         "meaning": "Karena kurangnya pendanaan ('mangels + Genitiv')",
         "mnemonic": "Menyatakan alasan berupa ketiadaan atau kekurangan; nomina feminin tanpa artikel mendapat akhiran sifat Genitiv '-er'.",
-        "speakText": "Mangels ausreichender Finanzierung musste das Teilprojekt verschoben werden."
+        "speakText": "Mangels ausreichender Finanzierung musste das Teilprojekt verschoben werden.",
+        "speakMode": "example"
       },
       {
         "symbol": "Den Ergebnissen zufolge",
         "reading": "/deːn ɛɐ̯ˈɡeːpnɪsn̩ tsuˈfɔlɡə/",
         "meaning": "Menurut hasil studi tersebut (postposisi + Dativ)",
         "mnemonic": "Jika 'zufolge' diletakkan setelah kata benda sumber rujukan, kata bendanya wajib memakai kasus Dativ ('Den Ergebnissen ... zufolge').",
-        "speakText": "Den Ergebnissen der Studie zufolge steigt die Nachfrage weiter."
+        "speakText": "Den Ergebnissen der Studie zufolge steigt die Nachfrage weiter.",
+        "speakMode": "example"
       },
       {
         "symbol": "Mittels moderner Verfahren",
         "reading": "/ˈmɪtl̩s moˈdɛʁnɐ fɛɐ̯ˈfaːʁən/",
         "meaning": "Dengan menggunakan metode modern ('mittels + Genitiv')",
         "mnemonic": "Menandai alat, instrumen kuesioner, atau teknik analisis ilmiah dalam proposal riset dan jurnal.",
-        "speakText": "Mittels moderner Bildgebungsverfahren können Forschende Strukturen präziser analysieren."
+        "speakText": "Mittels moderner Bildgebungsverfahren können Forschende Strukturen präziser analysieren.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -2633,35 +2703,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/ɪnˈdeːm ziː ˈanlaːɡn̩ modɛʁniˈziːʁən/",
         "meaning": "dengan cara memodernisasi fasilitas ('indem' = cara)",
         "mnemonic": "'indem' selalu menaruh kata kerja di akhir anak kalimat untuk menjelaskan cara atau mekanisme pencapaian klausa utama.",
-        "speakText": "Unternehmen sparen Energie, indem sie veraltete Anlagen modernisieren."
+        "speakText": "Unternehmen sparen Energie, indem sie veraltete Anlagen modernisieren.",
+        "speakMode": "example"
       },
       {
         "symbol": "zumal er kaum Kosten verursacht",
         "reading": "/tsuˈmaːl eːɐ̯ kaʊ̯m ˈkɔstn̩ fɛɐ̯ˈʔuːɐ̯zaxt/",
         "meaning": "terlebih lagi karena nyaris tak makan biaya ('zumal')",
         "mnemonic": "Menambahkan alasan tambahan yang paling kuat dan menentukan di bagian akhir argumen.",
-        "speakText": "Der Vorschlag überzeugt, zumal er kaum zusätzliche Kosten verursacht."
+        "speakText": "Der Vorschlag überzeugt, zumal er kaum zusätzliche Kosten verursacht.",
+        "speakMode": "example"
       },
       {
         "symbol": "wenngleich die Datenbasis schmal ist",
         "reading": "/vɛnˈɡlaɪ̯ç diː ˈdaːtn̩baːzɪs ʃmaːl ɪst/",
         "meaning": "meskipun basis datanya sempit ('wenngleich' formal)",
         "mnemonic": "Padanan resmi dari 'obwohl' dalam tulisan ilmiah untuk memberi catatan kritis yang berimbang terhadap suatu pujian.",
-        "speakText": "Die Studie ist wegweisend, wenngleich ihre Datenbasis noch schmal ist."
+        "speakText": "Die Studie ist wegweisend, wenngleich ihre Datenbasis noch schmal ist.",
+        "speakMode": "example"
       },
       {
         "symbol": "insofern als die Umsetzung lückenhaft blieb",
         "reading": "/ɪnzoˈfɛʁn als diː ˈʊmzɛtsʊŋ ˈlʏkn̩haft bliːp/",
         "meaning": "sejauh bahwa penerapannya tetap pincang ('insofern als')",
         "mnemonic": "Membatasi ruang lingkup keberlakuan suatu klaim hanya pada aspek tertentu (juga dapat dipisah menjadi 'insofern ..., als ...').",
-        "speakText": "Die Kritik ist berechtigt, insofern als die Umsetzung lückenhaft blieb."
+        "speakText": "Die Kritik ist berechtigt, insofern als die Umsetzung lückenhaft blieb.",
+        "speakMode": "example"
       },
       {
         "symbol": "Obgleich die Mehrheit zustimmte, ...",
         "reading": "/ɔpˈɡlaɪ̯ç diː ˈmeːɐ̯haɪ̯t ˈtsuːʃtɪmtə/",
         "meaning": "Meskipun mayoritas setuju, ... ('obgleich' konsesif)",
         "mnemonic": "Dapat mengawali kalimat dengan anak kalimat lebih dulu (verba sebelum koma), lalu langsung disusul verba klausa utama.",
-        "speakText": "Obgleich die Mehrheit zustimmte, blieben erhebliche Zweifel bestehen."
+        "speakText": "Obgleich die Mehrheit zustimmte, blieben erhebliche Zweifel bestehen.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -2816,35 +2891,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/ˈveːɐ̯dn̩ ˈapɡəʃlɔsn̩ ˈhaːbn̩/",
         "meaning": "akan sudah menyelesaikan (proyeksi masa depan)",
         "mnemonic": "Dipakai bersama penanda tenggat 'bis ...' untuk menyatakan tindakan yang sudah tuntas pada titik waktu tersebut.",
-        "speakText": "Bis zum Jahresende werden wir die Umstrukturierung abgeschlossen haben."
+        "speakText": "Bis zum Jahresende werden wir die Umstrukturierung abgeschlossen haben.",
+        "speakMode": "example"
       },
       {
         "symbol": "wird wohl gelesen haben",
         "reading": "/vɪʁt voːl ɡəˈleːzn̩ ˈhaːbn̩/",
         "meaning": "pasti / kemungkinan besar sudah membaca (dugaan lampau)",
         "mnemonic": "Dengan partikel penegas 'wohl' atau 'sicher', bentuk ini menyatakan dugaan kuat tentang peristiwa yang sudah terjadi.",
-        "speakText": "Der Minister wird den Bericht wohl bereits gelesen haben."
+        "speakText": "Der Minister wird den Bericht wohl bereits gelesen haben.",
+        "speakMode": "example"
       },
       {
         "symbol": "wird angekommen sein",
         "reading": "/vɪʁt ˈanɡəkɔmən zaɪ̯n/",
         "meaning": "akan sudah tiba (kata kerja gerak pakai 'sein')",
         "mnemonic": "Untuk kata kerja perpindahan tempat atau perubahan kondisi ('ankommen', 'entstehen', 'fahren'), penutupnya wajib 'sein'.",
-        "speakText": "Bis morgen Mittag wird die Delegation sicher in Brüssel angekommen sein."
+        "speakText": "Bis morgen Mittag wird die Delegation sicher in Brüssel angekommen sein.",
+        "speakMode": "example"
       },
       {
         "symbol": "werden geprüft worden sein",
         "reading": "/ˈveːɐ̯dn̩ ɡəˈpʁyːft ˈvɔʁdn̩ zaɪ̯n/",
         "meaning": "akan sudah selesai diperiksa (pasif tuntas)",
         "mnemonic": "Kalimat pasif proyeksi tuntas selalu ditutup dengan urutan 'Partizip II + worden sein'.",
-        "speakText": "Bis zum Beginn der Konferenz werden alle Anträge geprüft worden sein."
+        "speakText": "Bis zum Beginn der Konferenz werden alle Anträge geprüft worden sein.",
+        "speakMode": "example"
       },
       {
         "symbol": "wird entstanden sein",
         "reading": "/vɪʁt ɛntˈʃtandn̩ zaɪ̯n/",
         "meaning": "kemungkinan besar muncul / timbul (dugaan lampau)",
         "mnemonic": "Verba perubahan keadaan seperti 'entstehen' menuntut penutup 'sein', sering dipadukan dengan keterangan waktu lampau 'damals'.",
-        "speakText": "Der Konflikt wird damals wohl aus einem Missverständnis entstanden sein."
+        "speakText": "Der Konflikt wird damals wohl aus einem Missverständnis entstanden sein.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -2999,35 +3079,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/ɛs ɪst bəˈmɛʁkn̩sveːɐ̯t das/",
         "meaning": "Patut dicatat bahwa ... ('es' penunjuk di posisi 1)",
         "mnemonic": "Saat anak kalimat subjek ('dass ...') berdiri di bagian belakang, kata 'Es' mengisi posisi pertama sebelum kata kerja.",
-        "speakText": "Es ist bemerkenswert, dass die Studie neue Zusammenhänge aufzeigt."
+        "speakText": "Es ist bemerkenswert, dass die Studie neue Zusammenhänge aufzeigt.",
+        "speakMode": "example"
       },
       {
         "symbol": "Dass ..., steht außer Zweifel.",
         "reading": "/das ʃteːt ˈaʊ̯sɐ ˈtsvaɪ̯fl̩/",
         "meaning": "Bahwa ..., berada di luar keraguan (tanpa 'es')",
         "mnemonic": "Aturan wajib C1: ketika anak kalimat subjek menempati posisi pertama, langsung diikuti kata kerja ('steht') — DILARANG menambah 'es'.",
-        "speakText": "Dass die Daten sauber ausgewertet wurden, steht außer Zweifel."
+        "speakText": "Dass die Daten sauber ausgewertet wurden, steht außer Zweifel.",
+        "speakMode": "example"
       },
       {
         "symbol": "achtet darauf, dass ...",
         "reading": "/ˈaxtət daˈʁaʊ̯f das/",
         "meaning": "memperhatikan agar ... ('achten auf' → 'darauf')",
         "mnemonic": "Kata kerja berpasangan preposisi 'auf' memakai kata penunjuk 'darauf' di klausa utama sebelum anak kalimat 'dass ...'.",
-        "speakText": "Die Gutachterin achtet streng darauf, dass alle Quellen zitiert werden."
+        "speakText": "Die Gutachterin achtet streng darauf, dass alle Quellen zitiert werden.",
+        "speakMode": "example"
       },
       {
         "symbol": "hängt davon ab, wie ...",
         "reading": "/hɛŋt daˈfɔn ap viː/",
         "meaning": "bergantung pada bagaimana ... ('abhängen von' → 'davon')",
         "mnemonic": "'abhängen von' menuntut kata penunjuk 'davon' tepat sebelum klausa tanya tidak langsung 'wie ...' atau 'ob ...'.",
-        "speakText": "Die Aussagekraft hängt maßgeblich davon ab, wie die Stichprobe gewählt wurde."
+        "speakText": "Die Aussagekraft hängt maßgeblich davon ab, wie die Stichprobe gewählt wurde.",
+        "speakMode": "example"
       },
       {
         "symbol": "trägt dazu bei, ... zu verstehen",
         "reading": "/tʁɛːkt daˈtsuː baɪ̯/",
         "meaning": "berkontribusi membantu memahami ('beitragen zu' → 'dazu')",
         "mnemonic": "Setiap kata kerja dengan preposisi 'zu' (termasuk 'beitragen zu') memakai penunjuk 'dazu' sebelum klausa infinitif.",
-        "speakText": "Diese Entdeckung trägt entscheidend dazu bei, das Phänomen zu verstehen."
+        "speakText": "Diese Entdeckung trägt entscheidend dazu bei, das Phänomen zu verstehen.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -3182,35 +3267,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/das ˈfɔʁʃʊŋsʔɛɐ̯ˌɡeːpnɪs/",
         "meaning": "hasil penelitian (Fugen-s setelah '-ung' + 'das Ergebnis')",
         "mnemonic": "Kata benda berakhiran '-ung', '-heit', atau '-keit' selalu menyisipkan bunyi sambung '-s-' dan memakai artikel dari kata paling belakang ('das Ergebnis').",
-        "speakText": "Das neue Forschungsergebnis überzeugt die gesamte Fachwelt."
+        "speakText": "Das neue Forschungsergebnis überzeugt die gesamte Fachwelt.",
+        "speakMode": "example"
       },
       {
         "symbol": "die Nachhaltigkeit",
         "reading": "/diː ˈnaːxhaltɪçkaɪ̯t/",
         "meaning": "keberlanjutan (akhiran '-keit' selalu feminin 'die')",
         "mnemonic": "Kata sifat berakhiran '-ig', '-lich', '-bar', atau '-sam' membentuk kata benda feminin berartikel 'die' dengan akhiran '-keit'.",
-        "speakText": "Nachhaltigkeit spielt in der modernen Wirtschaftspolitik eine Hauptrolle."
+        "speakText": "Nachhaltigkeit spielt in der modernen Wirtschaftspolitik eine Hauptrolle.",
+        "speakMode": "example"
       },
       {
         "symbol": "wettbewerbsfähig",
         "reading": "/ˈvɛtbəvɛʁpsˌfɛːɪç/",
         "meaning": "mampu bersaing / berdaya saing (akhiran '-fähig')",
         "mnemonic": "Gabungan nomina + '-fähig' membentuk kata sifat produktif bermakna 'mampu / layak untuk ...', sering disertai huruf sambung '-s-'.",
-        "speakText": "Durch moderne Forschung bleibt der Standort international wettbewerbsfähig."
+        "speakText": "Durch moderne Forschung bleibt der Standort international wettbewerbsfähig.",
+        "speakMode": "example"
       },
       {
         "symbol": "das Missverständnis",
         "reading": "/das ˈmɪsfɛɐ̯ˌʃtɛntnɪs/",
         "meaning": "kesalahpahaman (awalan 'miss-' = gagal/keliru)",
         "mnemonic": "Awalan 'miss-' menandakan sesuatu yang keliru atau meleset, berbeda dari 'un-' yang menyatakan ketiadaan.",
-        "speakText": "Ein solches Missverständnis lässt sich durch offene Kommunikation vermeiden."
+        "speakText": "Ein solches Missverständnis lässt sich durch offene Kommunikation vermeiden.",
+        "speakMode": "example"
       },
       {
         "symbol": "ergebnislos",
         "reading": "/ɛɐ̯ˈɡeːpnɪsloːs/",
         "meaning": "tanpa hasil ('-los' menggantikan 'ohne ...')",
         "mnemonic": "Akhiran '-los' memadatkan frasa 'ohne ...' secara ringkas, misalnya 'ergebnislos' (tanpa hasil) dan 'lückenlos' (tanpa celah).",
-        "speakText": "Die ersten Verhandlungen blieben zunächst leider ergebnislos."
+        "speakText": "Die ersten Verhandlungen blieben zunächst leider ergebnislos.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -3365,35 +3455,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/ˈkaɪ̯nəsveːks ˈaɪ̯ndɔɪ̯tɪç/",
         "meaning": "sama sekali tidak sejelas itu (sanggahan tegas namun santun)",
         "mnemonic": "'keineswegs' dipakai dalam diskusi dan resensi C1 untuk menolak klaim absolut secara diplomatis tapi tegas.",
-        "speakText": "Diese Interpretation ist keineswegs so eindeutig, wie behauptet wird."
+        "speakText": "Diese Interpretation ist keineswegs so eindeutig, wie behauptet wird.",
+        "speakMode": "example"
       },
       {
         "symbol": "nicht unbedeutend",
         "reading": "/nɪçt ˈʊnbədɔɪ̯tn̩t/",
         "meaning": "tidak kecil / cukup signifikan (negasi ganda halus)",
         "mnemonic": "Menggabungkan 'nicht' + kata bermakna negatif ('unbedeutend', 'unerheblich') menghasilkan penegasan positif yang bernuansa elegan.",
-        "speakText": "Der Einfluss dieser Epoche auf die Gegenwart ist nicht unbedeutend."
+        "speakText": "Der Einfluss dieser Epoche auf die Gegenwart ist nicht unbedeutend.",
+        "speakMode": "example"
       },
       {
         "symbol": "kaum vollständig erfassbar",
         "reading": "/kaʊ̯m ˈfɔlʃtɛndɪç ɛɐ̯ˈfasbaːɐ̯/",
         "meaning": "hampir tidak dapat dipahami utuh (kehati-hatian klaim)",
         "mnemonic": "'kaum' ('hampir tidak') melunakkan pernyataan ilmiah agar tidak terkesan terlalu mutlak atau menyamaratakan.",
-        "speakText": "Ohne Kenntnis des Kontexts lässt sich das Werk kaum vollständig erfassen."
+        "speakText": "Ohne Kenntnis des Kontexts lässt sich das Werk kaum vollständig erfassen.",
+        "speakMode": "example"
       },
       {
         "symbol": "keinesfalls bloß ..., sondern ...",
         "reading": "/ˈkaɪ̯nəsfals bloːs ˈzɔndɐn/",
         "meaning": "sama sekali bukan sekadar ..., melainkan ...",
         "mnemonic": "Pasangan kontras klasik C1 untuk menolak penyederhanaan makna sekaligus menonjolkan hakikat yang lebih dalam.",
-        "speakText": "Das Bauwerk ist keinesfalls bloß ein Zweckbau, sondern ein kulturelles Symbol."
+        "speakText": "Das Bauwerk ist keinesfalls bloß ein Zweckbau, sondern ein kulturelles Symbol.",
+        "speakMode": "example"
       },
       {
         "symbol": "durchaus plausibel",
         "reading": "/ˈdʊʁçʔaʊ̯s plaʊ̯ˈziːbl̩/",
         "meaning": "cukup masuk akal / sungguh beralasan",
         "mnemonic": "'durchaus' memberi pengakuan terukur atas kekuatan suatu tesis sebelum menambahkan catatan kritis dengan 'jedoch ...'.",
-        "speakText": "Die These erscheint durchaus plausibel, bedarf jedoch historischer Differenzierung."
+        "speakText": "Die These erscheint durchaus plausibel, bedarf jedoch historischer Differenzierung.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -3548,35 +3643,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/ˈɡɛstɐn ˈveːɡn̩ yːbɐˈʁaʃn̩t ɪn bɛɐ̯ˈliːn/",
         "meaning": "kemarin (Waktu) – karena (Sebab) – mengejutkan (Cara) – di Berlin (Tempat)",
         "mnemonic": "Urutan netral keterangan di tengah kalimat Jerman mengikuti pola tetap: Waktu dulu, lalu Sebab, Cara, dan Tempat paling belakang.",
-        "speakText": "Die Regierung hat gestern wegen der Lage überraschend in Berlin ein Paket beschlossen."
+        "speakText": "Die Regierung hat gestern wegen der Lage überraschend in Berlin ein Paket beschlossen.",
+        "speakMode": "example"
       },
       {
         "symbol": "hat sie uns zugesagt",
         "reading": "/hat ziː ʊns ˈtsuːɡəzaːkt/",
         "meaning": "telah menjanjikannya kepada kami (dua kata ganti: Akkusativ dulu)",
         "mnemonic": "Jika kedua objek berupa kata ganti orang/benda ('es/sie' + 'uns/ihnen'), objek langsung (Akkusativ) selalu berdiri sebelum penerima (Dativ).",
-        "speakText": "Das Ministerium hat sie uns rechtzeitig zugesagt."
+        "speakText": "Das Ministerium hat sie uns rechtzeitig zugesagt.",
+        "speakMode": "example"
       },
       {
         "symbol": "gewährt jungen Unternehmen Subventionen",
         "reading": "/ɡəˈvɛːɐ̯t ˈjʊŋən ʊntɐˈneːmən zʊpvɛnˈtsi̯oːnən/",
         "meaning": "memberi perusahaan muda subsidi (dua nomina: Dativ dulu)",
         "mnemonic": "Jika kedua objek berupa kata benda, penerima (Dativ: 'jungen Unternehmen') berdiri lebih dulu daripada barangnya (Akkusativ).",
-        "speakText": "Der Staat gewährt jungen Unternehmen gezielte Subventionen."
+        "speakText": "Der Staat gewährt jungen Unternehmen gezielte Subventionen.",
+        "speakMode": "example"
       },
       {
         "symbol": "hat es den Journalisten erläutert",
         "reading": "/hat ɛs deːn ʒʊʁnaˈlɪstn̩ ɛɐ̯ˈlɔɪ̯tɐt/",
         "meaning": "menjelaskannya kepada para jurnalis (kata ganti sebelum kata benda)",
         "mnemonic": "Apabila satu objek berupa kata ganti ('es/sie') dan satunya kata benda ('den Journalisten'), kata ganti selalu mendahului.",
-        "speakText": "Der Sprecher hat es den Journalisten ausführlich erläutert."
+        "speakText": "Der Sprecher hat es den Journalisten ausführlich erläutert.",
+        "speakMode": "example"
       },
       {
         "symbol": "Gerade der Strukturwandel ...",
         "reading": "/ɡəˈʁaːdə deːɐ̯ ˈʃtʁʊktuːɐ̯ˌvandl̩/",
         "meaning": "Terutama transformasi struktural ... (sorotan topik di awal)",
         "mnemonic": "Menaruh unsur kunci di posisi pertama menonjolkan topik (Thema), sementara informasi baru (Rhema) ditegaskan di akhir.",
-        "speakText": "Gerade der Strukturwandel erfordert langfristige politische Weitsicht."
+        "speakText": "Gerade der Strukturwandel erfordert langfristige politische Weitsicht.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -3731,33 +3831,37 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/hat vaɪ̯t meːɐ̯ ˈaʊ̯sɡəˌløːst als ɛɐ̯ˈvaʁtət/",
         "meaning": "Perbandingan panjang pindah ke luar kurung kalimat",
         "mnemonic": "Letakkan frasa 'als ...' atau 'wie ...' di Nachfeld setelah Partizip II ('ausgelöst') agar kurung kalimat tidak menumpuk.",
-        "speakText": "Der Vortrag hat weit mehr Kontroversen ausgelöst als ursprünglich erwartet."
+        "speakText": "Der Vortrag hat weit mehr Kontroversen ausgelöst als ursprünglich erwartet.",
+        "speakMode": "example"
       },
       {
         "symbol": "haben stundenlang diskutiert über die Folgen",
         "reading": "/ˈhaːbn̩ ˈʃtʊndn̩laŋ dɪskuˈtiːɐ̯t yːbɐ diː ˈfɔlɡn̩/",
         "meaning": "Frasa preposisional berat di belakang Partizip II",
         "mnemonic": "Frasa panjang dengan preposisi ('über die langfristigen Folgen ...') lebih jelas ditempatkan setelah kata kerja akhir.",
-        "speakText": "Wir haben im Ausschuss stundenlang diskutiert über die langfristigen Folgen der neuen Medienregulierung."
+        "speakText": "Wir haben im Ausschuss stundenlang diskutiert über die langfristigen Folgen der neuen Medienregulierung.",
+        "speakMode": "example"
       },
       {
         "symbol": "hätte niemals gerechnet mit einer Verschiebung",
         "reading": "/ˈhɛtə ˈniːmaːls ɡəˈʁɛçnət mɪt ˈaɪ̯nɐ fɛɐ̯ˈʃiːbʊŋ/",
         "meaning": "Penekanan klimaks retoris di akhir kalimat",
         "mnemonic": "Mengeluarkan objek preposisional panjang ('mit einer derart schnellen...') memberi tekanan dramatis gaya pidato.",
-        "speakText": "Niemand hätte damals gerechnet mit einer derart schnellen Verschiebung der politischen Mehrheiten."
+        "speakText": "Niemand hätte damals gerechnet mit einer derart schnellen Verschiebung der politischen Mehrheiten.",
+        "speakMode": "example"
       },
       {
         "symbol": "sich nicht einschüchtern ließ von Angriffen",
         "reading": "/zɪç nɪçt ˈaɪ̯nʃʏçtɐn liːs fɔn ˈanɡʁɪfn̩/",
         "meaning": "Nachfeld juga sah sesudah verba akhir anak kalimat",
         "mnemonic": "Di anak kalimat ber-dass, frasa panjang ('von den scharfen Angriffen...') tetap boleh keluar ke kanan verba akhir ('ließ').",
-        "speakText": "Es ist bemerkenswert, dass sie sich nicht einschüchtern ließ von den scharfen Angriffen in den sozialen Medien."
+        "speakText": "Es ist bemerkenswert, dass sie sich nicht einschüchtern ließ von den scharfen Angriffen in den sozialen Medien.",
+        "speakMode": "example"
       },
       {
-        "symbol": "Batas wajib: objek singkat tetap di Mittelfeld",
+        "symbol": "Er hat das Buch gestern noch gründlich gelesen.",
         "reading": "/ˈdas buːx blaɪ̯pt ɪm ˈmɪtl̩fɛlt/",
-        "meaning": "Objek pendek tanpa perluasan tidak dipindah ke Nachfeld",
+        "meaning": "Batas wajib: objek singkat tanpa perluasan tetap di Mittelfeld (tidak dipindah ke Nachfeld)",
         "mnemonic": "Jangan keluarkan objek Akkusativ/Dativ pendek seperti 'das Buch' atau 'ihm' ke belakang Partizip II.",
         "speakText": "Er hat das Buch gestern noch gründlich gelesen."
       }
@@ -3914,35 +4018,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/diː moˈdɛʁnə ˈbʁɪŋə ˈfʁaɪ̯haɪ̯t/",
         "meaning": "Kutipan netral 3. Sg. menjaga jarak objektif (akar + '-e')",
         "mnemonic": "Gunakan akhiran '-e' ('bringe', 'gehe', 'halte') agar berbeda jelas dari bentuk langsung 'bringt/geht/hält'.",
-        "speakText": "Der Autor legt dar, die Moderne bringe den Menschen zugleich Freiheit und Entfremdung."
+        "speakText": "Der Autor legt dar, die Moderne bringe den Menschen zugleich Freiheit und Entfremdung.",
+        "speakMode": "example"
       },
       {
         "symbol": "die Technik könnte alle Fragen lösen",
         "reading": "/diː ˈtɛçnɪk ˈkœntə ˈalə ˈfʁaːɡn̩ ˈløːzn̩/",
         "meaning": "Pengandaian 'könnte/hätte' menyiratkan keraguan pembicara",
         "mnemonic": "Meski bentuk 'könne' sah, beralih ke 'könnte' menandakan penulis skeptis terhadap klaim tersebut (Distanzierung).",
-        "speakText": "Der Kritiker behauptet, die Technik könnte allein alle Sinnfragen lösen."
+        "speakText": "Der Kritiker behauptet, die Technik könnte allein alle Sinnfragen lösen.",
+        "speakMode": "example"
       },
       {
         "symbol": "diese Deutung sei widerlegt worden",
         "reading": "/ˈdiːzə ˈdɔɪ̯tʊŋ zaɪ̯ viːdɐˈleːkt ˈvɔʁdn̩/",
         "meaning": "Laporan netral kala lampau pasif memakai 'sei ... worden'",
         "mnemonic": "Bentuk Perfekt Passiv dalam laporan akademik tidak memakai 'ist', melainkan 'sei' di posisi akhir/kedua.",
-        "speakText": "Der Historiker verweist darauf, diese Deutung sei schon im neunzehnten Jahrhundert widerlegt worden."
+        "speakText": "Der Historiker verweist darauf, diese Deutung sei schon im neunzehnten Jahrhundert widerlegt worden.",
+        "speakMode": "example"
       },
       {
         "symbol": "es gehe ihm um Mündigkeit",
         "reading": "/ɛs ˈɡeːə iːm ʊm ˈmʏndɪçkaɪ̯t/",
         "meaning": "Konstruksi referat tanpa 'dass' pada verba 'gehen'",
         "mnemonic": "Langsung rangkai verba laporan + koma + klausa kutipan dengan 'gehe' untuk alur akademik yang ringkas.",
-        "speakText": "Der Philosoph schreibt, es gehe ihm nicht um bloße Nostalgie, sondern um Mündigkeit."
+        "speakText": "Der Philosoph schreibt, es gehe ihm nicht um bloße Nostalgie, sondern um Mündigkeit.",
+        "speakMode": "example"
       },
       {
         "symbol": "wenn man Effizienz kennte, ginge Wesentliches verloren",
         "reading": "/ˈkɛntə ˈɡɪŋə fɛɐ̯ˈloːʁən/",
         "meaning": "Bentuk pengandaian sintetis bergaya sastra tanpa 'würde'",
         "mnemonic": "Dalam esai C2, bentuk sintetis 'kennte', 'ginge', atau 'verfügte' lebih elegan daripada 'würde + Infinitiv'.",
-        "speakText": "Wenn die Gesellschaft nur noch Effizienz kennte, ginge ihr menschlicher Kern verloren."
+        "speakText": "Wenn die Gesellschaft nur noch Effizienz kennte, ginge ihr menschlicher Kern verloren.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -4097,35 +4206,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/viː diː fɛɐ̯ˈhandlʊŋən aʊ̯x ˈɪmɐ fɛɐ̯ˈlaʊ̯fn̩/",
         "meaning": "Bagaimanapun jalannya perundingan (konsesi terbuka)",
         "mnemonic": "Polanya 'Wie / Welche + ... + auch immer + [verba di akhir]'; hindari menambahkan 'aber' pada klausa utama.",
-        "speakText": "Wie die Verhandlungen auch immer verlaufen, wir bleiben gesprächsbereit."
+        "speakText": "Wie die Verhandlungen auch immer verlaufen, wir bleiben gesprächsbereit.",
+        "speakMode": "example"
       },
       {
         "symbol": "Mag der Druck noch so groß sein",
         "reading": "/maːk deːɐ̯ dʁʊk nɔx zoː ɡʁoːs zaɪ̯n/",
         "meaning": "Betapapun besarnya tekanan pasar (gaya retoris eksekutif)",
         "mnemonic": "Bentuk terbalik 'Mag + Subjek + noch so + Adjektiv + sein' langsung menonjolkan skala hambatan.",
-        "speakText": "Mag der Druck der Märkte noch so groß sein, der Vorstand hält an seinen Prinzipien fest."
+        "speakText": "Mag der Druck der Märkte noch so groß sein, der Vorstand hält an seinen Prinzipien fest.",
+        "speakMode": "example"
       },
       {
         "symbol": "sofern alle Arbeitsplätze erhalten bleiben",
         "reading": "/zoˈfɛʁn ˈalə ˈaʁbaɪ̯tsplɛtsə ɛɐ̯ˈhaltn̩ ˈblaɪ̯bn̩/",
         "meaning": "Asalkan / dengan syarat tegas (+ verba di akhir)",
         "mnemonic": "'sofern' sepadan dengan 'unter der Bedingung, dass' dan menuntut posisi kata kerja akhir di anak kalimat.",
-        "speakText": "Wir unterstützen die Fusion, sofern alle Arbeitsplätze am Standort erhalten bleiben."
+        "speakText": "Wir unterstützen die Fusion, sofern alle Arbeitsplätze am Standort erhalten bleiben.",
+        "speakMode": "example"
       },
       {
         "symbol": "es sei denn, er wird gekündigt",
         "reading": "/ɛs zaɪ̯ dɛn eːɐ̯ vɪʁt ɡəˈkʏndɪçt/",
         "meaning": "Kecuali jika (+ susunan kalimat induk V2)",
         "mnemonic": "Sesudah 'es sei denn,' ikuti urutan kalimat utama dengan verba konjugasi di posisi ke-2 ('er wird ...').",
-        "speakText": "Der Vertrag verlängert sich automatisch, es sei denn, er wird fristgerecht gekündigt."
+        "speakText": "Der Vertrag verlängert sich automatisch, es sei denn, er wird fristgerecht gekündigt.",
+        "speakMode": "example"
       },
       {
         "symbol": "Für den Fall, dass Verhandlungen scheitern",
         "reading": "/fyːɐ̯ deːn fal das fɛɐ̯ˈhandlʊŋən ˈʃaɪ̯tɐn/",
         "meaning": "Sekiranya terjadi skenario darurat tertentu",
         "mnemonic": "Ungkapan kontrak dan manajemen krisis untuk memetakan rencana cadangan apabila negosiasi buntu.",
-        "speakText": "Für den Fall, dass die Verhandlungen scheitern, liegt bereits ein Notfallplan bereit."
+        "speakText": "Für den Fall, dass die Verhandlungen scheitern, liegt bereits ein Notfallplan bereit.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -4280,35 +4394,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/ˈfoːɐ̯vʏʁfə ɪn ˈapʁeːdə ˈʃtɛln̩/",
         "meaning": "Menyangkal atau membantah tuduhan secara resmi",
         "mnemonic": "Padanan formal C2 untuk 'bestreiten'; pasangan kata tetapnya selalu memakai preposisi 'in Abrede'.",
-        "speakText": "Der Beklagte stellte sämtliche Vorwürfe entschieden in Abrede."
+        "speakText": "Der Beklagte stellte sämtliche Vorwürfe entschieden in Abrede.",
+        "speakMode": "example"
       },
       {
         "symbol": "den Bedenken rechtlich Rechnung tragen",
         "reading": "/deːn bəˈdɛŋkn̩ ˈʁɛçnʊŋ ˈtʁaːɡn̩/",
         "meaning": "Memperhitungkan atau mengakomodasi keberatan (+ Dativ)",
         "mnemonic": "Objek yang diakomodasi wajib berbentuk Dativ ('den Bedenken', 'der Entwicklung'), bukan Akkusativ.",
-        "speakText": "Der neue Gesetzentwurf trägt den Bedenken der Datenschützer Rechnung."
+        "speakText": "Der neue Gesetzentwurf trägt den Bedenken der Datenschützer Rechnung.",
+        "speakMode": "example"
       },
       {
         "symbol": "das Urteil ist in Rechtskraft erwachsen",
         "reading": "/das ˈʊʁtaɪ̯l ɪst ɪn ˈʁɛçtskʁaft ɛɐ̯ˈvaksn̩/",
         "meaning": "Putusan telah berkekuatan hukum tetap",
         "mnemonic": "Menggunakan kata bantu 'sein' ('ist ... erwachsen') ketika tenggat banding berakhir tanpa sanggahan.",
-        "speakText": "Das Gerichtsurteil ist nach Ablauf der Frist in Rechtskraft erwachsen."
+        "speakText": "Das Gerichtsurteil ist nach Ablauf der Frist in Rechtskraft erwachsen.",
+        "speakMode": "example"
       },
       {
         "symbol": "gerichtlichen Rechtsschutz in Anspruch nehmen",
         "reading": "/ˈʁɛçtʃʊts ɪn ˈanʃpʁʊx ˈneːmən/",
         "meaning": "Menggunakan atau menempuh perlindungan hukum",
         "mnemonic": "'in Anspruch nehmen' berarti memanfaatkan hak atau layanan resmi yang dijamin oleh undang-undang.",
-        "speakText": "Der Lizenznehmer kann im Streitfall gerichtlichen Rechtsschutz in Anspruch nehmen."
+        "speakText": "Der Lizenznehmer kann im Streitfall gerichtlichen Rechtsschutz in Anspruch nehmen.",
+        "speakMode": "example"
       },
       {
         "symbol": "die alte Verordnung tritt außer Kraft",
         "reading": "/tʁɪt ˈaʊ̯sɐ kʁaft/",
         "meaning": "Peraturan lama berhenti berlaku resmi",
         "mnemonic": "Lawan kata resminya adalah 'in Kraft treten' (mulai berlaku) dan 'außer Kraft setzen' (mencabut secara aktif).",
-        "speakText": "Mit dem Inkrafttreten der Neuregelung tritt die alte Verordnung außer Kraft."
+        "speakText": "Mit dem Inkrafttreten der Neuregelung tritt die alte Verordnung außer Kraft.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -4463,35 +4582,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/fɔn deːn ˈfɔʁdəʁʊŋən yːbɐˈʁʊmpl̩t/",
         "meaning": "Partizip II lepas pasif menggantikan anak kalimat sebab",
         "mnemonic": "Pastikan subjek yang dikenai Partizip II ('überrumpelt') sama dengan subjek klausa utama sesudah koma.",
-        "speakText": "Von den Forderungen der Gegenseite überrumpelt, zog sich der Konzern überraschend zurück."
+        "speakText": "Von den Forderungen der Gegenseite überrumpelt, zog sich der Konzern überraschend zurück.",
+        "speakMode": "example"
       },
       {
         "symbol": "Die Zahlen im Kopf behaltend, betrat sie",
         "reading": "/diː ˈtsaːln̩ ɪm kɔpf bəˈhaltənt/",
         "meaning": "Partizip I tanpa akhiran deklinasi untuk aksi bersamaan",
         "mnemonic": "Partizip I ('behaltend') tidak mendapat '-e' maupun '-en' bila dipakai bebas sebagai klausa partisip di awal kalimat.",
-        "speakText": "Die wichtigsten Zahlen souverän im Kopf behaltend, betrat die Verhandlungsführerin den Saal."
+        "speakText": "Die wichtigsten Zahlen souverän im Kopf behaltend, betrat die Verhandlungsführerin den Saal.",
+        "speakMode": "example"
       },
       {
         "symbol": "Alle Risiken sorgfältig abgewogen, stimmte man zu",
         "reading": "/ˈalə ˈʁiːzɪkn̩ ˈzɔʁkfɛltɪç ˈapɡəvoːɡn̩/",
         "meaning": "Konstruksi absolut (Akkusativ + Partizip II)",
         "mnemonic": "Subjek implisit Partizip II ('Risiken') berbeda dari subjek utama ('Aufsichtsrat') dan memadatkan makna 'nachdem...'.",
-        "speakText": "Alle Risiken sorgfältig abgewogen, stimmte der Aufsichtsrat dem Entwurf schließlich zu."
+        "speakText": "Alle Risiken sorgfältig abgewogen, stimmte der Aufsichtsrat dem Entwurf schließlich zu.",
+        "speakMode": "example"
       },
       {
         "symbol": "Richtig umgesetzt, verspricht es Synergieeffekte",
         "reading": "/ˈʁɪçtɪç ˈʊmɡəzɛtst/",
         "meaning": "Klausa partisip singkat bernuansa syarat ('Jika diterapkan...')",
         "mnemonic": "Kompresi kondisional bergaya laporan direksi untuk menyingkat 'Wenn sie richtig umgesetzt wird'.",
-        "speakText": "Richtig umgesetzt, verspricht die neue Allianz erhebliche Synergieeffekte."
+        "speakText": "Richtig umgesetzt, verspricht die neue Allianz erhebliche Synergieeffekte.",
+        "speakMode": "example"
       },
       {
         "symbol": "Heftig kritisiert, bewahrte er Gelassenheit",
         "reading": "/ˈhɛftɪç kʁitiˈziːɐ̯t/",
         "meaning": "Klausa partisip konsesif ('Meskipun dikritik tajam')",
         "mnemonic": "Memadatkan 'Obwohl er heftig kritisiert wurde' menjadi pembuka kalimat dramatis dua kata saja.",
-        "speakText": "Heftig kritisiert, verlor der Diplomat keinen Augenblick seine Gelassenheit."
+        "speakText": "Heftig kritisiert, verlor der Diplomat keinen Augenblick seine Gelassenheit.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -4585,35 +4709,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/ʊmˈɡeːən/",
         "meaning": "Menghindari atau mengakali aturan",
         "mnemonic": "Tekanan pada akar '-geh-': tak terpisah ('er umgeht', 'umgangen', 'zu umgehen').",
-        "speakText": "eine Vorschrift geschickt umgehen"
+        "speakText": "eine Vorschrift geschickt umgehen",
+        "speakMode": "example"
       },
       {
         "symbol": "umgehen mit (menangani)",
         "reading": "/ˈʊmɡeːən mɪt/",
         "meaning": "Menangani atau berinteraksi dengan",
         "mnemonic": "Tekanan pada prefiks 'um-': terpisah ('er geht damit um', 'umgegangen', 'umzugehen').",
-        "speakText": "mit berechtigter Kritik konstruktiv umgehen"
+        "speakText": "mit berechtigter Kritik konstruktiv umgehen",
+        "speakMode": "example"
       },
       {
         "symbol": "unterstellen (menuduh)",
         "reading": "/ʊntɐˈʃtɛlən/",
         "meaning": "Menuduhkan niat atau asumsi buruk",
         "mnemonic": "Tak terpisah bila bermakna kiasan ('hat unterstellt'); bila terpisah ('untergestellt') = menaruh di bawah atap.",
-        "speakText": "jemandem unlautere Motive unterstellen"
+        "speakText": "jemandem unlautere Motive unterstellen",
+        "speakMode": "example"
       },
       {
         "symbol": "übergehen (mengabaikan)",
         "reading": "/yːbɐˈɡeːən/",
         "meaning": "Mengabaikan atau melewatkan poin/orang",
         "mnemonic": "Tak terpisah tanpa '-ge-' ('übergangen'); bila terpisah + 'zu' ('ging über zu') = beralih topik.",
-        "speakText": "einen zentralen Einwand schlicht übergehen"
+        "speakText": "einen zentralen Einwand schlicht übergehen",
+        "speakMode": "example"
       },
       {
         "symbol": "durchbrechen (memutus)",
         "reading": "/dʊʁçˈbʁɛçən/",
         "meaning": "Memutus siklus atau menembus batas",
         "mnemonic": "Tak terpisah pada makna abstrak ('hat durchbrochen'), mis. 'den Kreislauf durchbrechen'.",
-        "speakText": "den Kreislauf sozialer Benachteiligung durchbrechen"
+        "speakText": "den Kreislauf sozialer Benachteiligung durchbrechen",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -4646,35 +4775,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/ˈɪmɐhɪn ˈaɪ̯nə ˈtʁaːkfɛːɪɡə ˈɡʁʊntlaːɡə/",
         "meaning": "'immerhin' memberi pengakuan positif terbatas ('setidaknya')",
         "mnemonic": "Kerap berpasangan dengan 'zwar ..., immerhin aber ...' untuk mengakui capaian di tengah kritik.",
-        "speakText": "Der Entwurf ist noch nicht perfekt, bietet aber immerhin eine tragfähige Grundlage."
+        "speakText": "Der Entwurf ist noch nicht perfekt, bietet aber immerhin eine tragfähige Grundlage.",
+        "speakMode": "example"
       },
       {
         "symbol": "die Server ohnehin austauschen",
         "reading": "/ˈoːnəhɪn ˈaʊ̯sˌtaʊ̯ʃn̩/",
         "meaning": "'ohnehin' = padanan formal 'sowieso' ('toh memang sudah')",
         "mnemonic": "Berdiri di Mittelfeld sebelum keterangan waktu atau negasi ('ohnehin nicht mehr').",
-        "speakText": "Wir müssen die Server ohnehin nächstes Jahr austauschen."
+        "speakText": "Wir müssen die Server ohnehin nächstes Jahr austauschen.",
+        "speakMode": "example"
       },
       {
         "symbol": "es geht schließlich um Sicherheit",
         "reading": "/ɛs ɡeːt ˈʃliːslɪç ʊm ˈzɪçɐhaɪ̯t/",
         "meaning": "'schließlich' mengingatkan lawan bicara pada alasan pokok",
         "mnemonic": "Sebagai partikel modal, maknanya bukan 'akhirnya', melainkan 'lagipula / bagaimanapun juga'.",
-        "speakText": "Wir können dieses Risiko nicht ignorieren; es geht hier schließlich um Sicherheit."
+        "speakText": "Wir können dieses Risiko nicht ignorieren; es geht hier schließlich um Sicherheit.",
+        "speakMode": "example"
       },
       {
         "symbol": "Wollen Sie etwa behaupten...?",
         "reading": "/ˈvɔln̩ ziː ˈɛtva bəˈhaʊ̯ptn̩/",
         "meaning": "'etwa' menandai pertanyaan retoris penuh ketidaksetujuan",
         "mnemonic": "Hanya muncul di pertanyaan tertutup ya/tidak untuk menyiratkan jawaban yang diharapkan adalah 'tidak'.",
-        "speakText": "Wollen Sie etwa behaupten, diese Studie sei ohne Rechtsgrundlage entstanden?"
+        "speakText": "Wollen Sie etwa behaupten, diese Studie sei ohne Rechtsgrundlage entstanden?",
+        "speakMode": "example"
       },
       {
         "symbol": "lässt sich eben nicht auflösen",
         "reading": "/ˈeːbn̩ nɪçt ˈaʊ̯fløːzn̩/",
         "meaning": "'eben' menyatakan penerimaan realistis di ragam formal",
         "mnemonic": "Lebih sopan dan bernada tulis daripada partikel percakapan 'halt' pada situasi diskusi resmi.",
-        "speakText": "Manche Zielkonflikte lassen sich eben nicht vollständig auflösen."
+        "speakText": "Manche Zielkonflikte lassen sich eben nicht vollständig auflösen.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -4829,35 +4963,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/yːbɐˈzɛtst/",
         "meaning": "Tekanan di akar verb ('-setzt') = menerjemahkan (tanpa '-ge-')",
         "mnemonic": "Makna abstrak/kiasan tidak memakai '-ge-' pada Partizip II ('hat ins Deutsche übersetzt').",
-        "speakText": "Sie hat den gesamten Vertrag präzise ins Deutsche übersetzt."
+        "speakText": "Sie hat den gesamten Vertrag präzise ins Deutsche übersetzt.",
+        "speakMode": "example"
       },
       {
         "symbol": "ans Ufer übergesetzt (terpisah)",
         "reading": "/ˈyːbɐɡəˌzɛtst/",
         "meaning": "Tekanan di prefiks ('über-') = menyeberangkan (memakai '-ge-')",
         "mnemonic": "Makna spasial konkret selalu terpisah dan menyisipkan '-ge-' serta '-zu-' ('überzusetzen').",
-        "speakText": "Die Fähre hat die Reisenden sicher ans andere Ufer übergesetzt."
+        "speakText": "Die Fähre hat die Reisenden sicher ans andere Ufer übergesetzt.",
+        "speakMode": "example"
       },
       {
         "symbol": "den Stau geschickt umfahren",
         "reading": "/deːn ʃtaʊ̯ ʊmˈfaːʁən/",
         "meaning": "Tak terpisah = mengitari macet; terpisah ('umgefahren') = menabrak!",
         "mnemonic": "Kesalahan tekanan pada 'umfahren' mengubah arti total antara 'menghindari' dan 'menabrak roboh'.",
-        "speakText": "Zum Glück hat der Fahrer den Stau geschickt umfahren."
+        "speakText": "Zum Glück hat der Fahrer den Stau geschickt umfahren.",
+        "speakMode": "example"
       },
       {
         "symbol": "seine Warnung wiederholt (tak terpisah)",
         "reading": "/viːdɐˈhoːlt/",
         "meaning": "'mengulang' (tak terpisah) vs. 'wiedergeholt' (mengambil kembali)",
         "mnemonic": "Dalam pidato dan berita C2, 'wiederholen' bermakna 'mengulang' selalu menyatu ('wiederholte').",
-        "speakText": "Der Sprecher wiederholte seine Warnung vor der Presse zweimal."
+        "speakText": "Der Sprecher wiederholte seine Warnung vor der Presse zweimal.",
+        "speakMode": "example"
       },
       {
         "symbol": "zum Kernthema übergehen (terpisah)",
         "reading": "/ˈyːbɐˌɡeːən/",
         "meaning": "'beralih ke topik baru' (+ zu) vs. 'mengabaikan' (tak terpisah)",
         "mnemonic": "'ging zum Kernthema über' = beralih topik; 'überging die Frage' = sengaja melewatkan pertanyaan.",
-        "speakText": "Der Redner ging nach einer kurzen Einleitung zum eigentlichen Kernthema über."
+        "speakText": "Der Redner ging nach einer kurzen Einleitung zum eigentlichen Kernthema über.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -5012,35 +5151,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/ɪnˈviːvaɪ̯t/",
         "meaning": "'inwieweit' = sampai batas sejauh mana (mengukur jangkauan)",
         "mnemonic": "Menuntut susunan anak kalimat (verba di akhir) sebagai pertanyaan tak langsung dalam riset.",
-        "speakText": "Die Studie untersucht, inwieweit digitale Lernplattformen die Chancengleichheit verbessern."
+        "speakText": "Die Studie untersucht, inwieweit digitale Lernplattformen die Chancengleichheit verbessern.",
+        "speakMode": "example"
       },
       {
         "symbol": "nicht einmal grob, geschweige denn verlässlich",
         "reading": "/ɡəˈʃvaɪ̯ɡə dɛn/",
         "meaning": "'apalagi' setelah negasi 'nicht einmal / kaum'",
         "mnemonic": "Hanya boleh mengikuti klausa bernada negatif atau sangat minim; klausa setelahnya sejajar struktur.",
-        "speakText": "Die Daten reichen nicht einmal für eine Schätzung aus, geschweige denn für eine Prognose."
+        "speakText": "Die Daten reichen nicht einmal für eine Schätzung aus, geschweige denn für eine Prognose.",
+        "speakMode": "example"
       },
       {
         "symbol": "klären, inwiefern das übertragbar ist",
         "reading": "/ɪnˈviːfɛʁn/",
         "meaning": "'inwiefern' = dari segi / aspek apa sesuatu berlaku",
         "mnemonic": "Sedikit lebih menekankan aspek kualitatif dibandingkan 'inwieweit' yang menekankan kadar kuantitatif.",
-        "speakText": "Es bleibt zu klären, inwiefern diese Prämisse auf andere Kontexte übertragbar ist."
+        "speakText": "Es bleibt zu klären, inwiefern diese Prämisse auf andere Kontexte übertragbar ist.",
+        "speakMode": "example"
       },
       {
         "symbol": "Ungeachtet dessen, dass es klein war",
         "reading": "/ˈʊnɡəˌaxtət ˈdɛsn̩ das/",
         "meaning": "Konsesi ilmiah tinggi: 'terlepas dari kenyataan bahwa'",
         "mnemonic": "Menekankan fakta tandingan tanpa meniadakan kebenaran klausa anak kalimat sesudah 'dass'.",
-        "speakText": "Ungeachtet dessen, dass die Stichprobe klein war, lieferte die Analyse klare Muster."
+        "speakText": "Ungeachtet dessen, dass die Stichprobe klein war, lieferte die Analyse klare Muster.",
+        "speakMode": "example"
       },
       {
         "symbol": "Soweit sich rekonstruieren lässt",
         "reading": "/zoˈvaɪ̯t zɪç ʁekɔnstʁuˈiːʁən lɛst/",
         "meaning": "Pembatas epistemik: 'sejauh yang dapat diketahui/direkonstruksi'",
         "mnemonic": "Rumus wajib penulisan akademik C2 agar peneliti tidak melampaui batas bukti datanya.",
-        "speakText": "Soweit sich aus den Quellen rekonstruieren lässt, war der Entwurf keine Endfassung."
+        "speakText": "Soweit sich aus den Quellen rekonstruieren lässt, war der Entwurf keine Endfassung.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -5195,35 +5339,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/deːɐ̯ ˈtʁaːkvaɪ̯tə bəˈvʊst zaɪ̯n/",
         "meaning": "'sich (Dat) + Genitiv + bewusst sein' = menyadari sepenuhnya",
         "mnemonic": "Selalu pasang kata ganti refleksif Dativ ('sich / mir / uns') disertai objek Genitiv.",
-        "speakText": "Der Vorstand ist sich der Tragweite dieser Entscheidung voll bewusst."
+        "speakText": "Der Vorstand ist sich der Tragweite dieser Entscheidung voll bewusst.",
+        "speakMode": "example"
       },
       {
         "symbol": "vierer Sprachen fließend mächtig sein",
         "reading": "/ˈfiːʁɐ ˈʃpʁaːxn̩ ˈmɛçtɪç zaɪ̯n/",
         "meaning": "'Genitiv + mächtig sein' = menguasai dengan mahir",
         "mnemonic": "Kata sifat 'mächtig' dan angka 'zwei/drei/vier' mengambil akhiran Genitiv '-er' tanpa artikel.",
-        "speakText": "Die Diplomatin ist vierer Sprachen fließend mächtig."
+        "speakText": "Die Diplomatin ist vierer Sprachen fließend mächtig.",
+        "speakMode": "example"
       },
       {
         "symbol": "eines Kurswechsels fähig sein",
         "reading": "/ˈaɪ̯nəs ˈkʊʁsvɛksl̩s ˈfɛːɪç zaɪ̯n/",
         "meaning": "'Genitiv + fähig sein' = mampu melakukan (gaya tulis C2)",
         "mnemonic": "Lebih terpelajar dan ringkas dibanding pola sehari-hari 'zu einem Kurswechsel fähig sein'.",
-        "speakText": "Nur wenige Institutionen sind eines radikalen Kurswechsels fähig."
+        "speakText": "Nur wenige Institutionen sind eines radikalen Kurswechsels fähig.",
+        "speakMode": "example"
       },
       {
         "symbol": "der Methode deutlich überlegen sein",
         "reading": "/deːɐ̯ meˈtoːdə yːbɐˈleːɡn̩ zaɪ̯n/",
         "meaning": "'Dativ + überlegen sein' = lebih unggul daripada ...",
         "mnemonic": "Seperti 'gewachsen sein' dan 'ebenbürtig sein', kata perbandingan ini menuntut kasus Dativ.",
-        "speakText": "Das neue Verfahren ist der bisherigen Methode deutlich überlegen."
+        "speakText": "Das neue Verfahren ist der bisherigen Methode deutlich überlegen.",
+        "speakMode": "example"
       },
       {
         "symbol": "nicht imstande sein, zu prüfen",
         "reading": "/nɪçt ɪmˈʃtandə zaɪ̯n/",
         "meaning": "'imstande sein + zu Infinitiv' = sanggup melakukan sesuatu",
         "mnemonic": "Pisahkan konstruksi infinitif panjang sesudah 'imstande' dengan koma ('nicht imstande, alles zu prüfen').",
-        "speakText": "Die Behörde war nicht imstande, sämtliche Anträge fristgerecht zu prüfen."
+        "speakText": "Die Behörde war nicht imstande, sämtliche Anträge fristgerecht zu prüfen.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -5378,35 +5527,40 @@ export const LESSON_INTRO_DECKS_DE_B2_C2: Record<string, LessonIntroDeck> = {
         "reading": "/diːs vɪʁft ɛɐ̯ˈheːplɪçə pʁoˈbleːmə aʊ̯f/",
         "meaning": "Alih ragam: 'macht Ärger' → 'wirft erhebliche Probleme auf'",
         "mnemonic": "'aufwerfen' adalah kata kerja andalan Bildungssprache untuk memunculkan isu, pertanyaan, atau masalah.",
-        "speakText": "Diese technologische Entwicklung wirft erhebliche ethische Probleme auf."
+        "speakText": "Diese technologische Entwicklung wirft erhebliche ethische Probleme auf.",
+        "speakMode": "example"
       },
       {
         "symbol": "Neugier, Verantwortung und Augenmaß",
         "reading": "/ˈnɔɪ̯ɡiːɐ̯ fɛɐ̯ˈʔantvɔʁtʊŋ ʊnt ˈaʊ̯ɡn̩maːs/",
         "meaning": "Trikolon: tiga nomina sejajar untuk klimaks retoris pidato",
         "mnemonic": "Jaga kesetaraan kelas kata pada ketiga unsur agar ritme kalimat terdengar mantap dan berwibawa.",
-        "speakText": "Fortschritt braucht Neugier, Verantwortung und Augenmaß."
+        "speakText": "Fortschritt braucht Neugier, Verantwortung und Augenmaß.",
+        "speakMode": "example"
       },
       {
         "symbol": "Ebendiese Risiken nicht ignorieren",
         "reading": "/ˈeːbn̩ˌdiːzə ˈʁiːzɪkn̩/",
         "meaning": "'ebendies-' merujuk balik secara presisi tinggi ('tepat hal itu')",
         "mnemonic": "Berubah akhiran mengikuti jenis & kasus nomina (mis. Dativ 'ebendieser Forderung', Jamak 'ebendiese').",
-        "speakText": "Die Studie belegt klare Risiken; ebendiese darf die Politik nicht ignorieren."
+        "speakText": "Die Studie belegt klare Risiken; ebendiese darf die Politik nicht ignorieren.",
+        "speakMode": "example"
       },
       {
         "symbol": "Nicht A, sondern B weist den Weg",
         "reading": "/nɪçt ˈblɪndə ˈzɔndɐn ˈkʁiːtɪʃə/",
         "meaning": "Antitesis tegas 'Nicht ..., sondern ...' membingkai posisi argumen",
         "mnemonic": "Gunakan 'sondern' (bukan 'aber') setelah negasi untuk membenturkan dua gagasan secara berlawanan.",
-        "speakText": "Nicht blinde Technikfeindlichkeit, sondern kritische Gestaltungskompetenz weist den Weg."
+        "speakText": "Nicht blinde Technikfeindlichkeit, sondern kritische Gestaltungskompetenz weist den Weg.",
+        "speakMode": "example"
       },
       {
         "symbol": "demgegenüber hinkt das Gesetz hinterher",
         "reading": "/ˈdeːmɡeːɡn̩ˌyːbɐ/",
         "meaning": "Konektor kontras C2 antarkalimat ('sebaliknya / berhadapan')",
         "mnemonic": "Letakkan di posisi 1 klausa utama (langsung diikuti verba Posisi 2) atau pakai titik koma di depannya.",
-        "speakText": "Die Rechenleistung wächst exponentiell; demgegenüber hinkt die Gesetzgebung hinterher."
+        "speakText": "Die Rechenleistung wächst exponentiell; demgegenüber hinkt die Gesetzgebung hinterher.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {

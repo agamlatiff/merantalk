@@ -10,42 +10,48 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/ɛː/ • MET-khen",
         "meaning": "A-Umlaut — dibaca 'e' terbuka",
         "mnemonic": "Buka mulut sedikit lebih lebar dari 'e' biasa. Jika keyboard tidak punya ä, ketik 'ae'.",
-        "speakText": "Mädchen"
+        "speakText": "Mädchen",
+        "speakMode": "example"
       },
       {
         "symbol": "Ö ö (schön)",
         "reading": "/øː/ • syoen",
         "meaning": "O-Umlaut — bibir 'o', lidah 'e'",
         "mnemonic": "Bentuk bibir bulat seperti mau bilang 'o', lalu tahan bibirnya sambil ucapkan 'e'.",
-        "speakText": "schön"
+        "speakText": "schön",
+        "speakMode": "example"
       },
       {
         "symbol": "Ü ü (Tschüss)",
         "reading": "/ʏ/ • cyues",
         "meaning": "U-Umlaut — bibir 'u', lidah 'i'",
         "mnemonic": "Bentuk bibir maju seperti bersiul ('u'), lalu ucapkan 'i'. Kunci untuk bilang 'Tschüss!'",
-        "speakText": "Tschüss"
+        "speakText": "Tschüss",
+        "speakMode": "example"
       },
       {
         "symbol": "ß (Straße)",
         "reading": "/s/ • SYTRA-se",
         "meaning": "Huruf ß — selalu dibaca 's' tajam",
         "mnemonic": "Walau bentuknya mirip huruf B, bunyinya selalu 's' tajam setelah vokal panjang atau gabungan vokal.",
-        "speakText": "Straße"
+        "speakText": "Straße",
+        "speakMode": "example"
       },
       {
         "symbol": "ei / ie (eins, wie)",
         "reading": "/aɪ̯/ • /iː/",
         "meaning": "ei = 'ai' • ie = 'i' panjang",
         "mnemonic": "Trik mudah: ikut huruf keduanya! 'ei' berbunyi 'ai' (eins), sedangkan 'ie' berbunyi 'i' panjang (wie).",
-        "speakText": "eins, wie"
+        "speakText": "eins, wie",
+        "speakMode": "example"
       },
       {
         "symbol": "sch / ch (Schule, ich)",
         "reading": "/ʃ/ • /ç/",
         "meaning": "sch = 'sy' • ch = desis halus / 'kh'",
         "mnemonic": "Tiga huruf 'sch' selalu menyatu jadi bunyi 'sy' lembut ('Schule' = SYU-le).",
-        "speakText": "Schule, ich"
+        "speakText": "Schule, ich",
+        "speakMode": "example"
       }
     ],
     "contrastiveTip": "Jangan tertukar: 'ß' bukan huruf B melainkan 's' tajam ('Straße' = SYTRA-se), dan 'W' dibaca 'v' sedangkan 'V' umumnya dibaca 'f' ('Wasser' vs 'Vater')."
@@ -1889,14 +1895,15 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/aɪ̯ns / tsvaɪ̯ / dʁaɪ̯/",
         "meaning": "Satu / dua / tiga",
         "mnemonic": "Ingat: 'ei' dibaca 'ai' (ains, tsvai, drai). 'eins' dipakai saat berhitung sendirian.",
-        "speakText": "eins"
+        "speakText": "eins, zwei, drei"
       },
       {
         "symbol": "einundzwanzig (21)",
         "reading": "/ˈaɪ̯nʊntˌtsvantsɪç/",
         "meaning": "Dua puluh satu",
         "mnemonic": "Di Jerman angka 21–99 dibalik dari belakang: sebut satuannya dulu ('ein') + 'und' + puluhannya ('zwanzig').",
-        "speakText": "einundzwanzig"
+        "speakText": "einundzwanzig",
+        "speakMode": "example"
       },
       {
         "symbol": "die Telefonnummer",
@@ -1971,7 +1978,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/veːɐ̯ / vas/",
         "meaning": "Siapa / Apa?",
         "mnemonic": "'Wer' untuk menanyakan orang, 'Was' untuk menanyakan benda atau aktivitas.",
-        "speakText": "Wer"
+        "speakText": "Wer, Was?"
       },
       {
         "symbol": "der Geburtstag",
@@ -2039,7 +2046,8 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/ˈaɪ̯nhʊndɐt/",
         "meaning": "Seratus",
         "mnemonic": "Untuk ratusan tinggal gabungkan angka + 'hundert': 'zweihundert' (200), 'dreihundert' (300).",
-        "speakText": "einhundert"
+        "speakText": "einhundert",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -2072,7 +2080,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/diː ˈmʊtɐ / deːɐ̯ ˈfaːtɐ/",
         "meaning": "Ibu / Ayah",
         "mnemonic": "Di rumah sering dipanggil akrab 'Mama' dan 'Papa'. Huruf 'V' di 'Vater' dibaca 'f'.",
-        "speakText": "die Mutter"
+        "speakText": "die Mutter, der Vater"
       },
       {
         "symbol": "die Eltern",
@@ -2086,7 +2094,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/deːɐ̯ ˈbʁuːdɐ / diː ˈʃvɛstɐ/",
         "meaning": "Saudara laki-laki / perempuan",
         "mnemonic": "Ingat: 'sch' di 'Schwester' dibaca 'sy', dan 'w' dibaca 'v'.",
-        "speakText": "der Bruder"
+        "speakText": "der Bruder, die Schwester"
       },
       {
         "symbol": "die Geschwister",
@@ -2100,7 +2108,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/das kɪnt / diː ˈkɪndɐ/",
         "meaning": "Anak / Anak-anak",
         "mnemonic": "Tunggalnya 'das Kind' (satu anak), jamaknya 'die Kinder'.",
-        "speakText": "das Kind"
+        "speakText": "das Kind, die Kinder"
       }
     ],
     "grammarSummary": {
@@ -2133,35 +2141,35 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/maɪ̯n / ˈmaɪ̯nə/",
         "meaning": "Milik saya",
         "mnemonic": "Pakai 'mein' untuk benda 'der/das' ('mein Vater'), dan 'meine' untuk benda 'die' atau jamak ('meine Mutter').",
-        "speakText": "mein"
+        "speakText": "mein, meine"
       },
       {
         "symbol": "dein / deine",
         "reading": "/daɪ̯n / ˈdaɪ̯nə/",
         "meaning": "Milikmu (akrab)",
         "mnemonic": "Sama seperti 'mein': tambahkan '-e' khusus untuk benda 'die' atau jamak.",
-        "speakText": "dein"
+        "speakText": "dein, deine"
       },
       {
         "symbol": "sein / ihr",
         "reading": "/zaɪ̯n / iːɐ̯/",
         "meaning": "Miliknya (lk / pr)",
         "mnemonic": "'sein' = milik dia laki-laki; 'ihr' = milik dia perempuan (atau 'mereka').",
-        "speakText": "sein"
+        "speakText": "sein, ihr"
       },
       {
         "symbol": "unser / unsere",
         "reading": "/ˈʊnzɐ / ˈʊnzəʁə/",
         "meaning": "Milik kami / kita",
         "mnemonic": "'unser Haus' (das), 'unsere Familie' (die).",
-        "speakText": "unser"
+        "speakText": "unser, unsere"
       },
       {
         "symbol": "Ihr / Ihre",
         "reading": "/iːɐ̯ / ˈiːʁə/",
         "meaning": "Milik Anda (sopan)",
         "mnemonic": "Selalu diawali huruf kapital 'I' saat menyapa orang secara sopan.",
-        "speakText": "Ihr"
+        "speakText": "Ihr, Ihre"
       }
     ],
     "grammarSummary": {
@@ -2201,28 +2209,28 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/deːɐ̯ zoːn / diː ˈtɔxtɐ/",
         "meaning": "Putra / Putri",
         "mnemonic": "Bunyi 'ch' di 'Tochter' dibaca 'kh' karena berada setelah huruf 'o'.",
-        "speakText": "der Sohn"
+        "speakText": "der Sohn, die Tochter"
       },
       {
         "symbol": "der Onkel / die Tante",
         "reading": "/deːɐ̯ ˈɔŋkl̩ / diː ˈtantə/",
         "meaning": "Paman / Bibi",
         "mnemonic": "Dipakai untuk saudara laki-laki dan perempuan dari orang tua.",
-        "speakText": "der Onkel"
+        "speakText": "der Onkel, die Tante"
       },
       {
         "symbol": "verheiratet / ledig",
         "reading": "/fɛɐ̯ˈhaɪ̯ʁaːtət / ˈleːdɪç/",
         "meaning": "Menikah / Lajang",
         "mnemonic": "'verheiratet' = sudah menikah; 'ledig' = belum menikah / lajang.",
-        "speakText": "verheiratet"
+        "speakText": "verheiratet, ledig"
       },
       {
         "symbol": "der Freund / die Freundin",
         "reading": "/deːɐ̯ fʁɔɪ̯nt / diː ˈfʁɔɪ̯ndɪn/",
         "meaning": "Teman / Pacar",
         "mnemonic": "Dengan 'mein Freund / meine Freundin' sering berarti pacar; 'ein Freund von mir' berarti seorang teman.",
-        "speakText": "der Freund"
+        "speakText": "der Freund, die Freundin"
       }
     ],
     "grammarSummary": {
@@ -2276,7 +2284,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/das baːt / diː ˈduːʃə/",
         "meaning": "Kamar mandi / Pancuran",
         "mnemonic": "'das Bad' adalah singkatan sehari-hari dari 'das Badezimmer'.",
-        "speakText": "das Bad"
+        "speakText": "das Bad, die Dusche"
       },
       {
         "symbol": "die Miete",
@@ -2319,14 +2327,14 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "speakText": "es gibt..."
       },
       {
-        "symbol": "die Stühle (jamak)",
+        "symbol": "die Stühle",
         "reading": "/diː ˈʃtyːlə/",
         "meaning": "Kursi-kursi",
         "mnemonic": "Tunggalnya 'der Stuhl'; semua kata benda jamak memakai kata sandang 'die'.",
         "speakText": "die Stühle"
       },
       {
-        "symbol": "die Bücher (jamak)",
+        "symbol": "die Bücher",
         "reading": "/diː ˈbyːçɐ/",
         "meaning": "Buku-buku",
         "mnemonic": "Tunggalnya 'das Buch'; u berubah jadi ü saat jamak.",
@@ -2520,14 +2528,15 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/ˈmøːɡn̩ / ɪç maːk/",
         "meaning": "Suka (benda / makanan)",
         "mnemonic": "Pakai 'ich mag + benda': 'Ich mag Kaffee', 'Ich mag keine Spinnen'.",
-        "speakText": "mögen"
+        "speakText": "mögen",
+        "speakMode": "example"
       },
       {
         "symbol": "reisen / schwimmen",
         "reading": "/ˈʁaɪ̯zn̩ / ˈʃvɪmən/",
         "meaning": "Bepergian / berenang",
         "mnemonic": "Dua hobi liburan paling populer saat musim panas di Eropa.",
-        "speakText": "reisen"
+        "speakText": "reisen, schwimmen"
       }
     ],
     "grammarSummary": {
@@ -2628,28 +2637,28 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/diː ˈzɔnə / deːɐ̯ ˈʁeːɡn̩/",
         "meaning": "Matahari / Hujan",
         "mnemonic": "'Die Sonne scheint' (cerah); 'Es regnet' (hujan).",
-        "speakText": "die Sonne"
+        "speakText": "die Sonne, der Regen"
       },
       {
         "symbol": "der Frühling / der Sommer",
         "reading": "/deːɐ̯ ˈfʁyːlɪŋ / deːɐ̯ ˈzɔmɐ/",
         "meaning": "Musim semi / Musim panas",
         "mnemonic": "Musim semi mulai Maret (bunga mekar); musim panas Juni–Agustus.",
-        "speakText": "der Frühling"
+        "speakText": "der Frühling, der Sommer"
       },
       {
         "symbol": "der Herbst / der Winter",
         "reading": "/deːɐ̯ hɛʁpst / deːɐ̯ ˈvɪntɐ/",
         "meaning": "Musim gugur / Musim dingin",
         "mnemonic": "Musim gugur sering berangin dan hujan; musim dingin bisa turun salju.",
-        "speakText": "der Herbst"
+        "speakText": "der Herbst, der Winter"
       },
       {
         "symbol": "kalt / warm",
         "reading": "/kalt / vaʁm/",
         "meaning": "Dingin / Hangat",
         "mnemonic": "'Es ist kalt' = cuacanya dingin; 'Es ist warm' = hangat.",
-        "speakText": "kalt"
+        "speakText": "kalt, warm"
       }
     ],
     "grammarSummary": {
@@ -2689,21 +2698,24 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/am/",
         "meaning": "Pada hari / tanggal...",
         "mnemonic": "Contoh: 'am Montag', 'am ersten Mai'.",
-        "speakText": "am + hari"
+        "speakText": "am + hari",
+        "speakMode": "example"
       },
       {
         "symbol": "im + bulan / musim",
         "reading": "/ɪm/",
         "meaning": "Pada bulan / musim...",
         "mnemonic": "Contoh: 'im Januar', 'im Winter'.",
-        "speakText": "im + bulan"
+        "speakText": "im + bulan",
+        "speakMode": "example"
       },
       {
         "symbol": "nach + kota / negara",
         "reading": "/naːx/",
         "meaning": "Menuju ke...",
         "mnemonic": "Contoh: 'Ich fahre nach Berlin' (pergi ke Berlin).",
-        "speakText": "nach + kota"
+        "speakText": "nach + kota",
+        "speakMode": "example"
       },
       {
         "symbol": "aus + asal",
@@ -2743,14 +2755,14 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/diː ˈjakə / deːɐ̯ ˈmantl̩/",
         "meaning": "Jaket / Mantel",
         "mnemonic": "Wajib punya saat musim gugur dan dingin di Jerman ('J' dibaca 'y').",
-        "speakText": "die Jacke"
+        "speakText": "die Jacke, der Mantel"
       },
       {
         "symbol": "die Hose / das Hemd",
         "reading": "/diː ˈhoːzə / das hɛmt/",
         "meaning": "Celana / Kemeja",
         "mnemonic": "Pakai kata kerja 'tragen' untuk menyebut pakaian yang sedang dikenakan.",
-        "speakText": "die Hose"
+        "speakText": "die Hose, das Hemd"
       },
       {
         "symbol": "die Schuhe",
@@ -2771,7 +2783,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/ʃvaʁts / vaɪ̯s / ʁoːt / blaʊ̯/",
         "meaning": "Hitam / Putih / Merah / Biru",
         "mnemonic": "Sebutkan warna setelah 'in': 'in Blau' (berwarna biru).",
-        "speakText": "schwarz"
+        "speakText": "schwarz, weiß, rot, blau"
       }
     ],
     "grammarSummary": {
@@ -2804,7 +2816,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/deːɐ̯ kɔpf / deːɐ̯ baʊ̯x/",
         "meaning": "Kepala / Perut",
         "mnemonic": "Tambahkan '-schmerzen' di belakangnya untuk bilang sakit: 'Kopfschmerzen', 'Bauchschmerzen'.",
-        "speakText": "der Kopf"
+        "speakText": "der Kopf, der Bauch"
       },
       {
         "symbol": "das Fieber",
@@ -2818,7 +2830,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/kʁaŋk / ɡəˈzʊnt/",
         "meaning": "Sakit / Sehat",
         "mnemonic": "Pasangan kata sifat utama: 'Ich bin krank' vs. 'Ich bin wieder gesund'.",
-        "speakText": "krank"
+        "speakText": "krank, gesund"
       },
       {
         "symbol": "die Apotheke",
@@ -2865,14 +2877,14 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/ɪç vaːɐ̯ / viːɐ̯ ˈvaːʁən/",
         "meaning": "Saya dulu / kami dulu",
         "mnemonic": "Bentuk lampau paling praktis untuk 'sein': 'Gestern war ich zu Hause.'",
-        "speakText": "ich war"
+        "speakText": "ich war, wir waren"
       },
       {
         "symbol": "ich hatte / wir hatten",
         "reading": "/ɪç ˈhatə / viːɐ̯ ˈhatn̩/",
         "meaning": "Saya dulu punya",
         "mnemonic": "Bentuk lampau untuk 'haben': 'Ich hatte keine Zeit.'",
-        "speakText": "ich hatte"
+        "speakText": "ich hatte, wir hatten"
       },
       {
         "symbol": "... tut weh",
@@ -2893,7 +2905,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/deːɐ̯ tsaːn / diː ˈtsɛːnə/",
         "meaning": "Gigi",
         "mnemonic": "'Z' dibaca 'ts' tajam ('tsan'); sakit gigi = 'Zahnschmerzen'.",
-        "speakText": "der Zahn"
+        "speakText": "der Zahn, die Zähne"
       }
     ],
     "grammarSummary": {
@@ -2954,7 +2966,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/deːɐ̯ ˈhuːstn̩ / deːɐ̯ ˈʃnʊpfn̩/",
         "meaning": "Batuk / Pilek",
         "mnemonic": "Dua keluhan flu paling umum saat musim dingin.",
-        "speakText": "der Husten"
+        "speakText": "der Husten, der Schnupfen"
       }
     ],
     "grammarSummary": {
@@ -3245,35 +3257,40 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/aʊ̯f deːm ˈʃʁaɪ̯ptɪʃ ˈliːɡn̩/",
         "meaning": "tergeletak di atas meja kerja (diam)",
         "mnemonic": "'liegen' menyatakan posisi diam (Wo? = di mana?), jadi maskulin 'der Schreibtisch' berubah menjadi 'dem Schreibtisch'.",
-        "speakText": "Meine Karte liegt auf dem Schreibtisch."
+        "speakText": "Meine Karte liegt auf dem Schreibtisch.",
+        "speakMode": "example"
       },
       {
         "symbol": "neben das Bett stellen",
         "reading": "/ˈneːbn̩ das bɛt ˈʃtɛlən/",
         "meaning": "menaruh ke sebelah tempat tidur (gerak)",
         "mnemonic": "'stellen' menyatakan gerakan memindahkan (Wohin? = ke mana?), sehingga benda netral 'das Bett' tetap 'das Bett'.",
-        "speakText": "Ich stelle das Glas neben das Bett."
+        "speakText": "Ich stelle das Glas neben das Bett.",
+        "speakMode": "example"
       },
       {
         "symbol": "in den Schrank zurückstellen",
         "reading": "/ɪn deːn ʃʁaŋk tsuˈʁʏkˌʃtɛlən/",
         "meaning": "menaruh kembali ke dalam lemari (gerak)",
         "mnemonic": "Gerakan ke arah suatu benda maskulin ('der Schrank') memicu perubahan 'der' menjadi 'den'.",
-        "speakText": "Sie stellt die Medizin in den Schrank zurück."
+        "speakText": "Sie stellt die Medizin in den Schrank zurück.",
+        "speakMode": "example"
       },
       {
         "symbol": "zwischen der Rezeption und dem Wartezimmer",
         "reading": "/ˈtsvɪʃn̩ deːɐ̯ ʁetsɛpˈtsi̯oːn ʊnt deːm ˈvaʁtətsɪmɐ/",
         "meaning": "di antara resepsionis dan ruang tunggu (diam)",
         "mnemonic": "'sich befinden' / 'sein' menyatakan lokasi tetap (Wo?): feminin 'die' menjadi 'der', netral 'das' menjadi 'dem'.",
-        "speakText": "Es ist zwischen der Rezeption und dem Wartezimmer."
+        "speakText": "Es ist zwischen der Rezeption und dem Wartezimmer.",
+        "speakMode": "example"
       },
       {
         "symbol": "hängt an der Wand",
         "reading": "/hɛŋt an deːɐ̯ vant/",
         "meaning": "tergantung diam di dinding",
         "mnemonic": "Saat benda hanya tergantung diam ('hängt'), 'die Wand' menjadi 'an der Wand'. Jika kita yang menempelkannya ke dinding, pakai 'an die Wand'.",
-        "speakText": "Das Rezept hängt an der Wand."
+        "speakText": "Das Rezept hängt an der Wand.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -3327,7 +3344,8 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/ˈhalsʃmɛʁtsn̩ ˈhaːbn̩/",
         "meaning": "mengalami sakit tenggorokan",
         "mnemonic": "Tambahkan '-schmerzen' di belakang bagian tubuh untuk menyebut keluhan: Kopf-, Bauch-, atau Halsschmerzen.",
-        "speakText": "Ich habe Halsschmerzen."
+        "speakText": "Ich habe Halsschmerzen.",
+        "speakMode": "example"
       },
       {
         "symbol": "Gute Besserung!",
@@ -3435,35 +3453,40 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/vaɪ̯l ɛs ˈhɔɪ̯tə ˈʁeːɡnət/",
         "meaning": "...karena hari ini hujan (kerja di akhir)",
         "mnemonic": "Setelah kata hubung 'weil' (karena), kata kerja terkonjugasi wajib berpindah ke posisi paling belakang.",
-        "speakText": "Ich nehme einen Schirm mit, weil es heute regnet."
+        "speakText": "Ich nehme einen Schirm mit, weil es heute regnet.",
+        "speakMode": "example"
       },
       {
         "symbol": "..., dass der Zug abfahren kann",
         "reading": "/das deːɐ̯ tsuːk ˈapfaːʁən kan/",
         "meaning": "...bahwa kereta bisa berangkat",
         "mnemonic": "Jika ada kata kerja modal ('kann', 'möchte'), bentuk dasarnya tetap sebelum modal dan modal berdiri paling akhir.",
-        "speakText": "Ich glaube, dass unser Zug pünktlich abfahren kann."
+        "speakText": "Ich glaube, dass unser Zug pünktlich abfahren kann.",
+        "speakMode": "example"
       },
       {
         "symbol": "..., wenn du ankommst",
         "reading": "/vɛn duː ˈankɔmst/",
         "meaning": "...ketika kamu tiba (awalan menyatu)",
         "mnemonic": "Pada kata kerja terpisah seperti 'ankommen', awalan 'an-' kembali menyatu dengan 'kommst' di ujung anak kalimat.",
-        "speakText": "Ruf mich an, wenn du am Bahnhof ankommst!"
+        "speakText": "Ruf mich an, wenn du am Bahnhof ankommst!",
+        "speakMode": "example"
       },
       {
         "symbol": "..., dass du morgen kommst",
         "reading": "/das duː ˈmɔʁɡn̩ kɔmst/",
         "meaning": "...bahwa kamu datang besok",
         "mnemonic": "Keterangan waktu atau tempat ditaruh di tengah anak kalimat, lalu ditutup langsung oleh kata kerja ('kommst').",
-        "speakText": "Ich freue mich, dass du morgen zu Besuch kommst."
+        "speakText": "Ich freue mich, dass du morgen zu Besuch kommst.",
+        "speakMode": "example"
       },
       {
         "symbol": "Wenn der Winter beginnt, schneit es",
         "reading": "/vɛn deːɐ̯ ˈvɪntɐ bəˈɡɪnt ʃnaɪ̯t ɛs/",
         "meaning": "Jika musim dingin dimulai, turun salju",
         "mnemonic": "Jika anak kalimat berdiri di depan, ikuti pola 'Kata Kerja + Koma + Kata Kerja' ('beginnt, schneit...').",
-        "speakText": "Wenn der Winter beginnt, schneit es oft in den Bergen."
+        "speakText": "Wenn der Winter beginnt, schneit es oft in den Bergen.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -3496,35 +3519,40 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/ɔp viːɐ̯ deːn tsuːk ɛɐ̯ˈʁaɪ̯çn̩/",
         "meaning": "...apakah kita sempat mengejar kereta",
         "mnemonic": "'ob' berarti 'apakah' untuk ketidakpastian Ya/Tidak, dan ikut menggeser kata kerja ('erreichen') ke posisi akhir.",
-        "speakText": "Ich weiß nicht, ob wir den Anschlusszug erreichen."
+        "speakText": "Ich weiß nicht, ob wir den Anschlusszug erreichen.",
+        "speakMode": "example"
       },
       {
         "symbol": "..., obwohl es windig ist",
         "reading": "/ɔpˈvoːl ɛs ˈvɪndɪç ɪst/",
         "meaning": "...meskipun masih berangin",
         "mnemonic": "'obwohl' menyatakan hal yang berlawanan (meskipun) dengan kata kerja terkonjugasi menutup anak kalimat.",
-        "speakText": "Am Samstag wird es sonnig, obwohl es am Freitag windig ist."
+        "speakText": "Am Samstag wird es sonnig, obwohl es am Freitag windig ist.",
+        "speakMode": "example"
       },
       {
         "symbol": "..., bevor alle Betten voll sind",
         "reading": "/bəˈfoːɐ̯ ˈalə ˈbɛtn̩ fɔl zɪnt/",
         "meaning": "...sebelum semua tempat tidur penuh",
         "mnemonic": "'bevor' (sebelum) menghubungkan dua peristiwa berurutan dan memindahkan 'sind' ke akhir kalimat.",
-        "speakText": "Wir reservieren heute, bevor alle Betten voll sind."
+        "speakText": "Wir reservieren heute, bevor alle Betten voll sind.",
+        "speakMode": "example"
       },
       {
         "symbol": "..., denn der Zug hat Verspätung",
         "reading": "/dɛn deːɐ̯ tsuːk hat fɛɐ̯ˈʃpɛːtʊŋ/",
         "meaning": "...karena keretanya mengalami keterlambatan",
         "mnemonic": "Berbeda dari 'weil', kata hubung 'denn' (karena) TIDAK mendorong kata kerja ke belakang — subjek tetap diikuti kata kerja ('der Zug hat...').",
-        "speakText": "Wir nehmen das Auto, denn der Zug hat Verspätung."
+        "speakText": "Wir nehmen das Auto, denn der Zug hat Verspätung.",
+        "speakMode": "example"
       },
       {
         "symbol": "..., dass sie ihn vergessen hat",
         "reading": "/das ziː iːn fɛɐ̯ˈɡɛsn̩ hat/",
         "meaning": "...bahwa dia telah melupakannya",
         "mnemonic": "Pada bentuk lampau percakapan di dalam anak kalimat, 'hat' atau 'ist' berdiri di paling belakang setelah 'vergessen'.",
-        "speakText": "Sie sagt, dass sie ihren Ausweis vergessen hat."
+        "speakText": "Sie sagt, dass sie ihren Ausweis vergessen hat.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -3618,35 +3646,40 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/ɪç vaːɐ̯ | viːɐ̯ ˈvaːʁən/",
         "meaning": "dulu saya / kami berada atau adalah",
         "mnemonic": "Untuk menceritakan keberadaan atau kondisi kemarin ('Gestern war ich im Büro'), penutur Jerman hampir selalu memakai 'war'.",
-        "speakText": "Gestern war ich im Büro."
+        "speakText": "Gestern war ich im Büro.",
+        "speakMode": "example"
       },
       {
         "symbol": "ich hatte / wir hatten",
         "reading": "/ɪç ˈhatə | viːɐ̯ ˈhatn̩/",
         "meaning": "dulu saya / kami memiliki",
         "mnemonic": "Jauh lebih ringkas dan alami daripada 'habe gehabt': 'Wir hatten leider keine Zeit' (Kami sayangnya tidak sempat).",
-        "speakText": "Letzte Woche hatten wir keine Zeit."
+        "speakText": "Letzte Woche hatten wir keine Zeit.",
+        "speakMode": "example"
       },
       {
         "symbol": "ich konnte nicht",
         "reading": "/ɪç ˈkɔntə nɪçt/",
         "meaning": "tadi saya tidak bisa",
         "mnemonic": "Awas jebakan ejaan: bentuk lampau 'konnte' TIDAK memakai umlaut; 'könnte' (pakai ö) berarti 'seandainya/bisakah'.",
-        "speakText": "Ich konnte Ihren Anruf nicht annehmen."
+        "speakText": "Ich konnte Ihren Anruf nicht annehmen.",
+        "speakMode": "example"
       },
       {
         "symbol": "ich musste arbeiten",
         "reading": "/ɪç ˈmʊstə ˈaʁbaɪ̯tn̩/",
         "meaning": "kemarin saya harus bekerja",
         "mnemonic": "Bentuk lampau 'müssen' kehilangan umlaut menjadi 'musste', dan kata kerja di akhir kalimat tetap bentuk dasar ('arbeiten').",
-        "speakText": "Gestern musste ich bis achtzehn Uhr arbeiten."
+        "speakText": "Gestern musste ich bis achtzehn Uhr arbeiten.",
+        "speakMode": "example"
       },
       {
         "symbol": "wir durften / ich wollte",
         "reading": "/viːɐ̯ ˈdʊʁftn̩ | ɪç ˈvɔltə/",
         "meaning": "kami diizinkan / saya ingin (lampau)",
         "mnemonic": "Baik 'dürfen → durfte' (kehilangan ü) maupun 'wollen → wollte' (tetap o) menutup kalimat dengan kata kerja dasar tanpa 'ge-'.",
-        "speakText": "Damals durften wir kein Handy benutzen."
+        "speakText": "Damals durften wir kein Handy benutzen.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -3686,14 +3719,16 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/ɛs ˈfeːltə deːɐ̯ ˈanhaŋ/",
         "meaning": "lampirannya tidak terikut / kurang",
         "mnemonic": "Bentuk lampau reguler dari 'fehlen' adalah 'fehlte' (berakhiran '-te'), lazim dipakai saat klarifikasi email.",
-        "speakText": "In meiner E-Mail fehlte leider der Anhang."
+        "speakText": "In meiner E-Mail fehlte leider der Anhang.",
+        "speakMode": "example"
       },
       {
         "symbol": "du warst / wir sollten",
         "reading": "/duː vaːɐ̯st | viːɐ̯ ˈzɔltn̩/",
         "meaning": "kamu berada / kami seharusnya (lampau)",
         "mnemonic": "Bentuk akrab 'du' untuk 'sein' adalah 'warst', sedangkan 'sollen' menjadi 'sollten' tanpa umlaut.",
-        "speakText": "Warst du letzte Woche im Urlaub?"
+        "speakText": "Warst du letzte Woche im Urlaub?",
+        "speakMode": "example"
       },
       {
         "symbol": "eine Nachricht hinterlassen",
@@ -3815,35 +3850,40 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/ɪç ˈfʁɔɪ̯ə mɪç aʊ̯f/",
         "meaning": "Saya menantikan dengan gembira...",
         "mnemonic": "Untuk subjek 'ich', kata ganti refleksif standar adalah 'mich' (bukan 'mir') saat tidak ada objek benda lain.",
-        "speakText": "Ich freue mich auf das Gespräch."
+        "speakText": "Ich freue mich auf das Gespräch.",
+        "speakMode": "example"
       },
       {
         "symbol": "sich bewerben um...",
         "reading": "/zɪç bəˈvɛʁbn̩ ʊm/",
         "meaning": "melamar posisi / magang",
         "mnemonic": "Untuk subjek orang ketiga tunggal maupun formal 'Sie', selalu gunakan 'sich' ('Mein Bruder bewirbt sich um ein Praktikum').",
-        "speakText": "Mein Bruder bewirbt sich um ein Praktikum."
+        "speakText": "Mein Bruder bewirbt sich um ein Praktikum.",
+        "speakMode": "example"
       },
       {
         "symbol": "Ich wünsche mir eine Stelle",
         "reading": "/ɪç ˈvʏnʃə miːɐ̯ ˈaɪ̯nə ˈʃtɛlə/",
         "meaning": "Saya mengharapkan posisi (untuk diri sendiri)",
         "mnemonic": "Aturan penting: jika sudah ada objek benda langsung ('eine Stelle'), refleksif untuk 'ich' berubah menjadi 'mir'!",
-        "speakText": "Ich wünsche mir eine Stelle im Team."
+        "speakText": "Ich wünsche mir eine Stelle im Team.",
+        "speakMode": "example"
       },
       {
         "symbol": "sich interessieren für...",
         "reading": "/zɪç ɪntəʁɛˈsiːʁən fyːɐ̯/",
         "meaning": "tertarik pada sesuatu",
         "mnemonic": "Dalam pertanyaan formal 'Sie', kata ganti 'sich' berdiri persis di belakang 'Sie' ('Interessieren Sie sich für diese Stelle?').",
-        "speakText": "Interessieren Sie sich für diese Stelle?"
+        "speakText": "Interessieren Sie sich für diese Stelle?",
+        "speakMode": "example"
       },
       {
         "symbol": "Wir freuen uns auf...",
         "reading": "/viːɐ̯ ˈfʁɔɪ̯ən ʊns aʊ̯f/",
         "meaning": "Kami menantikan...",
         "mnemonic": "Pasangan refleksif wajib: ich → mich/mir, du → dich/dir, er/sie/es/Sie → sich, wir → uns, ihr → euch.",
-        "speakText": "Wir freuen uns auf ein Treffen."
+        "speakText": "Wir freuen uns auf ein Treffen.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -3876,21 +3916,24 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/zɪç bəˈdaŋkn̩ fyːɐ̯/",
         "meaning": "berterima kasih atas sesuatu",
         "mnemonic": "Dipakai saat membalas undangan wawancara secara sopan ('Ich bedanke mich für die Einladung!').",
-        "speakText": "Ich bedanke mich herzlich für die Einladung!"
+        "speakText": "Ich bedanke mich herzlich für die Einladung!",
+        "speakMode": "example"
       },
       {
         "symbol": "sich verlaufen",
         "reading": "/zɪç fɛɐ̯ˈlaʊ̯fn̩/",
         "meaning": "tersesat saat berjalan kaki",
         "mnemonic": "Bedakan 'sich verlaufen' (tersesat jalan kaki) dengan 'sich verfahren' (salah jalan saat berkendara).",
-        "speakText": "Ich habe mich leider verlaufen."
+        "speakText": "Ich habe mich leider verlaufen.",
+        "speakMode": "example"
       },
       {
         "symbol": "sich freuen über",
         "reading": "/zɪç ˈfʁɔɪ̯ən ˈyːbɐ/",
         "meaning": "senang atas kabar/hal yang sudah diterima",
         "mnemonic": "'sich freuen über' dipakai untuk hal yang sudah terjadi (mis. surat penerimaan), berbeda dengan 'auf' untuk rencana masa depan.",
-        "speakText": "Ich habe mich über die Zusage gefreut."
+        "speakText": "Ich habe mich über die Zusage gefreut.",
+        "speakMode": "example"
       },
       {
         "symbol": "Ich putze mir die Zähne",
@@ -3904,14 +3947,16 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/hapt iːɐ̯ ɔɪ̯ç ˈfoːɐ̯bəʁaɪ̯tət/",
         "meaning": "Sudahkah kalian mempersiapkan diri?",
         "mnemonic": "Subjek jamak akrab 'ihr' (kalian) selalu berpasangan dengan kata ganti refleksif 'euch'.",
-        "speakText": "Habt ihr euch gut vorbereitet?"
+        "speakText": "Habt ihr euch gut vorbereitet?",
+        "speakMode": "example"
       },
       {
         "symbol": "sich erinnern an",
         "reading": "/zɪç ɛɐ̯ˈʔɪnɐn an/",
         "meaning": "mengingat (pengalaman / seseorang)",
         "mnemonic": "Selalu dipasangkan dengan 'an' ('Erinnerst du dich noch an diese Erfahrung?').",
-        "speakText": "Erinnerst du dich an diese Erfahrung?"
+        "speakText": "Erinnerst du dich an diese Erfahrung?",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -4012,35 +4057,40 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/ˈtɔɪ̯ʁɐ als/",
         "meaning": "lebih mahal daripada",
         "mnemonic": "Untuk membandingkan hal yang TIDAK setara ('lebih ... daripada'), selalu pakai akhiran '-er' diikuti 'als' (schneller als, billiger als).",
-        "speakText": "Das Leben ist teurer als dort."
+        "speakText": "Das Leben ist teurer als dort.",
+        "speakMode": "example"
       },
       {
         "symbol": "genauso interessant wie",
         "reading": "/ɡəˈnaʊ̯zoː ɪntəʁɛˈsant viː/",
         "meaning": "sama menariknya dengan",
         "mnemonic": "Jika dua hal SETARA, gunakan kata sifat bentuk dasar di antara 'so / genauso ... wie'.",
-        "speakText": "Der Kurs ist genauso interessant wie der Vormittagskurs."
+        "speakText": "Der Kurs ist genauso interessant wie der Vormittagskurs.",
+        "speakMode": "example"
       },
       {
         "symbol": "gut → besser → am besten",
         "reading": "/ɡuːt | ˈbɛsɐ | am ˈbɛstn̩/",
         "meaning": "baik → lebih baik → paling baik",
         "mnemonic": "Bentuk tak beraturan wajib hafal: 'gut → besser → am besten' dan 'gern → lieber → am liebsten'.",
-        "speakText": "Mein Referat war viel besser als das erste."
+        "speakText": "Mein Referat war viel besser als das erste.",
+        "speakMode": "example"
       },
       {
         "symbol": "am billigsten",
         "reading": "/am ˈbɪlɪçstn̩/",
         "meaning": "paling murah (di akhir kalimat)",
         "mnemonic": "Tingkat paling tinggi setelah kata kerja memakai pola 'am + [kata sifat]-sten' ('ist am billigsten').",
-        "speakText": "Der Kaffee in der Mensa ist am billigsten."
+        "speakText": "Der Kaffee in der Mensa ist am billigsten.",
+        "speakMode": "example"
       },
       {
         "symbol": "viel → mehr → weniger",
         "reading": "/fiːl | meːɐ̯ | ˈveːnɪɡɐ/",
         "meaning": "banyak → lebih banyak ↔ lebih sedikit",
         "mnemonic": "Banyak kata sifat pendek bervokal a/o/u mendapat umlaut: 'groß → größer', sedangkan 'viel' menjadi 'mehr' dan lawannya 'weniger'.",
-        "speakText": "Ich habe mehr Kurse, aber weniger Stress."
+        "speakText": "Ich habe mehr Kurse, aber weniger Stress.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -4073,35 +4123,39 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/kalt | ˈkɛltɐ/",
         "meaning": "dingin → lebih dingin",
         "mnemonic": "Kata sifat 1 suku kata bervokal 'a' mendapat umlaut 'ä' saat dibandingkan ('alt → älter', 'warm → wärmer').",
-        "speakText": "Heute ist es kälter als gestern."
+        "speakText": "Heute ist es kälter als gestern.",
+        "speakMode": "example"
       },
       {
         "symbol": "hoch → höher → am höchsten",
         "reading": "/hoːx | ˈhøːɐ̯ | am ˈhøːçstn̩/",
         "meaning": "tinggi → lebih tinggi → tertinggi",
         "mnemonic": "Huruf 'c' menghilang pada 'höher', lalu kembali pada bentuk tertinggi ('der höchste Berg' / 'am höchsten').",
-        "speakText": "Die Zugspitze ist der höchste Berg Deutschlands."
+        "speakText": "Die Zugspitze ist der höchste Berg Deutschlands.",
+        "speakMode": "example"
       },
       {
         "symbol": "so nah am Campus wie",
         "reading": "/zoː naː am ˈkampʊs viː/",
         "meaning": "sama dekatnya ke kampus dengan",
         "mnemonic": "Untuk setara pakai 'so nah ... wie'; sedangkan bentuk lebih dekat memakai 'näher als' ('nah → näher → am nächsten').",
-        "speakText": "Das Wohnheim liegt so nah am Campus wie meine Wohnung."
+        "speakText": "Das Wohnheim liegt so nah am Campus wie meine Wohnung.",
+        "speakMode": "example"
       },
       {
         "symbol": "am ruhigsten / gesünder",
         "reading": "/am ˈʁuːɪçstn̩ | ɡəˈzʏndɐ/",
         "meaning": "paling tenang / lebih sehat",
         "mnemonic": "'gesund → gesünder' mendapat umlaut 'ü'; keduanya langsung siap dipakai dalam percakapan kampus sehari-hari.",
-        "speakText": "Salat ist gesünder."
+        "speakText": "am ruhigsten, gesünder"
       },
       {
         "symbol": "dreimal schneller als zu Fuß",
         "reading": "/ˈdʁaɪ̯maːl ˈʃnɛlɐ als tsuː fuːs/",
         "meaning": "tiga kali lebih cepat daripada jalan kaki",
         "mnemonic": "Tambahkan angka pengali ('dreimal', 'doppelt') di depan kata perbandingan untuk menekankan selisihnya.",
-        "speakText": "Mit der U-Bahn bin ich dreimal schneller als zu Fuß."
+        "speakText": "Mit der U-Bahn bin ich dreimal schneller als zu Fuß.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -4134,42 +4188,48 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/ˈvaʁtn̩ aʊ̯f/",
         "meaning": "menunggu seseorang / sesuatu",
         "mnemonic": "Huruf 'w' dibaca 'v' halus. Selalu berpasangan dengan 'auf' ('Ich warte auf den Zug' = saya menunggu kereta).",
-        "speakText": "Ich warte auf den Zug."
+        "speakText": "Ich warte auf den Zug.",
+        "speakMode": "example"
       },
       {
         "symbol": "teilnehmen an",
         "reading": "/ˈtaɪ̯lneːmən an/",
         "meaning": "ikut serta / berpartisipasi dalam",
         "mnemonic": "Selalu berpasangan dengan 'an' + penerima bentuk dem/der ('Nimmst du an dem Sprachkurs teil?').",
-        "speakText": "Ich nehme an dem Sprachkurs teil."
+        "speakText": "Ich nehme an dem Sprachkurs teil.",
+        "speakMode": "example"
       },
       {
         "symbol": "denken an",
         "reading": "/ˈdɛŋkn̩ an/",
         "meaning": "memikirkan / teringat akan",
         "mnemonic": "Jangan tertukar dengan bahasa Inggris; 'think about/of' dalam bahasa Jerman memakai 'denken an' ('an Deutschland denken').",
-        "speakText": "Ich denke oft an Deutschland."
+        "speakText": "Ich denke oft an Deutschland.",
+        "speakMode": "example"
       },
       {
         "symbol": "sich freuen auf / über",
         "reading": "/zɪç ˈfʁɔɪ̯ən aʊ̯f | ˈyːbɐ/",
         "meaning": "menantikan (akan datang) / senang atas (sudah terjadi)",
         "mnemonic": "Pakai 'auf' untuk rencana masa depan (liburan bulan Agustus) dan 'über' untuk hal yang baru diterima (hadiah).",
-        "speakText": "Ich freue mich auf den Urlaub."
+        "speakText": "Ich freue mich auf den Urlaub.",
+        "speakMode": "example"
       },
       {
         "symbol": "sprechen über / sich interessieren für",
         "reading": "/ˈʃpʁɛçn̩ ˈyːbɐ | ɪntəʁɛˈsiːʁən fyːɐ̯/",
         "meaning": "membicarakan sesuatu / tertarik pada",
         "mnemonic": "Setiap pasangan kata depan ini tetap menempel saat membentuk pertanyaan ('Worüber?', 'Wofür?').",
-        "speakText": "Wir sprechen über den neuen Zeitplan."
+        "speakText": "Wir sprechen über den neuen Zeitplan.",
+        "speakMode": "example"
       },
       {
         "symbol": "sich bedanken für",
         "reading": "/zɪç bəˈdaŋkn̩ fyːɐ̯/",
         "meaning": "mengucapkan terima kasih atas",
         "mnemonic": "Polanya: 'sich bedanken bei [orang] für [bantuan]' ('Wir bedanken uns herzlich für Ihre Hilfe!').",
-        "speakText": "Wir bedanken uns herzlich für Ihre Hilfe."
+        "speakText": "Wir bedanken uns herzlich für Ihre Hilfe.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -4202,35 +4262,40 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/deːɐ̯ ˈfʁɪʃə ˈkafe/",
         "meaning": "kopi segar (subjek setelah der/die/das)",
         "mnemonic": "Aturan dasar: setelah artikel tertentu 'der / die / das' di posisi subjek (serta 'die / das' objek langsung), kata sifat cukup berakhir '-e'.",
-        "speakText": "Der frische Kaffee schmeckt mir gut."
+        "speakText": "Der frische Kaffee schmeckt mir gut.",
+        "speakMode": "example"
       },
       {
         "symbol": "ein helles Zimmer",
         "reading": "/aɪ̯n ˈhɛləs ˈtsɪmɐ/",
         "meaning": "sebuah kamar yang terang (netral setelah ein)",
         "mnemonic": "'ein' belum membedakan maskulin dan netral, sehingga benda netral ('das Zimmer') meminjamkan akhirannya ke kata sifat: '-es'.",
-        "speakText": "Wir haben ein helles Zimmer gefunden."
+        "speakText": "Wir haben ein helles Zimmer gefunden.",
+        "speakMode": "example"
       },
       {
         "symbol": "ein freundlicher Kollege",
         "reading": "/aɪ̯n ˈfʁɔɪ̯ntlɪçɐ kɔˈleːɡə/",
         "meaning": "seorang rekan kerja ramah (maskulin setelah ein)",
         "mnemonic": "Pada subjek maskulin ('der Kollege'), setelah 'ein/mein', kata sifat mengambil akhiran '-er' sebagai penanda maskulin.",
-        "speakText": "Das ist ein sehr freundlicher Kollege."
+        "speakText": "Das ist ein sehr freundlicher Kollege.",
+        "speakMode": "example"
       },
       {
         "symbol": "einen warmen Pullover",
         "reading": "/ˈaɪ̯nən ˈvaʁmən pʊˈloːvɐ/",
         "meaning": "sebuah sweter hangat (objek langsung maskulin)",
         "mnemonic": "Kabar baik: pada objek maskulin ('den / einen') DAN seluruh bentuk sesudah 'mit / in / zu' ('dem/einem/einer'), kata sifat SELALU berakhir '-en'!",
-        "speakText": "Ich suche einen warmen Pullover."
+        "speakText": "Ich suche einen warmen Pullover.",
+        "speakMode": "example"
       },
       {
         "symbol": "mit einem guten Freund / die neuen Kollegen",
         "reading": "/mɪt ˈaɪ̯nəm ˈɡuːtn̩ fʁɔɪ̯nt | diː ˈnɔɪ̯ən kɔˈleːɡn̩/",
         "meaning": "bersama teman baik / rekan-rekan baru itu",
         "mnemonic": "Setelah 'dem/der/einem/einer' maupun artikel jamak 'die / meine / keine', akhiran kata sifatnya selalu '-en'.",
-        "speakText": "Die neuen Kollegen sprechen gut Deutsch."
+        "speakText": "Die neuen Kollegen sprechen gut Deutsch.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -4263,35 +4328,40 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/tsuːɐ̯ ˈklaɪ̯nən ɡəˈbuːɐ̯tstaːksˌpaʁti/",
         "meaning": "ke pesta ulang tahun kecil",
         "mnemonic": "Setelah 'zur' ('zu der'), 'in einer', atau 'mit einer', semua kata sifat selalu memakai akhiran '-en'.",
-        "speakText": "Kommst du zur kleinen Geburtstagsparty?"
+        "speakText": "Kommst du zur kleinen Geburtstagsparty?",
+        "speakMode": "example"
       },
       {
         "symbol": "einen großen gemischten Salat",
         "reading": "/ˈaɪ̯nən ˈɡʁoːsn̩ ɡəˈmɪʃtn̩ zaˈlaːt/",
         "meaning": "satu salad campur porsi besar",
         "mnemonic": "Bila ada dua kata sifat berurutan untuk objek maskulin ('der Salat'), keduanya sama-sama memakai '-en'.",
-        "speakText": "Ich hätte gern einen großen gemischten Salat."
+        "speakText": "Ich hätte gern einen großen gemischten Salat.",
+        "speakMode": "example"
       },
       {
         "symbol": "ein kaltes Mineralwasser",
         "reading": "/aɪ̯n ˈkaltəs mɪnəˈʁaːlvasɐ/",
         "meaning": "satu air mineral dingin (netral)",
         "mnemonic": "Kata benda netral ('das Wasser', 'das Fahrrad') setelah 'ein / mein' tetap memerlukan akhiran '-es'.",
-        "speakText": "Ich hätte gern ein kaltes Mineralwasser."
+        "speakText": "Ich hätte gern ein kaltes Mineralwasser.",
+        "speakMode": "example"
       },
       {
         "symbol": "frische Brötchen",
         "reading": "/ˈfʁɪʃə ˈbʁøːtçn̩/",
         "meaning": "roti bun segar (jamak tanpa artikel)",
         "mnemonic": "Jika benda jamak berdiri TANPA artikel di depannya ('die / meine'), kata sifat meminjam '-e' dari 'die' ('frische Brötchen').",
-        "speakText": "Wir kaufen jeden Samstag frische Brötchen."
+        "speakText": "Wir kaufen jeden Samstag frische Brötchen.",
+        "speakMode": "example"
       },
       {
         "symbol": "eine wunderschöne alte Stadt",
         "reading": "/ˈaɪ̯nə ˈvʊndɐʃøːnə ˈaltə ʃtat/",
         "meaning": "sebuah kota tua yang sangat indah",
         "mnemonic": "Setelah 'eine' untuk kata benda feminin ('die Stadt'), semua kata sifat yang berurutan memakai '-e'.",
-        "speakText": "Heidelberg ist eine wunderschöne alte Stadt."
+        "speakText": "Heidelberg ist eine wunderschöne alte Stadt.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -4345,7 +4415,8 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/viː ˈvɛːʁə ɛs mɪt/",
         "meaning": "Bagaimana kalau kita...?",
         "mnemonic": "Huruf 'ä' dibaca 'e' terbuka. Sangat populer untuk mengajukan usulan waktu, tempat, atau ide jalan bersama.",
-        "speakText": "Wie wäre es mit einem Kaffee?"
+        "speakText": "Wie wäre es mit einem Kaffee?",
+        "speakMode": "example"
       },
       {
         "symbol": "Einverstanden!",
@@ -4385,35 +4456,40 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/ɪç ˈhɛtə ɡɛʁn/",
         "meaning": "Saya ingin meminta / memesan...",
         "mnemonic": "Dengan umlaut 'ä', 'Ich hätte gern...' menjadi cara paling sopan dan standar di restoran maupun loket layanan.",
-        "speakText": "Ich hätte gern ein Glas Orangensaft."
+        "speakText": "Ich hätte gern ein Glas Orangensaft.",
+        "speakMode": "example"
       },
       {
         "symbol": "Könnten Sie mir helfen?",
         "reading": "/ˈkœntn̩ ziː miːɐ̯ ˈhɛlfn̩/",
         "meaning": "Sudikah / bisakah Anda membantu saya?",
         "mnemonic": "Umlaut 'ö' pada 'Könnten' melembutkan nada kalimat sehingga jauh lebih hormat daripada 'Können Sie...'.",
-        "speakText": "Könnten Sie mir bitte kurz helfen?"
+        "speakText": "Könnten Sie mir bitte kurz helfen?",
+        "speakMode": "example"
       },
       {
         "symbol": "Ich würde gern... / Würden Sie...?",
         "reading": "/ɪç ˈvʏʁdə ɡɛʁn | ˈvʏʁdn̩ ziː/",
         "meaning": "Saya ingin... / Sudikah Anda...?",
         "mnemonic": "Untuk mayoritas kata kerja aksi, gabungkan 'würde / würden' (dengan ü!) + bentuk dasar kata kerja di posisi akhir.",
-        "speakText": "Würden Sie das bitte wiederholen?"
+        "speakText": "Würden Sie das bitte wiederholen?",
+        "speakMode": "example"
       },
       {
         "symbol": "Das wäre sehr schön!",
         "reading": "/das ˈvɛːʁə zeːɐ̯ ʃøːn/",
         "meaning": "Itu pasti sangat menyenangkan!",
         "mnemonic": "Bentuk halus dari 'sein' adalah 'wäre / wären' — jangan pernah menggantinya dengan 'würde sein'.",
-        "speakText": "Das wäre wirklich sehr schön!"
+        "speakText": "Das wäre wirklich sehr schön!",
+        "speakMode": "example"
       },
       {
         "symbol": "Dürfte ich das Fenster öffnen?",
         "reading": "/ˈdʏʁftə ɪç das ˈfɛnstɐ ˈœfnən/",
         "meaning": "Bolehkah saya membuka jendela?",
         "mnemonic": "'Dürfte ich...' lebih halus dan berhati-hati daripada 'Darf ich...' di ruangan rapat atau kereta.",
-        "speakText": "Dürfte ich hier kurz das Fenster öffnen?"
+        "speakText": "Dürfte ich hier kurz das Fenster öffnen?",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -4446,35 +4522,40 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/viː ˈvɛːʁə ɛs ʃtatˈdɛsn̩/",
         "meaning": "Bagaimana kalau sebagai gantinya...?",
         "mnemonic": "'stattdessen' (sebagai gantinya) sangat berguna untuk menawarkan waktu alternatif saat jadwal sebelumnya bentrok.",
-        "speakText": "Wie wäre es stattdessen am Mittwoch?"
+        "speakText": "Wie wäre es stattdessen am Mittwoch?",
+        "speakMode": "example"
       },
       {
         "symbol": "Hätten Sie vielleicht...?",
         "reading": "/ˈhɛtn̩ ziː fiˈlaɪ̯çt/",
         "meaning": "Apakah Anda barangkali punya...?",
         "mnemonic": "Menambahkan kata 'vielleicht' (mungkin/barangkali) bersama 'Hätten Sie' atau 'Könnten Sie' membuat permintaan jauh lebih ramah.",
-        "speakText": "Hätten Sie vielleicht noch einen Tisch frei?"
+        "speakText": "Hätten Sie vielleicht noch einen Tisch frei?",
+        "speakMode": "example"
       },
       {
         "symbol": "du solltest / Sie sollten",
         "reading": "/duː ˈzɔltəst | ziː ˈzɔltn̩/",
         "meaning": "kamu / Anda sebaiknya...",
         "mnemonic": "Dipakai dokter, guru, maupun teman untuk memberi saran bermanfaat tanpa terkesan memerintah.",
-        "speakText": "Du solltest heute früher ins Bett gehen."
+        "speakText": "Du solltest heute früher ins Bett gehen.",
+        "speakMode": "example"
       },
       {
         "symbol": "Das wäre eine wunderbare Idee!",
         "reading": "/das ˈvɛːʁə ˈaɪ̯nə ˈvʊndɐbaːʁə iˈdeː/",
         "meaning": "Itu akan menjadi ide yang luar biasa!",
         "mnemonic": "Respons antusias dan sopan ketika menerima usulan rencana dari lawan bicara.",
-        "speakText": "Oh ja, das wäre eine wunderbare Idee!"
+        "speakText": "Oh ja, das wäre eine wunderbare Idee!",
+        "speakMode": "example"
       },
       {
         "symbol": "Leider geht es nicht",
         "reading": "/ˈlaɪ̯dɐ ɡeːt ɛs nɪçt/",
         "meaning": "Sayangnya tidak bisa",
         "mnemonic": "Saat menolak ajakan, biasakan mendahulukan apresiasi ('Vielen Dank für die Einladung, aber leider geht es nicht').",
-        "speakText": "Vielen Dank, aber leider geht es nicht."
+        "speakText": "Vielen Dank, aber leider geht es nicht.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -4542,7 +4623,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/deːɐ̯ bəˈʁɪçt | diː ˈanmɛldʊŋ/",
         "meaning": "Laporan / pendaftaran acara",
         "mnemonic": "Dua kosakata inti papan informasi kampus dan kerja ('vor der Veranstaltung' = sebelum acara dimulai).",
-        "speakText": "der aktuelle Bericht"
+        "speakText": "der Bericht, die Anmeldung"
       }
     ],
     "grammarSummary": {
@@ -4575,35 +4656,40 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/ˈvɪsn̩ ziː ɔp/",
         "meaning": "Apakah Anda tahu apakah...?",
         "mnemonic": "Pertanyaan Ya/Tidak yang diselipkan ke kalimat sopan wajib memakai 'ob' (bukan 'wenn'!), lalu kata kerjanya pindah ke paling akhir.",
-        "speakText": "Wissen Sie, ob das Museum heute geöffnet hat?"
+        "speakText": "Wissen Sie, ob das Museum heute geöffnet hat?",
+        "speakMode": "example"
       },
       {
         "symbol": "..., wann der ICE abfährt?",
         "reading": "/van deːɐ̯ iːtseːˈʔeː ˈapfɛːɐ̯t/",
         "meaning": "...kapan kereta ICE berangkat?",
         "mnemonic": "Setelah kata tanya 'wann', kata kerja terpisah ('abfahren') kembali menyatu utuh menjadi 'abfährt' di posisi akhir.",
-        "speakText": "Können Sie mir sagen, wann der nächste ICE abfährt?"
+        "speakText": "Können Sie mir sagen, wann der nächste ICE abfährt?",
+        "speakMode": "example"
       },
       {
         "symbol": "..., wo der Eingang ist",
         "reading": "/voː deːɐ̯ ˈaɪ̯nɡaŋ ɪst/",
         "meaning": "...di mana pintu masuknya berada",
         "mnemonic": "Jangan tulis 'wo ist der Eingang'; di akhir anak kalimat tanya, 'ist' selalu menunggu di paling belakang.",
-        "speakText": "Ich weiß nicht, wo der Eingang zum Hörsaal ist."
+        "speakText": "Ich weiß nicht, wo der Eingang zum Hörsaal ist.",
+        "speakMode": "example"
       },
       {
         "symbol": "..., wie viel der Eintritt kostet?",
         "reading": "/viː fiːl deːɐ̯ ˈaɪ̯ntʁɪt ˈkɔstət/",
         "meaning": "...berapa harga tiket masuknya?",
         "mnemonic": "Pasangan 'wie viel' (berapa) dan 'wie lange' (berapa lama) menjaga subjek dulu, barulah 'kostet' atau 'dauert' di akhir.",
-        "speakText": "Könnten Sie mir sagen, wie viel der Eintritt kostet?"
+        "speakText": "Könnten Sie mir sagen, wie viel der Eintritt kostet?",
+        "speakMode": "example"
       },
       {
         "symbol": "Könnten Sie mir sagen, ob...?",
         "reading": "/ˈkœntn̩ ziː miːɐ̯ ˈzaːɡn̩ ɔp/",
         "meaning": "Bisakah Anda memberi tahu saya apakah...?",
         "mnemonic": "Pembuka super sopan di Jerman saat bertanya kepada petugas loket atau orang baru di jalan.",
-        "speakText": "Könnten Sie mir sagen, ob der Bus zum Bahnhof fährt?"
+        "speakText": "Könnten Sie mir sagen, ob der Bus zum Bahnhof fährt?",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -4636,35 +4722,40 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/aʊ̯f ˈvɛlçəm ɡlaɪ̯s deːɐ̯ tsuːk ˈankɔmt/",
         "meaning": "di peron mana kereta tersebut tiba",
         "mnemonic": "Jika kata tanya diawali preposisi ('auf welchem Gleis'), seluruh frasa tetap utuh di depan dan kata kerja ('ankommt') di akhir.",
-        "speakText": "Ich weiß noch nicht, auf welchem Gleis der Zug ankommt."
+        "speakText": "Ich weiß noch nicht, auf welchem Gleis der Zug ankommt.",
+        "speakMode": "example"
       },
       {
         "symbol": "Wissen Sie, wer die Führung leitet?",
         "reading": "/ˈvɪsn̩ ziː veːɐ̯ diː ˈfyːʁʊŋ ˈlaɪ̯tət/",
         "meaning": "Apakah Anda tahu siapa yang memandu tur?",
         "mnemonic": "Gunakan 'wer' saat menanyakan subjek orang ('siapa yang memimpin...'), bukan 'was' atau 'wen'.",
-        "speakText": "Wissen Sie zufällig, wer die Führung leitet?"
+        "speakText": "Wissen Sie zufällig, wer die Führung leitet?",
+        "speakMode": "example"
       },
       {
         "symbol": "wo hier die Toilette ist?",
         "reading": "/voː hiːɐ̯ diː to̯aˈlɛtə ɪst/",
         "meaning": "di mana letak toilet di sini?",
         "mnemonic": "Kalimat penyelamat di tempat umum: 'Entschuldigung, können Sie mir sagen, wo hier die Toilette ist?'.",
-        "speakText": "Können Sie mir sagen, wo hier die Toilette ist?"
+        "speakText": "Können Sie mir sagen, wo hier die Toilette ist?",
+        "speakMode": "example"
       },
       {
         "symbol": "Darf ich fragen, ob es... gibt?",
         "reading": "/daʁf ɪç ˈfʁaːɡn̩ ɔp ɛs ɡiːpt/",
         "meaning": "Boleh saya bertanya apakah ada...?",
         "mnemonic": "Cara halus menanyakan potongan tarif mahasiswa ('eine Ermäßigung für Studierende') di loket tiket.",
-        "speakText": "Darf ich fragen, ob es eine Ermäßigung gibt?"
+        "speakText": "Darf ich fragen, ob es eine Ermäßigung gibt?",
+        "speakMode": "example"
       },
       {
         "symbol": "empfehlen",
         "reading": "/ɛmˈpfeːlən/",
         "meaning": "merekomendasikan / menyarankan",
         "mnemonic": "Perhatikan perubahan vokal khusus untuk 'du/er/sie': 'ich empfehle', tetapi 'er empfiehlt'.",
-        "speakText": "Welches Café können Sie mir empfehlen?"
+        "speakText": "Welches Café können Sie mir empfehlen?",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -4697,35 +4788,40 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/ˈdɛshalp/",
         "meaning": "oleh karena itu (kata kerja langsung menyusul)",
         "mnemonic": "Menyatakan akibat logis di awal klausa kedua dan langsung diikuti kata kerja ('deshalb musste ich...' / 'deshalb bleibt er...').",
-        "speakText": "Er ist krank, deshalb bleibt er zu Hause."
+        "speakText": "Er ist krank, deshalb bleibt er zu Hause.",
+        "speakMode": "example"
       },
       {
         "symbol": "trotzdem",
         "reading": "/ˈtʁɔtsdeːm/",
         "meaning": "meskipun demikian (hasil berlawanan)",
         "mnemonic": "Sama seperti 'deshalb', setelah 'Trotzdem' kata kerja berdiri tepat di belakangnya ('Trotzdem fahren viele Leute Rad').",
-        "speakText": "Es regnet. Trotzdem fahren wir Rad."
+        "speakText": "Es regnet. Trotzdem fahren wir Rad.",
+        "speakMode": "example"
       },
       {
         "symbol": "außerdem",
         "reading": "/ˈaʊ̯sɐdeːm/",
         "meaning": "selain itu (menambah informasi)",
         "mnemonic": "Huruf 'ß' dibaca 's' tajam. Memperkaya paragraf dan argumen sambil menempatkan kata kerja tepat sesudahnya ('außerdem liegt sie...').",
-        "speakText": "Die Wohnung ist ruhig, außerdem liegt sie zentral."
+        "speakText": "Die Wohnung ist ruhig, außerdem liegt sie zentral.",
+        "speakMode": "example"
       },
       {
         "symbol": "zuerst ... und danach",
         "reading": "/tsuˈeːɐ̯st ... ʊnt daˈnaːx/",
         "meaning": "pertama-tama ... lalu setelah itu",
         "mnemonic": "Huruf 'z' diucapkan tajam 'ts'. Sangat efektif untuk menceritakan urutan langkah harian secara runtut.",
-        "speakText": "Zuerst melde ich mich an, danach eröffne ich ein Konto."
+        "speakText": "Zuerst melde ich mich an, danach eröffne ich ein Konto.",
+        "speakMode": "example"
       },
       {
         "symbol": "schließlich",
         "reading": "/ˈʃliːslɪç/",
         "meaning": "akhirnya / pada akhirnya",
         "mnemonic": "Huruf 'ß' dibaca 's' tajam. Dipakai sebagai penutup rangkaian urutan kejadian atau cerita.",
-        "speakText": "Schließlich haben wir eine gute Lösung gefunden."
+        "speakText": "Schließlich haben wir eine gute Lösung gefunden.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -4758,35 +4854,40 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/daˈʁaʊ̯f/",
         "meaning": "atas hal itu / menunggunya (benda)",
         "mnemonic": "Untuk menggantikan BENDA setelah 'auf' (mis. 'auf die Antwort'), gabungkan 'da + r + auf = darauf' (sisipkan '-r-' sebelum huruf vokal!).",
-        "speakText": "Ich warte wirklich dringend darauf."
+        "speakText": "Ich warte wirklich dringend darauf.",
+        "speakMode": "example"
       },
       {
         "symbol": "daran / darüber / dafür",
         "reading": "/daˈʁan | daˈʁyːbɐ | daˈfyːɐ̯/",
         "meaning": "akan hal itu / atas itu / untuk itu (benda)",
         "mnemonic": "'denken an → daran', 'sich freuen über → darüber', 'danken für → dafür' (tanpa '-r-' karena 'für' dimulai konsonan!).",
-        "speakText": "Vielen Dank dafür! Das ist sehr hilfreich."
+        "speakText": "Vielen Dank dafür! Das ist sehr hilfreich.",
+        "speakMode": "example"
       },
       {
         "symbol": "Wofür? / Worüber?",
         "reading": "/voˈfyːɐ̯ | voˈʁyːbɐ/",
         "meaning": "Untuk apa? / Tentang apa? (topik/benda)",
         "mnemonic": "Bahasa Jerman standar menanyakan topik/benda dengan 'wo(r)- + preposisi' ('Wofür interessieren Sie sich?'), bukan 'Für was?'.",
-        "speakText": "Worüber habt ihr so lange gesprochen?"
+        "speakText": "Worüber habt ihr so lange gesprochen?",
+        "speakMode": "example"
       },
       {
         "symbol": "Wovor?",
         "reading": "/voˈfoːɐ̯/",
         "meaning": "Khawatir / takut terhadap apa? (benda)",
         "mnemonic": "Untuk preposisi berawalan konsonan seperti 'vor' ('Angst haben vor'), langsung tempelkan 'wo' tanpa '-r-'.",
-        "speakText": "Wovor hast du denn Angst?"
+        "speakText": "Wovor hast du denn Angst?",
+        "speakMode": "example"
       },
       {
         "symbol": "auf ihn / auf sie (Orang!)",
         "reading": "/aʊ̯f iːn | aʊ̯f ziː/",
         "meaning": "menunggunya (khusus merujuk ORANG)",
         "mnemonic": "Jebakan besar A2: 'da(r)- / wo(r)-' HANYA untuk benda/kejadian! Untuk orang (mis. saudara laki-laki), wajib pakai preposisi + kata ganti orang ('auf ihn').",
-        "speakText": "Ich warte schon am Gleis auf ihn."
+        "speakText": "Ich warte schon am Gleis auf ihn.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -4819,35 +4920,40 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/voˈmɪt ˈfaŋən viːɐ̯ an/",
         "meaning": "Dengan apa kita mulai? (benda/tugas)",
         "mnemonic": "Pasangan 'anfangen mit' membentuk kata tanya benda 'Womit?' — awalan 'an' tetap berdiri di paling akhir.",
-        "speakText": "Womit fangen wir heute an?"
+        "speakText": "Womit fangen wir heute an?",
+        "speakMode": "example"
       },
       {
         "symbol": "Mit wem hast du gesprochen?",
         "reading": "/mɪt veːm hast duː ɡəˈʃpʁɔxn̩/",
         "meaning": "Dengan siapa kamu berbicara? (ORANG!)",
         "mnemonic": "Jangan pernah pakai 'Womit?' untuk orang! Gunakan 'Mit wem?' (setelah 'mit') atau 'Auf wen?' / 'Für wen?'.",
-        "speakText": "Mit wem hast du gestern gesprochen?"
+        "speakText": "Mit wem hast du gestern gesprochen?",
+        "speakMode": "example"
       },
       {
         "symbol": "davon träumen",
         "reading": "/daˈfɔn ˈtʁɔɪ̯mən/",
         "meaning": "bermimpi untuk melakukan hal itu",
         "mnemonic": "'träumen von' memakai pengganti 'davon', terutama saat menyambung ke klausa '..., eine Reise zu machen'.",
-        "speakText": "Ich träume schon lange davon."
+        "speakText": "Ich träume schon lange davon.",
+        "speakMode": "example"
       },
       {
         "symbol": "sich darauf vorbereiten",
         "reading": "/zɪç daˈʁaʊ̯f ˈfoːɐ̯bəʁaɪ̯tn̩/",
         "meaning": "mempersiapkan diri menghadapinya",
         "mnemonic": "Dalam 'sich vorbereiten auf', 'darauf' menggantikan ujian/acara sedangkan 'vor' menutup di belakang kalimat.",
-        "speakText": "Wir bereiten uns intensiv darauf vor."
+        "speakText": "Wir bereiten uns intensiv darauf vor.",
+        "speakMode": "example"
       },
       {
         "symbol": "Ich bin dafür!",
         "reading": "/ɪç bɪn daˈfyːɐ̯/",
         "meaning": "Saya setuju / mendukung rencana itu!",
         "mnemonic": "Frasa singkat siap pakai untuk menyatakan setuju ('dafür sein') atau menentang ide ('dagegen sein').",
-        "speakText": "Ich bin auf jeden Fall dafür!"
+        "speakText": "Ich bin auf jeden Fall dafür!",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -4948,35 +5054,40 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/deːɐ̯ ʊns ɡəˈhɔlfn̩ hat/",
         "meaning": "yang telah membantu kami (subjek maskulin)",
         "mnemonic": "Pada 'Der Berater, der uns geholfen hat', kata gantinya berperan sebagai subjek di anak kalimat — maskulin tunggal memakai 'der'.",
-        "speakText": "Der Bankberater, der uns gestern geholfen hat"
+        "speakText": "Der Bankberater, der uns gestern geholfen hat",
+        "speakMode": "example"
       },
       {
         "symbol": "den ich heruntergeladen habe",
         "reading": "/deːn ɪç hɛˈʁʊntɐɡəˌlaːdn̩ ˈhaːbə/",
         "meaning": "yang sudah saya unduh (objek maskulin)",
         "mnemonic": "'der Kontoauszug' maskulin menjadi 'den' karena menjadi objek langsung dari 'herunterladen' di anak kalimat.",
-        "speakText": "Der Kontoauszug, den ich heruntergeladen habe"
+        "speakText": "Der Kontoauszug, den ich heruntergeladen habe",
+        "speakMode": "example"
       },
       {
         "symbol": "mit denen ich gereist bin",
         "reading": "/mɪt ˈdeːnən ɪç ɡəˈʁaɪ̯st bɪn/",
         "meaning": "yang bersama mereka saya bepergian (jamak + mit)",
         "mnemonic": "Sesudah 'mit' (atau preposisi penerima lain) untuk bentuk jamak, kata ganti relatif selalu memakai 'denen' (bukan 'die').",
-        "speakText": "Die Freunde, mit denen ich gereist bin"
+        "speakText": "Die Freunde, mit denen ich gereist bin",
+        "speakMode": "example"
       },
       {
         "symbol": "die Kundin, deren Karte fehlt",
         "reading": "/diː ˈkʊndɪn ˈdeːʁən ˈkaʁtə feːlt/",
         "meaning": "nasabah yang kartunya hilang (kepemilikan)",
         "mnemonic": "Untuk menyatakan milik '...-nya', maskulin/netral memakai 'dessen', sedangkan feminin/jamak memakai 'deren'.",
-        "speakText": "Die Kundin, deren Karte verloren ging"
+        "speakText": "Die Kundin, deren Karte verloren ging",
+        "speakMode": "example"
       },
       {
         "symbol": "das Einzige, was mich stört",
         "reading": "/das ˈaɪ̯ntsɪɡə vas mɪç ʃtøːɐ̯t/",
         "meaning": "satu-satunya hal yang menggangguku (rujukan umum)",
         "mnemonic": "Setelah kata umum seperti 'alles', 'etwas', atau 'das Einzige', gunakan 'was' (bukan 'das').",
-        "speakText": "Das ist das Einzige, was mich stört"
+        "speakText": "Das ist das Einzige, was mich stört",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -5152,28 +5263,32 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/daˈmɪt ˈalə ɛs fɛɐ̯ˈʃteːən/",
         "meaning": "agar semua memahaminya (subjek berbeda)",
         "mnemonic": "Saat subjek klausa tujuan BERBEDA dari klausa pertama ('Ich spreche deutlich, damit der Praktikant ...'), wajib memakai 'damit' + kata kerja terkonjugasi di akhir.",
-        "speakText": "Ich spreche deutlich, damit der neue Praktikant alles genau versteht."
+        "speakText": "Ich spreche deutlich, damit der neue Praktikant alles genau versteht.",
+        "speakMode": "example"
       },
       {
         "symbol": "vor dem Wochenende einzukaufen",
         "reading": "/foːɐ̯ deːm ˈvɔxn̩ʔɛndə ˈaɪ̯ntsuˌkaʊ̯fn̩/",
         "meaning": "untuk berbelanja sebelum akhir pekan (verba terpisah)",
         "mnemonic": "Pada kata kerja terpisah seperti 'einkaufen', partikel 'zu' disisipkan di tengah antara awalan dan akar kata: 'ein-zu-kaufen'.",
-        "speakText": "Vergiss nicht, vor dem Wochenende noch frisches Obst einzukaufen."
+        "speakText": "Vergiss nicht, vor dem Wochenende noch frisches Obst einzukaufen.",
+        "speakMode": "example"
       },
       {
         "symbol": "ohne es verstanden zu haben",
         "reading": "/ˈoːnə ɛs fɛɐ̯ˈʃtandn̩ tsu ˈhaːbn̩/",
         "meaning": "tanpa benar-benar memahaminya",
         "mnemonic": "'ohne ... zu' menunjukkan suatu tindakan terjadi tanpa menyertakan tindakan pendampingnya.",
-        "speakText": "ohne ihre Aufgaben wirklich verstanden zu haben"
+        "speakText": "ohne ihre Aufgaben wirklich verstanden zu haben",
+        "speakMode": "example"
       },
       {
         "symbol": "Statt nur zu klagen",
         "reading": "/ʃtat nuːɐ̯ tsu ˈklaːɡn̩/",
         "meaning": "Alih-alih hanya mengeluh",
         "mnemonic": "'statt ... zu' dipakai untuk membandingkan opsi yang dipilih dibanding opsi yang tidak dilakukan ('Statt nur zu klagen, sollten wir handeln').",
-        "speakText": "Statt nur zu klagen, sollten wir gemeinsam handeln."
+        "speakText": "Statt nur zu klagen, sollten wir gemeinsam handeln.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -5335,35 +5450,40 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/ˈveːɐ̯dn̩ ˈzɔʁkfɛltɪç ɡəˈpʁyːft/",
         "meaning": "sedang / rutin diperiksa dengan cermat (pasif jamak)",
         "mnemonic": "Bentuk pasif waktu kini: 'werden' untuk subjek jamak ('Alle Bewerbungen werden geprüft'), sedangkan 'wird' untuk tunggal.",
-        "speakText": "Alle Bewerbungen werden sorgfältig geprüft."
+        "speakText": "Alle Bewerbungen werden sorgfältig geprüft.",
+        "speakMode": "example"
       },
       {
         "symbol": "wurde gestern verschickt",
         "reading": "/ˈvʊʁdə ˈɡɛstɐn fɛɐ̯ˈʃɪkt/",
         "meaning": "telah dikirimkan kemarin (pasif lampau)",
         "mnemonic": "Untuk peristiwa pasif di masa lalu, gunakan 'wurde' (tunggal) atau 'wurden' (jamak) + Partizip II di belakang.",
-        "speakText": "Das Protokoll wurde gestern an alle verschickt."
+        "speakText": "Das Protokoll wurde gestern an alle verschickt.",
+        "speakMode": "example"
       },
       {
         "symbol": "vom Teamleiter vorgestellt",
         "reading": "/fɔm ˈtiːmlaɪ̯tɐ ˈfoːɐ̯ɡəˌʃtɛlt/",
         "meaning": "dipresentasikan oleh ketua tim (pelaku orang)",
         "mnemonic": "Pelaku berupa ORANG atau lembaga dalam kalimat pasif menggunakan 'von + penerima' ('von dem' disingkat 'vom'), bukan 'durch'.",
-        "speakText": "Der neue Zeitplan wird heute vom Teamleiter vorgestellt."
+        "speakText": "Der neue Zeitplan wird heute vom Teamleiter vorgestellt.",
+        "speakMode": "example"
       },
       {
         "symbol": "muss fertiggestellt werden",
         "reading": "/mʊs ˈfɛɐ̯tɪçɡəˌʃtɛlt ˈveːɐ̯dn̩/",
         "meaning": "harus segera dirampungkan (pasif + modal)",
         "mnemonic": "Saat digabung kata kerja modal (muss, kann, soll), bentuk pasif menutup kalimat dengan urutan '[Partizip II] + werden'.",
-        "speakText": "Dieser Bericht muss bis Freitag fertiggestellt werden."
+        "speakText": "Dieser Bericht muss bis Freitag fertiggestellt werden.",
+        "speakMode": "example"
       },
       {
         "symbol": "ist gefunden worden",
         "reading": "/ɪst ɡəˈfʊndn̩ ˈvɔʁdn̩/",
         "meaning": "telah berhasil ditemukan (pasif selesai)",
         "mnemonic": "Untuk tindakan pasif yang baru rampung dan relevan kini, gunakan 'ist/sind + Partizip II + worden' — wajib 'worden' TANPA awalan 'ge-'.",
-        "speakText": "Eine gute Lösung ist vom Team gefunden worden."
+        "speakText": "Eine gute Lösung ist vom Team gefunden worden.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -5525,35 +5645,40 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/ɔpˈvoːl ɪç nɔɪ̯ hiːɐ̯ bɪn/",
         "meaning": "Meskipun saya masih baru di sini (verb di akhir)",
         "mnemonic": "'obwohl' membuka anak kalimat konsesif sehingga kata kerja terkonjugasi ('bin' / 'ist' / 'kann') wajib digeser ke paling akhir.",
-        "speakText": "Obwohl ich erst kurz in Deutschland lebe, fühle ich mich wohl."
+        "speakText": "Obwohl ich erst kurz in Deutschland lebe, fühle ich mich wohl.",
+        "speakMode": "example"
       },
       {
         "symbol": "trotzdem hat sie bestanden",
         "reading": "/ˈtʁɔtsdeːm hat ziː bəˈʃtandn̩/",
         "meaning": "meski begitu dia tetap lulus (inversi V2)",
         "mnemonic": "'trotzdem' menempati Posisi 1 kalimat kedua — langsung diikuti kata kerja ('hat') sebelum subjek ('sie').",
-        "speakText": "Die Stelle war anspruchsvoll; trotzdem hat sie die Probezeit bestanden."
+        "speakText": "Die Stelle war anspruchsvoll; trotzdem hat sie die Probezeit bestanden.",
+        "speakMode": "example"
       },
       {
         "symbol": "obwohl er es noch üben muss",
         "reading": "/ɔpˈvoːl eːɐ̯ ɛs nɔx ˈyːbn̩ mʊs/",
         "meaning": "meski dia masih perlu berlatih (modal di ujung)",
         "mnemonic": "Saat ada kata kerja modal (kann, muss, will) di anak kalimat 'obwohl', modal terkonjugasi berdiri di posisi paling akhir.",
-        "speakText": "obwohl er noch nicht perfekt Deutsch sprechen kann"
+        "speakText": "obwohl er noch nicht perfekt Deutsch sprechen kann",
+        "speakMode": "example"
       },
       {
         "symbol": "obwohl das Gehalt niedrig ist",
         "reading": "/ɔpˈvoːl das ɡəˈhalt ˈniːdʁɪç ɪst/",
         "meaning": "walaupun gajinya masih rendah (klausa di belakang)",
         "mnemonic": "'obwohl' bisa diletakkan di klausa kedua setelah koma; aturannya tetap sama yaitu menggeser kata kerja ('ist') ke ujung.",
-        "speakText": "Mir macht der Job Spaß, obwohl das Gehalt noch niedrig ist."
+        "speakText": "Mir macht der Job Spaß, obwohl das Gehalt noch niedrig ist.",
+        "speakMode": "example"
       },
       {
         "symbol": "trotzdem bleiben wir ruhig",
         "reading": "/ˈtʁɔtsdeːm ˈblaɪ̯bn̩ viːɐ̯ ˈʁuːɪç/",
         "meaning": "meski demikian kita tetap tenang",
         "mnemonic": "Ingat rumus aman: setelah tanda titik koma (;) dan 'trotzdem', taruh kata kerja lebih dulu daripada subjek.",
-        "speakText": "Unser Zeitplan ist sehr eng; trotzdem bleiben wir ruhig."
+        "speakText": "Unser Zeitplan ist sehr eng; trotzdem bleiben wir ruhig.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -5722,35 +5847,40 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/naːxˈdeːm viːɐ̯ ɡəˈpʁyːft ˈhatn̩/",
         "meaning": "Setelah kami selesai memeriksa (lebih awal)",
         "mnemonic": "Jika klausa utama berbentuk lampau ('begannen wir'), klausa 'nachdem' memakai 'hatte/hatten + Partizip II' untuk menandai aksi lebih dulu.",
-        "speakText": "Nachdem wir alle Daten geprüft hatten, begannen wir mit der Präsentation."
+        "speakText": "Nachdem wir alle Daten geprüft hatten, begannen wir mit der Präsentation.",
+        "speakMode": "example"
       },
       {
         "symbol": "war schon abgereist",
         "reading": "/vaːɐ̯ ʃoːn ˈapɡəˌʁaɪ̯st/",
         "meaning": "sudah terlanjur berangkat (perpindahan)",
         "mnemonic": "Verba perpindahan atau perubahan kondisi (abreisen, einsteigen, gehen) di masa lalu memakai 'war/waren', bukan 'hatte/hatten'.",
-        "speakText": "Als ich ankam, war der Gastredner schon abgereist."
+        "speakText": "Als ich ankam, war der Gastredner schon abgereist.",
+        "speakMode": "example"
       },
       {
         "symbol": "Bevor man Daten interpretiert",
         "reading": "/bəˈfoːɐ̯ man ˈdaːtn̩ ɪntɐpʁeˈtiːɐ̯t/",
         "meaning": "Sebelum menafsirkan data (verb di akhir)",
         "mnemonic": "'bevor' menjelaskan langkah yang harus dilakukan lebih dahulu sebelum aksi utama terjadi; kata kerjanya mundur ke ujung klausa.",
-        "speakText": "Bevor man eine Statistik interpretiert, sollte man die Quelle prüfen."
+        "speakText": "Bevor man eine Statistik interpretiert, sollte man die Quelle prüfen.",
+        "speakMode": "example"
       },
       {
         "symbol": "Als die Grafik erschien",
         "reading": "/als diː ˈɡʁaːfɪk ɛɐ̯ˈʃiːn/",
         "meaning": "Ketika grafik itu muncul (1x di masa lalu)",
         "mnemonic": "'als' hanya dipakai untuk momen atau fase masa lampau yang terjadi sekali, sedangkan kebiasaan berulang ('immer') memakai 'wenn'.",
-        "speakText": "Als die Grafik erschien, nickten alle Teilnehmer."
+        "speakText": "Als die Grafik erschien, nickten alle Teilnehmer.",
+        "speakMode": "example"
       },
       {
         "symbol": "Während die Zahl stieg",
         "reading": "/ˈvɛːʁənt diː tsaːl ʃtiːk/",
         "meaning": "Sementara angkanya naik (dua hal paralel)",
         "mnemonic": "'während' membandingkan dua kejadian yang berjalan bersamaan atau saling kontras ('Sementara porsi tunai turun, ...').",
-        "speakText": "Während die Barzahlungen sanken, stieg das mobile Bezahlen."
+        "speakText": "Während die Barzahlungen sanken, stieg das mobile Bezahlen.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -5919,35 +6049,40 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/ˈveːɡn̩ dɛs ˈʃtaʁkn̩ ˈʁeːɡn̩s/",
         "meaning": "karena hujan yang lebat (maskulin: des + -s)",
         "mnemonic": "'der Regen' (maskulin) setelah 'wegen' berubah menjadi 'des starken Regens': artikel 'des', kata sifat '-en', nomina mendapat '-s'.",
-        "speakText": "Wegen des starken Regens hatte unser Zug Verspätung."
+        "speakText": "Wegen des starken Regens hatte unser Zug Verspätung.",
+        "speakMode": "example"
       },
       {
         "symbol": "während der schriftlichen Prüfung",
         "reading": "/ˈvɛːʁənt deːɐ̯ ˈʃʁɪftlɪçn̩ ˈpʁyːfʊŋ/",
         "meaning": "selama ujian tertulis berlangsung (feminin: der)",
         "mnemonic": "Untuk kata benda feminin seperti 'die Prüfung' maupun jamak, artikel berubah menjadi 'der / einer' dan kata sifat mendapat '-en'.",
-        "speakText": "Während der schriftlichen Prüfung gilt Handyverbot."
+        "speakText": "Während der schriftlichen Prüfung gilt Handyverbot.",
+        "speakMode": "example"
       },
       {
         "symbol": "innerhalb eines Jahres",
         "reading": "/ˈɪnɐhalp ˈaɪ̯nəs ˈjaːʁəs/",
         "meaning": "dalam kurun waktu satu tahun (netral: -es)",
         "mnemonic": "Kata benda maskulin dan netral satu suku kata seperti 'das Jahr' atau 'der Tag' mendapat akhiran '-es' ('eines Jahres', 'des Tages').",
-        "speakText": "Wir beenden das Projekt innerhalb eines Jahres."
+        "speakText": "Wir beenden das Projekt innerhalb eines Jahres.",
+        "speakMode": "example"
       },
       {
         "symbol": "Trotz des schlechten Wetters",
         "reading": "/tʁɔts dɛs ˈʃlɛçtn̩ ˈvɛtɐs/",
         "meaning": "Meskipun cuacanya buruk (netral: des + -s)",
         "mnemonic": "'das Wetter' (netral) mengikuti aturan yang sama seperti maskulin: 'des schlechten Wetters'.",
-        "speakText": "Trotz des schlechten Wetters sind wir pünktlich losgefahren."
+        "speakText": "Trotz des schlechten Wetters sind wir pünktlich losgefahren.",
+        "speakMode": "example"
       },
       {
         "symbol": "Das Büro der Direktorin",
         "reading": "/das byˈʁoː deːɐ̯ diˈʁɛktoːʁɪn/",
         "meaning": "Kantor milik ibu direktur (kepemilikan)",
         "mnemonic": "Hubungan kepemilikan dua kata benda menggunakan 'der' untuk pemilik feminin ('der Direktorin' — tanpa akhiran '-s').",
-        "speakText": "Das Büro der Direktorin befindet sich im fünften Stock."
+        "speakText": "Das Büro der Direktorin befindet sich im fünften Stock.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -6116,35 +6251,40 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/zoˈvoːl tsaɪ̯t als aʊ̯x ɡɛlt/",
         "meaning": "baik waktu maupun uang (keduanya)",
         "mnemonic": "Pasangan tetapnya selalu 'sowohl ... als auch' (tanpa tanda koma sebelum 'als auch').",
-        "speakText": "Das Büro bietet sowohl eine Küche als auch einen Garten."
+        "speakText": "Das Büro bietet sowohl eine Küche als auch einen Garten.",
+        "speakMode": "example"
       },
       {
         "symbol": "weder Zeit noch Lust",
         "reading": "/ˈveːdɐ tsaɪ̯t nɔx lʊst/",
         "meaning": "tidak punya waktu maupun keinginan",
         "mnemonic": "Menyangkal dua hal sekaligus ('weder ... noch ...') tanpa menambahkan kata negatif lain seperti 'nicht' atau 'kein'.",
-        "speakText": "Leider habe ich heute weder Zeit noch Lust."
+        "speakText": "Leider habe ich heute weder Zeit noch Lust.",
+        "speakMode": "example"
       },
       {
         "symbol": "nicht nur ... sondern auch ...",
         "reading": "/nɪçt nuːɐ̯ ˈzɔndɐn aʊ̯x/",
         "meaning": "bukan hanya ..., melainkan juga ...",
         "mnemonic": "Menekankan tambahan poin yang sering lebih berbobot; wajib memakai tanda koma sebelum 'sondern'.",
-        "speakText": "Der Kurs ist nicht nur sehr lehrreich, sondern auch unterhaltsam."
+        "speakText": "Der Kurs ist nicht nur sehr lehrreich, sondern auch unterhaltsam.",
+        "speakMode": "example"
       },
       {
         "symbol": "entweder ... oder ...",
         "reading": "/ˈɛntveːdɐ ˈoːdɐ/",
         "meaning": "antara ... atau ... (salah satu pilihan)",
         "mnemonic": "Menyajikan dua pilihan yang saling mengecualikan ('entweder digital hochladen oder per Post schicken').",
-        "speakText": "Wir nehmen entweder den schnellen Zug oder ein Mietauto."
+        "speakText": "Wir nehmen entweder den schnellen Zug oder ein Mietauto.",
+        "speakMode": "example"
       },
       {
         "symbol": "Je mehr ..., desto sicherer ...",
         "reading": "/jeː meːɐ̯ ˈdɛsto ˈzɪçəʁɐ/",
         "meaning": "Semakin ..., semakin ... (berbanding lurus)",
         "mnemonic": "Pada bagian 'Je', kata kerja mundur ke akhir klausa; sesudah 'desto + sifat', kata kerja berdiri tepat di sebelah kata sifat ('desto sicherer wirst du').",
-        "speakText": "Je mehr du sprichst, desto sicherer wirst du."
+        "speakText": "Je mehr du sprichst, desto sicherer wirst du.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -6177,14 +6317,16 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/ˈaɪ̯nɐzaɪ̯ts ˈandəʁɐzaɪ̯ts/",
         "meaning": "Di satu sisi ... di sisi lain",
         "mnemonic": "Tulang punggung diskusi pro-kontra: keduanya memicu kata kerja langsung setelah penandanya ('Einerseits ist ..., andererseits braucht man ...').",
-        "speakText": "Einerseits ist es flexibel, andererseits braucht man Disziplin."
+        "speakText": "Einerseits ist es flexibel, andererseits braucht man Disziplin.",
+        "speakMode": "example"
       },
       {
         "symbol": "zwar ..., aber ...",
         "reading": "/tsvaːɐ̯ ˈaːbɐ/",
         "meaning": "memang ..., tetapi ...",
         "mnemonic": "Mengakui satu kekurangan/fakta terlebih dahulu lalu menyeimbangkannya dengan keunggulan di klausa 'aber'.",
-        "speakText": "Die Wohnung liegt zwar außerhalb, aber die Bahn fährt oft."
+        "speakText": "Die Wohnung liegt zwar außerhalb, aber die Bahn fährt oft.",
+        "speakMode": "example"
       },
       {
         "symbol": "im Grunde genommen",
@@ -6313,35 +6455,40 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/vɛn ɪç ˈmuːtɪɡɐ ˈvɛːʁə/",
         "meaning": "Seandainya saya lebih berani (pengandaian sein)",
         "mnemonic": "Jangan memakai 'würde sein' — kata kerja 'sein' dalam pengandaian langsung berubah menjadi 'wäre / wärst / wären'.",
-        "speakText": "Wenn ich jetzt mutiger wäre, würde ich mich sofort bewerben."
+        "speakText": "Wenn ich jetzt mutiger wäre, würde ich mich sofort bewerben.",
+        "speakMode": "example"
       },
       {
         "symbol": "Wenn wir mehr Budget hätten",
         "reading": "/vɛn viːɐ̯ meːɐ̯ byˈdʒeː ˈhɛtn̩/",
         "meaning": "Seandainya kami punya anggaran lebih (pengandaian haben)",
         "mnemonic": "Perhatikan umlaut 'ä': 'hätte / hätten' adalah bentuk pengandaian (bukan bentuk lampau biasa 'hatte' tanpa umlaut).",
-        "speakText": "Wenn wir ein höheres Budget hätten, könnten wir Entwickler einstellen."
+        "speakText": "Wenn wir ein höheres Budget hätten, könnten wir Entwickler einstellen.",
+        "speakMode": "example"
       },
       {
         "symbol": "würde ich nach Potsdam fahren",
         "reading": "/ˈvʏʁdə ɪç naːx ˈpɔtsdam ˈfaːʁən/",
         "meaning": "saya akan pergi ke Potsdam (klausa akibat)",
         "mnemonic": "Jika kalimat dimulai dengan 'Wenn ...', tepat setelah koma wajib taruh kata kerja pengandaian dulu ('würde ich'), bukan 'ich würde'.",
-        "speakText": "Wenn ich nicht arbeiten müsste, würde ich nach Potsdam fahren."
+        "speakText": "Wenn ich nicht arbeiten müsste, würde ich nach Potsdam fahren.",
+        "speakMode": "example"
       },
       {
         "symbol": "könnte ich dir helfen",
         "reading": "/ˈkœntə ɪç diːɐ̯ ˈhɛlfn̩/",
         "meaning": "saya bisa membantumu (modal pengandaian)",
         "mnemonic": "Kata kerja modal juga memakai umlaut pada bentuk pengandaian: 'könnte' (bisa), 'müsste' (harus), 'sollte' (sebaiknya).",
-        "speakText": "Wenn ich mehr Zeit hätte, könnte ich dir sehr gern helfen."
+        "speakText": "Wenn ich mehr Zeit hätte, könnte ich dir sehr gern helfen.",
+        "speakMode": "example"
       },
       {
         "symbol": "Wäre der Zug nicht spät",
         "reading": "/ˈvɛːʁə deːɐ̯ tsuːk nɪçt ʃpɛːt/",
         "meaning": "Seandainya kereta tidak terlambat (tanpa wenn)",
         "mnemonic": "Bentuk ringkas yang sering muncul di B1: hilangkan 'wenn', lalu taruh 'Wäre' / 'Hätte' langsung di awal kalimat.",
-        "speakText": "Wäre der Zug nicht zu spät, wären wir pünktlich beim Meeting."
+        "speakText": "Wäre der Zug nicht zu spät, wären wir pünktlich beim Meeting.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -6395,7 +6542,8 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/an ˈdaɪ̯nɐ ˈʃtɛlə ˈvɛːʁə/",
         "meaning": "seandainya saya berada di posisimu",
         "mnemonic": "Ungkapan terbaik memberi saran dengan santun saat berdiskusi ('Wenn ich an deiner Stelle wäre, würde ich ...').",
-        "speakText": "Wenn ich an deiner Stelle wäre, würde ich das machen."
+        "speakText": "Wenn ich an deiner Stelle wäre, würde ich das machen.",
+        "speakMode": "example"
       },
       {
         "symbol": "zur Verfügung stehen",
@@ -6503,35 +6651,40 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/ɪç ˈveːɐ̯də diː anaˈlyːzə ˈzɛndn̩/",
         "meaning": "Saya akan mengirimkan analisisnya (janji tegas)",
         "mnemonic": "Untuk subjek 'ich', gunakan 'werde' di posisi 2 dan tutup kalimat dengan kata kerja dasar ('senden').",
-        "speakText": "Ich werde Ihnen die Analyse bis morgen senden."
+        "speakText": "Ich werde Ihnen die Analyse bis morgen senden.",
+        "speakMode": "example"
       },
       {
         "symbol": "Es wird morgen regnen",
         "reading": "/ɛs vɪʁt ˈmɔʁɡn̩ ˈʁeːɡnən/",
         "meaning": "Besok akan turun hujan (ramalan tunggal)",
         "mnemonic": "Untuk subjek 'er/sie/es', 'werden' berubah vokal menjadi 'wird' (tanpa akhiran '-et').",
-        "speakText": "Laut Wetterbericht wird es morgen den ganzen Tag regnen."
+        "speakText": "Laut Wetterbericht wird es morgen den ganzen Tag regnen.",
+        "speakMode": "example"
       },
       {
         "symbol": "Er wird jetzt wohl sitzen",
         "reading": "/eːɐ̯ vɪʁt jɛtst voːl ˈzɪtsn̩/",
         "meaning": "Dia pasti sekarang sedang duduk (dugaan kuat)",
         "mnemonic": "Ditambah kata 'wohl' atau 'sicher', bentuk masa depan ini dipakai menduga apa yang sedang terjadi sekarang; ujungnya tetap bentuk dasar ('sitzen').",
-        "speakText": "Er wird jetzt wohl noch in der Vorlesung sitzen."
+        "speakText": "Er wird jetzt wohl noch in der Vorlesung sitzen.",
+        "speakMode": "example"
       },
       {
         "symbol": "du wirst Fortschritte machen",
         "reading": "/duː vɪʁst ˈfɔʁtʃʁɪtə ˈmaxn̩/",
         "meaning": "kamu akan membuat kemajuan (bentuk 'du')",
         "mnemonic": "Perhatian khusus: untuk subjek 'du', bentuk tak beraturannya adalah 'wirst' (tanpa huruf 'd'), sedangkan untuk 'ihr' adalah 'werdet'.",
-        "speakText": "Wenn du täglich übst, wirst du riesige Fortschritte machen."
+        "speakText": "Wenn du täglich übst, wirst du riesige Fortschritte machen.",
+        "speakMode": "example"
       },
       {
         "symbol": "In Zukunft werden wir lernen",
         "reading": "/ɪn ˈtsuːkʊnft ˈveːɐ̯dn̩ viːɐ̯ ˈlɛʁnən/",
         "meaning": "Di masa depan kami akan belajar (jamak)",
         "mnemonic": "Untuk 'wir' dan 'sie/Sie', gunakan 'werden'; jika keterangan waktu ditaruh di awal kalimat, 'werden' mendahului subjek.",
-        "speakText": "Nächstes Jahr werde ich hoffentlich in München studieren."
+        "speakText": "Nächstes Jahr werde ich hoffentlich in München studieren.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -6700,35 +6853,40 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/ʃaʊ̯ maːl kʊʁts daˈʁaʊ̯f/",
         "meaning": "Coba lihat sebentar saja ya (memperhalus permintaan)",
         "mnemonic": "'mal' (ringkasan dari 'einmal') membuat permintaan atau suruhan terdengar ringan, santai, dan akrab.",
-        "speakText": "Schau mal bitte kurz auf meinen Text!"
+        "speakText": "Schau mal bitte kurz auf meinen Text!",
+        "speakMode": "example"
       },
       {
         "symbol": "Du sprichst ja fließend",
         "reading": "/duː ʃpʁɪçst jaː ˈfliːsn̩t/",
         "meaning": "Wah kamu ternyata bicara lancar ya (keterkejutan / fakta bersama)",
         "mnemonic": "Di tengah kalimat pernyataan, 'ja' menandai fakta yang sudah sama-sama diketahui atau kejutan positif.",
-        "speakText": "Wie schön! Du sprichst ja schon richtig fließend Deutsch!"
+        "speakText": "Wie schön! Du sprichst ja schon richtig fließend Deutsch!",
+        "speakMode": "example"
       },
       {
         "symbol": "Frag doch einfach nach",
         "reading": "/fʁaːk dɔx ˈaɪ̯nfax naːx/",
         "meaning": "Tanyakan saja langsung kok (dorongan hangat)",
         "mnemonic": "'doch' pada kalimat ajakan atau perintah mengubah kesan mendesak menjadi dorongan yang hangat dan mengundang.",
-        "speakText": "Setzen Sie sich doch erst einmal und trinken Sie etwas!"
+        "speakText": "Setzen Sie sich doch erst einmal und trinken Sie etwas!",
+        "speakMode": "example"
       },
       {
         "symbol": "Das ist halt leider normal",
         "reading": "/das ɪst halt ˈlaɪ̯dɐ nɔʁˈmaːl/",
         "meaning": "Itu memang sudah biasa terjadi (pasrah realistis)",
         "mnemonic": "'halt' atau 'eben' menunjukkan penerimaan tenang terhadap kenyataan yang tidak bisa diubah.",
-        "speakText": "Tja, das ist im Berufsverkehr halt leider normal."
+        "speakText": "Tja, das ist im Berufsverkehr halt leider normal.",
+        "speakMode": "example"
       },
       {
         "symbol": "Was machst du denn hier?",
         "reading": "/vas maxst duː dɛn hiːɐ̯/",
         "meaning": "Lho, kamu sedang apa di sini? (tanya penuh minat)",
         "mnemonic": "'denn' dipakai khusus dalam kalimat tanya untuk menunjukkan rasa ingin tahu atau keterkejutan yang ramah.",
-        "speakText": "Was machst du denn schon hier am Samstagmorgen?"
+        "speakText": "Was machst du denn schon hier am Samstagmorgen?",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -6761,14 +6919,16 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/dɔx naˈtyːɐ̯lɪç/",
         "meaning": "Tentu saja iya! (membantah pertanyaan negatif)",
         "mnemonic": "Aturan emas: jika pertanyaan mengandung kata sangkal ('nicht', 'kein', 'noch nie'), jawaban 'ya / justru iya' wajib memakai 'Doch!', bukan 'Ja!'.",
-        "speakText": "Kommst du nicht mit? Doch, natürlich komme ich mit!"
+        "speakText": "Kommst du nicht mit? Doch, natürlich komme ich mit!",
+        "speakMode": "example"
       },
       {
         "symbol": "Du kannst ruhig nehmen",
         "reading": "/duː kanst ˈʁuːɪç ˈneːmən/",
         "meaning": "Ambil saja, jangan sungkan (izin hangat)",
         "mnemonic": "Sebagai kata penegas percakapan, 'ruhig' memberi izin atau menenangkan lawan bicara agar tidak merasa canggung.",
-        "speakText": "Du kannst ruhig noch ein Stück Kuchen nehmen!"
+        "speakText": "Du kannst ruhig noch ein Stück Kuchen nehmen!",
+        "speakMode": "example"
       },
       {
         "symbol": "allerdings",
@@ -6796,7 +6956,8 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/tsuˈzamənˌfasn̩t lɛst zɪç ˈzaːɡn̩/",
         "meaning": "Sebagai kesimpulan dapat dikatakan",
         "mnemonic": "Kalimat penutup berkelas tinggi untuk merangkum esai maupun presentasi ujian berbicara B1.",
-        "speakText": "Zusammenfassend lässt sich sagen, dass beide Aspekte wichtig sind."
+        "speakText": "Zusammenfassend lässt sich sagen, dass beide Aspekte wichtig sind.",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -6852,28 +7013,32 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "Vater • vier • viel",
         "meaning": "Huruf V dibaca 'F'",
         "mnemonic": "Di kata asli Jerman, V dibaca 'F': Vater = Fater, vier = fir.",
-        "speakText": "Vater, vier"
+        "speakText": "Vater, vier, viel",
+        "speakMode": "example"
       },
       {
         "symbol": "W = We (/v/)",
         "reading": "Wasser • woher • wie",
         "meaning": "Huruf W dibaca 'V'",
         "mnemonic": "Gigi atas menyentuh bibir bawah: Wasser = Vaser.",
-        "speakText": "Wasser, woher"
+        "speakText": "Wasser, woher, wie",
+        "speakMode": "example"
       },
       {
         "symbol": "J = Jot (/j/)",
         "reading": "Ja • Jahr • Jacke",
         "meaning": "Huruf J dibaca 'Y'",
         "mnemonic": "Ja = Ya, Juni = Yuni, Jacke = Yake.",
-        "speakText": "Ja, Jacke"
+        "speakText": "Ja, Jacke, Jahr",
+        "speakMode": "example"
       },
       {
         "symbol": "Z = Zet (/ts/)",
         "reading": "zwei • Zimmer • Zug",
         "meaning": "Huruf Z dibaca 'TS'",
         "mnemonic": "Selalu tajam 'ts': zwei = tsvai, Zimmer = tsimer.",
-        "speakText": "zwei, Zimmer"
+        "speakText": "zwei, Zimmer, Zug",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -6906,28 +7071,32 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "eins (ai) • sieben (ii)",
         "meaning": "ei = ai | ie = i panjang",
         "mnemonic": "Trik cepat: lihat huruf keduanya! ei → ai, ie → i panjang.",
-        "speakText": "eins, sieben"
+        "speakText": "eins, sieben",
+        "speakMode": "example"
       },
       {
         "symbol": "eu / äu",
         "reading": "Deutsch • Euro • Häuser",
         "meaning": "Dibaca 'oi'",
         "mnemonic": "Keduanya sama persis dibaca 'oi'.",
-        "speakText": "Deutsch, Euro"
+        "speakText": "Deutsch, Euro, Häuser",
+        "speakMode": "example"
       },
       {
         "symbol": "sp- / st-",
         "reading": "sprechen • Straße • Sport",
         "meaning": "Dibaca 'syp-' / 'syt-'",
         "mnemonic": "Di awal kata, S sebelum P/T selalu berubah jadi 'sy'.",
-        "speakText": "sprechen, Straße"
+        "speakText": "sprechen, Straße, Sport",
+        "speakMode": "example"
       },
       {
         "symbol": "chs • -ig • -tion",
         "reading": "sechs • zwanzig • Information",
         "meaning": "ks • -ikh • -tsion",
         "mnemonic": "sechs = zeks, zwanzig = tsvantsikh, Information = informatsion.",
-        "speakText": "sechs, zwanzig, Information"
+        "speakText": "sechs, zwanzig, Information",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -7021,7 +7190,8 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/das aɪ̯ / diː ˈaɪ̯ɐ/",
         "meaning": "Telur",
         "mnemonic": "Tunggal 'das Ei', jamak 'die Eier' (telur-telur).",
-        "speakText": "das Ei"
+        "speakText": "das Ei",
+        "speakMode": "example"
       },
       {
         "symbol": "das Salz",
@@ -7089,7 +7259,8 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         "reading": "/das aɪ̯ / diː ˈaɪ̯ɐ/",
         "meaning": "Telur",
         "mnemonic": "Tunggal 'das Ei', jamak 'die Eier' (telur-telur).",
-        "speakText": "das Ei"
+        "speakText": "das Ei",
+        "speakMode": "example"
       }
     ],
     "grammarSummary": {
@@ -8441,6 +8612,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Milik saya (untuk der/das)',
         mnemonic: 'Contoh: Mein Vorname ist Bima.',
         speakText: 'Mein Vorname',
+        speakMode: 'example',
       },
       {
         symbol: 'hier',
@@ -8468,6 +8640,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Lewat 15 menit (seperempat)',
         mnemonic: 'Contoh: Viertel nach acht = 08.15.',
         speakText: 'Viertel nach acht',
+        speakMode: 'example',
       },
       {
         symbol: 'Viertel vor',
@@ -8475,6 +8648,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Kurang 15 menit (seperempat)',
         mnemonic: 'Contoh: Viertel vor neun = 08.45.',
         speakText: 'Viertel vor neun',
+        speakMode: 'example',
       },
       {
         symbol: 'pünktlich',
@@ -8529,6 +8703,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Dari ... sampai ...',
         mnemonic: 'Menunjukkan rentang jam atau hari, mis. \'von Montag bis Freitag\'.',
         speakText: 'von Montag bis Freitag',
+        speakMode: 'example',
       },
       {
         symbol: 'leider',
@@ -8733,6 +8908,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Berfungsi / berjalan baik',
         mnemonic: 'Contoh: Das WLAN funktioniert wieder.',
         speakText: 'funktioniert',
+        speakMode: 'example',
       },
       {
         symbol: 'brauchen',
@@ -8781,6 +8957,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Sebagai (menyebut profesi)',
         mnemonic: 'Pakai \'als\' setelah \'arbeiten\': Ich arbeite als Lehrer.',
         speakText: 'als Lehrer arbeiten',
+        speakMode: 'example',
       },
       {
         symbol: 'beruflich',
@@ -8849,6 +9026,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Untuk (selalu Akkusativ)',
         mnemonic: 'Contoh: Ich brauche die Mappe für den Chef.',
         speakText: 'für den Chef',
+        speakMode: 'example',
       },
       {
         symbol: 'die Aufgabe',
@@ -8944,6 +9122,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Apa artinya...?',
         mnemonic: 'Kalimat paling sering dipakai pembelajar di kelas.',
         speakText: 'Was bedeutet das?',
+        speakMode: 'example',
       },
       {
         symbol: 'verstehen',
@@ -8958,6 +9137,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Pertanyaan',
         mnemonic: 'Contoh: Entschuldigung, ich habe eine Frage.',
         speakText: 'eine Frage',
+        speakMode: 'example',
       },
     ],
   },
@@ -8971,6 +9151,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Bisa / mampu (ich kann)',
         mnemonic: 'Dipakai untuk keahlian atau permintaan sopan.',
         speakText: 'Ich kann Deutsch sprechen.',
+        speakMode: 'example',
       },
       {
         symbol: 'müssen',
@@ -8978,6 +9159,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Harus / wajib (ich muss)',
         mnemonic: 'Menyatakan kewajiban kerja, sekolah, atau aturan.',
         speakText: 'Ich muss lernen.',
+        speakMode: 'example',
       },
       {
         symbol: 'dürfen',
@@ -8985,6 +9167,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Boleh / diizinkan (ich darf)',
         mnemonic: 'Izin masuk/foto: Hier darf man nicht rauchen.',
         speakText: 'Darf ich hier sitzen?',
+        speakMode: 'example',
       },
       {
         symbol: 'wollen',
@@ -8992,6 +9175,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Ingin / berniat kuat (ich will)',
         mnemonic: 'Lebih tegas daripada \'möchten\' (sopan).',
         speakText: 'Ich will in Berlin arbeiten.',
+        speakMode: 'example',
       },
     ],
   },
@@ -9073,6 +9257,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Menelepon (ich rufe ... an)',
         mnemonic: 'Awalan \'an-\' lepas ke belakang: Ich rufe dich an.',
         speakText: 'Ich rufe dich an.',
+        speakMode: 'example',
       },
       {
         symbol: 'aufstehen',
@@ -9080,6 +9265,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Bangun tidur (ich stehe ... auf)',
         mnemonic: 'Awalan \'auf-\' pindah ke akhir kalimat berita.',
         speakText: 'Ich stehe um sechs auf.',
+        speakMode: 'example',
       },
       {
         symbol: 'verstehen',
@@ -9087,6 +9273,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Mengerti (tidak pernah lepas!)',
         mnemonic: 'Awalan \'ver-\' menempel erat: Ich verstehe dich (bukan stehe ver).',
         speakText: 'Ich verstehe das.',
+        speakMode: 'example',
       },
       {
         symbol: 'bezahlen',
@@ -9094,6 +9281,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Membayar (tidak pernah lepas!)',
         mnemonic: 'Awalan \'be-\' menempel erat: Wir bezahlen bar.',
         speakText: 'Wir bezahlen hier.',
+        speakMode: 'example',
       },
     ],
   },
@@ -9182,6 +9370,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Baca ya! (akrab ke 1 teman)',
         mnemonic: 'Untuk \'du\' Imperativ, hilangkan \'-st\': lesen → Lies!.',
         speakText: 'Lies das bitte!',
+        speakMode: 'example',
       },
       {
         symbol: 'Seien Sie...',
@@ -9189,6 +9378,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Jadilah / bersikaplah... (sopan)',
         mnemonic: 'Bentuk perintah sopan khusus dari \'sein\': Seien Sie pünktlich!.',
         speakText: 'Seien Sie ruhig!',
+        speakMode: 'example',
       },
       {
         symbol: 'Sei bitte...',
@@ -9196,6 +9386,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Jadilah... (akrab ke teman)',
         mnemonic: 'Contoh ramah: Sei bitte so lieb! (tolong baik hati ya).',
         speakText: 'Sei bitte pünktlich!',
+        speakMode: 'example',
       },
     ],
   },
@@ -9243,6 +9434,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Memanggil \'du\' vs memanggil \'Sie\'',
         mnemonic: 'Budaya penting di kantor/kampus Jerman sebelum ganti sapaan.',
         speakText: 'Wir können uns duzen.',
+        speakMode: 'example',
       },
       {
         symbol: 'helfen',
@@ -9250,6 +9442,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Menolong (Hilf mir! / Helfen Sie!)',
         mnemonic: 'Dalam Imperativ akrab \'e\' berubah jadi \'i\': Hilf mir bitte!.',
         speakText: 'Hilf mir bitte!',
+        speakMode: 'example',
       },
       {
         symbol: 'schauen',
@@ -9257,6 +9450,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Melihat / memperhatikan',
         mnemonic: 'Contoh akrab: Schau mal! (Lihat ini deh!).',
         speakText: 'Schau mal!',
+        speakMode: 'example',
       },
       {
         symbol: 'sofort',
@@ -9277,6 +9471,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Sudah pergi naik kendaraan',
         mnemonic: 'Memakai \'bin/bist/ist\' karena ada perpindahan tempat.',
         speakText: 'Ich bin gefahren.',
+        speakMode: 'example',
       },
       {
         symbol: 'bin angekommen',
@@ -9284,6 +9479,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Sudah tiba di tujuan',
         mnemonic: '\'ankommen\' pakai \'sein\' + Partizip II (an-ge-kommen).',
         speakText: 'Der Zug ist angekommen.',
+        speakMode: 'example',
       },
       {
         symbol: 'habe gewartet',
@@ -9291,6 +9487,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Sudah menunggu',
         mnemonic: 'Menunggu bukan perpindahan tempat, jadi pakai \'haben\'.',
         speakText: 'Ich habe gewartet.',
+        speakMode: 'example',
       },
       {
         symbol: 'habe gekauft',
@@ -9298,6 +9495,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Sudah membeli',
         mnemonic: 'Aksi reguler: habe + ge-kauf-t.',
         speakText: 'Ich habe ein Ticket gekauft.',
+        speakMode: 'example',
       },
     ],
   },
@@ -9366,6 +9564,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Ketinggalan (bus/kereta)',
         mnemonic: 'Partizip II: verpasst (tanpa ge-!).',
         speakText: 'verpasst',
+        speakMode: 'example',
       },
     ],
   },
@@ -9385,14 +9584,14 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         reading: '/ˈzɛçtseːn / ˈzɛçtsɪç/',
         meaning: '16 dan 60 (huruf \'s\' hilang)',
         mnemonic: 'Dari \'sechs\', huruf \'s\' hilang pada sechzehn & sechzig!',
-        speakText: 'sechzig',
+        speakText: 'sechzehn, sechzig',
       },
       {
         symbol: 'siebzehn / siebzig',
         reading: '/ˈziːptseːn / ˈziːptsɪç/',
         meaning: '17 dan 70 (huruf \'-en\' hilang)',
         mnemonic: 'Dari \'sieben\', akhiran \'-en\' hilang di siebzehn & siebzig.',
-        speakText: 'siebzig',
+        speakText: 'siebzehn, siebzig',
       },
       {
         symbol: 'am ersten Mai',
@@ -9420,6 +9619,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Seribu (1.000)',
         mnemonic: 'Mulai tahun 2000 dibaca zweitausend-sechsundzwanzig.',
         speakText: 'zweitausend',
+        speakMode: 'example',
       },
       {
         symbol: 'wie viele',
@@ -9461,6 +9661,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Yang mana?',
         mnemonic: 'Contoh: Welches Datum haben wir heute?',
         speakText: 'Welcher Tag?',
+        speakMode: 'example',
       },
       {
         symbol: 'dauern',
@@ -9468,6 +9669,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Berlangsung / makan waktu',
         mnemonic: 'Contoh: Die Fahrt dauert zwei Stunden.',
         speakText: 'dauert',
+        speakMode: 'example',
       },
     ],
   },
@@ -9549,6 +9751,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Teman perempuan / pacar',
         mnemonic: 'Dengan \'eine Freundin\' biasanya berarti teman dekat; \'meine Freundin\' sering berarti pasangan.',
         speakText: 'eine Freundin',
+        speakMode: 'example',
       },
       {
         symbol: 'verstehen sich gut',
@@ -9556,6 +9759,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Saling akur / cocok satu sama lain',
         mnemonic: 'Contoh: Meine Schwester und ich verstehen uns gut.',
         speakText: 'verstehen uns gut',
+        speakMode: 'example',
       },
       {
         symbol: 'kennen',
@@ -9583,6 +9787,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Tersedia sebuah... (maskulin)',
         mnemonic: 'Setelah \'es gibt\' selalu kasus Akkusativ: Es gibt einen Balkon.',
         speakText: 'Es gibt einen Balkon.',
+        speakMode: 'example',
       },
       {
         symbol: 'die Zimmer',
@@ -9590,6 +9795,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Kamar-kamar (jamak tanpa ubah)',
         mnemonic: '\'das Zimmer\' saat jamak tidak berubah bentuk: die Zimmer.',
         speakText: 'drei Zimmer',
+        speakMode: 'example',
       },
       {
         symbol: 'die Stühle',
@@ -9597,6 +9803,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Kursi-kursi (u → ü + e)',
         mnemonic: 'Dari \'der Stuhl\' → jamak \'die Stühle\'.',
         speakText: 'vier Stühle',
+        speakMode: 'example',
       },
       {
         symbol: 'die Häuser',
@@ -9604,6 +9811,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Rumah-rumah (au → äu + er)',
         mnemonic: 'Dari \'das Haus\' → jamak \'die Häuser\'.',
         speakText: 'viele Häuser',
+        speakMode: 'example',
       },
     ],
   },
@@ -9672,6 +9880,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Suka / berkesan (Das gefällt mir!)',
         mnemonic: 'Contoh: Das Zimmer gefällt mir sehr gut.',
         speakText: 'Das gefällt mir!',
+        speakMode: 'example',
       },
     ],
   },
@@ -9685,6 +9894,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Suka (selalu menemani kata kerja)',
         mnemonic: 'Contoh benar: Ich koche gern. (JANGAN: Ich mag kochen).',
         speakText: 'Ich spiele gern.',
+        speakMode: 'example',
       },
       {
         symbol: 'lieber',
@@ -9692,6 +9902,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Lebih suka (tingkat menengah)',
         mnemonic: 'Untuk membandingkan dua aktivitas: Ich schwimme lieber als Joggen.',
         speakText: 'Ich lese lieber.',
+        speakMode: 'example',
       },
       {
         symbol: 'am liebsten',
@@ -9699,6 +9910,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Paling suka (tingkat puncak)',
         mnemonic: 'Saat ditaruh di posisi 1, langsung diikuti kata kerja: Am liebsten reise ich!',
         speakText: 'Am liebsten reise ich.',
+        speakMode: 'example',
       },
       {
         symbol: 'mögen (ich mag)',
@@ -9706,6 +9918,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Menyukai benda/makanan/orang',
         mnemonic: 'Contoh benar: Ich mag Fußball / Ich mag Kaffee.',
         speakText: 'Ich mag Kaffee.',
+        speakMode: 'example',
       },
     ],
   },
@@ -9753,6 +9966,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Ide / gagasan',
         mnemonic: 'Sering dipakai: Gute Idee! (Ide bagus!).',
         speakText: 'Gute Idee!',
+        speakMode: 'example',
       },
       {
         symbol: 'langweilig',
@@ -9774,6 +9988,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Bertemu satu sama lain',
         mnemonic: 'Contoh: Wir treffen uns vor dem Kino.',
         speakText: 'Wir treffen uns.',
+        speakMode: 'example',
       },
     ],
   },
@@ -9787,6 +10002,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Pada pukul 8 (jam tepat)',
         mnemonic: 'Selalu pakai \'um\' khusus untuk angka jam.',
         speakText: 'um acht Uhr',
+        speakMode: 'example',
       },
       {
         symbol: 'am Montag',
@@ -9842,6 +10058,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Memakai / mengenakan pakaian',
         mnemonic: 'Hati-hati konjugasi du/er: du trägst, er trägt (a → ä!).',
         speakText: 'trägt',
+        speakMode: 'example',
       },
     ],
   },
@@ -9868,7 +10085,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         reading: '/tsuː ɡʁoːs / tsuː klaɪ̯n/',
         meaning: 'Kebesaran / kekecilan',
         mnemonic: 'Saat ukuran baju kurang cocok di badan.',
-        speakText: 'zu groß',
+        speakText: 'zu groß, zu klein',
       },
       {
         symbol: 'scheinen',
@@ -9876,6 +10093,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Bersinar (Die Sonne scheint)',
         mnemonic: 'Untuk cuaca cerah tanpa mendung.',
         speakText: 'Die Sonne scheint.',
+        speakMode: 'example',
       },
     ],
   },
@@ -9889,6 +10107,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Saya dulu berada / bersikap (sein)',
         mnemonic: 'Dipakai untuk kondisi/lokasi kemarin: Gestern war ich krank.',
         speakText: 'Ich war krank.',
+        speakMode: 'example',
       },
       {
         symbol: 'ich hatte',
@@ -9896,6 +10115,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Saya dulu punya (haben)',
         mnemonic: 'Dipakai untuk gejala sakit/agenda kemarin: Ich hatte Fieber.',
         speakText: 'Ich hatte Fieber.',
+        speakMode: 'example',
       },
       {
         symbol: 'tut weh',
@@ -9903,6 +10123,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Sakit (1 bagian tubuh tunggal)',
         mnemonic: 'Contoh: Mein Rücken tut weh. (Punggung saya sakit).',
         speakText: 'Mein Kopf tut weh.',
+        speakMode: 'example',
       },
       {
         symbol: 'tun weh',
@@ -9910,6 +10131,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Sakit (bagian tubuh jamak)',
         mnemonic: 'Contoh: Meine Beine tun weh. (Kedua kaki saya sakit).',
         speakText: 'Meine Füße tun weh.',
+        speakMode: 'example',
       },
     ],
   },
@@ -9991,6 +10213,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Nasi/beras dan minyak (tanpa artikel)',
         mnemonic: 'Jangan tulis \'ein Reis\' saat menyebut bahan makanan umum.',
         speakText: 'Ich kaufe Reis und Öl.',
+        speakMode: 'example',
       },
       {
         symbol: 'eine Zwiebel',
@@ -9998,6 +10221,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Satu buah bawang bombai',
         mnemonic: 'Sayuran utuh yang dihitung per buah memakai \'eine/einen\'.',
         speakText: 'eine Zwiebel schneiden',
+        speakMode: 'example',
       },
       {
         symbol: 'keine Butter',
@@ -10005,6 +10229,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Tidak ada mentega (Negasi Nullartikel)',
         mnemonic: 'Untuk meniadakan bahan makanan tanpa artikel, pakai \'kein/keine\'.',
         speakText: 'Wir haben keine Butter.',
+        speakMode: 'example',
       },
       {
         symbol: 'frisch',
@@ -10012,6 +10237,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Segar (sayur/buah/roti)',
         mnemonic: 'Contoh: frisches Obst vom Wochenmarkt.',
         speakText: 'frisches Obst',
+        speakMode: 'example',
       },
     ],
   },
@@ -10038,14 +10264,14 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         reading: '/zyːs / ˈzaltsɪç/',
         meaning: 'Manis / asin',
         mnemonic: 'Dua rasa utama masakan dan kue.',
-        speakText: 'süß oder salzig',
+        speakText: 'süß, salzig',
       },
       {
         symbol: 'sauer / scharf',
         reading: '/ˈzaʊ̯ɐ / ʃaʁf/',
         meaning: 'Asam / pedas',
         mnemonic: 'Lemon = sauer; sambal/cabai = scharf.',
-        speakText: 'sehr scharf',
+        speakText: 'sauer, scharf',
       },
     ],
   },
@@ -10059,13 +10285,14 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Resep masakan (atau resep dokter)',
         mnemonic: 'Contoh: Das Rezept ist sehr einfach!.',
         speakText: 'ein einfaches Rezept',
+        speakMode: 'example',
       },
       {
         symbol: 'der Hunger / der Durst',
         reading: '/deːɐ̯ ˈhʊŋɐ / deːɐ̯ dʊʁst/',
         meaning: 'Rasa lapar / rasa haus',
         mnemonic: 'Pakai \'haben\': Ich habe großen Hunger!.',
-        speakText: 'Ich habe Hunger.',
+        speakText: 'der Hunger, der Durst',
       },
       {
         symbol: 'Guten Appetit!',
@@ -10080,6 +10307,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Mengundang (makan/acara)',
         mnemonic: 'Contoh: Ich lade dich zum Abendessen ein.',
         speakText: 'Ich lade dich ein.',
+        speakMode: 'example',
       },
     ],
   },
@@ -10100,6 +10328,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Dua botol (\'Flasche\' menjadi jamak \'-n\')',
         mnemonic: 'Kemasan benda feminin berakhiran \'-e\' menambah \'-n\' saat jamak.',
         speakText: 'zwei Flaschen Wasser',
+        speakMode: 'example',
       },
       {
         symbol: 'zwei Packungen',
@@ -10107,6 +10336,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Dua bungkus / kemasan (\'-en\')',
         mnemonic: 'Akhiran \'-ung\' selalu ditambah \'-en\' untuk jumlah jamak.',
         speakText: 'zwei Packungen Tee',
+        speakMode: 'example',
       },
       {
         symbol: 'ein Becher Joghurt',
@@ -10127,6 +10357,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Uang jaminan botol/kaleng daur ulang',
         mnemonic: 'Biasanya 0,25€ per botol plastik/kaleng yang kembali saat dikembalikan ke mesin Pfandautomat.',
         speakText: 'Pfand zurückgeben',
+        speakMode: 'example',
       },
       {
         symbol: 'die Kasse',
@@ -10134,6 +10365,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Meja kasir pembayaran',
         mnemonic: 'Biasa diumumkan: \'Kasse zwei wird geöffnet!\'.',
         speakText: 'an der Kasse',
+        speakMode: 'example',
       },
       {
         symbol: 'der Kassenbon',
@@ -10148,6 +10380,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Kantong belanja',
         mnemonic: 'Di Jerman kantong belanja berbayar; bawa tas kain sendiri!',
         speakText: 'eine Tüte brauchen',
+        speakMode: 'example',
       },
     ],
   },
@@ -10161,6 +10394,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Promo diskon spesial',
         mnemonic: 'Biasa ditandai label kuning/merah \'Angebot\' atau \'%\'.',
         speakText: 'im Sonderangebot',
+        speakMode: 'example',
       },
       {
         symbol: 'günstig',
@@ -10168,6 +10402,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Terjangkau / hemat',
         mnemonic: 'Lebih sopan & positif daripada \'billig\' (murahan).',
         speakText: 'sehr günstig',
+        speakMode: 'example',
       },
       {
         symbol: 'das Regal',
@@ -10175,6 +10410,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Rak barang di toko',
         mnemonic: 'Contoh: Der Reis steht im dritten Regal links.',
         speakText: 'im Regal',
+        speakMode: 'example',
       },
       {
         symbol: 'frisch',
@@ -10243,6 +10479,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Internasional / lintas negara',
         mnemonic: 'Contoh: Wir haben eine internationale Gruppe.',
         speakText: 'sehr international',
+        speakMode: 'example',
       },
       {
         symbol: 'das Ausland',
@@ -10250,6 +10487,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Luar negeri',
         mnemonic: 'Contoh: Im Ausland lernt man viel Neues.',
         speakText: 'im Ausland',
+        speakMode: 'example',
       },
     ],
   },
@@ -10270,6 +10508,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Tanah air / kampung halaman',
         mnemonic: 'Ungkapan penuh rasa hangat tentang tempat asal.',
         speakText: 'meine Heimat',
+        speakMode: 'example',
       },
       {
         symbol: 'die Hauptstadt',
@@ -10284,6 +10523,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Berbeda',
         mnemonic: 'Contoh: Das Wetter hier ist ganz anders.',
         speakText: 'ganz anders',
+        speakMode: 'example',
       },
     ],
   },
@@ -10297,6 +10537,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Menyalakan / mematikan alat listrik & lampu',
         mnemonic: 'Untuk lampu, kompor, TV, musik: Mach bitte das Licht aus!.',
         speakText: 'Mach das Licht an!',
+        speakMode: 'example',
       },
       {
         symbol: 'aufmachen / zumachen',
@@ -10304,6 +10545,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Membuka / menutup pintu, jendela, botol',
         mnemonic: 'Jangan tertukar dengan an/aus! Pintu/jendela pakai auf/zu.',
         speakText: 'Mach das Fenster auf!',
+        speakMode: 'example',
       },
       {
         symbol: 'aufräumen',
@@ -10311,6 +10553,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Merapikan ruangan/meja',
         mnemonic: 'Contoh: Wir räumen heute das Zimmer auf.',
         speakText: 'Ich räume auf.',
+        speakMode: 'example',
       },
       {
         symbol: 'wegbringen',
@@ -10318,6 +10561,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Membuang/mengantar keluar (sampah)',
         mnemonic: 'Contoh: Ich bringe den Müll weg.',
         speakText: 'den Müll wegbringen',
+        speakMode: 'example',
       },
     ],
   },
@@ -10371,7 +10615,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         reading: '/ˈzaʊ̯ɡn̩ / ˈvɪʃn̩/',
         meaning: 'Menyedot debu / mengepel lantai',
         mnemonic: 'Dua pekerjaan bersih lantai utama di Jerman.',
-        speakText: 'den Boden wischen',
+        speakText: 'saugen, wischen',
       },
       {
         symbol: 'sauber',
@@ -10379,6 +10623,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Bersih',
         mnemonic: 'Setelah beres-beres: Jetzt ist alles wieder sauber!.',
         speakText: 'alles sauber',
+        speakMode: 'example',
       },
       {
         symbol: 'dran sein',
@@ -10386,6 +10631,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Giliran seseorang',
         mnemonic: 'Contoh: Diese Woche bist du dran! (Minggu ini giliranmu!).',
         speakText: 'Du bist dran.',
+        speakMode: 'example',
       },
     ],
   },
@@ -10439,7 +10685,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         reading: '/ˈtsuːˌzaːɡn̩ / ˈapˌzaːɡn̩/',
         meaning: 'Mengiyakan hadir / membatalkan hadir',
         mnemonic: 'Contoh: Leider muss ich für heute absagen.',
-        speakText: 'zusagen oder absagen',
+        speakText: 'zusagen, absagen',
       },
       {
         symbol: 'Herzlichen Glückwunsch!',
@@ -10454,6 +10700,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Semoga segala yang terbaik!',
         mnemonic: 'Umum dipakai saat ulang tahun atau perpisahan kerja.',
         speakText: 'Alles Gute zum Geburtstag!',
+        speakMode: 'example',
       },
     ],
   },
@@ -10466,7 +10713,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         reading: '/van / voː/',
         meaning: 'Kapan / Di mana (poin tanya surat)',
         mnemonic: 'Di email ujian, pastikan menjawab semua 3 poin soal!',
-        speakText: 'Wann beginnt es?',
+        speakText: 'Wann, Wo',
       },
       {
         symbol: 'mitbringen',
@@ -10474,6 +10721,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Membawa ikut untuk acara',
         mnemonic: 'Tanyakan: Was soll ich mitbringen? (Apa yang harus kubawa?).',
         speakText: 'Was soll ich mitbringen?',
+        speakMode: 'example',
       },
       {
         symbol: 'der Anhang',
@@ -10481,6 +10729,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Lampiran file email (attachment)',
         mnemonic: 'Contoh: Im Anhang finden Sie mein Formular.',
         speakText: 'im Anhang',
+        speakMode: 'example',
       },
       {
         symbol: 'bis bald',
@@ -10575,7 +10824,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         reading: '/diː ɡəˈhaɪ̯mtsaːl/',
         meaning: 'Kode PIN rahasia kartu bank',
         mnemonic: 'Jangan pernah catat atau berikan PIN ke orang lain.',
-        speakText: 'die Geheimzahl',
+        speakText: 'die Geheimzahl, PIN',
       },
       {
         symbol: 'der Schalter',
@@ -10583,6 +10832,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Loket pelayanan',
         mnemonic: 'Tersedia di pos, bank, maupun stasiun kereta.',
         speakText: 'am Schalter',
+        speakMode: 'example',
       },
       {
         symbol: 'unterschreiben',
@@ -10603,6 +10853,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Sudah memotret (akhiran -ieren TANPA ge-!)',
         mnemonic: 'Aturan emas: semua verba \'-ieren\' (telefonieren, studieren, fotografieren) tidak memakai \'ge-\'!',
         speakText: 'Ich habe fotografiert.',
+        speakMode: 'example',
       },
       {
         symbol: 'geflogen',
@@ -10610,6 +10861,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Sudah terbang naik pesawat (sein)',
         mnemonic: 'Dari \'fliegen\' + kata bantu \'sein\': Wir sind geflogen.',
         speakText: 'Wir sind geflogen.',
+        speakMode: 'example',
       },
       {
         symbol: 'gegessen',
@@ -10617,6 +10869,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Sudah makan (hati-hati: ada \'g\' ekstra!)',
         mnemonic: 'Bentuk Perfekt \'essen\' bukan ge-essen, melainkan \'gegessen\'!',
         speakText: 'Ich habe Fisch gegessen.',
+        speakMode: 'example',
       },
       {
         symbol: 'gesehen',
@@ -10624,6 +10877,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Sudah melihat (haben)',
         mnemonic: 'Contoh: Wir haben das Meer gesehen.',
         speakText: 'Wir haben viel gesehen.',
+        speakMode: 'example',
       },
     ],
   },
@@ -10651,6 +10905,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Paket kamar + sarapan + 1x makan',
         mnemonic: 'Bedakan dari \'mit Frühstück\' (hanya sarapan) atau \'Vollpension\' (3x makan).',
         speakText: 'mit Halbpension',
+        speakMode: 'example',
       },
       {
         symbol: 'die Rezeption',
@@ -10658,6 +10913,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Meja resepsionis hotel',
         mnemonic: 'Tempat mengambil kunci kamar (Zimmerschlüssel) saat tiba.',
         speakText: 'an der Rezeption',
+        speakMode: 'example',
       },
     ],
   },
@@ -10671,6 +10927,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Barang bawaan / bagasi',
         mnemonic: 'Selalu tunggal netral (tanpa jamak): viel Gepäck.',
         speakText: 'mein Gepäck',
+        speakMode: 'example',
       },
       {
         symbol: 'die Auskunft',
@@ -10678,6 +10935,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Pusat informasi wisata/bandara',
         mnemonic: 'Tempat menanyakan gate, kereta, atau jadwal wisata.',
         speakText: 'an der Auskunft',
+        speakMode: 'example',
       },
       {
         symbol: 'die Sehenswürdigkeit',
@@ -10685,6 +10943,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Tempat wisata / landmark terkenal',
         mnemonic: 'Contoh: Wir haben viele Sehenswürdigkeiten besucht.',
         speakText: 'Sehenswürdigkeiten',
+        speakMode: 'example',
       },
       {
         symbol: 'wunderbar',
@@ -10705,6 +10964,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Sudah tidak lagi',
         mnemonic: 'Berbeda dari \'noch nicht\' (belum)! Contoh: Der Kurs findet nicht mehr statt.',
         speakText: 'nicht mehr geöffnet',
+        speakMode: 'example',
       },
       {
         symbol: 'außer',
@@ -10712,6 +10972,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Kecuali (pengecualian jadwal/aturan)',
         mnemonic: 'Papan: Jeden Tag geöffnet, außer montags!.',
         speakText: 'außer montags',
+        speakMode: 'example',
       },
       {
         symbol: 'ab sofort',
@@ -10726,6 +10987,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Hanya tersisa sedikit lagi',
         mnemonic: 'Misal: Heute bis 18 Uhr, danach nur noch online.',
         speakText: 'nur noch bis Freitag',
+        speakMode: 'example',
       },
     ],
   },
@@ -10739,6 +11001,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Kerja paruh waktu',
         mnemonic: 'Cocok untuk mahasiswa atau pemula dibandingkan \'Vollzeit\' (penuh waktu).',
         speakText: 'in Teilzeit',
+        speakMode: 'example',
       },
       {
         symbol: 'die Aushilfe',
@@ -10746,6 +11009,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Pekerja bantu / part-time kasir/kafe',
         mnemonic: 'Sangat sering muncul di jendela toko atau restoran Jerman.',
         speakText: 'Aushilfe gesucht',
+        speakMode: 'example',
       },
       {
         symbol: 'sich bewerben',
@@ -10760,6 +11024,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Tiket masuk gratis',
         mnemonic: 'Frasa favorit pada iklan pameran, konser taman, atau museum.',
         speakText: 'Eintritt frei',
+        speakMode: 'example',
       },
     ],
   },
@@ -10773,6 +11038,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Mesin penjawab pesan telepon',
         mnemonic: 'Sering muncul di soal Hören Bagian 2 & 3 ujian A1!',
         speakText: 'auf den Anrufbeantworter sprechen',
+        speakMode: 'example',
       },
       {
         symbol: 'zurückrufen',
@@ -10787,6 +11053,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Sayangnya sudah penuh / terisi',
         mnemonic: 'Bisa untuk nomor telepon sibuk atau kursi/janji penuh.',
         speakText: 'leider schon besetzt',
+        speakMode: 'example',
       },
       {
         symbol: 'um ... Uhr',
@@ -10794,6 +11061,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Pada pukul tepat...',
         mnemonic: 'Selalu tangkap angka jam tepat di soal Hören!',
         speakText: 'um zehn Uhr dreißig',
+        speakMode: 'example',
       },
     ],
   },
@@ -10807,6 +11075,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Wi-Fi / jaringan nirkabel',
         mnemonic: 'Di Jerman Wi-Fi disebut WLAN (baca: We-lan), bukan Wai-fai.',
         speakText: 'WLAN',
+        speakMode: 'example',
       },
       {
         symbol: 'das Passwort',
@@ -10814,6 +11083,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Kata sandi / password',
         mnemonic: 'Contoh: Wie ist das Passwort für das WLAN?',
         speakText: 'Passwort',
+        speakMode: 'example',
       },
       {
         symbol: 'die Nachricht',
@@ -10821,6 +11091,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Pesan singkat / kabar',
         mnemonic: 'Bentuk jamak: viele Nachrichten schreiben.',
         speakText: 'Nachricht',
+        speakMode: 'example',
       },
       {
         symbol: 'der Videoanruf',
@@ -10828,6 +11099,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Panggilan video (video call)',
         mnemonic: 'Gabungan dari das Video + der Anruf.',
         speakText: 'Videoanruf',
+        speakMode: 'example',
       },
     ],
   },
@@ -10875,6 +11147,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Pergi menuju rumah/kantor seseorang',
         mnemonic: 'Contoh: Ich gehe zu Anna (saya pergi ke tempat Anna).',
         speakText: 'zu Anna',
+        speakMode: 'example',
       },
       {
         symbol: 'bei + Person (diam di tempat)',
@@ -10882,6 +11155,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Sedang berada di tempat seseorang/kantor',
         mnemonic: 'Contoh: Ich bin bei Anna (saya sedang di rumah Anna).',
         speakText: 'bei Anna',
+        speakMode: 'example',
       },
       {
         symbol: 'mit + Verkehrsmittel (alat)',
@@ -10889,6 +11163,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Naik / menggunakan kendaraan atau gawai',
         mnemonic: 'Contoh: mit der S-Bahn, mit dem Laptop.',
         speakText: 'mit der S-Bahn',
+        speakMode: 'example',
       },
       {
         symbol: 'seit + Zeitraum (durasi)',
@@ -10896,6 +11171,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Sudah berlangsung selama sekian waktu',
         mnemonic: 'Contoh: seit zwei Wochen (sejak dua minggu lalu).',
         speakText: 'seit zwei Wochen',
+        speakMode: 'example',
       },
     ],
   },
@@ -10909,6 +11185,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Tautan / link web',
         mnemonic: 'Contoh: Ich schicke dir den Link per E-Mail.',
         speakText: 'den Link schicken',
+        speakMode: 'example',
       },
       {
         symbol: 'die Kamera',
@@ -10916,6 +11193,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Kamera (ponsel / laptop)',
         mnemonic: 'Contoh: Meine Kamera ist leider kaputt.',
         speakText: 'die Kamera anmachen',
+        speakMode: 'example',
       },
       {
         symbol: 'das Mikrofon',
@@ -10930,6 +11208,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Membagikan (link, foto, layar)',
         mnemonic: 'Contoh: Kannst du deinen Bildschirm teilen?',
         speakText: 'ein Foto teilen',
+        speakMode: 'example',
       },
     ],
   },
@@ -10943,6 +11222,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Sedang aktif daring',
         mnemonic: 'Contoh: Bist du heute Abend ab acht Uhr online?',
         speakText: 'heute Abend online',
+        speakMode: 'example',
       },
       {
         symbol: 'eine Sprachnachricht',
@@ -10957,6 +11237,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Mengunduh (download)',
         mnemonic: 'Verba terpisah: Ich lade das Dokument herunter.',
         speakText: 'das Dokument herunterladen',
+        speakMode: 'example',
       },
       {
         symbol: 'die Verbindung',
@@ -10964,6 +11245,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Koneksi / jaringan',
         mnemonic: 'Contoh: Die Internetverbindung ist hier sehr gut.',
         speakText: 'eine gute Verbindung',
+        speakMode: 'example',
       },
     ],
   },
@@ -10977,6 +11259,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Bekerja dari rumah (WFH)',
         mnemonic: 'Istilah umum kerja modern di Jerman: dua hari im Homeoffice.',
         speakText: 'im Homeoffice',
+        speakMode: 'example',
       },
       {
         symbol: 'eine E-Mail beantworten',
@@ -10984,6 +11267,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Membalas sebuah email',
         mnemonic: 'Contoh: Ich beantworte Ihre E-Mail am Nachmittag.',
         speakText: 'beantworten',
+        speakMode: 'example',
       },
       {
         symbol: 'pünktlich',
@@ -11018,6 +11302,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Pengiriman / pengantaran barang',
         mnemonic: 'Contoh: Die Lieferung dauert drei Werktage.',
         speakText: 'Lieferung',
+        speakMode: 'example',
       },
       {
         symbol: 'zurückschicken',
@@ -11045,6 +11330,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Subjek maskulin: welcher Mantel / dieser Mantel',
         mnemonic: 'Berubah menjadi \'welchen / diesen\' saat menjadi objek!',
         speakText: 'dieser Mantel',
+        speakMode: 'example',
       },
       {
         symbol: 'welche / diese (die)',
@@ -11052,6 +11338,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Feminin & Jamak: welche Tasche / diese Tasche',
         mnemonic: 'Sama di subjek maupun objek.',
         speakText: 'diese Tasche',
+        speakMode: 'example',
       },
       {
         symbol: 'welches / dieses (das)',
@@ -11059,13 +11346,14 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Netral: welches Paket / dieses Paket',
         mnemonic: 'Sama di subjek maupun objek.',
         speakText: 'dieses Paket',
+        speakMode: 'example',
       },
       {
-        symbol: 'welchen / diesen (objek der)',
+        symbol: 'welchen / diesen',
         reading: '/ˈvɛlçən / ˈdiːzn̩/',
         meaning: 'Objek maskulin: Ich nehme diesen Tisch.',
         mnemonic: 'Setelah \'kaufen/nehmen/bestellen/finden\'.',
-        speakText: 'diesen Tisch',
+        speakText: 'welchen, diesen',
       },
     ],
   },
@@ -11100,6 +11388,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Pengembalian uang (refund)',
         mnemonic: 'Ungkapan sopan: Bekomme ich mein Geld zurück?',
         speakText: 'Geld zurückbekommen',
+        speakMode: 'example',
       },
     ],
   },
@@ -11113,6 +11402,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Ongkos kirim (jamak)',
         mnemonic: 'Selalu jamak! Die Versandkosten sind kostenlos.',
         speakText: 'Versandkosten',
+        speakMode: 'example',
       },
       {
         symbol: 'die Garantie',
@@ -11120,13 +11410,14 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Garansi produk',
         mnemonic: 'Di Jerman standar garansi elektronik minimal 2 tahun.',
         speakText: 'zwei Jahre Garantie',
+        speakMode: 'example',
       },
       {
         symbol: 'bewerten / die Bewertung',
         reading: '/bəˈveːɐ̯tn̩/',
         meaning: 'Memberi penilaian / ulasan bintang',
         mnemonic: 'Contoh: Das Produkt hat gute Bewertungen.',
-        speakText: 'gute Bewertung',
+        speakText: 'bewerten, die Bewertung',
       },
       {
         symbol: 'kostenlos',
@@ -11147,6 +11438,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Konter / gerai titip paket',
         mnemonic: 'Kalau rumah kosong, paket sering dititip di Paketshop terdekat.',
         speakText: 'im Paketshop',
+        speakMode: 'example',
       },
       {
         symbol: 'der Nachbar',
@@ -11154,6 +11446,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Tetangga sebelah rumah',
         mnemonic: 'Bisa jadi paket dititip ke tetangga (beim Nachbarn).',
         speakText: 'beim Nachbarn',
+        speakMode: 'example',
       },
       {
         symbol: 'fehlen',
@@ -11161,6 +11454,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Kurang / tidak ada di dalam paket',
         mnemonic: 'Contoh: In meinem Paket fehlt das Ladekabel!',
         speakText: 'etwas fehlt',
+        speakMode: 'example',
       },
       {
         symbol: 'der Umtausch',
@@ -11168,6 +11462,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Penukaran barang',
         mnemonic: 'Kata benda dari kata kerja \'umtauschen\'.',
         speakText: 'ein Umtausch',
+        speakMode: 'example',
       },
     ],
   },
@@ -11188,6 +11483,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Barang pengganti',
         mnemonic: 'Contoh: Ich brauche bitte schnell Ersatz.',
         speakText: 'Ersatz schicken',
+        speakMode: 'example',
       },
       {
         symbol: 'das Problem lösen',
@@ -11215,6 +11511,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Tata tertib gedung / apartemen',
         mnemonic: 'Aturan tertulis jam tenang, kebersihan tangga, dan parkir sepeda.',
         speakText: 'Hausordnung',
+        speakMode: 'example',
       },
       {
         symbol: 'der Müll',
@@ -11222,6 +11519,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Sampah rumah tangga',
         mnemonic: 'Wajib dipilah! Ada Biomüll, Altpapier, Glas, Restmüll.',
         speakText: 'Müll',
+        speakMode: 'example',
       },
       {
         symbol: 'das Treppenhaus',
@@ -11229,13 +11527,14 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Area tangga gedung',
         mnemonic: 'Contoh: Bitte lassen Sie keine Kisten im Treppenhaus.',
         speakText: 'Treppenhaus',
+        speakMode: 'example',
       },
       {
         symbol: 'leise / laut',
         reading: '/ˈlaɪ̯zə / laʊ̯t/',
         meaning: 'Pelan (tidak berisik) / keras (bising)',
         mnemonic: 'Saat jam malam wajib bersikap \'leise\'.',
-        speakText: 'leise',
+        speakText: 'leise, laut',
       },
     ],
   },
@@ -11249,6 +11548,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Orang / kita diperbolehkan...',
         mnemonic: 'Contoh: Im Hof darf man sein Fahrrad abstellen.',
         speakText: 'man darf',
+        speakMode: 'example',
       },
       {
         symbol: 'man darf nicht (larangan)',
@@ -11256,6 +11556,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Dilarang keras melakukan...',
         mnemonic: 'Beda dengan \'muss nicht\'! \'darf nicht\' artinya larangan.',
         speakText: 'darf nicht',
+        speakMode: 'example',
       },
       {
         symbol: 'man muss (kewajiban)',
@@ -11263,13 +11564,14 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Orang / kita wajib melakukan...',
         mnemonic: 'Contoh: Die Haustür muss nachts abgeschlossen sein.',
         speakText: 'man muss',
+        speakMode: 'example',
       },
       {
         symbol: 'wir dürfen / müssen',
         reading: '/ˈdʏʁfn̩ / ˈmʏsn̩/',
         meaning: 'Bentuk jamak wir / sie / Sie',
         mnemonic: 'Selalu di posisi 2; verba utama (Infinitiv) di paling akhir.',
-        speakText: 'wir müssen',
+        speakText: 'wir dürfen, müssen',
       },
     ],
   },
@@ -11283,6 +11585,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Terlarang oleh aturan atau hukum',
         mnemonic: 'Hier darf man nicht fotografieren (Dilarang memotret!).',
         speakText: 'darf nicht',
+        speakMode: 'example',
       },
       {
         symbol: 'muss nicht (tidak wajib)',
@@ -11290,6 +11593,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Opsional / tidak perlu dilakukan',
         mnemonic: 'Am Sonntag muss ich nicht früh aufstehen (Libur, tidak perlu bangun pagi).',
         speakText: 'muss nicht',
+        speakMode: 'example',
       },
       {
         symbol: 'das Altpapier (biru)',
@@ -11297,13 +11601,14 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Sampah kertas & kardus',
         mnemonic: 'Kardus paket online harus dilipat lalu masuk tong biru.',
         speakText: 'Altpapier',
+        speakMode: 'example',
       },
       {
         symbol: 'das Pfand / die Pfandflasche',
         reading: '/das pfant/',
         meaning: 'Botol berdeposit (dikembalikan ke mesin toko)',
         mnemonic: 'Jangan buang botol Pfand ke sampah! Bawa ke mesin supermarket untuk dapat uang kembali.',
-        speakText: 'Pfandflaschen',
+        speakText: 'das Pfand, die Pfandflasche',
       },
     ],
   },
@@ -11351,6 +11656,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Ruang bawah tanah / gudang',
         mnemonic: 'Tempat menyimpan sepeda, koper, atau tempat mesin cuci.',
         speakText: 'im Keller',
+        speakMode: 'example',
       },
       {
         symbol: 'der Waschraum',
@@ -11358,6 +11664,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Ruang cuci bersama (laundry)',
         mnemonic: 'Banyak apartemen WG atau mahasiswa memakai ruang cuci bersama.',
         speakText: 'im Waschraum',
+        speakMode: 'example',
       },
       {
         symbol: 'funktioniert nicht',
@@ -11372,6 +11679,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Maaf / saya menyesal',
         mnemonic: 'Diucapkan ramah saat mengakui ketidaksengajaan.',
         speakText: 'Es tut mir leid!',
+        speakMode: 'example',
       },
     ],
   },
@@ -11391,14 +11699,14 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         reading: '/ˈʃaːdn̩ / ʁepaˈʁiːʁən/',
         meaning: 'Kerusakan / memperbaiki',
         mnemonic: 'Contoh: Wann können Sie die Tür reparieren?',
-        speakText: 'reparieren',
+        speakText: 'der Schaden, reparieren',
       },
       {
         symbol: 'einziehen / ausziehen',
         reading: '/ˈaɪ̯nˌtsiːən / ˈaʊ̯sˌtsiːən/',
         meaning: 'Pindah masuk / pindah keluar rumah',
         mnemonic: 'Contoh: Am ersten April ziehen neue Nachbarn ein.',
-        speakText: 'einziehen',
+        speakText: 'einziehen, ausziehen',
       },
       {
         symbol: 'die Gemeinschaft',
@@ -11406,6 +11714,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Komunitas / lingkungan bersama',
         mnemonic: 'Suasana rukun antar penghuni gedung atau kota.',
         speakText: 'eine gute Gemeinschaft',
+        speakMode: 'example',
       },
     ],
   },
@@ -11453,13 +11762,15 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Dan (penambahan setara)',
         mnemonic: 'Contoh: Ich bin 25 Jahre alt und wohne in Bandung.',
         speakText: 'und wohne',
+        speakMode: 'example',
       },
       {
-        symbol: 'aber (kontras ringan)',
+        symbol: 'aber',
         reading: '/ˈaːbɐ/',
         meaning: 'Tetapi / namun',
         mnemonic: 'Contoh: Deutsch ist nicht leicht, aber es macht Spaß!',
         speakText: 'aber es macht',
+        speakMode: 'example',
       },
       {
         symbol: 'oder (memberi opsi)',
@@ -11467,6 +11778,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Atau (pilihan alternatif)',
         mnemonic: 'Contoh: Wollen wir Kaffee trinken oder Kuchen essen?',
         speakText: 'oder Kuchen',
+        speakMode: 'example',
       },
       {
         symbol: 'denn (memberi alasan)',
@@ -11474,6 +11786,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Karena / sebab (posisi 0!)',
         mnemonic: 'Setelah \'denn\', subjek dulu baru kata kerja di posisi 2.',
         speakText: 'denn ich möchte',
+        speakMode: 'example',
       },
     ],
   },
@@ -11493,7 +11806,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         reading: '/hiːɐ̯ ˈbɪtə / ɡɛʁn/',
         meaning: 'Respons menerima & memberi',
         mnemonic: 'Saat teman ujian meminta barang, selalu balas ramah: \'Ja, gern! Hier bitte!\'',
-        speakText: 'Ja, sehr gern!',
+        speakText: 'Hier bitte!, Gern!',
       },
       {
         symbol: 'Es tut mir leid, das geht nicht.',
@@ -11501,6 +11814,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Menolak dengan sopan',
         mnemonic: 'Kalau diminta menolak: \'Tut mir leid, das habe ich leider nicht.\'',
         speakText: 'leider nicht',
+        speakMode: 'example',
       },
       {
         symbol: 'Ich finde...',
@@ -11508,6 +11822,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Menurut saya...',
         mnemonic: 'Menyampaikan opini sederhana saat wawancara kerja atau hobi.',
         speakText: 'Ich finde das gut.',
+        speakMode: 'example',
       },
     ],
   },
@@ -11521,6 +11836,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Tema pembicaraan',
         mnemonic: 'Contoh: Unser Thema heute ist \'Freizeit\'.',
         speakText: 'Thema Freizeit',
+        speakMode: 'example',
       },
       {
         symbol: 'mein Lieblings-...',
@@ -11528,6 +11844,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: '... kesukaan / favorit saya',
         mnemonic: 'Bisa ditempel ke kata benda apa saja: Lieblingsessen, Lieblingsfilm, Lieblingsfarbe!',
         speakText: 'Lieblingsessen',
+        speakMode: 'example',
       },
       {
         symbol: 'am Wochenende',
@@ -11555,6 +11872,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Pekerjaan / profesi',
         mnemonic: 'Von Beruf bin ich... / Ich arbeite als...',
         speakText: 'von Beruf',
+        speakMode: 'example',
       },
       {
         symbol: 'die Erfahrung',
@@ -11562,6 +11880,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Pengalaman kerja / praktik',
         mnemonic: 'Contoh: Ich habe schon zwei Jahre Erfahrung im Büro.',
         speakText: 'Erfahrung haben',
+        speakMode: 'example',
       },
       {
         symbol: 'flexibel',
@@ -11569,6 +11888,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Fleksibel / luwes jadwal',
         mnemonic: 'Contoh: Ich kann flexibel am Vormittag arbeiten.',
         speakText: 'zeitlich flexibel',
+        speakMode: 'example',
       },
       {
         symbol: 'die Frage',
@@ -11576,6 +11896,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Pertanyaan',
         mnemonic: 'Contoh: Vielen Dank, ich habe noch eine Frage.',
         speakText: 'eine Frage haben',
+        speakMode: 'example',
       },
     ],
   },
@@ -11603,6 +11924,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Sangat menyenangkan',
         mnemonic: 'Contoh: Mein Deutschkurs macht mir viel Spaß!',
         speakText: 'macht Spaß',
+        speakMode: 'example',
       },
       {
         symbol: 'seit kurzem',
@@ -11623,13 +11945,14 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Iklan baris / pengumuman lowongan',
         mnemonic: 'Bisa berupa Mietanzeige (iklan sewa) atau Stellenanzeige (lowongan).',
         speakText: 'Anzeige',
+        speakMode: 'example',
       },
       {
         symbol: 'die Miete / Warmmiete',
         reading: '/diː ˈmiːtə/',
         meaning: 'Uang sewa bulanan (plus utilitas)',
         mnemonic: 'Warmmiete = sewa + pemanas + air + sampah; Kaltmiete = sewa dasar saja.',
-        speakText: 'Miete',
+        speakText: 'die Miete, Warmmiete',
       },
       {
         symbol: 'die Kaution',
@@ -11637,6 +11960,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Uang jaminan sewa (deposit)',
         mnemonic: 'Dikembalikan saat keluar jika apartemen masih terawat baik.',
         speakText: 'Kaution',
+        speakMode: 'example',
       },
       {
         symbol: 'die Anmeldung',
@@ -11644,6 +11968,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Pendaftaran / registrasi resmi',
         mnemonic: 'Dipakai untuk mendaftar kursus bahasa maupun domisili warga (Bürgeramt).',
         speakText: 'Anmeldung',
+        speakMode: 'example',
       },
     ],
   },
@@ -11656,7 +11981,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         reading: '/ap zoˈfɔʁt/',
         meaning: 'Mulai sekarang / mulai 1 Mei',
         mnemonic: 'Sering dijumpai di iklan rumah dan lowongan.',
-        speakText: 'ab sofort',
+        speakText: 'ab sofort, ab dem 1. Mai',
       },
       {
         symbol: 'mit / ohne / für + Akk',
@@ -11664,6 +11989,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Dengan (Dat) vs tanpa / untuk (Akk)',
         mnemonic: 'Contoh: für meinen Kurs (untuk kursus saya), ohne Balkon (tanpa balkon).',
         speakText: 'für den Kurs',
+        speakMode: 'example',
       },
       {
         symbol: 'habe ... gefunden (Perfekt)',
@@ -11671,6 +11997,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Sudah menemukan (Partizip II)',
         mnemonic: 'Contoh: Ich habe Ihre Anzeige gestern gelesen.',
         speakText: 'Anzeige gelesen',
+        speakMode: 'example',
       },
       {
         symbol: 'Können wir ... verschieben?',
@@ -11678,6 +12005,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Bisakah kita menggeser jadwal?',
         mnemonic: 'Kalimat kunci Schreiben Teil 2 saat ubah janji.',
         speakText: 'Termin verschieben',
+        speakMode: 'example',
       },
     ],
   },
@@ -11690,7 +12018,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         reading: '/ɪŋkluˈziːvə/',
         meaning: 'Sudah termasuk biaya di dalamnya',
         mnemonic: 'Contoh: 80 Euro pro Nacht inklusive Frühstück.',
-        speakText: 'inklusive Frühstück',
+        speakText: 'inklusive, inkl.',
       },
       {
         symbol: 'zzgl. (zuzüglich)',
@@ -11698,6 +12026,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Belum termasuk / masih ditambah biaya',
         mnemonic: 'Waspada di iklan rumah: Kaltmiete zzgl. Nebenkosten.',
         speakText: 'zzgl. Nebenkosten',
+        speakMode: 'example',
       },
       {
         symbol: 'nur für Mitglieder',
@@ -11712,6 +12041,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Mulai usia ... tahun ke atas',
         mnemonic: 'Contoh: Kurs für Jugendliche ab 14 Jahren.',
         speakText: 'ab 14 Jahren',
+        speakMode: 'example',
       },
     ],
   },
@@ -11725,6 +12055,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Kota tempat lahir',
         mnemonic: 'Hati-hati beda Geburtsdatum (tanggal lahir) vs Geburtsort (kota lahir)!',
         speakText: 'Geburtsort',
+        speakMode: 'example',
       },
       {
         symbol: 'der Familienstand',
@@ -11732,6 +12063,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Status perkawinan',
         mnemonic: 'Pilihan umum: ledig (lajang), verheiratet (menikah), geschieden.',
         speakText: 'verheiratet',
+        speakMode: 'example',
       },
       {
         symbol: 'die Staatsangehörigkeit',
@@ -11739,13 +12071,14 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Kewarganegaraan (misal: indonesisch)',
         mnemonic: 'Kata panjang wajib hafal untuk semua formulir visa & bank!',
         speakText: 'Staatsangehörigkeit',
+        speakMode: 'example',
       },
       {
         symbol: 'bar / mit Karte zahlen',
         reading: '/baːɐ̯ / mɪt ˈkaʁtə/',
         meaning: 'Metode pembayaran (tunai / kartu)',
         mnemonic: 'Kolom pilihan cara bayar: Barzahlung atau EC-Karte/Überweisung.',
-        speakText: 'mit Karte zahlen',
+        speakText: 'bar, mit Karte zahlen',
       },
     ],
   },
@@ -11773,6 +12106,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Mengundang seseorang ke acara',
         mnemonic: 'Verba terpisah: Ich lade dich herzlich ein!',
         speakText: 'herzlich einladen',
+        speakMode: 'example',
       },
       {
         symbol: 'sich freuen auf',
@@ -11780,6 +12114,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Menantikan dengan gembira',
         mnemonic: 'Kalimat penutup ramah: Ich freue mich schon auf dich!',
         speakText: 'Ich freue mich auf...',
+        speakMode: 'example',
       },
     ],
   },
@@ -11793,6 +12128,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Sapaan email santai (perempuan/laki)',
         mnemonic: 'Setelah tanda koma di baris baru, lanjut dengan huruf KECIL (kecuali Sie & kata benda).',
         speakText: 'Liebe Anna,',
+        speakMode: 'example',
       },
       {
         symbol: 'Sehr geehrte Damen und Herren,',
@@ -11806,7 +12142,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         reading: '/bɪs balt/',
         meaning: 'Salam penutup akrab',
         mnemonic: 'Cocok untuk teman dekat, keluarga, dan teman kursus.',
-        speakText: 'Viele Grüße',
+        speakText: 'Bis bald!, Viele Grüße',
       },
       {
         symbol: 'ich möchte mich anmelden',
@@ -11814,6 +12150,7 @@ export const LESSON_INTRO_DECKS_DE_A1_B1: Record<string, LessonIntroDeck> = {
         meaning: 'Kalimat maksud mendaftar di email',
         mnemonic: 'Pola rapi menutup paragraf tujuan surat resmi.',
         speakText: 'für den Kurs anmelden',
+        speakMode: 'example',
       },
     ],
   },

@@ -267,6 +267,9 @@ func HydrateSanitizedExerciseJSONFields(ex *Exercise, contentJSON []byte) {
 			sanitizedContent[k] = v
 		}
 	}
+	if ex.ExerciseType == ExerciseTypeSentenceBuilder {
+		delete(sanitizedContent, "romaji")
+	}
 	ex.Content = sanitizedContent
 	prepareEnglishQuestion(ex)
 	normalizeLessonContent(ex)

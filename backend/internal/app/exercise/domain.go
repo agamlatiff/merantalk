@@ -63,6 +63,10 @@ func SanitizeExercises(exercises []Exercise) []Exercise {
 					}
 				}
 			}
+			if ex.ExerciseType == ExerciseTypeSentenceBuilder {
+				// A full-sentence phonetic/romaji rendering gives away token order pre-submit.
+				delete(cloned, "romaji")
+			}
 			ex.Content = cloned
 			prepareEnglishQuestion(&ex)
 		}
