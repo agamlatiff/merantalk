@@ -12,7 +12,36 @@ export interface LessonIntroItem {
   meaning: string
   mnemonic: string
   speakText: string
+  speakMode?: 'exact' | 'example'
   firstExerciseIndex?: number
+}
+
+const normalizeSpokenCompare = (value: string): string =>
+  value
+    .replace(/\/[^/\s]+\//g, ' ')
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/[’']/g, "'")
+    .replace(/[↔→=•|!?.,;:"“”()[\]—–/-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase()
+
+/**
+ * Returns true whenever the spoken audio text differs meaningfully from the
+ * card's visible `symbol` (or when explicitly tagged `speakMode: 'example'`),
+ * so the UI can display an explicit "Yang diucapkan:" preview and never surprise
+ * learners with hidden audio.
+ */
+export const shouldDisplaySpokenPreview = (
+  item: Pick<LessonIntroItem, 'symbol' | 'speakText' | 'speakMode'>
+): boolean => {
+  const spoken = item.speakText?.trim() ?? ''
+  if (!spoken) return false
+  if (item.speakMode === 'example') return true
+  const normSym = normalizeSpokenCompare(item.symbol ?? '')
+  const normSpk = normalizeSpokenCompare(spoken)
+  if (!normSym || !normSpk) return false
+  return normSym !== normSpk
 }
 
 export interface StudyBatchSegment {

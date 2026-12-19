@@ -43,6 +43,7 @@ const {
   getLessonIntroDeck,
   getStaticLessonIntroSlugs,
   normalizeStudySymbolKey,
+  shouldDisplaySpokenPreview,
 } = await import(introModuleUrl)
 
 const {
@@ -353,6 +354,44 @@ for (const slug of allSlugs) {
   assert.ok(u0?.zeroBeginnerGuide, 'Expected zeroBeginnerGuide on fr-a1-u0-alfabet-aksen')
   assert.equal(u0.zeroBeginnerGuide.cards.length, 3)
   totalCheckedCases += 1
+}
+
+// ── 8. Strict English (en-us) intro card audio-text sync invariant ──
+{
+  const enSlugs = allSlugs.filter((s) => s.startsWith('en-'))
+  for (const slug of enSlugs) {
+    const deck = getLessonIntroDeck(slug)
+    assert.ok(deck, `Expected English intro deck for ${slug}`)
+    for (const item of deck.items) {
+      assert.ok(
+        item.speakText && item.speakText.trim().length > 0,
+        `[${slug}] Empty speakText for symbol "${item.symbol}"`
+      )
+      if (item.speakMode !== 'example') {
+        assert.equal(
+          shouldDisplaySpokenPreview(item),
+          false,
+          `[${slug}] symbol "${item.symbol}" differs from speakText "${item.speakText}" without speakMode: 'example'`
+        )
+      }
+      if (item.reading && item.reading.includes('•') && !item.reading.includes('/')) {
+        const parts = item.reading
+          .split(/•|\bvs\b/i)
+          .map((p) => p.trim())
+          .filter((p) => /^[A-Za-z0-9' -]+$/.test(p))
+        if (parts.length >= 2) {
+          const spkLow = item.speakText.toLowerCase()
+          for (const part of parts) {
+            assert.ok(
+              spkLow.includes(part.toLowerCase()),
+              `[${slug}] reading bullet "${part}" missing from speakText "${item.speakText}" (symbol="${item.symbol}")`
+            )
+          }
+        }
+      }
+      totalCheckedCases += 1
+    }
+  }
 }
 
 console.log(

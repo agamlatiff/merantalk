@@ -16,11 +16,12 @@ import {
   Translate,
   Warning,
 } from '@phosphor-icons/react'
-import type {
-  LessonIntroDeck,
-  LessonIntroGrammarSummary,
-  LessonIntroItem,
-  StudyBatchSegment,
+import {
+  shouldDisplaySpokenPreview,
+  type LessonIntroDeck,
+  type LessonIntroGrammarSummary,
+  type LessonIntroItem,
+  type StudyBatchSegment,
 } from '@/features/exercise/constants/lessonIntroUtils'
 import {
   ExerciseSessionHeader,
@@ -685,6 +686,20 @@ const LessonIntroViewInner: FC<LessonIntroViewProps> = ({
                                   true
                                 )}
 
+                              {shouldDisplaySpokenPreview(activeStudyStep.item) && (
+                                <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 rounded-xl bg-amber-50/90 border border-amber-200/80 px-3 py-1.5 text-xs">
+                                  <span className="font-brand font-black text-amber-800">
+                                    Yang diucapkan:
+                                  </span>
+                                  <span
+                                    lang={htmlLang}
+                                    className="font-bold text-slate-800 break-words"
+                                  >
+                                    “{activeStudyStep.item.speakText}”
+                                  </span>
+                                </div>
+                              )}
+
                               <div className="flex items-center justify-center gap-2.5 pt-1">
                                 <button
                                   type="button"
@@ -955,7 +970,7 @@ const LessonIntroViewInner: FC<LessonIntroViewProps> = ({
                 variant="blue"
                 size="lg"
                 onClick={() => goToStudyStep(safeStudyIdx + 1)}
-                className="w-full sm:w-auto text-sm"
+                className="w-full sm:w-auto text-sm normal-case"
               >
                 <span>Lanjut: {nextStudyLabel}</span>
                 <ArrowRight weight="bold" className="w-4 h-4" />
@@ -1097,6 +1112,14 @@ const LessonIntroViewInner: FC<LessonIntroViewProps> = ({
                               {item.symbol}
                             </span>
                             {renderReadingChip(item.reading, `legacy-ipa-${idx}`)}
+                            {shouldDisplaySpokenPreview(item) && (
+                              <p className="text-[11px] font-semibold text-amber-800 bg-amber-50/90 border border-amber-200/80 rounded-lg px-2 py-0.5 inline-block">
+                                Yang diucapkan:{' '}
+                                <span lang={htmlLang} className="font-bold text-slate-800">
+                                  “{item.speakText}”
+                                </span>
+                              </p>
+                            )}
                             <p className="text-xs font-bold text-slate-700 pt-0.5">
                               {item.meaning}
                             </p>

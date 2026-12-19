@@ -247,6 +247,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Memelopori dan meluncurkan (aksi konkret Anda)',
         mnemonic: 'Seluruh langkah pada bagian Action dan Result wajib memakai Simple Past tegas dengan subjek \'I\' (bukan \'we\' terus-menerus).',
         speakText: 'spearheaded and launched',
+        speakMode: 'example',
       },
       {
         symbol: 'had never documented (Past Perfect)',
@@ -1065,6 +1066,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Begitu disetujui, rencana tersebut... (Subjek \'the plan\' cocok karena ia yang disetujui)',
         mnemonic: 'Kata hubung waktu/syarat (\'Once / When / While / If / Unless\') + V3/V-ing sangat ampuh memadatkan prosa ilmiah.',
         speakText: 'Once approved, the plan moved forward.',
+        speakMode: 'example',
       },
       {
         symbol: 'Viewed from space, the delta...',
@@ -1183,6 +1185,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Menambahkan insentif ekstra (bonus/saham/fleksibilitas) agar tawaran lebih menarik',
         mnemonic: 'Jika gaji pokok sudah mentok di batas atas pita gaji, perusahaan bisa sweeten the offer lewat sign-on bonus atau equity.',
         speakText: 'sweeten the offer',
+        speakMode: 'example',
       },
       {
         symbol: 'meet halfway',
@@ -1223,6 +1226,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Apabila terjadi (peristiwa darurat/wanprestasi) — diikuti Frasa Kata Benda',
         mnemonic: 'Berbeda dari \'if\' biasa, \'in the event of a breach\' dipakai di kontrak formal untuk skenario kontingensi.',
         speakText: 'in the event of',
+        speakMode: 'example',
       },
       {
         symbol: 'unless notified in writing',
@@ -1395,6 +1399,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Keterangan sisipan diapit koma atau tanda pisah yang menjelaskan kata benda di depannya',
         mnemonic: 'Trik membaca cepat ujian bahasa Inggris: lompati sementara sisipan di antara dua tanda pisah (—...—) untuk menemukan Subjek + Kata Kerja utama!',
         speakText: 'The city, a major trading hub, grew rapidly.',
+        speakMode: 'example',
       },
       {
         symbol: 'chief among them',
@@ -1567,6 +1572,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Kenyataan bahwa [fakta audio] menunjukkan...',
         mnemonic: 'Mengubah bagian kalimat fakta eksperimen menjadi subjek kalimat utuh (\'That / The fact that X occurred demonstrates Y\').',
         speakText: 'The fact that data gaps exist suggests a deeper issue.',
+        speakMode: 'example',
       },
       {
         symbol: 'precisely the opposite',
@@ -1607,6 +1613,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Terkait dengan / berkenaan dengan aspek [Topik],',
         mnemonic: 'Pembuka paragraf transisi yang jauh lebih spesifik dan elegan daripada sekadar \'Second, about costs...\'.',
         speakText: 'With respect to financing,',
+        speakMode: 'example',
       },
       {
         symbol: 'attribute [X] to [Y]',
@@ -1614,6 +1621,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Mengaitkan / menisbahkan bahwa [akibat X] disebabkan oleh [faktor Y]',
         mnemonic: 'Tekanan kata kerja di suku kata KEDUA (/əˈtrɪbjuːt/), sedangkan kata benda \'attribute\' di suku kata PERTAMA (/ˈætrɪbjuːt/)!',
         speakText: 'The lecturer attributes the decline to erosion.',
+        speakMode: 'example',
       },
       {
         symbol: 'unintended consequence',
@@ -1664,6 +1672,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Tidak hanya melakukan A, tetapi juga melakukan B',
         mnemonic: 'Senjata nomor satu untuk meraih skor tertinggi Grammatical Range pada penulisan esai bahasa Inggris & esai LPDP!',
         speakText: 'Not only did it cut costs, but it also raised quality.',
+        speakMode: 'example',
       },
       {
         symbol: 'Seldom / Rarely have...',
@@ -1671,6 +1680,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Sangat jarang sepanjang sejarah terjadi...',
         mnemonic: 'Mengangkat pernyataan biasa (\'Researchers have seldom seen...\') menjadi pembuka paragraf yang berwibawa.',
         speakText: 'Seldom have researchers seen such progress.',
+        speakMode: 'example',
       },
       {
         symbol: 'Under no circumstances should...',
@@ -1718,6 +1728,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Baru setelah [kejadian A berlangsung], barulah [kejadian B terjadi]',
         mnemonic: 'Jebakan maut ujian: JANGAN pembalikan urutan bagian kalimat sesudah \'until\'! Simpan pembalikan urutan \'did\' untuk bagian utama kalimat sesudah keterangan waktunya selesai!',
         speakText: 'Not until dawn did the storm subside.',
+        speakMode: 'example',
       },
       {
         symbol: 'Only after [NP / S+V] were we able to...',
@@ -1725,6 +1736,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Hanya sesudah [tahap A selesai], barulah kami mampu...',
         mnemonic: 'Sangat kuat untuk menceritakan terobosan riset atau pemecahan bug pelik di wawancara senior.',
         speakText: 'Only after reviewing the logs were we able to proceed.',
+        speakMode: 'example',
       },
       {
         symbol: 'No sooner had [S + V3] than [S + V2]',
@@ -1732,6 +1744,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Begitu [A baru saja selesai], seketika itu pula [B langsung terjadi]',
         mnemonic: 'Pasangan wajib \'No sooner\' adalah \'THAN\' (bukan \'when\'!). Sedangkan \'Hardly / Scarcely had...\' berpasangan dengan \'WHEN\'!',
         speakText: 'No sooner had the patch deployed than traffic recovered.',
+        speakMode: 'example',
       },
       {
         symbol: 'Only by [V-ing] can [S + V1]',
@@ -1739,6 +1752,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Hanya dengan cara [melakukan X], barulah [subjek] dapat...',
         mnemonic: 'Kalimat tesis rekomendasi kebijakan yang sangat meyakinkan di paragraf penutup esai beasiswa & bahasa Inggris.',
         speakText: 'Only by measuring outcomes can we improve policy.',
+        speakMode: 'example',
       },
     ],
     grammarSummary: {
@@ -1829,6 +1843,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Sangat mutlak / mendesak bahwa [subjek melakukan sesuatu]',
         mnemonic: 'Meski subjeknya tunggal (\'the governor\', \'each hospital\'), kata kerjanya TANPA -s: \'that each hospital maintain\'!',
         speakText: 'It is imperative that each hospital maintain records.',
+        speakMode: 'example',
       },
       {
         symbol: 'stipulate that [S + be + V3]',
@@ -1836,6 +1851,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Mensyaratkan secara tegas di dalam pasal kontrak/aturan bahwa...',
         mnemonic: 'Untuk kalimat bentuk pasif anjuran resmi, gunakan \'be\' murni (BUKAN is/are/was): \'stipulates that all bids be sealed\'!',
         speakText: 'Rules stipulate that all vendor bids be sealed.',
+        speakMode: 'example',
       },
       {
         symbol: 'mandate that [S + not + V1]',
@@ -1843,6 +1859,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Mewajibkan lewat regulasi resmi agar [subjek TIDAK melakukan...]',
         mnemonic: 'Bentuk negatif anjuran resmi super ringkas: langsung \'not + V1\' TANPA \'does not / do not\' (\'that a judge not hold shares\')!',
         speakText: 'Ethics canons mandate that a judge not hold shares.',
+        speakMode: 'example',
       },
       {
         symbol: 'paramount',
@@ -1883,6 +1900,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Data menunjukkan fakta (indikatif \'is/was\') vs. Komite mengusulkan tindakan (pola V1 murni \'be\')',
         mnemonic: 'Cek maknanya! \'Fossil data suggests that the lake WAS deep\' (bukan usulan agar danau menjadi dalam, melainkan bukti fakta!).',
         speakText: 'Data suggests the leak occurred; we suggest it be replaced.',
+        speakMode: 'example',
       },
       {
         symbol: 'insisted that he was innocent (Klaim Fakta)',
@@ -1897,6 +1915,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Agar jangan sampai / dikhawatirkan akan...',
         mnemonic: 'Kata hubung formal C1–C2 yang memicu pola anjuran V1 murni (\'Diversify suppliers lest a single port strike halt production\').',
         speakText: 'Diversify suppliers lest a single strike halt production.',
+        speakMode: 'example',
       },
       {
         symbol: 'It is high time [S + V2]',
@@ -1904,6 +1923,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Sudah saatnya (bahkan agak terlambat) bagi subjek untuk segera bertindak!',
         mnemonic: 'Berbeda dari \'imperative that + V1\', frasa \'It is (high) time + S\' memakai bentuk lampau pengandaian (V2), mis. \'It is high time we modernized the grid\'!',
         speakText: 'It is high time municipal governments modernized the grid.',
+        speakMode: 'example',
       },
     ],
     grammarSummary: {
@@ -2116,6 +2136,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Menyikapi klaim secara kritis dan tidak langsung menelannya mentah-mentah',
         mnemonic: 'Idiom klasik diskusi kampus AS saat meninjau sumber sejarah yang bias atau klaim pemasaran.',
         speakText: 'take the claim with a grain of salt',
+        speakMode: 'example',
       },
       {
         symbol: 'premature to conclude',
@@ -2213,6 +2234,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Justru pada masa [pengalaman X] itulah saya pertama kali...',
         mnemonic: 'Menyorot konteks lapangan tempat kesadaran riset Anda lahir dengan fokus tajam.',
         speakText: 'It was during fieldwork that I first noticed the gap.',
+        speakMode: 'example',
       },
       {
         symbol: 'It is precisely this intersection that...',
@@ -2227,6 +2249,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Baru setelah saya memimpin [X], saya benar-benar memahami...',
         mnemonic: 'Memadukan refleksi pertumbuhan kepemimpinan dengan pembalikan urutan C1 dari Unit 1!',
         speakText: 'Not until I led the rollout did I appreciate scale.',
+        speakMode: 'example',
       },
       {
         symbol: 'What sets [Program] apart is...',
@@ -2234,6 +2257,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Hal yang membedakan [Program Kampus] secara unggul dibanding yang lain adalah...',
         mnemonic: 'Kalimat pujian spesifik nan berkelas untuk paragraf \'Why This Program\' di SoP.',
         speakText: 'What sets this program apart is its field mentorship.',
+        speakMode: 'example',
       },
     ],
     grammarSummary: {
@@ -2378,6 +2402,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Bukanlah terutama [A], melainkan lebih tepat disebut [B]',
         mnemonic: 'Koreksi konseptual super tajam di latihan membaca & menulis: \'The crisis was not so much a lack of grain as a failure of rail distribution\'!',
         speakText: 'not so much raw cost as reliability',
+        speakMode: 'example',
       },
       {
         symbol: 'Much as [S + V], ...',
@@ -2385,6 +2410,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Meskipun sangat diakui bahwa [S + V], ...',
         mnemonic: 'Pembuka konsesi C1 yang elegan di awal kalimat, setara dengan \'Although ... very much\'.',
         speakText: 'Much as classical models value stability, markets swing widely.',
+        speakMode: 'example',
       },
       {
         symbol: 'inasmuch as',
@@ -2503,6 +2529,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Menjelaskan / memberi tanggapan berwenang mengenai satu aspek spesifik',
         mnemonic: 'Idiom ruang direksi AS: \'I can speak to the engineering timeline, while our CFO will cover margins\'.',
         speakText: 'I can speak to the engineering timeline.',
+        speakMode: 'example',
       },
       {
         symbol: 'get ahead of the narrative',
@@ -2543,6 +2570,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Membuat [tindakan] menjadi layak dijalankan (WAJIB ada \'it\'!)',
         mnemonic: 'Rumus besi C1: make / find / deem / consider + IT + Adjective/Noun + to V1 / kalimat \'that...\'!',
         speakText: 'make it feasible to scale',
+        speakMode: 'example',
       },
       {
         symbol: 'deem it prudent to',
@@ -2557,6 +2585,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Memiliki kewajiban moral kepada [pihak] untuk [melakukan sesuatu]',
         mnemonic: 'Retorika kepemimpinan penuh integritas pada pidato eksekutif dan esai beasiswa.',
         speakText: 'We owe it to everyone involved to be transparent.',
+        speakMode: 'example',
       },
       {
         symbol: 'take it for granted that...',
@@ -2873,6 +2902,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Saya lebih memilih agar kita menunggu dulu (preferensi untuk SEKARANG/MASA DEPAN!)',
         mnemonic: 'Awas aturan emas: jika sesudah \'would rather\' muncul SUBJEK BARU (\'we\', \'you\', \'the vendor\'), kata kerjanya WAJIB Past Simple (V2)!',
         speakText: 'I\'d rather we waited until tomorrow.',
+        speakMode: 'example',
       },
       {
         symbol: 'I\'d rather not rush (Same Subject)',
@@ -3038,6 +3068,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Tidak hanya dalam X, tetapi juga dalam Y (kata depan wajib sejajar!)',
         mnemonic: 'Jika \'not only\' mendahului \'in\', maka \'but also\' WAJIB mendahului \'in\' juga!',
         speakText: 'not only in theory, but also in practice',
+        speakMode: 'example',
       },
       {
         symbol: 'that of / those of',
@@ -3052,6 +3083,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Baik dengan cara ... maupun dengan cara ... (korelatif simetris)',
         mnemonic: 'Pasangan \'whether\' adalah \'or\' (bukan \'and\'), dengan bentuk V-ing yang kembar.',
         speakText: 'whether by scaling or by caching',
+        speakMode: 'example',
       },
       {
         symbol: 'neither X nor Y',
@@ -3059,6 +3091,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Bukan X maupun Y (kata kerja mengikuti subjek terdekat dengan \'nor\')',
         mnemonic: 'Dalam US English, \'neither\' lazim dilafalkan /ˈniːðər/.',
         speakText: 'neither cost nor speed',
+        speakMode: 'example',
       },
     ],
     grammarSummary: {
@@ -3092,6 +3125,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Sama besarnya merupakan persoalan X sebagaimana persoalan Y',
         mnemonic: 'Menunjukkan kedewasaan analisis bahwa suatu masalah tidak berdimensi tunggal.',
         speakText: 'as much a matter of trust as of price',
+        speakMode: 'example',
       },
       {
         symbol: 'strike a delicate balance between',
@@ -3106,6 +3140,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Berakar/bersumber bukan dari X, melainkan dari Y',
         mnemonic: 'Mengarahkan ulang diagnosis akar masalah secara tajam dan paralel.',
         speakText: 'stem not from chance, but from design',
+        speakMode: 'example',
       },
       {
         symbol: 'in tandem with',
@@ -3156,6 +3191,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Jika demikian, ... / jika tidak demikian, ... (menggantikan seluruh bagian kalimat syarat)',
         mnemonic: 'Memangkas 8–12 kata pengulangan menjadi dua kata transisi yang sangat tajam!',
         speakText: 'if so, otherwise if not',
+        speakMode: 'example',
       },
       {
         symbol: 'the former ... the latter',
@@ -3210,6 +3246,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Bisa—dan memang wajib—[melakukan sesuatu] (pemangkasan kata kerja berulang)',
         mnemonic: 'Karena kedua modal (\'can\' dan \'must\') sama-sama diikuti V1 murni, kata kerja utamanya cukup disebut SATU kali di akhir!',
         speakText: 'can, and indeed must, act now',
+        speakMode: 'example',
       },
       {
         symbol: 'opt not to',
@@ -3217,6 +3254,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Memilih untuk tidak melakukannya (bentuk ringkas berakhir pada \'to\')',
         mnemonic: 'Menyisakan partikel \'to\' di akhir (\'wanted to migrate, but decided not to\') terdengar jauh lebih alami daripada mengulang seluruh kalimat.',
         speakText: 'Many guests opted not to stay late.',
+        speakMode: 'example',
       },
       {
         symbol: 'if any / if ever',
@@ -3429,6 +3467,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Melindungi / menyekat [sistem/ekonomi] agar kebal dari guncangan luar',
         mnemonic: 'Metafora termal/listrik yang menjadi kosakata inti bank sentral dan arsitektur sistem.',
         speakText: 'insulate markets from shocks',
+        speakMode: 'example',
       },
       {
         symbol: 'spillover effect',
@@ -3533,6 +3572,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Jika [Subjek] memang ingin berhasil mencapai [Tujuan besar], maka...',
         mnemonic: 'Setara \'In order for S to achieve Goal\': menuntut kata bantu kuat (\'must / need to\') di bagian utama kalimat!',
         speakText: 'If a nation is to compete,',
+        speakMode: 'example',
       },
       {
         symbol: 'was soon to become',
@@ -3554,6 +3594,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Tadinya dijadwalkan akan [melakukan sesuatu], TETAPI batal terlaksana!',
         mnemonic: 'Perhatikan bentuk \'to have + V3\' \'was to HAVE opened\': menandakan rencana resmi masa lalu yang GAGAL terjadi!',
         speakText: 'was to have convened',
+        speakMode: 'example',
       },
     ],
     grammarSummary: {
@@ -3698,6 +3739,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Begitu / karena audit telah rampung, [induk kalimat bergerak maju]',
         mnemonic: '\'The audit\' dielesaikan (pasif -> V3 \'completed\'), lalu disusul koma + subjek induk kalimat.',
         speakText: 'The audit completed, work resumed.',
+        speakMode: 'example',
       },
       {
         symbol: 'Its battery depleted, [the probe...]',
@@ -3705,6 +3747,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Karena baterainya telah terkuras habis, [wahana antariksa itu...]',
         mnemonic: 'Sangat padat untuk artikel sains: menggantikan \'Because its battery had been depleted,\'.',
         speakText: 'Its battery depleted, the probe fell silent.',
+        speakMode: 'example',
       },
       {
         symbol: 'With [NP] + V-ing / V3,',
@@ -3712,6 +3755,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Mengingat / seiring dengan [Subjek] yang sedang V-ing / telah di-V3,',
         mnemonic: 'Menambahkan \'With\' di depan kalimat latar ringkas membuatnya terdengar luwes baik di tulisan maupun bicara!',
         speakText: 'With reserves dwindling, utilities adapted.',
+        speakMode: 'example',
       },
       {
         symbol: 'Her tenure having expired,',
@@ -3823,6 +3867,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Terlepas dari segala [keunggulan / kehebohannya], (jangan terkecoh menerjemahkan \'untuk semua\'!)',
         mnemonic: 'JEBAKAN BACAAN AKADEMIK KLASIK: \'For all his wealth, he lived simply\' artinya \'MESKIPUN sangat kaya\', BUKAN \'karena kekayaannya\'!',
         speakText: 'for all its merits,',
+        speakMode: 'example',
       },
       {
         symbol: 'laudable',
@@ -3884,6 +3929,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Se-[sifat/cara] apa pun Subjek melakukan sesuatu, (setara \'No matter how Adj/Adv\')',
         mnemonic: 'Jangan tertukar \'However, [comma]\' (= namun) dengan \'However sophisticated the cipher is,\' (= secanggih apa pun sandinya)!',
         speakText: 'However complex the problem is,',
+        speakMode: 'example',
       },
     ],
     grammarSummary: {
@@ -3924,6 +3970,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Bukan obat mujarab penyembuh segala masalah (menolak solusi tunggal yang disederhanakan)',
         mnemonic: 'Kosakata emas penulisan esai bahasa Inggris untuk menyanggah klaim bahwa satu teknologi bisa menyelesaikan segalanya!',
         speakText: 'no panacea for',
+        speakMode: 'example',
       },
       {
         symbol: 'temper enthusiasm (with realism)',
@@ -3931,6 +3978,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Menyeimbangkan / meredam antusiasme berlebih dengan kacamata realisme',
         mnemonic: 'Dari metalurgi (\'tempering steel\' agar tidak getas): menyeimbangkan optimisme dengan kehati-hatian.',
         speakText: 'temper enthusiasm with realism',
+        speakMode: 'example',
       },
       {
         symbol: 'a far cry from',
@@ -4028,6 +4076,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Diduga (saat ini oleh jaksa/pihak lain) TELAH melakukan [aksi di masa lalu]',
         mnemonic: 'Perhatikan lafal \'alleged\' hanya DUA suku kata: /əˈlɛdʒd/ (uh-LEJD, BUKAN *uh-lej-id*)!',
         speakText: 'is alleged to have traded',
+        speakMode: 'example',
       },
       {
         symbol: 'is thought to have been [V3]',
@@ -4035,6 +4084,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Diperkirakan para ahli TELAH di-[pasif] pada masa lampau',
         mnemonic: 'Bentuk \'to have been + V3\' (pasif lampau): \'The fresco is thought to have been painted in 1460\'!',
         speakText: 'is thought to have been built',
+        speakMode: 'example',
       },
       {
         symbol: 'is rumored to be [V-ing]',
@@ -4042,6 +4092,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Dikabarkan SEDANG melakukan [proses yang berlangsung detik/minggu ini]',
         mnemonic: 'Bentuk \'to be + V-ing\' (sedang berlangsung) mengunci makna kejadian yang sedang berjalan saat berita diturunkan.',
         speakText: 'is rumored to be negotiating',
+        speakMode: 'example',
       },
       {
         symbol: 'appears to have [V3]',
@@ -4049,6 +4100,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Tampaknya (berdasarkan bukti fisik sekarang) telah mengalami/melakukan [kejadian lampau]',
         mnemonic: 'Sangat objektif untuk laporan evaluasi masalah teknis dan analisis forensik ilmiah!',
         speakText: 'appears to have failed',
+        speakMode: 'example',
       },
     ],
     grammarSummary: {
@@ -4082,6 +4134,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Kelangkaan / sangat minimnya jumlah bukti atau data yang memadai',
         mnemonic: 'Kata benda C2 super-elegan pengganti \'a lack / shortage of\': \'a paucity of longitudinal trials\'.',
         speakText: 'a paucity of evidence',
+        speakMode: 'example',
       },
       {
         symbol: 'uncorroborated',
@@ -4193,6 +4246,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Baik itu berupa [X] maupun [Y] (= whether it is X or Y)',
         mnemonic: 'Gunakan \'be it\' untuk rujukan tunggal/abstrak, dan \'be they\' jika merujuk langsung ke benda jamak (\'be they startups or conglomerates\')!',
         speakText: 'be it urban or rural',
+        speakMode: 'example',
       },
       {
         symbol: 'If..., so be it.',
@@ -4200,6 +4254,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Jika memang harus demikian konsekuensinya, terjadilah / kami siap menerimanya.',
         mnemonic: 'Penutup kalimat penerimaan konsekuensi prinsipil yang sangat kuat.',
         speakText: 'If so, then so be it.',
+        speakMode: 'example',
       },
       {
         symbol: 'Heaven forbid (that) S + V1',
@@ -4207,6 +4262,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Jangan sampai terjadi bahwa... (harapan kuat mencegah skenario buruk)',
         mnemonic: 'Diikuti kata kerja bentuk dasar V1 murni: \'Heaven forbid that a dam fail during peak monsoon\'.',
         speakText: 'Heaven forbid that should happen',
+        speakMode: 'example',
       },
       {
         symbol: 'as it were',
@@ -4304,6 +4360,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: '—sebuah pergeseran yang... (merangkum seluruh bagian kalimat di depannya menjadi satu kata benda tajam!)',
         mnemonic: 'Ganti \', which caused Y\' yang lembek dengan \'—a shift / bottleneck / miscalculation that triggered Y\'!',
         speakText: 'a shift that reshaped the market',
+        speakMode: 'example',
       },
       {
         symbol: 'A linchpin of [System], [Subject]',
@@ -4311,6 +4368,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Sebagai pasak penyangga utama dari [Sistem], [Subjek tepat di belakang koma]...',
         mnemonic: 'Linchpin = pasak pengunci roda kereta; jika dicabut, seluruh sistem lepas berantakan!',
         speakText: 'A linchpin of global trade',
+        speakMode: 'example',
       },
       {
         symbol: 'a hallmark of',
@@ -4358,6 +4416,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Pengulangan kata benda kunci (*resumptive noun*) untuk menambahkan bagian penjelas \'yang\' mendalam tanpa tersesat',
         mnemonic: 'Contoh: \'We face a trust deficit, a deficit that no PR campaign alone can close\'.',
         speakText: 'a deficit that no campaign can close',
+        speakMode: 'example',
       },
       {
         symbol: '..., [Adjective] enough to...',
@@ -4365,6 +4424,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Pengulangan kata sifat kunci (*resumptive adjective*) untuk merinci konsekuensi sifatnya',
         mnemonic: 'Contoh: \'The mesh must be resilient—resilient enough to survive triple-node failure\'.',
         speakText: 'resilient enough to survive',
+        speakMode: 'example',
       },
       {
         symbol: '..., a threshold beyond which...',
@@ -4372,6 +4432,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: '..., sebuah ambang batas yang apabila dilampaui maka... (*summative + kata depan + which*)',
         mnemonic: 'Menggabungkan kata benda perangkum dengan kalimat penjelas pakai kata depan + which C1/C2!',
         speakText: 'a threshold beyond which risks grow',
+        speakMode: 'example',
       },
       {
         symbol: 'cascade',
@@ -4584,6 +4645,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Bukan [buruk/terlarang] pada dirinya sendiri secara hakiki (melainkan bergantung pada konteks/cara pakainya!)',
         mnemonic: 'Sangat presisi untuk membedakan alat dari penyalahgunaannya: \'Debt is not harmful per se\'.',
         speakText: 'not harmful per se',
+        speakMode: 'example',
       },
       {
         symbol: 'a statutory carve-out',
@@ -4641,6 +4703,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Terbukti memenuhi standar tinggi atau ekspektasi besar yang dijanjikan',
         mnemonic: 'Sangat sering muncul di latihan mendengarkan percakapan & kuliah & ulasan riset: \'failed to live up to early clinical promise\'.',
         speakText: 'live up to expectations',
+        speakMode: 'example',
       },
       {
         symbol: 'do away with',
@@ -4799,6 +4862,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Bukan terutama soal [X], melainkan jauh lebih merupakan persoalan [Y]',
         mnemonic: 'Tidak menyangkal X 100%, tetapi menggeser titik berat analisis secara jauh lebih cerdas daripada \'not X, but Y\'!',
         speakText: 'less about cost than about quality',
+        speakMode: 'example',
       },
       {
         symbol: 'at once [Adj A] and [Adj B]',
@@ -4806,6 +4870,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Sekaligus bersifat [A] dan [B] pada saat yang bersamaan (untuk dua sifat kontras/paradoks!)',
         mnemonic: 'JEBAKAN C2: Di prosa sastra/akademik, \'at once\' sebelum dua kata sifat berarti \'SIMULTANEOUSLY\' (\'at once fragile and resilient\'), BUKAN \'segera\'!',
         speakText: 'at once fragile and resilient',
+        speakMode: 'example',
       },
       {
         symbol: 'What matters is not [A], but [B]',
@@ -4813,6 +4878,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Hal yang sesungguhnya menentukan bukanlah [A], melainkan [B]',
         mnemonic: 'Pola penegas kontras \'What ... is ...\' untuk mengunci pesan utama presentasi eksekutif dan wawancara beasiswa.',
         speakText: 'What matters is not speed, but accuracy.',
+        speakMode: 'example',
       },
       {
         symbol: 'stand the test of time',
@@ -4860,6 +4926,7 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         meaning: 'Bukan karena [alasan dangkal A], melainkan karena [alasan prinsipil B]',
         mnemonic: 'Bagian kalimat antitesis kausal paling klasik dalam pidato publik Amerika (ingat pidato Bulan JFK!).',
         speakText: 'not because it is easy, but because it is right',
+        speakMode: 'example',
       },
       {
         symbol: 'Antimetabole / Chiasmus',
