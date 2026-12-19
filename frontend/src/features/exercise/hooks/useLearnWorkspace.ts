@@ -1,3 +1,6 @@
+import { achievement } from '@/shared/mera/dialogue'
+import { lessonOutcome } from '../utils/lessonOutcome'
+import { initialFeedback, reactToAnswer } from '@/features/exercise/utils/meraFeedback'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -105,6 +108,7 @@ export const useLearnWorkspace = (id?: string) => {
 
   const initialDraft = useMemo(() => loadLessonDraft(userId, id), [userId, id])
   const [currentIndex, setCurrentIndex] = useState(initialDraft.currentIndex)
+  const [feedback, setFeedback] = useState(initialFeedback)
   const [submittedResult, setSubmittedResult] =
     useState<SubmitExerciseAnswerResponse | null>(null)
   const [submitError, setSubmitError] = useState<string | null>(null)
@@ -298,6 +302,7 @@ export const useLearnWorkspace = (id?: string) => {
     triggerHaptic('tap')
     audioEngine.playPop()
     resetInputs()
+    setFeedback(initialFeedback)
     setCurrentIndex(0)
     setCorrectExerciseIds([])
     setRequeuedExerciseIds([])
@@ -358,6 +363,7 @@ export const useLearnWorkspace = (id?: string) => {
       ]
       recordedAttemptsRef.current = nextAttempts
       setRecordedAttempts(nextAttempts)
+      setFeedback((previous) => reactToAnswer(previous, res.is_correct, elapsedSeconds))
       setSubmittedResult(res)
       if (res.is_correct) {
         triggerHaptic('success')
@@ -405,6 +411,7 @@ export const useLearnWorkspace = (id?: string) => {
     setSubmitError(null)
     setIsScoreTooLowError(false)
     const total = Math.max(1, baseExercises.length)
+    const outcome = lessonOutcome(correctExerciseIds, requeuedExerciseIds, total)
     const accuracyPercent = Math.min(100, Math.floor((correctExerciseIds.length / total) * 100))
 
     if (!isAuthenticated) {
@@ -412,7 +419,7 @@ export const useLearnWorkspace = (id?: string) => {
         submitLockRef.current = false
         setIsScoreTooLowError(true)
         setSubmitError(
-          `Akurasi sesi kamu ${accuracyPercent}% (minimal 60% untuk lulus). Ulangi latihan untuk melanjutkan.`
+          `Skor akhir kamu ${accuracyPercent}% (minimal 60% untuk lulus). Ulangi latihan untuk melanjutkan.`
         )
         triggerHaptic('error')
         audioEngine.playError()
@@ -438,6 +445,7 @@ export const useLearnWorkspace = (id?: string) => {
         triggerHaptic('success')
         const navState: LessonCompletionNavigationState = {
           lesson,
+          outcome,
           totalExercises: baseExercises.length,
           correctCount: correctExerciseIds.length,
           totalXpEarned: lesson.xp_reward,
@@ -498,7 +506,9 @@ export const useLearnWorkspace = (id?: string) => {
 
       const navState: LessonCompletionNavigationState = {
         completionResult,
+        achievement: achievement(previousUser, completionResult.gamification),
         lesson,
+        outcome,
         totalExercises: baseExercises.length,
         correctCount: correctExerciseIds.length,
         totalXpEarned: actualXpEarned,
@@ -518,7 +528,7 @@ export const useLearnWorkspace = (id?: string) => {
       if (errorCode === 'LESSON_SCORE_TOO_LOW') {
         setIsScoreTooLowError(true)
         setSubmitError(
-          `Akurasi sesi kamu ${accuracyPercent}% (minimal 60% untuk lulus). Ulangi latihan untuk melanjutkan.`
+          `Skor akhir kamu ${accuracyPercent}% (minimal 60% untuk lulus). Ulangi latihan untuk melanjutkan.`
         )
       } else {
         setIsScoreTooLowError(false)
@@ -539,7 +549,8 @@ export const useLearnWorkspace = (id?: string) => {
   }, [
     baseExercises.length,
     completeLessonAsync,
-    correctExerciseIds.length,
+    correctExerciseIds,
+    requeuedExerciseIds,
     id,
     isAuthenticated,
     isCompletingLesson,
@@ -623,6 +634,7 @@ export const useLearnWorkspace = (id?: string) => {
     currentIndex: safeIndex,
     isCheckpoint,
     isRetryRound,
+    retryPending: exercises.slice(safeIndex + 1).some(item => item.id === currentExercise?.id),
     requeueCount: requeuedExerciseIds.length,
     dismissedStudyBatches,
     progressPercent,
@@ -631,6 +643,7 @@ export const useLearnWorkspace = (id?: string) => {
     selectedTokens,
     selectedOptionValue,
     textInput,
+    feedback,
     submittedResult,
     submitError,
     isScoreTooLowError,

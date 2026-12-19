@@ -58,6 +58,7 @@ export interface SubmitExerciseAnswerRequest {
 }
 
 export interface SubmitExerciseAnswerResponse {
+  translation?: string
   is_correct: boolean
   correct_answer: string
   explanation?: string | null
@@ -210,6 +211,8 @@ export interface LessonCompletionNavigationState {
   completionResult?: CompleteLessonResponse
   lesson: LessonDetailResponse
   totalExercises: number
+  achievement?: 'week' | 'level'
+  outcome?: { firstCorrect: number; recovered: number; total: number }
   correctCount: number
   totalXpEarned: number
   accuracyPercent: number

@@ -1,3 +1,4 @@
+import { initialFeedback, reactToAnswer } from '@/features/exercise/utils/meraFeedback'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { isAxiosError } from 'axios'
@@ -58,6 +59,7 @@ export const useMistakeClinicPage = () => {
 
   const [selectedPillar, setSelectedPillar] = useState<MistakePillarFilter>('all')
   const [currentIndex, setCurrentIndex] = useState(0)
+  const [feedback, setFeedback] = useState(initialFeedback)
   const [submittedResult, setSubmittedResult] =
     useState<SubmitExerciseAnswerResponse | null>(null)
   const [submitError, setSubmitError] = useState<string | null>(null)
@@ -188,6 +190,7 @@ export const useMistakeClinicPage = () => {
       setSubmittedResult(null)
       setSubmitError(null)
       setIsCompleted(false)
+      setFeedback(initialFeedback)
       setCurrentIndex(0)
       setSelectedPillar(nextPillar)
     },
@@ -229,6 +232,7 @@ export const useMistakeClinicPage = () => {
         audioEngine.playError()
       }
 
+      setFeedback((previous) => reactToAnswer(previous, res.is_correct, elapsedSeconds))
       setSubmittedResult({
         is_correct: res.is_correct,
         correct_answer: res.correct_answer,
@@ -319,6 +323,7 @@ export const useMistakeClinicPage = () => {
     resetInputs()
     setSubmittedResult(null)
     setSubmitError(null)
+    setFeedback(initialFeedback)
     setCurrentIndex(0)
     setIsCompleted(false)
     setLiveQuota(null)
@@ -364,6 +369,7 @@ export const useMistakeClinicPage = () => {
     selectedTokens,
     selectedOptionValue,
     textInput,
+    feedback,
     submittedResult,
     submitError,
     showHint,

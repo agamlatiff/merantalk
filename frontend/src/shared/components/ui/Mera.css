@@ -1,0 +1,114 @@
+.mera-art {
+  position: relative;
+}
+.mera-art:not([data-rendered]) canvas,
+.mera-art[data-rendered] picture {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-mera='happy'] .mera-art,
+  [data-mera='win'] .mera-art {
+    transform-origin: 50% 94%;
+    animation: mera-jump 820ms ease-in-out;
+  }
+}
+
+@keyframes mera-jump {
+  0%,
+  100% {
+    transform: none;
+  }
+  15% {
+    transform: scale(1.08, 0.88);
+    animation-timing-function: ease-out;
+  }
+  45% {
+    transform: translateY(-24%) rotate(-7deg);
+    animation-timing-function: ease-in;
+  }
+  75% {
+    transform: scale(1.08, 0.9);
+  }
+  88% {
+    transform: scale(0.98, 1.03);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-mera='win'] .mera-art {
+    animation-duration: 1100ms;
+    animation-name: mera-victory;
+  }
+
+  [data-mera='win'] i {
+    pointer-events: none;
+    position: absolute;
+    top: 6%;
+    width: 4%;
+    height: 8%;
+    border-radius: 2px;
+    background: #ffa91a;
+    animation: mera-confetti 1.4s ease-in both;
+  }
+  [data-mera='win'] i:nth-child(2n) {
+    background: #449cf5;
+  }
+  [data-mera='win'] i:nth-child(3n) {
+    background: #f66c86;
+  }
+  [data-mera='win'] i:nth-child(5n) {
+    background: #29be91;
+  }
+}
+
+@keyframes mera-victory {
+  15% {
+    transform: scale(1.07, 0.9);
+    animation-timing-function: ease-out;
+  }
+  46% {
+    transform: translateY(-12%) rotate(-5deg);
+    animation-timing-function: ease-in;
+  }
+  75% {
+    transform: scale(1.06, 0.92);
+  }
+  89% {
+    transform: scale(0.99, 1.02);
+  }
+}
+
+@keyframes mera-confetti {
+  from {
+    transform: translate(-80%, 0) rotate(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(130%, 1050%) rotate(480deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mera-enter {
+    animation: mera-arrive 240ms ease-out;
+  }
+}
+
+@keyframes mera-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

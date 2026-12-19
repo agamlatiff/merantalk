@@ -1,3 +1,4 @@
+import { meraVoice } from '@/shared/services/meraVoice'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CheckCircle, ArrowLeft, ArrowRight, SpeakerHigh, Trash } from '@phosphor-icons/react'
 import type { PlacementQuestionItem, PlacementQuestionOption } from '@/features/onboarding/types/onboarding'
@@ -82,6 +83,10 @@ export const Step3PlacementTest = ({
 }: Step3PlacementTestProps) => {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isPlayingAudio, setIsPlayingAudio] = useState(false)
+  useEffect(() => {
+    if (isPlayingAudio) return meraVoice.hold()
+  }, [isPlayingAudio])
+
   const [selectedTokensByQuestion, setSelectedTokensByQuestion] = useState<Record<string, number[]>>({})
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const audioSessionIdRef = useRef(0)
@@ -144,6 +149,7 @@ export const Step3PlacementTest = ({
       }
 
       if (mediaUrl) {
+        meraVoice.stop()
         const audio = new Audio(mediaUrl)
         audio.volume = Math.max(0, Math.min(1, masterVolume))
         audio.playbackRate = typeof rate === 'number' && rate > 0 ? rate : 1
@@ -180,8 +186,7 @@ export const Step3PlacementTest = ({
     currentQuestion?.content?.audio_text ||
     currentQuestion?.content?.sentence ||
     currentQuestion?.content?.question ||
-    currentQuestion?.prompt ||
-    ''
+    (currentMediaUrl ? '' : currentQuestion?.prompt || '')
   const hasAudioPrompt = Boolean(
     currentQuestion &&
       (currentMediaUrl ||
@@ -325,6 +330,9 @@ export const Step3PlacementTest = ({
     )
   }
 
+  const template = currentQuestion.content?.sentence_template
+  const sentence = currentQuestion.content?.question || currentQuestion.content?.sentence ||
+    (template && !/_{2,}|\[blank\]/.test(currentQuestion.prompt) ? template : '')
   const isSentenceBuilder = currentQuestion.exercise_type === 'sentence_builder' && tokens.length > 0
   const answeredCount = questions.filter((q) => Boolean((answers[q.id] ?? '').trim())).length
   const progressPercent = Math.round(((safeIndex + 1) / questions.length) * 100)
@@ -405,12 +413,12 @@ export const Step3PlacementTest = ({
         <h3 className="text-base sm:text-lg font-extrabold text-slate-900 leading-snug break-words">
           {currentQuestion.prompt}
         </h3>
-        {(currentQuestion.content?.question || currentQuestion.content?.sentence) && (
+        {sentence && (
           <p
             lang={htmlLang}
             className="text-sm font-semibold text-slate-700 bg-slate-50 border border-slate-200/80 rounded-2xl px-3.5 sm:px-4 py-2.5 sm:py-3 break-words"
           >
-            {currentQuestion.content.question || currentQuestion.content.sentence}
+            {sentence.replace(/\[blank\]/g, '______')}
           </p>
         )}
       </div>

@@ -1,0 +1,294 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="640" height="680" viewBox="0 0 320 340">
+  <title>Mera Explorer — Tenang</title>
+  <style>
+    /* Keep the feet planted. Lift the collar and shoulders with the inhale. */
+    @media (prefers-reduced-motion: no-preference) {
+      #body { transform-origin: 160px 300px; animation: breathe 4s ease-in-out infinite }
+      #head, #arm-left, #arm-right, #scarf-wrap, #scarf-ends {
+        animation: lift 4s ease-in-out infinite;
+      }
+      #eye-left, #eye-right {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: blink 8s ease-in-out infinite;
+      }
+      #tail { transform-origin: 223px 280px; animation: flick 8s ease-in-out infinite }
+      #scarf-front { transform-origin: 205px 184px; animation: sway 4s ease-in-out -.2s infinite }
+      #scarf-back { transform-origin: 197px 186px; animation: sway 4s ease-in-out infinite }
+      #beret { transform-origin: 171px 59px; animation: settle 4s ease-in-out infinite }
+    }
+    @keyframes breathe {
+      50% { transform: scale(1.016, 1.04) }
+    }
+    @keyframes lift {
+      50% { transform: translateY(-5px) }
+    }
+    @keyframes blink {
+      0%, 22%, 24.5%, 69%, 71.5%, 75%, 77.5%, 100% { transform: scaleY(1) }
+      23%, 70%, 76% { transform: scaleY(.16) }
+    }
+    @keyframes flick {
+      0%, 100% { transform: rotate(5deg) }
+      18%, 66% { transform: rotate(-20deg) }
+      28% { transform: rotate(-10deg) }
+      34% { transform: rotate(-16deg) }
+      49% { transform: rotate(8deg) }
+      81% { transform: rotate(-6deg) }
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(2deg) }
+      55% { transform: rotate(-5deg) }
+    }
+    @keyframes settle {
+      56% { transform: rotate(-3deg) }
+    }
+    /* The #mera fragment selects the happy pose. The host controls jump timing. */
+    #smile { display: none }
+    svg:has(#mera:target, #mera-still:target) #smile { display: inline }
+    svg:has(#mera:target, #mera-still:target) #eye-left, svg:has(#mera:target, #mera-still:target) #eye-right { display: none }
+    svg:has(#mera:target, #mera-still:target) #arm-left, svg:has(#mera:target, #mera-still:target) #arm-right { animation: none }
+    svg:has(#mera:target, #mera-still:target) #arm-left { transform-origin: 94px 194px; transform: rotate(65deg) }
+    svg:has(#mera:target, #mera-still:target) #arm-right { transform-origin: 226px 194px; transform: rotate(-65deg) }
+    svg:has(#mera:target, #mera-still:target) #foot-left { transform-origin: 120px 296px; transform: rotate(25deg) }
+    svg:has(#mera:target, #mera-still:target) #foot-right { transform-origin: 200px 296px; transform: rotate(-15deg) }
+    svg:has(#mera:target, #mera-still:target) #shadow { display: none }
+    #confused, #puzzled-face { display: none }
+    #confused:target ~ #question, #confused:has(#confused-still:target) ~ #question, #confused:target, #confused:has(#confused-still:target), svg:has(#confused:target, #confused-still:target) #puzzled-face { display: inline }
+    svg:has(#confused:target, #confused-still:target) :is(#mouth, #arm-left) { display: none }
+    svg:has(#confused:target, #confused-still:target) #head {
+      transform-origin: 160px 169px;
+      transform: rotate(-9deg);
+      animation: none;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      svg:has(#confused:target, #confused-still:target) #head { animation: tilt 420ms ease-out }
+      #confused:target #paw {
+        transform-origin: 80px 210px;
+        animation: scratch 1.1s ease-in-out;
+      }
+      #confused:target ~ #question {
+        transform-origin: 267px 99px;
+        animation: wonder 480ms ease-out both;
+      }
+    }
+    @keyframes tilt {
+      from { transform: rotate(0deg) }
+      70% { transform: rotate(-12deg) }
+    }
+    @keyframes scratch {
+      0% { transform: rotate(-24deg) }
+      34%, 60%, 86% { transform: rotate(5deg) }
+      47%, 73% { transform: rotate(-4deg) }
+      100% { transform: rotate(0deg) }
+    }
+    @keyframes wonder {
+      0%, 35% { opacity: 0; transform: scale(.25) }
+      80% { opacity: 1; transform: scale(1.15) }
+      100% { transform: scale(1) }
+    }
+    svg:has(#confused-still:target) * { animation: none !important }
+    /* URL fragments select a pose while keeping one set of body layers. */
+    .pose { display: none }
+    svg:has(#mera-still:target) * { animation: none !important }
+    svg:has(.curious:target) .curious,
+    svg:has(.surprise:target) .surprise,
+    svg:has(.cheer:target) .cheer,
+    svg:has(.sleep:target) .sleep,
+    svg:has(.cry:target) .cry,
+    svg:has(.proud:target) .proud,
+    svg:has(.laugh:target) .laugh,
+    svg:has(.shy:target) .shy,
+    svg:has(.win:target) .win { display: inline }
+
+    svg:has(:is(.cheer,.laugh,.win):target) #smile { display: inline }
+    svg:has(:is(.cheer,.laugh,.win):target) #smile path:first-child,
+    svg:has(:is(.sleep,.cry,.shy,.proud,.win,.cheer,.laugh):target) :is(#eye-left,#eye-right),
+    svg:has(:is(.curious,.surprise,.sleep,.cry):target) #mouth,
+    svg:has(:is(.cheer,.cry,.shy,.proud,.laugh,.win,.surprise):target) :is(#arm-left,#arm-right),
+    svg:has(.sleep:target) #arm-left,
+    svg:has(.win:target) #shadow { display: none }
+
+    svg:has(.curious:target) #question { translate: 13px -9px }
+    #head { transform-origin: 160px 169px }
+    #mera { transform-origin: 160px 315px }
+    svg:has(.curious:target) #head { animation: none; transform: rotate(11deg) }
+    svg:has(.proud:target) #face { transform: translateY(-13px) }
+    svg:has(.shy:target) #face { transform: translateY(8px) }
+    svg:has(:is(.sleep,.cry):target) #mera { transform: scale(1,.92) }
+    svg:has(:is(.sleep,.cry,.laugh):target) :is(#foot-left,#foot-right) { display: none }
+    svg:has(.laugh:target) #mera { transform: rotate(-5deg) }
+    svg:has(.win:target) #foot-left { transform-origin: 120px 296px; transform: rotate(38deg) }
+    svg:has(.win:target) #foot-right { transform-origin: 200px 296px; transform: rotate(-38deg) }
+
+    @media (prefers-reduced-motion: no-preference) {
+      svg:has(.curious:target) #head { animation: peek 1.3s ease-in-out }
+      svg:has(.curious:target) #question { animation: wonder .6s ease-out; transform-origin: 269px 96px }
+      svg:has(.surprise:target) #mera { animation: gasp .8s ease-out }
+      svg:has(.cheer:target) #fists { animation: pump .38s ease-in-out 3 }
+      svg:has(.sleep:target) #head { animation: nod 3.8s ease-in-out infinite }
+      svg:has(.sleep:target) #zzz { animation: dream 2.8s ease-out infinite }
+      svg:has(.cry:target) #tears { animation: tears 1s ease-in 3 }
+      svg:has(.proud:target) #mera { animation: pose 1.2s ease-out }
+      svg:has(.laugh:target) #head { animation: giggle .32s ease-in-out 5 }
+      svg:has(.shy:target) #head { animation: hide .85s ease-in-out }
+      svg:has(.win:target) #trophy { animation: hoist 1.1s ease-out; transform-origin: 232px 201px }
+    }
+    @keyframes peek { 0% { transform: rotate(0) } 45% { transform: rotate(15deg) } }
+    @keyframes gasp { 28% { transform: translateY(-9px) rotate(5deg) } 65% { transform: scale(1.05,.93) } }
+    @keyframes pump { 50% { transform: translateY(-20px) } }
+    @keyframes nod { 50% { transform: translateY(8px) rotate(-8deg) } }
+    @keyframes dream { from { transform: translate(-6px,22px); opacity: 0 } 50% { opacity: 1 } to { transform: translateY(-12px); opacity: 0 } }
+    @keyframes tears { from { transform: translateY(-3px) } to { transform: translateY(13px); opacity: .2 } }
+    @keyframes pose { 35% { transform: scale(1.05,1.026) } }
+    @keyframes giggle { 50% { transform: translateY(9px) rotate(4deg) } }
+    @keyframes hide { 45% { transform: translateY(12px) rotate(-6deg) } }
+    @keyframes hoist { 0% { transform: translate(-6px, 14px) rotate(3deg) scale(.82) } 38% { transform: rotate(-5deg) } 65% { transform: rotate(1deg) } }
+    svg:has(.still:target) * { animation: none !important }
+  </style>
+  <g id="curious" class="curious"><g id="curious-still" class="curious still"/></g>
+  <g id="surprise" class="surprise"><g id="surprise-still" class="surprise still"/></g>
+  <g id="cheer" class="cheer"><g id="cheer-still" class="cheer still"/></g>
+  <g id="sleep" class="sleep"><g id="sleep-still" class="sleep still"/></g>
+  <g id="cry" class="cry"><g id="cry-still" class="cry still"/></g>
+  <g id="proud" class="proud"><g id="proud-still" class="proud still"/></g>
+  <g id="laugh" class="laugh"><g id="laugh-still" class="laugh still"/></g>
+  <g id="shy" class="shy"><g id="shy-still" class="shy still"/></g>
+  <g id="win" class="win"><g id="win-still" class="win still"/></g>
+  <g id="mera-still"/>
+  <g id="idle-still" class="still"/>
+  <!-- Left and right refer to screen sides. Suggested rotation centers use viewBox coordinates. -->
+  <g id="shadow" inkscape:groupmode="layer" inkscape:label="shadow" fill="#A7BCDE" opacity=".65">
+    <ellipse cx="160" cy="320" rx="98" ry="10"/>
+  </g>
+  <g id="mera" inkscape:groupmode="layer" inkscape:label="mera" data-pivot="160 319" fill="#FFF9F3" stroke="#081331" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    <g id="tail" inkscape:groupmode="layer" inkscape:label="tail" data-pivot="223 280">
+      <path d="M213 276 Q246 288 255 266 C262 250 284 260 275 278 Q259 306 215 294Z"/>
+      <path fill="#EEE4DF" stroke="none" d="M235 291 Q263 292 275 270 Q270 297 235 294Z"/>
+    </g>
+    <g id="foot-left" inkscape:groupmode="layer" inkscape:label="foot-left" data-pivot="120 296">
+      <path d="M101 282 Q98 303 106 315 C109 321 131 321 134 315 L141 289Z"/>
+    </g>
+    <g id="foot-right" inkscape:groupmode="layer" inkscape:label="foot-right" data-pivot="200 296">
+      <path d="M219 282 Q222 303 214 315 C211 321 189 321 186 315 L179 289Z"/>
+    </g>
+    <g id="body" inkscape:groupmode="layer" inkscape:label="body" data-pivot="160 283">
+      <path d="M102 177 Q160 150 218 177 C235 206 253 247 235 275 C213 310 107 310 85 275 C67 247 85 206 102 177Z"/>
+      <path stroke="none" fill="#EEE4DF" d="M81 260 C102 298 217 299 239 251 C239 313 94 316 81 260Z"/>
+    </g>
+    <g id="arm-left" inkscape:groupmode="layer" inkscape:label="arm-left" data-pivot="94 194">
+      <path d="M85 181 C74 194 45 223 56 239 Q68 255 81 236 L99 208 Q113 182 85 181Z"/>
+      <path fill="#EEE4DF" stroke="none" d="M56 230 Q63 249 83 229 Q66 258 56 235Z"/>
+    </g>
+    <g id="arm-right" inkscape:groupmode="layer" inkscape:label="arm-right" data-pivot="226 194">
+      <path d="M235 181 C246 194 275 223 264 239 Q252 255 239 236 L221 208 Q207 182 235 181Z"/>
+      <path fill="#EEE4DF" stroke="none" d="M264 230 Q257 249 237 229 Q254 258 264 235Z"/>
+    </g>
+    <g id="scarf-wrap" inkscape:groupmode="layer" inkscape:label="scarf-wrap" data-pivot="160 181" fill="#8CCAF1">
+      <path d="M77 158 Q65 165 73 178 C61 210 118 214 160 214 Q269 215 247 177 Q254 163 243 158Z"/>
+      <path fill="#599DD0" stroke="none" d="M73 188 Q119 217 246 185 C252 220 75 222 73 188Z"/>
+      <path stroke="#589DCF" stroke-width="3" fill="none" d="M75 178 Q93 191 122 191 M151 199 Q178 199 193 194 M245 177 L228 185"/>
+    </g>
+    <g id="head" inkscape:groupmode="layer" inkscape:label="head" data-pivot="160 169">
+      <g id="ear-left" inkscape:groupmode="layer" inkscape:label="ear-left" data-pivot="101 76">
+        <path d="M81 91 Q76 32 95 30 Q107 29 135 56 L111 94Z"/>
+        <path stroke-width="2" fill="#FFC6B9" d="M92 69 Q91 45 97 44 Q103 44 116 56Z"/>
+      </g>
+      <g id="ear-right" inkscape:groupmode="layer" inkscape:label="ear-right" data-pivot="219 76">
+        <path d="M239 91 Q244 32 225 30 Q213 29 185 56 L209 94Z"/>
+        <path stroke-width="2" fill="#FFC6B9" d="M228 69 Q229 45 223 44 Q217 44 204 56Z"/>
+      </g>
+      <g id="head-base" inkscape:groupmode="layer" inkscape:label="head-base">
+        <path stroke="none" d="M65 132 C65 99 87 56 122 48 Q160 38 198 48 C233 56 255 99 255 132 C255 202 65 202 65 132Z"/>
+        <path fill="#EFE6E0" stroke="none" d="M66 132 C77 191 247 191 254 122 C269 202 66 202 66 132Z"/>
+        <path fill="none" d="M122 48 Q160 38 198 48 M239 80 Q255 106 255 132 C255 202 65 202 65 132 Q65 106 81 80"/>
+      </g>
+      <g id="face" inkscape:groupmode="layer" inkscape:label="face" stroke="none" fill="#081331">
+        <g id="blush" inkscape:groupmode="layer" inkscape:label="blush" fill="#FFC2B4">
+          <ellipse cx="106" cy="133" rx="13" ry="8"/>
+          <ellipse cx="214" cy="133" rx="13" ry="8"/>
+        </g>
+        <g fill="none" stroke="#081331" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path class="pose cheer laugh" d="M114 104 L133 116 L114 126 M206 104 L187 116 L206 126"/>
+          <path class="pose proud sleep shy cry" d="M114 112 Q125 124 137 112 M183 112 Q195 124 206 112"/>
+          <path class="pose shy" stroke="#FA796E" d="M99 126 l-6 12 M109 126 l-6 12 M119 126 l-6 12 M207 126 l-6 12 M217 126 l-6 12 M227 126 l-6 12"/>
+          <ellipse class="pose curious sleep surprise" cx="160" cy="139" rx="10" ry="12" fill="#FFBDAD"/>
+          <g class="pose cry">
+            <path d="M146 146 Q160 124 174 146"/>
+            <path id="tears" stroke="#49B6EE" stroke-width="10" d="M122 124 q-9 9 0 17 t0 17 M198 124 q9 9 0 17 t0 17"/>
+          </g>
+          <path class="pose win" fill="#FFD343" stroke-width="3.5" d="M125 94 Q130 108 143 112 Q130 117 125 132 Q120 117 107 112 Q120 108 125 94Z M195 94 Q200 108 213 112 Q200 117 195 132 Q190 117 177 112 Q190 108 195 94Z"/>
+        </g>
+        <g id="eye-left" inkscape:groupmode="layer" inkscape:label="eye-left" data-pivot="126 117"><circle cx="126" cy="117" r="8.5"/></g>
+        <g id="eye-right" inkscape:groupmode="layer" inkscape:label="eye-right" data-pivot="194 117"><circle cx="194" cy="117" r="8.5"/></g>
+        <g id="nose" inkscape:groupmode="layer" inkscape:label="nose"><path d="M155 122 C155 119 165 119 165 122 Q160 130 155 122Z"/></g>
+        <g id="smile" fill="none" stroke="#081331" stroke-width="4.5">
+          <path d="M116 118 Q126 102 136 118 M184 118 Q194 102 204 118"/>
+          <path fill="#FFB6AC" stroke-width="3.4" d="M147 132 Q160 137 173 132 C174 156 146 156 147 132Z"/>
+        </g>
+        <g id="puzzled-face" fill="none" stroke="#081331" stroke-width="4" stroke-linecap="round">
+          <path d="M110 95 Q122 95 129 84 M191 84 Q198 95 210 95"/>
+          <path d="M145 142 Q150 132 155 139 T165 139 T175 142"/>
+        </g>
+        <g id="mouth" inkscape:groupmode="layer" inkscape:label="mouth" data-pivot="160 129">
+          <path fill="none" stroke="#081331" stroke-width="3.4" d="M160 124 V128 M144 129 Q152 139 160 128 Q168 139 176 129"/>
+        </g>
+      </g>
+      <g id="beret" inkscape:groupmode="layer" inkscape:label="beret" data-pivot="171 59" fill="#76C572">
+        <path fill="#428F60" d="M131 45 Q136 65 194 64 Q207 62 209 51Z"/>
+        <path d="M130 46 C113 20 192 10 210 41 C227 68 140 54 130 46Z"/>
+        <path fill="#53A261" stroke="none" d="M131 40 C150 51 213 59 202 34 C233 62 137 54 131 40Z"/>
+        <path stroke-width="3" d="M175 29 Q182 10 187 16 Q190 18 180 30Z"/>
+      </g>
+    </g>
+    <g id="scarf-ends" inkscape:groupmode="layer" inkscape:label="scarf-ends" fill="#8CCAF1" data-pivot="201 184">
+      <g id="scarf-back" inkscape:groupmode="layer" inkscape:label="scarf-back" data-pivot="197 186">
+        <path fill="#609FD0" d="M191 189 L185 237 Q185 243 194 242 L210 242 L211 185Z"/>
+      </g>
+      <g id="scarf-front" inkscape:groupmode="layer" inkscape:label="scarf-front" data-pivot="205 184">
+        <path d="M183 185 Q187 177 205 175 C227 170 228 229 235 244 Q236 249 228 249 L203 253 Q197 253 197 245 Q199 189 183 185Z"/>
+        <path fill="#5B9FD2" stroke="none" d="M191 181 Q211 177 211 209 Q207 188 191 181 M199 232 Q203 246 232 240 L233 246 L201 251 Q198 251 199 232Z"/>
+      </g>
+    </g>
+    <g class="pose win" id="trophy">
+      <path d="M227 195 Q257 178 258 138 Q270 117 287 139 Q282 195 241 216 Q219 222 227 195Z"/>
+      <g fill="#FFC12C">
+        <path d="M249 76 C210 48 210 117 251 111 M288 76 C319 48 319 117 286 111"/>
+        <path d="M263 118 H276 V146 H263Z"/>
+        <path d="M241 67 H298 Q297 126 269 126 Q241 126 241 67Z"/>
+        <path d="M252 142 H286 L292 153 H246Z"/>
+        <path fill="#FFF4AD" stroke="#CC8000" stroke-width="2" d="M269 77 L275 88 L287 90 L278 99 L280 111 L269 105 L258 111 L260 99 L251 90 L263 88Z"/>
+      </g>
+    </g>
+    <g class="pose cheer win" id="fists">
+      <path d="M94 218 Q62 213 65 183 Q64 166 78 166 Q87 157 95 169 Q113 170 107 190 L110 204 Q110 220 94 218Z"/>
+      <path class="pose cheer" d="M226 218 Q258 213 255 183 Q256 166 242 166 Q233 157 225 169 Q207 170 213 190 L210 204 Q210 220 226 218Z"/>
+    </g>
+    <g class="pose sleep cry laugh">
+      <ellipse cx="112" cy="298" rx="28" ry="30"/>
+      <ellipse cx="208" cy="298" rx="28" ry="30"/>
+      <g fill="#FFBBAF" stroke="none">
+        <circle cx="112" cy="305" r="11"/><circle cx="99" cy="291" r="4"/><circle cx="112" cy="285" r="4"/><circle cx="125" cy="291" r="4"/>
+        <circle cx="208" cy="305" r="11"/><circle cx="195" cy="291" r="4"/><circle cx="208" cy="285" r="4"/><circle cx="221" cy="291" r="4"/>
+      </g>
+    </g>
+    <path class="pose sleep cry shy surprise" d="M76 214 Q61 183 99 138 Q120 124 128 146 Q134 158 116 168 L100 211 Q90 225 76 214Z"/>
+    <path class="pose cry shy surprise" d="M244 214 Q259 183 221 138 Q200 124 192 146 Q186 158 204 168 L220 211 Q230 225 244 214Z"/>
+    <path class="pose laugh" d="M86 211 C61 238 118 252 146 240 Q165 220 137 213Z M234 211 C259 238 202 252 174 240 Q155 220 183 213Z"/>
+    <path class="pose proud" d="M100 194 Q42 208 83 244 Q110 261 109 230 L96 222 Q126 202 100 194Z M220 194 Q278 208 237 244 Q210 261 211 230 L224 222 Q194 202 220 194Z"/>
+    <path class="pose proud" fill="#FFCF35" d="M273 64 Q277 83 291 86 Q277 91 273 108 Q268 91 255 86 Q268 83 273 64Z"/>
+    <path class="pose sleep" id="zzz" fill="none" stroke-width="6" d="M263 96 h13 l-13 14 h13 M276 65 h16 l-16 17 h16 M286 28 h21 l-21 22 h21"/>
+    <path class="pose surprise" stroke="#FFAE08" stroke-width="10" d="M262 56 l8 -25 M274 68 l23 -16 M277 84 l22 1"/>
+  </g>
+  <!-- Keep the raised paw in front of the scarf and ear. -->
+  <g id="confused">
+    <g id="confused-still"/>
+    <g id="paw" stroke="#081331" stroke-width="4" fill="#FFF9F3">
+      <path d="M91 208 C89 226 64 232 56 210 Q38 167 55 125 Q58 110 70 109 C77 99 88 103 87 112 Q99 112 95 124 Q103 135 85 144 Q76 174 91 208Z"/>
+      <path fill="#EEE4DF" stroke="none" d="M56 203 Q70 226 89 205 Q88 219 75 221 Q61 222 56 203Z"/>
+    </g>
+  </g>
+    <g id="question" class="pose curious" fill="#E99808">
+      <path d="M250 52 C251 28 291 29 289 53 C288 67 269 66 269 79" fill="none" stroke="#E99808" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="269" cy="96" r="6.5"/>
+    </g>
+</svg>

@@ -64,6 +64,7 @@ func SanitizeExercises(exercises []Exercise) []Exercise {
 				}
 			}
 			ex.Content = cloned
+			prepareEnglishQuestion(&ex)
 		}
 		sanitized[i] = ex
 	}
@@ -158,6 +159,7 @@ type SubmitExerciseAnswerRequest struct {
 
 // SubmitExerciseAnswerResponse returns validation, correction, and reward feedback
 type SubmitExerciseAnswerResponse struct {
+	Translation string `json:"translation,omitempty"`
 	IsCorrect          bool       `json:"is_correct"`
 	CorrectAnswer      string     `json:"correct_answer"`
 	Explanation        *string    `json:"explanation,omitempty"`

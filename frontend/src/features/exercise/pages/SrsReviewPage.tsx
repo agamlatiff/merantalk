@@ -29,6 +29,7 @@ export const SrsReviewPage = () => {
     selectedTokens,
     selectedOptionValue,
     textInput,
+    feedback,
     submittedResult,
     submitError,
     showHint,
@@ -123,7 +124,7 @@ export const SrsReviewPage = () => {
     return (
       <ExerciseSessionStatusView
         mode="status"
-        emotion="celebrate"
+        emotion="proud"
         title="Sesi Ulasan Kesalahan Tuntas!"
         message={`Kamu baru mengulas ${reviewedCount || initialCount} soal dengan ${firstTryCorrectCount} tepat langsung pada percobaan pertama. Jadwal ulasan berikutnya sudah diperbarui.`}
         primaryLabel="Kembali ke Peta Belajar"
@@ -139,8 +140,8 @@ export const SrsReviewPage = () => {
     return (
       <ExerciseSessionStatusView
         mode="status"
-        emotion="celebrate"
-        title="Semua Soal Terkendali!"
+        emotion="welcome"
+        title="Belum Ada Jadwal Ulasan"
         message="Saat ini belum ada soal salah yang perlu diulas. Terus lanjutkan pelajaran di peta belajar atau asah hafalan lewat Flashcard."
         primaryLabel="Kembali ke Peta Belajar"
         primaryVariant="blue"
@@ -217,6 +218,7 @@ export const SrsReviewPage = () => {
       </main>
 
       <LessonFeedbackFooter
+        feedback={feedback}
         submittedResult={submittedResult}
         resolvedCorrectAnswer={resolvedCorrectAnswer}
         exerciseType={currentExercise.exercise_type}

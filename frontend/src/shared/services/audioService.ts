@@ -1,3 +1,4 @@
+import { meraVoice } from '@/shared/services/meraVoice'
 /**
  * [DOMAIN: AUDIO SERVICE & SOUNDSCAPE SYNTHESIZER]
  * Hardware & Web Audio API synthesizer driver for CodeAbroad.
@@ -162,6 +163,7 @@ class AudioService {
   private activeSoundscapeTrack: SoundscapeTrack = 'universal'
   private isUnlocked: boolean = false
   private isBgmActive: boolean = false
+  private releaseVoice?: () => void
   private activeUtterance: SpeechSynthesisUtterance | null = null
   private activeHtmlAudio: HTMLAudioElement | null = null
   private resolvedAudioUrlCache = new Map<string, string>()
@@ -227,6 +229,7 @@ class AudioService {
     if (typeof document === 'undefined') return
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
+        meraVoice.stop()
         this.soundscape?.stop()
         if (this.ctx && this.ctx.state === 'running') {
           void this.ctx.suspend().catch(() => {})
@@ -631,6 +634,7 @@ class AudioService {
     rate = 0.88,
     audioUrl?: string
   ): void {
+    this.releaseVoice?.()
     this.clearSpeechTimers()
     this.speechSequenceId += 1
     const seq = this.speechSequenceId
@@ -646,6 +650,13 @@ class AudioService {
       onEnd?.()
       return
     }
+
+    const release = meraVoice.hold()
+    this.releaseVoice = release
+    const finish = onEnd
+    const fail = onError
+    onEnd = () => { release(); finish?.() }
+    onError = reason => { release(); fail?.(reason) }
 
     const startWebSpeechFallback = () => {
       if (seq !== this.speechSequenceId) return
@@ -840,6 +851,7 @@ class AudioService {
   }
 
   public stopSpeech(): void {
+    this.releaseVoice?.()
     this.speechSequenceId += 1
     this.clearSpeechTimers()
     this.activeUtterance = null

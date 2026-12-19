@@ -13,7 +13,7 @@ import { KodiCharacter } from '@/shared/components/ui/KodiCharacter'
 import { getGuestTotalXp, useGuestTrialStore } from '@/features/auth/store/guestTrialStore'
 
 const CONVERSION_HIGHLIGHTS = [
-  'Simpan progres Unit 1, kosakata & tata bahasa permanen',
+  'Simpan progres belajar, kosakata & tata bahasa permanen',
   'Kumpulkan XP, jaga Streak harian & buka seluruh unit lanjutan',
   'Aktifkan Misi Harian & jadwal ulang materi otomatis',
 ] as const
@@ -73,7 +73,7 @@ export const GuestConversionSidebarCard = () => {
                 <Fire weight="fill" className="w-4 h-4 text-orange-500" />
                 <span>{completedCount} Misi</span>
               </div>
-              <p className="text-[10px] font-bold text-orange-700/80">Unit 1 Selesai</p>
+              <p className="text-[10px] font-bold text-orange-700/80">Unit Awal Selesai</p>
             </div>
           </div>
         )}

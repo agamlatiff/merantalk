@@ -14,22 +14,6 @@ export type KodiStudyEmotion =
   | 'clock'
   | 'cheering'
 
-const KODI_STUDY_EMOTION_SET: ReadonlySet<string> = new Set<KodiStudyEmotion>([
-  'curious',
-  'reading',
-  'idea',
-  'polite',
-  'explaining',
-  'listening',
-  'writing',
-  'chatting',
-  'clock',
-  'cheering',
-])
-
-export const isKodiStudyEmotion = (emotion: string): emotion is KodiStudyEmotion =>
-  KODI_STUDY_EMOTION_SET.has(emotion)
-
 export const MASCOT_TOKENS = {
   name: 'Mera',
   species: 'Language Companion',

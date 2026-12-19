@@ -1,0 +1,355 @@
+.mera-lab {
+  min-height: 100dvh;
+  background: #f4f7fc;
+  color: #172747;
+  padding: 26px clamp(12px, 4vw, 54px) 44px;
+  font: 700 14px var(--font-brand, system-ui);
+}
+.mera-lab header,
+.lab-grid {
+  max-width: 1130px;
+  margin: auto;
+}
+.mera-lab header,
+.lab-bar,
+.mera-lab h2,
+.lab-row,
+.mera-lab button,
+.lab-mark {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.mera-lab header,
+.lab-bar {
+  justify-content: space-between;
+}
+.mera-lab header {
+  margin-bottom: 22px;
+}
+.mera-lab h1 {
+  font-size: clamp(19px, 3vw, 28px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+.lab-mark {
+  background: #3064ec;
+  border-radius: 14px;
+  color: white;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  box-shadow: 0 3px #1f49b5;
+}
+.lab-tag,
+.mera-lab small,
+.lab-status {
+  font-size: 12px;
+  background: #ecf2ff;
+  color: #315ac8;
+  border-radius: 20px;
+  padding: 5px 11px;
+  font-weight: 850;
+  margin-left: auto;
+}
+.lab-tag {
+  letter-spacing: 0.12em;
+  border: 1px solid #d6e1fd;
+}
+.lab-grid {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  gap: 20px;
+}
+.lab-controls {
+  display: grid;
+  gap: 18px;
+}
+.mera-lab section {
+  min-width: 0;
+  background: white;
+  border: 1px solid #dce4f0;
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 4px 0 #e3eaf6;
+}
+.mera-lab h2 {
+  font-size: 18px;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  margin: 0 0 15px;
+}
+.mera-lab h2 > svg {
+  color: #3169f3;
+  font-size: 22px;
+}
+.mera-lab button {
+  justify-content: center;
+  border: 1.5px solid #dce4ef;
+  border-radius: 13px;
+  min-height: 42px;
+  cursor: pointer;
+  font-weight: 800;
+  box-shadow: 0 2px #e6ebf4;
+  background: white;
+}
+.mera-lab button:hover {
+  border-color: #88aaff;
+}
+.mera-lab button:active {
+  transform: translateY(1px);
+}
+.mera-lab button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.mera-lab button[aria-pressed='true'] {
+  color: #2251c6;
+  background: #edf4ff;
+  border-color: #4878ff;
+  box-shadow: 0 2px #4878ff;
+}
+.mera-lab button:focus-visible {
+  outline: 3px solid #3f7df4;
+  outline-offset: 3px;
+}
+.lab-poses {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.lab-poses button {
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  padding: 6px 0 9px;
+}
+.lab-poses img {
+  height: 62px;
+  width: 100%;
+  object-fit: contain;
+}
+.lab-muted {
+  margin-left: auto;
+  width: 43px;
+}
+.lab-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.lab-sim {
+  grid-column: 1/-1;
+}
+.lab-sim .lab-row {
+  grid-template-columns: repeat(7, 1fr);
+}
+.lab-sim button svg {
+  color: #346bf1;
+  font-size: 20px;
+  stroke-width: 14;
+}
+.lab-sim button:first-child svg {
+  color: #079468;
+}
+.lab-sim button:nth-child(3) svg {
+  color: #dc4862;
+}
+.lab-sim button:nth-last-child(-n + 2) svg {
+  color: #e78609;
+}
+.lab-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.lab-toggle {
+  display: flex;
+  background: #f0f4fa;
+  border-radius: 14px;
+  padding: 4px;
+  gap: 3px;
+}
+.mera-lab .lab-toggle button {
+  padding: 0 12px;
+  min-height: 34px;
+  background: none;
+  border: 0;
+  color: #566789;
+  box-shadow: none;
+  border-radius: 10px;
+}
+.mera-lab .lab-toggle button[aria-pressed='true'] {
+  background: #3064ec;
+  color: white;
+  box-shadow: 0 2px #2148b6;
+}
+.lab-view {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 360px;
+  overflow: hidden;
+  width: 100%;
+  margin: auto;
+  border-radius: 19px;
+  background:
+    radial-gradient(#a8cee872 1px, transparent 1.5px) 0 0/19px 19px,
+    linear-gradient(160deg, #e2f4ff, #edeeff);
+}
+.lab-status,
+.lab-reset {
+  position: absolute;
+  top: 14px;
+  z-index: 2;
+}
+.lab-status {
+  left: 14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: white;
+  color: #355078;
+}
+.lab-status:before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #28bd89;
+}
+.lab-reset {
+  right: 14px;
+  width: 42px;
+  color: #3064ec;
+}
+.lab-sky {
+  position: relative;
+  width: min(78%, 335px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.lab-sky:before {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: #ffffff80;
+  border: 2px solid #ffffffb0;
+  box-shadow: 0 0 0 22px #ffffff30;
+}
+.lab-actor {
+  width: 89%;
+  aspect-ratio: 16/17;
+}
+.lab-sky > svg {
+  position: absolute;
+  color: #ffbb35;
+  left: 1%;
+  top: 25%;
+}
+.lab-sky > svg:nth-child(2) {
+  left: 93%;
+  top: 66%;
+  color: #5996ff;
+}
+.lab-sky > svg:nth-child(3) {
+  left: 88%;
+  top: 16%;
+}
+.lab-view h2 {
+  position: absolute;
+  bottom: 18px;
+  margin: 0;
+  font-size: 21px;
+}
+.mera-lab p {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #687393;
+}
+@media (max-width: 950px) {
+  .lab-grid {
+    grid-template-columns: 1fr;
+  }
+  .lab-view {
+    min-height: 420px;
+  }
+  .lab-sim .lab-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .mera-lab {
+    padding-top: 14px;
+    font-size: 12px;
+  }
+  .mera-lab section {
+    padding: 12px;
+    border-radius: 18px;
+  }
+  .lab-grid,
+  .lab-controls {
+    gap: 13px;
+  }
+  .lab-view {
+    min-height: 300px;
+  }
+  .lab-sky {
+    width: min(72%, 218px);
+  }
+  .lab-view h2 {
+    bottom: 9px;
+    font-size: 17px;
+  }
+  .lab-poses {
+    gap: 6px;
+  }
+  .lab-poses img {
+    height: 46px;
+  }
+  .lab-poses button {
+    font-size: 10px;
+  }
+  .mera-lab .lab-toggle button {
+    padding: 0 8px;
+  }
+  .lab-sim .lab-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .lab-bar strong {
+    font-size: 11px;
+  }
+}
+.lab-device {
+  display: contents;
+}
+.lab-device.framed {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 32px;
+  border: 6px solid #304365;
+  background: #edf6ff;
+  container-type: inline-size;
+}
+.lab-device.framed .lab-sky {
+  width: min(80cqw, 560px);
+}
+.lab-view h2 small {
+  font-size: 13px;
+  color: #465b7e;
+}
+
+.lab-conversation select,.lab-conversation button {
+  background:#f3f7ff;
+  border-radius:12px;
+  border:1px solid #ccdffa;
+  padding:10px;
+  font-size:14px;
+  font-weight:700;
+  max-width:100%;
+}
+.lab-conversation button:disabled{opacity:.5}

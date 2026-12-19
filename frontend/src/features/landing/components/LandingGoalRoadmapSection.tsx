@@ -219,7 +219,7 @@ const GOAL_ROADMAPS: readonly GoalRoadmapConfig[] = [
         timeframe: 'Minggu 1–2',
         title: 'Pemetaan Level & Penutupan Celah Dasar',
         description:
-          'Mulai dari Unit 1 atau ikuti penempatan awal untuk mengunci daftar aksara, partikel, dan pola dasar sesuai standar ujian.',
+          'Mulai dari unit awal atau ikuti penempatan awal untuk mengunci daftar aksara, partikel, dan pola dasar sesuai standar ujian.',
         outcome: 'Peta kelemahan & prioritas materi tersusun jelas per unit.',
       },
       {
@@ -246,7 +246,7 @@ const GOAL_ROADMAPS: readonly GoalRoadmapConfig[] = [
     TabIcon: Compass,
     meraFigure: 'sensei',
     meraMood: 'excited',
-    meraBadge: 'Unit 1',
+    meraBadge: 'Unit Awal',
     badgeLabel: 'Ramah Pemula Tanpa Pengalaman',
     personaHeadline: 'Dipandu pelan dari bunyi pertama hingga berani merangkai kalimat',
     personaSummary:
@@ -338,7 +338,7 @@ export const LandingGoalRoadmapSection = () => {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated && Boolean(s.user))
   const primaryCtaPath =
     isAuthenticated && user ? (user.is_onboarded ? '/curriculum' : '/onboarding') : '/curriculum'
-  const primaryCtaLabel = isAuthenticated && user ? 'Lanjut Belajar' : 'Mulai Unit 1 Gratis'
+  const primaryCtaLabel = isAuthenticated && user ? 'Lanjut Belajar' : 'Mulai Unit Awal Gratis'
 
   const activeGoal =
     GOAL_ROADMAPS.find((goal) => goal.id === activeGoalId) ?? GOAL_ROADMAPS[0]
@@ -600,7 +600,7 @@ export const LandingGoalRoadmapSection = () => {
         {/* C. Clean Bottom Action Bar */}
         <div className="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4 pt-1 border-t border-blue-200/60">
           <p className="text-xs sm:text-sm text-[#475569] text-center sm:text-left pt-3 sm:pt-4">
-            Unit 1 terbuka gratis tanpa login · Target belajar bisa diubah kapan saja.
+            Unit Awal terbuka gratis tanpa login · Target belajar bisa diubah kapan saja.
           </p>
 
           <div className="w-full sm:w-auto flex flex-col min-[380px]:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:pt-4">

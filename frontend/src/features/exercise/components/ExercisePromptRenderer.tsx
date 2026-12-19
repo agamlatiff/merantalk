@@ -1,3 +1,4 @@
+import { BLANK_TOKEN_REGEX, formatSentenceTemplateWithBlank } from '../utils/sentenceTemplate'
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { KanaTracingPad } from '@/features/curriculum/components/kana/KanaTracingPad'
 import type { CurriculumExercise } from '@/features/curriculum/types/curriculum'
@@ -61,7 +62,6 @@ interface ExercisePromptRendererProps {
 const isImeComposing = (event: { isComposing?: boolean; keyCode?: number }) =>
   Boolean(event.isComposing || event.keyCode === 229)
 
-const BLANK_TOKEN_REGEX = /\[blank\]|_{3,}|(?<!\S)_{2,}(?!\S)/g
 
 const containsBlankToken = (text: string): boolean =>
   /\[blank\]|_{3,}|(?<!\S)_{2,}(?!\S)/.test(text)
@@ -74,8 +74,16 @@ const normalizePromptComparison = (text: string): string =>
     .trim()
     .toLowerCase()
 
+// Match legacy prompts while older curriculum responses are still cached.
+const correctedPrompts = new Map([
+  ["Ketik kata tanya satu kata Prancis untuk 'di mana' (atau 'di sana' — ketik 'où'):", "Ketik kata tanya bahasa Prancis untuk 'di mana'. Perhatikan aksennya."],
+  ['Dengarkan kata berikut yang dimulai huruf R Amerika tanpa getar:', 'Dengarkan dan pilih kata yang kamu dengar.'],
+  ['Ucapkan kalimat lengkap menyebutkan dan mengeja huruf awal namamu:', 'Tirukan kalimat Raka, termasuk ejaan namanya.'],
+  ['Sebutkan dua kata harian dengan pelafalan R Amerika:', 'Ulangi ketiga kata sesuai urutan dalam rekaman.'],
+])
+
 const formatPromptText = (prompt: string, sentenceTemplate?: string): string => {
-  let cleaned = prompt.trim()
+  let cleaned = correctedPrompts.get(prompt.trim()) ?? prompt.trim()
   if (sentenceTemplate && cleaned.includes(':')) {
     const colonIdx = cleaned.indexOf(':')
     const instructionPart = cleaned.slice(0, colonIdx).trim()
@@ -90,33 +98,6 @@ const formatPromptText = (prompt: string, sentenceTemplate?: string): string => 
     }
   }
   return cleaned.replace(BLANK_TOKEN_REGEX, ' ______ ')
-}
-
-const formatSentenceTemplateWithBlank = (
-  template: string,
-  previewValue: string
-): string => {
-  const normalized = template.replace(BLANK_TOKEN_REGEX, '[blank]')
-  const segments = normalized.split('[blank]')
-  if (segments.length <= 1) return template
-  const blankCount = segments.length - 1
-  if (!previewValue) {
-    return segments.join(' ______ ')
-  }
-  if (blankCount > 1) {
-    const parts = previewValue
-      .split(/\s*[・/／]\s*/)
-      .map((part) => part.trim())
-      .filter(Boolean)
-    if (parts.length === blankCount) {
-      return segments.reduce(
-        (acc, seg, idx) =>
-          idx < blankCount ? `${acc}${seg} 「${parts[idx]}」 ` : `${acc}${seg}`,
-        ''
-      )
-    }
-  }
-  return segments.join(` 「${previewValue}」 `)
 }
 
 const SCRIPT_BADGE_LABELS: Record<string, string> = {
@@ -248,7 +229,7 @@ export const ExercisePromptRenderer = ({
     parsedContent.targetTranslation
   const freeTypingTarget =
     parsedContent.targetTranslation ||
-    parsedContent.translation ||
+    (parsedContent.translation?.startsWith('Gunakan ') ? undefined : parsedContent.translation) ||
     parsedContent.writingMeaning
   const normalizedDisplayText = parsedContent.displayText?.replace(/\s+/g, ' ').trim() ?? ''
   const normalizedAudioText = parsedContent.audioText?.replace(/\s+/g, ' ').trim() ?? ''
@@ -443,9 +424,9 @@ export const ExercisePromptRenderer = ({
               {formatSentenceTemplateWithBlank(fillBlankReadingTemplate, '')}
             </p>
           )}
-          {parsedContent.translation && (
+          {submittedResult && (submittedResult.translation || parsedContent.translation) && (
             <p className="text-sm text-slate-500 font-medium">
-              Artinya: “{parsedContent.translation}”
+              Artinya: “{submittedResult.translation || parsedContent.translation}”
             </p>
           )}
         </div>

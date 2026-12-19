@@ -53,7 +53,7 @@ const FEATURE_STORY_ROWS: ReadonlyArray<FeatureStoryRow> = [
     blobColor: '#E7F5FE',
     blobPath:
       'M 68 88 C 118 22, 265 14, 385 36 C 492 56, 540 128, 526 218 C 512 308, 434 362, 310 356 C 186 350, 56 330, 32 248 C 12 180, 26 144, 68 88 Z',
-    pillLabel: 'Unit 1 Gratis Tanpa Login',
+    pillLabel: 'Unit Awal Gratis Tanpa Login',
     pillAccentColor: '#00B2F7',
     pillPositionClass: '-bottom-4 right-4 sm:right-6',
     renderVisual: () => <CurriculumPathIllustration />,

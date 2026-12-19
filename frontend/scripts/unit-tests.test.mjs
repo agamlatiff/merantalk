@@ -1,5 +1,9 @@
+import { formatSentenceTemplateWithBlank } from '../src/features/exercise/utils/sentenceTemplate.ts'
+import { lines, languages, phrase, greeting, lineIndex, answerMoment, achievement } from '../src/shared/mera/dialogue.ts'
+import { lessonOutcome } from '../src/features/exercise/utils/lessonOutcome.ts'
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
+import { initialFeedback, reactToAnswer } from '../src/features/exercise/utils/meraFeedback.ts'
 
 import {
   resolveSafeRedirectPath,
@@ -841,5 +845,105 @@ describe('parseExerciseContent phonetic_breakdown normalization', () => {
       order_index: 2,
     })
     assert.deepEqual(stringParsed.phoneticBreakdown, ['haɪ', 'ðɛr'])
+  })
+})
+
+describe('Mera lesson feedback', () => {
+  it('varies ten ordinary answers and keeps milestone reactions', () => {
+    let state = initialFeedback
+    const poses = Array.from({length:10},()=>{
+      state = reactToAnswer(state,true,5)
+      return state.pose
+    })
+    assert.deepEqual(poses,['happy','proud','cheer','surprise','laugh','proud','happy','shy','cheer','win'])
+  })
+
+  it('recognizes recovery and resets the combo', () => {
+    let state=reactToAnswer(initialFeedback,true,4)
+    state=reactToAnswer(state,false,1)
+    assert.deepEqual(state,{combo:0,misses:1,pose:'confused'})
+    state=reactToAnswer(state,false,3)
+    assert.equal(state.pose,'curious')
+    assert.deepEqual(reactToAnswer(state,true,1),{combo:1,misses:0,pose:'proud'})
+  })
+
+  it('varies fast answers without repeating or losing milestones',()=>{
+    let state=initialFeedback
+    for(let i=1;i<=40;i++){
+      const next=reactToAnswer(state,true,2)
+      assert.notEqual(next.pose,state.pose)
+      if(i===1) assert.equal(next.pose,'surprise')
+      if(i%10===0) assert.equal(next.pose,'win')
+      else if(i%5===0) assert.equal(next.pose,'laugh')
+      state=next
+    }
+  })
+})
+
+describe('Lesson outcome', () => {
+  it('keeps first-try credit separate from successful corrections', () => {
+    assert.deepEqual(lessonOutcome(['a', 'b', 'c'], ['a', 'a'], 3), {
+      firstCorrect: 2, recovered: 1, total: 3,
+    })
+  })
+  it('does not award corrections for unanswered or still incorrect questions', () => {
+    assert.deepEqual(lessonOutcome(['b'], ['a', 'a'], 3), {
+      firstCorrect: 1, recovered: 0, total: 3,
+    })
+  })
+  it('counts a perfect round without counting duplicate IDs twice', () => {
+    assert.deepEqual(lessonOutcome(['a', 'a', 'b'], [], 2), {
+      firstCorrect: 2, recovered: 0, total: 2,
+    })
+  })
+})
+
+describe('Mera personality', () => {
+  it('has 160 distinct lines and a phrase for every supported language and context', () => {
+    const all = Object.values(lines).flat()
+    assert.equal(new Set(all).size, 160)
+    assert.equal(languages.length, 5)
+    for (const event of Object.keys(lines)) {
+      for (const code of languages) assert.ok(phrase(event, code))
+    }
+    assert.equal(phrase('morning', 'ja-JP'), 'おはよう！')
+    assert.equal(phrase('night', 'unknown'), '')
+  })
+  it('uses the entire set before repeating and handles invalid storage', () => {
+    let last = NaN
+    const indices = Array.from({ length: 10 }, () => (last = lineIndex(last, 10)))
+    assert.equal(new Set(indices).size, 10)
+    assert.equal(lineIndex(last, 10), 0)
+  })
+  it('greets by local time and recognizes a returning learner', () => {
+    assert.deepEqual([0, 5, 11, 17, 22].map(h => greeting(h, false)),
+      ['night', 'morning', 'day', 'evening', 'night'])
+    assert.equal(greeting(9, true), 'return')
+  })
+  it('reacts to struggle, recovery and combos', () => {
+    assert.equal(answerMoment(0, 3, false), 'encourage')
+    assert.equal(answerMoment(0, 1, false), 'wrong')
+    assert.equal(answerMoment(1, 0, true), 'comeback')
+    assert.equal(answerMoment(5, 0, false), 'combo')
+    assert.equal(answerMoment(10, 0, false), 'ten')
+  })
+  it('only celebrates milestones after a verified change', () => {
+    const before = { current_level: 3, streak: 6 }
+    assert.equal(achievement(before, { ...before, streak: 7 }), 'week')
+    assert.equal(achievement(before, { ...before, current_level: 4 }), 'level')
+    assert.equal(achievement(before, before), undefined)
+    assert.equal(achievement(null, before), undefined)
+  })
+})
+
+describe('sentence previews', () => {
+  it('places each German verb part in its own blank', () => {
+    for (const pair of ['lade ... herunter', 'schicke ... zurück', 'ziehen ... ein', 'laden ... ein']) {
+      const [first, second] = pair.split(' ... ')
+      assert.equal(formatSentenceTemplateWithBlank('[blank]X[blank]', pair), ` 「${first}」 X 「${second}」 `)
+    }
+  })
+  it('repeats a single Mandarin answer across blanks', () => {
+    assert.equal(formatSentenceTemplateWithBlank('[blank]不[blank]', '好'), ' 「好」 不 「好」 ')
   })
 })

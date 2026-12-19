@@ -35,7 +35,7 @@ const TRUST_PILLARS: readonly TrustPillar[] = [
     id: 'pillar-guest',
     stickerKind: 'star-target',
     badge: 'Gratis Tanpa Login',
-    title: 'Coba Unit 1 Tanpa Daftar',
+    title: 'Coba Unit Awal Tanpa Daftar',
     description:
       'Peta belajar, audio kalimat, papan aksara, dan dek flashcard bisa langsung dicoba bebas.',
     cardClass: 'border-emerald-200 shadow-[0_5px_0_0_#A7F3D0]',
@@ -87,7 +87,7 @@ export const LandingMethodTrustSection = () => {
 
           <p className="text-base sm:text-[18px] text-[#475569] leading-[1.55] max-w-xl mx-auto lg:mx-0">
             Merantalk membagi materi sertifikasi bahasa menjadi pelajaran singkat 3-5 menit dengan
-            pengantar kosakata yang jelas. Uji Unit 1 secara bebas tanpa login, lalu buat akun
+            pengantar kosakata yang jelas. Coba unit awal secara bebas tanpa login, lalu buat akun
             gratis kapan pun kamu ingin menyimpan progres dan jadwal ulasan.
           </p>
 

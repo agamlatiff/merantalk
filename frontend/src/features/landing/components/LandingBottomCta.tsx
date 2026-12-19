@@ -58,7 +58,7 @@ export const LandingBottomCta = () => {
         </h2>
 
         <p className="text-base sm:text-lg text-blue-100 max-w-xl mx-auto leading-relaxed">
-          Langsung buka peta kurikulum untuk mencoba pelajaran Unit 1 gratis tanpa daftar, atau buat
+          Langsung buka peta kurikulum untuk mencoba pelajaran awal gratis tanpa daftar, atau buat
           akun supaya progresmu tersimpan rapi.
         </p>
 
@@ -67,7 +67,7 @@ export const LandingBottomCta = () => {
             to="/curriculum"
             className="w-full sm:w-auto sm:min-w-[216px] inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-blue-50 text-[#1D4ED8] px-8 py-3.5 sm:py-4 text-base font-brand font-black shadow-[0_5px_0_0_rgba(15,23,42,0.18)] active:translate-y-0.5 active:shadow-none transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1D4ED8]"
           >
-            <span>Coba Unit 1 Gratis</span>
+            <span>Coba Unit Awal Gratis</span>
             <ArrowRight weight="bold" className="w-4 h-4 shrink-0" aria-hidden="true" />
           </Link>
 

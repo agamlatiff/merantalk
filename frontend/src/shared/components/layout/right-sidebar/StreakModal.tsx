@@ -1,3 +1,4 @@
+import { Mera } from '@/shared/components/ui/Mera'
 import type { FC } from 'react'
 import { AccessibleModal } from '@/shared/components/ui/AccessibleModal'
 import {
@@ -61,9 +62,7 @@ export const StreakModal: FC<StreakModalProps> = ({
         {/* ── TOP HEADER ── */}
         <div className="flex items-center justify-between pb-2 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-2xl bg-gradient-to-b from-amber-400 to-orange-500 shadow-[0_2.5px_0_0_#C2410C] flex items-center justify-center text-white shrink-0">
-              <Fire weight="fill" className="w-5 h-5 text-amber-100" />
-            </div>
+            <Mera voice pose={currentStreak > 0 ? 'proud' : 'idle'} className="size-14" />
             <div>
               <h3 className="font-brand font-black text-base sm:text-lg text-slate-900 leading-tight">
                 Kalender Belajar

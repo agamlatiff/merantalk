@@ -1,3 +1,4 @@
+import { meraVoice } from '@/shared/services/meraVoice'
 import { useState, type FC } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
@@ -71,6 +72,7 @@ export const SettingsModal: FC<SettingsModalProps> = (props) => {
     handleSubmit,
   } = useSettingsModal(props)
 
+  const { meraEnabled, meraVolume, setMeraEnabled, setMeraVolume } = useAudioStore()
   const { audioMode, setAudioMode, autoPlayVoice, toggleAutoPlayVoice } = useAudioStore()
 
   // Collapsible Subscription & Transaction History state (moved from Pricing page clutter)
@@ -436,6 +438,27 @@ export const SettingsModal: FC<SettingsModalProps> = (props) => {
                 <SpeakerSimpleSlash weight={audioMode === 'muted' ? 'fill' : 'bold'} className="w-4 h-4 text-slate-500" />
                 <span className="text-[10px]">Hening</span>
               </button>
+            </div>
+
+            <div className="space-y-2 rounded-2xl border-2 border-slate-200 bg-slate-50 px-3.5 py-3">
+              <div className="flex items-center justify-between gap-3">
+                <label htmlFor="mera-volume" className="text-xs font-black text-slate-800">
+                  Suara Mera · {Math.round(meraVolume * 100)}%
+                </label>
+                <Switch checked={meraEnabled} aria-label="Suara Mera" onCheckedChange={setMeraEnabled} />
+              </div>
+              <div className="flex items-center gap-3">
+                <input type="range" id="mera-volume" min={0} max={100} value={Math.round(meraVolume * 100)}
+                  disabled={!meraEnabled} className="min-w-0 flex-1 accent-blue-600"
+                  onChange={event => setMeraVolume(Number(event.target.value) / 100)} />
+                <button type="button" disabled={!meraEnabled || audioMode !== 'all' || !meraVolume}
+                  className="text-xs font-bold text-blue-700 disabled:text-slate-400"
+                  onClick={() => meraVoice.play('happy', undefined, true)}>Coba suara</button>
+              </div>
+              <p className="text-[11px] text-slate-500">
+                {audioMode === 'all' ? 'Suara Mera berhenti saat materi diputar atau mikrofon aktif.'
+                  : 'Pilih mode BGM & SFX untuk mendengar Mera.'}
+              </p>
             </div>
 
             {/* Auto-Play TTS Voice Switch */}

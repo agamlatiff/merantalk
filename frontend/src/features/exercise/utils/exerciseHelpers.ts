@@ -223,7 +223,7 @@ export const resolveExerciseSpokenText = (
   parsedContent: ParsedExerciseContent | null,
   fallbackPrompt?: string
 ): string | undefined =>
-  parsedContent?.audioText ?? parsedContent?.displayText ?? fallbackPrompt
+  parsedContent?.audioText ?? parsedContent?.displayText ?? (parsedContent?.audioUrl ? undefined : fallbackPrompt)
 
 /**
  * Computes bounded per-question elapsed time in seconds [1, 86400] for exercise telemetry.
@@ -253,11 +253,11 @@ export const matchesChoiceOption = (
   option: ExerciseChoiceOption,
   rawValue: string
 ): boolean => {
-  const normalized = rawValue.trim().toLowerCase()
+  const normalized = rawValue.trim()
   if (!normalized) return false
   return (
-    option.id.trim().toLowerCase() === normalized ||
-    option.text.trim().toLowerCase() === normalized
+    option.id.trim() === normalized ||
+    option.text.trim() === normalized
   )
 }
 

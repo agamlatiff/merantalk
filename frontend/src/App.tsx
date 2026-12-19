@@ -108,6 +108,8 @@ const NotFoundPage = lazy(() =>
   import('@/shared/pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
 )
 
+const MeraPlayground = import.meta.env.DEV ? lazy(() => import('./dev/MeraPlayground')) : null
+
 function App() {
   return (
     <ErrorBoundary>
@@ -119,6 +121,7 @@ function App() {
           <Toaster />
           <Suspense fallback={<RouteLoadingFallback />}>
           <Routes>
+            {MeraPlayground && <Route path="/dev/mera" element={<MeraPlayground />} />}
             {/* Guest Routes (Only accessible when NOT logged in) */}
             <Route element={<GuestRoute />}>
               <Route path="/login" element={<LoginPage />} />

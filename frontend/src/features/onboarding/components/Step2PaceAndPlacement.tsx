@@ -57,7 +57,7 @@ const PLACEMENT_OPTIONS: Array<{
     type: 'zero_beginner',
     title: 'Mulai dari Nol',
     badge: 'Pemula',
-    description: 'Langsung mulai dari Unit 1 Pelajaran 1 untuk fondasi kosakata dan kalimat dasar.',
+    description: 'Langsung mulai dari pelajaran pertama untuk fondasi kosakata dan kalimat dasar.',
     highlight: 'Rute bertahap • Langsung masuk kurikulum',
   },
   {

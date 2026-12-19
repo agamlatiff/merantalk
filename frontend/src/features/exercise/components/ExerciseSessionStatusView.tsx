@@ -11,7 +11,7 @@ interface ExerciseSessionLoadingViewProps {
 
 interface ExerciseSessionStatusCardProps {
   mode: 'status'
-  emotion?: 'worried' | 'celebrate' | 'thinking'
+  emotion?: 'happy' | 'welcome' | 'proud' | 'worried' | 'celebrate' | 'thinking'
   title: string
   message: string
   primaryLabel: string

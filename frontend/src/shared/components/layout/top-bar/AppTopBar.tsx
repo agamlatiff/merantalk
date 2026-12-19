@@ -200,7 +200,7 @@ export const AppTopBar = ({
                 className="w-20 2xl:w-28 h-2 border-slate-200/60"
               />
               <span className="text-[11px] font-mono font-bold text-slate-600 shrink-0 whitespace-nowrap">
-                {completedCount}/{totalCount} {unitLabel} ({progressPercent}%)
+                {completedCount}/{totalCount} {unitLabel} ({completedCount > 0 && progressPercent === 0 ? '<1' : progressPercent}%)
               </span>
             </div>
           )}
@@ -483,7 +483,7 @@ export const AppTopBar = ({
             className="flex-1 h-2 border-slate-200/60"
           />
           <span className="text-[11px] font-mono font-bold text-slate-600 shrink-0 whitespace-nowrap tabular-nums">
-            {completedCount}/{totalCount} {unitLabel} ({progressPercent}%)
+            {completedCount}/{totalCount} {unitLabel} ({completedCount > 0 && progressPercent === 0 ? '<1' : progressPercent}%)
           </span>
         </div>
       )}
