@@ -720,7 +720,12 @@ func TestSanitizeExercises_StripsEnglishFillBlankParentheticalAndQuotedSpoilers(
 	if _, exists := sanitized[1].Content["translation"]; exists {
 		t.Errorf("expected quoted \"'right'\" spoiler translation to be stripped")
 	}
-	if got, _ := sanitized[2].Content["translation"].(string); got == "" {
-		t.Errorf("expected clean English A1 translation to remain intact")
+	if got := IsFillBlankTranslationSpoilerForLanguage(
+		"Kakak laki-laki saya minum kopi setiap pagi.",
+		"drinks",
+		exClean.Content,
+		"en-us",
+	); got {
+		t.Errorf("expected clean English A1 translation not to be flagged as spoiler")
 	}
 }
