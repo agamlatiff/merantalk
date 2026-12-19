@@ -473,13 +473,13 @@ export const ENGLISH_PHONICS_ITEMS: ReadonlyArray<LatinPhonicsItem> = [
     label: 'Huruf Z',
     letterName: 'zi (US)',
     speakLetter: 'Z',
-    ipa: '/ziː/',
+    ipa: '/z/',
     friendlySound: 'Dalam American English huruf Z selalu dieja "zi" (bukan "zed" British)',
     mouthTip: 'Getarkan bunyi "z" dengan jelas pada "zero" dan "zoo" — jangan terdengar seperti "s".',
     speakSample: 'zero',
     examples: [
       { word: 'zero', ipa: '/ˈzɪroʊ/', friendlyReading: 'zi-rou', meaning: 'nol' },
-      { word: 'zoo', ipa: '/zuː/', friendlyReading: 'zu:', meaning: 'kebun binatang' },
+      { word: 'zoo', ipa: '/zuː/', friendlyReading: 'zuu', meaning: 'kebun binatang' },
     ],
   },
 

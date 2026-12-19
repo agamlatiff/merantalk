@@ -7,7 +7,7 @@ import type {
   ExerciseFuriganaItem,
   ParsedExerciseContent,
 } from '@/features/exercise/types/exercise'
-export { resolveSpeechLocale } from '@/shared/utils/speechLocale'
+export { resolveSpeechLocale } from '../../../shared/utils/speechLocale.ts'
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -29,6 +29,13 @@ const readStringArray = (record: Record<string, unknown>, key: string): string[]
   const val = record[key]
   if (!Array.isArray(val)) return []
   return val.filter((item): item is string => typeof item === 'string')
+}
+
+const readPhoneticBreakdown = (record: Record<string, unknown>): string[] => {
+  const arr = readStringArray(record, 'phonetic_breakdown')
+  if (arr.length > 0) return arr
+  const rawStr = readString(record, 'phonetic_breakdown')
+  return rawStr ? rawStr.trim().split(/\s+/).filter(Boolean) : []
 }
 
 const readFurigana = (record: Record<string, unknown>): ExerciseFuriganaItem[] => {
@@ -133,7 +140,7 @@ export const parseExerciseContent = (exercise: CurriculumExercise): ParsedExerci
     audioUrl: exercise.media_url ?? readString(raw, 'audio_url') ?? readString(raw, 'media_url'),
     romaji: readString(raw, 'pinyin') ?? readString(raw, 'romaji'),
     pinyin: readString(raw, 'pinyin'),
-    phoneticBreakdown: readStringArray(raw, 'phonetic_breakdown'),
+    phoneticBreakdown: readPhoneticBreakdown(raw),
     furigana: readFurigana(raw),
     choiceOptions: shuffleChoiceOptionsDeterministically(
       readChoiceOptions(raw, exercise.options),

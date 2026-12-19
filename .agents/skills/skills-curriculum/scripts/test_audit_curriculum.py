@@ -209,6 +209,89 @@ COMMIT;
         self.assertIn("zh_unit0_insufficient_writing_trace", err_rules)
         self.assertIn("zh_unit0_fill_blank_missing_pinyin_guide", err_rules)
 
+    def test_semantic_speaking_keyword_pinyin_leak_and_starter_hanzi(self) -> None:
+        up_sql = """
+BEGIN;
+INSERT INTO exercises ("id", "lesson_id", "grammar_point_id", "skill_pillar", "exercise_type", "prompt", "content", "correct_answer", "acceptable_answers", "diagnostic_rubric", "explanation", "order_index", "created_at") VALUES
+  ('e-zh-sr-miss', 'zh-hsk2-u1-kosakata', NULL, 'speaking', 'speaking_repeat', 'Ucapkan contoh pemakaian kata ''远'' dengan nada Mandarin yang jelas:', '{"display_text":"今天比昨天冷一点儿。","audio_text":"今天比昨天冷一点儿。"}'::jsonb, '{"expected_transcript":"今天比昨天冷一点儿。"}'::jsonb, NULL, NULL, 'Ok.', 1, '2026-12-10T00:00:00+00:00'),
+  ('e-zh-fb-leak', 'zh-hsk3-u4-kosakata', NULL, 'reading', 'fill_blank', 'Pilih:', '{"sentence_template":"姐姐喜欢[blank]做饭[blank]听音乐。","pinyin":"Jiějie xǐhuan [blank] zuòfàn yìbiān tīng yīnyuè.","options":["一边","先"]}'::jsonb, '{"selected":"一边"}'::jsonb, NULL, NULL, 'Ok.', 2, '2026-12-10T00:00:00+00:00'),
+  ('e-zh-wt-old', 'l-hsk5', NULL, 'writing', 'writing_trace', 'Tulis aksara kunci 山:', '{"target_character":"山","pinyin":"shān","expected_strokes":3}'::jsonb, '{"character":"山"}'::jsonb, NULL, NULL, 'Ok.', 3, '2026-12-10T00:00:00+00:00');
+INSERT INTO units ("id", "level_id", "title", "description", "unit_type", "order_index", "created_at") VALUES
+  ('u-hsk5', '78103873-45ab-4c5e-8545-6671ca7f0a57', 'Tekad C1', 'Deskripsi singkat.', 'curriculum', 1, '2026-12-10T00:00:00+00:00');
+INSERT INTO lessons ("id", "unit_id", "title", "xp_reward", "order_index", "created_at", "slug", "icon_name", "short_title") VALUES
+  ('l-hsk5', 'u-hsk5', 'Menulis Aksara C1', 20, 1, '2026-12-10T00:00:00+00:00', 'zh-hsk5-u1-menulis', 'cards', 'Menulis Aksara C1');
+COMMIT;
+"""
+        rc, rep = self._run_sql(
+            {
+                "0007_sem.up.sql": up_sql,
+                "0007_sem.down.sql": "BEGIN;\nDELETE FROM units WHERE id = 'u-hsk5';\nCOMMIT;\n",
+            },
+            lang="zh",
+            strict=True,
+        )
+        self.assertEqual(rc, 1)
+        err_rules = {e["rule"] for e in rep["errors"]}
+        self.assertIn("speaking_repeat_keyword_missing", err_rules)
+        self.assertIn("fill_blank_reading_blank_mismatch", err_rules)
+        self.assertIn("zh_writing_trace_recycled_starter_hanzi", err_rules)
+        self.assertNotIn("writing_trace_missing_character", err_rules)
+
+    def test_nested_sql_replace_on_grammar_learning_guide_preserves_json(self) -> None:
+        up_sql = """
+BEGIN;
+INSERT INTO grammar_points ("id", "code", "title", "category", "formula", "explanation", "examples", "learning_guide") VALUES
+  ('gp-rep-1', 'GP-JA-N4-REP', 'Memberi & Menerima', 'conjugation', 'AはBに〜てあげる', 'Penjelasan.', '[{"jp":"あげる","reading":"ageru","id":"memberi"}]'::jsonb, '{"analogy":"Membantu Org Lain dan Dibantu Org Lain. Ke org lain.", "when_to_use":["A"], "formula_parts":[{"text":"X"}], "steps":["S1"], "breakdowns":[{"tokens":[{"jp":"X"}]}], "forms":[{"jp":"F1","id":"Arti"}], "mistakes":[{"wrong":"W","right":"R","why":"Y"}], "quiz":[{"question":"Q","options":["A","B"],"answer":0,"why":"Y"}]}'::jsonb);
+UPDATE grammar_points SET learning_guide = replace(replace(replace(learning_guide::text, 'Membantu Org Lain', 'Membantu Orang Lain'), 'Dibantu Org Lain', 'Dibantu Orang Lain'), 'Ke org lain', 'Ke orang lain')::jsonb WHERE id = 'gp-rep-1';
+COMMIT;
+"""
+        rc, rep = self._run_sql(
+            {
+                "0008_gp_replace.up.sql": up_sql,
+                "0008_gp_replace.down.sql": "BEGIN;\nDELETE FROM grammar_points WHERE id = 'gp-rep-1';\nCOMMIT;\n",
+            },
+            lang="ja",
+            strict=True,
+        )
+        self.assertEqual(rc, 0, msg=f"unexpected errors/warnings: {rep}")
+
+    def test_en_us_a1_regression_guards(self) -> None:
+        bad_sql = """
+BEGIN;
+INSERT INTO units ("id", "level_id", "title", "description", "unit_type", "order_index", "created_at") VALUES
+  ('u-en1', 'e1000001-0000-4000-8000-000000000001', 'Menyapa Orang', 'Latihan sapaan.', 'curriculum', 1, '2026-12-10T00:00:00+00:00');
+INSERT INTO lessons ("id", "unit_id", "title", "xp_reward", "order_index", "created_at", "slug", "icon_name", "short_title") VALUES
+  ('l-en1', 'u-en1', 'Sapaan Harian', 10, 1, '2026-12-10T00:00:00+00:00', 'en-a1-u1-sapaan', 'cards', 'Sapaan Harian');
+INSERT INTO exercises ("id", "lesson_id", "grammar_point_id", "skill_pillar", "exercise_type", "prompt", "content", "correct_answer", "acceptable_answers", "diagnostic_rubric", "explanation", "order_index", "created_at") VALUES
+  ('e-en-sb', 'l-en1', NULL, 'writing', 'sentence_builder', 'Susun:', '{"romaji":"American English A1","tokens":["Hi","there"],"target_translation":"Hai"}'::jsonb, '["Hi","there"]'::jsonb, NULL, NULL, 'ok', 1, '2026-12-10T00:00:00+00:00'),
+  ('e-en-sr', 'l-en1', NULL, 'speaking', 'speaking_repeat', 'Ucapkan:', '{"romaji":"American English A1 — intonasi alami","display_text":"Hi there","phonetic_breakdown":"Hai dher"}'::jsonb, '{"expected_transcript":"Hi there"}'::jsonb, NULL, NULL, 'ok', 2, '2026-12-10T00:00:00+00:00'),
+  ('e-en-mb', 'l-en1', NULL, 'reading', 'fill_blank', 'Isi:', '{"sentence_template":"Meet [blank] Zoom [blank] Friday.","options":["on / on","at / in"]}'::jsonb, '{"selected":"on / on"}'::jsonb, NULL, NULL, 'ok', 3, '2026-12-10T00:00:00+00:00'),
+  ('e-en-sp', 'l-en1', NULL, 'reading', 'fill_blank', 'Isi:', '{"sentence_template":"You want [blank]?","options":["cash back","refund"],"translation":"Mau tarik tunai (cash back)?"}'::jsonb, '{"selected":"cash back"}'::jsonb, NULL, NULL, 'ok', 4, '2026-12-10T00:00:00+00:00'),
+  ('e-en-id', 'l-en1', NULL, 'reading', 'fill_blank', 'Isi:', '{"sentence_template":"Huruf H yang tidak dibaca adalah [blank].","options":["bisu","keras"],"translation":"Huruf H di awal honest bisu."}'::jsonb, '{"selected":"bisu"}'::jsonb, NULL, NULL, 'ok', 5, '2026-12-10T00:00:00+00:00');
+INSERT INTO flashcard_decks ("id", "language_code", "title", "description", "category", "icon_name", "accent_color", "jlpt_level", "sort_order", "created_at", "slug") VALUES
+  ('fc-d1', 'en-us', 'Deck Satu', 'Desc.', 'daily', 'book', '#2563EB', 'A1', 1, '2026-12-10T00:00:00+00:00', 'en-a1-d1');
+INSERT INTO flashcard_cards ("id", "deck_id", "front_text", "reading", "back_meaning", "part_of_speech", "sort_order", "created_at") VALUES
+  ('fc-c1', 'fc-d1', 'Hometown', '/ˈhoʊmtaʊn/', 'kampung halaman', 'Nomina', 1, '2026-12-10T00:00:00+00:00'),
+  ('fc-c2', 'fc-d1', 'hometown', '/ˈhoʊmtaʊn/', 'kampung halaman', 'Nomina', 2, '2026-12-10T00:00:00+00:00');
+COMMIT;
+"""
+        rc, rep = self._run_sql(
+            {
+                "0009_en_a1_bad.up.sql": bad_sql,
+                "0009_en_a1_bad.down.sql": "BEGIN;\nDELETE FROM units WHERE id = 'u-en1';\nCOMMIT;\n",
+            },
+            lang="en-us",
+            strict=True,
+        )
+        self.assertEqual(rc, 1)
+        err_rules = {e["rule"] for e in rep["errors"]}
+        self.assertIn("en_a1_non_ipa_romaji_leak", err_rules)
+        self.assertIn("en_a1_string_phonetic_breakdown", err_rules)
+        self.assertIn("en_a1_multi_blank", err_rules)
+        self.assertIn("en_a1_fill_blank_translation_spoiler", err_rules)
+        self.assertIn("en_a1_indonesian_template_translation", err_rules)
+        self.assertIn("en_a1_duplicate_flashcard_front_text", err_rules)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -74,6 +74,63 @@ func isFrenchLanguageCode(code string) bool {
 	return c == "fr" || strings.HasPrefix(c, "fr-")
 }
 
+func isGermanLanguageCode(code string) bool {
+	c := strings.ToLower(strings.TrimSpace(code))
+	return c == "de" || strings.HasPrefix(c, "de-")
+}
+
+var germanOrthographyReplacer = strings.NewReplacer(
+	"ä", "ae",
+	"ö", "oe",
+	"ü", "ue",
+)
+
+// foldGermanOrthography normalizes German umlauts (ä/ö/ü -> ae/oe/ue) alongside ß -> ss
+// so learners typing on standard QWERTY keyboards remain fairly evaluated on free_typing/speaking_repeat.
+func foldGermanOrthography(raw string) string {
+	lower := strings.ToLower(strings.TrimSpace(raw))
+	if lower == "" {
+		return ""
+	}
+	lower = comparablePunctuationReplacer.Replace(lower)
+	lower = germanOrthographyReplacer.Replace(lower)
+	fields := strings.Fields(lower)
+	return strings.Join(fields, " ")
+}
+
+func matchesFoldedExerciseText(ex *Exercise, userVariants []string, foldFn func(string) string) bool {
+	if ex == nil || foldFn == nil {
+		return false
+	}
+	sources := make([]string, 0, 8+len(ex.AcceptableAnswers))
+	sources = append(sources, ex.CorrectAnswer)
+	sources = append(sources, ex.AcceptableAnswers...)
+	if ex.Content != nil {
+		for _, key := range []string{"display_text", "audio_text", "phrase", "expected_text", "expected_transcript"} {
+			if s, ok := ex.Content[key].(string); ok {
+				sources = append(sources, s)
+			}
+		}
+	}
+	foldedSet := make(map[string]struct{}, len(sources))
+	for _, src := range sources {
+		if folded := foldFn(src); folded != "" {
+			foldedSet[folded] = struct{}{}
+		}
+	}
+	if len(foldedSet) == 0 {
+		return false
+	}
+	for _, userVariant := range userVariants {
+		if uFolded := foldFn(userVariant); uFolded != "" {
+			if _, ok := foldedSet[uFolded]; ok {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 var frenchDiacriticReplacer = strings.NewReplacer(
 	"à", "a", "â", "a", "ä", "a",
 	"é", "e", "è", "e", "ê", "e", "ë", "e",
@@ -932,6 +989,7 @@ func (h *Helper) EvaluateExerciseAnswer(ex *Exercise, userAnswer string) bool {
 	allowJapanese := isJapaneseExercise(ex)
 	allowMandarin := isChineseLanguageCode(ex.LanguageCode)
 	allowFrench := isFrenchLanguageCode(ex.LanguageCode)
+	allowGerman := isGermanLanguageCode(ex.LanguageCode)
 
 	candidates := make([]string, 0, 16)
 	candidates = append(candidates, normalizeSpeechCandidate(ex.CorrectAnswer, allowJapanese)...)
@@ -1046,32 +1104,14 @@ func (h *Helper) EvaluateExerciseAnswer(ex *Exercise, userAnswer string) bool {
 
 	// French diacritic & typographic ligature folding for free_typing / speaking_repeat
 	// (e.g. "Je suis étudiant à Paris" <-> "Je suis etudiant a Paris", "cœur" <-> "coeur").
-	if allowFrench {
-		frenchSources := make([]string, 0, 8+len(ex.AcceptableAnswers))
-		frenchSources = append(frenchSources, ex.CorrectAnswer)
-		frenchSources = append(frenchSources, ex.AcceptableAnswers...)
-		if ex.Content != nil {
-			for _, key := range []string{"display_text", "audio_text", "phrase", "expected_text"} {
-				if s, ok := ex.Content[key].(string); ok {
-					frenchSources = append(frenchSources, s)
-				}
-			}
-		}
-		frSet := make(map[string]struct{}, len(frenchSources))
-		for _, src := range frenchSources {
-			if folded := foldFrenchDiacritics(src); folded != "" {
-				frSet[folded] = struct{}{}
-			}
-		}
-		if len(frSet) > 0 {
-			for _, userVariant := range userVariants {
-				if uFolded := foldFrenchDiacritics(userVariant); uFolded != "" {
-					if _, ok := frSet[uFolded]; ok {
-						return true
-					}
-				}
-			}
-		}
+	if allowFrench && matchesFoldedExerciseText(ex, userVariants, foldFrenchDiacritics) {
+		return true
+	}
+
+	// German umlaut & sharp-S folding for free_typing / speaking_repeat
+	// (e.g. "pünktlich" <-> "puenktlich", "Zwölf" <-> "zwoelf", "Straße" <-> "strasse").
+	if allowGerman && matchesFoldedExerciseText(ex, userVariants, foldGermanOrthography) {
+		return true
 	}
 
 	// Phonetic romaji fallback comparing Kana/mapped-Kanji/Romaji across variants (Japanese only)
@@ -1123,12 +1163,74 @@ func isFillBlankTranslationSpoiler(translation string, correctAnswer string, con
 	return isFillBlankTranslationSpoilerForLanguage(translation, correctAnswer, content, "")
 }
 
+func isASCIIAlphaNumByte(b byte) bool {
+	return (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z') || (b >= '0' && b <= '9')
+}
+
+func containsWordIgnoreCase(haystack string, needle string) bool {
+	trimmedNeedle := strings.TrimSpace(needle)
+	if len(trimmedNeedle) < 3 {
+		return false
+	}
+	lowerHay := strings.ToLower(haystack)
+	lowerNeedle := strings.ToLower(trimmedNeedle)
+	offset := 0
+	for {
+		idx := strings.Index(lowerHay[offset:], lowerNeedle)
+		if idx < 0 {
+			return false
+		}
+		absStart := offset + idx
+		absEnd := absStart + len(lowerNeedle)
+		leftOK := absStart == 0 || !isASCIIAlphaNumByte(lowerHay[absStart-1])
+		rightOK := absEnd == len(lowerHay) || !isASCIIAlphaNumByte(lowerHay[absEnd])
+		if leftOK && rightOK {
+			return true
+		}
+		offset = absStart + 1
+	}
+}
+
+func containsTranslationAnswerSpoiler(trimmedTrans string, correctAnswer string) bool {
+	trimmedAns := strings.TrimSpace(correctAnswer)
+	if trimmedAns == "" {
+		return false
+	}
+	lowerTrans := strings.ToLower(trimmedTrans)
+	lowerAns := strings.ToLower(trimmedAns)
+	if strings.Contains(lowerTrans, "'"+lowerAns+"'") || strings.Contains(lowerTrans, `"`+lowerAns+`"`) {
+		return true
+	}
+	cursor := 0
+	for cursor < len(trimmedTrans) {
+		openIdx := strings.IndexByte(trimmedTrans[cursor:], '(')
+		if openIdx < 0 {
+			break
+		}
+		absOpen := cursor + openIdx
+		closeRel := strings.IndexByte(trimmedTrans[absOpen+1:], ')')
+		if closeRel < 0 {
+			break
+		}
+		absClose := absOpen + 1 + closeRel
+		inner := trimmedTrans[absOpen+1 : absClose]
+		if strings.EqualFold(strings.TrimSpace(inner), trimmedAns) || containsWordIgnoreCase(inner, trimmedAns) {
+			return true
+		}
+		cursor = absClose + 1
+	}
+	return false
+}
+
 func isFillBlankTranslationSpoilerForLanguage(translation string, correctAnswer string, content map[string]any, languageCode string) bool {
 	trimmedTrans := strings.TrimSpace(translation)
 	if trimmedTrans == "" {
 		return false
 	}
 	if correctAnswer != "" && strings.EqualFold(trimmedTrans, strings.TrimSpace(correctAnswer)) {
+		return true
+	}
+	if correctAnswer != "" && containsTranslationAnswerSpoiler(trimmedTrans, correctAnswer) {
 		return true
 	}
 	if content != nil {

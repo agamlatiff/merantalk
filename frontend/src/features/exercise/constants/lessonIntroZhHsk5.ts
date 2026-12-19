@@ -52,11 +52,11 @@ export const LESSON_INTRO_DECKS_ZH_HSK5: Record<string, LessonIntroDeck> = {
         "speakText": "不可思议"
       },
       {
-        "symbol": "山",
-        "reading": "shān",
-        "meaning": "gunung / keteguhan kokoh (goresan 3)",
-        "mnemonic": "1) Goresan tegak tengah dari atas ke bawah, 2) garis siku kiri-bawah menyambung, 3) tutup tegak kanan.",
-        "speakText": "山"
+        "symbol": "依",
+        "reading": "yī",
+        "meaning": "tetap / bersandar (依然) (8 goresan)",
+        "mnemonic": "1–2) Radikal orang 亻 → 3–8) Unsur 衣 di kanan.",
+        "speakText": "依"
       }
     ],
     "zeroBeginnerGuide": {
@@ -232,11 +232,11 @@ export const LESSON_INTRO_DECKS_ZH_HSK5: Record<string, LessonIntroDeck> = {
     "subtitle": "Kuasai ejaan Pinyin, urutan kata, dan aksara Hanzi sebelum latihan tulis.",
     "items": [
       {
-        "symbol": "山",
-        "reading": "shān",
-        "meaning": "gunung / keteguhan kokoh (goresan 3)",
-        "mnemonic": "1) Goresan tegak tengah dari atas ke bawah, 2) garis siku kiri-bawah menyambung, 3) tutup tegak kanan.",
-        "speakText": "山"
+        "symbol": "依",
+        "reading": "yī",
+        "meaning": "tetap / bersandar (依然) (8 goresan)",
+        "mnemonic": "1–2) Radikal orang 亻 → 3–8) Unsur 衣 di kanan.",
+        "speakText": "依"
       },
       {
         "symbol": "他在毫不知情的情况下居然答对了所有冷门历史题，简直像百科全书！",
@@ -377,11 +377,11 @@ export const LESSON_INTRO_DECKS_ZH_HSK5: Record<string, LessonIntroDeck> = {
         "speakText": "划算"
       },
       {
-        "symbol": "门",
-        "reading": "mén",
-        "meaning": "pintu / gerbang peluang (goresan 3)",
-        "mnemonic": "1) Titik kiri-atas, 2) garis tegak kiri ke bawah, 3) siku kanan atas turun ke bawah dengan kait.",
-        "speakText": "门"
+        "symbol": "良",
+        "reading": "liáng",
+        "meaning": "nurani / baik (良心) (7 goresan)",
+        "mnemonic": "1) Titik puncak → 2–5) Kotak berkait naik → 6) Miring pendek → 7) Kaki miring kanan panjang.",
+        "speakText": "良"
       }
     ]
   },
@@ -534,11 +534,11 @@ export const LESSON_INTRO_DECKS_ZH_HSK5: Record<string, LessonIntroDeck> = {
     "subtitle": "Kuasai ejaan Pinyin, urutan kata, dan aksara Hanzi sebelum latihan tulis.",
     "items": [
       {
-        "symbol": "门",
-        "reading": "mén",
-        "meaning": "pintu / gerbang peluang (goresan 3)",
-        "mnemonic": "1) Titik kiri-atas, 2) garis tegak kiri ke bawah, 3) siku kanan atas turun ke bawah dengan kait.",
-        "speakText": "门"
+        "symbol": "良",
+        "reading": "liáng",
+        "meaning": "nurani / baik (良心) (7 goresan)",
+        "mnemonic": "1) Titik puncak → 2–5) Kotak berkait naik → 6) Miring pendek → 7) Kaki miring kanan panjang.",
+        "speakText": "良"
       },
       {
         "symbol": "与其天天抱怨怀才不遇，不如静下心来打磨不可替代的专业本领。",
@@ -679,11 +679,11 @@ export const LESSON_INTRO_DECKS_ZH_HSK5: Record<string, LessonIntroDeck> = {
         "speakText": "珍惜"
       },
       {
-        "symbol": "万",
-        "reading": "wàn",
-        "meaning": "sepuluh ribu / segala kemungkinan (goresan 3)",
-        "mnemonic": "1) Goresan mendatar panjang di atas, 2) garis melengkung berbelok kanan + kait, 3) garis melengkung kiri menyilang.",
-        "speakText": "万"
+        "symbol": "珍",
+        "reading": "zhēn",
+        "meaning": "berharga / menghargai (珍惜) (9 goresan)",
+        "mnemonic": "1–4) Radikal giok 王 → 5–6) Atap 人 → 7–9) Tiga goresan miring 彡.",
+        "speakText": "珍"
       }
     ]
   },
@@ -836,11 +836,11 @@ export const LESSON_INTRO_DECKS_ZH_HSK5: Record<string, LessonIntroDeck> = {
     "subtitle": "Kuasai ejaan Pinyin, urutan kata, dan aksara Hanzi sebelum latihan tulis.",
     "items": [
       {
-        "symbol": "万",
-        "reading": "wàn",
-        "meaning": "sepuluh ribu / segala kemungkinan (goresan 3)",
-        "mnemonic": "1) Goresan mendatar panjang di atas, 2) garis melengkung berbelok kanan + kait, 3) garis melengkung kiri menyilang.",
-        "speakText": "万"
+        "symbol": "珍",
+        "reading": "zhēn",
+        "meaning": "berharga / menghargai (珍惜) (9 goresan)",
+        "mnemonic": "1–4) Radikal giok 王 → 5–6) Atap 人 → 7–9) Tiga goresan miring 彡.",
+        "speakText": "珍"
       },
       {
         "symbol": "水库大坝一旦发现细微渗水隐患，抢修队必须在两小时内彻底排查。",
@@ -981,11 +981,11 @@ export const LESSON_INTRO_DECKS_ZH_HSK5: Record<string, LessonIntroDeck> = {
         "speakText": "和气"
       },
       {
-        "symbol": "口",
-        "reading": "kǒu",
-        "meaning": "mulut / kemampuan berdialog (goresan 3)",
-        "mnemonic": "1) Tegak kiri miring halus ke dalam, 2) siku atas-kanan turun, 3) tutup mendatar dari kiri ke kanan.",
-        "speakText": "口"
+        "symbol": "观",
+        "reading": "guān",
+        "meaning": "memandang / objektif (客观) (6 goresan)",
+        "mnemonic": "1–2) Unsur 又 di kiri → 3–6) Unsur 见 di kanan.",
+        "speakText": "观"
       }
     ]
   },
@@ -1138,11 +1138,11 @@ export const LESSON_INTRO_DECKS_ZH_HSK5: Record<string, LessonIntroDeck> = {
     "subtitle": "Kuasai ejaan Pinyin, urutan kata, dan aksara Hanzi sebelum latihan tulis.",
     "items": [
       {
-        "symbol": "口",
-        "reading": "kǒu",
-        "meaning": "mulut / kemampuan berdialog (goresan 3)",
-        "mnemonic": "1) Tegak kiri miring halus ke dalam, 2) siku atas-kanan turun, 3) tutup mendatar dari kiri ke kanan.",
-        "speakText": "口"
+        "symbol": "观",
+        "reading": "guān",
+        "meaning": "memandang / objektif (客观) (6 goresan)",
+        "mnemonic": "1–2) Unsur 又 di kiri → 3–6) Unsur 见 di kanan.",
+        "speakText": "观"
       },
       {
         "symbol": "只是在排练时忘了一句台词而已，你平时成绩那么拔尖，何必过度自责呢？",
@@ -1283,11 +1283,11 @@ export const LESSON_INTRO_DECKS_ZH_HSK5: Record<string, LessonIntroDeck> = {
         "speakText": "尤为"
       },
       {
-        "symbol": "日",
-        "reading": "rì",
-        "meaning": "matahari / hari demi hari terus tumbuh (goresan 4)",
-        "mnemonic": "1) Tegak kiri ke bawah, 2) siku kanan atas ke bawah, 3) garis mendatar tengah, 4) tutup garis bawah.",
-        "speakText": "日"
+        "symbol": "势",
+        "reading": "shì",
+        "meaning": "tren / daya dorong (趋势) (8 goresan)",
+        "mnemonic": "1–6) Bagian atas 执 (扌 + 丸) → 7–8) Tenaga 力 di bawah.",
+        "speakText": "势"
       }
     ]
   },
@@ -1440,11 +1440,11 @@ export const LESSON_INTRO_DECKS_ZH_HSK5: Record<string, LessonIntroDeck> = {
     "subtitle": "Kuasai ejaan Pinyin, urutan kata, dan aksara Hanzi sebelum latihan tulis.",
     "items": [
       {
-        "symbol": "日",
-        "reading": "rì",
-        "meaning": "matahari / hari demi hari terus tumbuh (goresan 4)",
-        "mnemonic": "1) Tegak kiri ke bawah, 2) siku kanan atas ke bawah, 3) garis mendatar tengah, 4) tutup garis bawah.",
-        "speakText": "日"
+        "symbol": "势",
+        "reading": "shì",
+        "meaning": "tren / daya dorong (趋势) (8 goresan)",
+        "mnemonic": "1–6) Bagian atas 执 (扌 + 丸) → 7–8) Tenaga 力 di bawah.",
+        "speakText": "势"
       },
       {
         "symbol": "经过三年野外生态修复工程，保护区里的生物多样性越发丰富起来。",
@@ -1585,11 +1585,11 @@ export const LESSON_INTRO_DECKS_ZH_HSK5: Record<string, LessonIntroDeck> = {
         "speakText": "顾虑"
       },
       {
-        "symbol": "月",
-        "reading": "yuè",
-        "meaning": "bulan / siklus purnama kejelasan (goresan 4)",
-        "mnemonic": "1) Goresan tegak sedikit melengkung kiri, 2) siku kanan turun-kait, 3-4) dua mendatar sejajar di tengah.",
-        "speakText": "月"
+        "symbol": "底",
+        "reading": "dǐ",
+        "meaning": "dasar / inti (说到底) (8 goresan)",
+        "mnemonic": "1–3) Atap miring 广 → 4–8) Bagian dalam 氐.",
+        "speakText": "底"
       }
     ]
   },
@@ -1742,11 +1742,11 @@ export const LESSON_INTRO_DECKS_ZH_HSK5: Record<string, LessonIntroDeck> = {
     "subtitle": "Kuasai ejaan Pinyin, urutan kata, dan aksara Hanzi sebelum latihan tulis.",
     "items": [
       {
-        "symbol": "月",
-        "reading": "yuè",
-        "meaning": "bulan / siklus purnama kejelasan (goresan 4)",
-        "mnemonic": "1) Goresan tegak sedikit melengkung kiri, 2) siku kanan turun-kait, 3-4) dua mendatar sejajar di tengah.",
-        "speakText": "月"
+        "symbol": "底",
+        "reading": "dǐ",
+        "meaning": "dasar / inti (说到底) (8 goresan)",
+        "mnemonic": "1–3) Atap miring 广 → 4–8) Bagian dalam 氐.",
+        "speakText": "底"
       },
       {
         "symbol": "总而言之，凡事谋定而后动远比仓促上阵更能稳扎稳打。",
@@ -1887,11 +1887,11 @@ export const LESSON_INTRO_DECKS_ZH_HSK5: Record<string, LessonIntroDeck> = {
         "speakText": "深远"
       },
       {
-        "symbol": "水",
-        "reading": "shuǐ",
-        "meaning": "air / arus waktu yang mengalir (goresan 4)",
-        "mnemonic": "1) Tegak berkait tengah, 2) sudut kiri-patah miring ke kiri bawah, 3) goresan pendek kanan atas ke tengah + tekan kanan bawah.",
-        "speakText": "水"
+        "symbol": "至",
+        "reading": "zhì",
+        "meaning": "hingga / mencapai (至今) (6 goresan)",
+        "mnemonic": "1) Datar atas → 2–3) Lipat + titik → 4–6) Unsur 土 di bawah.",
+        "speakText": "至"
       }
     ]
   },
@@ -2044,11 +2044,11 @@ export const LESSON_INTRO_DECKS_ZH_HSK5: Record<string, LessonIntroDeck> = {
     "subtitle": "Kuasai ejaan Pinyin, urutan kata, dan aksara Hanzi sebelum latihan tulis.",
     "items": [
       {
-        "symbol": "水",
-        "reading": "shuǐ",
-        "meaning": "air / arus waktu yang mengalir (goresan 4)",
-        "mnemonic": "1) Tegak berkait tengah, 2) sudut kiri-patah miring ke kiri bawah, 3) goresan pendek kanan atas ke tengah + tekan kanan bawah.",
-        "speakText": "水"
+        "symbol": "至",
+        "reading": "zhì",
+        "meaning": "hingga / mencapai (至今) (6 goresan)",
+        "mnemonic": "1) Datar atas → 2–3) Lipat + titik → 4–6) Unsur 土 di bawah.",
+        "speakText": "至"
       },
       {
         "symbol": "那张泛黄的大学毕业合影她至今还珍藏在书桌抽屉最里层。",
@@ -2189,11 +2189,11 @@ export const LESSON_INTRO_DECKS_ZH_HSK5: Record<string, LessonIntroDeck> = {
         "speakText": "挽回"
       },
       {
-        "symbol": "木",
-        "reading": "mù",
-        "meaning": "pohon / batang cabang sebab akibat (goresan 4)",
-        "mnemonic": "1) Goresan mendatar atas, 2) tegak lurus menembus tengah, 3) tarik miring kiri, 4) tekan miring kanan.",
-        "speakText": "木"
+        "symbol": "导",
+        "reading": "dǎo",
+        "meaning": "memicu / mengarahkan (导致) (6 goresan)",
+        "mnemonic": "1–3) Kepala 巳 di atas → 4–6) Unsur 寸 di bawah.",
+        "speakText": "导"
       }
     ]
   },
@@ -2346,11 +2346,11 @@ export const LESSON_INTRO_DECKS_ZH_HSK5: Record<string, LessonIntroDeck> = {
     "subtitle": "Kuasai ejaan Pinyin, urutan kata, dan aksara Hanzi sebelum latihan tulis.",
     "items": [
       {
-        "symbol": "木",
-        "reading": "mù",
-        "meaning": "pohon / batang cabang sebab akibat (goresan 4)",
-        "mnemonic": "1) Goresan mendatar atas, 2) tegak lurus menembus tengah, 3) tarik miring kiri, 4) tekan miring kanan.",
-        "speakText": "木"
+        "symbol": "导",
+        "reading": "dǎo",
+        "meaning": "memicu / mengarahkan (导致) (6 goresan)",
+        "mnemonic": "1–3) Kepala 巳 di atas → 4–6) Unsur 寸 di bawah.",
+        "speakText": "导"
       },
       {
         "symbol": "仓库主管一时疏忽未锁紧冷链闸门，以致整批新鲜乳制品全部变质损失。",
@@ -2491,11 +2491,11 @@ export const LESSON_INTRO_DECKS_ZH_HSK5: Record<string, LessonIntroDeck> = {
         "speakText": "推行"
       },
       {
-        "symbol": "方",
-        "reading": "fāng",
-        "meaning": "arah / cara / pihak berwenang (goresan 4)",
-        "mnemonic": "1) Titik atas tengah, 2) garis mendatar agak miring naik, 3) garis melengkung berbelok kanan-kiri berkait, 4) goresan miring kiri.",
-        "speakText": "方"
+        "symbol": "注",
+        "reading": "zhù",
+        "meaning": "memerhatikan / fokus (关注) (8 goresan)",
+        "mnemonic": "1–3) Tiga titik air 氵 → 4–8) Tulis 主 di kanan.",
+        "speakText": "注"
       }
     ]
   },
@@ -2648,11 +2648,11 @@ export const LESSON_INTRO_DECKS_ZH_HSK5: Record<string, LessonIntroDeck> = {
     "subtitle": "Kuasai ejaan Pinyin, urutan kata, dan aksara Hanzi sebelum latihan tulis.",
     "items": [
       {
-        "symbol": "方",
-        "reading": "fāng",
-        "meaning": "arah / cara / pihak berwenang (goresan 4)",
-        "mnemonic": "1) Titik atas tengah, 2) garis mendatar agak miring naik, 3) garis melengkung berbelok kanan-kiri berkait, 4) goresan miring kiri.",
-        "speakText": "方"
+        "symbol": "注",
+        "reading": "zhù",
+        "meaning": "memerhatikan / fokus (关注) (8 goresan)",
+        "mnemonic": "1–3) Tiga titik air 氵 → 4–8) Tulis 主 di kanan.",
+        "speakText": "注"
       },
       {
         "symbol": "据悉，全国高校毕业生跨区域联合招聘会将于本周末在线下同步启动。",
@@ -2793,11 +2793,11 @@ export const LESSON_INTRO_DECKS_ZH_HSK5: Record<string, LessonIntroDeck> = {
         "speakText": "如愿以偿"
       },
       {
-        "symbol": "火",
-        "reading": "huǒ",
-        "meaning": "api / semangat kecemerlangan budaya (goresan 4)",
-        "mnemonic": "1) Titik kiri menyamping, 2) garis tipis miring kanan ke dalam, 3) tarik melengkung dari puncak ke kiri bawah, 4) tekan miring ke kanan bawah.",
-        "speakText": "火"
+        "symbol": "废",
+        "reading": "fèi",
+        "meaning": "gugur / berhenti (半途而废) (8 goresan)",
+        "mnemonic": "1–3) Atap 广 dulu → 4–8) Isi bagian dalam 发.",
+        "speakText": "废"
       }
     ]
   },
@@ -2950,11 +2950,11 @@ export const LESSON_INTRO_DECKS_ZH_HSK5: Record<string, LessonIntroDeck> = {
     "subtitle": "Kuasai ejaan Pinyin, urutan kata, dan aksara Hanzi sebelum latihan tulis.",
     "items": [
       {
-        "symbol": "火",
-        "reading": "huǒ",
-        "meaning": "api / semangat kecemerlangan budaya (goresan 4)",
-        "mnemonic": "1) Titik kiri menyamping, 2) garis tipis miring kanan ke dalam, 3) tarik melengkung dari puncak ke kiri bawah, 4) tekan miring ke kanan bawah.",
-        "speakText": "火"
+        "symbol": "废",
+        "reading": "fèi",
+        "meaning": "gugur / berhenti (半途而废) (8 goresan)",
+        "mnemonic": "1–3) Atap 广 dulu → 4–8) Isi bagian dalam 发.",
+        "speakText": "废"
       },
       {
         "symbol": "凭借过硬的技术口碑和超高性价比，这座智造园区成了名副其实的行业标杆。",

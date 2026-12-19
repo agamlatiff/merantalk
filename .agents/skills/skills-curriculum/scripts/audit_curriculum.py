@@ -126,6 +126,20 @@ KNOWN_LEVEL_CODE_BY_ID: dict[str, str] = {
 
 CEFR_ADVANCED_LEVELS = frozenset({"B2", "C1", "C2", "B2–C2"})
 
+EN_ID_META_TPL_RE = re.compile(
+    r"\b(yang|adalah|pada|kata|huruf|bunyi|akhiran|dipakai|karena|saat|kalimat|tetapi|"
+    r"pilihan|arti|makna|tamu|pengumuman|ketika|bila|jika|sebelum|sesudah|antara|tentang|"
+    r"dalam|untuk|dengan|atau|tidak|bukan|berarti|sebaiknya|seharusnya|paling|cocok|tepat|"
+    r"benarnya|cenderung|diucapkan|dibaca|disebut|jatuh|menjadi|memakai)\b",
+    re.IGNORECASE,
+)
+
+ZH_STARTER_RECYCLED_HANZI = frozenset({
+    "山", "口", "日", "月", "水", "火", "木", "田", "门", "马",
+    "车", "书", "万", "方", "上", "下", "中", "大", "小", "人",
+})
+ZH_ADVANCED_TRACE_LEVELS = frozenset({"HSK2", "HSK3", "HSK4", "HSK5", "HSK6"})
+
 
 def write_report(output_path: str, payload: dict) -> None:
     out = Path(output_path)
@@ -405,6 +419,71 @@ def _parse_update_statement(stmt: str) -> tuple[str | None, dict[str, str | None
     return table, parsed, raw, where_part
 
 
+def _strip_quoted_sql_literal(tok: str) -> str | None:
+    t = re.sub(r"::(?:jsonb|uuid|text|int|smallint|numeric)\b", "", tok.strip(), flags=re.IGNORECASE).strip()
+    if len(t) >= 2 and t[0] == "'" and t[-1] == "'":
+        return _parse_sql_string(t[1:-1])
+    return None
+
+
+def _split_sql_fn_args(inner: str) -> list[str]:
+    args: list[str] = []
+    cur: list[str] = []
+    in_sq = False
+    depth = 0
+    i = 0
+    n = len(inner)
+    while i < n:
+        ch = inner[i]
+        if in_sq:
+            cur.append(ch)
+            if ch == "'":
+                if i + 1 < n and inner[i + 1] == "'":
+                    cur.append("'")
+                    i += 1
+                else:
+                    in_sq = False
+        else:
+            if ch == "'":
+                in_sq = True
+                cur.append(ch)
+            elif ch in ("(", "{", "["):
+                depth += 1
+                cur.append(ch)
+            elif ch in (")", "}", "]"):
+                depth = max(0, depth - 1)
+                cur.append(ch)
+            elif ch == "," and depth == 0:
+                args.append("".join(cur).strip())
+                cur = []
+            else:
+                cur.append(ch)
+        i += 1
+    if cur:
+        args.append("".join(cur).strip())
+    return args
+
+
+def _eval_sql_replace_expr(expr: str, col_name: str, current_val: str) -> str | None:
+    t = re.sub(r"(?:::(?:jsonb|uuid|text|varchar))+$", "", expr.strip(), flags=re.IGNORECASE).strip()
+    if t.lower() == col_name.lower():
+        return current_val
+    m = re.match(r"replace\s*\((.*)\)$", t, re.IGNORECASE | re.DOTALL)
+    if not m:
+        return None
+    args = _split_sql_fn_args(m.group(1))
+    if len(args) != 3:
+        return None
+    base_val = _eval_sql_replace_expr(args[0], col_name, current_val)
+    if base_val is None:
+        return None
+    old_lit = _strip_quoted_sql_literal(args[1])
+    new_lit = _strip_quoted_sql_literal(args[2])
+    if old_lit is None or new_lit is None:
+        return None
+    return base_val.replace(old_lit, new_lit)
+
+
 def _apply_where_id_update(
     state_dict: dict[str, dict],
     assignments: dict[str, str | None],
@@ -414,6 +493,7 @@ def _apply_where_id_update(
     line_no: int,
     int_fields: frozenset[str] = frozenset({"order_index"}),
     create_if_missing: bool = False,
+    raw_assignments: dict[str, str] | None = None,
 ) -> bool:
     """Applies WHERE id = '...' (or WHERE code = '...') updates cleanly to a state table."""
     id_m = re.search(r"\bid\s*=\s*'([^']+)'", where_clause, re.IGNORECASE)
@@ -438,6 +518,12 @@ def _apply_where_id_update(
     entry = state_dict[key]
     for sql_col, state_key in col_map.items():
         if sql_col in assignments and assignments[sql_col] is not None:
+            raw_expr = (raw_assignments or {}).get(sql_col, "")
+            if raw_expr.strip().lower().startswith("replace("):
+                replaced = _eval_sql_replace_expr(raw_expr, sql_col, str(entry.get(state_key, "")))
+                if replaced is not None:
+                    entry[state_key] = replaced
+                continue
             val = assignments[sql_col]
             if state_key in int_fields:
                 try:
@@ -494,10 +580,10 @@ def _infer_exercise_level(
     units_state: dict[str, dict],
     levels_state: dict[str, dict],
 ) -> str:
-    """Infers CEFR/JLPT level code for an exercise from lesson slug, unit level_id, titles, or filename."""
+    """Infers CEFR/JLPT/HSK level code for an exercise from lesson slug, unit level_id, titles, or filename."""
     les = lessons_state.get(ex.get("lesson_id", ""), {})
     slug = str(les.get("slug", "")).lower()
-    slug_m = re.search(r"(?:^|-)(a1|a2|b1|b2|c1|c2|n5|n4|n3|n2|n1)(?:-|$)", slug)
+    slug_m = re.search(r"(?:^|-)(a1|a2|b1|b2|c1|c2|n5|n4|n3|n2|n1|hsk[1-6])(?:-|$)", slug)
     if slug_m:
         return slug_m.group(1).upper()
 
@@ -511,17 +597,45 @@ def _infer_exercise_level(
         return KNOWN_LEVEL_CODE_BY_ID[lvl_id]
 
     for title in (str(unit.get("title", "")), str(les.get("title", "")), str(ex.get("prompt", ""))):
-        t_m = re.search(r"\b(B2–C2|B2-C2|A1|A2|B1|B2|C1|C2|N5|N4|N3|N2|N1)\b", title, re.IGNORECASE)
+        t_m = re.search(r"\b(B2–C2|B2-C2|A1|A2|B1|B2|C1|C2|N5|N4|N3|N2|N1|HSK[1-6])\b", title, re.IGNORECASE)
         if t_m:
             return t_m.group(1).upper().replace("-", "–")
 
     fname = str(ex.get("file", "")).lower()
     if "b2_c2" in fname or "b2-c2" in fname:
         return "B2–C2"
-    f_m = re.search(r"(?:_|-)((?:a1|a2|b1|b2|c1|c2|n5|n4|n3|n2|n1))(?:_|.)", fname)
+    f_m = re.search(r"(?:_|-)((?:a1|a2|b1|b2|c1|c2|n5|n4|n3|n2|n1|hsk[1-6]))(?:_|.)", fname)
     if f_m:
         return f_m.group(1).upper()
     return ""
+
+
+def _infer_exercise_lang(
+    ex: dict,
+    lessons_state: dict[str, dict],
+    units_state: dict[str, dict],
+    levels_state: dict[str, dict],
+    langs_state: dict[str, str],
+    fallback_lang: str,
+) -> str:
+    """Infers true track language code from unit/level/language foreign keys or slug fallback."""
+    les = lessons_state.get(ex.get("lesson_id", ""), {})
+    unit = units_state.get(les.get("unit_id", ""), {})
+    lvl = levels_state.get(str(unit.get("level_id", "")), {})
+    lang_id = str(lvl.get("language_id", ""))
+    if lang_id and lang_id in langs_state:
+        return langs_state[lang_id].lower()
+    lvl_code = str(lvl.get("code", "")).upper() or _infer_exercise_level(ex, lessons_state, units_state, levels_state)
+    if lvl_code.startswith("HSK"):
+        return "zh"
+    if re.match(r"^N[1-5]$", lvl_code):
+        return "ja"
+    slug = str(les.get("slug", "")).lower()
+    if slug.startswith(("zh-", "fr-", "de-", "en-")):
+        return "en-us" if slug.startswith("en-") else slug.split("-", 1)[0]
+    if re.match(r"^n[1-5]-", slug):
+        return "ja"
+    return fallback_lang.lower()
 
 
 def _validate_exercise_json(
@@ -586,6 +700,18 @@ def _validate_exercise_json(
                     "line": line_no,
                     "id": ex_id,
                     "message": "fill_blank relies only on prompt without sentence_template/passage",
+                })
+        reading_guide = str(content.get("pinyin") or content.get("romaji") or "").strip()
+        if tmpl and reading_guide and ("[blank]" in reading_guide or "___" in reading_guide):
+            tmpl_blanks = tmpl.count("[blank]") + tmpl.count("___")
+            read_blanks = reading_guide.count("[blank]") + reading_guide.count("___")
+            if read_blanks != tmpl_blanks:
+                errors.append({
+                    "rule": "fill_blank_reading_blank_mismatch",
+                    "file": file_ref,
+                    "line": line_no,
+                    "id": ex_id,
+                    "message": f"fill_blank reading blank count ({read_blanks}) != sentence_template blank count ({tmpl_blanks}) — leaks answer in multi-blank prompt",
                 })
         if not isinstance(opts, list) or len(opts) < 2:
             errors.append({
@@ -670,6 +796,7 @@ def _validate_exercise_json(
     elif ex_type == "speaking_repeat":
         disp = str(content.get("display_text", "")).strip()
         exp = answer.get("expected_transcript", "").strip() if isinstance(answer, dict) else ""
+        audio_txt = str(content.get("audio_text", "")).strip()
         if not disp or not exp:
             errors.append({
                 "rule": "speaking_missing_transcript",
@@ -678,10 +805,25 @@ def _validate_exercise_json(
                 "id": ex_id,
                 "message": "speaking_repeat requires non-empty display_text and expected_transcript",
             })
+        elif not re.search(r"ketika\s+seseorang\s+berkata", prompt, re.IGNORECASE):
+            kw_m = re.search(r"kata\s+['\"]([^'\"]{1,30})['\"]", prompt)
+            if kw_m:
+                kw = kw_m.group(1).strip()
+                spoken_blob = " ".join([disp, audio_txt, exp])
+                if kw and kw not in spoken_blob:
+                    errors.append({
+                        "rule": "speaking_repeat_keyword_missing",
+                        "file": file_ref,
+                        "line": line_no,
+                        "id": ex_id,
+                        "keyword": kw,
+                        "message": f"speaking_repeat prompt asks for target word '{kw}', which does not appear in audio/display/expected transcript",
+                    })
 
     elif ex_type == "writing_trace":
         target_char = (
-            str(content.get("hanzi", "")).strip()
+            str(content.get("target_character", "")).strip()
+            or str(content.get("hanzi", "")).strip()
             or str(content.get("kanji", "")).strip()
             or str(content.get("kana", "")).strip()
             or (str(answer.get("character", "")).strip() if isinstance(answer, dict) else "")
@@ -693,9 +835,17 @@ def _validate_exercise_json(
                 "file": file_ref,
                 "line": line_no,
                 "id": ex_id,
-                "message": "writing_trace requires hanzi/kanji/kana target character in content",
+                "message": "writing_trace requires target_character/hanzi/kanji/kana in content",
             })
-        if expected_strokes is not None and (not isinstance(expected_strokes, int) or expected_strokes < 1):
+        if expected_strokes is None:
+            warnings.append({
+                "rule": "writing_trace_missing_expected_strokes",
+                "file": file_ref,
+                "line": line_no,
+                "id": ex_id,
+                "message": "writing_trace omits content.expected_strokes and relies on client fallback stroke lookup",
+            })
+        elif not isinstance(expected_strokes, int) or expected_strokes < 1:
             errors.append({
                 "rule": "writing_trace_invalid_stroke_count",
                 "file": file_ref,
@@ -718,6 +868,7 @@ def replay_sql_files(
         warnings = []
 
     levels_state: dict[str, dict] = {}
+    langs_state: dict[str, str] = {}
     units_state: dict[str, dict] = {}
     lessons_state: dict[str, dict] = {}
     exercises_state: dict[str, dict] = {}
@@ -776,7 +927,15 @@ def replay_sql_files(
             upper = stmt.upper()
             if upper.startswith("INSERT INTO"):
                 table, cols, rows = _extract_insert_columns_and_rows(stmt)
-                if table == "grammar_points":
+                if table == "languages":
+                    default_cols = ["id", "code", "name", "native_name", "flag_emoji", "is_active", "created_at"]
+                    for row in rows:
+                        d = _row_to_dict(cols, row, default_cols)
+                        lg_id = d.get("id") or ""
+                        lg_code = d.get("code") or ""
+                        if lg_id and lg_code:
+                            langs_state[lg_id] = lg_code
+                elif table == "grammar_points":
                     default_cols = ["id", "level_id", "code", "category", "title", "formula", "explanation", "order_index", "created_at", "examples", "formula_reading", "learning_guide"]
                     for row in rows:
                         d = _row_to_dict(cols, row, default_cols)
@@ -936,6 +1095,7 @@ def replay_sql_files(
                         },
                         raw_path,
                         line_no,
+                        raw_assignments=raw_assigns,
                     )
                 elif u_table == "flashcard_decks":
                     _apply_where_id_update(
@@ -981,6 +1141,7 @@ def replay_sql_files(
                         },
                         raw_path,
                         line_no,
+                        raw_assignments=raw_assigns,
                     )
                     if not applied:
                         jset_m = re.match(
@@ -1022,6 +1183,7 @@ def replay_sql_files(
     return {
         "files_scanned": files_scanned,
         "down_pairs_missing": down_pairs_missing,
+        "languages": langs_state,
         "levels": levels_state,
         "units": units_state,
         "lessons": lessons_state,
@@ -1037,6 +1199,7 @@ def audit_sql(files: list[str], lang: str, strict: bool, output: str) -> int:
     warnings: list[dict] = []
     state = replay_sql_files(files, errors, warnings)
 
+    langs_state = state.get("languages", {})
     levels_state = state["levels"]
     units_state = state["units"]
     lessons_state = state["lessons"]
@@ -1317,10 +1480,15 @@ def audit_sql(files: list[str], lang: str, strict: bool, output: str) -> int:
             })
         seen_prompt_ans.add(dup_key)
 
-        if lang.lower() != "ja":
+        ex_lang = _infer_exercise_lang(ex, lessons_state, units_state, levels_state, langs_state, lang)
+        ex_level = _infer_exercise_level(ex, lessons_state, units_state, levels_state)
+        if lang.lower() != "all" and lang.lower() not in (ex_lang,):
+            # When auditing a single language over multi-language file batches, skip foreign rows gracefully
+            if ex_lang:
+                pass
+        if ex_lang != "ja":
             romaji_val = str(content.get("romaji", ""))
             romaji_lower = romaji_val.lower()
-            ex_level = _infer_exercise_level(ex, lessons_state, units_state, levels_state)
             has_ja_term = any(term in romaji_lower for term in ("romaji", "hiragana", "katakana"))
             has_b2_tag = "B2–C2" in romaji_val or "B2-C2" in romaji_val
             if has_ja_term or (has_b2_tag and ex_level not in CEFR_ADVANCED_LEVELS):
@@ -1334,7 +1502,74 @@ def audit_sql(files: list[str], lang: str, strict: bool, output: str) -> int:
                     "message": "Stale 'romaji' label ('B2–C2' on non-B2..C2 or Japanese term) in non-Japanese exercise",
                 })
 
-        if lang.lower() == "zh":
+        if ex_lang == "en-us" and ex_level == "A1":
+            ex_type = ex["ex_type"]
+            if ex_type in ("sentence_builder", "speaking_repeat"):
+                romaji_val = str(content.get("romaji") or "").strip()
+                if romaji_val and not (romaji_val.startswith("/") and romaji_val.endswith("/") and len(romaji_val) > 2):
+                    errors.append({
+                        "rule": "en_a1_non_ipa_romaji_leak",
+                        "file": ex["file"],
+                        "line": ex["line"],
+                        "id": eid,
+                        "romaji": romaji_val,
+                        "message": "English A1 exercise content.romaji must be General American /IPA/, not a label",
+                    })
+                if ex_type == "speaking_repeat" and "phonetic_breakdown" in content:
+                    if not isinstance(content.get("phonetic_breakdown"), list):
+                        errors.append({
+                            "rule": "en_a1_string_phonetic_breakdown",
+                            "file": ex["file"],
+                            "line": ex["line"],
+                            "id": eid,
+                            "message": "English A1 speaking_repeat phonetic_breakdown must be a JSON string array, not a raw string",
+                        })
+            elif ex_type == "fill_blank":
+                tmpl = str(content.get("sentence_template") or "")
+                blank_count = tmpl.count("[blank]") + len(re.findall(r"_{3,}", tmpl))
+                if blank_count > 1:
+                    errors.append({
+                        "rule": "en_a1_multi_blank",
+                        "file": ex["file"],
+                        "line": ex["line"],
+                        "id": eid,
+                        "blank_count": blank_count,
+                        "message": f"English A1 fill_blank must contain at most 1 blank slot (found {blank_count})",
+                    })
+                tr = str(content.get("translation") or "").strip()
+                if tr:
+                    if EN_ID_META_TPL_RE.search(tmpl):
+                        errors.append({
+                            "rule": "en_a1_indonesian_template_translation",
+                            "file": ex["file"],
+                            "line": ex["line"],
+                            "id": eid,
+                            "message": "English A1 fill_blank with Indonesian sentence_template must not repeat answer in translation",
+                        })
+                    else:
+                        sel = str(ans.get("selected") or "").strip()
+                        if sel and len(sel) >= 3 and sel.lower() not in tmpl.lower():
+                            word_hit = re.search(
+                                rf"(?<![A-Za-z0-9]){re.escape(sel)}(?![A-Za-z0-9])",
+                                tr,
+                                re.IGNORECASE,
+                            )
+                            if (
+                                word_hit is not None
+                                or f"({sel.lower()})" in tr.lower()
+                                or f"'{sel.lower()}'" in tr.lower()
+                                or f'"{sel.lower()}"' in tr.lower()
+                            ):
+                                errors.append({
+                                    "rule": "en_a1_fill_blank_translation_spoiler",
+                                    "file": ex["file"],
+                                    "line": ex["line"],
+                                    "id": eid,
+                                    "selected": sel,
+                                    "message": "English A1 fill_blank translation leaks the selected answer",
+                                })
+
+        if ex_lang == "zh":
             zh_text_blob = " ".join([
                 ex["prompt"],
                 json.dumps(content, ensure_ascii=False),
@@ -1362,6 +1597,10 @@ def audit_sql(files: list[str], lang: str, strict: bool, output: str) -> int:
                 })
             if ex["ex_type"] == "writing_trace":
                 exp_strokes = content.get("expected_strokes")
+                traced_ch = (
+                    str(content.get("target_character", "")).strip()
+                    or str(content.get("hanzi", "")).strip()
+                )
                 if not ex_pinyin or not isinstance(exp_strokes, int) or exp_strokes < 1:
                     errors.append({
                         "rule": "zh_writing_trace_missing_pinyin_or_strokes",
@@ -1370,11 +1609,27 @@ def audit_sql(files: list[str], lang: str, strict: bool, output: str) -> int:
                         "id": eid,
                         "message": "Mandarin writing_trace requires non-empty Pinyin and positive integer expected_strokes",
                     })
+                if ex_level in ZH_ADVANCED_TRACE_LEVELS and traced_ch in ZH_STARTER_RECYCLED_HANZI:
+                    errors.append({
+                        "rule": "zh_writing_trace_recycled_starter_hanzi",
+                        "file": ex["file"],
+                        "line": ex["line"],
+                        "id": eid,
+                        "level": ex_level,
+                        "char": traced_ch,
+                        "message": f"Mandarin {ex_level} writing_trace must not recycle HSK1 starter character '{traced_ch}'",
+                    })
 
-    if lang.lower() == "zh":
+    if lang.lower() in ("zh", "all"):
         zh_u0_unit_ids = {
             uid for uid, u in units_state.items()
-            if u.get("order_index") == 0 and u.get("unit_type") == "curriculum"
+            if u.get("order_index") == 0
+            and u.get("unit_type") == "curriculum"
+            and (
+                langs_state.get(str(levels_state.get(str(u.get("level_id", "")), {}).get("language_id", "")), lang.lower()) == "zh"
+                or str(levels_state.get(str(u.get("level_id", "")), {}).get("code", "")).upper().startswith("HSK")
+                or str(u.get("level_id", "")) == "a198e0df-4b39-48dc-84e5-9a99f2fd4cb8"
+            )
         }
         zh_u0_lessons = {
             lid: l for lid, l in lessons_state.items()
@@ -1502,6 +1757,7 @@ def audit_sql(files: list[str], lang: str, strict: bool, output: str) -> int:
                 "message": "French flashcard deck must use 'academic_delf', not 'academic_goethe' or 'academic_toefl'",
             })
 
+    en_a1_seen_fronts: dict[str, str] = {}
     for card in cards_state.values():
         if not card["front_text"].strip() or not card["back_meaning"].strip() or not card["reading"].strip():
             errors.append({
@@ -1514,6 +1770,21 @@ def audit_sql(files: list[str], lang: str, strict: bool, output: str) -> int:
             continue
         parent_deck = decks_state.get(card["deck_id"])
         card_lang = (parent_deck["language_code"].lower() if parent_deck else lang.lower())
+        card_level = (parent_deck.get("level", "").upper() if parent_deck else "")
+        if card_lang == "en-us" and card_level == "A1":
+            norm_front = card["front_text"].strip().lower()
+            if norm_front in en_a1_seen_fronts:
+                errors.append({
+                    "rule": "en_a1_duplicate_flashcard_front_text",
+                    "file": card["file"],
+                    "line": card["line"],
+                    "card_id": card["id"],
+                    "duplicate_of": en_a1_seen_fronts[norm_front],
+                    "front_text": card["front_text"],
+                    "message": f"Duplicate English A1 flashcard front_text '{card['front_text']}' (already seen in {en_a1_seen_fronts[norm_front]})",
+                })
+            else:
+                en_a1_seen_fronts[norm_front] = card["id"]
         if card_lang == "zh":
             trad_c = TRADITIONAL_ONLY_HANZI_RE.search(card["front_text"])
             if trad_c:

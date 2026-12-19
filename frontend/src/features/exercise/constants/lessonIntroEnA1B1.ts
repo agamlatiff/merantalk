@@ -2628,7 +2628,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
       },
       {
         symbol: 'printer / conference room',
-        reading: '/ˈprɪntər/',
+        reading: '/ˈprɪntər / ˈkɑːnfərəns ruːm/',
         meaning: 'Mesin cetak / ruang rapat kantor',
         mnemonic: 'Tempat paling sering dicari pegawai atau mahasiswa baru.',
         speakText: 'in the conference room',
@@ -8600,7 +8600,7 @@ export const LESSON_INTRO_DECKS_EN_A1_B1: Record<string, LessonIntroDeck> = {
       },
       {
         symbol: 'be used to + -ing vs used to + dasar',
-        reading: '/biː juːzd tuː/',
+        reading: '/biː ˈjuːst tuː / ˈjuːst tuː/',
         meaning: 'Sudah terbiasa dengan... vs Dulu pernah rutin...',
         mnemonic: '\'I used to live in Bali\' (lampau) vs \'I\'m used to walking in winter\' (sudah terbiasa kini).',
         speakText: 'She\'s used to working in fast-paced teams.',

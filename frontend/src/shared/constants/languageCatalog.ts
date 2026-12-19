@@ -52,7 +52,7 @@ export const GLOBAL_LANGUAGE_CATALOG: ReadonlyArray<LanguageCatalogMeta> = [
     description:
       'Bahasa Inggris Amerika dari A1 hingga C2 untuk karier global, beasiswa & skor tinggi TOEFL iBT.',
     badgeLabel: 'Populer',
-    hasDedicatedScriptBoard: false,
+    hasDedicatedScriptBoard: true,
     fallbackActive: true,
   },
   {
@@ -211,7 +211,7 @@ export const LANGUAGE_TRACK_CONFIG: Readonly<Record<string, LanguageTrackConfig>
     hasToneMarks: false,
     freeTypingPlaceholder: 'Contoh: Good morning, I am a student.',
     freeTypingHint: 'Ketik kalimat dalam bahasa Inggris dengan ejaan yang tepat.',
-    unit0EntrySlug: 'en-a1-u0-alfabet-bunyi',
+    unit0EntrySlug: 'en-a1-u0-alfabet-az',
   },
   'en-gb': {
     code: 'en-gb',
@@ -232,7 +232,7 @@ export const LANGUAGE_TRACK_CONFIG: Readonly<Record<string, LanguageTrackConfig>
     hasToneMarks: false,
     freeTypingPlaceholder: 'Contoh: Good morning, I am a student.',
     freeTypingHint: 'Ketik kalimat dalam bahasa Inggris dengan ejaan yang tepat.',
-    unit0EntrySlug: 'en-a1-u0-alfabet-bunyi',
+    unit0EntrySlug: 'en-a1-u0-alfabet-az',
   },
   de: {
     code: 'de',

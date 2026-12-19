@@ -88,6 +88,7 @@ import {
 import { GERMAN_PHONICS_ITEMS } from '../src/features/curriculum/constants/germanAlphabetCatalog.ts'
 import { ENGLISH_PHONICS_ITEMS } from '../src/features/curriculum/constants/englishAlphabetCatalog.ts'
 import { FRENCH_PHONICS_ITEMS } from '../src/features/curriculum/constants/frenchAlphabetCatalog.ts'
+import { parseExerciseContent } from '../src/features/exercise/utils/exerciseHelpers.ts'
 
 describe('authRedirect utilities (AUTH-09)', () => {
   it('allows safe same-origin relative paths', () => {
@@ -307,6 +308,20 @@ describe('resolveDefaultGuestLanguage SSOT sync', () => {
     assert.equal(track.unit0EntrySlug, 'fr-a1-u0-alfabet-aksen')
     assert.equal(resolveLanguageCodeFromSlug('fr-a1-u1-kosakata'), 'fr')
     assert.equal(resolveLevelFromSlug('fr-a1-u1-kosakata'), 'A1')
+  })
+
+  it('exposes American English CEFR A1-C2 SSOT helpers and Unit 0 entry parity', () => {
+    const meta = getLanguageCatalogMeta('en-us')
+    assert.equal(meta.code, 'en-us')
+    assert.equal(meta.fallbackActive, true)
+    assert.equal(meta.hasDedicatedScriptBoard, true)
+    assert.deepEqual(getLanguageLevelsForFilter('en-us'), ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'])
+
+    const track = getLanguageTrackConfig('en-us')
+    assert.equal(track.beginnerLevel, 'A1')
+    assert.equal(track.scriptBoardRoute, '/alfabet/en')
+    assert.equal(track.speechLocale, 'en-US')
+    assert.equal(track.unit0EntrySlug, 'en-a1-u0-alfabet-az')
   })
 })
 
@@ -793,5 +808,38 @@ describe('latinStudioHelpers umlaut search, badges & DE/EN grouping', () => {
     assert.equal(classifyLatinPhoneticBadge(frEacute, 'fr').label, 'Aksen & Karakter')
     assert.equal(classifyLatinPhoneticBadge(frGn, 'fr').label, 'Gabungan Konsonan')
     assert.equal(classifyLatinPhoneticBadge(frLiaison, 'fr').label, 'Liaison FR')
+  })
+})
+
+describe('parseExerciseContent phonetic_breakdown normalization', () => {
+  it('supports both IPA string arrays and space-delimited legacy phonetic strings', () => {
+    const arrayParsed = parseExerciseContent({
+      id: 'ex-arr',
+      lesson_id: 'l-1',
+      skill_pillar: 'speaking',
+      exercise_type: 'speaking_repeat',
+      prompt: 'Ucapkan:',
+      content: {
+        display_text: 'Hi there!',
+        romaji: '/haɪ ðɛr/',
+        phonetic_breakdown: ['haɪ', 'ðɛr'],
+      },
+      order_index: 1,
+    })
+    assert.deepEqual(arrayParsed.phoneticBreakdown, ['haɪ', 'ðɛr'])
+
+    const stringParsed = parseExerciseContent({
+      id: 'ex-str',
+      lesson_id: 'l-1',
+      skill_pillar: 'speaking',
+      exercise_type: 'speaking_repeat',
+      prompt: 'Ucapkan:',
+      content: {
+        display_text: 'Hi there!',
+        phonetic_breakdown: 'haɪ   ðɛr',
+      },
+      order_index: 2,
+    })
+    assert.deepEqual(stringParsed.phoneticBreakdown, ['haɪ', 'ðɛr'])
   })
 })

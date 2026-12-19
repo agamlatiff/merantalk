@@ -644,4 +644,83 @@ func TestEvaluateExerciseAnswer_MandarinIsolationAndPinyin(t *testing.T) {
 	if !h.EvaluateExerciseAnswer(frHeartEx, "c’est mon coeur") || !h.EvaluateExerciseAnswer(frHeartEx, "C'est mon cœur!") {
 		t.Fatalf("expected French œ -> oe and typographic apostrophe normalization to match")
 	}
+
+	// German umlaut & Eszett forgiving normalization (speaking_repeat + free_typing)
+	deSpeakingEx := &Exercise{
+		ExerciseType:  ExerciseTypeSpeakingRepeat,
+		LanguageCode:  "de",
+		CorrectAnswer: "Der Zug kommt heute pünktlich.",
+		Content: map[string]any{
+			"display_text":        "Der Zug kommt heute pünktlich.",
+			"expected_transcript": "Der Zug kommt heute pünktlich.",
+		},
+	}
+	for _, accepted := range []string{
+		"Der Zug kommt heute pünktlich.",
+		"der zug kommt heute puenktlich",
+		"Der Zug kommt heute puenktlich",
+	} {
+		if !h.EvaluateExerciseAnswer(deSpeakingEx, accepted) {
+			t.Errorf("expected German speaking_repeat to accept %q", accepted)
+		}
+	}
+	if h.EvaluateExerciseAnswer(deSpeakingEx, "der zug kommt heute punktlich") {
+		t.Errorf("expected 'punktlich' without 'ü' or 'ue' to remain distinct from 'pünktlich'")
+	}
+
+	deTypingEx := &Exercise{
+		ExerciseType:  ExerciseTypeFreeTyping,
+		LanguageCode:  "de",
+		CorrectAnswer: "Zwölf große Straße über!",
+	}
+	if !h.EvaluateExerciseAnswer(deTypingEx, "zwoelf grosse strasse ueber") {
+		t.Fatalf("expected German ä/ö/ü/ß digraph folding to match on free_typing")
+	}
+}
+
+func TestSanitizeExercises_StripsEnglishFillBlankParentheticalAndQuotedSpoilers(t *testing.T) {
+	ex1 := Exercise{
+		ID:           "en-paren-spoiler",
+		LanguageCode: "en-us",
+		ExerciseType: ExerciseTypeFillBlank,
+		Content: map[string]any{
+			"sentence_template": "If you have questions, stop by my [blank] hours on Thursday.",
+			"options":           []string{"office", "school", "desk", "class"},
+			"translation":       "Mampirlah ke jam konsultasi (office hours) saya hari Kamis.",
+		},
+		CorrectAnswer: "office",
+	}
+	ex2 := Exercise{
+		ID:           "en-quote-spoiler",
+		LanguageCode: "en-us",
+		ExerciseType: ExerciseTypeFillBlank,
+		Content: map[string]any{
+			"sentence_template": "Karena W pada 'wr-' diam, kata 'write' berbunyi sama seperti [blank].",
+			"options":           []string{"right", "wait", "read", "white"},
+			"translation":       "Karena huruf W pada 'wr-' diam, kata 'write' berbunyi sama seperti 'right'.",
+		},
+		CorrectAnswer: "right",
+	}
+	exClean := Exercise{
+		ID:           "en-clean-translation",
+		LanguageCode: "en-us",
+		ExerciseType: ExerciseTypeFillBlank,
+		Content: map[string]any{
+			"sentence_template": "My brother [blank] coffee every morning.",
+			"options":           []string{"drinks", "drink", "drinking", "to drink"},
+			"translation":       "Kakak laki-laki saya minum kopi setiap pagi.",
+		},
+		CorrectAnswer: "drinks",
+	}
+
+	sanitized := SanitizeExercises([]Exercise{ex1, ex2, exClean})
+	if _, exists := sanitized[0].Content["translation"]; exists {
+		t.Errorf("expected parenthetical '(office hours)' spoiler translation to be stripped")
+	}
+	if _, exists := sanitized[1].Content["translation"]; exists {
+		t.Errorf("expected quoted \"'right'\" spoiler translation to be stripped")
+	}
+	if got, _ := sanitized[2].Content["translation"].(string); got == "" {
+		t.Errorf("expected clean English A1 translation to remain intact")
+	}
 }

@@ -79,3 +79,85 @@ jobs:
         run: npm run build
         env:
           VITE_API_URL: /api/v1
+
+  # ---------------------------------------------------------------------------
+  # 3. Curriculum Integrity, Rollback Pairing & Strict UI Copy Audit
+  # ---------------------------------------------------------------------------
+  curriculum-audit:
+    name: Curriculum & UI Copy Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Merantalk Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Curriculum Auditor Unit Tests
+        run: python -B .agents/skills/skills-curriculum/scripts/test_audit_curriculum.py
+
+      - name: Audit Full SQL Migration Corpus (All Tracks)
+        run: |
+          python -B .agents/skills/skills-curriculum/scripts/audit_curriculum.py \
+            audit-sql --lang all --files $(ls -1 backend/migrations/*.up.sql | sort) \
+            --output /tmp/merantalk_sql_audit.json
+
+      - name: Audit UI Copy & Leak Guards (Strict)
+        run: |
+          python -B .agents/skills/skills-curriculum/scripts/audit_curriculum.py \
+            audit-ui-copy --frontend-dir frontend/src --strict \
+            --output /tmp/merantalk_ui_copy.json
+
+  # ---------------------------------------------------------------------------
+  # 4. PostgreSQL Migration Execution, Rollback Check & Live Grader Parity
+  # ---------------------------------------------------------------------------
+  postgres-migration-ci:
+    name: Postgres Migrations & Live Corpus Eval
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: merantalk_test
+        ports:
+          - '5432:5432'
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout Merantalk Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+
+      - name: Install Go Dependencies & golang-migrate CLI
+        run: |
+          go mod download
+          go install -tags 'postgres' github.com/golang-migrate/migrate/v4/cmd/migrate@latest
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Verify Forward Migrations & Latest Rollback Pair
+        run: |
+          DB_URL="postgres://postgres:password@localhost:5432/merantalk_test?sslmode=disable"
+          migrate -path migrations -database "$DB_URL" up
+          migrate -path migrations -database "$DB_URL" down 1
+          migrate -path migrations -database "$DB_URL" up
+
+      - name: Run Live PostgreSQL Corpus & Grader Parity Test
+        env:
+          MERANTALK_TEST_DB_URL: postgres://postgres:password@localhost:5432/merantalk_test?sslmode=disable
+        run: go test -race -v -count=1 ./internal/app/exercise/... -run TestLivePostgresMigrationsAndCorpusEval
+
