@@ -58,3 +58,36 @@ plus the last greeting date per account. These values do not sync across
 devices. Blocking storage limits memory to the running app. The dev playground
 uses a separate in-memory rotation. Choose a situation, then use Dialog lain
 to check the next response. No generated text or paid AI service is needed.
+
+## Petunjuk dan rangkuman
+
+Pada soal isi rumpang, Mera menawarkan petunjuk yang tersedia setelah dua
+jawaban keliru berturut-turut atau saat soal yang keliru muncul kembali.
+Pelajar memilih kapan membuka petunjuk. Tombol memakai petunjuk soal yang
+sudah ada. Soal checkpoint menyembunyikan petunjuk.
+
+Di akhir pelajaran, Mera menyebut jumlah soal yang berhasil diperbaiki pada
+aspek keterampilan dengan perbaikan terbanyak. Satu soal dihitung sekali,
+meski dicoba beberapa kali. Rangkuman ini memakai riwayat sesi pelajaran
+dan hanya tampil jika ada perbaikan yang bisa disebutkan.
+
+## Panduan karakter
+
+Mera adalah teman belajar yang hangat, ingin tahu, dan menghargai usaha.
+Gunakan bahasa Indonesia percakapan yang singkat dan sapaan “kamu”.
+Saat memberi semangat, sebutkan tindakan atau kemajuan yang bisa diamati.
+
+| Situasi | Pose | Contoh ucapan |
+| --- | --- | --- |
+| Menawarkan bantuan | `curious` | “Mau petunjuk? Coba perhatikan kata sebelum bagian kosong.” |
+| Soal berhasil diperbaiki | `proud` | “Kamu berhasil memperbaiki 2 soal menyimak setelah mencoba lagi.” |
+| Menyelesaikan pelajaran | `win` | “Satu pelajaran selesai. Coba ucapkan lagi satu frasa yang baru kamu pelajari.” |
+| Menyapa di landing page atau promosi | `idle` atau `happy` | “Yuk, coba satu pelajaran.” |
+
+Pakai ilustrasi resmi Mera dan pertahankan bentuk wajah, siluet, warna utama,
+serta aksesori yang membuatnya mudah dikenali. Aksesori bertema boleh dipakai
+untuk konteks seperti kaligrafi atau Pro. Di aplikasi, gunakan pose untuk
+mendampingi teks yang menjelaskan hasil atau tindakan. Di landing page dan
+materi promosi, gunakan pose statis jika ilustrasinya bersifat dekoratif.
+Sediakan teks untuk pesan penting dan gunakan pose diam saat pengguna memilih
+mengurangi gerakan. Biarkan ilustrasi dekoratif tanpa suara.

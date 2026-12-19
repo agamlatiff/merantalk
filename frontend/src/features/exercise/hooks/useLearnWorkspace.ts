@@ -1,5 +1,5 @@
 import { achievement } from '@/shared/mera/dialogue'
-import { lessonOutcome } from '../utils/lessonOutcome'
+import { lessonOutcome, recoveryMessage } from '../utils/lessonOutcome'
 import { initialFeedback, reactToAnswer } from '@/features/exercise/utils/meraFeedback'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -412,6 +412,7 @@ export const useLearnWorkspace = (id?: string) => {
     setIsScoreTooLowError(false)
     const total = Math.max(1, baseExercises.length)
     const outcome = lessonOutcome(correctExerciseIds, requeuedExerciseIds, total)
+    const progressMessage = recoveryMessage(baseExercises, correctExerciseIds, requeuedExerciseIds)
     const accuracyPercent = Math.min(100, Math.floor((correctExerciseIds.length / total) * 100))
 
     if (!isAuthenticated) {
@@ -446,6 +447,7 @@ export const useLearnWorkspace = (id?: string) => {
         const navState: LessonCompletionNavigationState = {
           lesson,
           outcome,
+          progressMessage,
           totalExercises: baseExercises.length,
           correctCount: correctExerciseIds.length,
           totalXpEarned: lesson.xp_reward,
@@ -509,6 +511,7 @@ export const useLearnWorkspace = (id?: string) => {
         achievement: achievement(previousUser, completionResult.gamification),
         lesson,
         outcome,
+        progressMessage,
         totalExercises: baseExercises.length,
         correctCount: correctExerciseIds.length,
         totalXpEarned: actualXpEarned,
@@ -547,7 +550,7 @@ export const useLearnWorkspace = (id?: string) => {
       }
     }
   }, [
-    baseExercises.length,
+    baseExercises,
     completeLessonAsync,
     correctExerciseIds,
     requeuedExerciseIds,

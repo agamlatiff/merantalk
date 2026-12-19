@@ -4,7 +4,14 @@ import { lines, phrase, lineIndex, type Moment } from './dialogue'
 import './bubble.css'
 
 const fallback = new Map<string, number>()
-type Props = { moment: Moment; locale: string; compact?: boolean; preview?: boolean }
+type Props = {
+  moment: Moment
+  locale: string
+  compact?: boolean
+  preview?: boolean
+  detail?: string
+  announce?: boolean
+}
 
 export function MeraBubble(props: Props) {
   const id = useAuthStore((s) => s.user?.id) ?? 'guest'
@@ -12,7 +19,7 @@ export function MeraBubble(props: Props) {
   return <Line key={key} {...props} storageKey={key} />
 }
 
-function Line({ moment, locale, compact, preview, storageKey }: Props & { storageKey: string }) {
+function Line({ moment, locale, compact, preview, storageKey, detail, announce = true }: Props & { storageKey: string }) {
   const options = lines[moment]
   const [index] = useState(() => {
     let last = fallback.get(storageKey) ?? -1
@@ -36,11 +43,12 @@ function Line({ moment, locale, compact, preview, storageKey }: Props & { storag
     <span
       className={compact ? 'mera-bubble compact' : 'mera-bubble'}
       data-moment={moment}
-      role="status"
+      role={announce ? 'status' : undefined}
     >
       <span className="sr-only">Mera. </span>
       {intro && <strong lang={locale}>{intro} </strong>}
       {options[index]}
+      {detail && <span className="mt-1.5 block">{detail}</span>}
     </span>
   )
 }

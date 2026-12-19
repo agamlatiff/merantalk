@@ -213,6 +213,7 @@ export interface LessonCompletionNavigationState {
   totalExercises: number
   achievement?: 'week' | 'level'
   outcome?: { firstCorrect: number; recovered: number; total: number }
+  progressMessage?: string
   correctCount: number
   totalXpEarned: number
   accuracyPercent: number

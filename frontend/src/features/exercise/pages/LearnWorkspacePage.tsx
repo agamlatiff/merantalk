@@ -520,6 +520,11 @@ const LearnWorkspaceContent = ({ lessonId }: { lessonId?: string }) => {
                   showHint={showHint}
                   isCheckpoint={isCheckpoint}
                   fallbackHint={fallbackHint}
+                  offerMeraHint={
+                    currentExercise.exercise_type === 'fill_blank' &&
+                    !submittedResult &&
+                    (feedback.misses >= 2 || isRetryRound)
+                  }
                   languageCode={languageCode}
                   onOpenStudyDrawer={
                     !isCheckpoint && introDeck && introDeck.items.length > 0
