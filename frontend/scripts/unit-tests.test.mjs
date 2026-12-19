@@ -749,7 +749,8 @@ describe('latinStudioHelpers umlaut search, badges & DE/EN grouping', () => {
     assert.equal(normalizeLatinSearch('Café'), 'cafe')
   })
 
-  it('groups all 44 German and 44 English phonics items without loss and filters accurately', () => {
+  it('groups all 44 German and 46 English phonics items without loss and filters accurately', () => {
+    assert.equal(ENGLISH_PHONICS_ITEMS.length, 46)
     for (const tab of ['alphabet_az', 'special', 'combinations']) {
       const deSub = GERMAN_PHONICS_ITEMS.filter((i) => i.category === tab)
       const deGroups = groupLatinPhonicsItems(deSub, tab, 'de')

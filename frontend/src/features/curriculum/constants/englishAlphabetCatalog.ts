@@ -122,7 +122,7 @@ export const ENGLISH_PHONICS_ITEMS: ReadonlyArray<LatinPhonicsItem> = [
     letterName: 'di',
     speakLetter: 'D',
     ipa: '/d/',
-    friendlySound: 'Seperti "d" jelas, sering terasa lembut di antara vokal (water/better)',
+    friendlySound: 'Seperti "d" jelas di awal dan akhir kata ("desk", "door")',
     mouthTip: 'Sentuhkan ujung lidah ke langit-langit tepat di belakang gigi atas.',
     speakSample: 'desk',
     examples: [
@@ -334,7 +334,7 @@ export const ENGLISH_PHONICS_ITEMS: ReadonlyArray<LatinPhonicsItem> = [
     mouthTip: 'Bulatkan bibir langsung ke bunyi "w" setelah "k": "question" (kwes-chen).',
     speakSample: 'question',
     examples: [
-      { word: 'question', ipa: '/ˈkwestʃən/', friendlyReading: 'kwes-chen', meaning: 'pertanyaan' },
+      { word: 'question', ipa: '/ˈkwɛstʃən/', friendlyReading: 'kwes-chen', meaning: 'pertanyaan' },
       { word: 'quiet', ipa: '/ˈkwaɪət/', friendlyReading: 'kwai-et', meaning: 'tenang' },
     ],
   },
@@ -736,6 +736,38 @@ export const ENGLISH_PHONICS_ITEMS: ReadonlyArray<LatinPhonicsItem> = [
     examples: [
       { word: 'night', ipa: '/naɪt/', friendlyReading: 'nait', meaning: 'malam' },
       { word: 'flight', ipa: '/flaɪt/', friendlyReading: 'flait', meaning: 'penerbangan' },
+    ],
+  },
+  {
+    id: 'en-c-flap-t',
+    category: 'combinations',
+    symbol: 'Flap T',
+    label: 'Flap T Amerika (/ɾ/)',
+    letterName: 't lembut di antara vokal',
+    speakLetter: 'water',
+    ipa: '/ɾ/',
+    friendlySound: 'T/TT di antara dua vokal terdengar lembut seperti "d" cepat khas American English',
+    mouthTip: 'Ketukkan ujung lidah sekali secara cepat ke langit-langit atas pada "water" (wo-der) dan "better" (be-der).',
+    speakSample: 'water, better',
+    examples: [
+      { word: 'water', ipa: '/ˈwɔːtər/', friendlyReading: 'wo-der', meaning: 'air minum' },
+      { word: 'better', ipa: '/ˈbɛtər/', friendlyReading: 'be-der', meaning: 'lebih baik' },
+    ],
+  },
+  {
+    id: 'en-c-es-iz',
+    category: 'combinations',
+    symbol: '-s / -es',
+    label: 'Akhiran -s / -es (/ɪz/)',
+    letterName: 'akhiran desis ekstra suku kata',
+    speakLetter: 'buses',
+    ipa: '/ɪz/',
+    friendlySound: 'Setelah bunyi desis (s, z, sh, ch, x), akhiran -es dibaca satu suku kata tambahan "-iz"',
+    mouthTip: 'Tambahkan bunyi "-iz" ringan pada akhir kata seperti "buses" (ba-siz) dan "watches" (wo-chiz).',
+    speakSample: 'buses, watches',
+    examples: [
+      { word: 'buses', ipa: '/ˈbʌsɪz/', friendlyReading: 'ba-siz', meaning: 'bus-bus' },
+      { word: 'watches', ipa: '/ˈwɑːtʃɪz/', friendlyReading: 'wo-chiz', meaning: 'jam tangan / menonton' },
     ],
   },
 ]
