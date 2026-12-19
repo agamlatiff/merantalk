@@ -1394,12 +1394,11 @@ export const LESSON_INTRO_DECKS_EN_B2_C2: Record<string, LessonIntroDeck> = {
         speakText: 'whereby',
       },
       {
-        symbol: 'Subjek, — keterangan tambahan — , Kata Kerja',
+        symbol: 'The city, a major trading hub, grew rapidly.',
         reading: '/əˈpɑːzətɪv/',
-        meaning: 'Keterangan sisipan diapit koma atau tanda pisah yang menjelaskan kata benda di depannya',
+        meaning: 'Subjek, — keterangan tambahan — , Kata Kerja — Keterangan sisipan diapit koma atau tanda pisah yang menjelaskan kata benda di depannya',
         mnemonic: 'Trik membaca cepat ujian bahasa Inggris: lompati sementara sisipan di antara dua tanda pisah (—...—) untuk menemukan Subjek + Kata Kerja utama!',
         speakText: 'The city, a major trading hub, grew rapidly.',
-        speakMode: 'example',
       },
       {
         symbol: 'chief among them',
