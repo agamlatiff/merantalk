@@ -24,7 +24,7 @@ const normalizeSpokenCompare = (value: string): string => {
     .replace(/\([^)]*\)/g, ' ')
     .replace(/（[^）]*）/g, ' ')
     .replace(/[’']/g, "'")
-    .replace(/[↔→=•|!?.,;:"“”()[\]—–/\-、。・！？「」『』～〜【】\u3000]+/g, ' ')
+    .replace(/[↔→=•|!?.,;:"“”()[\]—–/\-‿、。・！？「」『』～〜【】\u3000]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
     .toLowerCase()

@@ -827,6 +827,7 @@ export const LESSON_INTRO_DECKS_FR_A2_B1: Record<string, LessonIntroDeck> = {
         "meaning": "kamu sudah membacanya",
         "mnemonic": "Dalam bentuk lampau, kata ganti selalu berdiri di depan kata bantu 'avoir': 'tu l’as lu'.",
         "speakText": "Je l’ai lu",
+        "speakMode": "example",
         "firstExerciseIndex": 0
       },
       {
@@ -1022,6 +1023,7 @@ export const LESSON_INTRO_DECKS_FR_A2_B1: Record<string, LessonIntroDeck> = {
         "meaning": "kamu sudah membacanya",
         "mnemonic": "Dalam bentuk lampau, kata ganti selalu berdiri di depan kata bantu 'avoir': 'tu l’as lu'.",
         "speakText": "Je l’ai lu",
+        "speakMode": "example",
         "firstExerciseIndex": 3
       },
       {
@@ -3022,6 +3024,7 @@ export const LESSON_INTRO_DECKS_FR_A2_B1: Record<string, LessonIntroDeck> = {
         "meaning": "... waktu yang lalu (di masa lampau)",
         "mnemonic": "Bila diletakkan di belakang verba lampau + jumlah waktu, artinya '... yang lalu'!",
         "speakText": "il y a deux ans",
+        "speakMode": "example",
         "firstExerciseIndex": 3
       },
       {
@@ -3160,6 +3163,7 @@ export const LESSON_INTRO_DECKS_FR_A2_B1: Record<string, LessonIntroDeck> = {
         "meaning": "... waktu yang lalu (di masa lampau)",
         "mnemonic": "Bila diletakkan di belakang verba lampau + jumlah waktu, artinya '... yang lalu'!",
         "speakText": "il y a deux ans",
+        "speakMode": "example",
         "firstExerciseIndex": 3
       }
     ],
@@ -3258,6 +3262,7 @@ export const LESSON_INTRO_DECKS_FR_A2_B1: Record<string, LessonIntroDeck> = {
         "meaning": "... waktu yang lalu (di masa lampau)",
         "mnemonic": "Bila diletakkan di belakang verba lampau + jumlah waktu, artinya '... yang lalu'!",
         "speakText": "il y a deux ans",
+        "speakMode": "example",
         "firstExerciseIndex": 1
       },
       {

@@ -356,13 +356,28 @@ for (const slug of allSlugs) {
   totalCheckedCases += 1
 }
 
-// ── 8. Strict intro card audio-text sync invariant (en-us, de A1–C2, & ja N5–N1) ──
+// ── 8. Strict intro card audio-text sync invariant (en-us, de, ja, & fr) ──
 {
-  const strictSlugs = allSlugs.filter(
-    (s) => !s.startsWith('fr-') && !s.startsWith('zh-')
-  )
-  for (const slug of strictSlugs) {
-    const deck = getLessonIntroDeck(slug)
+  const strictDecks = []
+  for (const slug of allSlugs) {
+    if (!slug.startsWith('fr-') && !slug.startsWith('zh-')) {
+      strictDecks.push([slug, getLessonIntroDeck(slug)])
+    }
+  }
+  // Load lazy-chunked French (fr- A1–C2) intro decks for strict audio-text sync
+  const frChunkPaths = [
+    'src/features/exercise/constants/lessonIntroFrA1.ts',
+    'src/features/exercise/constants/lessonIntroFrA2B1.ts',
+    'src/features/exercise/constants/lessonIntroFrB2C2.ts',
+  ]
+  for (const rel of frChunkPaths) {
+    const mod = await import(pathToFileURL(path.resolve(frontendRoot, rel)).href)
+    const obj = Object.values(mod)[0]
+    for (const [slug, deck] of Object.entries(obj)) {
+      strictDecks.push([slug, deck])
+    }
+  }
+  for (const [slug, deck] of strictDecks) {
     assert.ok(deck, `Expected intro deck for ${slug}`)
     for (const item of deck.items) {
       assert.ok(
@@ -381,7 +396,7 @@ for (const slug of allSlugs) {
         const parts = item.reading
           .split(/•|\bvs\b/i)
           .map((p) => p.trim())
-          .filter((p) => /^[A-Za-zÄÖÜäöüß0-9' -]+$/.test(p))
+          .filter((p) => /^[A-Za-zÀ-ÿœæŒÆ0-9' -]+$/.test(p))
         if (parts.length >= 2) {
           const spkLow = item.speakText.toLowerCase()
           for (const part of parts) {

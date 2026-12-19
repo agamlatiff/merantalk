@@ -13,28 +13,31 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "reading": "/ka.fe/",
         "meaning": "e tertutup tajam (Accent aigu)",
         "mnemonic": "Miring naik ke kanan: baca 'e' tajam seperti 'sate'. Contoh: café, étudiant.",
-        "speakText": "café"
+        "speakText": "café",
+        "speakMode": "example"
       },
       {
         "symbol": "è (frère)",
         "reading": "/fʁɛʁ/",
         "meaning": "e terbuka lebar (Accent grave)",
         "mnemonic": "Miring turun ke kiri: buka rahang seperti 'bebek'. Contoh: frère, très.",
-        "speakText": "frère"
+        "speakText": "frère",
+        "speakMode": "example"
       },
       {
         "symbol": "ç (français)",
         "reading": "/fʁɑ̃.sɛ/",
         "meaning": "C berekor dibaca 's' sebelum a/o/u",
         "mnemonic": "Tanpa ekor c+a dibaca 'k', dengan cédille 'ç' berbunyi 's' lembut.",
-        "speakText": "français"
+        "speakText": "français",
+        "speakMode": "example"
       },
       {
         "symbol": "où / à",
         "reading": "/u/ • /a/",
         "meaning": "où = di mana • à = di/ke/pada",
         "mnemonic": "Aksen turun pada 'à' dan 'où' tidak mengubah bunyi, tapi membedakan arti!",
-        "speakText": "où"
+        "speakText": "où, à"
       },
       {
         "symbol": "sœur (œ)",
@@ -77,7 +80,8 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "reading": "/ty/ vs /tu/",
         "meaning": "kamu vs semua",
         "mnemonic": "Huruf 'u' bibir maju kecil mengucap i ('tü'); 'ou' bibir normal mengucap 'u' ('tu').",
-        "speakText": "tu, tout"
+        "speakText": "tu, tout",
+        "speakMode": "example"
       },
       {
         "symbol": "bonjour (on /ɔ̃/)",
@@ -118,14 +122,15 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "reading": "/mwa/ • /kʁwa.sɑ̃/",
         "meaning": "saya / croissant (oi = wa)",
         "mnemonic": "Begitu melihat pasangan huruf 'oi', langsung baca 'wa'! Contoh: moi, toi, trois.",
-        "speakText": "croissant"
+        "speakText": "croissant",
+        "speakMode": "example"
       },
       {
         "symbol": "eau / beaucoup",
         "reading": "/o/ • /bo.ku/",
         "meaning": "air / banyak (eau = o)",
         "mnemonic": "Tiga huruf e-a-u sekaligus berbunyi SATU huruf 'o' bulat!",
-        "speakText": "beaucoup"
+        "speakText": "eau, beaucoup"
       },
       {
         "symbol": "maison (ai / ei)",
@@ -173,7 +178,8 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "reading": "/ki/ • /kɛs.tjɔ̃/",
         "meaning": "siapa / pertanyaan (u bisu)",
         "mnemonic": "Jangan ucapkan 'kwi'! Huruf 'u' setelah 'q' hanya penjaga bunyi 'k'.",
-        "speakText": "question"
+        "speakText": "question",
+        "speakMode": "example"
       },
       {
         "symbol": "rue (R /ʁ/)",
@@ -187,7 +193,8 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "reading": "/sta.sjɔ̃/ • /fa.mij/",
         "meaning": "stasiun / keluarga",
         "mnemonic": "'-tion' selalu dibaca 'syong', sedangkan '-ille' pada famille mencair jadi 'y'.",
-        "speakText": "famille"
+        "speakText": "famille",
+        "speakMode": "example"
       }
     ]
   },
@@ -196,39 +203,41 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
     "subtitle": "Ketahui konsonan mana yang hilang di akhir kata vs huruf CaReFuL (C, R, F, L) yang tetap terdengar.",
     "items": [
       {
-        "symbol": "salut / billet (-t bisu)",
+        "symbol": "salut / billet",
         "reading": "/sa.ly/ • /bi.jɛ/",
         "meaning": "hai / tiket (t akhir bisu)",
         "mnemonic": "T di ujung kata Prancis hampir selalu tidak diucapkan: 'salut' = sa-LÜ.",
-        "speakText": "salut"
+        "speakText": "salut, billet"
       },
       {
-        "symbol": "Paris / trois (-s bisu)",
+        "symbol": "Paris / trois",
         "reading": "/pa.ʁi/ • /tʁwa/",
         "meaning": "Paris / tiga (s akhir bisu)",
         "mnemonic": "Huruf 's' penanda jamak dan akhir kata (les, chats, trois) selalu BISU di akhir!",
-        "speakText": "trois"
+        "speakText": "Paris, trois"
       },
       {
         "symbol": "parler / parlez (-er/-ez)",
         "reading": "/paʁ.le/",
         "meaning": "berbicara / bicaralah",
         "mnemonic": "Meskipun ditulis -er atau -ez di akhir verba, r dan z BISU -> berbunyi 'e' tajam!",
-        "speakText": "parler"
+        "speakText": "parler",
+        "speakMode": "example"
       },
       {
         "symbol": "hôtel / sac (CaReFuL)",
         "reading": "/o.tɛl/ • /sak/",
         "meaning": "hotel / tas (C/R/F/L hidup)",
         "mnemonic": "Ingat rumus CaReFuL: akhiran C, R, F, L umumnya TETAP dibaca (sac, pour, chef, hôtel)!",
-        "speakText": "hôtel"
+        "speakText": "hôtel",
+        "speakMode": "example"
       },
       {
-        "symbol": "grand / temps (-d / -ps bisu)",
+        "symbol": "grand / temps",
         "reading": "/ɡʁɑ̃/ • /tɑ̃/",
         "meaning": "besar / waktu",
         "mnemonic": "Pada 'temps', dua huruf akhir 'p' dan 's' bisu sekaligus!",
-        "speakText": "temps"
+        "speakText": "grand, temps"
       }
     ]
   },
@@ -269,7 +278,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "reading": "/œ̃.na.mi/ • /vu.za.ve/",
         "meaning": "seorang teman / Anda punya",
         "mnemonic": "Liaison wajib antara penanda jumlah/subjek dengan kata benda atau kata kerjanya!",
-        "speakText": "vous avez"
+        "speakText": "un‿ami, vous‿avez"
       }
     ]
   },
@@ -1405,6 +1414,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "rasa lapar (j’ai faim)",
         "mnemonic": "Orang Prancis tidak bilang 'saya adalah lapar', melainkan 'saya mempunyai lapar' (j’ai faim).",
         "speakText": "J’ai faim",
+        "speakMode": "example",
         "firstExerciseIndex": 0
       },
       {
@@ -1413,6 +1423,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "rasa haus (j’ai soif)",
         "mnemonic": "Gabungan 'oi' dibaca /wa/ -> soif (/swaf/); pakailah dengan 'j’ai soif'.",
         "speakText": "Nous avons soif",
+        "speakMode": "example",
         "firstExerciseIndex": 1
       },
       {
@@ -1478,6 +1489,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "dua puluh tahun",
         "mnemonic": "Selalu sertakan kata 'ans' setelah angka saat menyebut umur seseorang.",
         "speakText": "J’ai vingt ans",
+        "speakMode": "example",
         "firstExerciseIndex": 1
       },
       {
@@ -1502,6 +1514,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "kebutuhan (avoir besoin de)",
         "mnemonic": "Ungkapan sangat berguna di loket/toko: 'J’ai besoin d’un plan de métro'.",
         "speakText": "J’ai besoin d’aide",
+        "speakMode": "example",
         "firstExerciseIndex": 5
       }
     ],
@@ -1551,6 +1564,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "rasa lapar (j’ai faim)",
         "mnemonic": "Orang Prancis tidak bilang 'saya adalah lapar', melainkan 'saya mempunyai lapar' (j’ai faim).",
         "speakText": "J’ai faim",
+        "speakMode": "example",
         "firstExerciseIndex": 2
       },
       {
@@ -1608,6 +1622,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "rasa haus (j’ai soif)",
         "mnemonic": "Gabungan 'oi' dibaca /wa/ -> soif (/swaf/); pakailah dengan 'j’ai soif'.",
         "speakText": "Nous avons soif",
+        "speakMode": "example",
         "firstExerciseIndex": 1
       },
       {
@@ -1616,6 +1631,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "dua puluh tahun",
         "mnemonic": "Selalu sertakan kata 'ans' setelah angka saat menyebut umur seseorang.",
         "speakText": "J’ai vingt ans",
+        "speakMode": "example",
         "firstExerciseIndex": 5
       }
     ],
@@ -1673,6 +1689,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "rasa haus (j’ai soif)",
         "mnemonic": "Gabungan 'oi' dibaca /wa/ -> soif (/swaf/); pakailah dengan 'j’ai soif'.",
         "speakText": "Nous avons soif",
+        "speakMode": "example",
         "firstExerciseIndex": 4
       },
       {
@@ -1681,6 +1698,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "kebutuhan (avoir besoin de)",
         "mnemonic": "Ungkapan sangat berguna di loket/toko: 'J’ai besoin d’un plan de métro'.",
         "speakText": "J’ai besoin d’aide",
+        "speakMode": "example",
         "firstExerciseIndex": 7
       }
     ],
@@ -1738,6 +1756,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "rasa lapar (j’ai faim)",
         "mnemonic": "Orang Prancis tidak bilang 'saya adalah lapar', melainkan 'saya mempunyai lapar' (j’ai faim).",
         "speakText": "J’ai faim",
+        "speakMode": "example",
         "firstExerciseIndex": 3
       },
       {
@@ -1844,6 +1863,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "menyukai / mencintai",
         "mnemonic": "Dengan 'j’aime + kata benda', gunakan selalu artikel definitif (le, la, les).",
         "speakText": "J’aime la musique",
+        "speakMode": "example",
         "firstExerciseIndex": 0
       },
       {
@@ -2039,6 +2059,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "menyukai / mencintai",
         "mnemonic": "Dengan 'j’aime + kata benda', gunakan selalu artikel definitif (le, la, les).",
         "speakText": "J’aime la musique",
+        "speakMode": "example",
         "firstExerciseIndex": 3
       },
       {
@@ -2153,6 +2174,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "Prancis (feminin)",
         "mnemonic": "Berakhiran '-e' sehingga feminin: berada di Prancis adalah 'en France'.",
         "speakText": "en France",
+        "speakMode": "example",
         "firstExerciseIndex": 0
       },
       {
@@ -2161,6 +2183,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "Jepang (maskulin)",
         "mnemonic": "Tidak berakhiran '-e' -> maskulin! Ke atau di Jepang memakai 'au Japon'.",
         "speakText": "au Japon",
+        "speakMode": "example",
         "firstExerciseIndex": 1
       },
       {
@@ -2169,6 +2192,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "Amerika Serikat (jamak)",
         "mnemonic": "Negara jamak selalu memakai 'aux États-Unis' dengan bunyi liaison /o.ze.ta.zy.ni/.",
         "speakText": "aux États-Unis",
+        "speakMode": "example",
         "firstExerciseIndex": 3
       },
       {
@@ -2185,6 +2209,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "Indonesia (feminin vokal)",
         "mnemonic": "Negara feminin berakhiran '-e' dan vokal memakai 'en Indonésie'.",
         "speakText": "en Indonésie",
+        "speakMode": "example",
         "firstExerciseIndex": 5
       }
     ],
@@ -2218,6 +2243,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "Kanada (maskulin)",
         "mnemonic": "Berakhiran '-a' (bukan '-e'), jadi maskulin: 'au Canada'.",
         "speakText": "au Canada",
+        "speakMode": "example",
         "firstExerciseIndex": 0
       },
       {
@@ -2226,6 +2252,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "Jerman (feminin vokal)",
         "mnemonic": "Gugus 'gn' dibaca 'ny' (/al.maɲ/); berasal dari Jerman: 'd’Allemagne'.",
         "speakText": "en Allemagne",
+        "speakMode": "example",
         "firstExerciseIndex": 1
       },
       {
@@ -2299,6 +2326,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "Prancis (feminin)",
         "mnemonic": "Berakhiran '-e' sehingga feminin: berada di Prancis adalah 'en France'.",
         "speakText": "en France",
+        "speakMode": "example",
         "firstExerciseIndex": 2
       },
       {
@@ -2307,6 +2335,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "Amerika Serikat (jamak)",
         "mnemonic": "Negara jamak selalu memakai 'aux États-Unis' dengan bunyi liaison /o.ze.ta.zy.ni/.",
         "speakText": "aux États-Unis",
+        "speakMode": "example",
         "firstExerciseIndex": 3
       }
     ],
@@ -2356,6 +2385,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "Jepang (maskulin)",
         "mnemonic": "Tidak berakhiran '-e' -> maskulin! Ke atau di Jepang memakai 'au Japon'.",
         "speakText": "au Japon",
+        "speakMode": "example",
         "firstExerciseIndex": 1
       },
       {
@@ -2364,6 +2394,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "Jerman (feminin vokal)",
         "mnemonic": "Gugus 'gn' dibaca 'ny' (/al.maɲ/); berasal dari Jerman: 'd’Allemagne'.",
         "speakText": "en Allemagne",
+        "speakMode": "example",
         "firstExerciseIndex": 5
       }
     ],
@@ -2405,6 +2436,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "Amerika Serikat (jamak)",
         "mnemonic": "Negara jamak selalu memakai 'aux États-Unis' dengan bunyi liaison /o.ze.ta.zy.ni/.",
         "speakText": "aux États-Unis",
+        "speakMode": "example",
         "firstExerciseIndex": 1
       },
       {
@@ -2413,6 +2445,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "Kanada (maskulin)",
         "mnemonic": "Berakhiran '-a' (bukan '-e'), jadi maskulin: 'au Canada'.",
         "speakText": "au Canada",
+        "speakMode": "example",
         "firstExerciseIndex": 3
       },
       {
@@ -2421,6 +2454,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "Jepang (maskulin)",
         "mnemonic": "Tidak berakhiran '-e' -> maskulin! Ke atau di Jepang memakai 'au Japon'.",
         "speakText": "au Japon",
+        "speakMode": "example",
         "firstExerciseIndex": 4
       },
       {
@@ -2470,6 +2504,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "Indonesia (feminin vokal)",
         "mnemonic": "Negara feminin berakhiran '-e' dan vokal memakai 'en Indonésie'.",
         "speakText": "en Indonésie",
+        "speakMode": "example",
         "firstExerciseIndex": 1
       },
       {
@@ -2486,6 +2521,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "Prancis (feminin)",
         "mnemonic": "Berakhiran '-e' sehingga feminin: berada di Prancis adalah 'en France'.",
         "speakText": "en France",
+        "speakMode": "example",
         "firstExerciseIndex": 3
       },
       {
@@ -10007,6 +10043,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "bisa / tahu cara berenang",
         "mnemonic": "Hanya 'savoir' yang bisa bertemu langsung kata kerja dasar (keahlian): je sais nager, il sait cuisiner.",
         "speakText": "Je sais nager",
+        "speakMode": "example",
         "firstExerciseIndex": 0
       },
       {
@@ -10153,6 +10190,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "bisa / tahu cara berenang",
         "mnemonic": "Hanya 'savoir' yang bisa bertemu langsung kata kerja dasar (keahlian): je sais nager, il sait cuisiner.",
         "speakText": "Je sais nager",
+        "speakMode": "example",
         "firstExerciseIndex": 2
       },
       {
@@ -10340,6 +10378,7 @@ export const LESSON_INTRO_DECKS_FR_A1: Record<string, LessonIntroDeck> = {
         "meaning": "bisa / tahu cara berenang",
         "mnemonic": "Hanya 'savoir' yang bisa bertemu langsung kata kerja dasar (keahlian): je sais nager, il sait cuisiner.",
         "speakText": "Je sais nager",
+        "speakMode": "example",
         "firstExerciseIndex": 3
       },
       {
